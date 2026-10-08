@@ -1,0 +1,50 @@
+{
+  "scene": "art\\border_rider\\review\\lance_riding_r133\\_work\\Border_Rider_Lance_Ready_Gallop_R133B_Native.blend",
+  "scene_sha256": "23a0ba40b4470e70a51af99ae7a8df90b5519c3ec2697cfe0a71e284dd5c3693",
+  "frames": {
+    "_work/probe/quarter/001.png": "9c638921f0c74ee5772b0a99b45e0a6a49d0333c77a3d49dccb6ba4aed45ee21",
+    "_work/probe/side/001.png": "30e623d77b70d759b8fabdcd3b2afff625f61fde094e7bd2ac9537bd50917ce9",
+    "_work/probe/front/001.png": "554abbefb2011777356648574af83bd78e2bc8de8045601a67780c92a6ce85cd",
+    "_work/probe/back/001.png": "c9b06ad8726272c793ad4adb4b2de00c1df923eaab16b6f7c3456a27eec4d529",
+    "_work/probe/shield_side/001.png": "d702a63d50977e72186c6c42350b2055e09bc36caddeb7b03f3126df87475901",
+    "_work/probe/game/001.png": "36f181d21c3fcbe4214d9fb82c2c6960cf32d0aa45d5dbd1aed4f16a2168ca56"
+  },
+  "fps": 30,
+  "cycle_samples": 24,
+  "source_start": 1,
+  "views": {
+    "quarter": [
+      1,
+      1,
+      -0.15
+    ],
+    "side": [
+      1,
+      0,
+      -0.12
+    ],
+    "front": [
+      0,
+      1,
+      -0.12
+    ],
+    "back": [
+      0,
+      -1,
+      -0.12
+    ],
+    "shield_side": [
+      -1,
+      0,
+      -0.12
+    ],
+    "game": [
+      0,
+      0.8660254,
+      -0.5
+    ]
+  },
+  "render": "Cycles12 OPTIX, unchanged atlas lighting/materials, full horse",
+  "author_review": "pending",
+  "installed": false
+}

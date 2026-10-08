@@ -1,0 +1,190 @@
+{
+  "mode": "riding_shot",
+  "candidate": "art/border_rider/review/lance_riding_r133/_work/segmented/riding_shot_capture.blend",
+  "candidate_sha256": "6debbb8623772beca23897f5a7028ce1f16241122a4cf4471ded9ac93d568e7e",
+  "cloth_source": {
+    "path": "art/border_rider/review/mantle_neck_r60/_work/Border_Rider_Chest_Clasp_Mantle_R58_NECK_FIT_DRAFT.blend",
+    "sha256": "8576d3586eaebc2dd00b67d432c038101f2d42ab5cf4d44136dcf5e64d5489c9",
+    "pattern": "R60 settled native sample; tight neckline, waist hem, original woven team material",
+    "vertices": 735
+  },
+  "fps": 30,
+  "checks": [
+    {
+      "time_s": 0.0,
+      "source_frame": 1.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.03333333333333333,
+      "source_frame": 2.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.06666666666666667,
+      "source_frame": 3.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.1,
+      "source_frame": 4.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.13333333333333333,
+      "source_frame": 5.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.16666666666666666,
+      "source_frame": 6.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.2,
+      "source_frame": 7.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.23333333333333334,
+      "source_frame": 8.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.26666666666666666,
+      "source_frame": 9.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.3,
+      "source_frame": 10.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.3333333333333333,
+      "source_frame": 11.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.36666666666666664,
+      "source_frame": 12.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.4,
+      "source_frame": 13.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.43333333333333335,
+      "source_frame": 14.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.4666666666666667,
+      "source_frame": 15.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.5,
+      "source_frame": 16.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.5333333333333333,
+      "source_frame": 17.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.5666666666666667,
+      "source_frame": 18.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.6,
+      "source_frame": 19.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.6333333333333333,
+      "source_frame": 20.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.6666666666666666,
+      "source_frame": 21.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.7,
+      "source_frame": 22.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.7333333333333333,
+      "source_frame": 23.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.7666666666666667,
+      "source_frame": 24.0,
+      "failures": []
+    }
+  ],
+  "colliders": [
+    {
+      "name": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+      "kind": "exact animated equipment/horse surface",
+      "enabled": false
+    },
+    {
+      "name": "BR_R89_Display_BR_Quiver",
+      "kind": "exact animated equipment/horse surface",
+      "enabled": false
+    },
+    {
+      "name": "BR_R89_Display_BR_Spear",
+      "kind": "exact animated equipment/horse surface",
+      "enabled": false
+    },
+    {
+      "name": "BR_R89_Display_R133_BR_R89_Display_Sentinel_Alt_Round_R8_Viking",
+      "kind": "exact animated equipment/horse surface",
+      "enabled": false
+    },
+    {
+      "name": "BR_R89_Display_R133_BR_R89_Display_Sentinel_Alt_Round_R8_Vi",
+      "kind": "exact animated equipment/horse surface",
+      "enabled": false
+    },
+    {
+      "name": "BR_R89_Display_R133_BR_R89_Display_Sentinel_Alt_Round_R8_Vi.001",
+      "kind": "exact animated equipment/horse surface",
+      "enabled": false
+    }
+  ],
+  "native_capture_samples": 24,
+  "cycle_samples": 24,
+  "baked_source": {
+    "path": "art/border_rider/review/lance_riding_r133/_work/Border_Rider_Lance_Ready_Gallop_R133_Native.blend",
+    "sha256": "10b9d82b36625a8bd093d89be398a602460b22d20d1d09ca011386e8a221e424",
+    "rig_action": "Border_Rider_Lance_Ready_Gallop_R133_REVIEW",
+    "frame_start": 1,
+    "frame_end": 25,
+    "fps": 30.0,
+    "duration_s": 0.8,
+    "repeats": 1
+  },
+  "loop_closure_chest_max_abs": 0.0,
+  "one_shot": false,
+  "cape_reference": "art/border_rider/review/cape_baked_r112/cape_reference.json",
+  "armour_alias": {
+    "Warrior_Part_Upper_R44_Live": "BR_R89_Display_Warrior_Part_Upper"
+  },
+  "original_rider_motion_unchanged": true,
+  "protected_materials_preserved": true,
+  "capture_only": true,
+  "native_cache_baked": false,
+  "installed": false,
+  "note": "Baked action sampled at 30 fps; no pose edited. Equipment colliders planned, not enabled."
+}

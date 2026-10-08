@@ -1,0 +1,4811 @@
+{
+  "gallop": {
+    "frames": [
+      691,
+      811
+    ],
+    "fps": 30,
+    "objects": [
+      {
+        "name": "Shared_Humanoid_CC0_Rig",
+        "type": "ARMATURE",
+        "visible": true,
+        "parent": "Shared_Humanoid_Height",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Male_Peasant_Arms",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ],
+          [
+            "Warrior_Hands_Only",
+            "MASK"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Body",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Feet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Legs",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Shared_Humanoid_Rectangular_Buckle",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Follow shared rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Eyebrows",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Eyes",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Head_Only",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Ground",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shared_Humanoid_Height",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Padded_Sleeve_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY"
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Padded_Sleeve_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY"
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Quilted_Cuirass",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Mail_Gorget",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Mail_Front_Slit_Liner",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Right_Hand_Spear",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Left_Forearm_Shield",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Fitted_Helmet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Leather_Forearm_Band",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Band_lower_Rivet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Band_upper_Rivet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Horse_Turntable",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "AnimalArmature",
+        "type": "ARMATURE",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Kenchoo_Sphere",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Kenchoo_Sphere.001",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Review_Turntable",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Bow",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Felt_Cap",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Quiver",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Bow_Case",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Tack",
+        "type": "MESH",
+        "visible": false,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Spear",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Spear_Strap",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Reins",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Outfit",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Bow_String",
+        "type": "MESH",
+        "visible": false,
+        "parent": "BR_Bow",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Outfit_Draped",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Chi_Rho_Shield_Arm",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Chi_Rho_Shield_Saddle",
+        "type": "MESH",
+        "visible": false,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Death_Arrow",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Upper",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Skirt_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Skirt_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Leg_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Leg_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R30_Fitted_Harness",
+        "type": "MESH",
+        "visible": false,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Harness_follows_horse",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R30_Reins",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R31_Rear_Saddle_Connections",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Sentinel_Shield_chi_rho",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003",
+        "type": "MESH",
+        "visible": false,
+        "parent": "BR_Sentinel_Shield_chi_rho",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "type": "MESH",
+        "visible": false,
+        "parent": "BR_Sentinel_Shield_chi_rho",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "type": "MESH",
+        "visible": false,
+        "parent": "BR_Sentinel_Shield_chi_rho",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R57_Shooting_Arrow",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R57_Drawn_String",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_000",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_001",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_002",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_003",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_004",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_005",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_006",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_007",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_008",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_009",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_010",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_011",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_012",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_013",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_014",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_015",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_016",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_017",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_018",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_019",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_020",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_021",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_022",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_023",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_024",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_025",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_026",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_027",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_028",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_029",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_030",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_031",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_032",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_033",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_034",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_035",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_036",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_037",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_038",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_039",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_040",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_041",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_042",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_043",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_044",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_045",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_046",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_047",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_048",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_049",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_050",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_051",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_052",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_053",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_054",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_055",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_056",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_057",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_058",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_059",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_060",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_061",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_062",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_063",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_064",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_065",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_066",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_067",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_068",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_069",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_070",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_071",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_072",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_073",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_074",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_075",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_076",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_077",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_078",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_079",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_080",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_081",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_082",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_083",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_084",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_085",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_086",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_087",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_088",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_089",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_090",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_091",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_092",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_093",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_094",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_095",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_096",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_097",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_098",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_099",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_100",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_101",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_102",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_103",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_104",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_105",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_106",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_107",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_108",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_109",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_110",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_111",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_112",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_113",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_114",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_115",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_116",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_117",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_118",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Exact_String_119",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Mantle_Native",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 fresh native gravity cloth",
+            "CLOTH"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Chest_Clasp",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Neckline_Closure",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Native_Clock",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Native_ClockAction",
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Male_Peasant_Arms",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Male_Peasant_ArmsAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Shared_Humanoid_Rectangular_BuckleAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOFAction",
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Kenchoo_SphereAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere.001",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Kenchoo_Sphere.001Action",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_Bow",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_BowAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_Quiver",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_QuiverAction",
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_BR_Tack",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_TackAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_Spear",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_SpearAction",
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_BR_Spear_Strap",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_Spear_StrapAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Upper",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_UpperAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_L",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_Skirt_LAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_R",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_Skirt_RAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_L",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_Leg_LAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_R",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_Leg_RAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Fitted_Harness",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_R30_Fitted_HarnessAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Reins",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_R30_ReinsAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_R31_Rear_Saddle_ConnectionsAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009A",
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_BR_R57_Shooting_Arrow",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": "BR_R89_Display_BR_R57_Shooting_ArrowAction",
+        "shape_keys": 120,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Closed_torso",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_left_shoulder",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_right_shoulder",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_hood_neck",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_hood_head",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_UpperArm_l",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_UpperArm_r",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 120,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Native_Cloth_Display",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 811,
+        "modifiers": [
+          [
+            "Native cloth surface subdivision",
+            "SUBSURF"
+          ],
+          [
+            "Woven cloth thickness",
+            "SOLIDIFY"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Loop_Fitted_Cloth",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": null,
+        "shape_keys": 121,
+        "modifiers": [
+          [
+            "Native cloth surface subdivision",
+            "SUBSURF"
+          ],
+          [
+            "Woven cloth thickness",
+            "SOLIDIFY"
+          ]
+        ]
+      }
+    ]
+  },
+  "lance_native": {
+    "frames": [
+      1,
+      61
+    ],
+    "fps": 60,
+    "objects": [
+      {
+        "name": "Shared_Humanoid_CC0_Rig",
+        "type": "ARMATURE",
+        "visible": true,
+        "parent": "Shared_Humanoid_Height",
+        "action": "Border_Rider_Medium_Target_Gaze_R130_REVIEW",
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Male_Peasant_Arms",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ],
+          [
+            "Warrior_Hands_Only",
+            "MASK"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Body",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Feet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Legs",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Shared_Humanoid_Rectangular_Buckle",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Follow shared rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Eyebrows",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Eyes",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Head_Only",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Ground",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shared_Humanoid_Height",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Padded_Sleeve_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY"
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Padded_Sleeve_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY"
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Quilted_Cuirass",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Mail_Gorget",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Mail_Front_Slit_Liner",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Right_Hand_Spear",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Left_Forearm_Shield",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Fitted_Helmet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Leather_Forearm_Band",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Band_lower_Rivet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Band_upper_Rivet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Horse_Turntable",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "AnimalArmature",
+        "type": "ARMATURE",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Kenchoo_Sphere",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Kenchoo_Sphere.001",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Review_Turntable",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Bow",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Felt_Cap",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Quiver",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Bow_Case",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Tack",
+        "type": "MESH",
+        "visible": true,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Spear",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Spear_Strap",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Reins",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Outfit",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Bow_String",
+        "type": "MESH",
+        "visible": true,
+        "parent": "BR_Bow",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Outfit_Draped",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Chi_Rho_Shield_Arm",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Chi_Rho_Shield_Saddle",
+        "type": "MESH",
+        "visible": false,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Death_Arrow",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Upper",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Skirt_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Skirt_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Leg_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Leg_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R30_Fitted_Harness",
+        "type": "MESH",
+        "visible": true,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Harness_follows_horse",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R30_Reins",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R31_Rear_Saddle_Connections",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Upper_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Part_Skirt_L_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Part_Skirt_R_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Part_Leg_L_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Part_Leg_R_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      }
+    ],
+    "bones": [
+      {
+        "name": "root",
+        "parent": null,
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "pelvis",
+        "parent": "root",
+        "loc": [
+          -1.1631488661123512e-08,
+          0.7207297086715698,
+          0.07298444211483002
+        ],
+        "scale": [
+          1.0,
+          1.0000001192092896,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "spine_01",
+        "parent": "pelvis",
+        "loc": [
+          0.0,
+          -4.76837158203125e-07,
+          5.21540641784668e-08
+        ],
+        "scale": [
+          1.0,
+          0.9999996423721313,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "spine_02",
+        "parent": "spine_01",
+        "loc": [
+          -1.1641532182693481e-10,
+          5.960464477539062e-07,
+          1.4901161193847656e-08
+        ],
+        "scale": [
+          0.9999999403953552,
+          1.0000001192092896,
+          1.000000238418579
+        ]
+      },
+      {
+        "name": "spine_03",
+        "parent": "spine_02",
+        "loc": [
+          2.3283064365386963e-10,
+          -3.5762786865234375e-07,
+          0.0
+        ],
+        "scale": [
+          1.0000001192092896,
+          1.0000003576278687,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "neck_01",
+        "parent": "spine_03",
+        "loc": [
+          2.473825588822365e-10,
+          -7.013456126969686e-08,
+          -2.176365399009228e-08
+        ],
+        "scale": [
+          1.0000001192092896,
+          1.0000001192092896,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "Head",
+        "parent": "neck_01",
+        "loc": [
+          7.62520357966423e-09,
+          -6.20882246948895e-07,
+          -7.681228453293443e-08
+        ],
+        "scale": [
+          1.0,
+          0.9999998807907104,
+          0.9999998807907104
+        ]
+      },
+      {
+        "name": "clavicle_l",
+        "parent": "spine_03",
+        "loc": [
+          -9.313225746154785e-10,
+          -2.60770320892334e-08,
+          2.2281892597675323e-07
+        ],
+        "scale": [
+          1.0,
+          1.0000001192092896,
+          1.0
+        ]
+      },
+      {
+        "name": "upperarm_l",
+        "parent": "clavicle_l",
+        "loc": [
+          -9.872019290924072e-08,
+          -2.868473529815674e-07,
+          -3.166496753692627e-07
+        ],
+        "scale": [
+          0.9999999403953552,
+          1.0000001192092896,
+          1.0
+        ]
+      },
+      {
+        "name": "lowerarm_l",
+        "parent": "upperarm_l",
+        "loc": [
+          -4.470348358154297e-08,
+          -1.4901161193847656e-07,
+          -5.592592060565948e-07
+        ],
+        "scale": [
+          1.0,
+          0.9999999403953552,
+          1.0
+        ]
+      },
+      {
+        "name": "hand_l",
+        "parent": "lowerarm_l",
+        "loc": [
+          -3.725290298461914e-07,
+          2.4959444999694824e-07,
+          -4.3213367462158203e-07
+        ],
+        "scale": [
+          1.0000001192092896,
+          0.9999998807907104,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "index_01_l",
+        "parent": "hand_l",
+        "loc": [
+          -1.7136335372924805e-07,
+          0.0,
+          1.7881393432617188e-07
+        ],
+        "scale": [
+          0.9999999403953552,
+          0.9999998211860657,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "index_02_l",
+        "parent": "index_01_l",
+        "loc": [
+          -5.960464477539063e-08,
+          7.450580596923828e-08,
+          8.940696716308594e-08
+        ],
+        "scale": [
+          1.0000003576278687,
+          1.0000001192092896,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "index_03_l",
+        "parent": "index_02_l",
+        "loc": [
+          3.7997961044311523e-07,
+          8.940696716308594e-08,
+          -1.1920928955078125e-07
+        ],
+        "scale": [
+          1.0,
+          1.0000001192092896,
+          0.9999997615814209
+        ]
+      },
+      {
+        "name": "index_04_leaf_l",
+        "parent": "index_03_l",
+        "loc": [
+          -8.940696716308594e-08,
+          -4.470348358154297e-08,
+          -8.940696716308594e-08
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999998211860657,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "middle_01_l",
+        "parent": "hand_l",
+        "loc": [
+          5.21540641784668e-08,
+          1.1920928955078125e-07,
+          1.6391277313232422e-07
+        ],
+        "scale": [
+          1.0000001192092896,
+          1.0000001192092896,
+          1.0
+        ]
+      },
+      {
+        "name": "middle_02_l",
+        "parent": "middle_01_l",
+        "loc": [
+          -3.296881914138794e-07,
+          2.9802322387695312e-08,
+          8.940696716308594e-08
+        ],
+        "scale": [
+          1.0,
+          1.0000001192092896,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "middle_03_l",
+        "parent": "middle_02_l",
+        "loc": [
+          4.842877388000488e-07,
+          7.450580596923828e-08,
+          -2.384185791015625e-07
+        ],
+        "scale": [
+          0.9999999403953552,
+          1.0000001192092896,
+          1.0
+        ]
+      },
+      {
+        "name": "middle_04_leaf_l",
+        "parent": "middle_03_l",
+        "loc": [
+          -4.991888999938965e-07,
+          -2.086162567138672e-07,
+          -3.5762786865234375e-07
+        ],
+        "scale": [
+          1.0,
+          0.9999998211860657,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "pinky_01_l",
+        "parent": "hand_l",
+        "loc": [
+          -5.21540641784668e-08,
+          -2.9802322387695312e-08,
+          1.4901161193847656e-08
+        ],
+        "scale": [
+          0.9999998807907104,
+          1.0,
+          0.9999998807907104
+        ]
+      },
+      {
+        "name": "pinky_02_l",
+        "parent": "pinky_01_l",
+        "loc": [
+          7.450580596923828e-09,
+          -7.450580596923828e-08,
+          -1.341104507446289e-07
+        ],
+        "scale": [
+          1.0,
+          1.0000001192092896,
+          0.9999998211860657
+        ]
+      },
+      {
+        "name": "pinky_03_l",
+        "parent": "pinky_02_l",
+        "loc": [
+          -6.705522537231445e-08,
+          4.842877388000488e-08,
+          8.940696716308594e-08
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "pinky_04_leaf_l",
+        "parent": "pinky_03_l",
+        "loc": [
+          1.2665987014770508e-07,
+          -1.1920928955078125e-07,
+          2.9802322387695312e-08
+        ],
+        "scale": [
+          1.0,
+          0.9999999403953552,
+          0.9999998211860657
+        ]
+      },
+      {
+        "name": "ring_01_l",
+        "parent": "hand_l",
+        "loc": [
+          -1.564621925354004e-07,
+          2.9802322387695312e-08,
+          8.940696716308594e-08
+        ],
+        "scale": [
+          0.9999998211860657,
+          1.0,
+          0.9999998211860657
+        ]
+      },
+      {
+        "name": "ring_02_l",
+        "parent": "ring_01_l",
+        "loc": [
+          -1.7881393432617188e-07,
+          2.9802322387695312e-08,
+          1.341104507446289e-07
+        ],
+        "scale": [
+          1.000000238418579,
+          0.9999998211860657,
+          0.9999998211860657
+        ]
+      },
+      {
+        "name": "ring_03_l",
+        "parent": "ring_02_l",
+        "loc": [
+          5.21540641784668e-08,
+          -2.8312206268310547e-07,
+          0.0
+        ],
+        "scale": [
+          0.9999998211860657,
+          1.000000238418579,
+          1.000000238418579
+        ]
+      },
+      {
+        "name": "ring_04_leaf_l",
+        "parent": "ring_03_l",
+        "loc": [
+          1.341104507446289e-07,
+          -1.6391277313232422e-07,
+          -2.384185791015625e-07
+        ],
+        "scale": [
+          1.0000001192092896,
+          1.0000001192092896,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "thumb_01_l",
+        "parent": "hand_l",
+        "loc": [
+          1.4901161193847656e-08,
+          -2.086162567138672e-07,
+          2.4586915969848633e-07
+        ],
+        "scale": [
+          1.000000238418579,
+          1.0000003576278687,
+          1.000000238418579
+        ]
+      },
+      {
+        "name": "thumb_02_l",
+        "parent": "thumb_01_l",
+        "loc": [
+          1.341104507446289e-07,
+          1.862645149230957e-07,
+          -1.8998980522155762e-07
+        ],
+        "scale": [
+          0.9999998211860657,
+          0.9999997019767761,
+          0.9999998211860657
+        ]
+      },
+      {
+        "name": "thumb_03_l",
+        "parent": "thumb_02_l",
+        "loc": [
+          -8.940696716308594e-08,
+          3.995373845100403e-07,
+          3.725290298461914e-08
+        ],
+        "scale": [
+          1.0000001192092896,
+          0.9999999403953552,
+          1.0
+        ]
+      },
+      {
+        "name": "thumb_04_leaf_l",
+        "parent": "thumb_03_l",
+        "loc": [
+          8.195638656616211e-08,
+          1.9371509552001953e-07,
+          1.341104507446289e-07
+        ],
+        "scale": [
+          1.000000238418579,
+          1.0000001192092896,
+          1.000000238418579
+        ]
+      },
+      {
+        "name": "clavicle_r",
+        "parent": "spine_03",
+        "loc": [
+          8.195638656616211e-08,
+          4.470348358154297e-08,
+          -7.152557373046875e-07
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999999403953552,
+          0.9999998807907104
+        ]
+      },
+      {
+        "name": "ANAT_R44_R_Shoulder",
+        "parent": "clavicle_r",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "upperarm_r",
+        "parent": "ANAT_R44_R_Shoulder",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "ANAT_R44_R_Elbow_Hinge",
+        "parent": "upperarm_r",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "lowerarm_r",
+        "parent": "ANAT_R44_R_Elbow_Hinge",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "ANAT_R44_R_Forearm_Twist",
+        "parent": "lowerarm_r",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "ANAT_R44_R_Wrist",
+        "parent": "ANAT_R44_R_Forearm_Twist",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "hand_r",
+        "parent": "ANAT_R44_R_Wrist",
+        "loc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "index_01_r",
+        "parent": "hand_r",
+        "loc": [
+          1.0803341865539551e-07,
+          -5.960464477539063e-08,
+          -4.470348358154297e-08
+        ],
+        "scale": [
+          1.0000001192092896,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "index_02_r",
+        "parent": "index_01_r",
+        "loc": [
+          -1.043081283569336e-07,
+          -5.960464477539063e-08,
+          -2.9802322387695312e-08
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "index_03_r",
+        "parent": "index_02_r",
+        "loc": [
+          -1.4901161193847656e-08,
+          -7.450580596923828e-08,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "index_04_leaf_r",
+        "parent": "index_03_r",
+        "loc": [
+          -2.1979212760925293e-07,
+          -4.470348358154297e-08,
+          2.9802322387695312e-08
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          0.9999998807907104
+        ]
+      },
+      {
+        "name": "middle_01_r",
+        "parent": "hand_r",
+        "loc": [
+          -3.725290298461914e-08,
+          4.470348358154297e-08,
+          -2.9802322387695312e-08
+        ],
+        "scale": [
+          1.0,
+          0.9999999403953552,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "middle_02_r",
+        "parent": "middle_01_r",
+        "loc": [
+          2.1979212760925293e-07,
+          7.450580596923828e-08,
+          -1.043081283569336e-07
+        ],
+        "scale": [
+          1.0,
+          1.0000001192092896,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "middle_03_r",
+        "parent": "middle_02_r",
+        "loc": [
+          -2.086162567138672e-07,
+          -2.980232238769531e-07,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          0.9999998807907104,
+          0.9999998211860657
+        ]
+      },
+      {
+        "name": "middle_04_leaf_r",
+        "parent": "middle_03_r",
+        "loc": [
+          -9.313225746154785e-08,
+          0.0,
+          -1.043081283569336e-07
+        ],
+        "scale": [
+          1.0,
+          1.0000001192092896,
+          1.0
+        ]
+      },
+      {
+        "name": "pinky_01_r",
+        "parent": "hand_r",
+        "loc": [
+          1.4901161193847656e-07,
+          -5.960464477539063e-08,
+          -1.1175870895385742e-07
+        ],
+        "scale": [
+          0.9999999403953552,
+          0.9999999403953552,
+          0.9999998807907104
+        ]
+      },
+      {
+        "name": "pinky_02_r",
+        "parent": "pinky_01_r",
+        "loc": [
+          -1.601874828338623e-07,
+          5.960464477539063e-08,
+          2.9802322387695312e-08
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999998807907104,
+          0.9999998807907104
+        ]
+      },
+      {
+        "name": "pinky_03_r",
+        "parent": "pinky_02_r",
+        "loc": [
+          3.166496753692627e-08,
+          4.470348358154297e-08,
+          8.940696716308594e-08
+        ],
+        "scale": [
+          1.0,
+          0.9999998807907104,
+          1.0
+        ]
+      },
+      {
+        "name": "pinky_04_leaf_r",
+        "parent": "pinky_03_r",
+        "loc": [
+          1.5087425708770752e-07,
+          1.4901161193847656e-08,
+          5.960464477539063e-08
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "ring_01_r",
+        "parent": "hand_r",
+        "loc": [
+          -7.450580596923828e-08,
+          -2.9802322387695312e-08,
+          -3.725290298461914e-08
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "ring_02_r",
+        "parent": "ring_01_r",
+        "loc": [
+          -4.6193599700927734e-07,
+          -1.4901161193847656e-08,
+          -3.129243850708008e-07
+        ],
+        "scale": [
+          1.0000001192092896,
+          0.9999999403953552,
+          0.9999998807907104
+        ]
+      },
+      {
+        "name": "ring_03_r",
+        "parent": "ring_02_r",
+        "loc": [
+          1.825392246246338e-07,
+          2.384185791015625e-07,
+          -1.341104507446289e-07
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "ring_04_leaf_r",
+        "parent": "ring_03_r",
+        "loc": [
+          2.3469328880310059e-07,
+          -7.450580596923828e-08,
+          -1.341104507446289e-07
+        ],
+        "scale": [
+          0.9999999403953552,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "thumb_01_r",
+        "parent": "hand_r",
+        "loc": [
+          7.450580596923828e-08,
+          5.960464477539063e-08,
+          -1.1175870895385742e-07
+        ],
+        "scale": [
+          1.0000001192092896,
+          1.0000001192092896,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "thumb_02_r",
+        "parent": "thumb_01_r",
+        "loc": [
+          4.470348358154297e-08,
+          1.1175870895385742e-07,
+          -7.450580596923828e-09
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "thumb_03_r",
+        "parent": "thumb_02_r",
+        "loc": [
+          -1.043081283569336e-07,
+          -2.2351741790771484e-07,
+          2.905726432800293e-07
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999999403953552,
+          1.0
+        ]
+      },
+      {
+        "name": "thumb_04_leaf_r",
+        "parent": "thumb_03_r",
+        "loc": [
+          1.1920928955078125e-07,
+          7.450580596923828e-09,
+          -6.51925802230835e-08
+        ],
+        "scale": [
+          1.0000001192092896,
+          0.9999999403953552,
+          1.0
+        ]
+      },
+      {
+        "name": "thigh_l",
+        "parent": "pelvis",
+        "loc": [
+          1.5017803889350034e-08,
+          -2.558954292908311e-08,
+          -4.5531301395840273e-08
+        ],
+        "scale": [
+          1.0,
+          0.9999998211860657,
+          0.9999998807907104
+        ]
+      },
+      {
+        "name": "calf_l",
+        "parent": "thigh_l",
+        "loc": [
+          2.9802322387695312e-08,
+          -5.960464477539063e-08,
+          3.725290298461914e-09
+        ],
+        "scale": [
+          0.9999998211860657,
+          1.0000001192092896,
+          0.9999997615814209
+        ]
+      },
+      {
+        "name": "foot_l",
+        "parent": "calf_l",
+        "loc": [
+          -5.21540641784668e-08,
+          1.4901161193847656e-08,
+          -6.705522537231445e-08
+        ],
+        "scale": [
+          1.0000001192092896,
+          0.9999997615814209,
+          1.0
+        ]
+      },
+      {
+        "name": "ball_l",
+        "parent": "foot_l",
+        "loc": [
+          7.450580596923828e-09,
+          -1.4528632164001465e-07,
+          -1.1548399925231934e-07
+        ],
+        "scale": [
+          1.0,
+          0.9999999403953552,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "ball_leaf_l",
+        "parent": "ball_l",
+        "loc": [
+          -3.725290298461914e-08,
+          1.8998980522155762e-07,
+          3.3527612686157227e-08
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          0.9999999403953552
+        ]
+      },
+      {
+        "name": "thigh_r",
+        "parent": "pelvis",
+        "loc": [
+          -2.3569327822769992e-08,
+          2.0240258891135454e-07,
+          2.537264265356498e-08
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "calf_r",
+        "parent": "thigh_r",
+        "loc": [
+          5.960464477539063e-08,
+          2.384185791015625e-07,
+          1.6391277313232422e-07
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999999403953552,
+          0.9999996423721313
+        ]
+      },
+      {
+        "name": "foot_r",
+        "parent": "calf_r",
+        "loc": [
+          8.195638656616211e-08,
+          9.685754776000977e-08,
+          -8.381903171539307e-08
+        ],
+        "scale": [
+          0.9999998807907104,
+          0.9999998807907104,
+          0.9999998211860657
+        ]
+      },
+      {
+        "name": "ball_r",
+        "parent": "foot_r",
+        "loc": [
+          3.725290298461914e-08,
+          2.2351741790771484e-08,
+          7.82310962677002e-08
+        ],
+        "scale": [
+          1.0000001192092896,
+          1.0000001192092896,
+          1.0000001192092896
+        ]
+      },
+      {
+        "name": "ball_leaf_r",
+        "parent": "ball_r",
+        "loc": [
+          6.705522537231445e-08,
+          0.0,
+          1.6763806343078613e-07
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          0.9999998807907104
+        ]
+      }
+    ]
+  },
+  "lance_equipped": {
+    "frames": [
+      466,
+      541
+    ],
+    "fps": 75,
+    "objects": [
+      {
+        "name": "Shared_Humanoid_CC0_Rig",
+        "type": "ARMATURE",
+        "visible": true,
+        "parent": "Shared_Humanoid_Height",
+        "action": "Border_Rider_Shoulder_Draw_R127_REVIEW",
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Male_Peasant_Arms",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ],
+          [
+            "Warrior_Hands_Only",
+            "MASK"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Body",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Feet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Male_Peasant_Legs",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Shared_Humanoid_Rectangular_Buckle",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Follow shared rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Eyebrows",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Eyes",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "CC0_Head_Only",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Ground",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shared_Humanoid_Height",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Padded_Sleeve_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY"
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Padded_Sleeve_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ],
+          [
+            "Thin quilt thickness",
+            "SOLIDIFY"
+          ],
+          [
+            "Smooth sleeve",
+            "SUBSURF"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Quilted_Cuirass",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Mail_Gorget",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared 65 bone skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Mail_Front_Slit_Liner",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Shared humanoid skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Byzantine_Right_Hand_Spear",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Left_Forearm_Shield",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Byzantine_Fitted_Helmet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Leather_Forearm_Band",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Band_lower_Rivet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Shield_Band_upper_Rivet",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Byzantine_Left_Forearm_Shield",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Horse_Turntable",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "AnimalArmature",
+        "type": "ARMATURE",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Kenchoo_Sphere",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Kenchoo_Sphere.001",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Horse_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "CC0_Gait_Rig",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Review_Turntable",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": null,
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Bow",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Felt_Cap",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Quiver",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Bow_Case",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Tack",
+        "type": "MESH",
+        "visible": false,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Spear",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Spear_Strap",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Reins",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Outfit",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Armature",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Bow_String",
+        "type": "MESH",
+        "visible": false,
+        "parent": "BR_Bow",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Outfit_Draped",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Chi_Rho_Shield_Arm",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Chi_Rho_Shield_Saddle",
+        "type": "MESH",
+        "visible": false,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_Death_Arrow",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Upper",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Skirt_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Skirt_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Leg_L",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Leg_R",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R30_Fitted_Harness",
+        "type": "MESH",
+        "visible": false,
+        "parent": "AnimalArmature",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Harness_follows_horse",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R30_Reins",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R31_Rear_Saddle_Connections",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Review_Turntable",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Warrior_Part_Upper_R44_Live",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Part_Skirt_L_R44_Live",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Part_Skirt_R_R44_Live",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Part_Leg_L_R44_Live",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "Warrior_Part_Leg_R_R44_Live",
+        "type": "MESH",
+        "visible": false,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": [
+          [
+            "Native R44 outfit skin",
+            "ARMATURE"
+          ]
+        ]
+      },
+      {
+        "name": "BR_Sentinel_Shield_chi_rho",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003",
+        "type": "MESH",
+        "visible": false,
+        "parent": "BR_Sentinel_Shield_chi_rho",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "type": "MESH",
+        "visible": false,
+        "parent": "BR_Sentinel_Shield_chi_rho",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "type": "MESH",
+        "visible": false,
+        "parent": "BR_Sentinel_Shield_chi_rho",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Mantle_Native",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 fresh native gravity cloth",
+            "CLOTH"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Chest_Clasp",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Neckline_Closure",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Native_Clock",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Native_ClockAction",
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Male_Peasant_Arms",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Male_Peasant_ArmsAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Shared_Humanoid_Rectangular_BuckleAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOFAction",
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Kenchoo_SphereAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere.001",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Kenchoo_Sphere.001Action",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_Bow",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": "BR_R89_Display_BR_BowAction.001",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_Quiver",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_QuiverAction",
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_BR_Tack",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_TackAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_Spear",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_SpearAction",
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Bow_String",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Bow_StringAction.001",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Fitted_Harness",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_R30_Fitted_HarnessAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Reins",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_R30_ReinsAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_BR_R31_Rear_Saddle_ConnectionsAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Upper",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_UpperAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_Skirt_L_R44_LiveAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_R_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_Skirt_R_R44_LiveAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_L_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_Leg_L_R44_LiveAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_R_R44_Live",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Warrior_Part_Leg_R_R44_LiveAction",
+        "shape_keys": 75,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009A",
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_torso",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_left_shoulder",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_right_shoulder",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_hood_neck",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_hood_head",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_UpperArm_l",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Closed_UpperArm_r",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 75,
+        "modifiers": [
+          [
+            "R89 actual enabled cloth collision",
+            "COLLISION"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Native_Cloth_Display",
+        "type": "MESH",
+        "visible": false,
+        "parent": null,
+        "action": null,
+        "shape_keys": 541,
+        "modifiers": [
+          [
+            "Native cloth surface subdivision",
+            "SUBSURF"
+          ],
+          [
+            "Woven cloth thickness",
+            "SOLIDIFY"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R89_Loop_Fitted_Cloth",
+        "type": "MESH",
+        "visible": true,
+        "parent": null,
+        "action": null,
+        "shape_keys": 76,
+        "modifiers": [
+          [
+            "Native cloth surface subdivision",
+            "SUBSURF"
+          ],
+          [
+            "Woven cloth thickness",
+            "SOLIDIFY"
+          ]
+        ]
+      },
+      {
+        "name": "BR_R122_Curved_Leather_Bow_Case",
+        "type": "MESH",
+        "visible": true,
+        "parent": "BR_R122_Horse_Saddle_Bow_Mount",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R122_Cased_Cavalry_Bow",
+        "type": "MESH",
+        "visible": true,
+        "parent": "BR_R122_Horse_Saddle_Bow_Mount",
+        "action": null,
+        "shape_keys": 0,
+        "modifiers": []
+      },
+      {
+        "name": "BR_R122_Horse_Saddle_Bow_Mount",
+        "type": "EMPTY",
+        "visible": true,
+        "parent": null,
+        "action": "BR_R122_Horse_Saddle_Bow_MountAction",
+        "shape_keys": 0,
+        "modifiers": []
+      }
+    ]
+  }
+}

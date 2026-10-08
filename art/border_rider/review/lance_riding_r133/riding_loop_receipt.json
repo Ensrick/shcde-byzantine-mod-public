@@ -1,0 +1,569 @@
+{
+  "mode": "riding_shot",
+  "candidate": "art/border_rider/review/lance_riding_r133/_work/segmented/riding_loop_fit.blend",
+  "candidate_sha256": "6a5c04859b48dfc791eccf92114def717e995c9dd8501f46d84504d0e142618e",
+  "cloth_source": {
+    "path": "art/border_rider/review/mantle_neck_r60/_work/Border_Rider_Chest_Clasp_Mantle_R58_NECK_FIT_DRAFT.blend",
+    "sha256": "8576d3586eaebc2dd00b67d432c038101f2d42ab5cf4d44136dcf5e64d5489c9",
+    "pattern": "R60 settled native sample; tight neckline, waist hem, original woven team material",
+    "vertices": 735
+  },
+  "fps": 30,
+  "checks": [
+    {
+      "time_s": 0.0,
+      "source_frame": 1.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.03333333333333333,
+      "source_frame": 2.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.06666666666666667,
+      "source_frame": 3.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.1,
+      "source_frame": 4.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.13333333333333333,
+      "source_frame": 5.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.16666666666666666,
+      "source_frame": 6.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.2,
+      "source_frame": 7.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.23333333333333334,
+      "source_frame": 8.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.26666666666666666,
+      "source_frame": 9.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.3,
+      "source_frame": 10.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.3333333333333333,
+      "source_frame": 11.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.36666666666666664,
+      "source_frame": 12.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.4,
+      "source_frame": 13.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.43333333333333335,
+      "source_frame": 14.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.4666666666666667,
+      "source_frame": 15.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.5,
+      "source_frame": 16.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.5333333333333333,
+      "source_frame": 17.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.5666666666666667,
+      "source_frame": 18.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.6,
+      "source_frame": 19.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.6333333333333333,
+      "source_frame": 20.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.6666666666666666,
+      "source_frame": 21.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.7,
+      "source_frame": 22.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.7333333333333333,
+      "source_frame": 23.0,
+      "failures": []
+    },
+    {
+      "time_s": 0.7666666666666667,
+      "source_frame": 24.0,
+      "failures": []
+    }
+  ],
+  "colliders": [
+    {
+      "name": "BR_R89_Closed_torso",
+      "kind": "torso",
+      "vertices": 110
+    },
+    {
+      "name": "BR_R89_Closed_left_shoulder",
+      "kind": "left_shoulder",
+      "vertices": 110
+    },
+    {
+      "name": "BR_R89_Closed_right_shoulder",
+      "kind": "right_shoulder",
+      "vertices": 121
+    },
+    {
+      "name": "BR_R89_Closed_hood_neck",
+      "kind": "hood_neck",
+      "vertices": 97
+    },
+    {
+      "name": "BR_R89_Closed_hood_head",
+      "kind": "hood_head",
+      "vertices": 238
+    },
+    {
+      "name": "BR_R89_Closed_UpperArm_l",
+      "kind": "actual upper arm",
+      "vertices": 65
+    },
+    {
+      "name": "BR_R89_Closed_UpperArm_r",
+      "kind": "actual upper arm",
+      "vertices": 45
+    },
+    {
+      "name": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+      "kind": "exact animated equipment/horse surface",
+      "vertices": 7422
+    },
+    {
+      "name": "BR_R89_Display_BR_Quiver",
+      "kind": "exact animated equipment/horse surface",
+      "vertices": 2354
+    },
+    {
+      "name": "BR_R89_Display_BR_Spear",
+      "kind": "exact animated equipment/horse surface",
+      "vertices": 56
+    },
+    {
+      "name": "BR_R89_Display_R133_VikingShieldHandle",
+      "kind": "exact animated equipment/horse surface",
+      "vertices": 77
+    },
+    {
+      "name": "BR_R89_Display_R133_VikingShieldWood",
+      "kind": "exact animated equipment/horse surface",
+      "vertices": 211
+    },
+    {
+      "name": "BR_R89_Display_R133_VikingShielRIm",
+      "kind": "exact animated equipment/horse surface",
+      "vertices": 195
+    }
+  ],
+  "native_capture_samples": 24,
+  "cycle_samples": 24,
+  "baked_source": {
+    "path": "art/border_rider/review/lance_riding_r133/_work/Border_Rider_Lance_Ready_Gallop_R133C_Native.blend",
+    "sha256": "bf33767fdf6de1b72f5277411f4c6c6e57642ad094f0dfb9d137e08ffe325552",
+    "rig_action": "Border_Rider_Lance_Ready_Gallop_R133_REVIEW",
+    "frame_start": 1,
+    "frame_end": 25,
+    "fps": 30.0,
+    "duration_s": 0.8,
+    "repeats": 1
+  },
+  "loop_closure_chest_max_abs": 0.0,
+  "one_shot": false,
+  "cape_reference": "art/border_rider/review/cape_baked_r112/cape_reference.json",
+  "armour_alias": {
+    "Warrior_Part_Upper_R44_Live": "BR_R89_Display_Warrior_Part_Upper"
+  },
+  "original_rider_motion_unchanged": true,
+  "protected_materials_preserved": true,
+  "capture_only": true,
+  "native_cache_baked": true,
+  "installed": false,
+  "note": "Baked action sampled at 30 fps; no pose edited. Equipment colliders planned, not enabled.",
+  "native_samples": "art/border_rider/review/lance_riding_r133/_work/segmented/riding_loop_fit.npz",
+  "native_samples_sha256": "53df7c7b8a8bdbcde928f7255121487f5a0b481202165eebe427b2cf29072b9c",
+  "start": 163,
+  "end": 187,
+  "input_fit": {
+    "penetrating_vertices": 0,
+    "maximum_pattern_fit_m": 0.0,
+    "maximum_neckline_fit_m": 0.0,
+    "inside_test": "all outward convex half-spaces; fit along radial rays to outermost union surface",
+    "input": "R60 native cut with widened front opening below the sewn neckline; unfurled back hem",
+    "limit_m": 0.09
+  },
+  "contacts": [
+    {
+      "index": 0,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 1,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 2,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 3,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 4,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 5,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 6,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 7,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 8,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 9,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 10,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 11,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 12,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 13,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 14,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 15,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 16,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 17,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 18,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 19,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 20,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 21,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 22,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 23,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    },
+    {
+      "index": 24,
+      "triangle_pairs": {
+        "armor": 0,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      }
+    }
+  ],
+  "max_contacts": {
+    "armor": 0,
+    "arms": 0,
+    "horse": 0,
+    "spear": 0,
+    "quiver": 0,
+    "shield": 0
+  },
+  "cloth_loop_seam_m": 0,
+  "frozen_rider_source_sha256": "d8b075ea529a2c0fba47d818961084cd6bc2d9e3c5bd93a5730fc20484691ca5",
+  "frames": {},
+  "preflight_only": false,
+  "carry_spear_offset_donor_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "carry_offset_scope": "Back carry only in these bow shots; no active hand/melee mount changed",
+  "teardrop_fitting": null,
+  "solver": {
+    "quality": 10,
+    "collision_quality": 6,
+    "collision_margin_m": 0.007,
+    "self_collision": true
+  },
+  "native_frame_count": 25,
+  "settling_frames": 90,
+  "motion_cycles": 6,
+  "solver_damping": {
+    "air": 10,
+    "tension": 15,
+    "compression": 15,
+    "shear": 15,
+    "bending": 8,
+    "bending_stiffness": 0.12
+  },
+  "refit_recipe_sha256": "cfe4f92102059aa895c921b9c79f680d675c952cff3c049432f34dc82ad73c5b",
+  "author_review": "pending",
+  "one_shot_hold_frames": 0,
+  "exact_native_samples": false,
+  "wind": 0,
+  "turbulence": 0,
+  "source_physics_receipt_sha256": "39d21d2195e4616a900a11d1920f89f630d3f6f030e5c6df7773bc6d2600e187",
+  "source_physics_candidate_sha256": "b0753c26ba28bd6f7654035e12b56ddd1919ca48c4164adcc256ebb21e6fa8e2",
+  "source_native_samples": "art/border_rider/review/lance_riding_r133/_work/segmented/riding_full_cycles6_native.npz",
+  "source_native_samples_sha256": "d31ac4e604108e02dc62f029c1ab10c5e908520bc6004be8781253602804aa51",
+  "loop_cycle": 3,
+  "native_physics_source_preserved": true,
+  "loop_fitted_in_3d": true,
+  "loop_method": "smoothstep between adjacent same-phase simulated cycles; not sprite interpolation or collision inflation",
+  "maximum_loop_fit_m": 0.026777511462569237,
+  "pin_error_m": 0.0,
+  "loop_native_mesh": "BR_R89_Loop_Fitted_Cloth",
+  "loop_keys": 25,
+  "residual_armor_clearance_pending": false
+}

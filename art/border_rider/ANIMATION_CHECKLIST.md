@@ -284,3 +284,19 @@ explicit source indices and original weights. Existing approvals stay intact.
 Late recovery still has a 28.93-degree arm step; fresh cape physics, sling/release
 and equipped clearance remain open. No smoothness, game readiness or author
 approval claimed. No export/install. U-BOR-01 remains open.
+
+
+## R133 spear-and-shield riding review (2026-10-08)
+
+PROPOSED complete source gallop with approved R130 level lance-ready grip,
+round shield on the forearm and bow cased at the saddle. Fresh cape, all
+curve-based case details, reopened preservation/attachment checks and full-horse
+production-material media: [R133 review](review/lance_riding_r133/README.md).
+
+Latest author instruction supersedes earlier R130-R132 changeover gates:
+weapon states switch instantly; no draw/stow/catch animation is required.
+The approved R130/R131 states remain protected; R132 is retained history.
+[Current remaining tasks](review/lance_riding_r133/TODO.md) distinguish source
+approvals from final export, installation and gameplay acceptance.
+R133 author verdict, slower playback and all other delivery gates remain open.
+No sprite export or installation has been performed.
