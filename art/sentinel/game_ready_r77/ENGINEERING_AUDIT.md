@@ -76,21 +76,29 @@ to walking/melee/death, seven shields/eight colors, both faster axe swings and
 save/load/ordinary carrier isolation. Keep whole-unit and issue acceptance OPEN.
 
 Dependency review during export: another chat installed the complete official
-SE2.14 bundle. The initial R77/.56 rebuild failed on removed generated fields;
+SE 2.14 bundle. The initial R77/.56 rebuild failed on removed generated fields;
 that candidate/log remain preserved and uninstalled. Read-only metadata finds
-only the owner field and former0x29c word changed among all GameUnit references.
-The nine existing complete owner reads now use the equivalent UInt16 at0x92;
-three low-word reads use UInt16 at0x29c. Four callers retaining old byte semantics
+only the owner field and former 0x29c word changed among all GameUnit references.
+The nine existing complete owner reads now use the equivalent UInt16 at 0x92;
+three low-word reads use UInt16 at 0x29c. Four callers retaining old byte semantics
 explicitly cast the owner to byte. One existing bounded Fire diagnostic prints
 the complete owner word with its updated type. No native writes/detours change.
 Compiled comparison checks exact recognized sequences, branch destinations,
 locals, exception regions and all remaining fields/methods; it does not simply
-exclude these methods. Exhaustive16-bit values check the equivalent reads.
+exclude these methods. Exhaustive 16-bit values check the equivalent reads.
 This compatibility audit is a Sol self-audit; it does not correct or certify
 the separately failed Fire Siphoner startup/coexistence behavior.
 
 Build and installer requery official stable SE currency and pin its hash, all
-non-config official bundle files, supported BepInEx5.4.23.4 and every compile
-reference. The official SE2.14 README explicitly targets BepInEx5.4.23.4;
-upstream5.4.23.5 was reviewed separately. Runtime activation of the new dependency
+non-config official bundle files, supported BepInEx 5.4.23.4 and every compile
+reference. The official SE 2.14 README explicitly targets BepInEx 5.4.23.4;
+upstream 5.4.23.5 was reviewed separately. Runtime activation of the new dependency
 stack remains pending the author's launch. A changed input invalidates staging.
+
+The final 0.1.57 candidate uses committed source 13c8b865 over the exact installed
+0.1.56 source snapshot. Its compiled checks pass 130,536 selector calls and verify
+833 preserved methods: 818 exact methods, 12 narrowly equivalent SDK compatibility
+methods, and three original lifecycle methods with the managed epoch call appended.
+This supersedes the earlier candidate counts above. Builds and production checks
+use warnings as errors. See compiled_check_receipt.json for the hashed assembly
+and explicit boundary: these checks do not execute Unity or native hooks.
