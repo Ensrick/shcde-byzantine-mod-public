@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-07: show approved backswing and shove finish from multiple angles; correct real blade entry into soil. R29 proposes a buried static destination; connected thrust still pending.",
-  "dig_motion_status": "R29 proposed static buried finish: native tip8cm below soil and contact-to-burial shaft segment11.31cm. Four matched camera pairs reviewed; author pose verdict and connected thrust/full dig/fill remain pending. B4 unchanged.",
+  "latest_request": "2026-10-07: Ok, give it a shot. Trial connecting the displayed backswing and R29 buried finish; no full-loop or bank approval.",
+  "dig_motion_status": "R30 B proposed single stroke: exact p14 start and R29 finish,145 native/half checks pass. Three native camera sequences rendered and inspected. Original grips/arm bounds/fingers/source assets/feet/shield retained; left hand slides axially. Author motion verdict pending; lift/toss/recovery/full dig/fill open; B4 unchanged.",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,37 +23,36 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/review/dig_end_pose_r29/saved_pose_checks.json",
-    "sha256": "f2e51cf08605b65b135174192770c327704846bddda92943d6041d385d2047f8",
-    "bytes": 22146
+    "path": "art/hoplite/review/dig_thrust_r30/saved_motion_checks.json",
+    "sha256": "97c9bd66fe2e596f92bb99c1b123062b936d98f8bd57767df05c55332f3a96c4",
+    "bytes": 1238701
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/review/dig_end_pose_r29/FAILURE_REVIEW.md",
+  "current_review_notes": "art/hoplite/actions/dig_thrust_r30/FAILURE_REVIEW.md",
   "manifest": {
-    "path": "art/hoplite/review/dig_end_pose_r29/manifest.json",
-    "sha256": "4cffe661c023c6ee3a132c6584da5b1dcab7a09e1808deb6bae1dc669cdb333a",
-    "bytes": 13781
+    "path": "art/hoplite/review/dig_thrust_r30/manifest.json",
+    "sha256": "1a98354cae420eb892d81f6982e3175a56dd4dc5c7f9ba483ffbe70a2653d460",
+    "bytes": 33894
   },
   "current_dig_candidate": null,
   "current_shared_dig_candidate": null,
   "preview": {
-    "path": "art/hoplite/review/dig_end_pose_r29/backswing_and_shove_side_oblique.png",
-    "sha256": "b699f788ff96c07cef9ddf4e7e48e87296889e55ba446ffa42c0302a35bd58b9",
-    "bytes": 482791
+    "path": "art/hoplite/review/dig_thrust_r30/connected_thrust_three_angles.gif",
+    "sha256": "49fccc9f5af765538be92cc66dfac55cf4839c1a79c0e476ca87279cca8613f0",
+    "bytes": 5044030
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Author review of both static stances; preserve exact p14 backswing/grips. Connected approach and shaft-directed soil entry, then pry/lift/recovery/fill remain open. No destination approval inferred from checks or elapsed time.",
+  "next_work": "Author review of the one connecting shove trial. Preserve exact p14 source and R29 finish plus protected hand matrices. Develop pry/lift/toss/recovery/fill only after this chunk is settled; no complete bank/export/install approval inferred.",
   "limitations": [
-    "Only the currently saved pose is inspected. No time samples, interpolation, timing, loop or connected-motion quality claim.",
-    "Meshes/rest/topology/UVs/weights/shape keys are fingerprinted; materials, shaders, visibility and modifiers are not.",
-    "Original R23 distal arm selection excludes proximal65% upper-arm surfaces and intended shoulder/tunic joins.",
-    "BVH overlap candidates receive evaluated triangle edge narrow phase; complete nesting and penetration depth are not measured.",
-    "Source skin identities are compared separately from sleeves. Adjacency and bone weights do not establish rendered visibility.",
-    "Body-contribution counterfactual retains current arm/girdle local bases and resets only root/pelvis/spine bases; decomposition is pose-specific, not a dynamics result.",
-    "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim.",
-    "Leg checks cover guarded knee flexion, source forward-plane sign/native hinge, lengths and planted feet; no hip/ankle cone certificate.",
-    "Burial looks clearest in right view; other projections can read as surface contact despite measured occlusion."
+    "Allnative and halfway samples are finite coverage; no unobserved intersample or continuous-time guarantee.",
+    "R23 distal selector excludes proximal65percent upperarm and intended shoulder/tunic joins; skin crossing identities are exact native vertices.",
+    "BVH candidates receive actual evaluated triangle narrowphase. Complete nesting, penetration depth and mesh visibility are not tested.",
+    "Inherited left-cuirass skin identities are accepted only fromp14. Left sleeve contacts and added sleeve identities are reported; intended garment overlap is not universal cloth-clearance certification.",
+    "Other three equipment pairs requirezero actual skin/sleeve crossings. Coplanar/touch observations are reported separately.",
+    "Original foot/forward-knee/limb-length gates are checked; there are no newly invented hip/ankle/longitudinal-twist caps.",
+    "Fingerprint covers underlying mesh/rest/topology/UVs/weights/shape keys, not materials/shaders/modifiers/visibility.",
+    "Velocity/acceleration diagnostics and declared step targets do not establish natural movement; actual rendered author review remains required."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -72,13 +71,14 @@
   "quarantine_retained": true,
   "author_feedback": {
     "date": "2026-10-07",
-    "on": "R28 surface-only shovel finish",
-    "quote": "Let me see both stances the back swing the shove finish here. It seems like the shovel handle is getting moved around without actually doing any digging. It never enters the ground. It should follow a thrusting path into the ground. If that's not right fix it. If the static poses are right, show me from multiple angles",
-    "active_chunk": "R29 static backswing and buried shove finish",
-    "scope": "Two static poses, immutable approved backswing and proposed buried finish. No interpolation, motion approval, recovery, approved bank, export or installation. U-HOP-02 open; B4 unchanged."
+    "on": "R29 displayed static backswing/finish",
+    "quote": "Ok, give it a shot",
+    "active_chunk": "R30 connecting approach and buried shove trial",
+    "scope": "Single p14 backswing-to-R29 shove trial, with approach and shaft-directed soil entry. No lift, toss, recovery, full dig/fill bank, export, installation or author approval. U-HOP-02 open; B4 unchanged.",
+    "approval_interpretation": "Trial authorization only; no static or complete motion approval."
   },
   "current_grip_study": {
-    "superseded_by": "approved_primed_pose (R20 p14) remains the immutable, author-approved source. R28 fits only a static near-lockout end-of-shove destination; preserve the complete right source grasp, source fingers and palm orientations, with only the prior conditionally authorized axial left slide available.",
+    "superseded_by": "Approved p14 remains the immutable author-approved backswing. R30 B proposes only its connection to the displayed R29 buried finish. Full RH source grasp is fixed; conditionally authorized LH axial slide retains source palm/radial/fingers. Shared dig bank and complete dig/fill remain pending.",
     "r17_notes": "art/hoplite/actions/dig_r17/README.md"
   },
   "previous_grip_study": {
@@ -187,7 +187,52 @@
     "author_approved": false,
     "scope": "Model repair (master + installed patterns + dig branch); installed sprites unchanged until an approved export"
   },
-  "current_motion": null,
+  "current_motion": {
+    "state": "PROPOSED_SINGLE_STROKE_AUTHOR_PENDING",
+    "revision": "R30 B",
+    "scene": {
+      "path": "art/hoplite/actions/dig_thrust_r30/out/hoplite_thrust_r30_b.blend",
+      "sha256": "28935bec30b1607f41f6123978d8cdb57bbf8d2330c83871958c90456cddc578",
+      "bytes": 18723534
+    },
+    "action": "Hoplite_R30_Connecting_Thrust",
+    "recipe": {
+      "path": "art/hoplite/actions/dig_thrust_r30/case.json",
+      "sha256": "bcf8942284b918fb046abd923e0c9ad0fc282e6541fe91975a85f3198b74706e",
+      "bytes": 2207
+    },
+    "verification": {
+      "path": "art/hoplite/review/dig_thrust_r30/saved_motion_checks.json",
+      "sha256": "97c9bd66fe2e596f92bb99c1b123062b936d98f8bd57767df05c55332f3a96c4",
+      "bytes": 1238701
+    },
+    "independent_pixel_review": {
+      "path": "art/hoplite/review/dig_thrust_r30/motion_pixel_review.md",
+      "sha256": "5c33a68157963f67f565c1c0b8e16f91d8986608c1b620586413ca2b378037fb",
+      "bytes": 5659
+    },
+    "manifest": {
+      "path": "art/hoplite/review/dig_thrust_r30/manifest.json",
+      "sha256": "1a98354cae420eb892d81f6982e3175a56dd4dc5c7f9ba483ffbe70a2653d460",
+      "bytes": 33894
+    },
+    "preview": {
+      "path": "art/hoplite/review/dig_thrust_r30/connected_thrust_three_angles.gif",
+      "sha256": "49fccc9f5af765538be92cc66dfac55cf4839c1a79c0e476ca87279cca8613f0",
+      "bytes": 5044030
+    },
+    "fps": 60,
+    "duration_s": 1.2,
+    "frame_range": [
+      1,
+      73
+    ],
+    "contact_time_s": 0.9,
+    "scope": "Single p14 backswing-to-R29 shove trial, with approach and shaft-directed soil entry. No lift, toss, recovery, full dig/fill bank, export, installation or author approval. U-HOP-02 open; B4 unchanged.",
+    "author_approved": false,
+    "installed": false,
+    "notes": "art/hoplite/actions/dig_thrust_r30/README.md"
+  },
   "previous_motion": {
     "scene": {
       "path": "art/hoplite/actions/dig_r18/out/hoplite_dig_r18.blend",
@@ -2019,5 +2064,12 @@
     "source_commit": "e5b6a07aa9ae7c2d223ab2d2abb0f0825cc19fd5",
     "author_report": "Let me see both stances the back swing the shove finish here. It seems like the shovel handle is getting moved around without actually doing any digging. It never enters the ground. It should follow a thrusting path into the ground. If that's not right fix it. If the static poses are right, show me from multiple angles",
     "reason": "Native tip at soil surface; insufficient actual burial. Preserve valid protected contacts/elbow measurements as historical evidence, not full dig acceptance."
+  },
+  "previous_static_feedback_r29": {
+    "date": "2026-10-07",
+    "on": "R28 surface-only shovel finish",
+    "quote": "Let me see both stances the back swing the shove finish here. It seems like the shovel handle is getting moved around without actually doing any digging. It never enters the ground. It should follow a thrusting path into the ground. If that's not right fix it. If the static poses are right, show me from multiple angles",
+    "active_chunk": "R29 static backswing and buried shove finish",
+    "scope": "Two static poses, immutable approved backswing and proposed buried finish. No interpolation, motion approval, recovery, approved bank, export or installation. U-HOP-02 open; B4 unchanged."
   }
 }

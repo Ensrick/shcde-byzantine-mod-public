@@ -153,3 +153,5 @@ not certified. Four scoped mesh pairs are clear; C contact-to-burial is axial,
 but the overall backswing chord and animation are unproven. Review eight CPU images
 and pinned native/pixel receipts; keep author verdict pending, U-HOP-02 open and
 B4 unchanged. No interpolation, recovery, approved bank, export or installation.
+
+2026-10-07, R30 connecting shove trial: read actions/DIG_CURRENT.json and actions/dig_thrust_r30/README.md first. User "Ok, give it a shot" authorizes one p14-to-R29 approach/shove trial only. B native/half145 checks pass and three camera sequences reviewed; author motion verdict pending. Exact p14 source/grips/fingers protected, LH axial slide only; original caps retained. Left garment joins explicitly scoped. Lift/toss/recovery/full dig/fill and shared bank remain open, B4 unchanged; no sprite export/install. Packet: review/dig_thrust_r30/manifest.json.

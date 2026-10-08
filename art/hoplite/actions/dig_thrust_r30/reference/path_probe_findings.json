@@ -1,0 +1,66 @@
+{
+  "scope": "Bounded native source-to-contact-to-burial diagnostic only. No animation, interpolated-frame, pixel-quality or author approval claim.",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "buried_endpoint": "art/hoplite/actions/dig_end_pose_r29/out/hoplite_end_pose_r29.blend",
+  "buried_endpoint_sha256": "837db2acd124a0f1cb2ab0648ef0174a403ead97f3e91f1cd173271c7c8a2611",
+  "source_constructor_rotation_error_deg": {"left_lowerarm": 0.0000312999, "right_lowerarm": 0.000561421},
+  "source_constructor_finding": "Native solver reconstruction matches the frozen p14 pose within numerical noise. No residual forearm-twist correction was required in this sparse test.",
+  "first_shared_failure": {
+    "normalized_approach_time": 0.1875,
+    "smooth_progress": 0.09228515625,
+    "gate": "New left skin/cuirass triangles24/25; native joint/reach/point/contact checks passed",
+    "receipt": "path_shared_fail.json"
+  },
+  "early_left_protraction": {"result": "Same first failure", "receipt": "path_early_clav_fail.json"},
+  "working_sparse_recipe": {
+    "receipt": "path_soft_dep_sparse_pass.json",
+    "approach_samples": 17,
+    "burial_samples": 4,
+    "elapsed_seconds": 17.687,
+    "shared_progress": "w=u*u*(3-2*u)",
+    "tool_body_and_left_slide": "Interpolate native source params to exact R28 C contact with shared w; slide_l=.3460828417641214*w",
+    "left_clavicle_protraction_deg": "30*w",
+    "left_clavicle_depression_deg": "max(0,25*w-2*sin(pi*w))",
+    "elbow_guides_world": "Source native elbows linearly interpolated to exact C native elbows with w",
+    "solver_guide_weight": 100,
+    "point_minimum_m": {"torso": 0.02, "shield": 0.05},
+    "point_preferred_m": {"torso": 0.035, "shield": 0.075},
+    "burial_segment": "Shared smoothstep upperbody/tool/elbow-guide translation from C to R29; left slide held constant. Actual C-to-burial translation is along the rigid shaft.",
+    "native_gates": "Original wrist/elbow bounds, complete RH grasp, LH orientation/radial contact/fingers frozen with axial slide only, native lengths. Right skin+sleeve/cuirass and both shield crossing counts zero. Left source skin seam set8/202/203 retained."
+  },
+  "endpoint_caveat": {
+    "left_C_elbow_guide_error_m": 0.0029321042,
+    "right_C_elbow_guide_error_m": 0.0013401539,
+    "left_sparse_final_supination_deg": 84.10880448,
+    "left_exact_C_supination_deg": 94.46365639,
+    "finding": "A near-straight left arm amplifies millimetre elbow-guide differences into hinge-plane rotation. Exact C endpoint restoration requires dense continuity and interpolation checks; sparse pass alone does not establish those."
+  },
+  "sparse_max_world_rotation_steps_deg": {
+    "left_upperarm": 2.86790038,
+    "left_lowerarm": 4.04045902,
+    "right_upperarm": 9.09365751,
+    "right_lowerarm": 7.77149340
+  },
+  "dense_failure_and_correction": {
+    "sparse_limitation": "Dense candidate A added left skin24/25 at frames10..19, missed by the17-sample path; forced contact restoration also added a9.7deg left hinge-plane step.",
+    "canonical_B": "Root uses4deg left depression relief and a native elbow-circle pole blend toward exact C after shared progress.75. Physical anatomy/contact gates remain unchanged.",
+    "independent_receipt": "../out/inspect_b_independent.json",
+    "candidate": "art/hoplite/actions/dig_thrust_r30/out/hoplite_thrust_r30_b.blend",
+    "candidate_sha256": "28935bec30b1607f41f6123978d8cdb57bbf8d2330c83871958c90456cddc578",
+    "native_samples": 73,
+    "half_samples": 72,
+    "independent_failure_count": 0,
+    "max_world_rotation_step_deg_per60fps_frame": 2.7164079194,
+    "max_anatomy_step_deg_per60fps_frame": 3.6314749779,
+    "max_half_contact_position_m": 0.0000953862,
+    "max_half_contact_rotation_deg": 0.0105665457,
+    "soil_entry_transverse_m": 0.00000027294,
+    "approval_scope": "Mechanical saved-scene validation only; pixel quality and author approval remain separate."
+  },
+  "alternate_dense_diagnostics": {
+    "location": "Ignored out/probe_path_dense_a4_ramp.json and out/probe_path_dense_a6_ramp.json",
+    "result": "Both55nativeapproach+4burial-sample tests passed inabout32s with4/6deg relief and guide_weight ramp100to1000. They were not baked/saved or half-frame inspected and are not the canonical B recipe."
+  },
+  "remaining_work_owned_by_root": "Pixel review and task completion. Dense canonical B mechanics passed; no fit search or additional testing remains assigned here."
+}

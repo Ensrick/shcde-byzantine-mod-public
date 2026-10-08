@@ -1,0 +1,47 @@
+{
+  "schema": "hoplite_connected_thrust_r30/1",
+  "status": "IN_DEVELOPMENT",
+  "scope": "Single connecting approach and buried shove from p14 to R29; no lift/toss/recovery, complete dig bank, sprite export or installation.",
+  "author_request": "Ok, give it a shot",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "endpoint": "art/hoplite/actions/dig_end_pose_r29/out/hoplite_end_pose_r29.blend",
+  "endpoint_sha256": "837db2acd124a0f1cb2ab0648ef0174a403ead97f3e91f1cd173271c7c8a2611",
+  "fps": 60,
+  "duration": 1.2,
+  "contact_time": 0.9,
+  "author_approved": false,
+  "installed": false,
+  "contact_policy": "Entire source RH contact fixed; LH shaft-axis translation only, source local orientation/radial offset and all fingers unchanged.",
+  "review_guards": {
+    "max_rotation_step_deg_per_60fps_frame": 8,
+    "max_joint_position_step_m_per_60fps_frame": 0.04,
+    "max_wrist_anatomy_step_deg_per_60fps_frame": 6
+  },
+  "guard_scope": "Predeclared continuity review targets, not new physical anatomy bounds; original arm/knee limits untouched.",
+  "knots": [
+    {
+      "slide_l": 0,
+      "t": 0
+    },
+    {
+      "slide_l": 0.3460828417641214,
+      "t": 0.9
+    },
+    {
+      "slide_l": 0.3460828417641214,
+      "t": 1.2
+    }
+  ],
+  "candidate": "art/hoplite/actions/dig_thrust_r30/out/hoplite_thrust_r30_a.blend",
+  "reference": {
+    "creator": "Kay Lousberg",
+    "asset": "KayKit Tools 1.1 Dig/Digging",
+    "license": "CC0",
+    "source": "art/reference_workflow/sources/kaykit_tools_1_1/Rig_Medium_Tools.glb",
+    "source_sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad",
+    "opened_image": "art/reference_workflow/dig_reference_kaykit/prop_fit_review/camera_b_contact_sheet.png",
+    "use": "Human-authored blade/handle/support relationship viewed; reference stylization does not certify Hoplite anatomy."
+  },
+  "installed_game_state": "B4 unchanged; no game launch or desktop control"
+}

@@ -1152,3 +1152,8 @@ Author rejected headbanging while favoring the faster speed. All three complete 
 ## Border Rider R130 approval (2026-10-07)
 
 Author accepted the shown complete low/medium/high one-second target-facing attacks: "Good! Next?" Exact scenes/videos are bound in art/border_rider/review/head_target_r130/approval.json. Next equipment gate is the empty horse-mounted bow case during bow-in-hand actions, then weapon changeover and final native/facing export coverage. Source approval is separate from game installation/acceptance.
+
+
+### Hoplite R30 connecting shove trial (2026-10-07)
+
+Author authorized trying the connection between the displayed p14 backswing and R29 buried finish. R30 B bakes only approach and soil entry, preserving the full right grasp, original fingers and left palm orientation with an axial lower-hand slide. The early left shoulder timing and near-straight endpoint elbow-plane transition are eased after A failed19 skin-crossing samples and4 step guards. All145 saved native/half poses pass original arm/contact/assets/lengths/source-foot/shield and forward-knee checks; scoped new skin crossings are removed and the other three equipment pairs clear. Left garment overlap remains explicitly reported. Three native camera sequences inspected; replay holds/reset are review-only. The blade enters8cm after surface contact along the shaft. Author verdict and lift/toss/recovery/full dig/fill remain pending; U-HOP-02 open, B4 unchanged, no export/install. See art/hoplite/review/dig_thrust_r30/manifest.json.
