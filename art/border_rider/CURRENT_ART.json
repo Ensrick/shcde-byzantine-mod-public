@@ -1227,5 +1227,15 @@
     "continuous_changeover_animated": false,
     "installed": false,
     "author_approval": "art/border_rider/review/empty_case_r131/approval.json"
+  },
+  "transition_r132": {
+    "review": "art/border_rider/review/transition_r132/README.md",
+    "state": "PROPOSED first complete motion draft; late recovery turn still too fast, cloak simulation pending. Author review open; no export/install.",
+    "manifest": "art/border_rider/review/transition_r132/review_manifest.json",
+    "video": "art/border_rider/review/transition_r132/bow_to_spear_r132.mp4",
+    "candidate": "art/border_rider/review/transition_r132/_work/Border_Rider_Bow_To_Spear_R132.blend",
+    "candidate_sha256": "6444f034609904839fc723b70960d4d88688c1a803217babd37fd6e6aedbc279",
+    "continuous_transition": true,
+    "installed": false
   }
 }

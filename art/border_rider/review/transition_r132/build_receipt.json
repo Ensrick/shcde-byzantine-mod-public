@@ -1,0 +1,1893 @@
+{
+  "candidate": "art/border_rider/review/transition_r132/_work/Border_Rider_Bow_To_Spear_R132.blend",
+  "candidate_sha256": "6444f034609904839fc723b70960d4d88688c1a803217babd37fd6e6aedbc279",
+  "source": "art/border_rider/review/empty_case_r131/_work/Border_Rider_Standing_Shot_Empty_Case_R131.blend",
+  "source_sha256": "c45d164a148e0ca5d74da44fa04defe20cf1fda360197d3fa8b2bc2ca46350eb",
+  "native_end_sha256": "7c9b9b66e0e37be521773886475220747cc3f79a70fa56b4b852ec1defcd3d8b",
+  "fitted_samples": 85,
+  "start": 1,
+  "end": 85,
+  "fps": 30,
+  "duration_seconds": 2.8,
+  "neutral_outfit_bind_max_error_m": 1.193605335255432e-06,
+  "neutral_original_hands_max_error_m": 1.5915667918704378e-06,
+  "samples": [
+    {
+      "frame": 1,
+      "left": {
+        "flex_deg": 55.90598628114647,
+        "wrist_bend_deg": 28.01486782426438,
+        "wrist_twist_deg": 58.839337320562464,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.0683368864616754e-07
+      },
+      "right": {
+        "flex_deg": 50.819144840171525,
+        "wrist_bend_deg": 12.24364598822947,
+        "wrist_twist_deg": -3.0723026630292383,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.288572503927109e-07
+      },
+      "finger_basis_error": 2.2724270820617676e-07,
+      "limb_length_error": 3.290811862732834e-07,
+      "protected_lower_bone_error": 0.0
+    },
+    {
+      "frame": 2,
+      "left": {
+        "flex_deg": 56.00068343889411,
+        "wrist_bend_deg": 27.933363176898617,
+        "wrist_twist_deg": 58.90432409572523,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.479090306416224e-07
+      },
+      "right": {
+        "flex_deg": 50.81950684019754,
+        "wrist_bend_deg": 12.208846174408256,
+        "wrist_twist_deg": -3.153096509271837,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.962326831740902e-07
+      },
+      "finger_basis_error": 4.917383193969727e-07,
+      "limb_length_error": 4.0227511968748964e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 3,
+      "left": {
+        "flex_deg": 56.599247066808175,
+        "wrist_bend_deg": 27.29797629162172,
+        "wrist_twist_deg": 58.686947358011174,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.906169787798206e-07
+      },
+      "right": {
+        "flex_deg": 50.822686293256176,
+        "wrist_bend_deg": 11.990988753094237,
+        "wrist_twist_deg": -3.658102105546461,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 8.222687042547104e-07
+      },
+      "finger_basis_error": 5.029141902923584e-07,
+      "limb_length_error": 2.4465434642073625e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 4,
+      "left": {
+        "flex_deg": 58.02021669721056,
+        "wrist_bend_deg": 25.869633472010314,
+        "wrist_twist_deg": 58.36557233037697,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.470979139413184e-07
+      },
+      "right": {
+        "flex_deg": 50.83123769009703,
+        "wrist_bend_deg": 11.475177135843104,
+        "wrist_twist_deg": -4.849548457358468,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.0122604423273384e-07
+      },
+      "finger_basis_error": 5.774199962615967e-07,
+      "limb_length_error": 8.5293842283507e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 5,
+      "left": {
+        "flex_deg": 60.378346338346624,
+        "wrist_bend_deg": 23.688035192615096,
+        "wrist_twist_deg": 58.55227765733094,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.6648013122375395e-07
+      },
+      "right": {
+        "flex_deg": 50.84747646484874,
+        "wrist_bend_deg": 11.03053267464892,
+        "wrist_twist_deg": -5.873866712216559,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 2.086162567138672e-07
+      },
+      "finger_basis_error": 8.326023817062378e-07,
+      "limb_length_error": 2.3426170209228658e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 6,
+      "left": {
+        "flex_deg": 63.61638875968793,
+        "wrist_bend_deg": 20.849196837693526,
+        "wrist_twist_deg": 59.075719369790534,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.997601687162551e-07
+      },
+      "right": {
+        "flex_deg": 50.873164806317156,
+        "wrist_bend_deg": 10.242960636927675,
+        "wrist_twist_deg": -7.67751457637979,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.413860715801999e-07
+      },
+      "finger_basis_error": 5.19677996635437e-07,
+      "limb_length_error": 2.2301611812824973e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 7,
+      "left": {
+        "flex_deg": 67.57220210052753,
+        "wrist_bend_deg": 17.674466854863656,
+        "wrist_twist_deg": 59.66471495087543,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.6648013122375395e-07
+      },
+      "right": {
+        "flex_deg": 50.910802563738514,
+        "wrist_bend_deg": 9.173397409133283,
+        "wrist_twist_deg": -10.106827593984749,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.6932744228910274e-07
+      },
+      "finger_basis_error": 5.355104804039001e-07,
+      "limb_length_error": 6.065518855513652e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 8,
+      "left": {
+        "flex_deg": 72.04855781839215,
+        "wrist_bend_deg": 14.86314220946619,
+        "wrist_twist_deg": 60.005279726379676,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 1.519626234052415e-07
+      },
+      "right": {
+        "flex_deg": 50.9620767938378,
+        "wrist_bend_deg": 7.9206510691200895,
+        "wrist_twist_deg": -12.92190239708554,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.258487701416016e-07
+      },
+      "finger_basis_error": 5.6438148021698e-07,
+      "limb_length_error": 3.3131600196689703e-07,
+      "protected_lower_bone_error": 2.384185791015625e-07
+    },
+    {
+      "frame": 9,
+      "left": {
+        "flex_deg": 75.77858559583865,
+        "wrist_bend_deg": 10.95707484389908,
+        "wrist_twist_deg": 55.21862616631728,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -10,
+        "hand_target_error_m": 5.405651672845201e-07
+      },
+      "right": {
+        "flex_deg": 51.028469647664906,
+        "wrist_bend_deg": 6.601588288021125,
+        "wrist_twist_deg": -15.850182993959208,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.588009213906721e-07
+      },
+      "finger_basis_error": 7.878988981246948e-07,
+      "limb_length_error": 1.7016519765489235e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 10,
+      "left": {
+        "flex_deg": 81.0959288458286,
+        "wrist_bend_deg": 7.771854544277716,
+        "wrist_twist_deg": 54.191058439152144,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -10,
+        "hand_target_error_m": 3.1680303253932744e-07
+      },
+      "right": {
+        "flex_deg": 51.111599880053134,
+        "wrist_bend_deg": 5.330096066944007,
+        "wrist_twist_deg": -18.635426170899052,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.607273495860928e-07
+      },
+      "finger_basis_error": 6.742775440216064e-07,
+      "limb_length_error": 4.4769595552995867e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 11,
+      "left": {
+        "flex_deg": 84.916948403398,
+        "wrist_bend_deg": 6.1845642580568265,
+        "wrist_twist_deg": 47.448070735203,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -20,
+        "hand_target_error_m": 5.794233708150262e-07
+      },
+      "right": {
+        "flex_deg": 51.212673019390984,
+        "wrist_bend_deg": 4.202163323163155,
+        "wrist_twist_deg": -21.07308427968177,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.778884717722332e-07
+      },
+      "finger_basis_error": 5.140900611877441e-07,
+      "limb_length_error": 3.5696152531072833e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 12,
+      "left": {
+        "flex_deg": 90.41086570381111,
+        "wrist_bend_deg": 5.102769015232588,
+        "wrist_twist_deg": 45.84332122219964,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -20,
+        "hand_target_error_m": 4.933162140025749e-07
+      },
+      "right": {
+        "flex_deg": 51.33288093368862,
+        "wrist_bend_deg": 2.8630014297709594,
+        "wrist_twist_deg": -23.941742869504377,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.3800289799866286e-07
+      },
+      "finger_basis_error": 5.848705768585205e-07,
+      "limb_length_error": 6.187507241017798e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 13,
+      "left": {
+        "flex_deg": 93.58234110150147,
+        "wrist_bend_deg": 5.9967532657885165,
+        "wrist_twist_deg": 38.576146457996366,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 7.754332918678336e-07
+      },
+      "right": {
+        "flex_deg": 51.47291005695764,
+        "wrist_bend_deg": 1.822308557824565,
+        "wrist_twist_deg": -26.1617972318862,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.136673772923351e-07
+      },
+      "finger_basis_error": 7.599592208862305e-07,
+      "limb_length_error": 2.5286286717274287e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 14,
+      "left": {
+        "flex_deg": 98.17707082787159,
+        "wrist_bend_deg": 8.517812800707011,
+        "wrist_twist_deg": 36.57695323822655,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 7.396741894478117e-07
+      },
+      "right": {
+        "flex_deg": 51.63412301193745,
+        "wrist_bend_deg": 1.1002067647839482,
+        "wrist_twist_deg": -27.76025717571069,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.473008058132814e-07
+      },
+      "finger_basis_error": 5.606561899185181e-07,
+      "limb_length_error": 8.442636847405538e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 15,
+      "left": {
+        "flex_deg": 99.23763528143448,
+        "wrist_bend_deg": 13.816148488010459,
+        "wrist_twist_deg": 29.232842341093743,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -40,
+        "hand_target_error_m": 5.59934801699398e-07
+      },
+      "right": {
+        "flex_deg": 51.81681691185695,
+        "wrist_bend_deg": 0.7300778531656051,
+        "wrist_twist_deg": -28.808581037701064,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.123996552239215e-07
+      },
+      "finger_basis_error": 9.499490261077881e-07,
+      "limb_length_error": 4.0040666776652856e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 16,
+      "left": {
+        "flex_deg": 101.20931281933123,
+        "wrist_bend_deg": 19.571966830826774,
+        "wrist_twist_deg": 26.308853289740355,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -40,
+        "hand_target_error_m": 5.075152625419617e-07
+      },
+      "right": {
+        "flex_deg": 52.02158939826852,
+        "wrist_bend_deg": 0.8444147396239425,
+        "wrist_twist_deg": -28.514652039265908,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.324950333000909e-07
+      },
+      "finger_basis_error": 4.6193599700927734e-07,
+      "limb_length_error": 2.2884000461242948e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 17,
+      "left": {
+        "flex_deg": 98.37580884215144,
+        "wrist_bend_deg": 29.97657328597291,
+        "wrist_twist_deg": 16.523549789238288,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -50,
+        "hand_target_error_m": 3.7608830523860343e-07
+      },
+      "right": {
+        "flex_deg": 52.24899030140033,
+        "wrist_bend_deg": 1.052762563261747,
+        "wrist_twist_deg": -27.93529706162133,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.5099097342555393e-07
+      },
+      "finger_basis_error": 4.954636096954346e-07,
+      "limb_length_error": 2.4847859822485496e-07,
+      "protected_lower_bone_error": 5.364418029785156e-07
+    },
+    {
+      "frame": 18,
+      "left": {
+        "flex_deg": 99.82462173870537,
+        "wrist_bend_deg": 34.98697466485166,
+        "wrist_twist_deg": 17.011953871565094,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -40,
+        "hand_target_error_m": 7.552698789521567e-07
+      },
+      "right": {
+        "flex_deg": 52.49874982878019,
+        "wrist_bend_deg": 1.0279343987419276,
+        "wrist_twist_deg": -28.147928675099855,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 8.805565060790871e-07
+      },
+      "finger_basis_error": 4.246830940246582e-07,
+      "limb_length_error": 4.0570035669817983e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 19,
+      "left": {
+        "flex_deg": 99.99516473209142,
+        "wrist_bend_deg": 34.07557812766725,
+        "wrist_twist_deg": 19.46723850588013,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 5.206884506242319e-07
+      },
+      "right": {
+        "flex_deg": 52.771735414432676,
+        "wrist_bend_deg": 1.2688745510777106,
+        "wrist_twist_deg": -27.473665234126194,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 8.135815676879107e-07
+      },
+      "finger_basis_error": 6.295740604400635e-07,
+      "limb_length_error": 4.871539033834971e-07,
+      "protected_lower_bone_error": 5.960464477539062e-07
+    },
+    {
+      "frame": 20,
+      "left": {
+        "flex_deg": 96.51721191615343,
+        "wrist_bend_deg": 34.685797473399944,
+        "wrist_twist_deg": 12.87305388054478,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 3.0836764107011074e-07
+      },
+      "right": {
+        "flex_deg": 53.06788558665526,
+        "wrist_bend_deg": 1.5241841407667311,
+        "wrist_twist_deg": -26.81775232838756,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 7.731391055031327e-07
+      },
+      "finger_basis_error": 6.51925802230835e-07,
+      "limb_length_error": 1.9841186513214204e-07,
+      "protected_lower_bone_error": 5.960464477539062e-07
+    },
+    {
+      "frame": 21,
+      "left": {
+        "flex_deg": 92.2389931559217,
+        "wrist_bend_deg": 34.77713417807594,
+        "wrist_twist_deg": 6.211662077276605,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 2.0661092734131288e-07
+      },
+      "right": {
+        "flex_deg": 53.38680419447608,
+        "wrist_bend_deg": 1.7871745983425484,
+        "wrist_twist_deg": -26.18137771996401,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.502518454116025e-07
+      },
+      "finger_basis_error": 7.003545761108398e-07,
+      "limb_length_error": 4.0569816658897473e-07,
+      "protected_lower_bone_error": 5.364418029785156e-07
+    },
+    {
+      "frame": 22,
+      "left": {
+        "flex_deg": 87.32377046312709,
+        "wrist_bend_deg": 34.92678020769633,
+        "wrist_twist_deg": -0.7652024003900421,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 3.6656269723229e-07
+      },
+      "right": {
+        "flex_deg": 53.72882591716447,
+        "wrist_bend_deg": 2.053093606246714,
+        "wrist_twist_deg": -25.564043235369915,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.375038997204937e-07
+      },
+      "finger_basis_error": 6.798654794692993e-07,
+      "limb_length_error": 2.881172368185414e-07,
+      "protected_lower_bone_error": 5.364418029785156e-07
+    },
+    {
+      "frame": 23,
+      "left": {
+        "flex_deg": 81.8959215825555,
+        "wrist_bend_deg": 34.97682500374502,
+        "wrist_twist_deg": -8.082947231778116,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 4.043270215754251e-07
+      },
+      "right": {
+        "flex_deg": 54.092598377264764,
+        "wrist_bend_deg": 2.3226261043869343,
+        "wrist_twist_deg": -24.96535377261477,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.4229096411632984e-07
+      },
+      "finger_basis_error": 5.252659320831299e-07,
+      "limb_length_error": 1.9944235826740986e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 24,
+      "left": {
+        "flex_deg": 76.04374719979688,
+        "wrist_bend_deg": 34.59444027815644,
+        "wrist_twist_deg": -15.028778118560064,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 4.192400059464389e-07
+      },
+      "right": {
+        "flex_deg": 54.47871238614017,
+        "wrist_bend_deg": 2.5944251581145408,
+        "wrist_twist_deg": -24.384372262518795,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.031211082975308e-07
+      },
+      "finger_basis_error": 7.199123501777649e-07,
+      "limb_length_error": 3.97997022782981e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 25,
+      "left": {
+        "flex_deg": 69.82792671543761,
+        "wrist_bend_deg": 33.672890664770804,
+        "wrist_twist_deg": -21.03517457237731,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 4.277600171194517e-07
+      },
+      "right": {
+        "flex_deg": 54.88619464183396,
+        "wrist_bend_deg": 2.868466221437204,
+        "wrist_twist_deg": -23.82095934028779,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.690604782296314e-07
+      },
+      "finger_basis_error": 5.103647708892822e-07,
+      "limb_length_error": 3.299428442404828e-07,
+      "protected_lower_bone_error": 5.960464477539062e-07
+    },
+    {
+      "frame": 26,
+      "left": {
+        "flex_deg": 63.29379209499906,
+        "wrist_bend_deg": 32.44342246322266,
+        "wrist_twist_deg": -26.11209766155236,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 4.2520562032998426e-07
+      },
+      "right": {
+        "flex_deg": 55.31449872921253,
+        "wrist_bend_deg": 3.146098470159413,
+        "wrist_twist_deg": -23.27411434359758,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.127385417844431e-07
+      },
+      "finger_basis_error": 5.755573511123657e-07,
+      "limb_length_error": 4.192018994986224e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 27,
+      "left": {
+        "flex_deg": 56.48134434135542,
+        "wrist_bend_deg": 31.124103123142998,
+        "wrist_twist_deg": -30.327790209663608,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 3.47551816394645e-07
+      },
+      "right": {
+        "flex_deg": 55.76321825202027,
+        "wrist_bend_deg": 3.4273127262144705,
+        "wrist_twist_deg": -22.743928891395235,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.86061168619993e-07
+      },
+      "finger_basis_error": 4.302710294723511e-07,
+      "limb_length_error": 2.913395404646746e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 28,
+      "left": {
+        "flex_deg": 49.43070740078592,
+        "wrist_bend_deg": 29.910665375576873,
+        "wrist_twist_deg": -33.77634015283184,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 2.9690353341655844e-07
+      },
+      "right": {
+        "flex_deg": 56.231267210179155,
+        "wrist_bend_deg": 3.71330576681101,
+        "wrist_twist_deg": -22.228258724378787,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.529361695112778e-07
+      },
+      "finger_basis_error": 8.67992639541626e-07,
+      "limb_length_error": 1.93942315485085e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 29,
+      "left": {
+        "flex_deg": 42.18422503105006,
+        "wrist_bend_deg": 28.97528462912197,
+        "wrist_twist_deg": -36.5584695331665,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 3.7726726833498965e-07
+      },
+      "right": {
+        "flex_deg": 56.71800356590719,
+        "wrist_bend_deg": 4.004332443382436,
+        "wrist_twist_deg": -21.727517832294083,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.377975511262624e-07
+      },
+      "finger_basis_error": 4.861503839492798e-07,
+      "limb_length_error": 4.0775608514675987e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 30,
+      "left": {
+        "flex_deg": 34.77839776307239,
+        "wrist_bend_deg": 28.46894050783412,
+        "wrist_twist_deg": -38.77255072546246,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 5.479090306416224e-07
+      },
+      "right": {
+        "flex_deg": 57.22243352668014,
+        "wrist_bend_deg": 4.30142902369189,
+        "wrist_twist_deg": -21.240496955752757,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.851466594964178e-07
+      },
+      "finger_basis_error": 5.653128027915955e-07,
+      "limb_length_error": 1.932193629539114e-07,
+      "protected_lower_bone_error": 5.960464477539062e-07
+    },
+    {
+      "frame": 31,
+      "left": {
+        "flex_deg": 27.219908936955765,
+        "wrist_bend_deg": 28.527266908251445,
+        "wrist_twist_deg": -40.50965542982508,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 3.554481399618555e-07
+      },
+      "right": {
+        "flex_deg": 57.74353256412251,
+        "wrist_bend_deg": 4.604917807290828,
+        "wrist_twist_deg": -20.76620235927859,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.150983177776372e-07
+      },
+      "finger_basis_error": 6.575137376785278e-07,
+      "limb_length_error": 2.9369706849857735e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 32,
+      "left": {
+        "flex_deg": 19.40364194137369,
+        "wrist_bend_deg": 29.29371487841713,
+        "wrist_twist_deg": -41.85444657816209,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -30,
+        "hand_target_error_m": 5.617164619258274e-07
+      },
+      "right": {
+        "flex_deg": 58.28028981023713,
+        "wrist_bend_deg": 4.915816919252407,
+        "wrist_twist_deg": -20.304200301014664,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.877936757599122e-07
+      },
+      "finger_basis_error": 4.991888999938965e-07,
+      "limb_length_error": 5.317323560072307e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 33,
+      "left": {
+        "flex_deg": 26.27326008591763,
+        "wrist_bend_deg": 19.40806107376669,
+        "wrist_twist_deg": -37.68895768015805,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -20,
+        "hand_target_error_m": 4.4728311955343587e-07
+      },
+      "right": {
+        "flex_deg": 58.83160218947305,
+        "wrist_bend_deg": 5.234202345431143,
+        "wrist_twist_deg": -19.852430099089187,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.623090941939713e-07
+      },
+      "finger_basis_error": 5.681067705154419e-07,
+      "limb_length_error": 5.060696241787621e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 34,
+      "left": {
+        "flex_deg": 22.56416171563535,
+        "wrist_bend_deg": 19.060416397844087,
+        "wrist_twist_deg": -37.23436747269291,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -20,
+        "hand_target_error_m": 6.997201968356309e-07
+      },
+      "right": {
+        "flex_deg": 59.39633589042804,
+        "wrist_bend_deg": 5.560879194375452,
+        "wrist_twist_deg": -19.41035890092438,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.814712530792806e-07
+      },
+      "finger_basis_error": 6.537884473800659e-07,
+      "limb_length_error": 9.993246752326712e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 35,
+      "left": {
+        "flex_deg": 20.292589354303555,
+        "wrist_bend_deg": 18.947875370889786,
+        "wrist_twist_deg": -36.84377553826482,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -20,
+        "hand_target_error_m": 7.633118912497578e-07
+      },
+      "right": {
+        "flex_deg": 59.97332295075404,
+        "wrist_bend_deg": 5.895979374113679,
+        "wrist_twist_deg": -18.977921137196912,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.151130032703368e-07
+      },
+      "finger_basis_error": 5.21540641784668e-07,
+      "limb_length_error": 4.529369345140921e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 36,
+      "left": {
+        "flex_deg": 19.402808658294948,
+        "wrist_bend_deg": 18.75608024390124,
+        "wrist_twist_deg": -35.6120638187376,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -20,
+        "hand_target_error_m": 8.430686688313267e-07
+      },
+      "right": {
+        "flex_deg": 60.56121099299538,
+        "wrist_bend_deg": 6.239950688923283,
+        "wrist_twist_deg": -18.55294921838579,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 8.622095669203658e-07
+      },
+      "finger_basis_error": 5.587935447692871e-07,
+      "limb_length_error": 8.047454373438789e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 37,
+      "left": {
+        "flex_deg": 19.364552768753708,
+        "wrist_bend_deg": 18.575640306407845,
+        "wrist_twist_deg": -34.50204336999232,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": -20,
+        "hand_target_error_m": 5.834332689777581e-07
+      },
+      "right": {
+        "flex_deg": 61.15886620574984,
+        "wrist_bend_deg": 6.593057381747779,
+        "wrist_twist_deg": -18.135639140888724,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.877936757599122e-07
+      },
+      "finger_basis_error": 5.774199962615967e-07,
+      "limb_length_error": 8.257093848385022e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 38,
+      "left": {
+        "flex_deg": 20.391958361443486,
+        "wrist_bend_deg": 18.359295771994983,
+        "wrist_twist_deg": -33.528812463381215,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.460403188197543e-07
+      },
+      "right": {
+        "flex_deg": 61.764840588913366,
+        "wrist_bend_deg": 6.955645657800722,
+        "wrist_twist_deg": -17.72396679989986,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.238770196213408e-07
+      },
+      "finger_basis_error": 5.178153514862061e-07,
+      "limb_length_error": 5.698047707280995e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 39,
+      "left": {
+        "flex_deg": 25.51869322981318,
+        "wrist_bend_deg": 17.63851444662,
+        "wrist_twist_deg": -30.21868542037572,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.503806365369319e-07
+      },
+      "right": {
+        "flex_deg": 62.37773395370612,
+        "wrist_bend_deg": 7.327826507656125,
+        "wrist_twist_deg": -17.317395154776197,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 8.55487590694864e-07
+      },
+      "finger_basis_error": 7.152557373046875e-07,
+      "limb_length_error": 3.821205869503075e-07,
+      "protected_lower_bone_error": 2.682209014892578e-07
+    },
+    {
+      "frame": 40,
+      "left": {
+        "flex_deg": 34.84574342828871,
+        "wrist_bend_deg": 16.99461885318456,
+        "wrist_twist_deg": -25.4828642742217,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 7.822754829172306e-07
+      },
+      "right": {
+        "flex_deg": 62.37031636826749,
+        "wrist_bend_deg": 12.243501700483254,
+        "wrist_twist_deg": -3.0721133666541367,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.508925458145605e-07
+      },
+      "finger_basis_error": 5.345791578292847e-07,
+      "limb_length_error": 4.5491500874628166e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 41,
+      "left": {
+        "flex_deg": 46.42554369429079,
+        "wrist_bend_deg": 17.248812880883047,
+        "wrist_twist_deg": -20.446380652084443,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.142951600092007e-07
+      },
+      "right": {
+        "flex_deg": 62.792702096730245,
+        "wrist_bend_deg": 12.16976895461932,
+        "wrist_twist_deg": -3.125033896108672,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.814712530792806e-07
+      },
+      "finger_basis_error": 6.668269634246826e-07,
+      "limb_length_error": 4.787201429989896e-07,
+      "protected_lower_bone_error": 5.960464477539062e-07
+    },
+    {
+      "frame": 42,
+      "left": {
+        "flex_deg": 58.30067109472045,
+        "wrist_bend_deg": 17.350746624056317,
+        "wrist_twist_deg": -12.843594094060844,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.556934240070522e-07
+      },
+      "right": {
+        "flex_deg": 65.41701787020006,
+        "wrist_bend_deg": 11.712061756637487,
+        "wrist_twist_deg": -3.4522926825195763,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 2.980232238769531e-07
+      },
+      "finger_basis_error": 6.146728992462158e-07,
+      "limb_length_error": 6.449857591905861e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 43,
+      "left": {
+        "flex_deg": 69.36580977657289,
+        "wrist_bend_deg": 17.794608174816887,
+        "wrist_twist_deg": -4.358117769191045,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 7.876588753694998e-07
+      },
+      "right": {
+        "flex_deg": 71.28063965000761,
+        "wrist_bend_deg": 10.66568019088612,
+        "wrist_twist_deg": -4.220882083055132,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.280984981855556e-07
+      },
+      "finger_basis_error": 5.140900611877441e-07,
+      "limb_length_error": 4.943828410819417e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 44,
+      "left": {
+        "flex_deg": 78.85525113766006,
+        "wrist_bend_deg": 18.773278660231334,
+        "wrist_twist_deg": 5.267437472891146,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.898017041358389e-07
+      },
+      "right": {
+        "flex_deg": 80.16134723150658,
+        "wrist_bend_deg": 9.080193501492936,
+        "wrist_twist_deg": -5.483983731837814,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.430433734452279e-07
+      },
+      "finger_basis_error": 6.593763828277588e-07,
+      "limb_length_error": 6.27877262959764e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 45,
+      "left": {
+        "flex_deg": 86.09938392232144,
+        "wrist_bend_deg": 19.619633013497,
+        "wrist_twist_deg": 17.274450421200374,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 2.868473529815674e-07
+      },
+      "right": {
+        "flex_deg": 91.03226265412053,
+        "wrist_bend_deg": 7.459167630300885,
+        "wrist_twist_deg": -7.201758539634313,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.527507362065139e-07
+      },
+      "finger_basis_error": 6.016343832015991e-07,
+      "limb_length_error": 4.896469523452129e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 46,
+      "left": {
+        "flex_deg": 90.5524282045488,
+        "wrist_bend_deg": 21.50565997920179,
+        "wrist_twist_deg": 29.987427644019984,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.4628915583705714e-07
+      },
+      "right": {
+        "flex_deg": 102.51049800716451,
+        "wrist_bend_deg": 7.10553117092889,
+        "wrist_twist_deg": -9.269566993885803,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.424104548454671e-07
+      },
+      "finger_basis_error": 4.76837158203125e-07,
+      "limb_length_error": 3.006172647757044e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 47,
+      "left": {
+        "flex_deg": 91.95084796540638,
+        "wrist_bend_deg": 23.907822142369646,
+        "wrist_twist_deg": 42.866957089178484,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.2067748944440794e-07
+      },
+      "right": {
+        "flex_deg": 112.96215592795558,
+        "wrist_bend_deg": 9.162358115887251,
+        "wrist_twist_deg": -11.551458872963671,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.150983177776372e-07
+      },
+      "finger_basis_error": 5.327165126800537e-07,
+      "limb_length_error": 1.8831156531340376e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 48,
+      "left": {
+        "flex_deg": 90.45008465002533,
+        "wrist_bend_deg": 26.476379666550056,
+        "wrist_twist_deg": 55.01225209517544,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.427267074584961e-07
+      },
+      "right": {
+        "flex_deg": 120.46788495782843,
+        "wrist_bend_deg": 12.933825504801858,
+        "wrist_twist_deg": -13.909344257188666,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.924968526384545e-07
+      },
+      "finger_basis_error": 6.92903995513916e-07,
+      "limb_length_error": 4.723345817525537e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 49,
+      "left": {
+        "flex_deg": 86.61179154404496,
+        "wrist_bend_deg": 29.30671614350225,
+        "wrist_twist_deg": 65.59461988410006,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.750077994409874e-07
+      },
+      "right": {
+        "flex_deg": 123.22423511814377,
+        "wrist_bend_deg": 17.37353213512748,
+        "wrist_twist_deg": -16.21787627344159,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 7.468440584028761e-07
+      },
+      "finger_basis_error": 6.221234798431396e-07,
+      "limb_length_error": 4.2546697706646874e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 50,
+      "left": {
+        "flex_deg": 81.23568134643622,
+        "wrist_bend_deg": 27.497754202202714,
+        "wrist_twist_deg": 69.58989551761836,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.6378370570342845e-07
+      },
+      "right": {
+        "flex_deg": 120.72352527808367,
+        "wrist_bend_deg": 21.85007568319427,
+        "wrist_twist_deg": -18.368693103424693,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 1.1837047639627792e-06
+      },
+      "finger_basis_error": 7.82310962677002e-07,
+      "limb_length_error": 2.6521505316901006e-07,
+      "protected_lower_bone_error": 5.960464477539062e-07
+    },
+    {
+      "frame": 51,
+      "left": {
+        "flex_deg": 75.1791067225758,
+        "wrist_bend_deg": 25.022758316820433,
+        "wrist_twist_deg": 69.13215657788777,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 1.737759081973225e-07
+      },
+      "right": {
+        "flex_deg": 114.3636151229938,
+        "wrist_bend_deg": 25.958343968950437,
+        "wrist_twist_deg": -20.270879462958995,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.292543537652815e-07
+      },
+      "finger_basis_error": 7.82310962677002e-07,
+      "limb_length_error": 4.921492719189846e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 52,
+      "left": {
+        "flex_deg": 69.24375429610475,
+        "wrist_bend_deg": 25.784942541396738,
+        "wrist_twist_deg": 69.83825093006197,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.915124923727108e-07
+      },
+      "right": {
+        "flex_deg": 106.41488685374308,
+        "wrist_bend_deg": 29.416911000476652,
+        "wrist_twist_deg": -21.849059344745342,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.463801051247852e-07
+      },
+      "finger_basis_error": 5.513429641723633e-07,
+      "limb_length_error": 4.816117179506918e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 53,
+      "left": {
+        "flex_deg": 64.1085175497657,
+        "wrist_bend_deg": 27.13921537455394,
+        "wrist_twist_deg": 69.64749795570486,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.097141946812725e-07
+      },
+      "right": {
+        "flex_deg": 98.91020284281323,
+        "wrist_bend_deg": 32.047087076254336,
+        "wrist_twist_deg": -23.04630215830826,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 9.668635549906416e-07
+      },
+      "finger_basis_error": 5.364418029785156e-07,
+      "limb_length_error": 3.061074365651173e-07,
+      "protected_lower_bone_error": 5.960464477539062e-07
+    },
+    {
+      "frame": 54,
+      "left": {
+        "flex_deg": 60.25558734839399,
+        "wrist_bend_deg": 28.95330849546745,
+        "wrist_twist_deg": 69.69914565240352,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.7814907850174666e-07
+      },
+      "right": {
+        "flex_deg": 93.26124707843,
+        "wrist_bend_deg": 33.78057201213064,
+        "wrist_twist_deg": -23.83754068279605,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 7.029258546315009e-07
+      },
+      "finger_basis_error": 5.231704562902451e-07,
+      "limb_length_error": 2.2470689237108488e-07,
+      "protected_lower_bone_error": 5.960464477539062e-07
+    },
+    {
+      "frame": 55,
+      "left": {
+        "flex_deg": 57.86854551650125,
+        "wrist_bend_deg": 30.189774225820276,
+        "wrist_twist_deg": 69.10008268050723,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.7814907850174666e-07
+      },
+      "right": {
+        "flex_deg": 90.09881485120074,
+        "wrist_bend_deg": 34.67750562374755,
+        "wrist_twist_deg": -24.249073257553675,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 1.1060285889990498e-06
+      },
+      "finger_basis_error": 6.258487701416016e-07,
+      "limb_length_error": 4.225754028086559e-07,
+      "protected_lower_bone_error": 3.8743019104003906e-07
+    },
+    {
+      "frame": 56,
+      "left": {
+        "flex_deg": 56.760398550085455,
+        "wrist_bend_deg": 30.778133551114344,
+        "wrist_twist_deg": 68.16849602982316,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.769728732309794e-07
+      },
+      "right": {
+        "flex_deg": 89.11140172364868,
+        "wrist_bend_deg": 34.947168322368825,
+        "wrist_twist_deg": -24.373236776301916,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 8.860945777978322e-07
+      },
+      "finger_basis_error": 6.556510925292969e-07,
+      "limb_length_error": 4.085994609048793e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 57,
+      "left": {
+        "flex_deg": 56.39825509010221,
+        "wrist_bend_deg": 30.751321643527458,
+        "wrist_twist_deg": 67.0922516544581,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.201461567486767e-07
+      },
+      "right": {
+        "flex_deg": 89.09146440146141,
+        "wrist_bend_deg": 34.945440284508805,
+        "wrist_twist_deg": -24.37246341585547,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 2.9748723140738797e-07
+      },
+      "finger_basis_error": 4.055909812450409e-07,
+      "limb_length_error": 6.953473959403489e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 58,
+      "left": {
+        "flex_deg": 56.312150310330445,
+        "wrist_bend_deg": 30.515604985081147,
+        "wrist_twist_deg": 66.40465760703864,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 2.6987150723151616e-07
+      },
+      "right": {
+        "flex_deg": 89.26697294237405,
+        "wrist_bend_deg": 34.90346877205908,
+        "wrist_twist_deg": -24.36556886168294,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.251498879915624e-07
+      },
+      "finger_basis_error": 4.648463800549507e-07,
+      "limb_length_error": 2.3367651152961244e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 59,
+      "left": {
+        "flex_deg": 56.277094364415355,
+        "wrist_bend_deg": 30.24591155060861,
+        "wrist_twist_deg": 65.78956540136943,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.777675730550706e-07
+      },
+      "right": {
+        "flex_deg": 89.7984641126386,
+        "wrist_bend_deg": 34.75608011995937,
+        "wrist_twist_deg": -24.34075238161552,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 7.424925054607819e-07
+      },
+      "finger_basis_error": 5.066394805908203e-07,
+      "limb_length_error": 4.4040677810164297e-07,
+      "protected_lower_bone_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 60,
+      "left": {
+        "flex_deg": 56.2434659280368,
+        "wrist_bend_deg": 29.986726362174135,
+        "wrist_twist_deg": 65.17257175683604,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.814712530792806e-07
+      },
+      "right": {
+        "flex_deg": 90.75847452124057,
+        "wrist_bend_deg": 34.45233477737974,
+        "wrist_twist_deg": -24.288864688166754,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.678021333228678e-07
+      },
+      "finger_basis_error": 5.04602212458849e-07,
+      "limb_length_error": 4.898774748351986e-07,
+      "protected_lower_bone_error": 4.023313522338867e-07
+    },
+    {
+      "frame": 61,
+      "left": {
+        "flex_deg": 56.21137086912691,
+        "wrist_bend_deg": 29.73814845752069,
+        "wrist_twist_deg": 64.55358119348337,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.150983177776372e-07
+      },
+      "right": {
+        "flex_deg": 92.03456559406322,
+        "wrist_bend_deg": 33.956691854974004,
+        "wrist_twist_deg": -24.202296380409383,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.569153254461986e-07
+      },
+      "finger_basis_error": 3.5762786865234375e-07,
+      "limb_length_error": 3.8546686922935613e-07,
+      "protected_lower_bone_error": 4.470348358154297e-07
+    },
+    {
+      "frame": 62,
+      "left": {
+        "flex_deg": 56.18071356503731,
+        "wrist_bend_deg": 29.500522761201363,
+        "wrist_twist_deg": 63.93293294966126,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.508925458145605e-07
+      },
+      "right": {
+        "flex_deg": 93.27141039991498,
+        "wrist_bend_deg": 33.248216822936094,
+        "wrist_twist_deg": -24.073803056955843,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 7.093426199996225e-07
+      },
+      "finger_basis_error": 4.763132892549038e-07,
+      "limb_length_error": 5.647445127376916e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 63,
+      "left": {
+        "flex_deg": 56.15181503465898,
+        "wrist_bend_deg": 29.27395855624287,
+        "wrist_twist_deg": 63.31042506605478,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.280984981855556e-07
+      },
+      "right": {
+        "flex_deg": 93.87097806563705,
+        "wrist_bend_deg": 32.31956722790824,
+        "wrist_twist_deg": -23.89752468842318,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.20727718646558e-07
+      },
+      "finger_basis_error": 4.0978193283081055e-07,
+      "limb_length_error": 6.929377480147103e-07,
+      "protected_lower_bone_error": 4.3213367462158203e-07
+    },
+    {
+      "frame": 64,
+      "left": {
+        "flex_deg": 56.124439636465574,
+        "wrist_bend_deg": 29.059101295521778,
+        "wrist_twist_deg": 62.68638778782273,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.805480091749757e-07
+      },
+      "right": {
+        "flex_deg": 93.06915483821257,
+        "wrist_bend_deg": 31.175916938186717,
+        "wrist_twist_deg": -23.66765956703181,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.216166315864394e-07
+      },
+      "finger_basis_error": 4.45579644292593e-07,
+      "limb_length_error": 5.088407171449649e-07,
+      "protected_lower_bone_error": 4.6193599700927734e-07
+    },
+    {
+      "frame": 65,
+      "left": {
+        "flex_deg": 56.0989015591589,
+        "wrist_bend_deg": 28.855954394132674,
+        "wrist_twist_deg": 62.06042108312528,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.794233708150262e-07
+      },
+      "right": {
+        "flex_deg": 90.10850688963299,
+        "wrist_bend_deg": 29.834908332397678,
+        "wrist_twist_deg": -23.379477067719165,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.04473552102941e-07
+      },
+      "finger_basis_error": 3.980039764428511e-07,
+      "limb_length_error": 2.1451025611352037e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 66,
+      "left": {
+        "flex_deg": 56.074917349888395,
+        "wrist_bend_deg": 28.66492424833117,
+        "wrist_twist_deg": 61.433270810632465,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.136673772923351e-07
+      },
+      "right": {
+        "flex_deg": 84.46647693706815,
+        "wrist_bend_deg": 28.324876450312917,
+        "wrist_twist_deg": -23.029831178896025,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.143979945629643e-07
+      },
+      "finger_basis_error": 4.861503839492798e-07,
+      "limb_length_error": 5.28117886589019e-07,
+      "protected_lower_bone_error": 3.2782554626464844e-07
+    },
+    {
+      "frame": 67,
+      "left": {
+        "flex_deg": 56.05267142376166,
+        "wrist_bend_deg": 28.486366027954116,
+        "wrist_twist_deg": 60.80451417554518,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.384893146634265e-07
+      },
+      "right": {
+        "flex_deg": 76.0182569338144,
+        "wrist_bend_deg": 26.684358926776945,
+        "wrist_twist_deg": -22.617193121758874,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 9.653912095459228e-07
+      },
+      "finger_basis_error": 4.062894731760025e-07,
+      "limb_length_error": 6.042627208602269e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 68,
+      "left": {
+        "flex_deg": 56.03217402606246,
+        "wrist_bend_deg": 28.32047097829826,
+        "wrist_twist_deg": 60.17428357651364,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 2.682209014892578e-07
+      },
+      "right": {
+        "flex_deg": 65.03687003156466,
+        "wrist_bend_deg": 24.961471029397906,
+        "wrist_twist_deg": -22.142082999650352,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.510525127549562e-07
+      },
+      "finger_basis_error": 5.047768354415894e-07,
+      "limb_length_error": 3.572740261137408e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 69,
+      "left": {
+        "flex_deg": 56.013394420939505,
+        "wrist_bend_deg": 28.167406438998274,
+        "wrist_twist_deg": 59.54284902208673,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.6361533361983434e-07
+      },
+      "right": {
+        "flex_deg": 52.064889382511815,
+        "wrist_bend_deg": 23.212689884875353,
+        "wrist_twist_deg": -21.608398724134407,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.217581343902526e-07
+      },
+      "finger_basis_error": 4.6566128730773926e-07,
+      "limb_length_error": 3.548643815465269e-07,
+      "protected_lower_bone_error": 2.980232238769531e-07
+    },
+    {
+      "frame": 70,
+      "left": {
+        "flex_deg": 55.996301872541544,
+        "wrist_bend_deg": 28.027611249708333,
+        "wrist_twist_deg": 58.91010173715742,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.06449487715538e-07
+      },
+      "right": {
+        "flex_deg": 37.77771482763799,
+        "wrist_bend_deg": 21.50134671474093,
+        "wrist_twist_deg": -21.021990143740783,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.274674302467065e-07
+      },
+      "finger_basis_error": 4.461035132408142e-07,
+      "limb_length_error": 4.5366816098235674e-07,
+      "protected_lower_bone_error": 3.2782554626464844e-07
+    },
+    {
+      "frame": 71,
+      "left": {
+        "flex_deg": 55.98093053181443,
+        "wrist_bend_deg": 27.901042721746116,
+        "wrist_twist_deg": 58.27618129367905,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.430433734452279e-07
+      },
+      "right": {
+        "flex_deg": 32.845030756230244,
+        "wrist_bend_deg": 19.89527383518933,
+        "wrist_twist_deg": -20.392358821788882,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.276644328685805e-07
+      },
+      "finger_basis_error": 4.1909515857696533e-07,
+      "limb_length_error": 3.972741292879167e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 72,
+      "left": {
+        "flex_deg": 55.96715404025852,
+        "wrist_bend_deg": 27.788267760812744,
+        "wrist_twist_deg": 57.64136113423325,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.280984981855556e-07
+      },
+      "right": {
+        "flex_deg": 32.84508198264902,
+        "wrist_bend_deg": 18.462096949192848,
+        "wrist_twist_deg": -19.73095060417608,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.5203600263945796e-07
+      },
+      "finger_basis_error": 3.650784492492676e-07,
+      "limb_length_error": 3.431877983461895e-07,
+      "protected_lower_bone_error": 4.470348358154297e-07
+    },
+    {
+      "frame": 73,
+      "left": {
+        "flex_deg": 55.95501337900882,
+        "wrist_bend_deg": 27.68914805557752,
+        "wrist_twist_deg": 57.005588305548606,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.332000937312528e-07
+      },
+      "right": {
+        "flex_deg": 32.845030756230244,
+        "wrist_bend_deg": 17.262189806372515,
+        "wrist_twist_deg": -19.052266499131235,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.21540641784668e-07
+      },
+      "finger_basis_error": 3.818422555923462e-07,
+      "limb_length_error": 3.6161138636248147e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 74,
+      "left": {
+        "flex_deg": 55.94454269901119,
+        "wrist_bend_deg": 27.604008040026017,
+        "wrist_twist_deg": 56.36881258292078,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.5491270787935696e-07
+      },
+      "right": {
+        "flex_deg": 32.84514003925696,
+        "wrist_bend_deg": 16.338900202295825,
+        "wrist_twist_deg": -18.372654901239425,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.951133646320149e-07
+      },
+      "finger_basis_error": 6.705522537231445e-07,
+      "limb_length_error": 3.9823798728133575e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 75,
+      "left": {
+        "flex_deg": 55.93549611345551,
+        "wrist_bend_deg": 27.532948459448498,
+        "wrist_twist_deg": 55.731452012033714,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 2.7314279645418166e-07
+      },
+      "right": {
+        "flex_deg": 34.337853976701155,
+        "wrist_bend_deg": 15.70816809093829,
+        "wrist_twist_deg": -17.70945349494323,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.2098083538618706e-07
+      },
+      "finger_basis_error": 3.520399332046509e-07,
+      "limb_length_error": 3.9745886001862907e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 76,
+      "left": {
+        "flex_deg": 55.92785654686885,
+        "wrist_bend_deg": 27.476297162925118,
+        "wrist_twist_deg": 55.093561570662416,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.535535699429127e-07
+      },
+      "right": {
+        "flex_deg": 45.201119587444694,
+        "wrist_bend_deg": 15.353001669192212,
+        "wrist_twist_deg": -17.08051523841462,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 8.481889647697036e-07
+      },
+      "finger_basis_error": 4.544854164123535e-07,
+      "limb_length_error": 3.5197280809362574e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 77,
+      "left": {
+        "flex_deg": 55.921644489818725,
+        "wrist_bend_deg": 27.4338458296862,
+        "wrist_twist_deg": 54.45499188705154,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.6648013122375395e-07
+      },
+      "right": {
+        "flex_deg": 54.43361264705057,
+        "wrist_bend_deg": 15.226018207237919,
+        "wrist_twist_deg": -16.503260741688017,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.890215123123508e-07
+      },
+      "finger_basis_error": 4.76837158203125e-07,
+      "limb_length_error": 2.9365941781045457e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 78,
+      "left": {
+        "flex_deg": 55.91660722530584,
+        "wrist_bend_deg": 27.405843761636437,
+        "wrist_twist_deg": 53.81607570407079,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 3.47551816394645e-07
+      },
+      "right": {
+        "flex_deg": 61.980435510064815,
+        "wrist_bend_deg": 15.262255775879423,
+        "wrist_twist_deg": -15.992950454905019,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 2.669762502188819e-07
+      },
+      "finger_basis_error": 5.960464477539062e-07,
+      "limb_length_error": 3.189596418373686e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 79,
+      "left": {
+        "flex_deg": 55.91283696088399,
+        "wrist_bend_deg": 27.39252318520762,
+        "wrist_twist_deg": 53.17681941063383,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.817181258184653e-07
+      },
+      "right": {
+        "flex_deg": 67.89667706723816,
+        "wrist_bend_deg": 15.392382832399212,
+        "wrist_twist_deg": -15.561678226429883,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.22290760809812e-07
+      },
+      "finger_basis_error": 4.4889748096466064e-07,
+      "limb_length_error": 4.746237451946911e-07,
+      "protected_lower_bone_error": 4.76837158203125e-07
+    },
+    {
+      "frame": 80,
+      "left": {
+        "flex_deg": 55.91004682860804,
+        "wrist_bend_deg": 27.392692232389578,
+        "wrist_twist_deg": 53.177423605642566,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.470979139413184e-07
+      },
+      "right": {
+        "flex_deg": 72.31205968638207,
+        "wrist_bend_deg": 15.556273221533669,
+        "wrist_twist_deg": -15.217294414005966,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.267351163868037e-07
+      },
+      "finger_basis_error": 5.420297384262085e-07,
+      "limb_length_error": 2.3755301811756446e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 81,
+      "left": {
+        "flex_deg": 55.9080524133704,
+        "wrist_bend_deg": 27.3929603173145,
+        "wrist_twist_deg": 53.17781707865635,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.5491270787935696e-07
+      },
+      "right": {
+        "flex_deg": 75.40312326697388,
+        "wrist_bend_deg": 15.709038940057466,
+        "wrist_twist_deg": -14.962433811457926,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.324950333000909e-07
+      },
+      "finger_basis_error": 4.377216100692749e-07,
+      "limb_length_error": 4.3775616817565144e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 82,
+      "left": {
+        "flex_deg": 55.90682980950896,
+        "wrist_bend_deg": 27.392975685240135,
+        "wrist_twist_deg": 53.17809521663292,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.0094924113374084e-07
+      },
+      "right": {
+        "flex_deg": 77.37265612547124,
+        "wrist_bend_deg": 15.824366684193132,
+        "wrist_twist_deg": -14.793271858617356,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 4.6000924826959166e-07
+      },
+      "finger_basis_error": 4.023313522338867e-07,
+      "limb_length_error": 3.531776303633549e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 83,
+      "left": {
+        "flex_deg": 55.906129715119036,
+        "wrist_bend_deg": 27.393250600354225,
+        "wrist_twist_deg": 53.17817423293367,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.848052318737541e-07
+      },
+      "right": {
+        "flex_deg": 78.44253695706205,
+        "wrist_bend_deg": 15.893250849520003,
+        "wrist_twist_deg": -14.698667419203174,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.503806365369319e-07
+      },
+      "finger_basis_error": 3.91155481338501e-07,
+      "limb_length_error": 3.7129245680778133e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 84,
+      "left": {
+        "flex_deg": 55.90596579057896,
+        "wrist_bend_deg": 27.393153270158553,
+        "wrist_twist_deg": 53.17811679277121,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 1.228781230931777e-07
+      },
+      "right": {
+        "flex_deg": 78.86193106266833,
+        "wrist_bend_deg": 15.921386106258577,
+        "wrist_twist_deg": -14.660934420470634,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.164064005364018e-07
+      },
+      "finger_basis_error": 4.731118679046631e-07,
+      "limb_length_error": 4.023044899437167e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 85,
+      "left": {
+        "flex_deg": 55.90593505472769,
+        "wrist_bend_deg": 27.39319083619899,
+        "wrist_twist_deg": 53.178203723912894,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 5.65459309846469e-07
+      },
+      "right": {
+        "flex_deg": 78.92540401062526,
+        "wrist_bend_deg": 15.925842804692012,
+        "wrist_twist_deg": -14.655225882235483,
+        "hinge_error_deg": 0.0,
+        "grip_roll_deg": 0,
+        "hand_target_error_m": 6.094921033447254e-07
+      },
+      "finger_basis_error": 6.183981895446777e-07,
+      "limb_length_error": 3.3245468830656044e-07,
+      "protected_lower_bone_error": 4.172325134277344e-07
+    }
+  ],
+  "cloth": "Existing approved surface carried rigidly with chest for first transition motion review. No fresh cloth bake.",
+  "reference": "Quaternius UAL1 PickUp_Table inspected for whole-body reach/recovery timing only; not an exact mounted transition donor.",
+  "limits": "Per-frame calibrated arm fit; no finger shape or limb length edits. Surface collision and native bank routing not certified.",
+  "author_review": "pending",
+  "installed": false,
+  "recipe_sha256": "bd179d0fcd1721f7280be7ad8c78e83e55a3b62b6eba4b6770de3f8b88cd0f23",
+  "solver_sha256": "1d7ef5d00dc4acf040cd6ea03173b70bf79ca487edda5340bbfe03457a20cb44"
+}

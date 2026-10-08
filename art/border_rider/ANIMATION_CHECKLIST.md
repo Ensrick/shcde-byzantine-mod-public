@@ -272,3 +272,15 @@ library search by those names. Human-reference adaptation and connected hand/
 body/prop motion remain necessary; no new transition has been built or approved.
 Other actions/facings/variants, native timing/layers/export/install remain open.
 U-BOR-01 remains open, with this specific 3D equipment-state approval credited.
+
+
+## R132 bow-to-spear transition draft (2026-10-07)
+
+**PROPOSED first motion review:** [complete three-angle transition](review/transition_r132/README.md).
+Actual 2.8-second bow stow / spear pickup / ready recovery rendered at30fps.
+169 reopened integer/half-frame samples retain original fingers, calibrated arm
+guards, 17 static meshes and hidden legacy sources. Inverse outfit bind uses
+explicit source indices and original weights. Existing approvals stay intact.
+Late recovery still has a 28.93-degree arm step; fresh cape physics, sling/release
+and equipped clearance remain open. No smoothness, game readiness or author
+approval claimed. No export/install. U-BOR-01 remains open.
