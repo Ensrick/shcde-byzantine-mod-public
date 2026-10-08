@@ -14,7 +14,8 @@ param(
 #      with "Compatibility gate FAILED" and leave the fixture's SE and plugin byte-identical;
 #   2. migrates the plugin with AbiMigrate and runs the updater again with -DependentBundle: the SE
 #      and the migrated plugin must be installed together and the receipt must record both.
-# The real game is only read (junctions to Managed and BepInEx/core, a copy of CrusaderDE.dll).
+# The real game is only read (junctions to Managed and BepInEx/core, a copy of CrusaderDE.dll); the
+# junctions are removed when the test ends, pass or fail, so no temp folder keeps a link into the game.
 # Official release queries are real (read-only GitLab API). No game launch, no input, no deletes.
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -27,6 +28,10 @@ $f=Join-Path $fixture 'game'
 New-Item -ItemType Directory -Force -Path (Join-Path $f 'BepInEx/plugins'),(Join-Path $f 'BepInEx/config'),(Join-Path $f 'BepInEx/patchers'),(Join-Path $f "$data/Plugins/x86_64") | Out-Null
 New-Item -ItemType Junction -Path (Join-Path $f 'BepInEx/core') -Target (Join-Path $GamePath 'BepInEx/core') | Out-Null
 New-Item -ItemType Junction -Path (Join-Path $f "$data/Managed") -Target (Join-Path $GamePath "$data/Managed") | Out-Null
+$junctions=@((Join-Path $f 'BepInEx/core'),(Join-Path $f "$data/Managed"))
+# Removes only the links (RemoveDirectory on a junction never touches its target).
+function Remove-FixtureJunctions{foreach($j in $junctions){if(Test-Path -LiteralPath $j){[IO.Directory]::Delete($j,$false)}}}
+trap{Remove-FixtureJunctions;break}
 Copy-Item -LiteralPath (Join-Path $GamePath "$data/Plugins/x86_64/CrusaderDE.dll") -Destination (Join-Path $f "$data/Plugins/x86_64/CrusaderDE.dll")
 Copy-Item -LiteralPath $BaselineSeDir -Destination (Join-Path $f 'BepInEx/plugins/000shcdese') -Recurse
 $killSwitch=Join-Path (Split-Path (Split-Path $BaselineSeDir)) 'patchers/SHCDESE.KillSwitch'
@@ -68,4 +73,5 @@ if((FileSha $plugin) -ne $migratedHash){throw 'FAIL: migrated plugin not install
 $receipt=Get-Content -LiteralPath (Join-Path $fixture 'receipt-2.json') -Raw | ConvertFrom-Json
 if(-not $receipt.compatibilityGate.passed -or -not $receipt.dependentBundleReceipt){throw 'FAIL: receipt does not record the gate and the dependent install.'}
 Write-Output "PASS 2: SE $ExpectedVersion and the migrated plugin installed in one transaction (SE $($newSe.Substring(0,12)), plugin $($migratedHash.Substring(0,12))); receipt records gate + dependent install"; $pass++
+Remove-FixtureJunctions
 Write-Output "PASS $pass compatibility-gate integration scenarios; fixture $fixture"
