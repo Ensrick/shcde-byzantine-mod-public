@@ -16,6 +16,10 @@
 //   sdk-contracts --se-dir <candidate SE plugin folder> --game <dir>
 //       The reflection and RVA contracts runtime/sdk/src/Contracts.cs checks at startup, asserted
 //       offline against a candidate SE before it is installed (AbiCheck cannot see reflection).
+//   plugin-graph --game <dir>
+//       Reads [BepInPlugin]/[BepInDependency] from every installed plugin DLL: unique GUIDs, every hard
+//       dependency present (BepInEx silently skips a plugin whose hard dependency is missing), no
+//       dependency cycle, and prints the dependency order BepInEx must respect.
 //   control   --game <dir> --old-se <dir> --abicheck <AbiCheck.dll> --plugin <dll>
 //       AbiCheck must report the given pre-migration plugin as linking against the old SE (exit 0)
 //       and as broken against the installed SE (exit 2): the RED/GREEN pair of the incident.
@@ -45,6 +49,7 @@ switch (mode)
     case "control": Control(opt["--game"], opt["--old-se"], opt["--abicheck"], opt["--plugin"]); break;
     case "sdk-surface": SdkSurface(opt["--fork-se"], opt["--sdk"]); break;
     case "sdk-contracts": SdkContracts(opt["--se-dir"], opt["--game"]); break;
+    case "plugin-graph": PluginGraph(opt["--game"]); break;
     default: Console.Error.WriteLine("usage: AbiTests semantic|mutation|control ..."); return 1;
 }
 Console.WriteLine(failures == 0 ? $"ALL {passes} CHECKS PASSED ({mode})" : $"{failures} FAILED, {passes} passed ({mode})");
@@ -285,6 +290,52 @@ void SdkContracts(string seDir, string game)
     Has("CrusaderDE.MainViewModel.instance (static) and setUpInbuilding", vm?.Fields.Any(f => f.Name == "instance" && f.IsStatic) == true && vm.Methods.Any(m => m.Name == "setUpInbuilding"));
     var fat = gameAsm.GetType("CrusaderDE.FatControler") ?? gameAsm.GetType("FatControler");
     Has("FatControler.NoesisGUIUpdateChecksInGame", fat?.Methods.Any(m => m.Name == "NoesisGUIUpdateChecksInGame") == true);
+}
+
+void PluginGraph(string game)
+{
+    var plugins = Path.Combine(game, "BepInEx", "plugins");
+    var resolver = new DefaultAssemblyResolver();
+    resolver.AddSearchDirectory(Path.Combine(game, "BepInEx", "core"));
+    var nodes = new Dictionary<string, (string Path, string Version, List<(string Guid, bool Hard)> Deps)>(StringComparer.Ordinal);
+    foreach (var dll in Directory.GetFiles(plugins, "*.dll", SearchOption.AllDirectories).Where(f => !f.Contains(Path.DirectorySeparatorChar + "ARM64" + Path.DirectorySeparatorChar)))
+    {
+        ModuleDefinition m;
+        try { m = ModuleDefinition.ReadModule(dll, new ReaderParameters { InMemory = true, AssemblyResolver = resolver }); } catch { continue; }
+        using (m)
+            foreach (var t in m.Types)
+            {
+                var pa = t.CustomAttributes.FirstOrDefault(a => a.AttributeType.FullName == "BepInEx.BepInPlugin");
+                if (pa == null) continue;
+                var guid = (string)pa.ConstructorArguments[0].Value; var ver = (string)pa.ConstructorArguments[2].Value;
+                var deps = t.CustomAttributes.Where(a => a.AttributeType.FullName == "BepInEx.BepInDependency")
+                    .Select(a => ((string)a.ConstructorArguments[0].Value,
+                        a.ConstructorArguments.Count < 2 || a.ConstructorArguments[1].Value is not int flags || (flags & 1) != 0)).ToList();
+                var rel = Path.GetRelativePath(game, dll);
+                if (nodes.ContainsKey(guid)) Fail($"duplicate plugin GUID {guid}: {nodes[guid].Path} and {rel}");
+                nodes[guid] = (rel, ver, deps);
+            }
+    }
+    Pass($"{nodes.Count} plugins with unique GUIDs");
+    foreach (var (guid, n) in nodes)
+        foreach (var (dep, hard) in n.Deps)
+            if (hard && !nodes.ContainsKey(dep)) Fail($"{guid} {n.Version} hard-depends on missing {dep}: BepInEx will skip it");
+    var order = new List<string>(); var state = new Dictionary<string, int>();
+    bool Visit(string g, Stack<string> path)
+    {
+        if (!nodes.ContainsKey(g)) return true;
+        if (state.TryGetValue(g, out var st)) { if (st == 1) { Fail("dependency cycle: " + string.Join(" -> ", path.Reverse()) + " -> " + g); return false; } return true; }
+        state[g] = 1; path.Push(g);
+        foreach (var (d, _) in nodes[g].Deps) if (!Visit(d, path)) return false;
+        path.Pop(); state[g] = 2; order.Add(g); return true;
+    }
+    foreach (var g in nodes.Keys.OrderBy(x => x, StringComparer.Ordinal)) Visit(g, new Stack<string>());
+    Pass("no dependency cycle");
+    foreach (var g in order)
+    {
+        var n = nodes[g];
+        Console.WriteLine($"  {g} {n.Version}" + (n.Deps.Count > 0 ? "  <- " + string.Join(", ", n.Deps.Select(d => d.Guid + (d.Hard ? "" : " (soft)"))) : ""));
+    }
 }
 
 sealed class SeContext : AssemblyLoadContext
