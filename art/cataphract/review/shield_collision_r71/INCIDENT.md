@@ -96,3 +96,12 @@ motion/materials retained, representative current round/teardrop shape coverage
 and per-appearance bounds before export, full multi-angle native review. No
 numerical/solver-only pass, no hidden invalid collider, no freeze hiding an
 unsettled shield, no runtime/install or game acceptance claimed.
+
+Subsequent author verdict, 2026-10-08: "It's great, but I didn't necissarily
+need different versions for every shield, just wanted to pick a shield that
+works with all of them." Exact shown scene/media hashes are recorded in
+`author_approval.json`. The two shown drops have 3D approval. Production scope
+is one shared shield-drop animation; use the larger teardrop candidate as the
+reference and check other retained shapes on the same baked path. Separate
+simulations are not required by default. These compatibility checks remain
+open; this verdict does not certify unshown combinations or in-game behavior.

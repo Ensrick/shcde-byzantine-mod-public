@@ -1,9 +1,15 @@
 # Cataphract R71 — shield collision during death
 
-Native review proposal: the author reopened shield contact in the otherwise approved
+Author approved the two shown R71 previews on 2026-10-08; see `author_approval.json`.
+The production direction is **one shared shield-drop animation**, with the larger
+teardrop candidate as the reference for compatibility checks. Existing round and
+teardrop experiments remain preserved; they are not a requirement for separate
+animations per shield.
+
+The author reopened shield contact in the otherwise approved
 R69 whole fall. Exact R69/R70 checkpoints remain intact. No sprites or game
-installation have been changed. A complete native preview and author verdict
-are required before promotion.
+installation have been changed. Shown native previews are approved; shared-bake compatibility, export and
+in-game acceptance remain open.
 
 `INCIDENT.md` records the rejected trials, actual contact measurements and
 the limits of this method. Do not treat a rigid-body checkbox, a spot check
@@ -14,7 +20,7 @@ simulates a centred rigid shield against the ground, horse armour and closed
 anatomical collision hulls following the original rider. It uses actual shield
 board geometry; straps are not filled into a solid arm-trapping convex hull.
 The rendered body, original fists and all unrelated approved movement remain
-protected. The loose attachment is proposed, not author-approved.
+protected. The release is approved in the shown previews; compatibility with unshown shields remains open.
 
 ## Reproduce headlessly
 
@@ -67,32 +73,32 @@ retained in the preview; no early frozen pose hides it.
 
 `round_saved_checks.json` and `teardrop_saved_checks.json` identify the exact
 scenes. `physical_catalog.json` identifies the individual shield sources.
-`visual_review.json` records inspection coverage once complete. Author
-approval of the release and whole motion remains a separate gate.
+`visual_review.json` records inspection coverage once complete. The shown release has author approval. Unshown combinations and game behavior
+remain separate gates.
 
 ## Scope and remaining gates
 
 The active approved catalog has small round and teardrop families. Older
 triangular/long-kite assets are historical; their current spawn eligibility
 must be resolved before importing them into this scope. Design acceptance
-does not certify death contact. Different physical geometry needs its own
-simulation and actual-surface checks; matching bounds alone does not justify
-reusing a trajectory. Current shield texture/material variants must also be
+does not certify death contact. Different physical geometry needs actual-surface checks against the same
+shared bake; matching bounds alone does not certify compatibility. Resimulation
+is only needed if that shared result fails, not automatically for each design. Current shield texture/material variants must also be
 verified against their exact accepted sources before export.
 
 | Measured surface group | Designs | R71 motion evidence |
 | --- | --- | --- |
 | Small round | All seven accepted round designs | Floral round simulated and fully rendered; appearance swaps still need source/material verification |
 | Teardrop chevrons | White, gold | White chevrons simulated and fully rendered; gold appearance swap not yet reviewed |
-| Teardrop diagonal stripes | White, gold | No candidate motion in this review |
-| Teardrop unraised motifs | Chi Rho, crescent-star, flower-border | No candidate motion in this review |
-| Teardrop B cross | Gold | No candidate motion in this review |
-| Teardrop four-disc cross | Gold | No candidate motion in this review |
+| Teardrop diagonal stripes | White, gold | Pending compatibility check on the shared teardrop bake |
+| Teardrop unraised motifs | Chi Rho, crescent-star, flower-border | Pending compatibility check on the shared teardrop bake |
+| Teardrop B cross | Gold | Pending compatibility check on the shared teardrop bake |
+| Teardrop four-disc cross | Gold | Pending compatibility check on the shared teardrop bake |
 
 This table groups measured actual surfaces, not historical unit names or
-paint colours. It does not grant an automatic shared physics bake. The next
-author review is the release behavior on the two complete candidates; then
-validate each remaining physical group and individual appearance before export.
+paint colours. Next, swap each retained shape onto the shared teardrop bake
+and verify actual contacts and preserved appearance. Keep one production
+animation wherever those checks pass; correct only actual compatibility failures.
 
 For another unit, such as the Mameluke, reuse the method in a new owned review,
 not these raw shield matrices. Different equipment, body motion and attachment
@@ -113,7 +119,7 @@ All source approvals remain historical and limited to what the author saw.
 - A locked driven anchor can conflict with body contact. A strapped result
   would need a coupled, anatomically valid arm correction; do not move the
   hand or distort fingers to hide the conflict. The present route releases
-  the shield; the author has not approved that choice yet.
+  the shield; the author approved the shown release on 2026-10-08.
 - Remove an attachment driver's collider when releasing its joint. Leaving
   a small solid collider inside the board caused the rejected artificial launch.
 - Keep grips hollow. The teardrop uses native Compound Parent with a board
@@ -130,8 +136,8 @@ All source approvals remain historical and limited to what the author saw.
 - `physical_catalog.json` measures all 16 accepted designs. Seven round styles
   share the same physical surfaces. The nine teardrop designs form five
   geometric groups. This review currently checks floral-round and teardrop
-  white-chevron; other teardrop physical groups need separate trajectories
-  and review. Matching only a rectangle or overall size is insufficient.
+  white-chevron; remaining groups need compatibility checks on the common
+  trajectory, not a separate animation by default. Matching only a rectangle or overall size is insufficient.
 
 Primary solver reference: [Blender4.4 collision-shape documentation](https://docs.blender.org/manual/id/4.4/physics/rigid_body/properties/collisions.html).
 This supports the shape definitions, not the success of our local animation.

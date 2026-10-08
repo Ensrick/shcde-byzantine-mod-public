@@ -1,0 +1,48 @@
+{
+  "status": "3D-APPROVED shown R71 shield-drop previews only",
+  "date": "2026-10-08",
+  "author_quote": "It's great, but I didn't necissarily need different versions for every shield, just wanted to pick a shield that works with all of them.",
+  "candidate_commit": "7f677b32f27affc2e468a7fb52b1d646933d076d",
+  "scope": "Shown round and white-chevron teardrop complete death previews; shield release accepted in those shown assemblies.",
+  "production_direction": "One shared shield-drop animation. Use the larger teardrop as the reference candidate; check other shield shapes against that same bake. Separate trajectories are not a requirement.",
+  "canonical_shared_candidate": "teardrop",
+  "canonical_choice": "Agent choice of existing larger-shield candidate, not a separate author selection between trajectories.",
+  "evidence": {
+    "round": {
+      "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\Cataphract_Round_Shield_Death_R71_Preview.blend",
+      "sha256": "6ffd8bf1bafac35810988232be46c2e975bec3bdb1bc3f78f28e7c2a3621cb5d",
+      "shown_game_view": {
+        "path": "round_shield_death_game_r71.gif",
+        "sha256": "b13781ae0671fcf44fb806d29fc76e259661e43ba5df3e2c4d6f98335feb9d42",
+        "frames": 97,
+        "duration_ms": 4850,
+        "pixels": 480,
+        "bytes": 12621271
+      }
+    },
+    "teardrop": {
+      "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\Cataphract_Teardrop_Shield_Death_R71_Preview.blend",
+      "sha256": "27b8c57d02423cb7eacf0c7ff4c99252464ed11696b7dc7addfd8dee620c9cf3",
+      "shown_game_view": {
+        "path": "teardrop_shield_death_game_r71.gif",
+        "sha256": "5294f01586af578298b3b79b8975fe3121e67ef83210f6d7fb68b5f641edfc52",
+        "frames": 97,
+        "duration_ms": 4850,
+        "pixels": 480,
+        "bytes": 10017569
+      }
+    }
+  },
+  "remaining": [
+    "Compatibility checks of all retained shield shapes on the shared bake",
+    "Exact appearance/material preservation on swaps",
+    "Export, routing, installation and author in-game verdict"
+  ],
+  "not_accepted": [
+    "Unshown combinations",
+    "Universal shield compatibility",
+    "Sprites",
+    "Installation",
+    "Game behavior"
+  ]
+}

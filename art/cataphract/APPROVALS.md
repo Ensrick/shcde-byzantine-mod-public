@@ -43,7 +43,7 @@ actions, variant combinations or deployment.
 
 | Arrow death and rider blood | PROPOSED R70, author review pending | review/arrow_death_r70; scene_receipt.json; saved_checks.json; visual_review.json | Complete R69 fall protected; donor horse arrow attached to front armor; rider blood full73..193, including final frame. Three fixed complete native views | Shown assembly only; native export/routing, other variants and game remain open |
 
-| Death shield collision | PROPOSED R71; loose attachment and author visual verdict pending | review/shield_collision_r71; scene receipts, saved checks, physical catalog and visual review | Native rigid-body round and white-chevron teardrop alternatives; body/fists/materials/cloth/lance/arrow/blood retained. Sampled actual surface checks and whole-action native views | R69 fall/spear approval historical; stay-strapped route, other teardrop geometry, export and game not accepted |
+| Death shield collision | 3D-APPROVED shown R71 previews, 2026-10-08 | review/shield_collision_r71/author_approval.json; exact scenes/game-view hashes | Author: "It's great"; one shared shield-drop animation requested. Larger teardrop reference selected for compatibility checking; original fall protected | Unshown shared-bake combinations, export and game remain open; no per-shield animation requirement |
 
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).
