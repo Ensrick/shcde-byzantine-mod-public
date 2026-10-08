@@ -1,0 +1,30 @@
+{
+  "review_commit": "5bb340f42ce30b52017fb301d1b5e22fd23e8a8a",
+  "record_helper_failure": {
+    "observed": "Repository rowcommit completed; caller post-commit verification raised AttributeError because official helper commit is already str. Game/art bytes untouched.",
+    "error": "AttributeError: 'str' object has no attribute 'decode'",
+    "cause": "Wrong return-type assumption in owning wrapper after successful commit",
+    "baseline_red": "'str' object has no attribute 'decode'",
+    "candidate_green": "Exact production AST statement returns the original 40-character commit id",
+    "small_correction": "Use str.strip() and assert canonical string id; add read-only --verify mode",
+    "limits": "Regression is the actual return handling statement, not a second synthetic git transaction."
+  },
+  "binary_committed_sha256": {
+    "cut_review.gif": "0ecd5aff9c1d8c3f460d202b75bab1ef9fa3657b7869f5bac0fa1dd251d1dceb",
+    "cut_review.mp4": "c389e2334c55dba4008c4fc69daa46a82a002b40b55894a31cd61d86efa0eadd",
+    "sheet_quarter.jpg": "56354de71b9e5d8b47bd17bf8e8fdc0a7aadffbf24ceaf441fb9aea61ccf853e",
+    "sheet_side.jpg": "2e592c68c39d1c87ab98d0ec2a8fca99769c92cb9494890c04757908c9f3d67a",
+    "sheet_rear.jpg": "33b22a3aec4037afb5706ddfd9398e7913a5fab9372d52aff088d60bb93f2d34",
+    "sheet_game.jpg": "c940ad226a726e5ae80c3dfee3c0fbcf8a7eb8a1571ae106e29a44696bd0385d",
+    "cut_overview.jpg": "592cf21762541a68fd91f313b03f9470bbb984a38a73ea97b3505723bdfb5b01",
+    "cut_two_angles.gif": "3ee2d03fb0081233fb7b90f7a8cba0d6d9999561c6e66de0f85b1325647c5e43",
+    "cut_two_angles.mp4": "6994842e8eb3b0ea139d516a0a972de1933fd7f86f77c418108a6c3c48a92fc6"
+  },
+  "scene_sha256": "53f4c403ce2132994870515b8b3a88d2834b3b54abc39d72de5fef5e08b15780",
+  "states": {
+    "author_art_review": "pending",
+    "exported": false,
+    "installed": false
+  },
+  "reviewer": "Sol (ChatGPT Codex), self audit"
+}

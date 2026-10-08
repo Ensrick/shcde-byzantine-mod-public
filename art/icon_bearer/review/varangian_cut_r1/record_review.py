@@ -96,11 +96,18 @@ def commit(current):
     namespace={'__name__':'__main__','__file__':str(helper)}
     try:exec(compile(code,str(helper),'exec'),namespace)
     finally:sys.argv=argv
-    new=namespace['commit'].decode().strip()
+    new=namespace['commit'].strip()
+    assert isinstance(new,str) and len(new)==40
     for p in paths:
         if Path(p).suffix not in {'.py','.md','.json'}:
             assert hashlib.sha256(git(['show',new+':'+p]).stdout).hexdigest()==sha(ROOT/p),'Binary media must survive commit exactly'
     print('SCOPED_COMMIT='+new)
+def verify_record(commit_id):
+    media=json.loads((HERE/'media/media_receipt.json').read_text())
+    for name,entry in media['files'].items():
+        path=(HERE/'media'/name).relative_to(ROOT).as_posix()
+        assert hashlib.sha256(git(['show',commit_id+':'+path]).stdout).hexdigest()==entry['sha256'],name
+    print('PASS committed binary media: '+str(len(media['files']))+' exact hashes')
 if __name__=='__main__':
     current=json.loads((HERE/'CURRENT.json').read_text());assert current['state']=='PROPOSED_3D' and not current['installed']
     for p in ('audit.json','receipt.json','fidelity.json'):
@@ -109,4 +116,7 @@ if __name__=='__main__':
     media=json.loads((HERE/'media/media_receipt.json').read_text())
     assert media['agent_review']!='pending' and media['candidate_sha256']==current['candidate_sha256']
     for n,v in media['files'].items():assert sha(HERE/'media'/n)==v['sha256']
-    commit(current)
+    if '--verify' in sys.argv:
+        verify_record(sys.argv[sys.argv.index('--verify')+1])
+    else:
+        commit(current)
