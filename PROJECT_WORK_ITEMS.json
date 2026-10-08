@@ -1050,7 +1050,8 @@
       "scope": "core",
       "owner": "See OWNERS.md; draft assignments remain provisional",
       "sources": [
-        "runtime/economy/MEDIUM_ARMOR_SCOPE.md"
+        "runtime/economy/MEDIUM_ARMOR_SCOPE.md",
+        "runtime/economy/goods-integration/README.md"
       ],
       "current_parts": "Scoped economy/worker/UI/reservation implementations exist; current receipt needs reconciliation.",
       "remaining": "Production/storage/trade/native UI, recruitment bills, carry art/AI and live acceptance.",
@@ -1086,6 +1087,14 @@
           "required": true,
           "evidence": "Historical scope separately requires carry art/AI.",
           "acceptance": "Correct current carried-good visuals; intended AI can produce/purchase/recruit with medium armor."
+        },
+        {
+          "id": "S-ARMOR-05",
+          "title": "Score entries and scenario goods restrictions",
+          "status": "open",
+          "required": true,
+          "evidence": "Issue58 extension0.1.0 INSTALLED from d059496eb75c;90 committed-export checks and whole-install ABI PASS24/5. runtime/economy/goods-integration/README.md and installed.json. Independent map trade switch, direct transaction policy and Medium result counters; native GUI/gameplay acceptance pending.",
+          "acceptance": "Accept Medium mission/skirmish result entries and independent scenario trade controls/All/None, map/save/restart/legacy behavior; resolve documented score/history and other goods-surface gaps. GitHub issue58 stays open until author verification."
         }
       ]
     },

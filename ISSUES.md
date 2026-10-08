@@ -207,7 +207,7 @@ Authority: [GARRISON_NATIVE_UI_2026-10-04.md](../stronghold-static-preview/revie
 
 ### S-ARMOR - Medium armor goods/production/recruitment
 
-Authority: [MEDIUM_ARMOR_SCOPE.md](runtime/economy/MEDIUM_ARMOR_SCOPE.md). Owner: See OWNERS.md; draft assignments remain provisional.
+Authority: [MEDIUM_ARMOR_SCOPE.md](runtime/economy/MEDIUM_ARMOR_SCOPE.md), [README.md](runtime/economy/goods-integration/README.md). Owner: See OWNERS.md; draft assignments remain provisional.
 
 | Work item | State | Evidence/current result | Acceptance / remaining deliverable |
 |---|---|---|---|
@@ -215,6 +215,7 @@ Authority: [MEDIUM_ARMOR_SCOPE.md](runtime/economy/MEDIUM_ARMOR_SCOPE.md). Owner
 | S-ARMOR-02 - Storage/trade/economy UI/save | QA | Stock/trade/UI implementations or candidates exist. | Correct native stock/icon/hover, buy/sell and saved stock behavior. |
 | S-ARMOR-03 - Recruitment bills/reservations | QA | Applicable roster/Garrison requirements and reservation ledger exist. | Consume selected medium armor/gold/weapons/horse once, reject shortages and avoid cancellation duplication. |
 | S-ARMOR-04 - Worker carrying and AI supply | open | Historical scope separately requires carry art/AI. | Correct current carried-good visuals; intended AI can produce/purchase/recruit with medium armor. |
+| S-ARMOR-05 - Score entries and scenario goods restrictions | open | Issue58 extension0.1.0 INSTALLED from d059496eb75c;90 committed-export checks and whole-install ABI PASS24/5. runtime/economy/goods-integration/README.md and installed.json. Independent map trade switch, direct transaction policy and Medium result counters; native GUI/gameplay acceptance pending. | Accept Medium mission/skirmish result entries and independent scenario trade controls/All/None, map/save/restart/legacy behavior; resolve documented score/history and other goods-surface gaps. GitHub issue58 stays open until author verification. |
 
 ### S-DEPOT - Munitions Depot and Vanguard supply
 
@@ -527,4 +528,4 @@ Sources for this ledger: [current installed status](CURRENT_STATUS.md), [design]
 
 | ID | Requirement | State | Evidence / next verification |
 | --- | --- | --- | --- |
-| ARM-GOODS-01 / GitHub58 | Medium armor score entries, independent scenario/skirmish goods restrictions and complete new-good surface audit; parent S-ARMOR | OPEN / PROPOSED0.1.0 | `runtime/economy/goods-integration/README.md`, `QA.md`, committed candidate/checks/guarded stage pipeline. Native-style map trade switch, saved rules, direct trade enforcement and actual Medium event/result counters proposed.90 offline assertions; native worker/GUI boundaries simulated. Native aggregate scoring/history, frontend skirmish overrides, starting goods, objectives, AI/auto-trade/multiplayer and author in-game acceptance remain open. [Public issue58](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/58). |
+| ARM-GOODS-01 / GitHub58 | Medium armor score entries, independent scenario/skirmish goods restrictions and complete new-good surface audit; parent S-ARMOR | OPEN / INSTALLED0.1.0 | `runtime/economy/goods-integration/README.md`, `QA.md`, committed candidate/checks/guarded stage pipeline. Native-style map trade switch, saved rules, direct trade enforcement and actual Medium event/result counters installed from d059496eb75c; receipt20261008-173630, ABI PASS24/5.90 offline assertions; native worker/GUI boundaries simulated. Native aggregate scoring/history, frontend skirmish overrides, starting goods, objectives, AI/auto-trade/multiplayer and author in-game acceptance remain open. [Public issue58](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/58). |

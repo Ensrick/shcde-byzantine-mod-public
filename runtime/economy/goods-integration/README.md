@@ -1,10 +1,14 @@
-# Medium armor goods integration — issue58
+# Medium armor goods integration â€” issue58
 
 Author request October8, 2026: add score-screen entries and goods enable/disable
 mission options for custom scenarios/skirmish, accounting for restricted
 invasion/economic maps and all surfaces touched by a new good.
 
-State: **PROPOSED0.1.0**, not installed or accepted. Companion issue:
+State: **INSTALLED0.1.0 / author acceptance pending**, from commit
+`d059496eb75c6b52c75376ac400853520d10c0ca`. See `installed.json` and the guarded
+installation receipt.90 committed-export checks; whole-install ABI PASS24
+assemblies with5 unchanged warnings;4283 other plugin/config files preserved.
+No game launch or input. Companion issue:
 https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/58
 
 ## Research findings and implemented candidate

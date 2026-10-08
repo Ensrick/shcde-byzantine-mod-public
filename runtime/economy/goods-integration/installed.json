@@ -1,0 +1,73 @@
+{
+  "schema": "medium_goods_install/1",
+  "state": "INSTALLED",
+  "version": "0.1.0",
+  "sourceCommit": "d059496eb75c6b52c75376ac400853520d10c0ca",
+  "installedAt": "2026-10-08T17:37:03.813793-05:00",
+  "guardedReceipt": "runtime/abi/receipts/20261008-173630.json",
+  "installedFiles": [
+    {
+      "target": "BepInEx/plugins/ByzantineGoodsIntegration/ByzantineGoodsIntegration.dll",
+      "sha256": "73C1ADF59DD079E9ECD8398FB9A1B948573BD7E2BAF6C108ECBA9EED7529CE98",
+      "sourceCommit": "d059496eb75c6b52c75376ac400853520d10c0ca",
+      "version": "0.1.0",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineGoodsIntegration/info.json",
+      "sha256": "E6102960085018A2627C7557A848DB2A4052028254DA4AB48AC6D3432BB250B0",
+      "sourceCommit": "d059496eb75c6b52c75376ac400853520d10c0ca",
+      "version": "0.1.0",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 4283,
+  "checks": "BASELINE RED: disabled Medium still available; completed batch absent from custom statistics.\nPASS: 90 policy/persistence/managed-hook assertions. Native worker and GUI calls are simulated; actual shipped private contracts are separately verified. No game launch or writes.",
+  "abiCheck": "PASS: 24 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "dependencies": {
+    "BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll": "6da4346cb295eedb21dfd110616fae298e253e59c1748942a91afe3ec8e2156f",
+    "BepInEx/plugins/ByzantineArmorerUI/assets/medium_armor_normal.png": "edc6b0d5ddf520c1a0043b2a1c320513e2d2444e9433dc7dd12bd35b563c5150",
+    "BepInEx/plugins/000shcdese/SHCDESE.dll": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+    "BepInEx/plugins/000shcdese/R3.dll": "8d77d5e9b30f6bdc2aa60055a5950ea75d259c9d1c9667a04a7d598e1da9d609",
+    "BepInEx/plugins/000shcdese/System.Memory.dll": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+    "BepInEx/core/BepInEx.dll": "8255b28902886085c578b9e427d3073c97002db85176d2090cdeda90ef14ce70",
+    "BepInEx/core/MonoMod.RuntimeDetour.dll": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c",
+    "BepInEx/core/MonoMod.Utils.dll": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9",
+    "BepInEx/core/Mono.Cecil.dll": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6",
+    "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+    "Stronghold Crusader Definitive Edition_Data/Managed/Noesis.NoesisGUI.dll": "98476d3ca84ae0f2dcfbaddcc64b01a1f65474bd44402673fd6856d1b5347648",
+    "Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll": "e468e19789d608b41e2c7fe4f367c7082fece7d1883f568e75870f6c5384cc86",
+    "BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/HUD_Scenario.xaml": "db3fe87f3bf4964051231b90e49bd780d42fca78a5d9503d225573c8440bd5f1",
+    "BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/HUD_MissionOver.xaml": "5aaff1d5aa915d49dc6d28a37fb913475c7b612639f0b2433842272adcfdf90d"
+  },
+  "scriptExtenderCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-08T22:34:59.7387039+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "bepInExCurrency": {
+    "installedVersion": "5.4.23.5",
+    "officialLatestTag": "v5.4.23.5",
+    "officialRelease": "https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5",
+    "checkedDate": "2026-10-08"
+  },
+  "rollbackReceipt": "runtime/abi/receipts/20261008-173630.json",
+  "rollbackRequires": "game closed, shared install lock, current owned file hashes and whole-install ABI check",
+  "gameLaunched": false,
+  "liveAcceptance": "PENDING: native/Unity/Noesis behavior and layout require author verification",
+  "remaining": "Native aggregate scoring/history, frontend skirmish overrides, starting goods, objectives/triggers, AI/auto-trade/multiplayer and full game-surface acceptance remain OPEN."
+}
