@@ -198,6 +198,7 @@ namespace ByzantineUnits
                             xb.x, xb.y, yb.x, yb.y, delta.x, delta.y, out double ax, out double ay))
                             throw new InvalidDataException("Invalid projected fire ray.");
                         emitter.Axis = new Vector2((float)ax, (float)ay);
+                        emitter.Cross = new Vector2((float)(-dy * xb.x + dx * yb.x), (float)(-dy * xb.y + dx * yb.y));
                         emitter.Guided = true;
                     }
                     else
@@ -212,6 +213,7 @@ namespace ByzantineUnits
                 if (!body.enabled || !body.gameObject.activeInHierarchy || body.color.a <= 0 || GameMap.instance == null)
                 { emitter.Hide(); continue; }
                 if (emitter.Pool == null) emitter.Create();
+                emitter.Profile.Spread = emitter.Guided ? 0 : profile.Spread;
                 FlamePlan.Sample(emitter.Profile, elapsed, emitter.Axis.x, emitter.Axis.y, emitter.Samples);
                 double stop = FireStreamRule.RangeFine;
                 if (Combat != null && Combat.TryGetStop(pair.Key, emitter.Global, emitter.Started, out double clippedStop))
@@ -230,7 +232,12 @@ namespace ByzantineUnits
                     Sprite sprite = renderer.sprite;
                     if (sprite == null || sprite.bounds.size.x <= 0 || sprite.bounds.size.y <= 0)
                         throw new InvalidDataException("Native body_fire sprite is unavailable.");
-                    float sx = (float)(p.Width / profile.PixelsPerUnit) / sprite.bounds.size.x;
+                    // Width expands by physical distance, not target distance or
+                    // a separate particle-age setting. Native fallback is unchanged.
+                    double along = p.Age * (double)FireStreamRule.RangeFine / FireStreamRule.TravelTicks;
+                    double width = emitter.Guided ? FireAimRule.ProjectedWidth(along,
+                        emitter.Axis.x, emitter.Axis.y, emitter.Cross.x, emitter.Cross.y) : p.Width / profile.PixelsPerUnit;
+                    float sx = (float)Math.Max(1.0 / profile.PixelsPerUnit, width) / sprite.bounds.size.x;
                     float sy = (float)(p.Length / profile.PixelsPerUnit) / sprite.bounds.size.y;
                     Vector3 center = Vector3.Scale(sprite.bounds.center, new Vector3(sx, sy, 1));
                     renderer.transform.position = emitter.Nozzle + new Vector3((float)p.X, (float)p.Y, 0) +
@@ -256,6 +263,7 @@ namespace ByzantineUnits
                         " stop_fine=" + stop.ToString("F2", CultureInfo.InvariantCulture) +
                         " ray_x=" + emitter.Axis.x.ToString("F4", CultureInfo.InvariantCulture) +
                         " ray_y=" + emitter.Axis.y.ToString("F4", CultureInfo.InvariantCulture) +
+                        " fan_radius_near=" + FireStreamRule.Width(0) + " fan_radius_far=" + FireStreamRule.Width(stop).ToString("F2", CultureInfo.InvariantCulture) +
                         " particles=" + emitter.Samples.Count);
                 }
             }
@@ -301,7 +309,7 @@ namespace ByzantineUnits
             internal long Started;
             internal bool Captured, Guided, AimNoted;
             internal Vector3 Nozzle;
-            internal Vector2 Axis;
+            internal Vector2 Axis, Cross;
             internal SpriteRenderer[] Pool;
             internal readonly FlameProfile Profile = CreateProfile();
             internal readonly List<FlameParticle> Samples = new List<FlameParticle>(40);

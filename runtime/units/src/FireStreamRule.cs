@@ -24,7 +24,9 @@ namespace ByzantineUnits
         // halves the old opportunities without multiplying rolls by particle rate.
         public static bool IgnitionWindowEnabled(int global, long window) =>
             ((window + ((unchecked((uint)global * 747796405u) >> 16) & 1)) & 1) == 0;
-        public static double Width(double along) => 4 + 4 * Math.Max(0, Math.Min(1, along / RangeFine));
+        // Radius in fine-world units: full width grows from half a tile at the
+        // nozzle to four tiles at maximum range. Visuals project this SAME rule.
+        public static double Width(double along) => 2 + 14 * Math.Max(0, Math.Min(1, along / RangeFine));
 
         public static bool Hits(double x, double y, double bottom, double sx, double sy, double sh,
             double dx, double dy, double slope, double stop, int age, int emittedTicks = EmitTicks)

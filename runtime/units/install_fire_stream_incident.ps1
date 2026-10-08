@@ -33,6 +33,7 @@ try{
  foreach($entry in $protected){if((Get-Sha $entry.path) -cne $entry.sha256){throw 'Protected troop asset changed.'}}
  if((Get-Sha $paths.ConfigFile) -cne $cfgHash -or @(Compare-Fingerprint $others (Get-OthersFingerprint $paths)).Count){throw 'Other plugin/config changed.'}
  $before.version=$plan.version; $before.sourceCommit=$plan.sourceCommit; $before.installedAt=(Get-Date).ToString('o')
+ $before.builtFrom="Committed Fire Siphoner scoped delta over exact installed $($plan.baselineVersion) source; Sentinel/Garrison and withdrawn attack audio preserved"
  $before.buildFolder=$plan.source; $before.gameStarted=$false
  $before.files=@($before.files | Where-Object {$_.path -notin @('ByzantineUnits.dll','info.json')})+@(
   foreach($name in @('ByzantineUnits.dll','info.json')){
@@ -40,7 +41,7 @@ try{
    [pscustomobject]@{path=$name;sha256=Get-Sha $file.FullName;bytes=$file.Length}
   })
  $event=[pscustomobject]@{version=$plan.version;sourceCommit=$plan.sourceCommit;assemblySha256=$plan.dllSha256;
-  backup=$backup;rangeTiles=7;damagePerPulse=75;attackSounds='withdrawn';offlineChecks=$plan.offlineChecks;liveAcceptance='pending author';gameStarted=$false}
+  backup=$backup;rangeTiles=7;fanRadiusNearFine=2;fanRadiusFarFine=16;damagePerPulse=75;attackSounds='withdrawn';offlineChecks=$plan.offlineChecks;liveAcceptance='pending author';gameStarted=$false}
  $before | Add-Member -NotePropertyName fireStreamIncident -NotePropertyValue $event -Force
  Write-Json $RecordPath $before; Write-Json (Join-Path $backup 'receipt.json') $event
  Copy-Item -LiteralPath $plan.compiledScope -Destination (Join-Path $backup 'compiled-scope.json')

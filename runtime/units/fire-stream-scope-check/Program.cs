@@ -13,7 +13,7 @@ using var after = ModuleDefinition.ReadModule(args[1], new ReaderParameters { As
 IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> ts) => ts.SelectMany(t => new[] { t }.Concat(Types(t.NestedTypes)));
 string[] owned = { "FireAimRule", "FireStreamRule", "FireSiphonerCombat", "FireSiphonerFlames", "FireDamageHook" };
 bool Owned(string name) => owned.Any(n => name == "ByzantineUnits." + n || name.StartsWith("ByzantineUnits." + n + "/", StringComparison.Ordinal));
-string Normalize(object value) => (value?.ToString() ?? "null").Replace(before.Assembly.Name.Version.ToString(3), "RELEASE_VERSION").Replace("0.1.51", "RELEASE_VERSION");
+string Normalize(object value) => (value?.ToString() ?? "null").Replace(before.Assembly.Name.Version.ToString(3), "RELEASE_VERSION").Replace("0.1.52", "RELEASE_VERSION");
 string Instruction(MethodDefinition m, Mono.Cecil.Cil.Instruction i)
 {
     // C# inlines constants in the two existing exact-ID range adapters. Permit
@@ -64,9 +64,9 @@ foreach (string method in new[] { ".ctor", "Dispose" })
     if (Method(a) != Method(b)) throw new Exception("Native attach/detach changed: " + method);
 }
 if (!before.AssemblyReferences.Select(r => r.FullName).Order().SequenceEqual(after.AssemblyReferences.Select(r => r.FullName).Order())) throw new Exception("Assembly dependencies changed.");
-if (after.Assembly.Name.Version != new Version(0,1,51,0)) throw new Exception("Expected 0.1.51 candidate.");
+if (after.Assembly.Name.Version != new Version(0,1,52,0)) throw new Exception("Expected 0.1.52 candidate.");
 foreach (var t in Types(after.Types).Where(t => Owned(t.FullName)))
 foreach (var m in t.Methods.Where(m => m.HasBody))
     if (m.Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().Any(c => c.Name == "playSFX" || c.Name == "OnUnitTakeMeleeDamage")) throw new Exception("Forbidden attack audio call.");
-File.WriteAllText(args[3], JsonSerializer.Serialize(new { baselineSha256=Sha(args[0]), candidateSha256=Sha(args[1]), preservedMethods=preserved, preservedTypes=oldTypes.Count, version="0.1.51", allowedTypes=owned, liveAcceptance="pending author" },new JsonSerializerOptions{WriteIndented=true}));
+File.WriteAllText(args[3], JsonSerializer.Serialize(new { baselineSha256=Sha(args[0]), candidateSha256=Sha(args[1]), preservedMethods=preserved, preservedTypes=oldTypes.Count, version="0.1.52", allowedTypes=owned, liveAcceptance="pending author" },new JsonSerializerOptions{WriteIndented=true}));
 Console.WriteLine($"PASS {preserved} unrelated methods / {oldTypes.Count} type layouts preserved; no added attack audio/dependencies.");

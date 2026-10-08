@@ -1,8 +1,14 @@
 {
-  "version": "0.1.51",
-  "baselineVersion": "0.1.49",
-  "baselineSha256": "A4289025483D1566E725F9FB2E9A06058FC707AC172A5E4558EF78F8D55B140D",
-  "delta": ["FireAimRule.cs", "FireStreamRule.cs", "FireSiphonerCombat.cs", "FireSiphonerFlames.cs", "FireDamageHook.cs"],
-  "reason": "F-04/F-05: shared exact combat/visual ray, seven-tile range and bounded recipient/target HP diagnostics",
+  "version": "0.1.52",
+  "baselineVersion": "0.1.50",
+  "baselineSha256": "506F3F6BF45186C5476E18A096BC29CA71305301F99C32EB16C7318EEB575665",
+  "delta": [
+    "FireAimRule.cs",
+    "FireStreamRule.cs",
+    "FireSiphonerCombat.cs",
+    "FireSiphonerFlames.cs",
+    "FireDamageHook.cs"
+  ],
+  "reason": "Distance-dependent visual and damage fan; retains F-04/F-05 seven-tile exact aim and bounded damage diagnostics; preserves installed Sentinel R70",
   "customAttackAudio": "withdrawn; unchanged"
 }
