@@ -1,0 +1,20 @@
+{
+  "status": "Offline regression GREEN; author visual approval pending",
+  "old_recovery_fit": "RED: 0.376 m error on source-equivalent return pose",
+  "candidate_max_hand_target_error_m": 0.05705153529805202,
+  "candidate_max_shaft_aim_error_deg": 1.1917331139311174,
+  "observed_drive_world": {
+    "sample_frames": [
+      13,
+      34
+    ],
+    "forward_m": 0.517,
+    "hand_drop_m": 0.1120000000000001
+  },
+  "constant_grip_station_m": 1.375,
+  "source_native_seconds": 2,
+  "recipient_seconds": 2.5,
+  "source_whole_cycle_review": "source_side_whole_cycle.jpg",
+  "correction": "Known feasible initial/rest seeds prevent recovery solver branch drift; unchanged evaluated containment guard selects minimal 15 mm additional outward ready/recovery fitting; original fingers/native limits untouched. Speed-path hidden meshes are restored for actual guard inspection.",
+  "scope": "Key fitting and integer full-equipped body/weapon preflight before fresh cape. Not clinical anatomy, continuous collision, saved-scene or in-game verification."
+}

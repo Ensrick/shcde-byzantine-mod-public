@@ -1,0 +1,54 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "seam_mm": 257.1798405988388,
+      "root_error_m": 0.0,
+      "edge_stretch": {
+        "p95": 1.0157077954831266,
+        "max": 1.1721492560427043
+      },
+      "step_rms_mm": 10.607846436858678,
+      "passes": false
+    },
+    {
+      "cycle": 2,
+      "seam_mm": 88.66760657203315,
+      "root_error_m": 0.0,
+      "edge_stretch": {
+        "p95": 1.0151528087610016,
+        "max": 1.131851765253526
+      },
+      "step_rms_mm": 10.550663755047283,
+      "passes": false
+    },
+    {
+      "cycle": 3,
+      "seam_mm": 58.902690463406145,
+      "root_error_m": 0.0,
+      "edge_stretch": {
+        "p95": 1.0151709024497766,
+        "max": 1.1533486024484312
+      },
+      "step_rms_mm": 10.618932892196455,
+      "passes": false
+    },
+    {
+      "cycle": 4,
+      "seam_mm": 61.3269866737928,
+      "root_error_m": 0.0,
+      "edge_stretch": {
+        "p95": 1.0151592331385277,
+        "max": 1.1268402703218403
+      },
+      "step_rms_mm": 10.751469156786671,
+      "passes": false
+    }
+  ],
+  "unchanged_gates": {
+    "raw_seam_mm": 50,
+    "p95_stretch": 1.06,
+    "max_stretch": 1.25,
+    "root_error_m": 1e-06
+  }
+}

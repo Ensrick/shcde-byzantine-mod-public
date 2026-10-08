@@ -1,0 +1,5 @@
+{
+  "status": "REJECTED fitting before review",
+  "fact": "Forward pass falls into a clamped local solver branch during recovery; end target matches initial target but returned hand error reaches 0.376 m / shaft error 15.4 degrees. No render/export/install.",
+  "correction": "Include the known feasible initial/rest control seeds per key and reuse same initial pose for source-identical endpoint hold; native constraints remain unchanged."
+}

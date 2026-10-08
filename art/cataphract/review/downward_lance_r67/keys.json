@@ -1,0 +1,1741 @@
+{
+  "donor": {
+    "source": "art\\border_rider\\review\\underhand_stab_r118\\_work\\Border_Rider_Underhand_Down_Stab_R118.blend",
+    "sha256": "77b5fe3a3733958c95086c2f0d880012e9debe68e94c81b7978a8b5ededcbb64",
+    "approval": "art/border_rider/review/underhand_stab_r118/README.md",
+    "range": [
+      1,
+      49
+    ]
+  },
+  "source_scene_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+  "mount": [
+    [
+      0.9986845850944519,
+      0.007808060385286808,
+      -0.050676506012678146,
+      0.03822599723935127
+    ],
+    [
+      0.007808060385286808,
+      0.9536523222923279,
+      0.3008092939853668,
+      -0.3222239017486572
+    ],
+    [
+      0.050676506012678146,
+      -0.3008092939853668,
+      0.9523369669914246,
+      -1.3111026287078857
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "keys": [
+    {
+      "frame": 0,
+      "hand": [
+        0.2921343624591828,
+        0.052925676107406616,
+        -0.3873363435268402
+      ],
+      "elbow": [
+        0.1286871016025543,
+        -0.13454224914312363,
+        -0.16491752862930298
+      ],
+      "direction": [
+        -9.493342076893896e-05,
+        0.9320588707923889,
+        -0.3623071014881134
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -19.1580024505599,
+        21.99632270840778,
+        -28.80121610727899,
+        58.38252335221095,
+        -43.180038365066025,
+        24.962675481824796,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.0262241685370333,
+        "shaft_aim_error_deg": 0.3280534522271835,
+        "cost": 6.715441683899287,
+        "outward_clearance_adjustment_m": 0.015000000000000013,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.08071817734162323,
+          "elbow_below_shoulder_m": 0.19976818561553955,
+          "elbow_sleeve_clearance_m": 0.03242404729127884,
+          "forearm_capsule_clearance_m": 0.04242404729127884,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05993565544486046
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.015001553110778332
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "hand": [
+        0.29427707552909854,
+        0.02027050405740738,
+        -0.3313872814178467
+      ],
+      "elbow": [
+        0.1271628773212433,
+        -0.17196422070264816,
+        -0.11586767435073853
+      ],
+      "direction": [
+        -0.0012518460862338543,
+        0.9335404634475708,
+        -0.35846996307373047
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -29.638389595530597,
+        8.889519262679014,
+        -35.69341251970394,
+        77.35146972747106,
+        -40.323656865550646,
+        24.99961057907443,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.03133210280031021,
+        "shaft_aim_error_deg": 0.4219727154613843,
+        "cost": 9.032938653448605,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 694,
+          "elbow_outward_m": 0.08666382398223504,
+          "elbow_below_shoulder_m": 0.1784902811050415,
+          "elbow_sleeve_clearance_m": 0.048520117700099945,
+          "forearm_capsule_clearance_m": 0.05852011770009995,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.0882425457239151
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.037622034549713135
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 10,
+      "hand": [
+        0.30194299280643466,
+        0.015591509640216827,
+        -0.2882957458496094
+      ],
+      "elbow": [
+        0.11096065104007721,
+        -0.18675017356872559,
+        -0.1041412353515625
+      ],
+      "direction": [
+        -5.380347647587769e-05,
+        0.9320780038833618,
+        -0.36225757002830505
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -28.89150891596816,
+        -3.4770658839842774,
+        -38.28324071374391,
+        88.88519849816925,
+        -43.47439683663026,
+        24.999890986996192,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.02838142212991275,
+        "shaft_aim_error_deg": 0.3753441879364709,
+        "cost": 8.072296976224436,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 703,
+          "elbow_outward_m": 0.11088383570313454,
+          "elbow_below_shoulder_m": 0.1687849760055542,
+          "elbow_sleeve_clearance_m": 0.07215834379196168,
+          "forearm_capsule_clearance_m": 0.08215834379196167,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.10047852247953415
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.06298806518316269
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "hand": [
+        0.3013768380880356,
+        0.019335009157657623,
+        -0.28332000970840454
+      ],
+      "elbow": [
+        0.105744127035141,
+        -0.18651678413152695,
+        -0.10815668106079102
+      ],
+      "direction": [
+        -0.0001158798550022766,
+        0.9320863485336304,
+        -0.3622361123561859
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -28.452089192679427,
+        -3.751529915561483,
+        -37.453175948765,
+        90.7837160801266,
+        -45.60849419681953,
+        24.999956145020196,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.027240397730507477,
+        "shaft_aim_error_deg": 0.3609944407379501,
+        "cost": 7.722857194495911,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 704,
+          "elbow_outward_m": 0.11027653515338898,
+          "elbow_below_shoulder_m": 0.17110109329223633,
+          "elbow_sleeve_clearance_m": 0.07104460120201112,
+          "forearm_capsule_clearance_m": 0.08104460120201111,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.09732993692159653
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.06033701449632645
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 20,
+      "hand": [
+        0.31544661879539493,
+        0.04114167392253876,
+        -0.3193650245666504
+      ],
+      "elbow": [
+        0.14392462730407715,
+        -0.16095713339745998,
+        -0.11712926626205444
+      ],
+      "direction": [
+        -0.005232713185250759,
+        0.9338622689247131,
+        -0.3575946092605591
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -21.335763475315467,
+        11.73693343250935,
+        -34.44977719645945,
+        74.67834859254313,
+        -42.85811791737734,
+        24.999857284198583,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.03140965532863866,
+        "shaft_aim_error_deg": 0.4149587781944424,
+        "cost": 9.35911220557428,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.10103162706946023,
+          "elbow_below_shoulder_m": 0.18095970153808594,
+          "elbow_sleeve_clearance_m": 0.05394393175840378,
+          "forearm_capsule_clearance_m": 0.06394393175840378,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.09263479709625244
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.042801544070243835
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 24,
+      "hand": [
+        0.32781949996948245,
+        0.09213830530643463,
+        -0.3819822371006012
+      ],
+      "elbow": [
+        0.17561710238456726,
+        -0.09443487226963043,
+        -0.1509963870048523
+      ],
+      "direction": [
+        -0.004521059803664684,
+        0.9327946901321411,
+        -0.3603798747062683
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        0.2864631430265199,
+        23.00798519835957,
+        -33.60269005081412,
+        31.843284608082236,
+        -21.623464697574743,
+        24.99916775788484,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.03192083830572044,
+        "shaft_aim_error_deg": 0.36476894734760196,
+        "cost": 6.985454020507076,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 685,
+          "elbow_outward_m": 0.143345951102674,
+          "elbow_below_shoulder_m": 0.17219269275665283,
+          "elbow_sleeve_clearance_m": 0.08825067400932313,
+          "forearm_capsule_clearance_m": 0.09825067400932312,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.10751340538263321
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.05939849093556404
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 25,
+      "hand": [
+        0.3343526309728623,
+        0.11762413382530212,
+        -0.3922310471534729
+      ],
+      "elbow": [
+        0.1847081369161606,
+        -0.06598959863185883,
+        -0.1572381854057312
+      ],
+      "direction": [
+        -0.0038557318039238453,
+        0.9329976439476013,
+        -0.35986194014549255
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        6.5920956616200055,
+        16.704516294497104,
+        -37.53450869853244,
+        19.343698474902865,
+        -5.661487313277337,
+        24.99886879984903,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.023596245295509438,
+        "shaft_aim_error_deg": 0.32020556487083884,
+        "cost": 5.828641540805344,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 680,
+          "elbow_outward_m": 0.1646490255370736,
+          "elbow_below_shoulder_m": 0.15946698188781738,
+          "elbow_sleeve_clearance_m": 0.10873890638351441,
+          "forearm_capsule_clearance_m": 0.1187389063835144,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.12758994102478027
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.07609768211841583
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 26,
+      "hand": [
+        0.34502005934715274,
+        0.143183171749115,
+        -0.39211970567703247
+      ],
+      "elbow": [
+        0.19527140617370606,
+        -0.038753509521484375,
+        -0.15589195489883423
+      ],
+      "direction": [
+        -0.001936526270583272,
+        0.9310482740402222,
+        -0.3648909032344818
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        10.957243383054829,
+        25.365675840404265,
+        -37.786177554347574,
+        12.745224098902169,
+        -8.643560512800594,
+        24.99912143495709,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.021141343986338847,
+        "shaft_aim_error_deg": 0.2748253344580246,
+        "cost": 5.695266318712474,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 681,
+          "elbow_outward_m": 0.17481547314673662,
+          "elbow_below_shoulder_m": 0.15414059162139893,
+          "elbow_sleeve_clearance_m": 0.11970186948776246,
+          "forearm_capsule_clearance_m": 0.12970186948776247,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.1366589516401291
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.08794926106929779
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 28,
+      "hand": [
+        0.3467451220750809,
+        0.19288793206214905,
+        -0.39463725686073303
+      ],
+      "elbow": [
+        0.19691436350345612,
+        0.010750234127044678,
+        -0.15861672163009644
+      ],
+      "direction": [
+        -0.0009429988567717373,
+        0.9316680431365967,
+        -0.3633095622062683
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        49.42309599673814,
+        70.37225613829517,
+        0.6149438696724594,
+        5.000028622709892,
+        -50.0,
+        24.770427453185206,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.03255893295782059,
+        "shaft_aim_error_deg": 0.4215087428454995,
+        "cost": 6.9129379629642616,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 667,
+          "elbow_outward_m": 0.1873229593038559,
+          "elbow_below_shoulder_m": 0.14901185035705566,
+          "elbow_sleeve_clearance_m": 0.13413789093494416,
+          "forearm_capsule_clearance_m": 0.14413789093494417,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.13028039038181305
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.14900554716587067
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 30,
+      "hand": [
+        0.3386238700151444,
+        0.21907737851142883,
+        -0.3989618122577667
+      ],
+      "elbow": [
+        0.1884123569726944,
+        0.037151187658309937,
+        -0.16301977634429932
+      ],
+      "direction": [
+        -0.00017460345407016575,
+        0.931406557559967,
+        -0.3639804422855377
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        49.77388840080876,
+        71.24771420806508,
+        2.0076162257687415,
+        5.0,
+        -49.87147125766015,
+        12.20811987022976,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.04959806510222818,
+        "shaft_aim_error_deg": 0.9907107215390043,
+        "cost": 9.397192725044757,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 665,
+          "elbow_outward_m": 0.1852344423532486,
+          "elbow_below_shoulder_m": 0.15511059761047363,
+          "elbow_sleeve_clearance_m": 0.13197209656238557,
+          "forearm_capsule_clearance_m": 0.14197209656238557,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.12772785127162933
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.14814290404319763
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 32,
+      "hand": [
+        0.33637701332569125,
+        0.22658821940422058,
+        -0.3991403579711914
+      ],
+      "elbow": [
+        0.185688573718071,
+        0.044320493936538696,
+        -0.16376709938049316
+      ],
+      "direction": [
+        -0.0002536734682507813,
+        0.9316427111625671,
+        -0.36337560415267944
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        53.84005798774033,
+        72.20820633776472,
+        5.927824798075719,
+        5.0,
+        -50.0,
+        11.912264128316203,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.05546095367351103,
+        "shaft_aim_error_deg": 1.1587651781896409,
+        "cost": 10.871271245274807,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 662,
+          "elbow_outward_m": 0.18601364269852638,
+          "elbow_below_shoulder_m": 0.15491759777069092,
+          "elbow_sleeve_clearance_m": 0.13297832727432252,
+          "forearm_capsule_clearance_m": 0.14297832727432253,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.1286652833223343
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.15133006870746613
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 34,
+      "hand": [
+        0.3356778508424759,
+        0.22842544317245483,
+        -0.39924970269203186
+      ],
+      "elbow": [
+        0.1848234122991562,
+        0.04601570963859558,
+        -0.16409289836883545
+      ],
+      "direction": [
+        -0.00032176374224945903,
+        0.9317455887794495,
+        -0.3631115257740021
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        55.12554068569515,
+        72.31274739138033,
+        7.150157855166109,
+        5.0063478393341665,
+        -50.0,
+        11.846561416074744,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.05698225374062158,
+        "shaft_aim_error_deg": 1.1915688692259196,
+        "cost": 11.27297968048884,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 660,
+          "elbow_outward_m": 0.18627098575234413,
+          "elbow_below_shoulder_m": 0.1548212766647339,
+          "elbow_sleeve_clearance_m": 0.1333053481578827,
+          "forearm_capsule_clearance_m": 0.1433053481578827,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.12898223102092743
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.15209613740444183
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 35,
+      "hand": [
+        0.3356778508424759,
+        0.22842544317245483,
+        -0.39924970269203186
+      ],
+      "elbow": [
+        0.1848234122991562,
+        0.04601570963859558,
+        -0.16409289836883545
+      ],
+      "direction": [
+        -0.00032176374224945903,
+        0.9317455887794495,
+        -0.3631115257740021
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        55.26430030995618,
+        72.32012638618417,
+        7.357970807898823,
+        5.0,
+        -50.0,
+        11.87418763702282,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.05695760562152195,
+        "shaft_aim_error_deg": 1.1917331139311174,
+        "cost": 11.269455519578335,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 661,
+          "elbow_outward_m": 0.18613351695239544,
+          "elbow_below_shoulder_m": 0.15499651432037354,
+          "elbow_sleeve_clearance_m": 0.13314399838447571,
+          "forearm_capsule_clearance_m": 0.14314399838447572,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.1287968009710312
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.15198029577732086
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 36,
+      "hand": [
+        0.3356778508424759,
+        0.22842544317245483,
+        -0.39924970269203186
+      ],
+      "elbow": [
+        0.1848234122991562,
+        0.04601570963859558,
+        -0.16409289836883545
+      ],
+      "direction": [
+        -0.00032176374224945903,
+        0.9317455887794495,
+        -0.3631115257740021
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        55.26430030995618,
+        72.32012638618417,
+        7.357970807898823,
+        5.0,
+        -50.0,
+        11.87418763702282,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.05695737236161463,
+        "shaft_aim_error_deg": 1.1917331139311174,
+        "cost": 11.269386633564348,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 661,
+          "elbow_outward_m": 0.18613339215517044,
+          "elbow_below_shoulder_m": 0.15498077869415283,
+          "elbow_sleeve_clearance_m": 0.13314416229724885,
+          "forearm_capsule_clearance_m": 0.14314416229724886,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.12879678606987
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.15198031067848206
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 40,
+      "hand": [
+        0.33568314075469974,
+        0.22827008366584778,
+        -0.3992875814437866
+      ],
+      "elbow": [
+        0.18483397722244263,
+        0.04586029052734375,
+        -0.16412711143493652
+      ],
+      "direction": [
+        -0.0003273957408964634,
+        0.931746244430542,
+        -0.3631100654602051
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        55.2240689990165,
+        72.29731330133257,
+        7.381395014519152,
+        5.001990591284841,
+        -50.0,
+        11.848937956336943,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.05705153529805202,
+        "shaft_aim_error_deg": 1.1653326185200197,
+        "cost": 11.23703955730482,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 661,
+          "elbow_outward_m": 0.18598866648972034,
+          "elbow_below_shoulder_m": 0.1550823450088501,
+          "elbow_sleeve_clearance_m": 0.1329708468914032,
+          "forearm_capsule_clearance_m": 0.1429708468914032,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.12860824167728424
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.1517738550901413
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "hand": [
+        0.33723248898983005,
+        0.22365427017211914,
+        -0.39907488226890564
+      ],
+      "elbow": [
+        0.18657996118068695,
+        0.04132199287414551,
+        -0.1637284755706787
+      ],
+      "direction": [
+        -0.00040655507473275065,
+        0.9317076802253723,
+        -0.3632088601589203
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        53.38136563830962,
+        71.6110231542574,
+        5.525894674185765,
+        5.0,
+        -50.0,
+        12.08410758463291,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.05302427010570047,
+        "shaft_aim_error_deg": 1.0842616881665534,
+        "cost": 10.209747600695882,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 663,
+          "elbow_outward_m": 0.18577787838876247,
+          "elbow_below_shoulder_m": 0.15476727485656738,
+          "elbow_sleeve_clearance_m": 0.1326782476902008,
+          "forearm_capsule_clearance_m": 0.14267824769020082,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.12834931910037994
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.15016894042491913
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 50,
+      "hand": [
+        0.3404769635200501,
+        0.2128961980342865,
+        -0.39836907386779785
+      ],
+      "elbow": [
+        0.1902806794643402,
+        0.03075587749481201,
+        -0.16258269548416138
+      ],
+      "direction": [
+        -0.0005749472766183317,
+        0.9316026568412781,
+        -0.3634779453277588
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        48.49494716242344,
+        69.82048703449482,
+        0.9357027397936519,
+        5.0,
+        -49.99750526633541,
+        11.795390501337213,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.044107134060205055,
+        "shaft_aim_error_deg": 0.8481143542765623,
+        "cost": 8.277185188623172,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 667,
+          "elbow_outward_m": 0.1844177581369877,
+          "elbow_below_shoulder_m": 0.15498828887939453,
+          "elbow_sleeve_clearance_m": 0.1309794557094574,
+          "forearm_capsule_clearance_m": 0.1409794557094574,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.12673825025558472
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.14499792456626892
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 55,
+      "hand": [
+        0.34353432416915897,
+        0.19656619429588318,
+        -0.3976374566555023
+      ],
+      "elbow": [
+        0.1939476764202118,
+        0.014663249254226685,
+        -0.1612815260887146
+      ],
+      "direction": [
+        -0.0008572789374738932,
+        0.9314707517623901,
+        -0.3638150990009308
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        42.95834714641381,
+        66.95591147605572,
+        -3.9533203420748233,
+        5.00114462853407,
+        -49.99652332191798,
+        12.01363745203868,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.03084626652436772,
+        "shaft_aim_error_deg": 0.5047421751232153,
+        "cost": 6.528826549584454,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 668,
+          "elbow_outward_m": 0.18183673173189163,
+          "elbow_below_shoulder_m": 0.15574932098388672,
+          "elbow_sleeve_clearance_m": 0.1278424483537674,
+          "forearm_capsule_clearance_m": 0.1378424483537674,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.12384308129549026
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.1367267519235611
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "hand": [
+        0.3404810017347336,
+        0.1716596484184265,
+        -0.4006110429763794
+      ],
+      "elbow": [
+        0.19146718442440033,
+        -0.010401785373687744,
+        -0.1640148162841797
+      ],
+      "direction": [
+        -0.0018260679207742214,
+        0.9316826462745667,
+        -0.36326873302459717
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        31.649390085402935,
+        60.67894264236182,
+        -11.40678912772128,
+        10.059120480096,
+        -48.173318453510156,
+        16.513805678605145,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.01946413295886099,
+        "shaft_aim_error_deg": 0.23656256136676027,
+        "cost": 5.970294376160288,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 681,
+          "elbow_outward_m": 0.16997530031949282,
+          "elbow_below_shoulder_m": 0.16424214839935303,
+          "elbow_sleeve_clearance_m": 0.11426540434360505,
+          "forearm_capsule_clearance_m": 0.12426540434360504,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.11275110393762589
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.11403439193964005
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 65,
+      "hand": [
+        0.33130772769451144,
+        0.14018350839614868,
+        -0.4036283493041992
+      ],
+      "elbow": [
+        0.18254869043827057,
+        -0.04223078489303589,
+        -0.16714370250701904
+      ],
+      "direction": [
+        -0.002769454848021269,
+        0.9320288896560669,
+        -0.36237335205078125
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        12.11597242952524,
+        38.75414426832699,
+        -28.785085030662763,
+        15.93915972679792,
+        -27.62882634442723,
+        24.349512662568657,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.02065485778535668,
+        "shaft_aim_error_deg": 0.2825486242228694,
+        "cost": 5.698993958054485,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 680,
+          "elbow_outward_m": 0.15886566508561373,
+          "elbow_below_shoulder_m": 0.16864311695098877,
+          "elbow_sleeve_clearance_m": 0.102192200422287,
+          "forearm_capsule_clearance_m": 0.11219220042228699,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.11254220455884933
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.07210048288106918
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 70,
+      "hand": [
+        0.31117020905017856,
+        0.10395792126655579,
+        -0.40654051303863525
+      ],
+      "elbow": [
+        0.16173412263393402,
+        -0.07895366847515106,
+        -0.17086809873580933
+      ],
+      "direction": [
+        -0.002880519488826394,
+        0.9323832988739014,
+        -0.3614596426486969
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        2.4321882098589693,
+        30.64005491457938,
+        -28.415058338103776,
+        27.35937349301053,
+        -28.722062506272515,
+        24.998653762827093,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.025954971587190793,
+        "shaft_aim_error_deg": 0.3292442263398665,
+        "cost": 6.123183446862865,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.13321453984826803,
+          "elbow_below_shoulder_m": 0.18327009677886963,
+          "elbow_sleeve_clearance_m": 0.07735421478748322,
+          "forearm_capsule_clearance_m": 0.08735421478748322,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.09237206727266312
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.04352965205907822
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 75,
+      "hand": [
+        0.28834861874580386,
+        0.07241234183311462,
+        -0.4040277302265167
+      ],
+      "elbow": [
+        0.1374693250656128,
+        -0.11075974255800247,
+        -0.16947978734970093
+      ],
+      "direction": [
+        -0.0016825215425342321,
+        0.932418167591095,
+        -0.36137712001800537
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -10.972255105309312,
+        32.16726652284149,
+        -25.401730735750895,
+        47.6489546490902,
+        -41.89711144668957,
+        24.99705764353016,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.02821730497287054,
+        "shaft_aim_error_deg": 0.3522151130139714,
+        "cost": 6.907025876690214,
+        "outward_clearance_adjustment_m": 0.0,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 688,
+          "elbow_outward_m": 0.08694775332696736,
+          "elbow_below_shoulder_m": 0.20224535465240479,
+          "elbow_sleeve_clearance_m": 0.03457856893539429,
+          "forearm_capsule_clearance_m": 0.04457856893539429,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05430876463651657
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.00943611841648817
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 80,
+      "hand": [
+        0.2927134513854981,
+        0.057939812541007996,
+        -0.39571627974510193
+      ],
+      "elbow": [
+        0.1349725604057312,
+        -0.12738819420337677,
+        -0.16746020317077637
+      ],
+      "direction": [
+        -0.0004198863171041012,
+        0.9321655631065369,
+        -0.36203208565711975
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -15.634849602861381,
+        24.22403102642781,
+        -28.11276045390212,
+        52.82752870253675,
+        -40.45124715020047,
+        24.99999899902548,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.02696564109804506,
+        "shaft_aim_error_deg": 0.3483045895903011,
+        "cost": 6.667982044670556,
+        "outward_clearance_adjustment_m": 0.015000000000000013,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 689,
+          "elbow_outward_m": 0.08666905842255801,
+          "elbow_below_shoulder_m": 0.19897985458374023,
+          "elbow_sleeve_clearance_m": 0.03665597707033157,
+          "forearm_capsule_clearance_m": 0.046655977070331575,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05945718288421631
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.015058583579957485
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 85,
+      "hand": [
+        0.29170474708080296,
+        0.05161045491695404,
+        -0.3884315490722656
+      ],
+      "elbow": [
+        0.1303752690553665,
+        -0.13498035818338394,
+        -0.16374093294143677
+      ],
+      "direction": [
+        -0.0001171935218735598,
+        0.9320648312568665,
+        -0.36229151487350464
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -19.146134728736953,
+        22.074567458284903,
+        -29.070055231822867,
+        57.63441950272265,
+        -41.855623593982855,
+        24.999999804972262,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.027018219862789947,
+        "shaft_aim_error_deg": 0.344917429411783,
+        "cost": 6.782646727524257,
+        "outward_clearance_adjustment_m": 0.015000000000000013,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 691,
+          "elbow_outward_m": 0.08154358979663812,
+          "elbow_below_shoulder_m": 0.19869482517242432,
+          "elbow_sleeve_clearance_m": 0.033265493512153625,
+          "forearm_capsule_clearance_m": 0.04326549351215363,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.06066036969423294
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.015907127410173416
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "hand": [
+        0.2921343624591828,
+        0.052925676107406616,
+        -0.3873363435268402
+      ],
+      "elbow": [
+        0.1286871016025543,
+        -0.13454224914312363,
+        -0.16491752862930298
+      ],
+      "direction": [
+        -9.493342076893896e-05,
+        0.9320588707923889,
+        -0.3623071014881134
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -19.1580024505599,
+        21.99632270840778,
+        -28.80121610727899,
+        58.38252335221095,
+        -43.180038365066025,
+        24.962675481824796,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.02662083162585951,
+        "shaft_aim_error_deg": 0.35553277068159933,
+        "cost": 6.712369444277588,
+        "outward_clearance_adjustment_m": 0.015000000000000013,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.08138535980833694,
+          "elbow_below_shoulder_m": 0.19942069053649902,
+          "elbow_sleeve_clearance_m": 0.033080763816833496,
+          "forearm_capsule_clearance_m": 0.0430807638168335,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.06056872010231018
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.0155606335029006
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 95,
+      "hand": [
+        0.2921343624591828,
+        0.052925676107406616,
+        -0.3873363435268402
+      ],
+      "elbow": [
+        0.1286871016025543,
+        -0.13454224914312363,
+        -0.16491752862930298
+      ],
+      "direction": [
+        -9.493342076893896e-05,
+        0.9320588707923889,
+        -0.3623071014881134
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -19.1580024505599,
+        21.99632270840778,
+        -28.80121610727899,
+        58.38252335221095,
+        -43.180038365066025,
+        24.962675481824796,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.026544356992837637,
+        "shaft_aim_error_deg": 0.3488659190822851,
+        "cost": 6.71219000863623,
+        "outward_clearance_adjustment_m": 0.015000000000000013,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.08102334446448367,
+          "elbow_below_shoulder_m": 0.19951391220092773,
+          "elbow_sleeve_clearance_m": 0.03276497095823288,
+          "forearm_capsule_clearance_m": 0.04276497095823288,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.060332041233778
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.015337551943957806
+            }
+          }
+        }
+      }
+    },
+    {
+      "frame": 100,
+      "hand": [
+        0.2921343624591828,
+        0.052925676107406616,
+        -0.3873363435268402
+      ],
+      "elbow": [
+        0.1286871016025543,
+        -0.13454224914312363,
+        -0.16491752862930298
+      ],
+      "direction": [
+        -9.493342076893896e-05,
+        0.9320588707923889,
+        -0.3623071014881134
+      ],
+      "torso": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0
+      ],
+      "controls": [
+        -19.1580024505599,
+        21.99632270840778,
+        -28.80121610727899,
+        58.38252335221095,
+        -43.180038365066025,
+        24.962675481824796,
+        15.0
+      ],
+      "fit": {
+        "hand_error_m": 0.02635027513923722,
+        "shaft_aim_error_deg": 0.34548425507161473,
+        "cost": 6.712378222324262,
+        "outward_clearance_adjustment_m": 0.015000000000000013,
+        "native_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.08135244485310977,
+          "elbow_below_shoulder_m": 0.19957828521728516,
+          "elbow_sleeve_clearance_m": 0.03298679709434509,
+          "forearm_capsule_clearance_m": 0.042986797094345094,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.060366977006196976
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.015400044620037079
+            }
+          }
+        }
+      }
+    }
+  ]
+}

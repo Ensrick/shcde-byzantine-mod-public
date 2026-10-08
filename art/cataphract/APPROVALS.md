@@ -35,5 +35,7 @@ actions, variant combinations or deployment.
 
 | Border Rider medium thrust adapted, steel/Black/floral-round/lance assembly | 3D-APPROVED R66 shown action, 2026-10-07; author: Excellent! Next? | b70ed302; review/border_lance_r66; author_approval.json; review_receipt.json | Approved R127 full 2.5-second motion; original shaft grip now 41.67% from butt, original fists/native bounds/materials protected. Fresh cape, helmet-local approved plume transfer; 150 renders, 100 equipped phases and 201 reopened samples clear listed lance/hand/cape gates | Shown complete action approved; inherited plume contacts and recovery cape fitting retained; downward/high/other loadouts, carrier cadence, sprite export/install pending |
 
+| Border Rider downward thrust adapted, steel/Black/floral-round/lance assembly | PROPOSED R67, author verdict pending | review/downward_lance_r67; review_receipt.json; visual_review.json | Approved R118 complete downward action retimed to 2.5 s; original 1.375 m palm station/fists/native bounds/current materials protected. Fresh action-specific cape, local approved plume; 150 renders, 100 equipped phases and 201 reopened samples pass listed checks | Shown action pending author review; inherited plume flags/recovery fitting explicit; other loadouts, carrier timing, deaths/cheer, sprite export/install pending |
+
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).

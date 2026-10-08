@@ -1,0 +1,296 @@
+{
+  "status": "PROPOSED, author visual verdict pending; no sprite export/install",
+  "baseline_feedback": "art/cataphract/review/border_lance_r66/author_approval.json",
+  "appearance_source": "art/horse/kenchoo_coats/darker_black_r43/_work/Cataphract_Darker_Black_R43.blend",
+  "appearance_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+  "native_donor": "art/border_rider/review/underhand_stab_r118/_work/Border_Rider_Underhand_Down_Stab_R118.blend",
+  "native_donor_sha256": "77b5fe3a3733958c95086c2f0d880012e9debe68e94c81b7978a8b5ededcbb64",
+  "approved_donor_display_sha256": "5cb645c7c57e97b53ddcbed9f34352970a97b1b6852e846684b5a7569607e26f",
+  "donor_approval": "art/border_rider/review/underhand_stab_r118/README.md",
+  "candidate_scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\downward_lance_r67\\Cataphract_Downward_Lance_R67_Preview.blend",
+  "candidate_sha256": "63578185d86379746a7adc26cd5305ce1e4207d6067937b04d855712f1684004",
+  "period_frames": 100,
+  "fps": 40,
+  "seconds": 2.5,
+  "native_donor_seconds": 2.0,
+  "retiming": "Full native 2.0-second action retimed to 2.5 seconds; no truncation",
+  "grip": {
+    "baseline_grip_fraction": 0.16666666666666666,
+    "candidate_grip_fraction": 0.4166666666666667,
+    "approved_donor_fraction": 0.4166666666666667,
+    "baseline_result": "RED",
+    "candidate_result": "GREEN",
+    "fraction_tolerance": 0.005,
+    "source_motion_variation_required_m": 0.5,
+    "donor_native_source": "art/border_rider/review/underhand_stab_r118/_work/Border_Rider_Underhand_Down_Stab_R118.blend",
+    "recipient_mesh_edit_required": false,
+    "preservation_source": "art/cataphract/review/border_lance_r66/author_approval.json",
+    "exact_station_m": 1.375,
+    "scope": "Regression against rejected R65 butt-end grip and preservation of approved R66 original palm station; not an anatomical certificate."
+  },
+  "motion_regression": {
+    "status": "Offline regression GREEN; author visual approval pending",
+    "old_recovery_fit": "RED: 0.376 m error on source-equivalent return pose",
+    "candidate_max_hand_target_error_m": 0.05705153529805202,
+    "candidate_max_shaft_aim_error_deg": 1.1917331139311174,
+    "observed_drive_world": {
+      "sample_frames": [
+        13,
+        34
+      ],
+      "forward_m": 0.517,
+      "hand_drop_m": 0.1120000000000001
+    },
+    "constant_grip_station_m": 1.375,
+    "source_native_seconds": 2,
+    "recipient_seconds": 2.5,
+    "source_whole_cycle_review": "source_side_whole_cycle.jpg",
+    "correction": "Known feasible initial/rest seeds prevent recovery solver branch drift; unchanged evaluated containment guard selects minimal 15 mm additional outward ready/recovery fitting; original fingers/native limits untouched. Speed-path hidden meshes are restored for actual guard inspection.",
+    "scope": "Key fitting and integer full-equipped body/weapon preflight before fresh cape. Not clinical anatomy, continuous collision, saved-scene or in-game verification."
+  },
+  "coverage": {
+    "complete_geometry_phases": 100,
+    "complete_equipped_phases": 100,
+    "render_pose_checks": 100,
+    "render_images": 150,
+    "saved_integer_samples": 101,
+    "saved_half_samples": 100
+  },
+  "preservation": "Original fists, native control bounds, rest bones, joint translations/scales, materials and all other mesh signatures retained",
+  "cape": {
+    "status": "PROPOSED fresh cape physics with bounded explicit final-recovery smoothstep drift closure; approved physical plume rigidly retargeted; not an exact physical periodic orbit",
+    "correction_max_mm": {
+      "cape": 27.063714878609296,
+      "plume": 0.0
+    },
+    "fitted_stretch": {
+      "p95": 1.0151117139242436,
+      "max": 1.1283550666563853
+    },
+    "fitted_root_error_m": 0.0,
+    "cape_metrics": {
+      "config": {
+        "tag": "soft7",
+        "wind_speed": 1.5,
+        "drag": 5.0,
+        "pressure": 1.0,
+        "gust": 0.0,
+        "yaw_deg": 0.0,
+        "flutter_deg": 0.0,
+        "flutter_period": 50,
+        "stretch": 1.0,
+        "shear": 0.5,
+        "bend": 0.001,
+        "iters": 32,
+        "substeps": 10,
+        "damp": 0.16,
+        "margin": 0.055,
+        "back_margin": 0.01,
+        "cycles": 8,
+        "top_window": 0.06,
+        "friction": 0.2,
+        "goal": 0.0003,
+        "goal_frame": -1,
+        "goal_rows": 0,
+        "bend_compress": 0.1,
+        "inputs": "D:/CodexScratch/shcde-byzantine-mod/cataphract/downward_lance_r67",
+        "warm_file": "D:/CodexScratch/shcde-byzantine-mod/cataphract/downward_lance_r67/soft6/cape_pbd.npz",
+        "velocity_drag": 24.0
+      },
+      "cycle": 5,
+      "seam_mm": 27.063714878609296,
+      "root_error_m": 0.0,
+      "edge_stretch": {
+        "p95": 1.0150392444724907,
+        "max": 1.1283550666563853
+      },
+      "step_rms_mm": 10.665392775251455,
+      "passes": true,
+      "terminal_run_metrics": {
+        "config": {
+          "tag": "soft7",
+          "wind_speed": 1.5,
+          "drag": 5.0,
+          "pressure": 1.0,
+          "gust": 0.0,
+          "yaw_deg": 0.0,
+          "flutter_deg": 0.0,
+          "flutter_period": 50,
+          "stretch": 1.0,
+          "shear": 0.5,
+          "bend": 0.001,
+          "iters": 32,
+          "substeps": 10,
+          "damp": 0.16,
+          "margin": 0.055,
+          "back_margin": 0.01,
+          "cycles": 8,
+          "top_window": 0.06,
+          "friction": 0.2,
+          "goal": 0.0003,
+          "goal_frame": -1,
+          "goal_rows": 0,
+          "bend_compress": 0.1,
+          "inputs": "D:/CodexScratch/shcde-byzantine-mod/cataphract/downward_lance_r67",
+          "warm_file": "D:/CodexScratch/shcde-byzantine-mod/cataphract/downward_lance_r67/soft6/cape_pbd.npz",
+          "velocity_drag": 24.0
+        },
+        "seam_mm": 28.69892991354424,
+        "root_error_m": 0.0,
+        "extent_m": {
+          "rest": 1.11134788788977,
+          "min": 1.095983349415858,
+          "max": 1.166831871292128
+        },
+        "hem_angle_from_vertical_deg": {
+          "rest": 39.078383464385034,
+          "mean": 44.95358039666801,
+          "min": 40.65888092713365,
+          "max": 49.383461341942066
+        },
+        "hem_lateral_deg": {
+          "min": -11.832279459618373,
+          "max": 5.16427315999889
+        },
+        "step_rms_mm": 10.618547971528244,
+        "second_difference_rms_mm": 4.202645256059538,
+        "edge_stretch": {
+          "min": 0.8892563423887871,
+          "p95": 1.0150477999033576,
+          "max": 1.1451683758835283,
+          "worst_edge_rows": [
+            1,
+            10,
+            11,
+            16
+          ],
+          "horizontal_max": 1.128817083697476,
+          "vertical_max": 1.1451683758835283
+        },
+        "height_above_lamellar_field_mm": {
+          "min": 54.65161204207591,
+          "vertex_frames_below_0": 0
+        },
+        "contacts_substep_vertices": {
+          "top": 1914259,
+          "back": 24680,
+          "side": 567769
+        }
+      },
+      "scope": "Selected earliest full unblended physical period that meets unchanged root/stretch/raw seam gates; terminal_run_metrics describes the final cycle/run, not selected geometry; rendered contacts pending",
+      "all_cycles_cache_sha256": "5d0c5dd25cd7a22bf3e1cfa011e75da5b08f4938e1be509ade34fe712717b77d"
+    },
+    "plume_metrics": {
+      "status": "PROPOSED rigid retarget of approved physical plume; not a fresh simulation",
+      "source_cache": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_melee_cape_r58\\soft_clear_04\\cloth_loop.npz",
+      "source_cache_sha256": "539250d435af351726cda35e20099ed4ab0ba1eaedadfedbfa5c9b37d3f253d1",
+      "source_approval": "art/cataphract/review/soft_melee_cape_r58/author_approval.json",
+      "helmet_rigid_equivalence_max_m": 3.888712216102815e-07,
+      "source_fractional_anchor_fit_max_m": 9.632323469640245e-07,
+      "anchor_ring_fit_max_m": 0.0,
+      "plume_root_error_max_m": 9.632323469640245e-07,
+      "motion": "Approved physical plume sampled at 100 phases over 2.5 s, rigidly retargeted in the rigid helmet frame; no anchor patch; no amplitude gain, stiffness or new mesh",
+      "caveat": "R58 has inherited plume/dome contacts. Integer phase contact-pair identity must be verified; fractional checks remain independent."
+    },
+    "cache_sha256": "f263d3eda01ff8e76ff681c454e76a7e65a147b65810f68909dc49db5c0ddd49"
+  },
+  "plume": "Approved local-helmet physical trajectory rigidly resampled; no anchor patch; inherited integer contact identities proved. Fractional contact flags retained; not a clearance certificate.",
+  "media": {
+    "arm": {
+      "gif": "art\\cataphract\\review\\downward_lance_r67\\lance_arm_r67.gif",
+      "sha256": "5baf48412a45d33506c559ced57352c9d93367aaed8fee92045676bc52d489e6",
+      "frames": 50,
+      "duration_ms": 2500
+    },
+    "front_right": {
+      "gif": "art\\cataphract\\review\\downward_lance_r67\\lance_front_right_r67.gif",
+      "sha256": "faf3a1919222a9a0f00113db310ee7dab3464966a8615891ffa664d29dbd1620",
+      "frames": 50,
+      "duration_ms": 2500
+    },
+    "right": {
+      "gif": "art\\cataphract\\review\\downward_lance_r67\\lance_right_r67.gif",
+      "sha256": "a12b4fe0f9ea6851c44228971e39766c1b106c764aab9e623eb52673b9030986",
+      "frames": 50,
+      "duration_ms": 2500
+    }
+  },
+  "visual_self_review": {
+    "status": "self-reviewed complete action; author verdict pending",
+    "reviewer": "Sol (ChatGPT Codex), self-review, 2026-10-07 America/Chicago",
+    "method": "Inspected all 50 decoded timestamped phases in each fixed-view timeline and actual full-resolution arm renders at windup, strike, recovery and return. Frame-by-frame image inspection, not real-time playback, an independent review or author approval.",
+    "sheets": [
+      "timeline_right_r67.jpg",
+      "timeline_front_right_r67.jpg",
+      "timeline_arm_r67.jpg"
+    ],
+    "critical_actual_phases": [
+      12,
+      34,
+      64,
+      98
+    ],
+    "media_sha256": {
+      "arm": "5baf48412a45d33506c559ced57352c9d93367aaed8fee92045676bc52d489e6",
+      "front_right": "faf3a1919222a9a0f00113db310ee7dab3464966a8615891ffa664d29dbd1620",
+      "right": "a12b4fe0f9ea6851c44228971e39766c1b106c764aab9e623eb52673b9030986"
+    },
+    "observations": [
+      "Whole horse and lance remain in the side/front-quarter frames throughout preparation, forward/down drive and complete recovery.",
+      "Original right fist remains seated on the shaft at the fixed palm station; no visible socket detachment in the inspected close phases.",
+      "Connected torso/shoulder motion follows the drive and returns to the starting stance; no visible limb pop in the sampled timeline.",
+      "Cape follows the torso turn with flexible folds and settles during recovery; original plume trajectory follows the helmet. Original armor surface detail, deeper team colors, floral shield and Black horse remain visible.",
+      "No obvious weapon/horse/armor crossings appear in the inspected views. Sampled numerical contact and guard checks are recorded separately; hidden geometry and continuous collision are not certified by these images."
+    ],
+    "limitations": [
+      "Shown steel/Black/floral-round/lance assembly only; other loadouts and actions are not covered.",
+      "Inherited approved plume/dome contact flags and explicit bounded late-recovery cape fitting remain disclosed.",
+      "Native hit/cadence routing, sprites and installation are pending; no in-game acceptance."
+    ]
+  },
+  "limitations": [
+    "Shown steel/Black/floral-round/lance assembly only",
+    "High thrust and other loadouts remain separate; shown downward action only",
+    "Single-thrust carrier cadence/hit routing unresolved before export",
+    "Deaths/cheer/other unit delivery items remain open"
+  ],
+  "evidence_sha256": {
+    "source_review.json": "8118c04dfb7ba2096b7559b7c41afc0e4e76e6eb21e21273d1127c6f591003e6",
+    "motion_regression.json": "a0e566f82840a0aec36e1452c4e3f1c5eafa2a0b6b88e2629cb7d02fb084ab73",
+    "case.json": "3f124e15de0d3796f3c224bed53e0da2dde2e6e36493db7523fb915e7cd48c74",
+    "donor_samples.json": "c60ef2762fe98514fae42b5fc59cd9c8776bb523477f0e861000dfea03f0bba1",
+    "keys.json": "ae00004a75b7eb3e663379ea56f4dbd1a34f0e8692bba9db13044403713aeb2f",
+    "grip_regression.json": "57704b4d789cd39be1d5625f1e7dff472542cbf4a13e6fda46bd8aa5beb2b86f",
+    "geometry_preflight.json": "55e2b0cd8103db7d5aecabd346e8705a38cd581c1738b79d3b3c21ff9c7bfddb",
+    "equipped_preflight.json": "cd8563d080ef31cdb3d84e6b241e87dc3fc13263c1a25413e0092a71cb9a3b09",
+    "review_checks.json": "02c2d51e3323cc1ab6ec0e330da60f86130ce8735fb274116e0195d31e695e94",
+    "reopened_checks.json": "3ea592c8f65d52e0e319e5ebb8ef1c51798d8994f09dbdb96e2cb3848cd7021d",
+    "preservation.json": "18ab6598ba5710889b8fbd695372ecf33035a0a04d65317df3d5b8efe5dd8c1b",
+    "plume_render_baseline.json": "c458e32cb96b5d007b47fb80aecaa64914eec6b0dd4a86046d63f9e5a8a16ec5",
+    "plume_transfer_receipt.json": "28293939e73ca61ccd7e80230ba3a96d755f6d2ee7506f63b09b789d018fc0cf",
+    "cycle_selection.json": "e91fd8cc432357420c60f0f0430f32606e1f5a8d85989a27d4eae0ab7a5d8be7",
+    "media_receipt.json": "7bb22a2d437f190734b7bf68ba5955c0acf661276557689a508f5a9b9d0493d7",
+    "visual_review.json": "e6d9450d7f8b5eb663ba2bdf9e431796e26f25cd09e86662e44377fb05278275",
+    "Cataphract_Downward_Lance_R67_Preview.json": "25728de74315b4f79a385711360d4fd6f5bd4b3e32a57a30ae56e4c83f9f164d",
+    "cloth_receipt.json": "c51ce2def99c6a1b6fec6020316966b3c29fedb43ffb1e41cf8065d5c512f9fd"
+  },
+  "recipe_sha256": {
+    "cloth_solve_closed.py": "843491f3018314ceeb04dc58d1ac709ed45cba0f8ae97de9cbc71e691d94e8d6",
+    "cloth_solve_damped.py": "aac2dc510e7e98ae99071aa85961afb823327d13e893059613104ee5f75ed7df",
+    "cloth_solve_damped_periodic.py": "8cd1c7388e876f0d6266fbf0c54fde31c85a1a1da82303e03c7231b5dda2f342",
+    "compose.py": "9a8ee40a26a61a59ad1cd19ae0efafabc01c2efb4c6c3ef5f9c24b4c5b5c12e4",
+    "inspect_donor.py": "ef7c731bcdbc9be0ad2aa1f7c00b11bad1bc73c43075c88c2090bb643776cf8b",
+    "melee.py": "7d8bf3ab67157e1170f3c0bea7c09572c588412317b8b1b08ecaf822875d633b",
+    "melee_trial1.py": "d1ab22a9b1cc9411c85c5caaf94082803b520c239ae5fb84f491a95f6222622f",
+    "melee_trial2.py": "2211aa3bab56ff120225ee924e558670feb26b895d43d01b435e95765d536bc6",
+    "plume_baseline.py": "47282d463ad250320cc007b6384fc6418109f61aba1dba6b44477d03e0daa99f",
+    "plume_equivalence.py": "fea79b2f9a5d7ff1bc94cebef16a60ebaf2057452c12525bc3202f61e31b83cc",
+    "prepare_cloth.py": "d0023f09f10962d5c3c5134803de954f36510b2bf4a1d516e8b1c6fd9dc26379",
+    "recipient_probe.py": "1b33dace322dc09695d2336e8ac64c73613896b57ea09017193a441f76f759ad",
+    "reopen.py": "15d9408ac41e9f674467f5f45bad8d7083efab22b74184c30281df34fa1a532b",
+    "save_scene.py": "4b471bf170fc15734f04f4d80bad621aecda040c60caa8e4a1132924bf684296",
+    "select_cycle.py": "e926a327da0513afdf3e003a09c265556f328ae9cdf0bb95ef5203bcfec1270d",
+    "transfer_plume.py": "97c9993a9310e175a2cec08e14e62e8fa71d5388e785da8074fb94f4e50fd3f6",
+    "reproduce.ps1": "c0ace21eb3a874eb8428a6f6978c2205ab3b35dd88ed4aa54c19a388b1773021"
+  }
+}

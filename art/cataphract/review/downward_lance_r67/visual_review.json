@@ -1,0 +1,24 @@
+{
+  "status": "self-reviewed complete action; author verdict pending",
+  "reviewer": "Sol (ChatGPT Codex), self-review, 2026-10-07 America/Chicago",
+  "method": "Inspected all 50 decoded timestamped phases in each fixed-view timeline and actual full-resolution arm renders at windup, strike, recovery and return. Frame-by-frame image inspection, not real-time playback, an independent review or author approval.",
+  "sheets": ["timeline_right_r67.jpg", "timeline_front_right_r67.jpg", "timeline_arm_r67.jpg"],
+  "critical_actual_phases": [12, 34, 64, 98],
+  "media_sha256": {
+    "arm": "5baf48412a45d33506c559ced57352c9d93367aaed8fee92045676bc52d489e6",
+    "front_right": "faf3a1919222a9a0f00113db310ee7dab3464966a8615891ffa664d29dbd1620",
+    "right": "a12b4fe0f9ea6851c44228971e39766c1b106c764aab9e623eb52673b9030986"
+  },
+  "observations": [
+    "Whole horse and lance remain in the side/front-quarter frames throughout preparation, forward/down drive and complete recovery.",
+    "Original right fist remains seated on the shaft at the fixed palm station; no visible socket detachment in the inspected close phases.",
+    "Connected torso/shoulder motion follows the drive and returns to the starting stance; no visible limb pop in the sampled timeline.",
+    "Cape follows the torso turn with flexible folds and settles during recovery; original plume trajectory follows the helmet. Original armor surface detail, deeper team colors, floral shield and Black horse remain visible.",
+    "No obvious weapon/horse/armor crossings appear in the inspected views. Sampled numerical contact and guard checks are recorded separately; hidden geometry and continuous collision are not certified by these images."
+  ],
+  "limitations": [
+    "Shown steel/Black/floral-round/lance assembly only; other loadouts and actions are not covered.",
+    "Inherited approved plume/dome contact flags and explicit bounded late-recovery cape fitting remain disclosed.",
+    "Native hit/cadence routing, sprites and installation are pending; no in-game acceptance."
+  ]
+}

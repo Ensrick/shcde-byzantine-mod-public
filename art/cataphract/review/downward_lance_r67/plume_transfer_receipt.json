@@ -1,0 +1,12 @@
+{
+  "status": "PROPOSED rigid retarget of approved physical plume; not a fresh simulation",
+  "source_cache": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_melee_cape_r58\\soft_clear_04\\cloth_loop.npz",
+  "source_cache_sha256": "539250d435af351726cda35e20099ed4ab0ba1eaedadfedbfa5c9b37d3f253d1",
+  "source_approval": "art/cataphract/review/soft_melee_cape_r58/author_approval.json",
+  "helmet_rigid_equivalence_max_m": 3.888712216102815e-07,
+  "source_fractional_anchor_fit_max_m": 9.632323469640245e-07,
+  "anchor_ring_fit_max_m": 0.0,
+  "plume_root_error_max_m": 9.632323469640245e-07,
+  "motion": "Approved physical plume sampled at 100 phases over 2.5 s, rigidly retargeted in the rigid helmet frame; no anchor patch; no amplitude gain, stiffness or new mesh",
+  "caveat": "R58 has inherited plume/dome contacts. Integer phase contact-pair identity must be verified; fractional checks remain independent."
+}
