@@ -3771,8 +3771,8 @@
       1,
       81
     ],
-    "status": "PROPOSED visibility-only reduced-count walk; saved preservation/visibility gates and complete material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED reduced-count walk; no export/install",
+    "author_review": "Good, next?",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3781,7 +3781,8 @@
     ],
     "manifest": "javelin_walk_counts_r116/manifest2.json",
     "checks": "javelin_walk_counts_r116/saved_checks2.json",
-    "media_review": "javelin_walk_counts_r116/media_review.json"
+    "media_review": "javelin_walk_counts_r116/media_review.json",
+    "approval": "javelin_walk_counts_r116/approval.json"
   },
   "javelin_count1_walk_r116": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\count1\\vanguard_walk_javelin1_r116.blend",
@@ -3793,8 +3794,8 @@
       1,
       81
     ],
-    "status": "PROPOSED visibility-only reduced-count walk; saved preservation/visibility gates and complete material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED reduced-count walk; no export/install",
+    "author_review": "Good, next?",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3803,6 +3804,51 @@
     ],
     "manifest": "javelin_walk_counts_r116/manifest1.json",
     "checks": "javelin_walk_counts_r116/saved_checks1.json",
-    "media_review": "javelin_walk_counts_r116/media_review.json"
+    "media_review": "javelin_walk_counts_r116/media_review.json",
+    "approval": "javelin_walk_counts_r116/approval.json"
+  },
+  "javelin_count2_sprint_r117": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\count2\\vanguard_sprint_javelin2_r117.blend",
+    "sha256": "ec6ffeef02459b22343bbe8a87bb3023c1d8b60c45d20ecefbbe278619caa45b",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R92_Upright_Guarded_Sprint",
+    "kit": "javelin2",
+    "frames": [
+      1,
+      41
+    ],
+    "status": "PROPOSED visibility-only reduced-count sprint; saved preservation/visibility gates and complete material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\review\\vanguard_sprint_counts_front_quarter_r117.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\review\\vanguard_sprint_counts_sword_side_r117.gif"
+    ],
+    "manifest": "javelin_sprint_counts_r117/manifest2.json",
+    "checks": "javelin_sprint_counts_r117/saved_checks2.json",
+    "media_review": "javelin_sprint_counts_r117/media_review.json"
+  },
+  "javelin_count1_sprint_r117": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\count1\\vanguard_sprint_javelin1_r117.blend",
+    "sha256": "8b3fda17cf40859e5167cec05e893d498d774c035edbaa2669266e302b39716e",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R92_Upright_Guarded_Sprint",
+    "kit": "javelin1",
+    "frames": [
+      1,
+      41
+    ],
+    "status": "PROPOSED visibility-only reduced-count sprint; saved preservation/visibility gates and complete material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\review\\vanguard_sprint_counts_front_quarter_r117.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\review\\vanguard_sprint_counts_sword_side_r117.gif"
+    ],
+    "manifest": "javelin_sprint_counts_r117/manifest1.json",
+    "checks": "javelin_sprint_counts_r117/saved_checks1.json",
+    "media_review": "javelin_sprint_counts_r117/media_review.json"
   }
 }

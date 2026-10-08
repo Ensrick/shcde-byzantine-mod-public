@@ -1,0 +1,34 @@
+{
+  "state": "PROPOSED",
+  "author_review": "pending",
+  "scene_hashes": {
+    "2": "ec6ffeef02459b22343bbe8a87bb3023c1d8b60c45d20ecefbbe278619caa45b",
+    "1": "8b3fda17cf40859e5167cec05e893d498d774c035edbaa2669266e302b39716e"
+  },
+  "views": {
+    "front_quarter": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\review\\vanguard_sprint_counts_front_quarter_r117.gif",
+        "sha256": "832cfb88d80da1d5c3880016205438fb181ef9779e3ad367d3e349e63de74608"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\review\\all_phases_front_quarter_1.jpg",
+        "sha256": "1d490036e036afbc5e6c5f07c881ee62edf5f04ccc30b6f7d15bb45689a38c06"
+      }
+    ],
+    "sword_side": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\review\\vanguard_sprint_counts_sword_side_r117.gif",
+        "sha256": "38f1f25fceaba89bc26ca2e5066182d2e85734e5c7794290a80a4e792dcaea35"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\review\\all_phases_sword_side_1.jpg",
+        "sha256": "8868b05164914e51bcc6919e9ecc08c7d18a5d9bf5834498858de1ef88e1270e"
+      }
+    ]
+  },
+  "timing": "Both complete 20-phase sprint cycles, 30fps, 670ms GIF; decoded pixels and durations checked.",
+  "inspected": "Sol self-review: all40 paired phases across front-quarter and throwing-arm side,80 unit poses. Approved gait, original fists, right-hand javelin and shield retained. Count2 carries one left spare; count1 carries none. No surplus prop reappears. Current appearance retained.",
+  "scope": "Original active body/equipment curves, mesh/UV/weights/materials and original action-name inventory compared. Inactive curve values not all rehashed. Complete sampled bone and mesh transforms exact; visibility checked after evaluation at every eighth-frame. No new contact surfaces or grasp changes; inherits R106 contact/grip limits. Not a new anatomical test, native count transition, gameplay or author approval.",
+  "renderer": "Production sprite lighting; Cycles CPU512px/6samples; fixed R106 sprint cameras. Paired delivery scaled only."
+}
