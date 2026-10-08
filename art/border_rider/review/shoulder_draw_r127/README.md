@@ -105,3 +105,8 @@ triangle pairs remain**. Wind/noise are off. Static whole-cycle and critical-fra
 self-review is recorded; this is not a claim of real-time playback inspection or
 author approval. The proposed wind-up still leans backward somewhat and requires
 the author's verdict on posture and sufficient draw depth.
+
+
+## Later author verdict
+
+Author accepted the shown complete medium on2026-10-07: "That's good enough, let's see high and low now". See approval.json for exact source/video hashes. This supersedes the earlier extra30cm marker as a requirement for this accepted medium. The measured shortfall remains historical evidence, not an unfulfilled current medium target. High/low and all export/game gates remain separate.

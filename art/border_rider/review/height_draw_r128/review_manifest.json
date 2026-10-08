@@ -1,0 +1,191 @@
+{
+  "state": "PROPOSED high/low complete3D review; medium separately approved",
+  "author_review": "pending",
+  "installed": false,
+  "sprite_exported": false,
+  "source_medium_approval": {
+    "verdict": "3D-APPROVED medium thrust",
+    "author_words": "That's good enough, let's see high and low now",
+    "date": "2026-10-07",
+    "source_commit": "fe4286b6",
+    "candidate_sha256": "2d1629ff22904bc1f7d432b5b2f166a863d487b1eb8aba35dd681da92ea51535",
+    "video": "art/border_rider/review/shoulder_draw_r127/complete_thrust_r127.mp4",
+    "video_sha256": "d21e0525a9e0185b8f5379b680bc9eb51af7a704a2f556a5ec635f95d761449c",
+    "scope": "Author accepts the shown medium draw/thrust/recovery at actual9.55cm added draw. Earlier30cm marker superseded by sufficient-depth verdict. Other heights, transitions, sprites and installation separately pending.",
+    "installed": false
+  },
+  "actions": {
+    "high": {
+      "native": "art/border_rider/review/height_draw_r128/_work/Border_Rider_High_Draw_R128_20FPS.blend",
+      "native_sha256": "7997cf9694490873edb893f05eb559da69021822f2d00a3a9689140590d12b24",
+      "equipped": "art/border_rider/review/height_high_r128/_work/high_r128_horse_cased_r122.blend",
+      "equipped_sha256": "fafef24c143b0706d2bf1715fb170ff8bb6bf31291002c7e001645e537635b9e",
+      "fps": 20,
+      "seconds": 3.0,
+      "actual_stroke_m": 0.7920932024717331,
+      "pullback_m": 0.2881331294775009,
+      "pitch_deg": [
+        13.385686076604124,
+        14.843571014486919
+      ],
+      "cape_residual_contacts": {
+        "armor": 635,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      },
+      "maximum_display_fit_m": 0.13265235722064972,
+      "visual_review": {
+        "reviewer": "Sol, self-review 2026-10-07",
+        "method": "Opened native three-camera whole-cycle sheets,19 sampled phases per camera including return and seam, plus full-size side frame028. Video composed from90 native samples and decoded in full. Static inspection, not realtime playback. Final widened-side whole-cycle sheet also opened after re-render.",
+        "images": {
+          "side_whole_cycle.jpg": "0d91355af32ff9ffb8e79f05725833aff1c5d0bafdc4811b6b4d2fb9a91c4cfd",
+          "quarter_whole_cycle.jpg": "c90dac96036deaad428a9edfcb34e2faab7f9b1f696b037b69ccd9954c9860dd",
+          "game_whole_cycle.jpg": "6bb1c91509f01498f89200c478a69b55bb2cd56e3d34dc541d5dc50f985fa801"
+        },
+        "observations": [
+          "Whole body retains accepted medium preparation, forward torso turn and full recovery. High shaft rises about14degrees through the action.",
+          "Original fist remains around shaft; no visible detached arm or reversed elbow in these inspected poses. Shield and horse-mounted bow case retained.",
+          "Cape follows shoulder/recovery with original surface materials; modest shoulder/skirt cloth intersections remain possible."
+        ],
+        "limitations": [
+          "The final widened-side view shows horse feet and spear tip through inspected preparation/delivery/recovery; quarter/game views remain the fixed review cameras. Three views do not cover all8sprite facings.",
+          "Reported native cape armor intersections635triangle pairs; arm/horse/spear/quiver/shield0 in sampled contact checks. Not continuous collision clearance.",
+          "No8-facing/variant/transition export or in-game QA."
+        ],
+        "author_review": "pending",
+        "installed": false
+      }
+    },
+    "low": {
+      "native": "art/border_rider/review/height_draw_r128/_work/Border_Rider_Low_Draw_R128_20FPS.blend",
+      "native_sha256": "f5f32113b4914107bb062b3b8b9222332d5ebb85375e37dba031d0c7ae5e3e20",
+      "equipped": "art/border_rider/review/height_low_r128/_work/low_r128_horse_cased_r122.blend",
+      "equipped_sha256": "e53a9a3fb7dddd30cb8569b157edfa3dcec58f8dedea69f0a6b0d16048147129",
+      "fps": 20,
+      "seconds": 3.0,
+      "actual_stroke_m": 0.655485924333334,
+      "pullback_m": 0.2656165026128292,
+      "pitch_deg": [
+        -13.001276048011663,
+        -12.714751653780514
+      ],
+      "cape_residual_contacts": {
+        "armor": 726,
+        "arms": 0,
+        "horse": 0,
+        "spear": 0,
+        "quiver": 0,
+        "shield": 0
+      },
+      "maximum_display_fit_m": 0.1319974958896637,
+      "visual_review": {
+        "reviewer": "Sol, self-review 2026-10-07",
+        "method": "Opened three native whole-cycle sheets:19 sampled phases per camera including wind-up, delivery, recovery and seam; also full-size side frame039. Video composed from90 actual native frames and decoded in full. Static inspection, not realtime playback.",
+        "images": {
+          "side_whole_cycle.jpg": "7ae503372e10f76aa799a054c4c151fab3d1ab488d5fd072337d36fde0b67512",
+          "quarter_whole_cycle.jpg": "47ece4976c2dca0f48b7c0700bbc81f52e6c96a34c6cba0e79a45cf5ba4c4934",
+          "game_whole_cycle.jpg": "a7dcb5d2e5c2a12ee92a723299e26ca25885ca18bdbde487a762e57e7ee988dc"
+        },
+        "observations": [
+          "Low shaft remains downward through preparation, forward delivery and full return. The rider preserves the accepted medium torso/hip/leg phases.",
+          "Original fist remains around the shaft. No obvious detached arm or reversed elbow in the inspected views; right arm returns to its checked starting pose.",
+          "Shield, cape surface texture, saddle-mounted bow case, original rider and horse appearance retained; widened side camera shows the full horse and spear."
+        ],
+        "limitations": [
+          "Cape armor intersections remain:726triangle pairs in sampled fitted-loop checks; arm/horse/spear/quiver/shield0. This is not continuous collision clearance.",
+          "The low preparation/forward travel is26.56/65.55cm and hand descent10.85cm; ideal solver targets are not claimed as actual travel.",
+          "No all-facing/variant/transition sprite export or in-game QA."
+        ],
+        "author_review": "pending",
+        "installed": false
+      }
+    }
+  },
+  "receipts": {
+    "art/border_rider/review/height_draw_r128/high_build_receipt.json": "ef0fac5460cc92377e403f3634ed30d59bb2da86d66f223a5f780e6d8d20083a",
+    "art/border_rider/review/height_draw_r128/high_saved_motion_audit.json": "1f1ee57e0a36493f7177ce6f6a491aadc80de38d326f376fb9068061fbaba001",
+    "art/border_rider/review/height_draw_r128/high_timing_receipt.json": "957405b25e2fd4281ed8b63545d573cc412b924450ae68ff8515d6191ef6620c",
+    "art/border_rider/review/height_draw_r128/low_build_receipt.json": "c17a9ba821f2a26718948d254325e161635891cc839fb55310e3b8564f3ea93a",
+    "art/border_rider/review/height_draw_r128/low_failed_direction_diagnostic.json": "5ade47e54d5681fb37edf6fc60ba968cd80392bfc16145c57435afff0e9bfd56",
+    "art/border_rider/review/height_draw_r128/low_failed_speed_diagnostic.json": "747cfdc6fd3f8a4b962cda95c7f4d5e003533ab0898ddf095ca0edff31db40d2",
+    "art/border_rider/review/height_draw_r128/low_initial_seed.json": "c2deaf82b14a162303088469c36137339b50dffd0938dec792301653737c9236",
+    "art/border_rider/review/height_draw_r128/low_saved_motion_audit.json": "950ac62a6ee13e386f24ac27510bfada3c76a5d1f2113422bbc300a388e50917",
+    "art/border_rider/review/height_draw_r128/low_timing_receipt.json": "914118a2c37350f538dfa6e7a941b9ebd170e7de4ded22592b13c9e4746e037f",
+    "art/border_rider/review/height_high_r128/high_r128_contacts.json": "f32a334188f3477f19b8ab96d8b0465b61d137e27ac94f7e83f184081fe3f04b",
+    "art/border_rider/review/height_high_r128/high_r128_receipt.json": "80c7e318f5a13cf71f15d60dd48278751dcae34e317c68d802b5c234731dda5c",
+    "art/border_rider/review/height_high_r128/inputs.json": "e0e349d58ef2213405e9daaaf91e970acef770d655914e0580dfa3805ae6ed1f",
+    "art/border_rider/review/height_high_r128/media_receipt.json": "7282539e2adfd2edfed26be1475a0a43949b86fe38ba86c77321593191fdfa95",
+    "art/border_rider/review/height_high_r128/native_frames.json": "672caaf2d7ea261654a5b669527f69e83ba9f705a0858cd99d2580f49645ff32",
+    "art/border_rider/review/height_high_r128/visual_review.json": "ec649c7d23a12db977f340a97a6e0a942b91661cd48580c7d6afcd7f49c9c644",
+    "art/border_rider/review/cape_height_high_r128/loop_cycle_probe.json": "f467534de095eb50e0fada8ec572f675ba416b95b070361b258a723e344746e5",
+    "art/border_rider/review/cape_height_high_r128/rear_loop_media_receipt.json": "e49f4c11ffd422403163445a4306c9df8be133db6b670949575110a69c5b73ec",
+    "art/border_rider/review/cape_height_high_r128/rear_loop_receipt.json": "ec2cee534f2147446f8cbf54f1cc621f64b09a2a6aed03f6ac8125d2997feab6",
+    "art/border_rider/review/cape_height_high_r128/rear_loop_saved_audit.json": "862db6aba00fd29393418678a105304da6859467fc4577c44d05b673d4e309fd",
+    "art/border_rider/review/cape_height_high_r128/rear_shot_capture_receipt.json": "2a9255f647763796b4f45b0ba3477543a643a55ccfb40b5606b0d0fd621ec76e",
+    "art/border_rider/review/cape_height_high_r128/rear_shot_receipt.json": "7e2298758662be7304a85f3015af5444eabb4ecf5bbf1b9d83671401aa4d3293",
+    "art/border_rider/review/cape_height_high_r128/rear_shot_saved_audit.json": "733ae4f076338dbe62c941a95e7b37caaa0b31ca8fcef9a857f050401e2cb525",
+    "art/border_rider/review/cape_height_high_r128/saved_segmented_input_fit.json": "ee5d0d5d5caf22b572778609edc3ab647d38bbc11b7c33001c095763e1e85a3c",
+    "art/border_rider/review/height_low_r128/inputs.json": "09af2d4798a8e857cd67fdfdc8ab368f75e3172e55f194203c171259c3f5be13",
+    "art/border_rider/review/height_low_r128/low_r128_contacts.json": "576d2581f0d4810cbcb2998d9774dc3a8effa57c29cc14d39d371337fcf67caa",
+    "art/border_rider/review/height_low_r128/low_r128_receipt.json": "663fa0b38fc370099697132eb6201823b2e625f253850864d2be0ac619933c4b",
+    "art/border_rider/review/height_low_r128/media_receipt.json": "3dedcbc58375af454f44767bfe9bc0309a86310062c4ec96adb5d45ccb56f20f",
+    "art/border_rider/review/height_low_r128/native_frames.json": "360545640356d9291c24ace6753146ef5da33742d6f3ca62247252e9a6949556",
+    "art/border_rider/review/height_low_r128/visual_review.json": "86f2448a71cdb6d76b961b324eb7c19d727dfd6ea6c08327900768d476776579",
+    "art/border_rider/review/cape_height_low_r128/loop_cycle_probe.json": "793d8246da79119c944e253861bc6edcb51337e4e08a098a27a23420375a7d45",
+    "art/border_rider/review/cape_height_low_r128/rear_loop_media_receipt.json": "a113daa847cc80300d220def69ae1a2fcc0bd65c1ebb7b30ed7d068226243fcd",
+    "art/border_rider/review/cape_height_low_r128/rear_loop_receipt.json": "517983eb68bb9d584a8a9198af9f4a970615535571d62202dbc03d9e046dd8ec",
+    "art/border_rider/review/cape_height_low_r128/rear_loop_saved_audit.json": "97bca8470471ef42575a461780b4139a4245874553bcdff4dbb559fd677d689e",
+    "art/border_rider/review/cape_height_low_r128/rear_shot_capture_receipt.json": "eee7e6615bee23e14aa143493af2aee827590c26014fc793fff74ec015c9ae85",
+    "art/border_rider/review/cape_height_low_r128/rear_shot_receipt.json": "6972cf5be8624f8edaa0eac12344fa3b00adf67cde07cd4e36ef0212f14d0abc",
+    "art/border_rider/review/cape_height_low_r128/rear_shot_saved_audit.json": "f57c5858f329f19fa772e1b01b918cfbbb206ea867fb9fc300e3f805d37c0510",
+    "art/border_rider/review/cape_height_low_r128/saved_segmented_input_fit.json": "d1bd8c1c313fccad062dce4f052525dc8fddb26333d4fe57e8ab02fa1ee181d3"
+  },
+  "recipes": {
+    "art/border_rider/candidates/shared_mount/audit_review_height_r128.py": "d63cde7f48afc92cd1e36277167f7bbfd5474897bbef3545b4e4563bc2416ffb",
+    "art/border_rider/candidates/shared_mount/compact_height_draw_r128.py": "bbb7b7937245d5de27e3d463bfc26ddc1c9a16f6daf7efde0183e71f607ad79b",
+    "art/border_rider/candidates/shared_mount/compose_height_draw_r128.py": "88291e7634a61c71a969a66a88ba8ca26b6746feff2680073d2ed36fb33ee0d0",
+    "art/border_rider/candidates/shared_mount/diagnose_height_draw_r128.py": "ea5389898a193a75a4c630e173f793619ae130950e373f46876464a2adef8cb4",
+    "art/border_rider/candidates/shared_mount/equip_height_draw_r128.py": "9f2babc9a6e37f3b9dc5b5af66e5831ccd594548bd649573b3d6c14ca24da62d",
+    "art/border_rider/candidates/shared_mount/height_draw_r128.py": "dc02b1bbdfa810b968bca80dbae0941c1f777f90132830258e052bb05a595693",
+    "art/border_rider/candidates/shared_mount/retime_height_draw_r128.py": "18a0532b3ad7e197dd3e6f4766dc3e4720abedd10bc5e09ed44a1b06e0033b2d",
+    "art/border_rider/candidates/shared_mount/run_height_review_r128.ps1": "a57e9e2d3654d0bfde9dcea59035903d55aeda8b1feb1204e9a8888b49cae718",
+    "art/border_rider/candidates/shared_mount/verify_height_draw_r128.py": "98ba27a4c103540a537d90b1228d0b1d2054e468ae3c76aadb517382badfaadc"
+  },
+  "high_recipe_snapshot_sha256": "701cd3bfd2bd343dcd297adb3ca3282588ed20f774374ebd7fec19a03ac0ff47",
+  "height_contract": {
+    "shaft_pitch_minimum_deg": 12,
+    "hand_rise_or_fall_minimum_m": 0.06,
+    "superseded_low_only_descent_m": 0.14,
+    "reason": "Old low-only14cm fixture belonged to abandoned22degree target, not author requirement; revised classification disclosed in INCIDENT.md. Original anatomy/grip/speed/shaft-alignment limits unchanged."
+  },
+  "protected_r122_sources": [
+    {
+      "action": "jab_r117",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/jab_r117_horse_cased_r122.blend",
+      "candidate_sha256": "5af0f2240714ad3eb1ac8a2dfdd14dd7fc03e1a8340dde103d44800c609a4b49",
+      "receipt": "art/border_rider/review/bow_case_r122/jab_r117_receipt.json"
+    },
+    {
+      "action": "stab_r118",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/stab_r118_horse_cased_r122.blend",
+      "candidate_sha256": "dd241d32e0197a6307968c91d0268f3a96a41b59a8cb8c2898ed7c4b5c2cb762",
+      "receipt": "art/border_rider/review/bow_case_r122/stab_r118_receipt.json"
+    },
+    {
+      "action": "medium_r120",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/medium_r120_horse_cased_r122.blend",
+      "candidate_sha256": "55662aff2ae1554a6b51e4105773ae910de794e26465aced33296fd46a40eaa0",
+      "receipt": "art/border_rider/review/bow_case_r122/medium_r120_receipt.json"
+    },
+    {
+      "action": "high_r121",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/high_r121_horse_cased_r122.blend",
+      "candidate_sha256": "091d561132b2dccb0bed2d2683138affbd0d88d27b8c584b2f448ec4fd405788",
+      "receipt": "art/border_rider/review/bow_case_r122/high_r121_receipt.json"
+    }
+  ],
+  "coverage": "Per action:121 native half-frame arm/grip/shaft/contact samples,3965 protected body/hip/leg/left-arm pose comparisons, preserved50 meshes/65 shaders;91 equipped case poses; fresh native cape and enabled13 colliders;270 native frames across3 cameras and270 decoded video frames. Static whole-cycle/critical-frame self-review, not real-time playback or continuous collision, clinical anatomy, all variant/facing/transition export or live game QA."
+}

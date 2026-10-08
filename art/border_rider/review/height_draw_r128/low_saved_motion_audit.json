@@ -1,0 +1,58 @@
+{
+  "id": "low",
+  "candidate_sha256": "f5f32113b4914107bb062b3b8b9222332d5ebb85375e37dba031d0c7ae5e3e20",
+  "source_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+  "fps": 20,
+  "loop_seconds": 3.0,
+  "original_meshes_preserved": 50,
+  "original_shader_networks_preserved": 65,
+  "native_samples": 121,
+  "direction_samples": 121,
+  "protected_bone_comparisons": 3965,
+  "max_protected_bone_error": 0.0,
+  "max_control_translation_scale_error": 1.3328003749250113e-07,
+  "max_fist_error_m": 7.413327693939209e-07,
+  "max_shaft_angle_error_deg": 0.3214254206483473,
+  "pitch_range_deg": [
+    -13.001276048011663,
+    -12.714751653780514
+  ],
+  "prepare_travel_m": 0.2656165026128292,
+  "forward_stroke_m": 0.655485924333334,
+  "stroke_along_shaft_m": 0.6631193812936544,
+  "signed_hand_height_change_m": -0.10846483707427979,
+  "max_delivery_line_deviation_m": 0.034823013067865935,
+  "max_joint_rotation_speed_deg_s": 328.31114245796346,
+  "loop_closure_deg": 0.0,
+  "source_body_hip_leg_shield_motion_preserved": true,
+  "native_guard_limits_changed": false,
+  "native_summary": {
+    "selected_horse_meshes": [
+      "BR_R30_Fitted_Harness",
+      "BR_R30_Reins",
+      "BR_R31_Rear_Saddle_Connections",
+      "BR_Tack",
+      "Kenchoo_Body_CC0_Gaits_PROOF",
+      "Kenchoo_Sphere",
+      "Kenchoo_Sphere.001"
+    ],
+    "selected_live_outfit_meshes": [
+      "Warrior_Part_Upper_R44_Live",
+      "Warrior_Part_Skirt_L_R44_Live",
+      "Warrior_Part_Skirt_R_R44_Live",
+      "Warrior_Part_Leg_L_R44_Live",
+      "Warrior_Part_Leg_R_R44_Live"
+    ],
+    "selected_forearm_vertices": 254,
+    "max_joint_rotation_speed_deg_s": 328.31114245796346,
+    "fixture_speed_limit_deg_s": 700,
+    "loop_closure_deg": 0.0,
+    "upper_arm_excursion_deg": 61.19331767992338,
+    "jab_travel_m": 0.6555069051682949,
+    "scope": "Sampled native right-arm anatomy, unchanged cupped fist, fixed seat/horse, rigid grip and shaft/visible horse/outfit/wrist clearance. Not a universal whole-body anatomical certification."
+  },
+  "verifier_sha256": "98ba27a4c103540a537d90b1228d0b1d2054e468ae3c76aadb517382badfaadc",
+  "scope": "121 half-frame actual native arm/fist/shaft/contact poses plus61 protected full-body samples. Not continuous collision, clinical anatomical certification, all facings/variants/transitions or author approval.",
+  "author_review": "pending",
+  "installed": false
+}

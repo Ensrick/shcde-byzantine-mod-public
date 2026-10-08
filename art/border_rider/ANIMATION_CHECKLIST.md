@@ -203,3 +203,20 @@ R122 horse-mounted case retained; fresh cape and final equipped checks accompany
 the complete three-angle video and labelled R124 comparison. Review
 `review/shoulder_draw_r127/README.md` and `review_manifest.json`. Author approval,
 other attack heights, transitions, export and installation remain pending.
+
+
+## R128 high/low follow-up and medium approval (2026-10-07)
+
+Author: "That's good enough, let's see high and low now". R127 medium is
+3D-APPROVED at its actual 9.55 cm added draw; the earlier 30 cm marker is
+superseded. Its source action and equipped scene are unchanged.
+
+R128 complete high/low three-camera previews are ready. Each runs for 3 seconds
+with full preparation/delivery/recovery, native anatomy/grip/contact checks,
+protected body/model/material checks, fresh cape and cased-bow audits, and static
+whole-cycle self-review. Cape armor residuals remain disclosed. The semantic
+height fixture revision is explicit in the incident; anatomical guard limits
+are unchanged. See review/height_draw_r128/README.md and review_manifest.json.
+
+U-BOR-02 stays open: high/low author verdict, required transitions/facings/variants,
+sprite export, installation and live acceptance are pending. No runtime changes.

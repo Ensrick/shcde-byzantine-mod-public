@@ -1,0 +1,38 @@
+{
+  "id": "high",
+  "source": "art/border_rider/review/shoulder_draw_r127/_work/Border_Rider_Shoulder_Draw_R127.blend",
+  "source_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+  "candidate": "art/border_rider/review/height_draw_r128/_work/Border_Rider_High_Draw_R128.blend",
+  "candidate_sha256": "2e9d5efc4703e0b334855915188512881228d1bdc64a913e8822966f4cf237d3",
+  "action": "Border_Rider_High_Draw_R128_REVIEW",
+  "frames": 61,
+  "fps": 24,
+  "config": {
+    "slope": 0.25,
+    "wind_z": 1.61,
+    "stroke_scale": 0.93
+  },
+  "desired_direction": [
+    0.0,
+    -0.9701425433158875,
+    0.24253563582897186
+  ],
+  "source_reference": {
+    "author": "Quaternius",
+    "license": "CC0",
+    "clip": "UAL1 Punch_Cross",
+    "frames": [
+      0,
+      10
+    ],
+    "file": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "adaptation": "Whole-body punch source supplies coordinated upper-body reach, elbow extension and recovery; mounted seat/legs stay anchored. Low spear targets and bounded native arm replace the high unarmed guard. Not cavalry mocap."
+  },
+  "source_medium_approval": "art/border_rider/review/shoulder_draw_r127/approval.json",
+  "body_motion": "All original R127 body/hip/legs/left shield arm unchanged; only bounded right-arm control rotations refitted",
+  "recipe_sha256": "701cd3bfd2bd343dcd297adb3ca3282588ed20f774374ebd7fec19a03ac0ff47",
+  "author_review": "pending",
+  "installed": false
+}

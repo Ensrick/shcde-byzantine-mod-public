@@ -1,0 +1,34 @@
+{
+  "candidate": "art/border_rider/review/height_draw_r128/_work/Low_Shaft_Trial_Failed.blend",
+  "candidate_sha256": "73244648a6fb4db70b451ed25607fba8f1d42a5e9ba11e38895e01c832c151c6",
+  "first_failed_half_frame": 4.5,
+  "first_error_deg": 1.5928675625650275,
+  "integer_bad_frames": [
+    {
+      "frame": 5,
+      "shaft": [
+        -0.02728627435863018,
+        -0.9441370964050293,
+        -0.32842156291007996
+      ]
+    },
+    {
+      "frame": 6,
+      "shaft": [
+        -0.1018124595284462,
+        -0.9544423818588257,
+        -0.2804889380931854
+      ]
+    },
+    {
+      "frame": 7,
+      "shaft": [
+        -0.18029946088790894,
+        -0.9565185308456421,
+        -0.2292691171169281
+      ]
+    }
+  ],
+  "initial_seed_failure": "Local fit at a bound missed shaft orientation; retiming did not repair it",
+  "author_review": false
+}

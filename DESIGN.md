@@ -1113,3 +1113,8 @@ No native export, installation or author acceptance implied by numerical gates.
 ## Sentinel requested live melee review R70 (2026-10-07)
 
 Author approved R69 vertical with "Much better, next?" and then requested "I want to see in-game I think if that's all". Export/install the complete approved Varangian R4 body motion and R53 horizontal at 40 Hz across all seven shields/eight facings, with 16 guard transitions each way. Restore all original Sentinel finger controls while preserving approved body motion, kit, 85% size, Crossbowman walking/stats and axe kill cues. Keep the authorized dig/fill placeholder until shared dig is ready. Installation is for author review; corrected live acceptance and whole-unit completion remain pending.
+
+
+## Border Rider high/low draw R128 (2026-10-07)
+
+Author accepted R127 medium: good enough, high/low next. Preserve its source motion/appearance and supersede the earlier30cm marker with actual sufficient-depth verdict. R128 refits only native right-arm rotations to high14deg and low13deg shaft lines. Keep full original body/hip/legs/shield poses and fist; use61 native keys at20fps for3-second performances, pose curves preserved. Real native checks, fresh separate cape/case contact audits and complete multi-angle review required. High/low approval, transitions, sprites and installation pending.

@@ -1112,7 +1112,7 @@
   },
   "shoulder_draw_r127": {
     "review": "art/border_rider/review/shoulder_draw_r127/README.md",
-    "state": "PROPOSED complete medium thrust; author review pending; 30cm extra draw goal remains unmet",
+    "state": "3D-APPROVED medium thrust: author says good enough; high/low follow-ups pending; no export/install",
     "active": false,
     "native_receipt": "art/border_rider/review/shoulder_draw_r127/build_receipt.json",
     "review_video": "art/border_rider/review/shoulder_draw_r127/complete_thrust_r127.mp4",
@@ -1121,5 +1121,28 @@
     "loop_seconds": 2.5,
     "scope": "One complete medium action; source fists/guards/model retained. Connected seated hip and original leg sockets; shield/cased bow/fresh cape retained. No approval inferred from checks.",
     "installed": false
+  },
+  "height_draw_r128": {
+    "review": "art/border_rider/review/height_draw_r128/README.md",
+    "state": "PROPOSED complete high/low equipped reviews; native/equipment audits and static multi-angle self-review passed; author verdict pending",
+    "active": false,
+    "source_medium": "art/border_rider/review/shoulder_draw_r127/approval.json",
+    "loop_seconds": 3.0,
+    "native_fps": 20,
+    "scope": "Original medium full-body phases, fist/model/materials and native guards retained. New directional native right-arm fit only; fresh cape/cased bow equipment per action. No sprite export or game installation.",
+    "installed": false,
+    "manifest": "art/border_rider/review/height_draw_r128/review_manifest.json",
+    "actions": {
+      "high": {
+        "video": "art/border_rider/review/height_high_r128/high_complete_thrust_r128.mp4",
+        "native_audit": "art/border_rider/review/height_draw_r128/high_saved_motion_audit.json",
+        "equipped_receipt": "art/border_rider/review/height_high_r128/high_r128_receipt.json"
+      },
+      "low": {
+        "video": "art/border_rider/review/height_low_r128/low_complete_thrust_r128.mp4",
+        "native_audit": "art/border_rider/review/height_draw_r128/low_saved_motion_audit.json",
+        "equipped_receipt": "art/border_rider/review/height_low_r128/low_r128_receipt.json"
+      }
+    }
   }
 }

@@ -1,0 +1,43 @@
+{
+  "id": "low",
+  "source": "art/border_rider/review/shoulder_draw_r127/_work/Border_Rider_Shoulder_Draw_R127.blend",
+  "source_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+  "candidate": "art/border_rider/review/height_draw_r128/_work/Border_Rider_Low_Draw_R128_20FPS.blend",
+  "candidate_sha256": "f5f32113b4914107bb062b3b8b9222332d5ebb85375e37dba031d0c7ae5e3e20",
+  "action": "Border_Rider_Low_Draw_R128_REVIEW",
+  "frames": 61,
+  "fps": 20,
+  "config": {
+    "slope": -0.23,
+    "wind_z": 1.72,
+    "stroke_scale": 0.88
+  },
+  "desired_direction": [
+    0.0,
+    -0.974555253982544,
+    -0.2241477072238922
+  ],
+  "source_reference": {
+    "author": "Quaternius",
+    "license": "CC0",
+    "clip": "UAL1 Punch_Cross",
+    "frames": [
+      0,
+      10
+    ],
+    "file": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "adaptation": "Whole-body punch source supplies coordinated upper-body reach, elbow extension and recovery; mounted seat/legs stay anchored. Low spear targets and bounded native arm replace the high unarmed guard. Not cavalry mocap."
+  },
+  "source_medium_approval": "art/border_rider/review/shoulder_draw_r127/approval.json",
+  "body_motion": "All original R127 body/hip/legs/left shield arm unchanged; only bounded right-arm control rotations refitted",
+  "recipe_sha256": "dc02b1bbdfa810b968bca80dbae0941c1f777f90132830258e052bb05a595693",
+  "author_review": "pending",
+  "installed": false,
+  "pre_retime_candidate": "art/border_rider/review/height_draw_r128/_work/Border_Rider_Low_Draw_R128.blend",
+  "pre_retime_sha256": "3c828c0d499d94bf5442219fd0be592cc85e88770c68945a36a49d3fb5488ce7",
+  "loop_seconds": 3.0,
+  "timing_method": "Same61 native pose keys and every interpolation unchanged; full action20fps rather than24fps",
+  "timing_recipe_sha256": "18a0532b3ad7e197dd3e6f4766dc3e4720abedd10bc5e09ed44a1b06e0033b2d"
+}
