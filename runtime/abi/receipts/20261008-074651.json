@@ -1,0 +1,81 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-08T07:47:04.099042-05:00",
+  "toolsCommit": "75da19dd49b44201f79b79b8517eb5a2e4273c10",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": "2.14.0.0",
+  "seSha256": "EF943914B24CF1EEC313FF427E9F34F7CBE8711D1437BC106AB853E4638DEA9B",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261008-074651",
+  "items": [
+    {
+      "target": "BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll",
+      "pluginGuid": "ByzantineNaval",
+      "version": {
+        "before": "0.2.1",
+        "after": "0.2.1.1"
+      },
+      "inputSha256": "7B9ABA13F1E3222DEBAF126D82C6F438435C87D49E1DEC3A6EB6A90C34A4D1FD",
+      "installedSha256": "1A90442607796F263DB90E70982C9E239AD623BC2AA3D692C26C63108C0177E2",
+      "ruleCounts": {
+        "R1": 1,
+        "R2": 1
+      },
+      "retargetedTypes": [
+        "SHCDESE.API.MapperStartedEventArgs",
+        "SHCDESE.API.MapperPlacementEventArgs",
+        "SHCDESE.API.GameSimulationAPI",
+        "SHCDESE.API.GameMapperAPI"
+      ],
+      "addedDependency": "byzantine.sdk",
+      "verifier": "PASS: only the documented ABI rewrites differ.",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.0.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+      "pluginGuid": "StrongholdStaticPreview",
+      "version": {
+        "before": "0.5.4",
+        "after": "0.5.4.1"
+      },
+      "inputSha256": "4CCACCD72CC7FBE9D93FAC189D2CD416B374CD480DF55B3F17E167B855BE7F89",
+      "installedSha256": "644DEAFA504D30C2C2DB8DF60FCF07413F61CCCA4475C132558175CD0AF76C54",
+      "ruleCounts": {},
+      "retargetedTypes": [
+        "SHCDESE.API.GameBarracksVariantAPI",
+        "SHCDESE.API.MapperStartedEventArgs",
+        "SHCDESE.API.MapperPlacementEventArgs",
+        "SHCDESE.API.GameRecruitmentAPI",
+        "SHCDESE.API.RecruitmentOffer",
+        "SHCDESE.API.RecruitmentReservation",
+        "SHCDESE.API.BuildingUIContext",
+        "SHCDESE.API.GameSimulationAPI",
+        "SHCDESE.API.GameMapperAPI",
+        "SHCDESE.API.GameBuildingUIAPI"
+      ],
+      "addedDependency": "byzantine.sdk",
+      "verifier": "PASS: only the documented ABI rewrites differ.",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.0.0; 0 warnings."
+    }
+  ],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+      "sha256": "FCFDAF11545500048AF11DB82A815113433CE59BEB4EDEAF69E8DE1661DB8471",
+      "sourceCommit": "c4ba3534e777db7cb2f6bc5ae86addd13e309e2e",
+      "version": "1.0.0",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.0.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineSdk/info.json",
+      "sha256": "1AEAD4D4F598F5A7BC06C0C1F51C6250FBBE23F8DA97F75803A4FBB80D2A05C0",
+      "sourceCommit": "c4ba3534e777db7cb2f6bc5ae86addd13e309e2e",
+      "version": "1.0.0",
+      "abicheck": null
+    }
+  ],
+  "otherFilesPreserved": 4217,
+  "abicheckAfterExit": 2,
+  "abicheckAfter": "FAIL: 1 of 22 assemblies have 3 unresolved references against SE 2.14.0.0.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification"
+}

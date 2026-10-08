@@ -1,0 +1,89 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-08T07:28:22.437575-05:00",
+  "toolsCommit": "c6b907cbd31b5e276f78065250d9af40ea73c1e9",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": "2.14.0.0",
+  "seSha256": "EF943914B24CF1EEC313FF427E9F34F7CBE8711D1437BC106AB853E4638DEA9B",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261008-072807",
+  "items": [
+    {
+      "target": "BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll",
+      "pluginGuid": "ByzantineArmorerUI",
+      "version": {
+        "before": "0.2.4",
+        "after": "0.2.4.1"
+      },
+      "inputSha256": "CCFDFF6651FD4735C0E59A9D1664319425E290F503F67907A7EF2AFC4B8C41BB",
+      "installedSha256": "6DA4346CB295EEDB21DFD110616FAE298E253E59C1748942A91AFE3EC8E2156F",
+      "ruleCounts": {
+        "R1": 2
+      },
+      "retargetedTypes": [],
+      "addedDependency": null,
+      "verifier": "PASS: only the documented ABI rewrites differ.",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.0.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll",
+      "pluginGuid": "ByzantinePreview",
+      "version": {
+        "before": "0.1.8",
+        "after": "0.1.8.1"
+      },
+      "inputSha256": "DF7F703175F2A3DCEE0D7CD1184056424490DD4B86A246EC5BC524C39D3AD185",
+      "installedSha256": "3655B786B7E903E75D471C35F2B2DBB4787428A950478A12B78DD20E5A24798C",
+      "ruleCounts": {
+        "R1": 12,
+        "R2": 4,
+        "R3": 2
+      },
+      "retargetedTypes": [],
+      "addedDependency": null,
+      "verifier": "PASS: only the documented ABI rewrites differ.",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.0.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineVanguardLiveSliceProbe.dll",
+      "pluginGuid": "ByzantineVanguardLiveSliceProbe",
+      "version": {
+        "before": "0.1.0",
+        "after": "0.1.0.1"
+      },
+      "inputSha256": "D16FF06D8EA99A9ED4C72643FA40E0707DAD3135169456C111C88B382A3A62CD",
+      "installedSha256": "A3CABE615A5009C3D96C45D8452C35BE7B7E127BCE0DFB6EFD73A2543ED9DBD0",
+      "ruleCounts": {
+        "R1": 1,
+        "R2": 1,
+        "R4": 1
+      },
+      "retargetedTypes": [],
+      "addedDependency": null,
+      "verifier": "PASS: only the documented ABI rewrites differ.",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.0.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/HospitallerTest/HospitallerTest.dll",
+      "pluginGuid": "HospitallerTest",
+      "version": {
+        "before": "0.1.3",
+        "after": "0.1.3.1"
+      },
+      "inputSha256": "52DA574E9670C21FF29430207B7111A7434C3AC807E6A42B56F60C43F8562E05",
+      "installedSha256": "2505103B6A964D178B58BDB60383053F74F0A2152F511F2E11F07FD7B9745BA5",
+      "ruleCounts": {
+        "R1": 1,
+        "R2": 1
+      },
+      "retargetedTypes": [],
+      "addedDependency": null,
+      "verifier": "PASS: only the documented ABI rewrites differ.",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.0.0; 0 warnings."
+    }
+  ],
+  "otherFilesPreserved": 4215,
+  "abicheckAfterExit": 2,
+  "abicheckAfter": "FAIL: 3 of 21 assemblies have 84 unresolved references against SE 2.14.0.0.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification"
+}
