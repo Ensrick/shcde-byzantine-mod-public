@@ -10,6 +10,21 @@ versions/hashes, official release authority and check time. Unknown or outdated
 status blocks promotion; do not silently use a cached page or a local checkout
 HEAD as proof of the latest release.
 
+An outdated dependency is **reported** (to the author and as a work item with one
+owning session); it is never a reason for whichever session notices first to swap
+it on its own. The update itself goes through the compatibility gate below, with
+its dependent rebuilds, the game install lock and the author's go for that version
+(CONVENTIONS.md 4a). Until it is installed, plugin changes that need the new
+version wait; unrelated work continues.
+
+### Dependencies we extend, and their consumers (keep current)
+
+| Dependency | Our extension | Consumers |
+|---|---|---|
+| Script Extender (official, unmodified since 2026-10-08) | ByzantineSdk (`runtime/sdk`): GameRecruitmentAPI, GameBarracksVariantAPI, GameMapperAPI, GameSimulationAPI, GameBuildingUIAPI; checks its SE contracts at startup and offline (`AbiTests sdk-contracts`) | StrongholdStaticPreview (Garrison), ByzantineNaval |
+| Script Extender internals reached by reflection | the members listed in `runtime/sdk/src/Contracts.cs` | ByzantineSdk |
+| A modified Script Extender build | none any more; the 2.12 fork's extension is preserved on shcde-script-extender branch `preserve/garrison-sdk-extension-2.12-fork` | none |
+
 ## Dependency inventory and update policy
 
 | Dependency | Authority and maintenance |
@@ -86,16 +101,21 @@ next runtime deployment; their existing pipelines are not claimed retrofitted.
 1. Preserve failed logs/installed inputs before updating. Download from the
    official release; verify the server-published package checksum and inspect
    the full package's paths, supported build and dependency changes.
-2. While the game is closed, back up the owned package and config outside plugin
-   scanning folders. Apply the complete bundle. Never close/launch/control the
-   game or update loaded modules to bypass this condition.
+2. Stage the bundle and run the compatibility gate against it, with every
+   plugin rebuild or migration it requires staged as a dependent bundle (the
+   updater does this before touching the game and stops on FAIL). Get the
+   author's go for this version (CONVENTIONS.md 4a). Only then, while the game
+   is closed and holding the game install lock, back up the owned package and
+   config outside plugin scanning folders and apply the complete bundle
+   together with the dependents (`-DependentBundle`). Never close/launch/control
+   the game or update loaded modules to bypass this condition.
 3. Keep user configuration and other plugins unchanged. Verify every installed
    package member and protected fingerprints. Preserve rollback and a separate
    dependency receipt; historical mod-build receipts stay immutable.
-4. Re-run currency, rebuild dependent candidates against these exact inputs,
-   and run ABI/identity/startup/coexistence tests. Discard stale staging plans.
-   The compatibility gate above enforces the ABI and native-coexistence part
-   before the swap; the dependent rebuilds go in with the SE (`-DependentBundle`).
+4. Re-run currency and `AbiCheck --game <game> --native` over the whole install,
+   then identity/startup/coexistence tests. Discard staging plans built on the old
+   inputs. (The ABI and native-coexistence part was already enforced before the
+   swap by the gate in step 2.)
 5. On the author's next launch, collect actual startup/capability evidence.
    Installation/current version alone does not establish working features.
 
