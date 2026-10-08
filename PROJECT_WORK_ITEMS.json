@@ -1331,7 +1331,7 @@
           "title": "Restore reduced nonfatal melee hurt vocals",
           "status": "open",
           "required": true,
-          "evidence": "Installed config is 100%; the captured log explicitly leaves both hurt filters unhooked. October 4 v0.2.0 default reset is documented. Local A-03 was already open; its installed-trial wording was stale. No dedicated public hurt issue existed before this audit. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/34",
+          "evidence": "Attempt 2026-10-08: actual shipped melee filter passes 91 native/detour checks on installed SE 2.14.0; 100% config early return reproduces lost reduction and predates SE update. Committed a9017d0386 config-only 10% candidate and receipt-compatible setter pass 14 transaction regressions; whole-install ABI PASS (25 assemblies, 5 warnings). PROPOSED_BLOCKED, not installed: official 2.14.1 is newer and CDT chat owns live test/install lock. HURT_REDUCTION_INCIDENT_2026-10-08.md and HURT_REDUCTION_EVIDENCE_2026-10-08.json in runtime/combat-audio. OPEN: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/34; exact current author game verdict pending.",
           "acceptance": "Check native and Byzantine troops in solo/crowded melee, nonfatal versus fatal branches, male/female pain, repeated attacks and next-start config activation. Protect deaths, speech, damage, RNG and existing impacts. Exact current-version author in-game acceptance required before closure."
         },
         {

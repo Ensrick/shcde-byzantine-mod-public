@@ -1,0 +1,59 @@
+{
+  "schema": "byzantine_hurt_investigation/1",
+  "at_utc": "2026-10-08T19:20:02.817751+00:00",
+  "issue": 34,
+  "status": "OPEN; correction PROPOSED_BLOCKED, not installed",
+  "source_commit": "a9017d03864f3213c353ce544cb5d12a21072c46",
+  "installed_plugin_version": "0.2.0",
+  "installed_plugin_sha256": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839",
+  "native_sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "installed_se_version": "2.14.0.0",
+  "installed_se_sha256": "ef943914b24cf1eec313ff427e9f34f7cbe8711d1437bc106ab853e4638dea9b",
+  "official_dependency_check": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-08T19:18:15.6315106+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.0.0",
+    "installedSha256": "EF943914B24CF1EEC313FF427E9F34F7CBE8711D1437BC106AB853E4638DEA9B",
+    "state": "OUTDATED",
+    "passed": false,
+    "current": false,
+    "reason": "Installed Script Extender 2.14.0.0 is older than v2.14.1. Update the complete official package while the game is closed, then rebuild and revalidate affected mods.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "before_percent": 100,
+  "candidate_percent": 10,
+  "before_config_sha256": "a82743a5063fbd77166291e41e7b1c759bdc2dd41f5b2bf06fa0575c73024759",
+  "candidate_config_sha256": "537df6bb206438eb54d594bd564ea68453153fe29a2ca5c0be63d3b6882d0894",
+  "exact_digits_only": true,
+  "preserved_startup_evidence": [
+    "[Info   :Byzantine combat audio] Pain vocals at 100%: native melee and projectile hurt routes left unhooked."
+  ],
+  "native_filter_probe": [
+    "PASS: 91 actual installed/native hurt checks; RED100/100, GREEN10/100;0/100 and100/100 controls; wood/silent/state/coordinates/detach/conflict preserved.",
+    "Plugin SHA256=8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839",
+    "SE=2.14.0.0; SHA256=ef943914b24cf1eec313ff427e9f34f7cbe8711d1437bc106ab853e4638dea9b",
+    "Boundaries: private cloned native function; positional sound callee counts only; deterministic test RNG; no game initialization, death-function execution or audible listening."
+  ],
+  "transaction_regressions": "14 PASS; disposable fixtures; explicit process/currency/source/probe/ABI stubs",
+  "whole_install_abi": "PASS: 25 assemblies link against SE 2.14.0.0; 5 warnings.",
+  "promotion_blocks": [
+    "dependency: Dependency promotion blocked: Installed Script Extender 2.14.0.0 is older than v2.14.1. Update the complete official package while the game is closed, then rebuild and revalidate affected mods."
+  ],
+  "install_lock_observation": {
+    "session": "cdt-limits (Claude CDT agent)",
+    "since_local": "2026-10-08T14:15:48-05:00",
+    "expires_local": "2026-10-08T15:30:48-05:00",
+    "game_running": true
+  },
+  "no_game_writes": true,
+  "raw_snapshot": "Ignored local plan retains config, plugin, logs, journal and protected manifest",
+  "limits": "Private native clone and request counting; no production startup/coexistence/listening or death-function execution. Replan after other install/dependency changes; author acceptance required. #35 remains separate."
+}
