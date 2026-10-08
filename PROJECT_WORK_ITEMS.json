@@ -137,10 +137,12 @@
         "art/sentinel/review/shooting_recovery_r73/INCIDENT.md",
         "art/sentinel/review/planted_recovery_r74/README.md",
         "art/sentinel/review/hip_foot_recovery_r75/README.md",
-        "art/sentinel/review/chained_shots_r76/README.md"
+        "art/sentinel/review/chained_shots_r76/README.md",
+        "art/sentinel/review/chained_shots_r76/approval.json",
+        "art/sentinel/game_ready_r77/README.md"
       ],
-      "current_parts": "R76 complete current-look two-shot chain ready for author: reuse existing stance, no per-shot stepping/relaxed reset. Pending source verdict and uninstalled. Historical approvals, R70 installed atlas, R72 staged melee and R74 calm idle remain separate.",
-      "remaining": "Review chained shooting from existing combat stance, correct eight-facing idle, export/install committed correction and obtain exact-version live acceptance; shared dig/fill and other required children remain.",
+      "current_parts": "R76 level two-shot chain approved 2026-10-08; R77 full export/native ready routing underway over actual 0.1.55. R72 accelerated axe and original calm directional idle included. Live acceptance pending.",
+      "remaining": "Complete approved chaining/idle export and committed scoped installation, then obtain exact-version author game acceptance; dig/fill and other required child work remain.",
       "items": [
         {
           "id": "U-SEN-01",
@@ -233,7 +235,7 @@
           "title": "Shooting stance recovery and directional idle",
           "status": "open",
           "required": true,
-          "evidence": "2026-10-08 author replaces step-in/out with chaining from existing archery pose. R76 complete two-shot/current-equipment/four-view preview ready; all126 sampled boots/arm-body/arrow/bow checks pass, feet drift0, shot-to-next-reload seam within native tolerance. Author source verdict, other heights, initial/final combat transitions, native lifecycle/export and exact-version live acceptance pending.",
+          "evidence": "2026-10-08 author approves R76 level two-shot chain: \"Ok good, let's get it in-game\". Frozen source/media approval recorded; R77 full facings/patterns/height derivatives, native combat-ready lifecycle and calm directional idle export/integration underway. Exact-version game acceptance pending.",
           "acceptance": "Chain native-timed level/up/down shots from existing archery stance without per-shot stepping or relaxed-idle reset; retain correct facing, natural retrieval/draw/release, seven shields/eight directions, combat-entry/exit lifecycle fallbacks and exact-version author in-game acceptance. Relaxed/alert idle remain separate non-shooting actions."
         }
       ]

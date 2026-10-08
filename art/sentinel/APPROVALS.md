@@ -49,3 +49,6 @@ Author rejects the side attack pace and clarifies: "I'm talking about from the p
 ### 2026-10-07 - R71 horizontal preview approved
 
 Author: "THat's good, let's see it in-game now." Approved complete accelerating horizontal comparison, 1.6 s / 64 phases, source 68159ae5. R72 export/install authorized; live acceptance remains pending. See review/axe_acceleration_r71/approval.json.
+
+
+2026-10-08 R76 chained shots: author "Ok good, let's get it in-game" approves shown complete two-shot level/four-view current-look preview at commit 2eb16b7d655828a81a6a117dec8427b2aeeb2847 and authorizes export/install. See review/chained_shots_r76/approval.json for frozen media. This is source approval, not acceptance of a future installed runtime.

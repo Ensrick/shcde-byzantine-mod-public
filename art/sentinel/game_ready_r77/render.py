@@ -1,0 +1,22 @@
+"""Production export of the approved R76 chain and unchanged R38/R39 idles.
+
+All eight facings, production 64 samples. Protected review recipes stay intact.
+"""
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+source=HERE.parent/'review/chained_shots_r76/render.py'
+scope={'__file__':str(source),'__name__':'r77_recipe'}
+exec(compile(source.read_text(),str(source),'exec'),scope)
+code=scope['code']
+code=code.replace(";cfg['render']['samples']=16", ";cfg['render']['samples']=64")
+code=code.replace("if not self.shot:return super().pose(p,alt)",'''if not self.shot:
+            if (p,alt) not in self.cache:
+                saved=self.cache;self.cache={};self.shown_key=None
+                super().pose(p/4,alt);row=self.cache[(p/4,alt)]
+                self.cache=saved;self.cache[(p,alt)]=row;self.shown_key=None
+            return super().pose(p,alt)''')
+code=code.replace("count=15 if block=='rest' else 16;first={'alert':49152,'relaxed':49280,'rest':49408}[block]", "count=64;first={'alert':49152,'relaxed':49664,'rest':49664}[block]")
+code=code.replace("views=(3,1,2,7) if block.startswith(('draw_','aim_','release_')) else range(8)","views=range(8)")
+assert "cfg['render']['samples']=64" in code
+if __name__=='__main__':
+    exec(compile(code,str(HERE/'render.py'),'exec'),{'__file__':str(source),'__name__':'__main__'})

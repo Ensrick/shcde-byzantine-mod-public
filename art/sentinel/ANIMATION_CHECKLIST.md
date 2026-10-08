@@ -87,3 +87,6 @@ R70 / 0.1.50 installed from 24c26a2c for requested in-game review. Complete dens
 
 
 2026-10-08 R76: author requests successive shots from existing archery pose, superseding per-shot relaxed recovery. Complete level two-shot chain in four views pending author, uninstalled. Historical R27/R31 approvals retained; native combat-ready lifecycle/other heights and corrected in-game acceptance remain open.
+
+
+2026-10-08 R76 level chain approved, export/install authorized. R77 full production export/native lifecycle is underway; historical action approvals retained and live acceptance pending.
