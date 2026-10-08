@@ -1,0 +1,251 @@
+{
+  "loadout_mount_samples": 208,
+  "native_frames": 160,
+  "previews": [
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r61\\under_shield_stationary.gif",
+      "frames": 37,
+      "duration_ms": 4000
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r61\\under_shield_riding.gif",
+      "frames": 40,
+      "duration_ms": 4000
+    }
+  ],
+  "contact_diagnostics": {
+    "BR_R57_Drawn_String": {
+      "samples": 2,
+      "max_triangle_pairs": 32
+    },
+    "Mameluke_Dark_Metal_Lamellar_R8": {
+      "samples": 128,
+      "max_triangle_pairs": 132
+    }
+  },
+  "saved_initial_pose_horse_audit": {
+    "scope": "Actual saved initial riding pose only; surface crossings plus nearest outward-normal signs at 41 shaft centerline points. Not a complete moving containment test or author acceptance.",
+    "horse": "Kenchoo_Body_CC0_Gaits_PROOF",
+    "horse_triangle_pairs": 0,
+    "barding_triangle_pairs": {
+      "R50_Physics_Cataphract_R6_Front_Quarter_Armor": 0,
+      "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges": 0,
+      "R50_Physics_Cataphract_R7_Hind_Quarter_Armor": 14,
+      "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges": 61,
+      "Mameluke_R56_Saddle_Rear_Coverage_Underlap": 0
+    },
+    "shaft_samples": [
+      {
+        "shaft_z_m": 0.045,
+        "nearest_distance_m": 0.5106048583984375,
+        "normal_signed_distance_m": 0.5087164137512445
+      },
+      {
+        "shaft_z_m": 0.109375,
+        "nearest_distance_m": 0.47112107276916504,
+        "normal_signed_distance_m": 0.4707297645509243
+      },
+      {
+        "shaft_z_m": 0.17375000000000002,
+        "nearest_distance_m": 0.4135304093360901,
+        "normal_signed_distance_m": 0.41352540999650955
+      },
+      {
+        "shaft_z_m": 0.23812500000000003,
+        "nearest_distance_m": 0.357051283121109,
+        "normal_signed_distance_m": 0.35576269403100014
+      },
+      {
+        "shaft_z_m": 0.3025,
+        "nearest_distance_m": 0.302970290184021,
+        "normal_signed_distance_m": 0.30297024361789227
+      },
+      {
+        "shaft_z_m": 0.366875,
+        "nearest_distance_m": 0.2501305043697357,
+        "normal_signed_distance_m": 0.24930445663630962
+      },
+      {
+        "shaft_z_m": 0.43125,
+        "nearest_distance_m": 0.19954124093055725,
+        "normal_signed_distance_m": 0.19887337647378445
+      },
+      {
+        "shaft_z_m": 0.49562500000000004,
+        "nearest_distance_m": 0.1521868258714676,
+        "normal_signed_distance_m": 0.1512570958584547
+      },
+      {
+        "shaft_z_m": 0.56,
+        "nearest_distance_m": 0.11100245267152786,
+        "normal_signed_distance_m": 0.11100244894623756
+      },
+      {
+        "shaft_z_m": 0.624375,
+        "nearest_distance_m": 0.07598783075809479,
+        "normal_signed_distance_m": 0.0759878302924335
+      },
+      {
+        "shaft_z_m": 0.6887500000000001,
+        "nearest_distance_m": 0.04999285936355591,
+        "normal_signed_distance_m": 0.04999285738449544
+      },
+      {
+        "shaft_z_m": 0.7531250000000002,
+        "nearest_distance_m": 0.03254249691963196,
+        "normal_signed_distance_m": 0.032542498083785176
+      },
+      {
+        "shaft_z_m": 0.8175000000000001,
+        "nearest_distance_m": 0.028120582923293114,
+        "normal_signed_distance_m": 0.02795591120775498
+      },
+      {
+        "shaft_z_m": 0.8818750000000001,
+        "nearest_distance_m": 0.03792978823184967,
+        "normal_signed_distance_m": 0.03792978884303011
+      },
+      {
+        "shaft_z_m": 0.9462500000000001,
+        "nearest_distance_m": 0.06003183498978615,
+        "normal_signed_distance_m": 0.06003183564462233
+      },
+      {
+        "shaft_z_m": 1.0106249999999999,
+        "nearest_distance_m": 0.09173498302698135,
+        "normal_signed_distance_m": 0.0917349822120741
+      },
+      {
+        "shaft_z_m": 1.075,
+        "nearest_distance_m": 0.13173139095306396,
+        "normal_signed_distance_m": 0.13173140096478164
+      },
+      {
+        "shaft_z_m": 1.139375,
+        "nearest_distance_m": 0.17453633248806,
+        "normal_signed_distance_m": 0.17413097759708762
+      },
+      {
+        "shaft_z_m": 1.2037499999999999,
+        "nearest_distance_m": 0.22087767720222473,
+        "normal_signed_distance_m": 0.22087766183540225
+      },
+      {
+        "shaft_z_m": 1.268125,
+        "nearest_distance_m": 0.26910388469696045,
+        "normal_signed_distance_m": 0.2669896073639393
+      },
+      {
+        "shaft_z_m": 1.3325,
+        "nearest_distance_m": 0.3226464092731476,
+        "normal_signed_distance_m": 0.3131014797836542
+      },
+      {
+        "shaft_z_m": 1.396875,
+        "nearest_distance_m": 0.3794075846672058,
+        "normal_signed_distance_m": 0.35921341832727194
+      },
+      {
+        "shaft_z_m": 1.4612500000000002,
+        "nearest_distance_m": 0.4379575252532959,
+        "normal_signed_distance_m": 0.43793162517249584
+      },
+      {
+        "shaft_z_m": 1.525625,
+        "nearest_distance_m": 0.49718934297561646,
+        "normal_signed_distance_m": 0.4971893634647131
+      },
+      {
+        "shaft_z_m": 1.59,
+        "nearest_distance_m": 0.5565856695175171,
+        "normal_signed_distance_m": 0.5565570201724768
+      },
+      {
+        "shaft_z_m": 1.654375,
+        "nearest_distance_m": 0.6149826049804688,
+        "normal_signed_distance_m": 0.6144929341971874
+      },
+      {
+        "shaft_z_m": 1.71875,
+        "nearest_distance_m": 0.6698575019836426,
+        "normal_signed_distance_m": 0.669855922460556
+      },
+      {
+        "shaft_z_m": 1.783125,
+        "nearest_distance_m": 0.7246245741844177,
+        "normal_signed_distance_m": 0.724608451128006
+      },
+      {
+        "shaft_z_m": 1.8475000000000001,
+        "nearest_distance_m": 0.77963787317276,
+        "normal_signed_distance_m": 0.6476216837763786
+      },
+      {
+        "shaft_z_m": 1.9118750000000002,
+        "nearest_distance_m": 0.835706889629364,
+        "normal_signed_distance_m": 0.8333738520741463
+      },
+      {
+        "shaft_z_m": 1.9762499999999998,
+        "nearest_distance_m": 0.8925794363021851,
+        "normal_signed_distance_m": 0.8883854821324348
+      },
+      {
+        "shaft_z_m": 2.040625,
+        "nearest_distance_m": 0.9497846961021423,
+        "normal_signed_distance_m": 0.9435024261474609
+      },
+      {
+        "shaft_z_m": 2.105,
+        "nearest_distance_m": 1.0072658061981201,
+        "normal_signed_distance_m": 0.9986194036900997
+      },
+      {
+        "shaft_z_m": 2.169375,
+        "nearest_distance_m": 1.0652196407318115,
+        "normal_signed_distance_m": 1.0537362433969975
+      },
+      {
+        "shaft_z_m": 2.23375,
+        "nearest_distance_m": 1.1238713264465332,
+        "normal_signed_distance_m": 1.1088531352579594
+      },
+      {
+        "shaft_z_m": 2.2981249999999998,
+        "nearest_distance_m": 1.1831183433532715,
+        "normal_signed_distance_m": 1.1639700829982758
+      },
+      {
+        "shaft_z_m": 2.3625,
+        "nearest_distance_m": 1.2428754568099976,
+        "normal_signed_distance_m": 1.2190869823098183
+      },
+      {
+        "shaft_z_m": 2.426875,
+        "nearest_distance_m": 1.300944447517395,
+        "normal_signed_distance_m": 1.2660503387451172
+      },
+      {
+        "shaft_z_m": 2.49125,
+        "nearest_distance_m": 1.3556468486785889,
+        "normal_signed_distance_m": 1.316685989499092
+      },
+      {
+        "shaft_z_m": 2.555625,
+        "nearest_distance_m": 1.4105576276779175,
+        "normal_signed_distance_m": 1.2273193001747131
+      },
+      {
+        "shaft_z_m": 2.62,
+        "nearest_distance_m": 1.4661239385604858,
+        "normal_signed_distance_m": 1.280863180756569
+      }
+    ],
+    "installed": false
+  },
+  "contact_free": false,
+  "minor_contacts_author_tolerated": true,
+  "protected_sources": 91,
+  "author_review": "pending",
+  "installed": false
+}

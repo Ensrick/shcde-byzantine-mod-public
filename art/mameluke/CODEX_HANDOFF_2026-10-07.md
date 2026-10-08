@@ -1,5 +1,29 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Latest: R61 conditional close lance carry; R60 approved
+
+Author changes his mind: lance-equipped variants carry it underneath the back
+shield, close to armor. Minor clipping is acceptable; an outward/floating lance
+is not. Sabre variants should have no carried lance. Border Rider stays exactly
+as it is. R59's blanket hide and R58's outward collision-free mount are superseded.
+R60 bow-case placement is approved: "Also the bow sheath distance is looking
+pretty good". Keep its 60 mm inward shift and suspension refit.
+
+R61 is ready for author review: rigid lance carry 9 mm under the actual shield
+inner plane, almost upright (3.34 degrees from spine), no outward floating mount.
+208 finite pose samples pass both loadout visibility policies and constant mounts;
+160 native frames show complete standing/riding forward shots in side/rear views.
+Original full-body shooting motion, lance geometry, R51j/R52/R56 barding and 91
+source hashes remain intact. Actual lamellar/bow-string/barding contacts are
+disclosed rather than forcing zero intersections with a remote mount.
+See `design_r61/README.md`, `mount.json`, `review_receipt.json`, `verification.json`
+and `AUTHOR_DIRECTION.json`. Author verdict on the new placement remains pending.
+Current media: `D:/CodexArt/shcde-mameluke-design/design_r61/`.
+Backup: `C:/Users/danjo/Downloads/Mameluke_R61_Lance_Under_Shield.zip`.
+Use `m['r61_loadout']` from the assigned variant and R61 enforce/carry callbacks
+on every frame; retain R60 case shift. R59's hide callback must not run afterwards.
+No sprites, runtime, game or Border Rider edits.
+
 ## Latest: R59 approved; R60 bow-case fitting
 
 Author: "Ok, that's good. I think we need the bow sheath to not have such a large
