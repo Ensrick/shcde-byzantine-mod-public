@@ -145,8 +145,8 @@
         "art/sentinel/game_ready_r78/INCIDENT.md",
         "art/sentinel/game_ready_r78/candidate_receipt.json"
       ],
-      "current_parts": "R77/0.1.57 remains installed and FAILED inter-shot live review. R78 fix and requested cost/combat candidate pass112056 calls/407 production checks/25-assembly SE2.14.1 candidate ABI/11 SDK contracts/11 isolated rollback scenarios. Dependency author go/update/fresh build pending; retain source approvals and all existing unit work.",
-      "remaining": "Install after the shared SE2.14.1 approval/update and fresh committed rebuild; rebase if another release advances the exact source baseline. Author inter-shot/cost/combat acceptance and shared dig/fill/whole-unit work remain open.",
+      "current_parts": "R77/0.1.57 installed/FAILED inter-shot live review. R78 candidate passes112056 calls,407 production checks,25-assembly SE2.14.1 candidate ABI,11 SDK contracts and11 installer rollback fixtures. Author approved SE2.14.1 update and R78 deployment; queued behind cdt-economy install lock/live tests. Preserve source approvals/other units.",
+      "remaining": "Install approved SE2.14.1 and fresh committed R78 after other session restores files/releases shared lock and game is closed. Rebase if actual units source advances. Author inter-shot/cost/combat acceptance and shared dig/fill/whole-unit work remain open.",
       "items": [
         {
           "id": "U-SEN-01",
@@ -204,7 +204,7 @@
           "title": "Combat, speed and equipment cost",
           "status": "open",
           "required": true,
-          "evidence": "Author requests20gold+bow+leather/slightly stronger Sentinel. Actual compiled candidate17000HP (from15000),16/14 light/heavy melee (from14/12),20gold (from60)+bow+leather and receipt rejection cases PASS. Crossbowman WALK and all other profiles/native payment/save/wound logic preserved. Candidate not installed: shared dependency approval/update/fresh build pending; author live acceptance OPEN.",
+          "evidence": "Author requests20gold+bow+leather/slightly stronger Sentinel. Actual compiled candidate17000HP (from15000),16/14 light/heavy melee (from14/12),20gold (from60)+bow+leather and receipt rejection cases PASS. Crossbowman WALK and all other profiles/native payment/save/wound logic preserved. Candidate not installed: author approved SE2.14.1/R78 deployment; shared test lock release/update/fresh build pending; author live acceptance OPEN.",
           "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
         },
         {
