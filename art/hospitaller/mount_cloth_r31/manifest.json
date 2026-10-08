@@ -1,0 +1,448 @@
+{
+  "state": "PROPOSED",
+  "author_approval": false,
+  "rejected_source": {
+    "commit": "fb6bd9e0",
+    "scene_sha256": "14e32d1b8bcd6ca85cf1db452f0d7b1a79cc8b83e8668bd9f283894c336d8234",
+    "verdict": "From the moment he starts getting up his cape is messed up"
+  },
+  "protected": [
+    "R28 resting shield fit only",
+    "R26 sword/scabbard angle only",
+    "Original rider, horse, equipment, actions, material and packed images",
+    "Unchanged R29 mantle, not newly approved"
+  ],
+  "trials": {
+    "cotton-a": {
+      "state": "FAILED",
+      "scene_sha256": "f37b3dde21e635752faeb8fac18fb6d2aaa8aa792d64255a2d03be66af2b7062",
+      "native_sha256": "3ca34fc82cbb0f5547d939c8531b25b456dc58f13d0d0401a96a124dd54589aa",
+      "recipe_sha256": "20dd5999c3dfb226f292949ab2c003d01a3bea90fce53c33273a0d82e41a12d1",
+      "settings": {
+        "preset": {
+          "quality": 5,
+          "mass": 0.3,
+          "tension_stiffness": 15,
+          "compression_stiffness": 15,
+          "shear_stiffness": 15,
+          "bending_stiffness": 0.5,
+          "tension_damping": 5,
+          "compression_damping": 5,
+          "shear_damping": 5,
+          "air_damping": 1.0,
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.0,
+          "internal_spring_max_diversion": 45,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 15.0,
+          "internal_compression_stiffness": 15.0,
+          "internal_tension_stiffness_max": 15.0,
+          "internal_compression_stiffness_max": 15.0,
+          "use_pressure": false,
+          "uniform_pressure_force": 76.0,
+          "use_pressure_volume": false,
+          "target_volume": 0.0,
+          "pressure_factor": 1.0,
+          "fluid_density": 0.0
+        },
+        "preset_sha256": "e62df6784826fe8e215ecd8c2c8bf3e6479cd855feef5dadcf304995923b8abe",
+        "mass_per_vertex": 0.30000001192092896,
+        "total_solver_mass": 405.9000161290169,
+        "quality": 24,
+        "bending_damping": 0.5,
+        "air_damping": 1.0,
+        "wind_response": 0.05999999865889549,
+        "object_collision": true,
+        "self_collision": true,
+        "collision_distance_m": 0.00800000037997961,
+        "self_distance_m": 0.001500000013038516,
+        "collision_quality": 16,
+        "sewn_contact_exclusion": false,
+        "fixed_points": 41,
+        "free_points": 1271
+      },
+      "reports": {
+        "build.json": {
+          "sha256": "1a9f25d3c78a497ad546e77e4d1166d83f785cc22d109eb8c96ae05dbb0e1136",
+          "bytes": 7207
+        },
+        "setup.json": {
+          "sha256": "2072b639cb58424445403d5e4480babd8c172c4dfada91031216fe7d7df50367",
+          "bytes": 1359
+        },
+        "probe.json": {
+          "sha256": "89a482e8c837af918c37814124a7cdfd6eaec3d4f393c26d5d2fc28ad3143566",
+          "bytes": 14583
+        }
+      },
+      "native_frames_checked": 10,
+      "native_self_pairs_max": 200,
+      "native_self_crossing_frames": 10,
+      "edge_ratio_max": 9.769872665405273,
+      "detailed_outer_pairs_max": 850
+    },
+    "sewn-b": {
+      "state": "FAILED",
+      "scene_sha256": "337c584a06fa33944bfb33a1afc6c6b3f90a6b3902ccd98d15874cca8578c346",
+      "native_sha256": "b06b066ab4fbf88aa0f7ffe907c2c4d9c500f0c400d12bc85082587e52240c66",
+      "recipe_sha256": "597616691aa859ae845d09c817f1e39835c328b38c9caf88d12d4d32f51e276c",
+      "settings": {
+        "preset": {
+          "quality": 5,
+          "mass": 0.3,
+          "tension_stiffness": 15,
+          "compression_stiffness": 15,
+          "shear_stiffness": 15,
+          "bending_stiffness": 0.5,
+          "tension_damping": 5,
+          "compression_damping": 5,
+          "shear_damping": 5,
+          "air_damping": 1.0,
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.0,
+          "internal_spring_max_diversion": 45,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 15.0,
+          "internal_compression_stiffness": 15.0,
+          "internal_tension_stiffness_max": 15.0,
+          "internal_compression_stiffness_max": 15.0,
+          "use_pressure": false,
+          "uniform_pressure_force": 76.0,
+          "use_pressure_volume": false,
+          "target_volume": 0.0,
+          "pressure_factor": 1.0,
+          "fluid_density": 0.0
+        },
+        "preset_sha256": "e62df6784826fe8e215ecd8c2c8bf3e6479cd855feef5dadcf304995923b8abe",
+        "mass_per_vertex": 0.30000001192092896,
+        "total_solver_mass": 405.9000161290169,
+        "quality": 24,
+        "bending_damping": 0.5,
+        "air_damping": 1.0,
+        "wind_response": 0.05999999865889549,
+        "object_collision": true,
+        "self_collision": true,
+        "collision_distance_m": 0.00800000037997961,
+        "self_distance_m": 0.001500000013038516,
+        "collision_quality": 16,
+        "sewn_contact_exclusion": true,
+        "sewn_yoke_rows": 5,
+        "fixed_points": 205,
+        "free_points": 1107
+      },
+      "reports": {
+        "build.json": {
+          "sha256": "40b66eb6ebf27c1b710fb26058f93b4b388f3bae8b5527309b0beaf8eaf94dbc",
+          "bytes": 7234
+        },
+        "setup.json": {
+          "sha256": "d51dbbed462d29f0e0031a89f8adde8dab36c9701a3627bc80b6650d51d39e3c",
+          "bytes": 1383
+        },
+        "probe.json": {
+          "sha256": "a9cc0dee262e66d0f2c6c98741eebdff8d479c6b0c81758c3697a36d38cba88a",
+          "bytes": 14324
+        },
+        "climb-probe.json": {
+          "sha256": "69cd50daab6932907b6f94ea8671b476325af43a927b844cf613e110865560ee",
+          "bytes": 18070
+        },
+        "climb-raw/render.json": {
+          "sha256": "20e566863e832417252e193bdff5ee56f0d8a19e50ec27b9d87d034d54dd41a0",
+          "bytes": 2284
+        }
+      },
+      "native_frames_checked": 10,
+      "native_self_pairs_max": 541,
+      "native_self_crossing_frames": 4,
+      "edge_ratio_max": 6.513466835021973,
+      "detailed_outer_pairs_max": 1694
+    },
+    "contact-vector-c": {
+      "state": "DIAGNOSTIC_NOT_DELIVERED",
+      "scene_sha256": "3cb57db9fc883cbff3d2ccd6b057199d86dacaba7add9aff785eaf449587bdfb",
+      "native_sha256": "b1c65648c24f11f9d7903c67a0e5b89549be5451152f8ce1d53e936e963f3c83",
+      "recipe_sha256": "90ca1afecd415b4c9fb40a7755c81f86b6b7e15db85746685362ba4b317e1a2e",
+      "settings": {
+        "preset": {
+          "quality": 5,
+          "mass": 0.3,
+          "tension_stiffness": 15,
+          "compression_stiffness": 15,
+          "shear_stiffness": 15,
+          "bending_stiffness": 0.5,
+          "tension_damping": 5,
+          "compression_damping": 5,
+          "shear_damping": 5,
+          "air_damping": 1.0,
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.0,
+          "internal_spring_max_diversion": 45,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 15.0,
+          "internal_compression_stiffness": 15.0,
+          "internal_tension_stiffness_max": 15.0,
+          "internal_compression_stiffness_max": 15.0,
+          "use_pressure": false,
+          "uniform_pressure_force": 76.0,
+          "use_pressure_volume": false,
+          "target_volume": 0.0,
+          "pressure_factor": 1.0,
+          "fluid_density": 0.0
+        },
+        "preset_sha256": "e62df6784826fe8e215ecd8c2c8bf3e6479cd855feef5dadcf304995923b8abe",
+        "mass_per_vertex": 0.30000001192092896,
+        "total_solver_mass": 405.9000161290169,
+        "quality": 24,
+        "bending_damping": 0.5,
+        "air_damping": 1.0,
+        "wind_response": 0.05999999865889549,
+        "object_collision": true,
+        "self_collision": true,
+        "collision_distance_m": 0.00800000037997961,
+        "self_distance_m": 0.001500000013038516,
+        "collision_quality": 16,
+        "sewn_contact_exclusion": true,
+        "sewn_yoke_rows": 5,
+        "contact_vector_response": true,
+        "fixed_points": 205,
+        "free_points": 1107
+      },
+      "reports": {
+        "build.json": {
+          "sha256": "03f9679754ab207f7e8f15c4bcf049309bd21a9af8778a8a1c352af32cff0b2c",
+          "bytes": 7404
+        },
+        "setup.json": {
+          "sha256": "246666ceda24f9548563108e562cdd3498895f8e9b1721c92819d22822c95b3d",
+          "bytes": 1419
+        },
+        "probe.json": {
+          "sha256": "d6b819cfe23ac9a7a67a6afd99cda0b794b10aaf5fada84299c84acd25ee86ab",
+          "bytes": 15341
+        },
+        "key-raw/render.json": {
+          "sha256": "09c538dc158e92372785ce2865719b77d241e7d73af6bee86dd3271b3fbfa948",
+          "bytes": 5675
+        }
+      },
+      "native_frames_checked": 12,
+      "native_self_pairs_max": 6,
+      "native_self_crossing_frames": 3,
+      "edge_ratio_max": 1.1802986860275269,
+      "detailed_outer_pairs_max": 259
+    },
+    "sewn-self-d": {
+      "state": "PROPOSED",
+      "scene_sha256": "736fccd430a4316f89f9279d0946f4064371464e36e54816cf23fb5d33a858f2",
+      "native_sha256": "388beda119c03ec911b470e0f065e7d29769c4c8221385b9ad1e8cadfbda2133",
+      "recipe_sha256": "3edc594794bdf4eac001f2fc40ee26fa1d0704db89c23363a407cd2a06ca31db",
+      "settings": {
+        "preset": {
+          "quality": 5,
+          "mass": 0.3,
+          "tension_stiffness": 15,
+          "compression_stiffness": 15,
+          "shear_stiffness": 15,
+          "bending_stiffness": 0.5,
+          "tension_damping": 5,
+          "compression_damping": 5,
+          "shear_damping": 5,
+          "air_damping": 1.0,
+          "use_internal_springs": false,
+          "internal_spring_max_length": 0.0,
+          "internal_spring_max_diversion": 45,
+          "internal_spring_normal_check": true,
+          "internal_tension_stiffness": 15.0,
+          "internal_compression_stiffness": 15.0,
+          "internal_tension_stiffness_max": 15.0,
+          "internal_compression_stiffness_max": 15.0,
+          "use_pressure": false,
+          "uniform_pressure_force": 76.0,
+          "use_pressure_volume": false,
+          "target_volume": 0.0,
+          "pressure_factor": 1.0,
+          "fluid_density": 0.0
+        },
+        "preset_sha256": "e62df6784826fe8e215ecd8c2c8bf3e6479cd855feef5dadcf304995923b8abe",
+        "mass_per_vertex": 0.30000001192092896,
+        "total_solver_mass": 405.9000161290169,
+        "quality": 24,
+        "bending_damping": 0.5,
+        "air_damping": 1.0,
+        "wind_response": 0.05999999865889549,
+        "object_collision": true,
+        "self_collision": true,
+        "collision_distance_m": 0.00800000037997961,
+        "self_distance_m": 0.001500000013038516,
+        "collision_quality": 16,
+        "sewn_contact_exclusion": true,
+        "sewn_yoke_rows": 5,
+        "contact_vector_response": true,
+        "sewn_yoke_self_collision": true,
+        "fixed_points": 205,
+        "free_points": 1107
+      },
+      "reports": {
+        "build.json": {
+          "sha256": "70cb43cbbc8a4a85022911a5787721159c15015360b12a02685e3e4f91ad0f05",
+          "bytes": 7443
+        },
+        "setup.json": {
+          "sha256": "8def4bde911610821821cbc1ead0d20bacdf32240b7a0f2b77651d8d7999d34d",
+          "bytes": 1456
+        },
+        "probe.json": {
+          "sha256": "f8de9ae333b7e372b21073069220e59bfb089890f8b31669b79e94759fc8ee97",
+          "bytes": 123418
+        },
+        "audit.json": {
+          "sha256": "91828109366850c2bf3a2f6bf698bd48670e5db74ee089e824721072705b79d4",
+          "bytes": 17954
+        },
+        "assets.json": {
+          "sha256": "1f619f56507e295eef0fcdbc6b80433f03013776a95a7c526739619299f1e209",
+          "bytes": 502
+        },
+        "review-raw/render.json": {
+          "sha256": "f9d2dabf0744cad9daa7226f1863c03c31580f252b703b99a36c0b5142cbac86",
+          "bytes": 55760
+        },
+        "review/media.json": {
+          "sha256": "1279c7d98730b66ae8f4afb6580731bfe623f5898944ae6dd4e0c8b7bf962968",
+          "bytes": 24087
+        },
+        "decoded/manifest.json": {
+          "sha256": "3479cdc2359ded6631ae380227bf40edadc5be8f20e50f1b2eded5cb71d2c510",
+          "bytes": 4620
+        }
+      },
+      "native_frames_checked": 144,
+      "native_self_pairs_max": 26,
+      "native_self_crossing_frames": 31,
+      "edge_ratio_max": 2.2508814334869385,
+      "detailed_outer_pairs_max": 299
+    }
+  },
+  "selected": "sewn-self-d",
+  "palette_sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+  "media": {
+    "Crusader_Mount_R31.gif": {
+      "sha256": "2d931b9b50e17c5e1861bd5a84d0194ba5691e97d0d2617d69eb8e14876273b4",
+      "bytes": 2600234
+    },
+    "Crusader_Mount_R31_Rear_Right.gif": {
+      "sha256": "ab31ac454492881367bf629f22d9df8995221dca7219a3cdd2764c2c3157c612",
+      "bytes": 2613495
+    },
+    "Crusader_Mount_Cape_R31_Before_After.png": {
+      "sha256": "3a0d8ee494577a8b5d23b6d4c797c67073388652f4c22f0329cc75c7a44e6d77",
+      "bytes": 1330412
+    }
+  },
+  "checks": {
+    "mesh_count": 242,
+    "action_count": 106,
+    "bone_count": 78,
+    "half_frame_pose_samples": 287,
+    "maximum_pose_basis_difference": 0.0,
+    "maximum_prop_matrix_difference": 0.0,
+    "native_display_playback_max_m": 1.7744273463904392e-06,
+    "collar_error_max_m": 1.2287812012345967e-07,
+    "actual_collider_max_error_m": 0.0,
+    "contact_frames_with_crossings": 45
+  },
+  "assets": {
+    "material_count": 209,
+    "packed_image_count": 47
+  },
+  "pixel_coverage": {
+    "state": "PROPOSED",
+    "candidate_sha256": "736fccd430a4316f89f9279d0946f4064371464e36e54816cf23fb5d33a858f2",
+    "reviewer": "Sol (ChatGPT Codex), self-review",
+    "independent_review": false,
+    "author_approval": false,
+    "encoded_frames_per_gif": 49,
+    "views": [
+      "front_left",
+      "left",
+      "back_left",
+      "right"
+    ],
+    "opened_pages": [
+      "Crusader_Mount_R31_Rear_Right_page_01.png",
+      "Crusader_Mount_R31_Rear_Right_page_02.png",
+      "Crusader_Mount_R31_Rear_Right_page_03.png",
+      "Crusader_Mount_R31_Rear_Right_page_04.png",
+      "Crusader_Mount_R31_Rear_Right_page_05.png",
+      "Crusader_Mount_R31_Rear_Right_page_06.png",
+      "Crusader_Mount_R31_page_01.png",
+      "Crusader_Mount_R31_page_02.png",
+      "Crusader_Mount_R31_page_03.png",
+      "Crusader_Mount_R31_page_04.png",
+      "Crusader_Mount_R31_page_05.png",
+      "Crusader_Mount_R31_page_06.png"
+    ],
+    "comparison_opened": "Crusader_Mount_Cape_R31_Before_After.png",
+    "observations": [
+      "Starting hanging shape and early lift are less gathered than the rejected R30 source",
+      "D does not repeat the violent upward collapse introduced by diagnostic B",
+      "Fabric follows the lift and later pickup; source rider and equipment preserved",
+      "Headwind still lifts the rear panel during the saddle entry; not a static cape",
+      "Uneven folds and angular hem artifacts remain visible, plus sampled self intersections",
+      "Unchanged R29 mantle and its inherited arm contacts are not newly approved",
+      "All encoded views and final holds nonblank and framed; native palette composition checked",
+      "Source24fps preview, not verified game carrier timing; no export or installation"
+    ]
+  },
+  "recipe_files": {
+    "build.py": {
+      "sha256": "3edc594794bdf4eac001f2fc40ee26fa1d0704db89c23363a407cd2a06ca31db",
+      "bytes": 10189
+    },
+    "compare.py": {
+      "sha256": "c37111a263f582e5fde262adcc84d98b2dcac7d4d446e57f6c5af33dea95d022",
+      "bytes": 2462
+    },
+    "decode.py": {
+      "sha256": "e27b026cd182715727e729bc2bb0fa5579e27b3c45b1ddbafd4cf7f233471eb4",
+      "bytes": 1513
+    },
+    "probe.py": {
+      "sha256": "99fd424f29bfcb448730a2fb3b3daf6f2383dee4d30655fb8d16c9c2e54c0b42",
+      "bytes": 6086
+    },
+    "record.py": {
+      "sha256": "fa5bbc904bcd1cd6353b800c968c957b7d8eb924a24b19c5721623520b25dcaa",
+      "bytes": 5042
+    }
+  },
+  "helper_files": {
+    "mount_cloth_r29/cloth.py": {
+      "sha256": "36b535b1889930978549f55566855c72ec7cb8d16818a0c60d99b88eb84c639b",
+      "bytes": 2911
+    },
+    "mount_cloth_r29/audit.py": {
+      "sha256": "8f301841608d63fa434006a2b0c868409661a97fd16fc6ea233435648e06e3d1",
+      "bytes": 9075
+    },
+    "mount_clearance_r27/assets.py": {
+      "sha256": "f46f753ba9650ec22eee9ba498b6040b3282325e470698b4ff511966104d7a39",
+      "bytes": 2680
+    },
+    "mount_clearance_r27/render.py": {
+      "sha256": "abd4a90e8924aea2a245c9817bb0f3409ddaa0534ce8fd0cf448a999a24b7f8a",
+      "bytes": 4998
+    },
+    "mount_clearance_r27/compose.py": {
+      "sha256": "74abb108ed66de59f5311b26f0276c85c31835998b69389be0f9c4c7fe1496ac",
+      "bytes": 5985
+    }
+  },
+  "limitations": [
+    "Residual native/detail intersections disclosed; not collision-free",
+    "Solver mass is not calibrated physical kilograms",
+    "Source24fps, not tested carrier timing",
+    "Author review pending; no dismount, export, launch or installation"
+  ]
+}

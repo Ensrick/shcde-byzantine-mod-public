@@ -1,5 +1,9 @@
 # Free Cape R30
 
+Author verdict, 2026-10-07: R30 F 3D-REJECTED. "From the moment he starts
+getting up his cape is messed up". Preserve this historical proposal's receipts.
+Renewed investigation: ../mount_cloth_r31/FAILURE_REVIEW.md.
+
 R29 is 3D-REJECTED for a rigid, potato-chip cape with no convincing cloth motion.
 This case investigates only the cape; unchanged R29 mantle, R28 C body/equipment and
 R26 sword angle are preserved, not newly approved. No dismount/export/install.

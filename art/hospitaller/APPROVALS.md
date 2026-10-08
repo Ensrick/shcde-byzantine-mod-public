@@ -97,3 +97,26 @@ old shape's targets. See mount_cloth_r30/manifest.json for exact candidate and
 review hashes. Complete four-view agent review found visible hanging/deformation,
 with remaining folds and cloth-layer intersections. R29 mantle is unchanged.
 The author's verdict and cleanup remain pending; X-ORDERS-01 stays open.
+
+## Mounting Cape R30 Rejection, 2026-10-07
+
+State: 3D-REJECTED, not installed. Author: "From the moment he starts getting
+up his cape is messed up". Candidate commit `fb6bd9e0`, R30 F scene SHA256
+`14e32d1b8bcd6ca85cf1db452f0d7b1a79cc8b83e8668bd9f283894c336d8234`.
+Preserve mount_cloth_r30/manifest.json, failed scene/native samples and review
+media. X-ORDERS-01 remains open; mount_cloth_r31/FAILURE_REVIEW.md owns renewed
+inspection. Original R28/R26 scoped approvals remain; no progression.
+
+## Mounting Cape R31 Proposal, 2026-10-07
+
+State: PROPOSED, not installed. D scene SHA256
+`736fccd430a4316f89f9279d0946f4064371464e36e54816cf23fb5d33a858f2`.
+Starting sewn overlap and equipped collision response corrected; complete
+mounting review in four angles improves the early hanging shape. All49 GIF
+frames/four views opened, including pickup and final holds. Native/frozen
+playback and original rider/equipment/materials preserved. Failed R30/A/B
+evidence retained. See mount_cloth_r31/manifest.json and review_coverage.json.
+Residual folds/angular edges/native-detail intersections and unchanged R29
+mantle contacts remain disclosed; not a finished or collision-free result.
+Author verdict pending, X-ORDERS-01 open. R28 resting shield/R26 sword approvals
+remain scoped; no dismount/game/export/install progression.
