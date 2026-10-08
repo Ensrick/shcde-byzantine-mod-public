@@ -97,3 +97,7 @@ Next author checks on the corrected installed version: click an enemy8–10tiles
 away and confirm approach/firing; test targets halfway between facings near maximum
 range; move/stop and target retreat to verify native order transitions; ordinary
 Fire Thrower unchanged. Existing834HP/0.1s Spearman exposure QA remains open.
+
+## Installed receipt
+
+Committed source `634985346ea5935e435f32f9b9bc70440ff44a0b` installed as0.1.55 at `2026-10-08T05:27:47.8813462-05:00`. Installed DLL SHA-256 `B94B1B68C882DC04BDF9395888B731DE457AC9B526DEF7B83C6FC3F68CA2D08E` matches the candidate;407 post-install checks pass. Protected unit assets, plugins and config retained. Rollback: `C:\Users\danjo\source\repos\shcde-byzantine-mod\runtime\units\backups\20261008-052746-fire-stream-incident`. No game launch/input; author live acceptance remains pending. Receipt: `release-receipts/fire-stream-candidate-0.1.55/installed.json`.

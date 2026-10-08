@@ -1,10 +1,11 @@
 # Changelog: Byzantine units (runtime/units)
 
-## 0.1.55 attack-reach candidate (2026-10-08)
+## 0.1.55 attack-reach installed (2026-10-08)
 
 - Correct the reproduced gap between eight fixed aim directions. Visual and contact width cover the entire nearest-facing sector, with a rounded seven-tile cap; no target steering or increased range.
 - Keep an explicit attack order while requesting the native path to a firing position with a tile-rounding margin. Correct the hardcoded 11-tile ready check and the native range callback's full EAX return type. Exact identities, target globals, native walking state, readiness/network guards and hook conflict/layout checks protect other units.
 - Preserve 834 HP every0.1s, 90% resistance, existing aim art, ignition policy and withdrawn attack sounds. Source/native tests precede installation; live acceptance remains open. See FIRE_ATTACK_REACH_2026-10-08.md for actual deployment state and review limits.
+- Installed at05:27 from committed63498534; DLL B94B1B68 matches candidate;407 post-install checks pass. Protected assets/plugins/config retained; rollback20261008-052746-fire-stream-incident. Author live QA pending. Later shared releases must rebase on this installed baseline.
 
 ## 0.1.54 installed (2026-10-07)
 

@@ -800,10 +800,11 @@
         "runtime/units/FIRE_STREAM_INCIDENT_2026-10-07.md",
         "runtime/units/FIRE_STREAM_FAN_2026-10-07.md",
         "runtime/units/FIRE_FIXED_FACING_2026-10-07.md",
-        "runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md"
+        "runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md",
+        "runtime/units/FIRE_ATTACK_REACH_2026-10-08.md"
       ],
-      "current_parts": "Approved assembly and 0.1.54 pulse update INSTALLED from committed source2c5b2193: 834 HP every0.1s, twelve contacts kill default10000HP Spearman. Fixed gun-facing widening AoE retained; 404 post-install checks and candidate hash verification pass. Extra attack SFX remain withdrawn. Author live QA pending.",
-      "remaining": "Author QA for F-04 gun alignment/no target steering and F-05 twelve-contact Spearman lethality (~1.2s exposure) with multi-enemy AoE; other required unit work remains open. Later shared runtime releases, including staged Sentinel R72, must rebase on installed0.1.54 to retain the pulse update.",
+      "current_parts": "Approved assembly and attack-reach correction0.1.55 INSTALLED from63498534: shared seven-tile capped fan covers nearest eight-facing sector; explicit ordered target gets native approach path. 834HP every0.1s retained. 407 installed checks and candidate hash verification pass; custom attack SFX remain withdrawn. Author live QA pending.",
+      "remaining": "Author QA for F-04 between-facing contact/gun alignment, F-06 ordered approach and cancellation, and F-05 twelve-contact Spearman lethality (~1.2s exposure) with multi-enemy AoE. Other required unit work remains open. Later shared runtime releases must rebase on installed0.1.55 to retain pursuit, cone and pulse changes.",
       "items": [
         {
           "id": "U-FIR-01",
@@ -818,7 +819,7 @@
           "title": "Flame/range/pitch/resistance",
           "status": "open",
           "required": true,
-          "evidence": "FAILED 0.1.52 live review retained; latest author contract replaces coarse 3000-HP pulses/Slave timing target. 0.1.54 INSTALLED 2026-10-07T20:35:23.4856054-05:00 from2c5b2193:834HP per four40-Hz ticks(0.1s), twelve contacts kill configured10000-HP Spearman. Fixed eight-facing gun cone, widening AoE,90% resistance/ignition and no attack audio retained. 558 regressions,404 offline/404 installed checks,17 pinned native cases;739 unrelated methods/158 layouts and protected assets/plugins/config preserved. Installed DLL matches committed candidate; rollback runtime/units/backups/20261007-203521-fire-stream-incident. Author live verdict pending; see runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md.",
+          "evidence": "Prior FAILED live reviews retained. New author report: cone misses selected targets between facings and attack order does not approach effective reach. Actual captured0.1.54 binary reproduces cone gap offline. Committed63498534 correction0.1.55 INSTALLED 2026-10-08T05:27:47.8813462-05:00: seven-tile capped sector and explicit native-path pursuit;834HP/four ticks retained. 4539 compiled assertions,407 offline/407 installed checks and six native branch cases;728 unrelated methods/156 layouts preserved. Native callbacks/path success simulated in harness, live traversal pending. Protected assets/plugins/config retained; no attack audio. See runtime/units/FIRE_ATTACK_REACH_2026-10-08.md.",
           "acceptance": "Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons."
         },
         {

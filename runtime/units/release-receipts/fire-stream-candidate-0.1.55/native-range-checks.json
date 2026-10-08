@@ -1,0 +1,41 @@
+{
+  "native_sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "cases": 6,
+  "results": [
+    {
+      "case": "idle",
+      "planned": 1,
+      "state": 101,
+      "attack_order_preserved": true
+    },
+    {
+      "case": "idle",
+      "planned": 0,
+      "state": 8,
+      "attack_order_preserved": true
+    },
+    {
+      "case": "firing",
+      "planned": 1,
+      "state": 101,
+      "attack_order_preserved": true
+    },
+    {
+      "case": "firing",
+      "planned": 0,
+      "state": 0,
+      "attack_order_preserved": true
+    },
+    {
+      "case": "eight-tile target ready gate",
+      "radius": 11,
+      "accepted": true
+    },
+    {
+      "case": "eight-tile target ready gate",
+      "radius": 7,
+      "accepted": false
+    }
+  ],
+  "limits": "Managed callbacks/pathfinding success simulated; actual native caller/branch code executed; no process or game input."
+}
