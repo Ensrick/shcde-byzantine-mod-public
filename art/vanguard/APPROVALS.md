@@ -81,4 +81,4 @@ These approvals concern displayed motion on the revised armor/helmet, not the le
 
 | Celebration native-camera facing check (R120) | RENDERED | animation_review/sword_attentive_r121/r120_approval.json; review commit 81995c0b | Author: "Good, next?" (2026-10-08) | Complete offline eight-facing sprite-size preview approved; exact R119 motion retained. Native migration, masks/atlas, idle transition and game Cheer routing/QA remain open. |
 
-| Attentive sword/shield idle (R121) | PROPOSED | animation_review/sword_attentive_r121/manifest.json | Author verdict pending | Complete R108 slow body/head/left-arm motion plus approved R90 whole right carry chain and sword grip. Original fists/assets exact; 313 half-frame checks and complete three-view material review. No export/install. |
+| Attentive sword/shield idle (R121) | 3D-APPROVED | animation_review/sword_attentive_r121/approval.json; scene SHA256 97dc8e88dfc331579bfc055e2a94ce2164922ad3a3e3a9ac6cdc8cd1b45afc5f; review commit 6fb082fd | Author: "This one is approved" (2026-10-08) | Complete quiet no-javelin sword/shield idle. Original fists/assets preserved; native mapping/export and game QA remain open. |
