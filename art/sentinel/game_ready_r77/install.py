@@ -26,6 +26,10 @@ def external_inventory(game,plugin):
     return result
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--dry-run',action='store_true');args=ap.parse_args()
+    installer_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()
+    for name in ('install.py','dependencies.py'):
+        committed=subprocess.check_output(['git','show',installer_commit+':art/sentinel/game_ready_r77/'+name],cwd=REPO)
+        assert committed== (HERE/name).read_bytes(),'Commit the exact installation recipe first: '+name
     plan=read(ROOT/'build_plan.json');before=read(RECORD);game=Path(before['game']);plugin=game/'BepInEx/plugins/ByzantineUnits'
     atlas=ROOT/'atlas/Sentinel/body_archer';target=plugin/'units/Sentinel/body_archer';audit=read(ROOT/'pack_audit.json')
     visual=read(ROOT/'visual_review.json');source=read(ROOT/'source_regression.json')
@@ -85,6 +89,8 @@ def main():
         before['files']=[r for r in before['files'] if not owned(r['path'].replace('\\','/'))]+entries
         before.update(version=plan['version'],sourceCommit=plan['source_commit'],installedAt=event['at'],buildFolder=plan['build_folder'],builtFrom=plan['built_from'])
         before.setdefault('sentinelAnimationUpdates',[]).append(event)
+        event['backup']=backup.relative_to(REPO).as_posix()
+        event['installerCommit']=installer_commit
         event['dependencyCurrency']=dependency
         event['dependencyInventory']=plan['dependency_inventory']
         before['scriptExtender']=dependency['latestTag'].lstrip('v')

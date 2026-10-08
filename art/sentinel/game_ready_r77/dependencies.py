@@ -22,7 +22,6 @@ def inventory(game,units,receipt):
         for key,value in values.items():name=name.replace('$('+key+')',value)
         path=Path(name.replace('\\','/'));assert path.is_relative_to(game)
         references.append({'path':path.relative_to(game).as_posix(),'sha256':sha(path),'reference':ref.attrib['Include']})
-    native=game/'Stronghold Crusader Definitive Edition_Data/Plugins/x86_64/Native.dll'
     # Runtime checks separately verify their exact native binary path/offsets.
     return {'supported_bepinex':'5.4.23.4','bepinex_sha256':sha(core),
         'bepinex_authority':'https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/blob/v2.14.0/README.md',

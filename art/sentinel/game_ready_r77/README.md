@@ -24,3 +24,17 @@ committed cosmetic route delta layered over it. Preserve unrelated compiled
 methods, plugin files and configuration; retain an exact rollback. No game
 launch or desktop control. Installation and in-game author acceptance are
 separate stages; acceptance remains pending.
+
+The current candidate is0.1.57 over actual installed0.1.56, rebuilt against the
+complete official SE2.14 bundle. Nine complete owner-word reads, three low-word
+reads and four byte-owner reads retain their native offset/value semantics.
+The compiled comparison separately reports818 exact preserved methods,
+12 narrowly audited compatibility methods and three Sentinel epoch additions.
+One existing bounded diagnostic now formats the complete owner word. No Fire
+Siphoner gameplay correction or dependency runtime activation is claimed.
+See ENGINEERING_AUDIT.md for that compatibility boundary and remaining live QA.
+
+Full export can run disjoint pattern queues concurrently. After pausing the
+owned original scheduler and allowing its children to finish, the remaining
+queues own3/4/5 and7/6 respectively; neither writes the other's output folders.
+The final packer still requires all77 complete groups and every finished crop.
