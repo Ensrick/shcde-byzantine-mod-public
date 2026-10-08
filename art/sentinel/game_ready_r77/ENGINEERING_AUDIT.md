@@ -102,3 +102,24 @@ methods, and three original lifecycle methods with the managed epoch call append
 This supersedes the earlier candidate counts above. Builds and production checks
 use warnings as errors. See compiled_check_receipt.json for the hashed assembly
 and explicit boundary: these checks do not execute Unity or native hooks.
+
+Pre-install refusal on 2026-10-08: while the art was exporting, the Icon Bearer
+owner installed the complete official BepInEx 5.4.23.5 bundle. The dry run
+reproduced the build-input mismatch at BepInEx.dll and refused before staging or
+game writes. The earlier 13c8b865 build/plan is preserved externally, uninstalled.
+The refreshed build pins all official SE and BepInEx executable members from a
+fresh official archive/hash check. The only additional assembly-reference change
+allowed is BepInEx 5.4.23.4 to the actual 5.4.23.5; the DLL's production IL and
+original method-preservation checks still apply. No dependency swap is made by
+this installer. The official release's LTS patch notes were reviewed:
+https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5
+
+The shared-install procedure was strengthened during export. R77 now builds the
+committed AbiCheck and lock API in its isolated export, checks the whole plugin
+set with the candidate substituted before copying, and checks the actual whole
+install afterward. Existing installed ByzantineUnits is the required ABI RED
+case; the complete candidate set must have zero broken assemblies. Every write
+holds the shared install lock, journals success/rollback, and keeps the original
+receipt/DLL/atlas and dependency pin checks. Native shared-site warnings remain
+reported separately; this offline gate does not resolve the inherited Fire
+Siphoner coexistence incident or establish live Unity activation.

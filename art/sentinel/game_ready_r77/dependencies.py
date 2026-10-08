@@ -3,7 +3,7 @@ import hashlib,json,xml.etree.ElementTree as ET
 from pathlib import Path
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
 
-def inventory(game,units,receipt):
+def inventory(game,units,receipt,stack_receipt):
     package=json.loads(receipt.read_text())
     assert package['version']=='2.14.0' and package['completeBundle']
     bundle=[]
@@ -11,10 +11,14 @@ def inventory(game,units,receipt):
         if row['path'].startswith('BepInEx/config/'):continue
         actual=sha(game/row['path']);assert actual==row['sha256'],row['path']
         bundle.append({'path':row['path'],'sha256':actual})
-    # Official SE2.14 README targets this BepInEx distribution. Upstream5.4.23.5
-    # exists; changing bootstrap distribution is separate maintained scope.
+    stack=json.loads(stack_receipt.read_text())
+    assert stack['passed'] and stack['bootstrap']['tag']=='v5.4.23.5'
+    assert stack['bootstrap']['archiveSha256']=='82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4'
+    bootstrap=[row for row in stack['members'] if row['kind']=='BepInEx']
+    assert bootstrap
+    for row in stack['members']:assert sha(game/row['path'])==row['sha256'],row['path']
     core=game/'BepInEx/core/BepInEx.dll'
-    assert sha(core)=='A64AC503266928D4A939821FBA912B0510BA4AF50A9649072F0C408146ABAD63'
+    assert sha(core)=='8255B28902886085C578B9E427D3073C97002DB85176D2090CDEDA90EF14CE70'
     values={'GameDir':str(game),'ManagedDir':str(game/'Stronghold Crusader Definitive Edition_Data/Managed'),'ExtenderDir':str(game/'BepInEx/plugins/000shcdese')}
     references=[]
     for ref in ET.parse(units/'ByzantineUnits.csproj').findall('.//Reference'):
@@ -23,12 +27,14 @@ def inventory(game,units,receipt):
         path=Path(name.replace('\\','/'));assert path.is_relative_to(game)
         references.append({'path':path.relative_to(game).as_posix(),'sha256':sha(path),'reference':ref.attrib['Include']})
     # Runtime checks separately verify their exact native binary path/offsets.
-    return {'supported_bepinex':'5.4.23.4','bepinex_sha256':sha(core),
-        'bepinex_authority':'https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/blob/v2.14.0/README.md',
+    return {'supported_bepinex':'5.4.23.5','bepinex_sha256':sha(core),
+        'bepinex_authority':stack['bootstrap']['officialRelease'],
+        'bootstrap_complete_bundle_files':bootstrap,'stack_receipt_sha256':sha(stack_receipt),
+        'bootstrap_changed_by':'Icon Bearer owner; this Sentinel installer preserves the already installed bootstrap',
         'upstream_bepinex_latest_reviewed':'5.4.23.5','se_bundle_receipt_sha256':sha(receipt),
         'se_bundle_release':package['releaseUrl'],'se_complete_bundle_files':bundle,
         'compile_references':references,'live_activation':'pending author launch'}
 
 def pinned(game,evidence):
-    for row in evidence['se_complete_bundle_files']+evidence['compile_references']:
+    for row in evidence['se_complete_bundle_files']+evidence['bootstrap_complete_bundle_files']+evidence['compile_references']:
         assert sha(game/row['path'])==row['sha256'],'Dependency changed: '+row['path']

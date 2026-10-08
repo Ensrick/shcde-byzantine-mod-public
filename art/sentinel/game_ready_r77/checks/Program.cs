@@ -104,7 +104,11 @@ foreach(var pair in bt){
     Require(bm.Keys.Order().SequenceEqual(am.Keys.Order()),"Unrelated members "+pair.Key+" removed: "+string.Join(";",bm.Keys.Except(am.Keys))+" added: "+string.Join(";",am.Keys.Except(bm.Keys)));
     foreach(var p in bm){if(p.Value!=am[p.Key]){File.WriteAllText(Path.Combine(root,"unexpected_before.txt"),p.Value);File.WriteAllText(Path.Combine(root,"unexpected_after.txt"),am[p.Key]);}Require(p.Value==am[p.Key],"Unrelated method "+p.Key);preserved++;}
 }
-string AssemblyRef(AssemblyNameReference r)=>r.Name=="SHCDESE"?r.Name+", current supported bundle":r.FullName;
+using var newBep=ModuleDefinition.ReadModule(Path.Combine(args[2],"BepInEx/core/BepInEx.dll"));
+Require(before.AssemblyReferences.Single(r=>r.Name=="BepInEx").Version==Version.Parse("5.4.23.4"),"Unexpected baseline bootstrap reference");
+Require(newBep.Assembly.Name.Version==Version.Parse("5.4.23.5"),"Unexpected updated bootstrap");
+Require(after.AssemblyReferences.Single(r=>r.Name=="BepInEx").Version==newBep.Assembly.Name.Version,"Candidate not bound to actual updated bootstrap");
+string AssemblyRef(AssemblyNameReference r)=>r.Name is "SHCDESE" or "BepInEx"?r.Name+", current supported bundle":r.FullName;
 Require(before.AssemblyReferences.Select(AssemblyRef).Order().SequenceEqual(after.AssemblyReferences.Select(AssemblyRef).Order()),"Unrelated assembly references changed");
 Require(after.AssemblyReferences.Single(r=>r.Name=="SHCDESE").Version==newSE.Assembly.Name.Version,"Candidate not bound to actual updated SE");
 Require(ownerCollapses==9&&lowCollapses==3,"Compatibility read count changed");

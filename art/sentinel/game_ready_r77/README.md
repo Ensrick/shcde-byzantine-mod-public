@@ -38,3 +38,18 @@ Full export can run disjoint pattern queues concurrently. After pausing the
 owned original scheduler and allowing its children to finish, the remaining
 queues own 3/4/5 and 7/6 respectively; neither writes the other's output folders.
 The final packer still requires all 77 complete groups and every finished crop.
+
+The finished atlas contains 62,832 entries, with 28,504 new dense entries.
+Every new crop/mask round-trips exactly; all legacy rows and pages are preserved.
+Exact pixel deduplication shares 5,978 new entries without dropping their slots
+or pivots. The added decoded RGBA color/mask pages sum to 1.139 GiB; the complete
+Sentinel atlas sums to 2.688 GiB. These are texture-page byte sums, not measured
+Unity/GPU memory. Loading and performance remain part of the author's live QA.
+See pack_audit.json and visual_review.json for exact inspection coverage.
+
+The first pre-install dry run refused a concurrent bootstrap change before game
+writes. The refreshed candidate uses the already installed full official
+BepInEx 5.4.23.5 distribution and rechecks every executable bundle member.
+It does not update dependencies. Whole-install ABI/native-site checks run before
+and after the copy; the write phase holds the shared lock and records its journal.
+The earlier BepInEx 5.4.23.4 build remains an uninstalled checkpoint.

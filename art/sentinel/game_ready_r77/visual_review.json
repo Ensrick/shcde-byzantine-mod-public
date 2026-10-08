@@ -1,0 +1,427 @@
+{
+  "schema": "sentinel_r77_visual_review/1",
+  "reviewer": "Sol (ChatGPT Codex)",
+  "date": "2026-10-08",
+  "complete_export_pixel_inspection": true,
+  "inspection_scope": "All first-bank motion poses manually inspected, all pattern/team/facing representatives manually inspected, all 28504 new packed crops and masks automatically compared byte-for-byte with their finished sources. This is not manual inspection of every frame in every bank.",
+  "manual_motion_frames": 4072,
+  "manual_motion_patterns": 1,
+  "manual_motion_facings": 8,
+  "motion_sheets": [
+    {
+      "file": "pixel_review/draw_level_00_11.jpg",
+      "sha256": "bf0c4294e0da71eec70a5072123d016a25b012129b1e2d3b1595f18aa636c920",
+      "block": "draw_level",
+      "phase_first": 0,
+      "phase_last": 11,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_level_12_23.jpg",
+      "sha256": "985790940c7199f78cc29dac49ba64139f506152b48585cb677c11748cef114c",
+      "block": "draw_level",
+      "phase_first": 12,
+      "phase_last": 23,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_level_24_35.jpg",
+      "sha256": "288355ed73d35d6f5c01b7fc040bb6c6cc4f892c3585d0ee0e30cbb4dfb7c96f",
+      "block": "draw_level",
+      "phase_first": 24,
+      "phase_last": 35,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_level_36_47.jpg",
+      "sha256": "5735ee59239c7d8021358253b44d32ebae48bd0816c17991eba09bc997307b0a",
+      "block": "draw_level",
+      "phase_first": 36,
+      "phase_last": 47,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_level_48_56.jpg",
+      "sha256": "b0a2215703561a9e3cad9bda76e83f330bc91db032b8191d4a5344c685bf06b9",
+      "block": "draw_level",
+      "phase_first": 48,
+      "phase_last": 56,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/aim_level_00_00.jpg",
+      "sha256": "409beb17afc4295b2fd64ddb92493c0a2f555e9e59d3993c6fc6ae8ce4c2395d",
+      "block": "aim_level",
+      "phase_first": 0,
+      "phase_last": 0,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_level_00_11.jpg",
+      "sha256": "b4ff4a44f448a3478d1d5bcfa63e2c81cfad12e6b62924d7436e36ec99417e53",
+      "block": "release_level",
+      "phase_first": 0,
+      "phase_last": 11,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_level_12_23.jpg",
+      "sha256": "6abd4eb5c31680e1d41068cae33119d23e7bf59c79bf256e1e08383f1e76ec10",
+      "block": "release_level",
+      "phase_first": 12,
+      "phase_last": 23,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_level_24_35.jpg",
+      "sha256": "9f35fecd978a175a7377395439139e95452a02b0f8d89f241ad88bd2b543414c",
+      "block": "release_level",
+      "phase_first": 24,
+      "phase_last": 35,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_level_36_47.jpg",
+      "sha256": "45f8ced3d4520cc71a02d91386cccedea19ba779ccffbaf804afd35139f2637a",
+      "block": "release_level",
+      "phase_first": 36,
+      "phase_last": 47,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_level_48_59.jpg",
+      "sha256": "48d5b1361bc07358f060f8ff9be07de817e83d60d2fd00e3c20524b661b3d544",
+      "block": "release_level",
+      "phase_first": 48,
+      "phase_last": 59,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_level_60_68.jpg",
+      "sha256": "f038bf93b8aea69744559133543602d62ab16d8c15ac1a76d3c3c88a3cf58a00",
+      "block": "release_level",
+      "phase_first": 60,
+      "phase_last": 68,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_up_00_11.jpg",
+      "sha256": "4ede9a884823e95ed30832315075e5aa1796d903f02bf792cff5508f2c54c86c",
+      "block": "draw_up",
+      "phase_first": 0,
+      "phase_last": 11,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_up_12_23.jpg",
+      "sha256": "b5da0a25bb876042edaf9ac1cc720390441ba4292d8cc1aeb2f9dcd16f7d1e19",
+      "block": "draw_up",
+      "phase_first": 12,
+      "phase_last": 23,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_up_24_35.jpg",
+      "sha256": "0be9e50719093a8bb0dffd127c5f28e39286f2107984720e1be08d41875c9bfe",
+      "block": "draw_up",
+      "phase_first": 24,
+      "phase_last": 35,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_up_36_47.jpg",
+      "sha256": "122eb3264240091f6ec483bee6cd57590d794eceb17f48a69b62309c5564df7c",
+      "block": "draw_up",
+      "phase_first": 36,
+      "phase_last": 47,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_up_48_56.jpg",
+      "sha256": "807f52b560764eb29a310059917093868de847fa181a8c44ad0ebabc740293c9",
+      "block": "draw_up",
+      "phase_first": 48,
+      "phase_last": 56,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/aim_up_00_00.jpg",
+      "sha256": "bb70ff650a66d815c365880927db4af3f0dfe947f9e1310d5e652ee66b9bd90d",
+      "block": "aim_up",
+      "phase_first": 0,
+      "phase_last": 0,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_up_00_11.jpg",
+      "sha256": "6ebde1f0ca9d9a15513dee66d104febb7d3ed5e7adf4b98dda98d29c4d82219a",
+      "block": "release_up",
+      "phase_first": 0,
+      "phase_last": 11,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_up_12_23.jpg",
+      "sha256": "578e01df428c061f8afa718fbce2cb4fef693871c8a5e3e1197291a758f5b569",
+      "block": "release_up",
+      "phase_first": 12,
+      "phase_last": 23,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_up_24_35.jpg",
+      "sha256": "d8caed158663fe6a7036159c56f1504f24100e86b992b2c7bf93669ce9802f9b",
+      "block": "release_up",
+      "phase_first": 24,
+      "phase_last": 35,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_up_36_47.jpg",
+      "sha256": "fa8794257e9cd04709ce4b7b9943c062fa573be63c17ae0132157c37597ecd26",
+      "block": "release_up",
+      "phase_first": 36,
+      "phase_last": 47,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_up_48_59.jpg",
+      "sha256": "ee99ae89dca538c3654c759693db504c9b105afe7dce9f69ea149a80a2a12ca8",
+      "block": "release_up",
+      "phase_first": 48,
+      "phase_last": 59,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_up_60_68.jpg",
+      "sha256": "2b45bbd3df2ac65550784ad38dc1961cf7ec07f04bc5dc321d5feddf797eaf55",
+      "block": "release_up",
+      "phase_first": 60,
+      "phase_last": 68,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_down_00_11.jpg",
+      "sha256": "12fcf9752648af4e5acf868b748200bb7a50de699759f3de56f5975634a556b3",
+      "block": "draw_down",
+      "phase_first": 0,
+      "phase_last": 11,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_down_12_23.jpg",
+      "sha256": "b38ea0c613bdd82d471550bbd7cd13a70e5bcf23298794c1c0f782dc22fd9793",
+      "block": "draw_down",
+      "phase_first": 12,
+      "phase_last": 23,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_down_24_35.jpg",
+      "sha256": "fdd73f115b1fa7bb89c8a6ed832a7d6d505ac0ab8b06c706f5274ea2a2177ebb",
+      "block": "draw_down",
+      "phase_first": 24,
+      "phase_last": 35,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_down_36_47.jpg",
+      "sha256": "8c97f9ac790bdbbf2a8fd7b36b3881e98cbc679f653be2a1a3cd8296800dc5e8",
+      "block": "draw_down",
+      "phase_first": 36,
+      "phase_last": 47,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/draw_down_48_56.jpg",
+      "sha256": "efae85d029d2daf691c7511e6f31a44758608de6d7bf24b9cdb6902e72feb9d0",
+      "block": "draw_down",
+      "phase_first": 48,
+      "phase_last": 56,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/aim_down_00_00.jpg",
+      "sha256": "b91d6b751ac06223a965d1a92aab59671d7bbcfed254f46acc895492dafb0cd8",
+      "block": "aim_down",
+      "phase_first": 0,
+      "phase_last": 0,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_down_00_11.jpg",
+      "sha256": "088a59cf27fbe655f7a364a9418c8fe41d5403acd286c0a8fa653ff438b71e61",
+      "block": "release_down",
+      "phase_first": 0,
+      "phase_last": 11,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_down_12_23.jpg",
+      "sha256": "3b9ff59d0e54e15876f281003cf3114670d9682ebb14eb9beeb89ae86928ecdf",
+      "block": "release_down",
+      "phase_first": 12,
+      "phase_last": 23,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_down_24_35.jpg",
+      "sha256": "74d22af93eae52e68ec32f570195e79e978296df21835efccaddb959d2de3515",
+      "block": "release_down",
+      "phase_first": 24,
+      "phase_last": 35,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_down_36_47.jpg",
+      "sha256": "9001523ec38e11915afed2a2f3193dad212004747cb6d3f192c4aa2059440713",
+      "block": "release_down",
+      "phase_first": 36,
+      "phase_last": 47,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_down_48_59.jpg",
+      "sha256": "63bc261918caaaa89623d1e242a83854f68bf1514e87cd53a8fec62adfbb6944",
+      "block": "release_down",
+      "phase_first": 48,
+      "phase_last": 59,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/release_down_60_68.jpg",
+      "sha256": "a20fc47d4f65973a78372d7f3dbca11d671a1c3a9a4ac2eb0eb5cfd4b9333c7a",
+      "block": "release_down",
+      "phase_first": 60,
+      "phase_last": 68,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/alert_00_11.jpg",
+      "sha256": "76ff5205f81d80b98be0d56fb2c8320f182d614bc070ccb5a0f8b9cb6456cf1f",
+      "block": "alert",
+      "phase_first": 0,
+      "phase_last": 11,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/alert_12_23.jpg",
+      "sha256": "4e6f46e2640a82b8b82ff8b7908553badb15cb6dc37993c43c14686584a76794",
+      "block": "alert",
+      "phase_first": 12,
+      "phase_last": 23,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/alert_24_35.jpg",
+      "sha256": "368b7126663276c61b2b7f5b347318e379a85a433570dfc1ccf731292623d661",
+      "block": "alert",
+      "phase_first": 24,
+      "phase_last": 35,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/alert_36_47.jpg",
+      "sha256": "c16965d160057f430b21b751b60f98d8988fc370e6236fa5409407f230dc9c2c",
+      "block": "alert",
+      "phase_first": 36,
+      "phase_last": 47,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/alert_48_59.jpg",
+      "sha256": "9ffc07eb92e40871247e321bdd9199272c3cad4e2b494465e38e7a80a640bcbb",
+      "block": "alert",
+      "phase_first": 48,
+      "phase_last": 59,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/alert_60_63.jpg",
+      "sha256": "46c7951556ee6647f1f0c81107cf05f715e0d44e9de737bb3ed23f7a69fce430",
+      "block": "alert",
+      "phase_first": 60,
+      "phase_last": 63,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/relaxed_00_11.jpg",
+      "sha256": "b855631a43b927ca89780f04142fb82216be9a08bbdcb2c8be10b5c018750db0",
+      "block": "relaxed",
+      "phase_first": 0,
+      "phase_last": 11,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/relaxed_12_23.jpg",
+      "sha256": "15a2f0b0d21872e51b7417a214121dc665134b153630f559812a86f8d088fec4",
+      "block": "relaxed",
+      "phase_first": 12,
+      "phase_last": 23,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/relaxed_24_35.jpg",
+      "sha256": "c11c49668a6bed01cc5b2563eee2f8a5a600b416946d50538438e3abf8a82ba0",
+      "block": "relaxed",
+      "phase_first": 24,
+      "phase_last": 35,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/relaxed_36_47.jpg",
+      "sha256": "43b61965615017a04f39e4ebf979723cde46ba3fd2b0f736433d898ed9e2ebb0",
+      "block": "relaxed",
+      "phase_first": 36,
+      "phase_last": 47,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/relaxed_48_59.jpg",
+      "sha256": "06744cf303050bc9220a3df85be22f4baed57112675d0b475c1a422287e3d47f",
+      "block": "relaxed",
+      "phase_first": 48,
+      "phase_last": 59,
+      "facings": 8
+    },
+    {
+      "file": "pixel_review/relaxed_60_63.jpg",
+      "sha256": "86cd65357ff54a7603b3523eccff222cf0f4399e15f00387e0e75c5b812e8d7a",
+      "block": "relaxed",
+      "phase_first": 60,
+      "phase_last": 63,
+      "facings": 8
+    }
+  ],
+  "manual_final_atlas_representatives": 112,
+  "patterns": 7,
+  "native_team_colors": 8,
+  "facings": 8,
+  "final_atlas_galleries": [
+    {
+      "file": "atlas_teams.jpg",
+      "sha256": "ea915662c148ff6467e5a6b3f4f456a479e949906bb7bb0fcf6132fa830e9ff1",
+      "mode": "teams",
+      "sprites": 56
+    },
+    {
+      "file": "atlas_facings.jpg",
+      "sha256": "6e97cd8342d27d2b7b1f626e471a7c53731b3526e383d84b0b639e1944399a10",
+      "mode": "facings",
+      "sprites": 56
+    }
+  ],
+  "atlas_manifest_sha256": "3F0AB43A098A9DD78F018E4CFF555D374F18E106C599E47A415C44C568F34AE9",
+  "new_packed_crops_and_masks_verified": 28504,
+  "observations": [
+    "First-bank draw/aim/release and both idle actions were inspected at all eight facings. Feet remain planted through the shot chain; arrow retrieval, release at update45, and ready recovery have no observed missing/corrupt pose.",
+    "Viewed atlas_teams.jpg and atlas_facings.jpg after packing. All seven designs, native team palette indices1..8, and all eight directions are present, with retained equipment and no observed missing/corrupt representative.",
+    "White flower, diamonds and crescent remain distinct; pale gold crosses and Chi Rho remain legible. Black reads as charcoal; the deeper approved team colors remain applied.",
+    "No additional appearance change was made during this export."
+  ],
+  "decoded_texture_pair_GiB": 2.688,
+  "additional_decoded_texture_pair_GiB": 1.139,
+  "live_memory_and_performance": "Pending author game review; decoded RGBA page-byte sums are not a measured Unity/GPU working set.",
+  "live_Unity_execution": false,
+  "author_game_acceptance": "pending"
+}
