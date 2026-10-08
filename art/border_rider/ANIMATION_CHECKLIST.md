@@ -257,3 +257,18 @@ case-body against every active visible mesh has zero sampled triangle crossings.
 Rolled-lip/strap contacts, other bow aims/gaits/idles/facings/variants and final
 native/export/install scope stay open. Source approvals are retained.
 See review/empty_case_r131/README.md and review_manifest.json. Not installed.
+
+
+## R131 equipment-state approval (2026-10-07)
+
+Author: "That's good I think, next?" The shown matching empty/cased bow case
+placement is accepted. Exact media/scenes: review/empty_case_r131/approval.json.
+Preserve R131 shooting and R130 attack endpoints. Next review item is the actual
+bow-to-spear equipment changeover, starting from the approved low bow hold and
+ending at the approved melee carry. Native carrier has no equipment-transition
+block: existing MELEE_ENTRY_ROUTE.md is only a proposal, not an implemented
+animation. No ready-made draw/sheath/equip source was found in the installed
+library search by those names. Human-reference adaptation and connected hand/
+body/prop motion remain necessary; no new transition has been built or approved.
+Other actions/facings/variants, native timing/layers/export/install remain open.
+U-BOR-01 remains open, with this specific 3D equipment-state approval credited.

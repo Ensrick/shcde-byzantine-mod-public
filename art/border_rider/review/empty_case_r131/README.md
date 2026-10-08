@@ -66,3 +66,14 @@ there is no fresh cloth simulation. The case-body triangle audit does not certif
 rolled-lip/strap clearance or containment. Numeric checks are not visual approval.
 See INCIDENT.md for the rejected empty skin-region mounting hypothesis and
 the actual saddle-surface correction. No anatomical limits were changed.
+
+
+## Later author verdict (2026-10-07)
+
+Author: "That's good I think, next?" Accepted the shown two equipment states.
+See approval.json for exact scene/media hashes and source commit. This credits
+the new empty case on the shown forward standing shot and the matching stowed
+bow in the shown medium thrust; it does not approve a continuous weapon switch.
+Original generation-time pending receipts remain immutable. Approval.json and
+the current scoped authority record this later verdict. Other actions/facings,
+draw/stow, export/runtime routing, installation and game acceptance remain open.
