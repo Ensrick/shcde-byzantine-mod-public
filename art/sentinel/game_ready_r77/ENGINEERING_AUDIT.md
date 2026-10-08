@@ -123,3 +123,14 @@ holds the shared install lock, journals success/rollback, and keeps the original
 receipt/DLL/atlas and dependency pin checks. Native shared-site warnings remain
 reported separately; this offline gate does not resolve the inherited Fire
 Siphoner coexistence incident or establish live Unity activation.
+
+The refreshed staged production preflight then reproduced two obsolete metadata
+assertions from the installed-source checks: they required N00000569 at 0x93 and
+N0000019A at 0x29c, names removed by SE 2.14. The full failed preflight and a4081f5f
+candidate are preserved externally; no game write occurred. The isolated recipe
+now checks the exact UInt16 owner word at 0x92 (including the former byte at
+0x93), the exact UInt16 projectile word at 0x29c, and all remaining original
+native offsets/record size. Other production assertions remain unchanged. This
+is an updated metadata contract, not removal of the offset/type checks or a
+Fire gameplay correction. The existing exhaustive old/new read regression and
+compiled-method/native-field audits remain required.

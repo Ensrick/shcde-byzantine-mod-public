@@ -93,10 +93,17 @@ def main():
     units=a.out/'runtime/units'
     for rel in ('src/UnitsPlugin.cs','ByzantineUnits.csproj','info.json'):
         p=units/rel;text=p.read_text();assert a.old_version in text; p.write_text(text.replace(a.old_version,a.version),encoding='utf-8')
-    # Existing complete production checks remain verbatim; add the dependent
-    # selector source so their real SentinelSlots MaxSlot dependency compiles.
+    # Add the dependent selector source; adapt only the obsolete SDK metadata
+    # assertions to the exact types and offsets proven by compiled_checks.
     p=units/'checks/UnitsChecks.csproj';text=p.read_text();needle='    <Compile Include="..\\src\\SentinelSlots.cs" Link="SentinelSlots.cs" />'
     p.write_text(once(text,needle,needle+'\n    <Compile Include="..\\src\\SentinelRangedAnimation.cs" Link="SentinelRangedAnimation.cs" />'),encoding='utf-8')
+    p=units/'checks/Program.cs';text=p.read_text()
+    text=once(text,'"r_ControllableForPlayerId", "N00000569", "r_AliveState"','"r_ControllableForPlayerId", "r_IsKilledByProjectile", "r_AliveState"')
+    text=once(text,'.All(n => se.HasField(unitType, n, false)),\n            "SHCDESE: GameUnit fine position, owner bytes and alive state"',
+        '.All(n => se.HasField(unitType, n, false)) &&\n            unitType.Fields.Single(f => f.Name == "r_ControllableForPlayerId").FieldType.FullName == "System.UInt16" &&\n            unitType.Fields.Single(f => f.Name == "r_IsKilledByProjectile").FieldType.FullName == "System.UInt16",\n            "SHCDESE: GameUnit fine position, exact UInt16 owner/projectile words and alive state"')
+    text=once(text,'["r_ControllableForPlayerId"] = 0x92, ["N00000569"] = 0x93,','["r_ControllableForPlayerId"] = 0x92,')
+    text=once(text,'["N0000019A"] = 0x29C,','["r_IsKilledByProjectile"] = 0x29C,')
+    p.write_text(text,encoding='utf-8')
     # SE2.14 names the owner as the existing little-endian UInt16 at0x92
     # and splits the former UInt32 at0x29c into two UInt16 fields. These
     # sites only read the owner/low word. No offset or native write changes.
