@@ -1,5 +1,23 @@
 # Byzantine Icon Bearer controller
 
+## 0.1.5 (2026-10-08)
+
+- Author approved the exact R11 cheer: “Fine good enough, get it installed.”
+  Installed from 46b4c94de5d320868689b807c8cc9169d581cef4; live acceptance
+  remains pending. Installation and post-install compatibility are separate
+  records; see CHEER_INSTALL_VERIFICATION_2026-10-08.json.
+- Add the complete private 136-phase, eight-facing cheer at 30fps, including
+  native cape/banner recovery. Read the existing developer Cheer clock; use
+  exact living Icon Bearer identity without writing Healer AI state.
+- Enable the native editor menu's existing BroadCheer setting with backup.
+  Preserve attacks, movement, size, voices, aura and other units' artwork.
+- Gate delivery on actual 0.1.4 Paint RED/candidate GREEN, 2190 production
+  managed assertions in desktop .NET and installed Mono, full atlas checks
+  and 38 unchanged compiled combat/controller/pace/scale methods. Maintain
+  the official BepInEx 5.4.23.5 bundle and verify the complete dependency stack.
+- I-11 remains QA until the author's game verdict; proper melee audio remains
+  OPEN I-09. No victory voice line added.
+
 ## 0.1.4 (2026-10-07)
 
 - INSTALLED 2026-10-07 19:56 Chicago from 470c62bcac08f046f399633dbf2f6fd90bdd4ffb.

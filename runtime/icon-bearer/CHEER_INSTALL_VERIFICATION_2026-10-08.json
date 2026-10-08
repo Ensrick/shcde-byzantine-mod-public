@@ -1,0 +1,141 @@
+{
+  "schema": "icon-bearer-cheer-install-verification/1",
+  "checkedAtUtc": "2026-10-08T13:19:00.872361+00:00",
+  "version": "0.1.5",
+  "sourceCommit": "46b4c94de5d320868689b807c8cc9169d581cef4",
+  "installedAt": "2026-10-08T08:12:08.4462539-05:00",
+  "state": "INSTALLED",
+  "approvedSceneSha256": "f0713e4e77c94c485644f65ebf6ce98bcd6c45297eaaaa86796813246970c067",
+  "files": [
+    {
+      "name": "ByzantineIconBearerController.dll",
+      "sha256": "505CAE507D775D5DC22A999E47D457CCCBB8886B3F2680EAB0929EC3C86E1E4B"
+    },
+    {
+      "name": "info.json",
+      "sha256": "4AA40A180071CC737B58319184BC77C47FC5654F27732C3C20097BAADF973CF1"
+    },
+    {
+      "name": "attacks/sources.json",
+      "sha256": "D5C5ADD4C2D3289E25BC1BA04822587949F95FA5C3A659B9C61DDEC8EC1D151C"
+    },
+    {
+      "name": "attacks/manifest.json",
+      "sha256": "ECF5C5067068459A1F6A808FFB2B022AE6C1DF757B179D84EFBEC4012FB83447"
+    },
+    {
+      "name": "attacks/frames.tsv",
+      "sha256": "2E9CDC05058CA704829E745E2ECF8111AA1A117DEDA79F296BFDD0671BC01827"
+    },
+    {
+      "name": "attacks/page0.png",
+      "sha256": "0A0F43128691BEB1910CF849BF024EDCD077E83AFC168858FED3E5C9674FD65E"
+    },
+    {
+      "name": "attacks/page0_m.png",
+      "sha256": "58F9080C052B17CFD7E79558F16F022C43BE2D70D9690E24C22601A84F4C57EB"
+    },
+    {
+      "name": "victory/sources.json",
+      "sha256": "56503E19D4AF04DE77EEF6812A14ECCBED6DBC14930903DD735656B5A69101B4"
+    },
+    {
+      "name": "victory/manifest.json",
+      "sha256": "98D8345AA64A103B0DD20C38F592863510B3AC383C0EB9A3B60850FAC9F15A9B"
+    },
+    {
+      "name": "victory/frames.tsv",
+      "sha256": "5C4A21179BFC4BB3D1676B9122D0BB043CCCFCD6728F09F0D2F0BE588140327C"
+    },
+    {
+      "name": "victory/page0.png",
+      "sha256": "03ADC4617EE327FAF0A03C7ED35C798FB1855ECCF828D9412544D787929E32D0"
+    },
+    {
+      "name": "victory/page0_m.png",
+      "sha256": "0E367123C889442559D5E8AF23333D1CBC99CD473A2FA8FBF3895CD8974BBF44"
+    }
+  ],
+  "allOwnedHashesMatch": true,
+  "initialOwnerDllSha256": "7EA3C9C9AA62C02CD830318E9F28D48BB74D046546716FB7697F77990860A929",
+  "currentOwnerDllSha256": "7EA3C9C9AA62C02CD830318E9F28D48BB74D046546716FB7697F77990860A929",
+  "nativeMenuSetting": "Editor/BroadCheer=true",
+  "nativeMenuConfigSha256": "B3636EEB5BA83ACF235E70CA527E9EE3A1EBA0816A018AAEE9E9A9D61B9AE6AB",
+  "rollback": "runtime/icon-bearer/backups/20261008-081207-controller",
+  "bootstrap": {
+    "tag": "v5.4.23.5",
+    "officialRelease": "https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5",
+    "archiveSha256": "82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4"
+  },
+  "dependencyExecutableMembers": 276,
+  "wholeInstallAbi": {
+    "checkedAtUtc": "2026-10-08T13:15:37.0909418Z",
+    "seVersion": "2.14.0.0",
+    "seSha256": "EF943914B24CF1EEC313FF427E9F34F7CBE8711D1437BC106AB853E4638DEA9B",
+    "nativeSha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+    "summary": {
+      "Targets": 23,
+      "Broken": 1,
+      "Errors": 3,
+      "Warnings": 5
+    },
+    "owner": "ByzantineIconBearerController 0.1.5.0",
+    "controllerStatus": "OK",
+    "controllerErrors": [],
+    "blockedAssemblies": [
+      "ByzantineUnits 0.1.56.0"
+    ],
+    "warnings": [
+      {
+        "assembly": "ByzantineCombatAudio 0.2.0.0",
+        "warnings": [
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "RangedHurtRoute.FunctionRva [0x192750,+16) overlaps the SE hook pattern at 0x192750 (+28)",
+            "UsedBy": null
+          }
+        ]
+      },
+      {
+        "assembly": "ByzantineNaval 0.2.1.0",
+        "warnings": [
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "ShipNativeNavigation..ctor:pattern [0xE2610,+16) overlaps the SE hook pattern at 0xE2610 (+14)",
+            "UsedBy": null
+          }
+        ]
+      },
+      {
+        "assembly": "ByzantineUnits 0.1.56.0",
+        "warnings": [
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "FireSiphonerCombat.IgniteRva [0x9C120,+16) overlaps the SE hook pattern at 0x9C120 (+14)",
+            "UsedBy": null
+          },
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "FireSiphonerRange.PlanRva [0x196280,+16) overlaps the SE hook pattern at 0x196280 (+23)",
+            "UsedBy": null
+          }
+        ]
+      },
+      {
+        "assembly": "LandscapeThemes 0.4.2.0",
+        "warnings": [
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "TerrainPlacementObserver.RefreshRva [0xD90D0,+16) overlaps the SE hook pattern at 0xD90D0 (+34)",
+            "UsedBy": null
+          }
+        ]
+      }
+    ],
+    "passed": false,
+    "boundary": "Offline exact assembly binding/native-site audit; no live SE/Unity feature acceptance."
+  },
+  "gameStarted": false,
+  "desktopControlled": false,
+  "liveAcceptance": "pending"
+}

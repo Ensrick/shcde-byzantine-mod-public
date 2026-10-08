@@ -33,6 +33,7 @@ if ($unpack.ExitCode -ne 0) { throw $unpack.Output }
 <Project><PropertyGroup><PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap><DebugType>none</DebugType><DebugSymbols>false</DebugSymbols></PropertyGroup></Project>
 '@,$Utf8NoBom)
 $project=Join-Path $source 'runtime\icon-bearer'
+& (Join-Path $project 'checks/check_installed_abi.ps1') -GamePath $paths.Game -RepoPath $repo -OutputPath (Join-Path $run 'abi-before-build.json')
 $dependencyPath=Join-Path $run 'dependency-stack.json'
 & (Join-Path $project 'checks/check_dependency_stack.ps1') -GamePath $paths.Game -OutputPath $dependencyPath
 $dependencies=Get-Content -LiteralPath $dependencyPath -Raw | ConvertFrom-Json
@@ -146,6 +147,14 @@ if((Get-Sha $owner) -cne $ownerAtBuild -or (Get-Sha (Join-Path $paths.Target 'By
 Assert-GameClosed
 $previousRecord=Read-Record
 if($previousRecord){foreach($file in $previousRecord.files){if((Get-Sha (Join-Path $paths.Target $file.name)) -ine $file.sha256){throw 'Installed companion baseline differs from receipt.'}}}
+$lockTool=Join-Path $repo 'tools/game_install/install_lock.py'
+$lockResult=Invoke-Native py @('-3.13','-B',$lockTool,'acquire','--game',$paths.Game,'--session','Sol Icon Bearer installer','--purpose','Approved private cheer/controller transaction')
+if($lockResult.ExitCode -ne 0){throw $lockResult.Output}
+$installToken=$lockResult.Output.Trim()
+try {
+Assert-GameClosed
+if((Get-Sha $owner) -cne $ownerAtBuild -or (Get-Sha (Join-Path $paths.Target 'ByzantineIconBearerController.dll')) -cne $controllerAtBuild){throw 'Installed baseline changed while acquiring the shared install lock.'}
+& (Join-Path $project 'checks/check_installed_abi.ps1') -GamePath $paths.Game -RepoPath $repo -OutputPath (Join-Path $run 'abi-before-write.json')
 $nativeMenuConfig=& (Join-Path $project 'checks/enable_native_cheer.ps1') -GamePath $paths.Game -BackupPath (Join-Path $run 'native-cheer-config-before.cfg')
 $before=Get-OthersFingerprint $paths
 $ownerSha=Get-Sha $owner
@@ -171,6 +180,8 @@ try {
   if ((Get-Sha $target) -cne $item.Sha) { throw "Install checksum failed: $($item.Name)" }
  }
  if ((Compare-Fingerprint $before (Get-OthersFingerprint $paths)).Count -or (Get-Sha $owner) -cne $ownerSha) { throw 'Other installed files changed during install.' }
+ & (Join-Path $project 'checks/check_installed_abi.ps1') -GamePath $paths.Game -RepoPath $repo -OutputPath (Join-Path $run 'abi-after-write.json')
+ $abiAfter=Get-Content -LiteralPath (Join-Path $run 'abi-after-write.json') -Raw | ConvertFrom-Json
  $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.5';state='INSTALLED';
   sourceCommit=$commit;installed=(Get-Date -Format o);target='BepInEx/plugins/ByzantineIconBearerController';
   backup=$backup.Substring($repo.Length+1).Replace('\','/');hadPrevious=$hadPrevious;
@@ -178,6 +189,7 @@ try {
   victory=[ordered]@{sceneSha256=$approval.candidate_sha256;action=$approval.action;authorWords=$approval.author_words;frames=136;facings=8;fps=30;nativeHealingStateWritten=$false;
    regression='0.1.4 real Paint RED; production candidate full loader/paint GREEN in desktop and installed game Mono. Unity hosting/native controller are doubles in managed tests.'};
   dependencyStack=$freshDependencies;
+  abiSummary=$abiAfter.Summary;
   nativeMenuConfig=$nativeMenuConfig;
   files=@($plan | ForEach-Object {[ordered]@{name=$_.Name.Replace('\','/');sha256=$_.Sha}});
   nativeChecks='passed; actual native enemy cursor/right-click AttackUnit command construction, exact selection gate, acquisition/FSM, 700-beat repeated combat with real native end routine (timer arithmetic simulated), ordinary-Healer passthrough, conflict/hash refusal and detach';
@@ -195,6 +207,8 @@ try {
   atlasChecks='1024 frames; all facings, hashes, page bounds, pivots and mask strength verified';
   others=[ordered]@{count=$before.Count;unchanged=$true};liveAcceptance='pending'}
  Write-Json $RecordPath $record
+ $journal=Invoke-Native py @('-3.13','-B',$lockTool,'record','--game',$paths.Game,'--session','Sol Icon Bearer installer','--summary','Installed committed private cheer/controller 0.1.5; owned hashes and protected files verified; author live verdict pending.','--receipt','runtime/icon-bearer/installed.json','--abicheck',('PASS: '+$abiAfter.Summary.Targets+' assemblies; '+$abiAfter.Summary.Warnings+' warnings.'))
+ if($journal.ExitCode -ne 0){throw $journal.Output}
  Write-Host "INSTALLED 0.1.5 from $commit. Approved R11 Cheer: 136 phases, eight facings, 30fps and complete native-cloth recovery. Other units, attacks, pace and size preserved. Live review pending. Rollback: runtime/icon-bearer/rollback.ps1."
 } catch {
  if(Get-Process -Name $script:GameProcess -ErrorAction SilentlyContinue){throw 'Game started during installation; further writes stopped. Retained rollback backup needs recovery after the game closes.'}
@@ -203,4 +217,8 @@ try {
  if (Test-Path -LiteralPath (Join-Path $backup 'installed.json')) {Copy-Item -LiteralPath (Join-Path $backup 'installed.json') -Destination $RecordPath -Force}
  elseif (Test-Path -LiteralPath $RecordPath) {Move-Item -LiteralPath $RecordPath -Destination (Join-Path $backup 'failed-receipt.json')}
  throw
+}
+} finally {
+ $released=Invoke-Native py @('-3.13','-B',$lockTool,'release','--game',$paths.Game,'--token',$installToken)
+ if($released.ExitCode -ne 0){Write-Warning $released.Output}
 }

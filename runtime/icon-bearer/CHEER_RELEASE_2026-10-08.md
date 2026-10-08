@@ -112,3 +112,24 @@ observation so a short cheer cannot disappear between periodic samples.
 Rollback remains `runtime/icon-bearer/rollback.ps1` for the owned companion/art.
 Bootstrap and native-menu config backups are separate; installation receipts
 identify them. Proper melee audio stays OPEN I-09 and is unchanged here.
+
+## Post-install compatibility and shared-owner coordination
+
+All twelve installed companion/art hashes match the committed-source receipt.
+The current exact binding/native-site audit is recorded separately in
+`CHEER_INSTALL_VERIFICATION_2026-10-08.json`; it must pass before handing the
+installation back as ready for the author's test. A private-controller PASS
+does not make a broken shared troop plugin usable.
+
+The first whole-install audit found the already-installed ByzantineUnits0.1.56
+still bound to three obsolete SE2.12 fields. This is the existing October8 ABI
+incident, not a new cheer hook. The Sentinel chat owns its0.1.57 installation;
+that exact staged candidate passes AbiCheck against SE2.14. Do not replace the
+shared owner with the migration fallback in parallel: its pending installation
+pins the original owner hash. Leave the approved cheer/art installed, preserve
+its receipt and rerun the whole-install audit after the owner migration.
+
+Coordination notice: the cheer delivery also maintained the complete official
+BepInEx5.4.23.5 bundle. Any pending owner plan that pins older bootstrap bytes
+must refresh its dependency review and committed build rather than relaxing the
+hash gate. No owner art, source, DLL or installation receipt was changed here.
