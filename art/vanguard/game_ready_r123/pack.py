@@ -24,7 +24,11 @@ def main():
             im=Image.open(d/r['image']).convert('RGBA');mask=Image.open(d/r['mask']).convert('RGBA')
             box=im.getchannel('A').getbbox();assert box and min(box[:2])>0 and max(box[2:])<384
             c=np.asarray(im.crop(box));t=np.asarray(mask.crop(box));assert np.array_equal(c[:,:,3],t[:,:,3])
-            assert r['team_pixels']>0 and r['shadow_only_pixels']>0 and r['team_on_shadow_only']==0
+            # The finisher's team_pixels counts only R >= 128. Shield-facing
+            # sprint poses can completely occlude solid sleeve pixels while
+            # retaining weaker antialiased team coverage. Verify actual mask
+            # coverage, and retain a solid-region check for the complete group.
+            assert np.count_nonzero(t[:,:,0])>0 and r['shadow_only_pixels']>0 and r['team_on_shadow_only']==0
             phase=r['phase'];facing=r['facing'];keys=[]
             if g['kind']=='movement':keys=[(g['first']+(phase//2)*8+facing,phase%2)]
             else:
@@ -35,6 +39,7 @@ def main():
             px,py=m['camera']['pivot_px_bottom_left'];h,w=c.shape[:2]
             pending.append(dict(keys=keys,w=w,h=h,c=c,m=t,pivot_x=(px-box[0])/w,
                 pivot_y=(py-(384-box[3]))/h,group=g['name'],phase=phase,facing=facing))
+        assert sum(r['team_pixels'] for r in m['frames'])>0, g['name']
     replaced={(str(slot),str(alt)) for p in pending for slot,alt in p['keys']}
     rows=[r for r in old if (r['slot'],r['alt']) not in replaced]
     size=4096;offset=len(manifest['pages']);page=offset;x=y=shelf=0;placements=[];pages={}

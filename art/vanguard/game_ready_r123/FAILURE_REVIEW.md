@@ -68,6 +68,21 @@ long held javelins fit without shrinking or cropping the character.
 
 ## Evidence and remaining limits
 
+The first atlas pack stopped at an overly strict per-frame team-region count:
+24 shield-facing sprint poses have no red channel values above 128, because the
+shield occludes the solid sleeve region, but retain nonzero antialiased coverage.
+Actual finished masks and those views were inspected. The pack checks nonzero
+actual red-channel coverage per frame and a solid region across each complete
+group, while retaining alpha, shadow exclusion and exact crop/mask round trips.
+The rejected partial pack is preserved separately; no game files changed.
+
+The first assembled-art production run reported 20 missing test fixture checks.
+The minimal committed source snapshot omitted editor PNGs, the retired moat
+guard evidence and unchanged Cataphract recipe files used by the check runner.
+Those exact original snapshot bytes are now frozen in `test_fixtures.json` and
+verified/materialized before checks. No check was removed, and no compiled
+gameplay source was changed to address a missing fixture.
+
 Heavy failed bytes, latest stable captured log, preserved original source,
 renders, rejected visibility probes and build logs live in the separately
 chosen export directory. `failed_evidence.json` records their hashes, collection

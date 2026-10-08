@@ -44,3 +44,4 @@ Distinguish required native coverage, existing legacy coverage, current-model 3D
 export and actual in-game acceptance. A legacy block or an old draft is not automatically
 new work. A scene approval is not installation. Choose one unresolved current-model item
 for author review at a time; do not invent a next action from the historical draft queue.
+2026-10-08 R123: current-model ordinary appearance correction is RENDERED/OFFLINE-STAGED, NOT INSTALLED. Eight approved full-kit/no-javelin rest/alert and walk/sprint groups (2048 frames) replace old coverage; 6.5-second private idles, half-phase movement alternates and native thumbnail/cursor aliases. R122 attacks/Cheer and blocked dig preserved. 407 assembled-art checks and selector/scope/compatibility pass. Dependency approval/update and fresh latest-baseline rebuild required before deployment. Current-model climb/throw/death remain open; source approvals retained. See ../game_ready_r123/STAGED_REVIEW.json.

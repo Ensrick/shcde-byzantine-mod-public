@@ -315,7 +315,7 @@
           "title": "Complete current sprites and native routing",
           "status": "open",
           "required": true,
-          "evidence": "Partial R122 export INSTALLED0.1.56:608 approved attack/cheer frames; frozen inputs unchanged, model-derived0.94 masks and geometric shadows.3288 old rows/pivots/scale and120 dig frames preserved. Remaining current-model gait/idle/climb/throw/death exports and author game QA remain open.",
+          "evidence": "R122 current-model live appearance FAILED: old idle/movement were retained. R123 RENDERED/OFFLINE-STAGED:2048 approved current-model gait/idle frames,all8 directions,1024 private6.5-second idle keys and updated thumbnails;4920 atlas rows.407 production checks,135122 selector cases,838 unrelated methods/175 layouts and23-assembly candidate ABI PASS. NOT INSTALLED: SE2.14.1 specific approval/update and fresh latest-baseline rebuild pending. R122 melee/Cheer preserved;dig blocked;current climb/throw/death export and author QA open. See art/vanguard/game_ready_r123/FAILURE_REVIEW.md and STAGED_REVIEW.json.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {

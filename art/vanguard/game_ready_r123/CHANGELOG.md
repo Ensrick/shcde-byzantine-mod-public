@@ -1,6 +1,10 @@
 # Vanguard current-model installation
 
-## 0.1.58 candidate (2026-10-08)
+## R123 staged candidate (2026-10-08)
+
+Offline candidate 0.1.58 is provisional. The deployed version must be assigned
+after rebasing on the latest installed source; other sessions reserve 0.1.58/59.
+No R123 game files have been installed.
 
 - Replace the old Vanguard walking, sprinting and alert/rest idle appearance with
   the approved current model in both native weapon kits, all eight directions.

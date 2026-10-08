@@ -1,5 +1,5 @@
 """Build this committed delta over committed exact installed 0.1.57 source inputs."""
-import argparse,hashlib,importlib.util,json,shutil,subprocess,tarfile,time,sys
+import argparse,base64,hashlib,importlib.util,json,shutil,subprocess,tarfile,time,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;REPO=HERE.parents[2]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
@@ -26,6 +26,14 @@ def main():
     assert inventory['installed_version']==receipt['version'] and inventory['installed_dll_sha256']==plan['baseline_dll_sha256']
     for row in inventory['files']:assert sha(own/'baseline_source'/row['path'])==row['sha256']
     source=build/'src';shutil.copytree(own/'baseline_source',source)
+    # Production checks also validate unchanged editor assets, retired guard
+    # evidence and Cataphract recipe provenance. Freeze those test-only bytes
+    # alongside the sources; never substitute live, mutable working-tree files.
+    for row in read(own/'test_fixtures.json')['files']:
+        path=source/row['path'];assert path.resolve().is_relative_to(source.resolve()) and not path.exists()
+        data=base64.b64decode(row['base64'],validate=True)
+        assert hashlib.sha256(data).hexdigest().upper()==row['sha256']
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
     version=receipt['version'].split('.');version[-1]=str(int(version[-1])+1);version='.'.join(version)
     run([sys.executable,own/'integrate.py','--source',source,'--old-version',receipt['version'],'--version',version],build/'integrate.log')
     units=source/'runtime/units'
