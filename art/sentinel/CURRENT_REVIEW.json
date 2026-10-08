@@ -2,7 +2,7 @@
   "date": "2026-10-07",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "Approved R71 horizontal / R72 0.1.54 is fully exported and committed staging passed 404 production checks. Actual installed runtime remains 0.1.53 with the unchanged R70 Sentinel atlas while the game is open. Installation is authorized and waiting for game close; live acceptance and shared dig/fill remain pending.",
+  "current_candidate_note": "R73 firing recovery/eight-facing idle correction active; R71/R72 approved horizontal remains staged, actual installation 0.1.53/R70. Preserve previous source approvals.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -1094,15 +1094,7 @@
     "action": "Sentinel_Rear_Foot_Bow_R27",
     "work_commit": "3140c76"
   },
-  "next_review": {
-    "actions": [
-      "death_melee",
-      "death_arrow"
-    ],
-    "status": "preparing",
-    "authority": "ANIMATION_CHECKLIST.json",
-    "dig_note": "Dig/fill waits for the author verdict on the shared Hoplite dig (R19 pending); transfer once approved."
-  },
+  "next_review": "R73 complete level firing entry/recovery and eight-facing idle bank; source verdict before complete export.",
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
     "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
@@ -1628,7 +1620,7 @@
     ],
     "scope": "One axe-swing family; two unit-specific deaths, melee and arrow. Fire death is shared. No stab or ladder fall in this unit review queue. Bloodless disease-death attribution unconfirmed."
   },
-  "active_candidate_preview": null,
+  "active_candidate_preview": "D:/CodexArtReviews/sentinel_shooting_recovery_r73/shot_complete_40fps.gif",
   "author_work_state": {
     "date": "2026-10-05",
     "status": "resumed_by_claude_r51_proposed",
@@ -2226,5 +2218,39 @@
     "source_commit": "7d0896b257dcb2732712cdcff0e264d9aff8aa68",
     "staged_checks": 404,
     "staging_receipt": "game_ready_r72/staging_receipt.json"
+  },
+  "shooting_recovery_r73": {
+    "state": "complete_level_preview_pending_author",
+    "incident": "art/sentinel/review/shooting_recovery_r73/INCIDENT.md",
+    "installed_version": "0.1.53",
+    "installed_sentinel": "R70",
+    "staged_r72_installed": false,
+    "author_requests": [
+      "Smooth step into and out of shooting stance after each shot",
+      "Idle retains all eight directions"
+    ],
+    "author_melee_result": "Looks okay in game but a little slow",
+    "live_acceptance": "pending corrected installation",
+    "preview": "D:/CodexArtReviews/sentinel_shooting_recovery_r73/shot_complete_40fps.gif",
+    "idle_preview": "D:/CodexArtReviews/sentinel_shooting_recovery_r73/relaxed_eight_directions.gif",
+    "source_review": {
+      "agent_review": "complete decoded phase sheets and before/after proof inspected",
+      "author_review": "pending",
+      "installed": false,
+      "source_level_hz": 40,
+      "idle_bank_preview_hz": 10,
+      "visual_scope": "Pattern one, level shot in four views; alert/relaxed/rest all eight directions. Other shot heights and alert entry not visually certified."
+    },
+    "selector_checks": 121869,
+    "compiled_scope": "review/shooting_recovery_r73/compiled_scope.json",
+    "latest_installed_observation": {
+      "sentinel_manifest_sha256": "e61a66c89745783daba726cf88cea2db8ce521b6604dd3b3abfa4674bd87650a",
+      "source_commit": "2c5b21933eab3a7f4e35bbfe58d2ebff99f45c52",
+      "r73_installed": false,
+      "version": "0.1.54",
+      "installed_at": "2026-10-07T20:35:23.4856054-05:00",
+      "dll_sha256": "ed50256e9af18923bacc5bc64a9b42744b7f679f80c1556b678382260d6db503",
+      "scope_check_baseline": "Preserved failed 0.1.53; future integration must rebase latest runtime"
+    }
   }
 }

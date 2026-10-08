@@ -1,0 +1,56 @@
+{
+  "results": [
+    {
+      "block": "draw_level",
+      "samples": 57,
+      "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+      "contact_report_sha256": "6a0b063f3ad408b84f5127b13042c27e285fb7705120662f9c5502046827975f",
+      "selected_arm_vertices_min": {
+        "l": 3033,
+        "r": 3046
+      },
+      "arm_surface_pairs": 0,
+      "contained_arm_points": 0,
+      "elbow_flexion_degrees": {
+        "l": [
+          20.000001125733135,
+          92.70748949147122
+        ],
+        "r": [
+          30.000608721662186,
+          137.74070936873866
+        ]
+      },
+      "string_length_error_max_m": 3.501774714642636e-07,
+      "source_unchanged": true,
+      "limitations": "Actual equipped arm-to-body mesh reads and joint reports at every exported 40 Hz pose; existing seam exclusions. Not continuous collision, measured bow loads, balance or live acceptance."
+    },
+    {
+      "block": "release_level",
+      "samples": 69,
+      "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+      "contact_report_sha256": "a49e1b877b81e2a2f32db3e7092988ce6603007ec128a475dd0e1fe4c1e69cc1",
+      "selected_arm_vertices_min": {
+        "l": 3033,
+        "r": 3046
+      },
+      "arm_surface_pairs": 0,
+      "contained_arm_points": 0,
+      "elbow_flexion_degrees": {
+        "l": [
+          20.000001125733135,
+          84.74887793849149
+        ],
+        "r": [
+          30.000608721662186,
+          124.78202368290525
+        ]
+      },
+      "string_length_error_max_m": 3.5391316499655545e-07,
+      "source_unchanged": true,
+      "limitations": "Actual equipped arm-to-body mesh reads and joint reports at every exported 40 Hz pose; existing seam exclusions. Not continuous collision, measured bow loads, balance or live acceptance."
+    }
+  ],
+  "continuous_collision": false,
+  "author_review": "pending"
+}

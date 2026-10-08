@@ -75,3 +75,6 @@ Current vertical replacement (2026-10-07): the author selected the updated Varan
 2026-10-07: author approved R69 vertical ("Much better, next?") and requested in-game review. R70 full eight-facing/seven-pattern dense melee export is in progress; live/paired acceptance remains pending.
 
 R70 / 0.1.50 installed from 24c26a2c for requested in-game review. Complete dense axe pair, seven shields/eight facings; retained walking/85% scale/stats/axe kill cues. Live acceptance pending; actual shared dig transfer remains open. See game_ready_r70/install_receipt.json and INCIDENT.md.
+
+
+2026-10-07 R73: author live firing snap/front-only idle reported on actual 0.1.53/R70. Previous R27/R31/R38/R39 source approvals retained. Complete current-look level recovery and all-eight-direction idle bank preview await author verdict; no new installation. See review/shooting_recovery_r73/README.md.

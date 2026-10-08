@@ -1,0 +1,74 @@
+{
+  "state": "complete_level_source_preview_pending_author",
+  "source_hz": 40,
+  "native_shot_updates": 129,
+  "native_shot_s": 3.225,
+  "context_holds_s": 0.725,
+  "gif_s": 3.95,
+  "decoded_frames": 128,
+  "facings_shot": 4,
+  "idle_facings": 8,
+  "shield_pattern": 1,
+  "samples": [
+    {
+      "block": "draw_level",
+      "frames": 228,
+      "render_pose_error": 1.0728836059570312e-06,
+      "mask_alpha_equal": true,
+      "clipping": false
+    },
+    {
+      "block": "release_level",
+      "frames": 276,
+      "render_pose_error": 1.1920928955078125e-06,
+      "mask_alpha_equal": true,
+      "clipping": false
+    },
+    {
+      "block": "relaxed",
+      "frames": 128,
+      "render_pose_error": 7.748603820800781e-07,
+      "mask_alpha_equal": true,
+      "clipping": false
+    },
+    {
+      "block": "alert",
+      "frames": 128,
+      "render_pose_error": 8.344650268554688e-07,
+      "mask_alpha_equal": true,
+      "clipping": false
+    },
+    {
+      "block": "rest",
+      "frames": 120,
+      "render_pose_error": 7.748603820800781e-07,
+      "mask_alpha_equal": true,
+      "clipping": false
+    }
+  ],
+  "baseline_idle_join_degrees": 55.625452001308204,
+  "candidate_idle_join_degrees": 8.537736462515945e-06,
+  "candidate_idle_join_matrix_error": 1.7881393432617188e-07,
+  "arrow_hidden_at_native_release": true,
+  "outputs": [
+    {
+      "file": "shot_complete_40fps.gif",
+      "sha256": "d3f78a704359abced1d95f451451f4816c2804074e535359618fb048ab6dc151"
+    },
+    {
+      "file": "relaxed_eight_directions.gif",
+      "sha256": "7a73689ddb235e169855a29119311467c12e37689e2a64127483d6d018b9f4f1"
+    },
+    {
+      "file": "alert_eight_directions.gif",
+      "sha256": "3735101c1bad3041ae9d34f448d22c6f7cc0384ef758b470d4b099eeb16eaa5f"
+    },
+    {
+      "file": "rest_eight_directions.gif",
+      "sha256": "8799939b46d06ce707ce0e3c2f58aca2990dbf429019804204421d012ded10fa"
+    }
+  ],
+  "installed": false,
+  "author_review": "pending",
+  "remaining": "Other heights/alert-entry source previews and complete seven-pattern release export; corrected in-game acceptance."
+}

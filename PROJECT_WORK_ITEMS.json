@@ -133,10 +133,11 @@
         "art/sentinel/review/axe_acceleration_r71/README.md",
         "art/sentinel/review/axe_acceleration_r71/approval.json",
         "art/sentinel/game_ready_r72/README.md",
-        "art/sentinel/game_ready_r72/staging_receipt.json"
+        "art/sentinel/game_ready_r72/staging_receipt.json",
+        "art/sentinel/review/shooting_recovery_r73/INCIDENT.md"
       ],
-      "current_parts": "R71 horizontal preview approved; R72 complete native banks and committed 0.1.54 staging verified with 404 production checks. Actual 0.1.53 / R70 Sentinel installation preserved while game is open.",
-      "remaining": "Close running game to permit authorized R72 installation, then exact-version author in-game acceptance; actual shared dig/fill transfer and other required child acceptance remain.",
+      "current_parts": "Failed Sentinel live baseline 0.1.53/R70; separate runtime work installed 0.1.54 during R73 authoring with Sentinel atlas unchanged. Approved R71/R72 faster horizontal remains staged only. Complete R73 level recovery/eight-facing idle source preview ready; corrected integration uninstalled.",
+      "remaining": "Correct firing recovery and eight-facing idle, obtain full source-preview verdict, export/install committed correction and obtain exact-version live acceptance; shared dig/fill and other required child acceptance remain.",
       "items": [
         {
           "id": "U-SEN-01",
@@ -151,7 +152,7 @@
           "title": "Native axe playback",
           "status": "open",
           "required": true,
-          "evidence": "R71 horizontal preview approved. R72 all seven shields/eight facings and complete compiled cycle inspected; committed 7d0896b2 staging passed 404 production checks and preserves 818 unrelated methods. Actual installation waits for running game to close; no new live verdict inferred.",
+          "evidence": "Author on actual 0.1.53/R70: melee looks okay in game but a little slow. Approved Varangian R4 overhead already present. R71/R72 accelerated horizontal approved/staged with 404 checks; not installed or live accepted.",
           "acceptance": "Review full native attacks and guard transitions, then obtain exact-version live acceptance; preserve approved source motions."
         },
         {
@@ -176,9 +177,9 @@
         {
           "id": "U-SEN-05",
           "title": "Complete current sprites and native routing",
-          "status": "QA",
+          "status": "open",
           "required": true,
-          "evidence": "R70 preserves all 15,064 legacy entries and appends 10,304 dense melee frames; complete seven-shield/eight-facing masks/pivots/85% PPU and pre/post production checks pass. Shared dig remains placeholder and live acceptance remains pending.",
+          "evidence": "0.1.53/R70 installed; author reports firing snap to neutral and front-only idle. R73 incident audits actual R66 export and installed routing. Previous complete-bank tests did not cover directional idles or complete firing recovery.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {
@@ -220,8 +221,17 @@
             "U-SEN-05",
             "U-SEN-06",
             "U-SEN-07",
-            "U-SEN-08"
+            "U-SEN-08",
+            "U-SEN-10"
           ]
+        },
+        {
+          "id": "U-SEN-10",
+          "title": "Shooting stance recovery and directional idle",
+          "status": "open",
+          "required": true,
+          "evidence": "R73 complete equipped level/native-cadence preview and eight-direction idle bank ready for author review. 126 fresh equipped arm/body samples clear; 121,869 selector checks and 816 unrelated compiled methods preserved. Other height/alert-entry previews, complete export/install and exact-version live acceptance pending.",
+          "acceptance": "Complete smooth entry, native-timed level/up/down arrow release, step-back and relaxed idle in the correct facing; seven shields/eight directions, lifecycle fallbacks and exact-version author in-game acceptance."
         }
       ]
     },
