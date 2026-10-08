@@ -15,6 +15,7 @@ def closed():
     p=subprocess.run(['pwsh','-NoProfile','-Command',"@(Get-Process | Where-Object { $_.ProcessName -match '(?i)^(SHCDE|Stronghold.*Crusader)' } | Select-Object -ExpandProperty ProcessName) | ConvertTo-Json -Compress"],capture_output=True,text=True)
     assert p.returncode==0 and not p.stdout.strip(),'Game running; installation refuses without terminating it'
 def install(plan,dry,lock):
+    assert plan.get('promotable') is True,'Offline candidate is unpromotable; supported dependency update and fresh rebuild required'
     game=Path(plan['game']);build=Path(plan['build']);rows=plan['rows'];record=REPO/'runtime/units/installed.json'
     deps=load(HERE/'dependencies.py')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()

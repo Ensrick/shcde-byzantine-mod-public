@@ -15,7 +15,7 @@ def run(cmd,log,cwd=REPO,red=False):
 def load(path):
     spec=importlib.util.spec_from_file_location(path.stem,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--commit',required=True);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--commit',required=True);ap.add_argument('--offline-candidate',action='store_true');args=ap.parse_args()
     commit=subprocess.check_output(['git','rev-parse',args.commit],cwd=REPO,text=True).strip()
     receipt=read(BASE/'3_installed.json');assert receipt['version']=='0.1.57'
     assert sha(REPO/'runtime/units/installed.json')==sha(BASE/'3_installed.json'),'Baseline receipt advanced'
@@ -33,8 +33,15 @@ def main():
         p=units/name;s=p.read_text(encoding='utf-8-sig');assert '0.1.57' in s;p.write_text(s.replace('0.1.57','0.1.58'),encoding='utf-8')
     with (units/'CHANGELOG.md').open('a',encoding='utf-8') as f:f.write('\n0.1.58: Sentinel retained native-image handoffs;20 gold/bow/leather exact paid receipt. Atlas/native gameplay preserved.\n')
     currency=build/'currency.json';stack=build/'stack.json'
-    run(['pwsh','-NoProfile','-File',delta/'tools/dependencies/check_script_extender.ps1','-GamePath',GAME,'-OutputPath',currency],build/'currency.log')
-    run(['pwsh','-NoProfile','-File',delta/'runtime/icon-bearer/checks/check_dependency_stack.ps1','-GamePath',GAME,'-OutputPath',stack],build/'stack.log')
+    if args.offline_candidate:
+        # Explicitly unpromotable diagnostic build; never hides the failed currency gate.
+        p=subprocess.run(['pwsh','-NoProfile','-File',str(delta/'tools/dependencies/check_script_extender.ps1'),'-GamePath',str(GAME),'-OutputPath',str(currency)],capture_output=True,text=True)
+        (build/'currency.log').write_text(p.stdout+p.stderr,encoding='utf-8')
+        assert read(currency)['state']=='OUTDATED','Offline exception is only for the known outdated baseline'
+        shutil.copy2(ROOT.parent/'sentinel_game_ready_r77/build_final_d270e0d7ae_from_7ea3c9c9aa/dependency_stack.json',stack)
+    else:
+        run(['pwsh','-NoProfile','-File',delta/'tools/dependencies/check_script_extender.ps1','-GamePath',GAME,'-OutputPath',currency],build/'currency.log')
+        run(['pwsh','-NoProfile','-File',delta/'runtime/icon-bearer/checks/check_dependency_stack.ps1','-GamePath',GAME,'-OutputPath',stack],build/'stack.log')
     deps=load(owned/'dependencies.py');inventory=deps.inventory(GAME,units,REPO/'runtime/dependencies/review-evidence/se-2.14.0-20261008/install.json',stack)
     for name,proj in [('units',units/'ByzantineUnits.csproj'),('production',units/'checks/UnitsChecks.csproj'),('checks',owned/'checks/Checks.csproj'),('abi',delta/'tools/abi/AbiCheck/AbiCheck.csproj')]:
         output=run(['dotnet','build',proj,'-c','Release','--nologo','--no-incremental','-p:TreatWarningsAsErrors=true',f'-p:GameDir={GAME}'],build/(name+'_build.log'))
@@ -68,6 +75,8 @@ def main():
             rows.append(dict(candidate=str(newfile),target=str(target),before_sha256=sha(baseline),sha256=sha(newfile)))
     deps.pinned(GAME,inventory)
     plan=dict(source_commit=commit,version='0.1.58',baseline_receipt_sha256=sha(BASE/'3_installed.json'),build_folder=str(source),units=str(units),rows=rows,game=str(GAME),build=str(build),checker=str(check),production=str(units/'checks/bin/Release/net9.0/UnitsChecks.dll'),abi=str(abi),dependency_inventory=inventory,dependency_checker=str(delta/'tools/dependencies/check_script_extender.ps1'),stack_checker=str(delta/'runtime/icon-bearer/checks/check_dependency_stack.ps1'),lock_api=str(delta/'tools/game_install/install_lock.py'),atlas_sha256=sha(GAME/'BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/manifest.json'))
+    plan['promotable']=not args.offline_candidate
+    plan['currency']=read(currency)
     plan['tool_hashes']={k:sha(Path(plan[k])) for k in ['checker','production','abi','dependency_checker','stack_checker','lock_api']}
     (ROOT/'build_plan.json').write_text(json.dumps(plan,indent=2)+'\n');print('PASS build '+commit)
 if __name__=='__main__':main()
