@@ -1202,3 +1202,6 @@ Author corrects the starting hold: arms must stay bent and the haft nearly touch
 
 
 Sentinel author direction 2026-10-08: reuse the existing archery pose to chain attacks/shots; do not step in and out or put the bow down after each shot. This supersedes the per-shot return-to-relaxed-idle approach; relaxed/alert idle remain separate non-shooting actions.
+
+
+Border Rider direction (2026-10-08, R134): author approves shown spear/shield riding motion; lengthen the lance modestly across actions, preserving its grip and existing motion. New length is a separate 3D review; see art/border_rider/review/lance_length_r134/README.md.

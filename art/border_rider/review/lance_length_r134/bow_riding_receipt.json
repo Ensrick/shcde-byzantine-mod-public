@@ -1,0 +1,1361 @@
+{
+  "id": "bow_riding",
+  "source": "art/border_rider/review/cape_gallop_r109/_work/segmented/riding_loop_fit.blend",
+  "source_sha256": "55129e583ed7f99e0206617ab3e8a83fdb5868b249dfa538134bbc5f6f7f08fc",
+  "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_bow_riding_Longer_Lance_R134.blend",
+  "candidate_sha256": "90a1832cc416d295426cc0c5f48689ebe76318c3a0c69ac78b027b94c71c5a47",
+  "frame_range": [
+    691,
+    811
+  ],
+  "fps": 30,
+  "protected_meshes": 202,
+  "motion_curves_exact": true,
+  "protected_visible_surfaces_exact": true,
+  "shape_fit_error_m": 3.318619358037978e-07,
+  "checks": [
+    {
+      "frame": 691,
+      "expected_pole_error_m": 1.2077174934207522e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847050949467403,
+        -0.02590103697491708,
+        1.6920562275638584
+      ]
+    },
+    {
+      "frame": 692,
+      "expected_pole_error_m": 1.2170095707724905e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847070044391167,
+        -0.02312273086511879,
+        1.7105570702027415
+      ]
+    },
+    {
+      "frame": 693,
+      "expected_pole_error_m": 1.209622651533285e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847058151538059,
+        -0.015527665082138375,
+        1.7151169183362132
+      ]
+    },
+    {
+      "frame": 694,
+      "expected_pole_error_m": 1.1666357854246398e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470632705158565,
+        -0.003379477789535512,
+        1.7043899555751043
+      ]
+    },
+    {
+      "frame": 695,
+      "expected_pole_error_m": 1.1365808338460872e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847049906303692,
+        0.012422091105575322,
+        1.6862362274003322
+      ]
+    },
+    {
+      "frame": 696,
+      "expected_pole_error_m": 1.2069170864273705e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470672364159704,
+        0.028612527299174406,
+        1.6669722137569076
+      ]
+    },
+    {
+      "frame": 697,
+      "expected_pole_error_m": 1.211271204359467e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0584704203021732,
+        0.042774951038735076,
+        1.6489085183524104
+      ]
+    },
+    {
+      "frame": 698,
+      "expected_pole_error_m": 1.4302317574673188e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847074274775116,
+        0.05239059306206975,
+        1.6348461958472706
+      ]
+    },
+    {
+      "frame": 699,
+      "expected_pole_error_m": 1.1808054477110655e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05854524500717251,
+        0.05779147647586899,
+        1.625245954504394
+      ]
+    },
+    {
+      "frame": 700,
+      "expected_pole_error_m": 3.082444439062376e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06027643808469907,
+        0.06141854282345818,
+        1.6184475940596257
+      ]
+    },
+    {
+      "frame": 701,
+      "expected_pole_error_m": 1.2385910510123342e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06553757807679078,
+        0.06485705727876806,
+        1.6129898146024804
+      ]
+    },
+    {
+      "frame": 702,
+      "expected_pole_error_m": 1.1383930416474207e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07232497349647005,
+        0.06669825646330636,
+        1.6091622624467379
+      ]
+    },
+    {
+      "frame": 703,
+      "expected_pole_error_m": 1.2842980369942194e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07837848550609261,
+        0.06595336669288561,
+        1.6077156629493903
+      ]
+    },
+    {
+      "frame": 704,
+      "expected_pole_error_m": 3.1862928664724095e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.08113514241327285,
+        0.06236983977147201,
+        1.6097907175082833
+      ]
+    },
+    {
+      "frame": 705,
+      "expected_pole_error_m": 3.196720585036973e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07975018003052586,
+        0.0484813598776315,
+        1.6190905090085392
+      ]
+    },
+    {
+      "frame": 706,
+      "expected_pole_error_m": 2.9872557520955936e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0731358553120719,
+        0.007568548216524751,
+        1.6423427703022635
+      ]
+    },
+    {
+      "frame": 707,
+      "expected_pole_error_m": 1.705954933933406e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06433957325044254,
+        -0.04978241361874311,
+        1.6704026058108052
+      ]
+    },
+    {
+      "frame": 708,
+      "expected_pole_error_m": 1.2498539768582054e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.059227639562009105,
+        -0.09122558378358941,
+        1.6845240329753368
+      ]
+    },
+    {
+      "frame": 709,
+      "expected_pole_error_m": 2.607488866394963e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470516337438216,
+        -0.10768688509512656,
+        1.6816960271288552
+      ]
+    },
+    {
+      "frame": 710,
+      "expected_pole_error_m": 2.9507464131480907e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847069202140148,
+        -0.10585899260497553,
+        1.6771001790978053
+      ]
+    },
+    {
+      "frame": 711,
+      "expected_pole_error_m": 2.954449771343429e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470731102425955,
+        -0.09231113367561888,
+        1.6608467241690748
+      ]
+    },
+    {
+      "frame": 712,
+      "expected_pole_error_m": 1.3014947803665315e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847077314403981,
+        -0.07094949310796,
+        1.660908561317615
+      ]
+    },
+    {
+      "frame": 713,
+      "expected_pole_error_m": 1.197235293714931e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847053615016351,
+        -0.04866278921341902,
+        1.668438595982702
+      ]
+    },
+    {
+      "frame": 714,
+      "expected_pole_error_m": 1.2220067891321912e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847054937167223,
+        -0.03245484995415435,
+        1.6753403120995733
+      ]
+    },
+    {
+      "frame": 715,
+      "expected_pole_error_m": 2.815743862042892e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470506502966146,
+        -0.025901030555029125,
+        1.6920562831936392
+      ]
+    },
+    {
+      "frame": 716,
+      "expected_pole_error_m": 1.3999647720120637e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847070013601341,
+        -0.023122713684367635,
+        1.710557079683284
+      ]
+    },
+    {
+      "frame": 717,
+      "expected_pole_error_m": 1.2055691401027942e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847058211143685,
+        -0.015527634444231608,
+        1.7151168897703002
+      ]
+    },
+    {
+      "frame": 718,
+      "expected_pole_error_m": 3.160777927159727e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470630979837124,
+        -0.003379402503391693,
+        1.7043898802073147
+      ]
+    },
+    {
+      "frame": 719,
+      "expected_pole_error_m": 2.919365207509508e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847049995822057,
+        0.012422169030307628,
+        1.6862361296530481
+      ]
+    },
+    {
+      "frame": 720,
+      "expected_pole_error_m": 2.715456536861861e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847067151804869,
+        0.028612627618824993,
+        1.6669720836822934
+      ]
+    },
+    {
+      "frame": 721,
+      "expected_pole_error_m": 2.8641977315648687e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0584704196659212,
+        0.042775019623641,
+        1.6489084280237272
+      ]
+    },
+    {
+      "frame": 722,
+      "expected_pole_error_m": 2.780281024946637e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0584707425739609,
+        0.052390637866947504,
+        1.6348460937406564
+      ]
+    },
+    {
+      "frame": 723,
+      "expected_pole_error_m": 2.1162081630306016e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05854526376633856,
+        0.05779151264552945,
+        1.6252458809152739
+      ]
+    },
+    {
+      "frame": 724,
+      "expected_pole_error_m": 2.8962796363021867e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.060276492300448126,
+        0.06141858124239194,
+        1.618447535972991
+      ]
+    },
+    {
+      "frame": 725,
+      "expected_pole_error_m": 1.3105208849867133e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06553765958905972,
+        0.06485708378219554,
+        1.6129897666768374
+      ]
+    },
+    {
+      "frame": 726,
+      "expected_pole_error_m": 1.3079039563010063e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07232506792893562,
+        0.06669825108297513,
+        1.6091622452659027
+      ]
+    },
+    {
+      "frame": 727,
+      "expected_pole_error_m": 3.213930680425367e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07837852003643242,
+        0.06595332243960435,
+        1.607715670331364
+      ]
+    },
+    {
+      "frame": 728,
+      "expected_pole_error_m": 2.487305786989175e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.08113513434039432,
+        0.06236963076263413,
+        1.609790867083675
+      ]
+    },
+    {
+      "frame": 729,
+      "expected_pole_error_m": 1.2393569383015873e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07975008420084162,
+        0.048480741789875506,
+        1.6190908596303841
+      ]
+    },
+    {
+      "frame": 730,
+      "expected_pole_error_m": 3.025251915863137e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07313568625381323,
+        0.0075674948046665635,
+        1.6423432793535895
+      ]
+    },
+    {
+      "frame": 731,
+      "expected_pole_error_m": 1.7237112985820107e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06433947967609777,
+        -0.04978324233117454,
+        1.6704029317168683
+      ]
+    },
+    {
+      "frame": 732,
+      "expected_pole_error_m": 2.859848629238311e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05922762859170472,
+        -0.09122591421801499,
+        1.6845240242909831
+      ]
+    },
+    {
+      "frame": 733,
+      "expected_pole_error_m": 2.5928518211116305e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847050776807672,
+        -0.10768691913687004,
+        1.681695948094323
+      ]
+    },
+    {
+      "frame": 734,
+      "expected_pole_error_m": 2.990745406540282e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470688630548884,
+        -0.10585872874066463,
+        1.67709986858062
+      ]
+    },
+    {
+      "frame": 735,
+      "expected_pole_error_m": 2.454523129977866e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847073247102508,
+        -0.09231069589829827,
+        1.6608466771887302
+      ]
+    },
+    {
+      "frame": 736,
+      "expected_pole_error_m": 2.500751619492068e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470772465257614,
+        -0.07094901558989677,
+        1.660908713562163
+      ]
+    },
+    {
+      "frame": 737,
+      "expected_pole_error_m": 2.5286794838639645e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847053727481438,
+        -0.04866247694650791,
+        1.6684387222467243
+      ]
+    },
+    {
+      "frame": 738,
+      "expected_pole_error_m": 2.6951147055031034e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0584705487479395,
+        -0.03245472681280995,
+        1.6753406404674398
+      ]
+    },
+    {
+      "frame": 739,
+      "expected_pole_error_m": 1.3487760588324884e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847051112788926,
+        -0.0259009696065452,
+        1.6920566592393758
+      ]
+    },
+    {
+      "frame": 740,
+      "expected_pole_error_m": 3.252016675405706e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847069781955272,
+        -0.023122550381297624,
+        1.7105571930811343
+      ]
+    },
+    {
+      "frame": 741,
+      "expected_pole_error_m": 2.712220808849409e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847058178405151,
+        -0.015527375815568845,
+        1.7151166648407958
+      ]
+    },
+    {
+      "frame": 742,
+      "expected_pole_error_m": 2.0906133171129897e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470634075904415,
+        -0.0033790998157006147,
+        1.704389517573469
+      ]
+    },
+    {
+      "frame": 743,
+      "expected_pole_error_m": 1.9180453783693314e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847050263113218,
+        0.012422478281361005,
+        1.6862357563807746
+      ]
+    },
+    {
+      "frame": 744,
+      "expected_pole_error_m": 3.2288974912082596e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847067241031784,
+        0.02861293236537893,
+        1.6669716984029814
+      ]
+    },
+    {
+      "frame": 745,
+      "expected_pole_error_m": 3.1832480924646306e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847042108475681,
+        0.04277522666663017,
+        1.6489081165278376
+      ]
+    },
+    {
+      "frame": 746,
+      "expected_pole_error_m": 2.761785892605864e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847074998132429,
+        0.05239075632007331,
+        1.6348458702026307
+      ]
+    },
+    {
+      "frame": 747,
+      "expected_pole_error_m": 3.071195338941816e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058545297301495325,
+        0.05779158273462831,
+        1.6252457700641882
+      ]
+    },
+    {
+      "frame": 748,
+      "expected_pole_error_m": 2.9205145324751563e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06027659147574427,
+        0.06141864433032698,
+        1.6184474270574645
+      ]
+    },
+    {
+      "frame": 749,
+      "expected_pole_error_m": 3.153723570297359e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0655378126757108,
+        0.06485712237582833,
+        1.6129896877693495
+      ]
+    },
+    {
+      "frame": 750,
+      "expected_pole_error_m": 2.1838986394874984e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07232519241121393,
+        0.06669823555181421,
+        1.6091622109563688
+      ]
+    },
+    {
+      "frame": 751,
+      "expected_pole_error_m": 2.375186936296621e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0783785844417294,
+        0.06595324444974957,
+        1.607715735473648
+      ]
+    },
+    {
+      "frame": 752,
+      "expected_pole_error_m": 2.3618072656913854e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.08113510345896252,
+        0.06236936624596477,
+        1.609791035039311
+      ]
+    },
+    {
+      "frame": 753,
+      "expected_pole_error_m": 2.635620305737029e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07974996276174107,
+        0.04847996114281612,
+        1.6190913007207843
+      ]
+    },
+    {
+      "frame": 754,
+      "expected_pole_error_m": 2.9787241787399796e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07313551670940749,
+        0.0075662667321007016,
+        1.6423438851370573
+      ]
+    },
+    {
+      "frame": 755,
+      "expected_pole_error_m": 2.772341086330779e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06433936924006889,
+        -0.04978412935196788,
+        1.6704032075211002
+      ]
+    },
+    {
+      "frame": 756,
+      "expected_pole_error_m": 2.8054183669822867e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05922760792857085,
+        -0.09122630811264018,
+        1.6845239453993779
+      ]
+    },
+    {
+      "frame": 757,
+      "expected_pole_error_m": 2.3618846208948237e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470509458176,
+        -0.1076868749680995,
+        1.681695835247472
+      ]
+    },
+    {
+      "frame": 758,
+      "expected_pole_error_m": 2.8323221927888965e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470693992235034,
+        -0.10585846780155186,
+        1.6770995424657782
+      ]
+    },
+    {
+      "frame": 759,
+      "expected_pole_error_m": 2.68273459201018e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0584707302287078,
+        -0.09231018228524798,
+        1.6608466925970458
+      ]
+    },
+    {
+      "frame": 760,
+      "expected_pole_error_m": 3.026424950598955e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847077413366186,
+        -0.07094848768686277,
+        1.6609088794803069
+      ]
+    },
+    {
+      "frame": 761,
+      "expected_pole_error_m": 3.190009899035942e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847053600050539,
+        -0.048662093015952756,
+        1.6684388978646294
+      ]
+    },
+    {
+      "frame": 762,
+      "expected_pole_error_m": 2.89188366889186e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847055011405472,
+        -0.03245456400745525,
+        1.6753410215808562
+      ]
+    },
+    {
+      "frame": 763,
+      "expected_pole_error_m": 2.672847865165002e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470507771062274,
+        -0.025900919312424053,
+        1.6920570369327979
+      ]
+    },
+    {
+      "frame": 764,
+      "expected_pole_error_m": 2.031875300853287e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847070368911911,
+        -0.02312236820603386,
+        1.7105572690445288
+      ]
+    },
+    {
+      "frame": 765,
+      "expected_pole_error_m": 2.607155695075543e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470581033389035,
+        -0.015527084667219304,
+        1.7151164232513634
+      ]
+    },
+    {
+      "frame": 766,
+      "expected_pole_error_m": 3.224920025538025e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847063394849128,
+        -0.003378725596435095,
+        1.7043890794848058
+      ]
+    },
+    {
+      "frame": 767,
+      "expected_pole_error_m": 2.746650519964324e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470501903008065,
+        0.012422865493747492,
+        1.6862353102696368
+      ]
+    },
+    {
+      "frame": 768,
+      "expected_pole_error_m": 2.427355953904627e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847067632340547,
+        0.02861320673739942,
+        1.6669713388769578
+      ]
+    },
+    {
+      "frame": 769,
+      "expected_pole_error_m": 3.050839722891583e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847042345979303,
+        0.04277545769941937,
+        1.648907772642961
+      ]
+    },
+    {
+      "frame": 770,
+      "expected_pole_error_m": 3.0237936753751744e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847075161931575,
+        0.052390882674336475,
+        1.6348456511044014
+      ]
+    },
+    {
+      "frame": 771,
+      "expected_pole_error_m": 2.947514404973905e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05854533465493217,
+        0.057791671502273684,
+        1.6252455935717414
+      ]
+    },
+    {
+      "frame": 772,
+      "expected_pole_error_m": 3.1599196243700853e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06027674433120156,
+        0.06141874500716096,
+        1.6184472648150745
+      ]
+    },
+    {
+      "frame": 773,
+      "expected_pole_error_m": 3.255628126268157e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0655379068700131,
+        0.0648571498829208,
+        1.6129896285010936
+      ]
+    },
+    {
+      "frame": 774,
+      "expected_pole_error_m": 2.570839442120407e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07232528051848691,
+        0.06669822480035488,
+        1.609162191006151
+      ]
+    },
+    {
+      "frame": 775,
+      "expected_pole_error_m": 2.477460771781522e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07837859600677638,
+        0.065953227788878,
+        1.6077157459542317
+      ]
+    },
+    {
+      "frame": 776,
+      "expected_pole_error_m": 2.554884355788081e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.08113509751682008,
+        0.06236930048833993,
+        1.6097910782675906
+      ]
+    },
+    {
+      "frame": 777,
+      "expected_pole_error_m": 2.8460084023861863e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07974992726179286,
+        0.04847976686237382,
+        1.6190913992838538
+      ]
+    },
+    {
+      "frame": 778,
+      "expected_pole_error_m": 3.0397090424498007e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07313560071425584,
+        0.007566810146875019,
+        1.6423436178368733
+      ]
+    },
+    {
+      "frame": 779,
+      "expected_pole_error_m": 2.929445646500565e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06433940881798517,
+        -0.049783734565603865,
+        1.6704030810889323
+      ]
+    },
+    {
+      "frame": 780,
+      "expected_pole_error_m": 2.5055696255811195e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05922762025992012,
+        -0.09122599322940717,
+        1.684524008330131
+      ]
+    },
+    {
+      "frame": 781,
+      "expected_pole_error_m": 3.3101639982365004e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470508476506255,
+        -0.10768691012642354,
+        1.681695926461975
+      ]
+    },
+    {
+      "frame": 782,
+      "expected_pole_error_m": 2.990745406540282e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470688630548884,
+        -0.10585872874066463,
+        1.67709986858062
+      ]
+    },
+    {
+      "frame": 783,
+      "expected_pole_error_m": 3.0422932993944956e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0584707287662834,
+        -0.09231089669605183,
+        1.6608466780576396
+      ]
+    },
+    {
+      "frame": 784,
+      "expected_pole_error_m": 2.759169967371044e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847077457503935,
+        -0.07094922878382981,
+        1.6609086447543002
+      ]
+    },
+    {
+      "frame": 785,
+      "expected_pole_error_m": 1.197235293714931e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847053615016351,
+        -0.04866278921341902,
+        1.668438595982702
+      ]
+    },
+    {
+      "frame": 786,
+      "expected_pole_error_m": 1.2220067891321912e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847054937167223,
+        -0.03245484995415435,
+        1.6753403120995733
+      ]
+    },
+    {
+      "frame": 787,
+      "expected_pole_error_m": 1.2077174934207522e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847050949467403,
+        -0.02590103697491708,
+        1.6920562275638584
+      ]
+    },
+    {
+      "frame": 788,
+      "expected_pole_error_m": 2.873111692031093e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470698842427615,
+        -0.02312275981806461,
+        1.7105569000078003
+      ]
+    },
+    {
+      "frame": 789,
+      "expected_pole_error_m": 2.645615399073035e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847058192369481,
+        -0.01552773593787149,
+        1.7151168659808733
+      ]
+    },
+    {
+      "frame": 790,
+      "expected_pole_error_m": 2.4692352419168484e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847063056591678,
+        -0.00337971092589634,
+        1.7043901697848216
+      ]
+    },
+    {
+      "frame": 791,
+      "expected_pole_error_m": 2.936497576174352e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470500523764624,
+        0.012421793091364597,
+        1.6862365736774891
+      ]
+    },
+    {
+      "frame": 792,
+      "expected_pole_error_m": 2.7299753279152144e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470673146777286,
+        0.028612219688763763,
+        1.6669725808767422
+      ]
+    },
+    {
+      "frame": 793,
+      "expected_pole_error_m": 3.105544262862428e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847042329907293,
+        0.04277454741941636,
+        1.6489090284962207
+      ]
+    },
+    {
+      "frame": 794,
+      "expected_pole_error_m": 2.9221853424416665e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470745616553355,
+        0.052390325421038775,
+        1.6348465585722676
+      ]
+    },
+    {
+      "frame": 795,
+      "expected_pole_error_m": 2.952280290353256e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058545246559803255,
+        0.05779127280670626,
+        1.6252463116875018
+      ]
+    },
+    {
+      "frame": 796,
+      "expected_pole_error_m": 2.31312699268908e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.060276373074925615,
+        0.061418408024532245,
+        1.6184478423416284
+      ]
+    },
+    {
+      "frame": 797,
+      "expected_pole_error_m": 1.6790711369357136e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.06553738829027339,
+        0.0648569314756812,
+        1.6129900244193145
+      ]
+    },
+    {
+      "frame": 798,
+      "expected_pole_error_m": 2.473049445800101e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07232467108835428,
+        0.06669817294244572,
+        1.6091624380961729
+      ]
+    },
+    {
+      "frame": 799,
+      "expected_pole_error_m": 2.6620606576250024e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07837820346014385,
+        0.06595340104678143,
+        1.6077157272303733
+      ]
+    },
+    {
+      "frame": 800,
+      "expected_pole_error_m": 2.7583673726720177e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.08113499532984808,
+        0.06237003335495732,
+        1.609790605310863
+      ]
+    },
+    {
+      "frame": 801,
+      "expected_pole_error_m": 2.222507689357082e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07975025633543537,
+        0.048482121882243365,
+        1.6190899968449917
+      ]
+    },
+    {
+      "frame": 802,
+      "expected_pole_error_m": 2.431916532958308e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.07313622715439722,
+        0.007570796078673558,
+        1.6423414738001156
+      ]
+    },
+    {
+      "frame": 803,
+      "expected_pole_error_m": 2.737912093106835e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0643401599499267,
+        -0.049778717754108026,
+        1.6704007759381994
+      ]
+    },
+    {
+      "frame": 804,
+      "expected_pole_error_m": 2.7170534263529444e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05922798479549207,
+        -0.09122290994962692,
+        1.6845231132738019
+      ]
+    },
+    {
+      "frame": 805,
+      "expected_pole_error_m": 3.2772948398118773e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.0584705719790129,
+        -0.10768568486120378,
+        1.6816962199198953
+      ]
+    },
+    {
+      "frame": 806,
+      "expected_pole_error_m": 2.858952836715e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847069434314561,
+        -0.1058591258642658,
+        1.6771004999807917
+      ]
+    },
+    {
+      "frame": 807,
+      "expected_pole_error_m": 2.2554581627226076e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847073275470127,
+        -0.09231213397140228,
+        1.6608479386338977
+      ]
+    },
+    {
+      "frame": 808,
+      "expected_pole_error_m": 2.8631508357550027e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847077420246971,
+        -0.07095127376994106,
+        1.660908559707784
+      ]
+    },
+    {
+      "frame": 809,
+      "expected_pole_error_m": 2.820374461895033e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470536700835685,
+        -0.04866470225452882,
+        1.6684379437486094
+      ]
+    },
+    {
+      "frame": 810,
+      "expected_pole_error_m": 3.088717346993805e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.058470547580467824,
+        -0.03245639833794575,
+        1.6753396576069965
+      ]
+    },
+    {
+      "frame": 811,
+      "expected_pole_error_m": 1.2077174934207522e-07,
+      "original_cloth_pairs": 0,
+      "new_cloth_pairs": 0,
+      "grip_world": [
+        -0.05847050949467403,
+        -0.02590103697491708,
+        1.6920562275638584
+      ]
+    }
+  ],
+  "added_cloth_contact_frames": [],
+  "wood_vertices": 12,
+  "metal_head_vertices": 32,
+  "metal_butt_vertices": 12,
+  "original_length_m": 2.4000000953674316,
+  "new_length_m": 2.7600000953674315,
+  "grip_local_z_m": 1.0,
+  "shaft_extension_m": 0.36,
+  "head_shape_unchanged": true,
+  "butt_unchanged": true,
+  "author_review": "pending",
+  "installed": false
+}

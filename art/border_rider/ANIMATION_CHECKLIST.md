@@ -300,3 +300,15 @@ The approved R130/R131 states remain protected; R132 is retained history.
 approvals from final export, installation and gameplay acceptance.
 R133 author verdict, slower playback and all other delivery gates remain open.
 No sprite export or installation has been performed.
+
+
+## R134 lance length and R133 motion approval
+
+Author approves the shown R133 riding motion: "The animation looks good."
+Exact approval: review/lance_riding_r133/approval.json.
+
+R134 proposes a 15-percent longer lance across fifteen current scene copies,
+with unchanged original motion, grip and metal-head shape. Full action and
+equipment review: review/lance_length_r134/README.md and review_manifest.json.
+New length verdict, all final facings/layers/variants, source-to-native event
+pairing, export and installation remain open. No game launch or install.

@@ -1,0 +1,270 @@
+{
+  "status": "PROPOSED",
+  "installed": false,
+  "exported": false,
+  "author_review": "Lance length pending; R133 shown riding motion 3D-APPROVED separately.",
+  "geometry": {
+    "old_length_m": 2.4,
+    "new_length_m": 2.76,
+    "increase_percent": 15,
+    "tipward_extension_m": 0.36,
+    "grip_local_z_m": 1,
+    "wood_vertices": 12,
+    "metal_head_vertices": 32,
+    "metal_butt_vertices": 12,
+    "head_and_butt_shape_preserved": true
+  },
+  "actions": {
+    "riding": {
+      "source": "art/border_rider/review/lance_riding_r133/_work/Border_Rider_Lance_Riding_R133_Complete.blend",
+      "source_sha256": "d6795e754f319b93e7a00cbd11830e4d056026babca6d503095f274f4ba10f90",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_riding_Longer_Lance_R134.blend",
+      "candidate_sha256": "84304aec1505777964194374bf6d6bc7a90942aa43b6b199dda3b5b604cec48c",
+      "frame_range": [
+        211,
+        235
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "riding_native": {
+      "source": "art/border_rider/review/lance_riding_r133/_work/Border_Rider_Lance_Ready_Gallop_R133C_Native.blend",
+      "source_sha256": "bf33767fdf6de1b72f5277411f4c6c6e57642ad094f0dfb9d137e08ffe325552",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_riding_native_Longer_Lance_R134.blend",
+      "candidate_sha256": "46daf3a48e8774ec9d109ceea46df196d92382076bfbb712abb61e6a412b825a",
+      "frame_range": [
+        1,
+        25
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "medium": {
+      "source": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Target_Gaze_R130.blend",
+      "source_sha256": "414e32803cff7fd8873c64d64102c83cc6da54835840a78b05721420cdbc379e",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_medium_Longer_Lance_R134.blend",
+      "candidate_sha256": "9de5b64092eb34682e40a566d3f3aa549d95d66c2a5d1f2ee5b156ae67d70d47",
+      "frame_range": [
+        466,
+        541
+      ],
+      "fps": 75,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "medium_native": {
+      "source": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Gaze_Native_R130.blend",
+      "source_sha256": "7c9b9b66e0e37be521773886475220747cc3f79a70fa56b4b852ec1defcd3d8b",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_medium_native_Longer_Lance_R134.blend",
+      "candidate_sha256": "44db357bcf7ce2243cf4c447840fc71f7ac8b698a0cc169cd22b315f8b45e033",
+      "frame_range": [
+        1,
+        61
+      ],
+      "fps": 60,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "high": {
+      "source": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Target_Gaze_R130.blend",
+      "source_sha256": "3d867d02ceb1aeb2b51421d2da76b47e2158816ae7f7752d359b3d61871bac70",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_high_Longer_Lance_R134.blend",
+      "candidate_sha256": "f74200b09f2bbdda6160fb50e413f8a5d57e63d31e5e3f1a0c26b36cf089342a",
+      "frame_range": [
+        541,
+        631
+      ],
+      "fps": 90,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "high_native": {
+      "source": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Gaze_Native_R130.blend",
+      "source_sha256": "ed3a8f5238510b54d75de6358277872531af75dbec53a086c1771b39013daabe",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_high_native_Longer_Lance_R134.blend",
+      "candidate_sha256": "99843bd3253f5de89ac117cf85987e9369812b4d99e510276676f23816389132",
+      "frame_range": [
+        1,
+        61
+      ],
+      "fps": 60,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "low": {
+      "source": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Target_Gaze_R130.blend",
+      "source_sha256": "ca88d626845cfe6446ef549e1dfa49f0392ad1bff8fffadeb17e6483f94c3612",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_low_Longer_Lance_R134.blend",
+      "candidate_sha256": "c867122fca40cbdfd8edabc1d316c844c2718b2c331a93216db8814c9a8ca025",
+      "frame_range": [
+        541,
+        631
+      ],
+      "fps": 90,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "low_native": {
+      "source": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Gaze_Native_R130.blend",
+      "source_sha256": "27b32056c80bf48aff9ea6864fbcbc319050328ebe0184a5ae1aa2dfadda6fe2",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_low_native_Longer_Lance_R134.blend",
+      "candidate_sha256": "65c8f73a9c0fb3724de6156443a3a1ad24330dc91108fd207531f6ba736b4005",
+      "frame_range": [
+        1,
+        61
+      ],
+      "fps": 60,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "standing_shot": {
+      "source": "art/border_rider/review/empty_case_r131/_work/Border_Rider_Standing_Shot_Empty_Case_R131.blend",
+      "source_sha256": "c45d164a148e0ca5d74da44fa04defe20cf1fda360197d3fa8b2bc2ca46350eb",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_standing_shot_Longer_Lance_R134.blend",
+      "candidate_sha256": "957b89d823bbe562e6369c816ff6dc57351dd4f9e9e11a18802cbedf7c2c2944",
+      "frame_range": [
+        691,
+        811
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "bow_riding": {
+      "source": "art/border_rider/review/cape_gallop_r109/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "55129e583ed7f99e0206617ab3e8a83fdb5868b249dfa538134bbc5f6f7f08fc",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_bow_riding_Longer_Lance_R134.blend",
+      "candidate_sha256": "90a1832cc416d295426cc0c5f48689ebe76318c3a0c69ac78b027b94c71c5a47",
+      "frame_range": [
+        691,
+        811
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "relaxed": {
+      "source": "art/border_rider/review/cape_idle_r111/_work/segmented/idle_loop_fit.blend",
+      "source_sha256": "58b84f043461b58cd63540f424e118a96906692974e79b5839fafe22d3185740",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_relaxed_Longer_Lance_R134.blend",
+      "candidate_sha256": "0db682983387adc2068f288e26546c6a391d4496c9bbb55050f9a4ba0f7433a5",
+      "frame_range": [
+        1691,
+        2011
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "selected": {
+      "source": "art/border_rider/review/cape_stance_r110/_work/segmented/stationary_loop_fit.blend",
+      "source_sha256": "a6d423826aabc3a23e8f7c4c63ad8e614faa019126af7450b5436fbf4eaa0fec",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_selected_Longer_Lance_R134.blend",
+      "candidate_sha256": "e0bdd3aa414bccd30b992ed90cc1f49c9c1914e98b0881488ac5d47fbabd73ac",
+      "frame_range": [
+        691,
+        811
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "cheer": {
+      "source": "art/border_rider/review/bow_case_r122/_work/cheer_r112_horse_cased_r122.blend",
+      "source_sha256": "d8a652d43a7ceb53ef0c24e6492798bfb1632658ea2130e79edc4f19c49b900b",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_cheer_Longer_Lance_R134.blend",
+      "candidate_sha256": "a95dad1a9c7ef08d5174b70636fec5548539301110437cc7eac5d59b86097eb8",
+      "frame_range": [
+        451,
+        571
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "death": {
+      "source": "art/border_rider/review/bow_case_r122/_work/death_r114_horse_cased_grounded_r122.blend",
+      "source_sha256": "d8d28bdada2f31893ef11901161f0c83d72330acd93d5b506c4c479d283e82b6",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_death_Longer_Lance_R134.blend",
+      "candidate_sha256": "c7774a78b1cf6637caad1a8ee5af474eda6d7521b8b7f3735f37df13699fb762",
+      "frame_range": [
+        91,
+        236
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    },
+    "arrow_death": {
+      "source": "art/border_rider/review/bow_case_r122/_work/arrow_death_r115_horse_cased_grounded_r122.blend",
+      "source_sha256": "cfbc3cd13f9a925f28178c0e445f61c3bdf5f8a2f47222d6c9406f3ee1731301",
+      "candidate": "art/border_rider/review/lance_length_r134/_work/Border_Rider_arrow_death_Longer_Lance_R134.blend",
+      "candidate_sha256": "3e80f0e8083d12104d497faaf5796c31fbf17ee70238fa832445481c3747202d",
+      "frame_range": [
+        91,
+        236
+      ],
+      "fps": 30,
+      "original_length_m": 2.4000000953674316,
+      "new_length_m": 2.7600000953674315
+    }
+  },
+  "coverage": {
+    "source_scenes": 15,
+    "complete_whole_frames": 1588,
+    "other_motion_and_visible_surfaces_preserved": true,
+    "new_sampled_cape_contact_frames": 0,
+    "not_certified": "Continuous contacts, all relative aims and horse facings/variants, final native event pairing, exported/installed/current game acceptance."
+  },
+  "reviewed_media": [
+    "lance_before_after_r134.jpg",
+    "lance_angles_r134.jpg",
+    "longer_lance_riding_r134_full_cycle.jpg",
+    "longer_lance_attack_r134_full_cycle.jpg",
+    "other_action_length_checks_r134.jpg"
+  ],
+  "files": {
+    ".gitattributes": "c43198d7f3bef7466bd3ca954f525d16c654110420613d03ca0bd5bf44535034",
+    ".gitignore": "c757d41aae922b4787586229ea75422c5870179eb8f0222bbfb4f2cf0ad02710",
+    "arrow_death_receipt.json": "55cc168f3332085c40a8395775319eaf65afcd0ce3a9186ddd81088e53a5be94",
+    "BATCH_CHECK_NOTES.md": "62deb14d158c077acd4c2f00a3d776e0a0e415125d3ebe7fbd231f4463042e5e",
+    "bow_riding_receipt.json": "fc3fc847fa7dff6c01f88d6952f7facb9c4338ac039c5b00f4d3d530db68c708",
+    "changes.md": "7f51e6f2db37659493ac1096d743b061eacc0385ab72b535bd46bdea4fac9c7f",
+    "cheer_receipt.json": "386ea9e38655c9e0e17609c7aa15fb74c1aff6b8adb0efb6d1874f840a124c6d",
+    "compose.py": "97cadcc336ca9ad9f7c758aef85180d8c08ce4fa2ef094afa81491603b46c18f",
+    "death_receipt.json": "f8d548964add074ccc97d9839a6562755b2ccca177060d5456d05c2c1938e642",
+    "finish.py": "aa430db2c15400b0e2af672028dcc769ca97b4317f507bff500cdca69a7edf56",
+    "high_native_receipt.json": "2d5a49668c8bc54181d58d4374c6e3409369de40280aae81346e88d073d098b9",
+    "high_receipt.json": "6fcb078e69c9e80f51cba92d2ee1ef34cc782f903af1b69ec3014204c0446974",
+    "inputs.json": "ff0b8e0303b7d6883ed79589aca3b2b6c8af293d6e29941fee0c24c99c39f554",
+    "inventory.json": "fe906efc2235943a7cc79085c44ebaef27d8fa45a18ec8f5a89f9bc30545899a",
+    "lance_angles_r134.jpg": "a8dff95c716b5b31f1cec4dad8f9451e523323283bab195933d2fdd5ed09d2e9",
+    "lance_before_after_r134.jpg": "87c3932a0dc659f90f8fef37632d190a9f7cabdec3bb71fe737291ef20800ada",
+    "lengthen.py": "b11afda76c8f6ef7139513c0a52e85fa02657899d08f900d55253fc126c5aa17",
+    "longer_lance_attack_r134.gif": "ab343b0429f96dc0f8a1324a2aee1273674d6ae4c678717d47d43bdf8ee4f580",
+    "longer_lance_attack_r134.mp4": "500748ddc8f28b4910d3a3399a13173937165852bee8a10a50be9a7f2423f450",
+    "longer_lance_attack_r134_full_cycle.jpg": "2befb4a4a85ab9c195a78920995b3bca84d6c53089d25c8b79401e51d1e46843",
+    "longer_lance_riding_r134.gif": "e0dcfe3a022e1698ef30e7ed05c1742c7368c9c6f3e754777f2e36485072c1c1",
+    "longer_lance_riding_r134.mp4": "b3dc4b476f6fe47c7f1ef61152f2c52208653958b1f0b4a2780de5296ede22a1",
+    "longer_lance_riding_r134_full_cycle.jpg": "930b56132bf50d9d1f7f849a79dc8cf21d5aca8aaabeaa86da2bf26a6e5fe740",
+    "low_native_receipt.json": "d9d78d41c471e1941c6c83db7efc6a1b60b20ec9cbd195181aa53f0a8902ee00",
+    "low_receipt.json": "c61a7030017415302bd3d5fcf282abc5eaa6012a4883a3298ea8e9b991961a47",
+    "media_receipt.json": "c8c5e61539cfc187f994acf0557fd97db0de0db5ca0a2933ac1a05dd53f7a1b4",
+    "medium_native_receipt.json": "1a1da120d8b13dc71843a32160b366c0aa5bf6c6e77451e6d39e3a46587b6626",
+    "medium_receipt.json": "4a95ec55412d7a4df727391e6d7966cc573258f78af456a22bb284872890c03e",
+    "native_frames.json": "8ba5119ba278f87ac9513935d7eb0979282b74a8c0cfbc59ca3463334e0a6320",
+    "other_action_length_checks_r134.jpg": "748da0535a89f53534a2c02191f62a169b3f74c97435a8e9fde3bb202614cdd5",
+    "prepare.py": "b45375e023b92f34dbd0d08d629c8ed70b07c0d937ef29d69e57f23006e00fc2",
+    "README.md": "2e0ad65a39a2bc601a0c4572cb8231d5a8800ca9a4568c20b6b7788eebdc3bc5",
+    "relaxed_receipt.json": "11ac881040d18bbfb7523b78aa00a78b8e91137f682a497b45d337d3cc46e02e",
+    "render.py": "c83651edccad00f3fde81af8c6327970777dec08f258bea3142ff81e26173410",
+    "riding_native_receipt.json": "c049e3cecc2c1ccc1d9532b9b624ebf800199d33b732d7c7eb75b49bb0f15ad9",
+    "riding_receipt.json": "17e1ef133eca362d6c64065ce958d0ee26b7d90e93bf10e7d4479ec3d18abf21",
+    "selected_receipt.json": "70486bb3ba5c2a2d0ccad43e5d1c92d2e1df5788f82327292fcd01c87a78bc08",
+    "source_inventory.py": "4d2ba8d973a0662834a03a46c26a2d04cbcf81667ed3f7c23b586ff57c987d23",
+    "standing_shot_receipt.json": "76d4752859904391262a4486520fb501d3e35e806dfbd0e7d5e5ca81ece19dab",
+    "TODO.md": "ad9f1d9a7ec7b2c66c3ca40dcf30b8c96bf743dbbdc352c1c4f3f72867871acc"
+  }
+}
