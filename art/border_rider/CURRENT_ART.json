@@ -1264,10 +1264,12 @@
   "directional_export_r138": {
     "review": "art/border_rider/game_ready_r138/README.md",
     "inputs": "art/border_rider/game_ready_r138/inputs.json",
-    "state": "EXPORT STAGED: source approvals preserved; full base bank runner ready",
+    "state": "EXPORT RUNNING from committed a02c7a145a5; completed native eight-facing smoke proof; full base bank not yet complete",
     "proof": "art/border_rider/game_ready_r138/spear_relaxed_native_eight_facings.jpg",
     "active": true,
     "installed": false,
-    "remaining": "Base action bank generation; six coats/all shield patterns; private native routing with independent horse/shot clocks and owner colour on both layers; live QA"
+    "remaining": "Full base bank generation; six coats/all shield patterns and no-blood disease variant; independent native gait/shot timing and owner colour on both layers; installation and author game QA",
+    "job_start_receipt": "art/border_rider/game_ready_r138/STARTED.json",
+    "native_routing_contract": "art/border_rider/game_ready_r138/NATIVE_ROUTING.md"
   }
 }
