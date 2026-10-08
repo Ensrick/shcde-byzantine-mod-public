@@ -1,0 +1,4703 @@
+[
+  {
+    "id": "relaxed",
+    "receipt": "art/border_rider/review/upright_rest_r137/relaxed_receipt.json",
+    "candidate": "art/border_rider/review/upright_relaxed_cape_r137/_work/segmented/idle_loop_fit.blend",
+    "frame_range": [
+      1691,
+      2011
+    ],
+    "fps": 30,
+    "objects": [
+      {
+        "name": "BR_R89_Chest_Clasp",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R58_Clasp_Brass"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 182,
+        "polygons": 200
+      },
+      {
+        "name": "BR_R89_Display_Male_Peasant_Arms",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "MI_Peasant",
+          "MI_Regular_Male"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Color",
+          "Color.001",
+          "custom_normal",
+          "UVMap",
+          "UVMap.001"
+        ],
+        "vertices": 2228,
+        "polygons": 3432
+      },
+      {
+        "name": "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Plain pewter buckle"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 88,
+        "polygons": 86
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "defaultMat"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Color",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 7422,
+        "polygons": 13443
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Material"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 553,
+        "polygons": 960
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere.001",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Material.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 553,
+        "polygons": 960
+      },
+      {
+        "name": "BR_R89_Display_BR_Quiver",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R12_QuiverLeather",
+          "br_feather",
+          "br_wood",
+          "BR_R12_QuiverLining"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "R12_role",
+          "R12_arrow",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Float2"
+        ],
+        "vertices": 2354,
+        "polygons": 2272
+      },
+      {
+        "name": "BR_R89_Display_BR_Tack",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "br_leather",
+          "br_felt",
+          "br_iron",
+          "BR_R29_Pattern_Blanket_Team",
+          "BR_R11_Saddle_Leather"
+        ],
+        "attributes": [
+          "R11_cloth_side",
+          "position",
+          ".edge_verts",
+          "R11_role",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Float2"
+        ],
+        "vertices": 2936,
+        "polygons": 2914
+      },
+      {
+        "name": "BR_R89_Display_BR_Spear",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "br_wood",
+          "br_iron"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 56,
+        "polygons": 42
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Fitted_Harness",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Team_Leather",
+          "BR_R30_Buckle_Brass"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "R30_role",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Harness_UV"
+        ],
+        "vertices": 3536,
+        "polygons": 3360
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Reins",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Rein_Leather"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 716,
+        "polygons": 704
+      },
+      {
+        "name": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Team_Leather"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 200,
+        "polygons": 192
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Upper",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 6885,
+        "polygons": 6286
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 415,
+        "polygons": 359
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_R_R44_Live",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 414,
+        "polygons": 357
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_L_R44_Live",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 395,
+        "polygons": 379
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_R_R44_Live",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 395,
+        "polygons": 379
+      },
+      {
+        "name": "BR_R89_Display_R133_VikingShieldHandle",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 77,
+        "polygons": 140
+      },
+      {
+        "name": "BR_R89_Display_R133_VikingShieldWood",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material",
+          "Sentinel_Shield_Team_Paint_R9.001",
+          "Sentinel_Shield_Pattern_R11.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "sprite_team",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "UVMap",
+          "Sentinel_Round_Pattern_R11"
+        ],
+        "vertices": 211,
+        "polygons": 292
+      },
+      {
+        "name": "BR_R89_Display_R133_VikingShielRIm",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 195,
+        "polygons": 390
+      },
+      {
+        "name": "BR_R89_Display_R136_Case",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 672,
+        "polygons": 626
+      },
+      {
+        "name": "BR_R89_Display_R136_Cased_Bow",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "recurve_bow_bow_wood.002",
+          "recurve_bow_grip_leather.002",
+          "recurve_bow_cord.002"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "uv_seam",
+          ".sculpt_face_set",
+          "material_index",
+          ".select_poly",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 8586,
+        "polygons": 8568
+      },
+      {
+        "name": "BR_R89_Display_R136_Case_Lip",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Case_Gold_Fittings"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "UVMap"
+        ],
+        "vertices": 490,
+        "polygons": 480
+      },
+      {
+        "name": "BR_R89_Display_R136_Case_String",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Bow_String"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "UVMap"
+        ],
+        "vertices": 130,
+        "polygons": 120
+      },
+      {
+        "name": "BR_R89_Display_R136_Saddle_Strap_1",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather.002"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 12,
+        "polygons": 10
+      },
+      {
+        "name": "BR_R89_Display_R136_Saddle_Strap_2",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather.002"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 12,
+        "polygons": 10
+      },
+      {
+        "name": "BR_R89_Loop_Fitted_Cloth",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR R58 subdued team-colour woven mantle"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          ".corner_vert",
+          ".corner_edge",
+          "Mantle woven pattern"
+        ],
+        "vertices": 735,
+        "polygons": 672
+      }
+    ],
+    "materials": [
+      {
+        "name": "BR_R12_QuiverLining",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Helmet",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Buckle",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "recurve_bow_cord.002",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "recurve_bow_grip_leather.002",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Wraps",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Beard",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Sentinel_Shield_Pattern_R11.001",
+        "properties": {
+          "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+          "sentinel_pattern": "chi_rho",
+          "team_mask_output": "Sprite_Team_Mask_R11: sprite_team face mask times (1-fixed-art-alpha)"
+        },
+        "rgb_nodes": [
+          {
+            "name": "SHCDE_Team_Color",
+            "value": [
+              0.45559999346733093,
+              0.03685000166296959,
+              0.026799999177455902,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Original_Hoplite_Chi_Rho",
+            "image": "Original_Hoplite_Chi_Rho"
+          }
+        ]
+      },
+      {
+        "name": "Mameluke_R38_Grained_Dark_Leather.002",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Harness",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR R58 subdued team-colour woven mantle",
+        "properties": {
+          "team_colour": true,
+          "team_colour_region": "mantle",
+          "team_colour_tint_node": "BR_R58_Team_Tint"
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R58_Team_Tint",
+            "value": [
+              0.800000011920929,
+              0.10899999737739563,
+              0.21899999678134918,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "MI_Regular_Male",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "T_Regular_Male_Dark_BaseColor"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "T_Regular_Male_Roughness"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "T_Regular_Male_Normal"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Head",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R12_QuiverLeather",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Tunic",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "team_colour": 1.0,
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [
+          {
+            "name": "Warrior_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R30_Team_Leather",
+        "properties": {
+          "team_colour": true,
+          "br_r30_region": "harness_leather"
+        },
+        "rgb_nodes": [
+          {
+            "name": "R30_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Shoulder",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_Source_Material",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "Viking_Shield_1_BaseColor.png"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "Viking_Shield_1_Metallic.png"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "Viking_Shield_1_Roughness.png"
+          },
+          {
+            "name": "Image Texture.003",
+            "image": "Viking_Shield_1_NormalOpenGL.png"
+          }
+        ]
+      },
+      {
+        "name": "defaultMat",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "Image_1"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "Image"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Mail",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Strips",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Mameluke_R38_Case_Gold_Fittings",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Trousers",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Mameluke_R38_Grained_Dark_Leather.001",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Belt",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "recurve_bow_bow_wood.002",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Boot",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R29_Pattern_Blanket_Team",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true,
+          "pattern_source": "Warrior_Trousers original PBR maps, interior UV patch",
+          "team_colour": true,
+          "br_r29_region": "blanket_green_field",
+          "team_colour_mask_node": "BR_R29_Blanket_Field",
+          "team_colour_mask_socket": 0
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R29_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R30_Buckle_Brass",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Bracer",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R29_Padded_Torso_Team",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true,
+          "team_colour": true,
+          "br_r29_region": "padded_torso"
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R29_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R11_Saddle_Leather",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Material",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          }
+        ]
+      },
+      {
+        "name": "Sentinel_Shield_Team_Paint_R9.001",
+        "properties": {
+          "team_color_region": "shield outward painted board; metallic rim/boss preserved"
+        },
+        "rgb_nodes": [
+          {
+            "name": "SHCDE_Team_Color",
+            "value": [
+              0.45559999346733093,
+              0.03685000166296959,
+              0.026799999177455902,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R30_Rein_Leather",
+        "properties": {
+          "team_colour": false
+        },
+        "rgb_nodes": [
+          {
+            "name": "R30_Team_Tint",
+            "value": [
+              0.06499999761581421,
+              0.03200000151991844,
+              0.014000000432133675,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "Material.001",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          }
+        ]
+      },
+      {
+        "name": "Plain pewter buckle",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Eye",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Hood",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "MI_Peasant",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "T_Peasant_BaseColor"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "T_Peasant_ORM"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "T_Peasant_Normal"
+          }
+        ]
+      },
+      {
+        "name": "BR_R58_Clasp_Brass",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      }
+    ],
+    "empties": [
+      {
+        "name": "Shared_Humanoid_Height",
+        "parent": "Review_Turntable"
+      },
+      {
+        "name": "Horse_Turntable",
+        "parent": "Review_Turntable"
+      },
+      {
+        "name": "Review_Turntable",
+        "parent": null
+      },
+      {
+        "name": "R133_Shield_Forearm_Mount",
+        "parent": null
+      },
+      {
+        "name": "R133_Bow_Saddle_Mount",
+        "parent": null
+      },
+      {
+        "name": "R136_Bow_Saddle_Mount",
+        "parent": null
+      },
+      {
+        "name": "BR_R89_Native_Clock",
+        "parent": null
+      }
+    ]
+  },
+  {
+    "id": "moving_aim_0",
+    "receipt": "art/border_rider/review/equipment_idle_r136/moving_aim_0_receipt.json",
+    "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_0_Saddle_Fit_R136D.blend",
+    "frame_range": [
+      691,
+      811
+    ],
+    "fps": 30,
+    "objects": [
+      {
+        "name": "BR_R89_Exact_String_000",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "br_string"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 56,
+        "polygons": 52
+      },
+      {
+        "name": "BR_R89_Chest_Clasp",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R58_Clasp_Brass"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 182,
+        "polygons": 200
+      },
+      {
+        "name": "BR_R89_Display_Male_Peasant_Arms",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "MI_Peasant",
+          "MI_Regular_Male"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Color",
+          "Color.001",
+          "custom_normal",
+          "UVMap",
+          "UVMap.001"
+        ],
+        "vertices": 2228,
+        "polygons": 3432
+      },
+      {
+        "name": "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Plain pewter buckle"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 88,
+        "polygons": 86
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "defaultMat"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Color",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 7422,
+        "polygons": 13443
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Material"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 553,
+        "polygons": 960
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere.001",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Material.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 553,
+        "polygons": 960
+      },
+      {
+        "name": "BR_R89_Display_BR_Bow",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "recurve_bow_bow_wood",
+          "recurve_bow_grip_leather",
+          "recurve_bow_cord"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "uv_seam",
+          ".sculpt_face_set",
+          "material_index",
+          ".select_poly",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 8586,
+        "polygons": 8568
+      },
+      {
+        "name": "BR_R89_Display_BR_Quiver",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R12_QuiverLeather",
+          "br_feather",
+          "br_wood",
+          "BR_R12_QuiverLining"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "R12_role",
+          "R12_arrow",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Float2"
+        ],
+        "vertices": 2354,
+        "polygons": 2272
+      },
+      {
+        "name": "BR_R89_Display_BR_Tack",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "br_leather",
+          "br_felt",
+          "br_iron",
+          "BR_R29_Pattern_Blanket_Team",
+          "BR_R11_Saddle_Leather"
+        ],
+        "attributes": [
+          "R11_cloth_side",
+          "position",
+          ".edge_verts",
+          "R11_role",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Float2"
+        ],
+        "vertices": 2936,
+        "polygons": 2914
+      },
+      {
+        "name": "BR_R89_Display_BR_Spear",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "br_wood",
+          "br_iron"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 56,
+        "polygons": 42
+      },
+      {
+        "name": "BR_R89_Display_BR_Spear_Strap",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "br_strap"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 32,
+        "polygons": 28
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Upper",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 6885,
+        "polygons": 6286
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_L",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 415,
+        "polygons": 359
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_R",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 414,
+        "polygons": 357
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_L",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 395,
+        "polygons": 379
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_R",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 395,
+        "polygons": 379
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Fitted_Harness",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Team_Leather",
+          "BR_R30_Buckle_Brass"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "R30_role",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Harness_UV"
+        ],
+        "vertices": 3536,
+        "polygons": 3360
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Reins",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Rein_Leather"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 648,
+        "polygons": 640
+      },
+      {
+        "name": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Team_Leather"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 200,
+        "polygons": 192
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 77,
+        "polygons": 140
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material",
+          "Sentinel_Shield_Team_Paint_R9.001",
+          "Sentinel_Shield_Pattern_R11.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "sprite_team",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "UVMap",
+          "Sentinel_Round_Pattern_R11"
+        ],
+        "vertices": 211,
+        "polygons": 292
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 195,
+        "polygons": 390
+      },
+      {
+        "name": "BR_R89_Loop_Fitted_Cloth",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR R58 subdued team-colour woven mantle"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          ".corner_vert",
+          ".corner_edge",
+          "Mantle woven pattern"
+        ],
+        "vertices": 735,
+        "polygons": 672
+      },
+      {
+        "name": "R136_Case",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 672,
+        "polygons": 626
+      },
+      {
+        "name": "R136_Case_Lip",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Case_Gold_Fittings"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "UVMap"
+        ],
+        "vertices": 490,
+        "polygons": 480
+      },
+      {
+        "name": "R136_Saddle_Strap_1",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 12,
+        "polygons": 10
+      },
+      {
+        "name": "R136_Saddle_Strap_2",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 12,
+        "polygons": 10
+      }
+    ],
+    "materials": [
+      {
+        "name": "Warrior_Trousers",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Mameluke_R38_Case_Gold_Fittings",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Wraps",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Belt",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Boot",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Bracer",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_Source_Material",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "Viking_Shield_1_BaseColor.png"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "Viking_Shield_1_Metallic.png"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "Viking_Shield_1_Roughness.png"
+          },
+          {
+            "name": "Image Texture.003",
+            "image": "Viking_Shield_1_NormalOpenGL.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R30_Rein_Leather",
+        "properties": {
+          "team_colour": false
+        },
+        "rgb_nodes": [
+          {
+            "name": "R30_Team_Tint",
+            "value": [
+              0.06499999761581421,
+              0.03200000151991844,
+              0.014000000432133675,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "recurve_bow_bow_wood",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R58_Clasp_Brass",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R12_QuiverLining",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "MI_Regular_Male",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "T_Regular_Male_Dark_BaseColor"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "T_Regular_Male_Roughness"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "T_Regular_Male_Normal"
+          }
+        ]
+      },
+      {
+        "name": "defaultMat",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "Image_1"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "Image"
+          }
+        ]
+      },
+      {
+        "name": "Mameluke_R38_Grained_Dark_Leather",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Sentinel_Shield_Team_Paint_R9.001",
+        "properties": {
+          "team_color_region": "shield outward painted board; metallic rim/boss preserved"
+        },
+        "rgb_nodes": [
+          {
+            "name": "SHCDE_Team_Color",
+            "value": [
+              0.45559999346733093,
+              0.03685000166296959,
+              0.026799999177455902,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Eye",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Hood",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Mail",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Harness",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Strips",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Plain pewter buckle",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Head",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "recurve_bow_cord",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Helmet",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Buckle",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Material",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          }
+        ]
+      },
+      {
+        "name": "BR_R12_QuiverLeather",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR R58 subdued team-colour woven mantle",
+        "properties": {
+          "team_colour": true,
+          "team_colour_region": "mantle",
+          "team_colour_tint_node": "BR_R58_Team_Tint"
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R58_Team_Tint",
+            "value": [
+              0.800000011920929,
+              0.10899999737739563,
+              0.21899999678134918,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "Sentinel_Shield_Pattern_R11.001",
+        "properties": {
+          "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+          "sentinel_pattern": "chi_rho",
+          "team_mask_output": "Sprite_Team_Mask_R11: sprite_team face mask times (1-fixed-art-alpha)"
+        },
+        "rgb_nodes": [
+          {
+            "name": "SHCDE_Team_Color",
+            "value": [
+              0.45559999346733093,
+              0.03685000166296959,
+              0.026799999177455902,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Original_Hoplite_Chi_Rho",
+            "image": "Original_Hoplite_Chi_Rho"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Beard",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Material.001",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          }
+        ]
+      },
+      {
+        "name": "BR_R29_Padded_Torso_Team",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true,
+          "team_colour": true,
+          "br_r29_region": "padded_torso"
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R29_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "recurve_bow_grip_leather",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R30_Team_Leather",
+        "properties": {
+          "team_colour": true,
+          "br_r30_region": "harness_leather"
+        },
+        "rgb_nodes": [
+          {
+            "name": "R30_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "MI_Peasant",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "T_Peasant_BaseColor"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "T_Peasant_ORM"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "T_Peasant_Normal"
+          }
+        ]
+      },
+      {
+        "name": "BR_R30_Buckle_Brass",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R11_Saddle_Leather",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Tunic",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "team_colour": 1.0,
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [
+          {
+            "name": "Warrior_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Mameluke_R38_Grained_Dark_Leather.001",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Shoulder",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R29_Pattern_Blanket_Team",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true,
+          "pattern_source": "Warrior_Trousers original PBR maps, interior UV patch",
+          "team_colour": true,
+          "br_r29_region": "blanket_green_field",
+          "team_colour_mask_node": "BR_R29_Blanket_Field",
+          "team_colour_mask_socket": 0
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R29_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      }
+    ],
+    "empties": [
+      {
+        "name": "Shared_Humanoid_Height",
+        "parent": "Review_Turntable"
+      },
+      {
+        "name": "Horse_Turntable",
+        "parent": "Review_Turntable"
+      },
+      {
+        "name": "Review_Turntable",
+        "parent": null
+      },
+      {
+        "name": "BR_Sentinel_Shield_chi_rho",
+        "parent": "Review_Turntable"
+      },
+      {
+        "name": "BR_R89_Native_Clock",
+        "parent": null
+      }
+    ]
+  },
+  {
+    "id": "death",
+    "receipt": "art/border_rider/review/equipment_idle_r136/death_receipt.json",
+    "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_death_Saddle_Fit_R136H.blend",
+    "frame_range": [
+      91,
+      236
+    ],
+    "fps": 30,
+    "objects": [
+      {
+        "name": "BR_R89_Chest_Clasp",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R58_Clasp_Brass"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 182,
+        "polygons": 200
+      },
+      {
+        "name": "BR_R89_Display_Male_Peasant_Arms",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "MI_Peasant",
+          "MI_Regular_Male"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Color",
+          "Color.001",
+          "custom_normal",
+          "UVMap",
+          "UVMap.001"
+        ],
+        "vertices": 2228,
+        "polygons": 3432
+      },
+      {
+        "name": "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Plain pewter buckle"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 88,
+        "polygons": 86
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "defaultMat"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Color",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 7422,
+        "polygons": 13443
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Material"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 553,
+        "polygons": 960
+      },
+      {
+        "name": "BR_R89_Display_Kenchoo_Sphere.001",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Material.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          "sharp_edge",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 553,
+        "polygons": 960
+      },
+      {
+        "name": "BR_R89_Display_BR_Quiver",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R12_QuiverLeather",
+          "br_feather",
+          "br_wood",
+          "BR_R12_QuiverLining"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "R12_role",
+          "R12_arrow",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Float2"
+        ],
+        "vertices": 2354,
+        "polygons": 2272
+      },
+      {
+        "name": "BR_R89_Display_BR_Tack",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "br_leather",
+          "br_felt",
+          "br_iron",
+          "BR_R29_Pattern_Blanket_Team",
+          "BR_R11_Saddle_Leather"
+        ],
+        "attributes": [
+          "R11_cloth_side",
+          "position",
+          ".edge_verts",
+          "R11_role",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Float2"
+        ],
+        "vertices": 2936,
+        "polygons": 2914
+      },
+      {
+        "name": "BR_R89_Display_BR_Spear",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "br_wood",
+          "br_iron"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 56,
+        "polygons": 42
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Fitted_Harness",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Team_Leather",
+          "BR_R30_Buckle_Brass"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "R30_role",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "Harness_UV"
+        ],
+        "vertices": 3536,
+        "polygons": 3360
+      },
+      {
+        "name": "BR_R89_Display_BR_R30_Reins",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Rein_Leather"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 716,
+        "polygons": 704
+      },
+      {
+        "name": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R30_Team_Leather"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 200,
+        "polygons": 192
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Upper",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 6885,
+        "polygons": 6286
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 415,
+        "polygons": 359
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Skirt_R_R44_Live",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 414,
+        "polygons": 357
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_L_R44_Live",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 395,
+        "polygons": 379
+      },
+      {
+        "name": "BR_R89_Display_Warrior_Part_Leg_R_R44_Live",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Warrior_Tunic",
+          "Warrior_Head",
+          "Warrior_Mail",
+          "Warrior_Eye",
+          "Warrior_Helmet",
+          "Warrior_Trousers",
+          "Warrior_Belt",
+          "Warrior_Harness",
+          "Warrior_Boot",
+          "Warrior_Wraps",
+          "Warrior_Hood",
+          "Warrior_Shoulder",
+          "Warrior_Buckle",
+          "Warrior_Bracer",
+          "Warrior_Beard",
+          "Warrior_Strips",
+          "BR_R29_Padded_Torso_Team"
+        ],
+        "attributes": [
+          "source",
+          "display_index",
+          "position",
+          ".edge_verts",
+          "role",
+          "material_index",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 395,
+        "polygons": 379
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 77,
+        "polygons": 140
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material",
+          "Sentinel_Shield_Team_Paint_R9.001",
+          "Sentinel_Shield_Pattern_R11.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "sprite_team",
+          "material_index",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "UVMap",
+          "Sentinel_Round_Pattern_R11"
+        ],
+        "vertices": 211,
+        "polygons": 292
+      },
+      {
+        "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Sentinel_Alt_Round_R8_Source_Material"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "sharp_edge",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "custom_normal",
+          "UVMap"
+        ],
+        "vertices": 195,
+        "polygons": 390
+      },
+      {
+        "name": "BR_R89_Display_BR_R54_Ground_Blood",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR_R54_Blood"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 33,
+        "polygons": 32
+      },
+      {
+        "name": "BR_R89_Native_Cloth_Display",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "BR R58 subdued team-colour woven mantle"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          ".corner_vert",
+          ".corner_edge",
+          "Mantle woven pattern"
+        ],
+        "vertices": 735,
+        "polygons": 672
+      },
+      {
+        "name": "R136_Case",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 672,
+        "polygons": 626
+      },
+      {
+        "name": "R136_Cased_Bow",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "recurve_bow_bow_wood.001",
+          "recurve_bow_grip_leather.001",
+          "recurve_bow_cord.001"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          "uv_seam",
+          ".sculpt_face_set",
+          "material_index",
+          ".select_poly",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 8586,
+        "polygons": 8568
+      },
+      {
+        "name": "R136_Case_Lip",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Case_Gold_Fittings.001"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "UVMap"
+        ],
+        "vertices": 490,
+        "polygons": 480
+      },
+      {
+        "name": "R136_Case_String",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Bow_String.001"
+        ],
+        "attributes": [
+          "position",
+          ".edge_verts",
+          "material_index",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge",
+          "UVMap"
+        ],
+        "vertices": 130,
+        "polygons": 120
+      },
+      {
+        "name": "R136_Saddle_Strap_1",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather.002"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 12,
+        "polygons": 10
+      },
+      {
+        "name": "R136_Saddle_Strap_2",
+        "type": "MESH",
+        "parent": null,
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "materials": [
+          "Mameluke_R38_Grained_Dark_Leather.002"
+        ],
+        "attributes": [
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ],
+        "vertices": 12,
+        "polygons": 10
+      }
+    ],
+    "materials": [
+      {
+        "name": "MI_Regular_Male",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "T_Regular_Male_Dark_BaseColor"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "T_Regular_Male_Roughness"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "T_Regular_Male_Normal"
+          }
+        ]
+      },
+      {
+        "name": "BR R58 subdued team-colour woven mantle",
+        "properties": {
+          "team_colour": true,
+          "team_colour_region": "mantle",
+          "team_colour_tint_node": "BR_R58_Team_Tint"
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R58_Team_Tint",
+            "value": [
+              0.800000011920929,
+              0.10899999737739563,
+              0.21899999678134918,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "Sentinel_Alt_Round_R8_Source_Material",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "Viking_Shield_1_BaseColor.png"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "Viking_Shield_1_Metallic.png"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "Viking_Shield_1_Roughness.png"
+          },
+          {
+            "name": "Image Texture.003",
+            "image": "Viking_Shield_1_NormalOpenGL.png"
+          }
+        ]
+      },
+      {
+        "name": "Material",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Mail",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Harness",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Sentinel_Shield_Team_Paint_R9.001",
+        "properties": {
+          "team_color_region": "shield outward painted board; metallic rim/boss preserved"
+        },
+        "rgb_nodes": [
+          {
+            "name": "SHCDE_Team_Color",
+            "value": [
+              0.45559999346733093,
+              0.03685000166296959,
+              0.026799999177455902,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "defaultMat",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "Image_1"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "Image"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Head",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Wraps",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R12_QuiverLeather",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R58_Clasp_Brass",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Helmet",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Buckle",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Material.001",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "horse"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Eye",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Hood",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R30_Team_Leather",
+        "properties": {
+          "team_colour": true,
+          "br_r30_region": "harness_leather"
+        },
+        "rgb_nodes": [
+          {
+            "name": "R30_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "Sentinel_Shield_Pattern_R11.001",
+        "properties": {
+          "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+          "sentinel_pattern": "chi_rho",
+          "team_mask_output": "Sprite_Team_Mask_R11: sprite_team face mask times (1-fixed-art-alpha)"
+        },
+        "rgb_nodes": [
+          {
+            "name": "SHCDE_Team_Color",
+            "value": [
+              0.45559999346733093,
+              0.03685000166296959,
+              0.026799999177455902,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Original_Hoplite_Chi_Rho",
+            "image": "Original_Hoplite_Chi_Rho"
+          }
+        ]
+      },
+      {
+        "name": "MI_Peasant",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Image Texture",
+            "image": "T_Peasant_BaseColor"
+          },
+          {
+            "name": "Image Texture.001",
+            "image": "T_Peasant_ORM"
+          },
+          {
+            "name": "Image Texture.002",
+            "image": "T_Peasant_Normal"
+          }
+        ]
+      },
+      {
+        "name": "recurve_bow_bow_wood.001",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Mameluke_R38_Grained_Dark_Leather.002",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R30_Buckle_Brass",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Beard",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R11_Saddle_Leather",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R29_Pattern_Blanket_Team",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true,
+          "pattern_source": "Warrior_Trousers original PBR maps, interior UV patch",
+          "team_colour": true,
+          "br_r29_region": "blanket_green_field",
+          "team_colour_mask_node": "BR_R29_Blanket_Field",
+          "team_colour_mask_socket": 0
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R29_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Shoulder",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R29_Padded_Torso_Team",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true,
+          "team_colour": true,
+          "br_r29_region": "padded_torso"
+        },
+        "rgb_nodes": [
+          {
+            "name": "BR_R29_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Strips",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Plain pewter buckle",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Trousers",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Tunic",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "team_colour": 1.0,
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [
+          {
+            "name": "Warrior_Team_Tint",
+            "value": [
+              0.4630953073501587,
+              0.05947029963135719,
+              0.0949404239654541,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Warrior_Belt",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "recurve_bow_cord.001",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Mameluke_R38_Case_Gold_Fittings.001",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Boot",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "Mameluke_R38_Grained_Dark_Leather.001",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "recurve_bow_grip_leather.001",
+        "properties": {
+          "gear_model": "recurve_bow"
+        },
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "Warrior_Bracer",
+        "properties": {
+          "gear_model": "den4ikk669_warrior",
+          "warrior_original_maps": true
+        },
+        "rgb_nodes": [],
+        "image_nodes": [
+          {
+            "name": "Warrior_Original_base",
+            "image": "WarriorbaseColor.png"
+          },
+          {
+            "name": "Warrior_Original_normal",
+            "image": "WarriorNORMAL.png"
+          },
+          {
+            "name": "Warrior_Original_rmao",
+            "image": "WarriorbaseRMAO.png"
+          }
+        ]
+      },
+      {
+        "name": "BR_R30_Rein_Leather",
+        "properties": {
+          "team_colour": false
+        },
+        "rgb_nodes": [
+          {
+            "name": "R30_Team_Tint",
+            "value": [
+              0.06499999761581421,
+              0.03200000151991844,
+              0.014000000432133675,
+              1.0
+            ]
+          }
+        ],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R54_Blood",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      },
+      {
+        "name": "BR_R12_QuiverLining",
+        "properties": {},
+        "rgb_nodes": [],
+        "image_nodes": []
+      }
+    ],
+    "empties": [
+      {
+        "name": "Shared_Humanoid_Height",
+        "parent": "Review_Turntable"
+      },
+      {
+        "name": "Horse_Turntable",
+        "parent": "Review_Turntable"
+      },
+      {
+        "name": "Review_Turntable",
+        "parent": null
+      },
+      {
+        "name": "BR_Sentinel_Shield_chi_rho",
+        "parent": "Shared_Humanoid_CC0_Rig"
+      },
+      {
+        "name": "BR_R89_Native_Clock",
+        "parent": null
+      },
+      {
+        "name": "BR_R122_Horse_Saddle_Bow_Mount",
+        "parent": null
+      }
+    ]
+  }
+]

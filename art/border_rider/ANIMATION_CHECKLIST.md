@@ -370,3 +370,15 @@ rest/lift remain current; the older R136 relaxed spear pose is superseded.
 Next: cross-action cape continuity/contact cleanup, then final variant/facing
 bank and native export/game QA. Other R136 actions are not approved by this
 verdict. No game launch or install.
+
+
+## R138 directional sprite consolidation
+
+Author: Well lets begin then. Existing cape/action approvals remain intact.
+Frozen29 equipped inputs and source clocks: game_ready_r138/inputs.json.
+Eight-facing native Cycles layered proof: game_ready_r138/spear_relaxed_native_eight_facings.jpg.
+Full base action export staged from committed inputs; original 3D team shaders
+and geometric shadows retained. Coat/shield variants, native independent
+gait/shot clock assignment and author game QA remain open. Cross-action cape
+observation is a final export/integration check, not a new art-review gate.
+No sprite installation or runtime/game changes.
