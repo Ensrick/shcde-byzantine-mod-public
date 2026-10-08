@@ -1,5 +1,11 @@
 # R68 — Border Rider ordinary death on the Cataphract
 
+**Historical review update,2026-10-08:** spear REVISE (spins around its grounded
+butt). Author says the rest of the animation seems fine. Preserve this native
+scene/media as failure evidence; spear-only correction and exact feedback are in
+[R69](../lance_drop_r69/README.md). The original proposal and checks below are
+historical, not approval of the spear drop.
+
 PROPOSED; author review pending. One current steel/Black/round-floral/lance
 assembly, not all equipment variants. No sprite export, runtime changes,
 installation, game launch or desktop control.

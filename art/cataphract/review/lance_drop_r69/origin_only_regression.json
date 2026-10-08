@@ -1,0 +1,34 @@
+{
+  "changed_parameter": "Collision proxy origin only:0 vs1.65m along original shaft. Identical shape/world mount/colliders/fps/mass/friction/restitution/damping/solver and400frames. Midpoint approximates uniform shaft, not measured spear mass distribution.",
+  "results": {
+    "butt": {
+      "local_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_ground_angle_frames100_153_deg": 19.802719540359035,
+      "tip_travel_frames130_193_m": 2.7800007610511663,
+      "butt_travel_frames130_193_m": 0.004125323888273179,
+      "raw_tip_max_displacement153_400_m": 4.865363249547473,
+      "tip_height_frame153_m": 1.1313871145248413,
+      "geometry_flat_after100": false,
+      "settled_by153": false
+    },
+    "midpoint": {
+      "local_origin": [
+        0.0,
+        0.0,
+        1.649999976158142
+      ],
+      "max_ground_angle_frames100_153_deg": 0.03631936659118387,
+      "tip_travel_frames130_193_m": 4.729853109450289e-05,
+      "butt_travel_frames130_193_m": 4.6180613924462545e-05,
+      "raw_tip_max_displacement153_400_m": 4.147420833781353e-05,
+      "tip_height_frame153_m": 0.01930093765258789,
+      "geometry_flat_after100": true,
+      "settled_by153": true
+    }
+  },
+  "scope": "Local Bullet causal comparison and raw native convergence, not general physics or game acceptance."
+}
