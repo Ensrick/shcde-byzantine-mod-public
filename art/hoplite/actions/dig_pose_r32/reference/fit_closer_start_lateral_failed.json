@@ -1,0 +1,284 @@
+{
+  "pass": false,
+  "elapsed_s": 26.985000000000582,
+  "counts": {
+    "insufficient_inward": 24,
+    "both_original_wrist": 72,
+    "left_mesh": 324
+  },
+  "actual_side_mesh_tests": 324,
+  "scope": "Bounded static START only. Original p14 physical caps calibrated unchanged; frozen R31 body/legs/feet/fingers, completeRHgrasp and authorized LHmidpoint. ToolXY moves closer with small lateral accommodation; pitch/yaw/height fixed, roll0or-10. Four actual distal skin+sleeve pairs requirezero. No motion or quality acceptance.",
+  "result": null,
+  "closest_left_mesh_rejections": [
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 15,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": -10,
+        "tip": [
+          0.2955054044723511,
+          -0.7653185129165649,
+          0.18000006675720215
+        ],
+        "slide_l": 0.255
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 346,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        -0.1415923535823822,
+        -0.23509696125984192,
+        0.9615604281425476
+      ],
+      "phi": -122
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": -10,
+        "tip": [
+          0.2955054044723511,
+          -0.7653185129165649,
+          0.18000006675720215
+        ],
+        "slide_l": 0.255
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 351,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        -0.15639418363571167,
+        -0.262379914522171,
+        0.9824702739715576
+      ],
+      "phi": -132
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 15,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": -10,
+        "tip": [
+          0.2955054044723511,
+          -0.7653185129165649,
+          0.18000006675720215
+        ],
+        "slide_l": 0.255
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 351,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        -0.15639418363571167,
+        -0.262379914522171,
+        0.9824702739715576
+      ],
+      "phi": -132
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 25,
+        "shoulder_drop_l": 20,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": -10,
+        "tip": [
+          0.2955054044723511,
+          -0.7653185129165649,
+          0.18000006675720215
+        ],
+        "slide_l": 0.255
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 353,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        -0.14482709765434265,
+        -0.2634439468383789,
+        0.9851619601249695
+      ],
+      "phi": -132
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 25,
+        "shoulder_drop_l": 20,
+        "shoulder_r": 15,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": -10,
+        "tip": [
+          0.2955054044723511,
+          -0.7653185129165649,
+          0.18000006675720215
+        ],
+        "slide_l": 0.255
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 353,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        -0.14482709765434265,
+        -0.2634439468383789,
+        0.9851619601249695
+      ],
+      "phi": -132
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": 0,
+        "tip": [
+          0.2955054044723511,
+          -0.7653185129165649,
+          0.18000006675720215
+        ],
+        "slide_l": 0.255
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 361,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        -0.14679384231567383,
+        -0.22942940890789032,
+        0.9526570439338684
+      ],
+      "phi": -115
+    }
+  ]
+}

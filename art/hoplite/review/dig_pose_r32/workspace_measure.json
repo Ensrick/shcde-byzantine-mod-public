@@ -1,0 +1,764 @@
+{
+  "schema": "hoplite_inward_tool_workspace_r32/1",
+  "scope": "Read-only R31 endpoint measurements and non-applied original-cap elbow-circle probes only.",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "key": {
+    "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+    "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_pose_r32/reference/workspace_measure.py",
+    "sha256": "077da3f8734a5fdee2e5679a6b6d12ffeb70763d58d28a1a7cbd46a255b7835f"
+  },
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/contact_path.py",
+      "sha256": "c097c0c11ec054e72058fbb0aabf235061f1b08bb044bd6f481ef77b04634c02"
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/out/start_probe.blend",
+      "sha256": "c107797e35e94d50a381d8f0b09d8fdcae14129a38c1ae29f37b37171c0cff4f"
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/out/start_probe.json",
+      "sha256": "54867c4a9e3b5199821ed7d7fbd90e90cf4ea52909d1d215340f0ffc5a69284a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/out/probe_finish_constant.blend",
+      "sha256": "7dc64d478e8ec0e51b8c7fb4e6d98eca7a13f37374705e000cf70342fe442a06"
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/out/probe_finish_constant.json",
+      "sha256": "0cec90a949ecb4b0e4056df388a99309b0a00f553d90b040fb2def2a7dbc4dab"
+    }
+  ],
+  "poses": {
+    "start": {
+      "scene": {
+        "path": "art/hoplite/actions/dig_pose_r31/out/start_probe.blend",
+        "sha256": "c107797e35e94d50a381d8f0b09d8fdcae14129a38c1ae29f37b37171c0cff4f"
+      },
+      "params": {
+        "path": "art/hoplite/actions/dig_pose_r31/out/start_probe.json",
+        "sha256": "54867c4a9e3b5199821ed7d7fbd90e90cf4ea52909d1d215340f0ffc5a69284a"
+      },
+      "pelvis_world_m": [
+        -3.5506451112610193e-09,
+        0.04299997165799141,
+        0.6536599397659302
+      ],
+      "body": {
+        "lean": 0,
+        "drop": 0.12
+      },
+      "current_workspace": {
+        "tip_world_m": [
+          0.2955054044723511,
+          -0.9453185200691223,
+          0.18000012636184692
+        ],
+        "tip_horizontal_distance_from_pelvis_m": 1.0315507175797702,
+        "inward_unit_xy_world": [
+          -0.28646713495254517,
+          0.9580900073051453,
+          -0.0
+        ],
+        "shaft_bladeward_unit_world": [
+          0.5741690397262573,
+          -0.36779722571372986,
+          -0.7314745783805847
+        ],
+        "signed_inward_dot_bladeward_xy": -0.7580102235078812,
+        "pitch_deg": 47.010156016507885,
+        "blade_horizontal_radius_from_pelvis_m": [
+          0.8140039005531706,
+          1.084641659418331
+        ],
+        "blade_world_z_m": [
+          0.17203590273857117,
+          0.3875404894351959
+        ],
+        "shaft_at_hip_height": {
+          "station_m": 0.6524589461288106,
+          "point_world_m": [
+            -0.07629257440567017,
+            -0.7071547508239746,
+            0.6536599397659302
+          ],
+          "within_wood_0_to_1p05": true,
+          "horizontal_distance_m": 0.7540243082926333
+        }
+      },
+      "current_arms": {
+        "l": {
+          "shoulder_world_m": [
+            0.11060121655464172,
+            -0.2702464759349823,
+            1.006561279296875
+          ],
+          "elbow_world_m": [
+            -0.03771698847413063,
+            -0.36832305788993835,
+            0.8430540561676025
+          ],
+          "wrist_world_m": [
+            -0.11273866146802902,
+            -0.5926572680473328,
+            0.8010432720184326
+          ],
+          "shoulder_to_wrist_m": 0.4427946207627244,
+          "current_elbow_flexion_deg": 46.4323176480857,
+          "source_lengths_m": [
+            0.2415614760337914,
+            0.24024760832043296
+          ]
+        },
+        "r": {
+          "shoulder_world_m": [
+            -0.1837245225906372,
+            -0.028208071365952492,
+            1.1241989135742188
+          ],
+          "elbow_world_m": [
+            -0.3620142936706543,
+            -0.16779910027980804,
+            1.1389656066894531
+          ],
+          "wrist_world_m": [
+            -0.3745107054710388,
+            -0.40062063932418823,
+            1.0964480638504028
+          ],
+          "shoulder_to_wrist_m": 0.4193573538680899,
+          "current_elbow_flexion_deg": 50.64900323408477,
+          "source_lengths_m": [
+            0.2269163216825067,
+            0.23700168381687114
+          ]
+        }
+      },
+      "original_caps_from_p14": {
+        "l": {
+          "supination": [
+            30.0,
+            95.0
+          ],
+          "extension": [
+            0.0,
+            55.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        },
+        "r": {
+          "supination": [
+            -80.0,
+            95.0
+          ],
+          "extension": [
+            -55.0,
+            65.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        }
+      },
+      "proposals": [
+        {
+          "distance_m": 0.12,
+          "delta_xy_world_m": [
+            -0.034376055002212524,
+            0.11497079581022263,
+            -0.0
+          ],
+          "proposed_tip_world_m": [
+            0.26112934947013855,
+            -0.8303477168083191,
+            0.18000012636184692
+          ],
+          "tip_horizontal_distance_from_pelvis_m": 0.9115507346954469,
+          "shaft_at_hip_height": {
+            "station_m": 0.6524589461288106,
+            "point_world_m": [
+              -0.11066862940788269,
+              -0.5921839475631714,
+              0.6536599397659302
+            ],
+            "within_wood_0_to_1p05": true,
+            "horizontal_distance_m": 0.6447527981504556
+          },
+          "arms_fixed_current_shoulders": {
+            "l": {
+              "shoulder_to_wrist_m": 0.3894694498021106,
+              "geometric_elbow_flexion_deg": 72.13061580220086,
+              "flexion_change_vs_R31_deg": 25.698298154115164,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.05750354379415512,
+                -0.2571642994880676,
+                0.8335826992988586
+              ],
+              "original_cap_anatomy": {
+                "supination": 93.41095481969113,
+                "extension": 36.84674531813365,
+                "deviation_radial": 19.711630015557766,
+                "elbow_flexion": 72.13061580220085
+              },
+              "clearance_status": "not_checked"
+            },
+            "r": {
+              "shoulder_to_wrist_m": 0.34313918983553676,
+              "geometric_elbow_flexion_deg": 84.62060884338507,
+              "flexion_change_vs_R31_deg": 33.9716056093003,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.4084024429321289,
+                -0.05338875204324722,
+                1.1436097621917725
+              ],
+              "original_cap_anatomy": {
+                "supination": -39.99052556431186,
+                "extension": 6.815818143736308,
+                "deviation_radial": -19.404480884692372,
+                "elbow_flexion": 84.62060884338507
+              },
+              "clearance_status": "not_checked"
+            }
+          },
+          "native_pose_created": false,
+          "full_grasp_matrices_preserved_by_construction": true,
+          "tool_Z_rotation_unchanged": true
+        },
+        {
+          "distance_m": 0.15,
+          "delta_xy_world_m": [
+            -0.042970072478055954,
+            0.14371350407600403,
+            -0.0
+          ],
+          "proposed_tip_world_m": [
+            0.252535343170166,
+            -0.8016049861907959,
+            0.18000012636184692
+          ],
+          "tip_horizontal_distance_from_pelvis_m": 0.8815507184633841,
+          "shaft_at_hip_height": {
+            "station_m": 0.6524589461288106,
+            "point_world_m": [
+              -0.11926263570785522,
+              -0.5634412169456482,
+              0.6536599397659302
+            ],
+            "within_wood_0_to_1p05": true,
+            "horizontal_distance_m": 0.6180570496230485
+          },
+          "arms_fixed_current_shoulders": {
+            "l": {
+              "shoulder_to_wrist_m": 0.3809085276259649,
+              "geometric_elbow_flexion_deg": 75.52087524970932,
+              "flexion_change_vs_R31_deg": 29.08855760162362,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.05935465544462204,
+                -0.23219268023967743,
+                0.839172899723053
+              ],
+              "original_cap_anatomy": {
+                "supination": 91.300279234484,
+                "extension": 34.71655685849469,
+                "deviation_radial": 19.999556362196845,
+                "elbow_flexion": 75.52087524970932
+              },
+              "clearance_status": "not_checked"
+            },
+            "r": {
+              "shoulder_to_wrist_m": 0.32820030049796145,
+              "geometric_elbow_flexion_deg": 89.97090330676171,
+              "flexion_change_vs_R31_deg": 39.32190007267694,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.40969187021255493,
+                -0.02499612420797348,
+                1.1446796655654907
+              ],
+              "original_cap_anatomy": {
+                "supination": -41.04449175506961,
+                "extension": 8.241758825116595,
+                "deviation_radial": -18.36266407377913,
+                "elbow_flexion": 89.9709033067617
+              },
+              "clearance_status": "not_checked"
+            }
+          },
+          "native_pose_created": false,
+          "full_grasp_matrices_preserved_by_construction": true,
+          "tool_Z_rotation_unchanged": true
+        },
+        {
+          "distance_m": 0.18,
+          "delta_xy_world_m": [
+            -0.051564086228609085,
+            0.17245620489120483,
+            -0.0
+          ],
+          "proposed_tip_world_m": [
+            0.2439413070678711,
+            -0.7728623151779175,
+            0.18000012636184692
+          ],
+          "tip_horizontal_distance_from_pelvis_m": 0.8515507364772958,
+          "shaft_at_hip_height": {
+            "station_m": 0.6524589461288106,
+            "point_world_m": [
+              -0.12785667181015015,
+              -0.534698486328125,
+              0.6536599397659302
+            ],
+            "within_wood_0_to_1p05": true,
+            "horizontal_distance_m": 0.5916779984155225
+          },
+          "arms_fixed_current_shoulders": {
+            "l": {
+              "shoulder_to_wrist_m": 0.374561328909501,
+              "geometric_elbow_flexion_deg": 77.95296167137197,
+              "flexion_change_vs_R31_deg": 31.520644023286266,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.060208264738321304,
+                -0.20866098999977112,
+                0.8472399115562439
+              ],
+              "original_cap_anatomy": {
+                "supination": 88.78223239253543,
+                "extension": 32.032904696322575,
+                "deviation_radial": 19.99887448610898,
+                "elbow_flexion": 77.95296167137195
+              },
+              "clearance_status": "not_checked"
+            },
+            "r": {
+              "shoulder_to_wrist_m": 0.31541463217000476,
+              "geometric_elbow_flexion_deg": 94.35864647696978,
+              "flexion_change_vs_R31_deg": 43.70964324288501,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.4069255292415619,
+                0.0013172999024391174,
+                1.1524935960769653
+              ],
+              "original_cap_anatomy": {
+                "supination": -40.55068768631829,
+                "extension": 11.447592559491458,
+                "deviation_radial": -17.85373728577587,
+                "elbow_flexion": 94.35864647696978
+              },
+              "clearance_status": "not_checked"
+            }
+          },
+          "native_pose_created": false,
+          "full_grasp_matrices_preserved_by_construction": true,
+          "tool_Z_rotation_unchanged": true
+        }
+      ]
+    },
+    "finish": {
+      "scene": {
+        "path": "art/hoplite/actions/dig_pose_r31/out/probe_finish_constant.blend",
+        "sha256": "7dc64d478e8ec0e51b8c7fb4e6d98eca7a13f37374705e000cf70342fe442a06"
+      },
+      "params": {
+        "path": "art/hoplite/actions/dig_pose_r31/out/probe_finish_constant.json",
+        "sha256": "0cec90a949ecb4b0e4056df388a99309b0a00f553d90b040fb2def2a7dbc4dab"
+      },
+      "pelvis_world_m": [
+        -3.550640670368921e-09,
+        0.04299995303153992,
+        0.5536599159240723
+      ],
+      "body": {
+        "lean": 0,
+        "drop": 0.22
+      },
+      "current_workspace": {
+        "tip_world_m": [
+          0.37026888132095337,
+          -0.9956837892532349,
+          -0.06000012159347534
+        ],
+        "tip_horizontal_distance_from_pelvis_m": 1.1027071328874016,
+        "inward_unit_xy_world": [
+          -0.33578169345855713,
+          0.9419398307800293,
+          -0.0
+        ],
+        "shaft_bladeward_unit_world": [
+          0.5634428858757019,
+          -0.3609263300895691,
+          -0.7431449294090271
+        ],
+        "signed_inward_dot_bladeward_xy": -0.7908243238925934,
+        "pitch_deg": 48.000008899375366,
+        "blade_horizontal_radius_from_pelvis_m": [
+          0.876038322695603,
+          1.1595742727876732
+        ],
+        "blade_world_z_m": [
+          -0.0753655880689621,
+          0.16349752247333527
+        ],
+        "shaft_at_hip_height": {
+          "station_m": 0.47423901196536417,
+          "point_world_m": [
+            -0.09500020742416382,
+            -0.6976448893547058,
+            0.5536599159240723
+          ],
+          "within_wood_0_to_1p05": true,
+          "horizontal_distance_m": 0.7467126339132921
+        }
+      },
+      "current_arms": {
+        "l": {
+          "shoulder_world_m": [
+            0.08369148522615433,
+            -0.303262323141098,
+            0.8780598044395447
+          ],
+          "elbow_world_m": [
+            -0.00496133416891098,
+            -0.45669323205947876,
+            0.7138903737068176
+          ],
+          "wrist_world_m": [
+            -0.035076748579740524,
+            -0.6394848823547363,
+            0.5609224438667297
+          ],
+          "shoulder_to_wrist_m": 0.4772081369394943,
+          "current_elbow_flexion_deg": 15.849052809086402,
+          "source_lengths_m": [
+            0.2415614760337914,
+            0.24024760832043296
+          ]
+        },
+        "r": {
+          "shoulder_world_m": [
+            -0.22656573355197906,
+            -0.049917638301849365,
+            1.0241987705230713
+          ],
+          "elbow_world_m": [
+            -0.32386699318885803,
+            -0.2269240766763687,
+            0.9207962155342102
+          ],
+          "wrist_world_m": [
+            -0.29790130257606506,
+            -0.45448124408721924,
+            0.8598595857620239
+          ],
+          "shoulder_to_wrist_m": 0.44245660557970706,
+          "current_elbow_flexion_deg": 34.999947015318355,
+          "source_lengths_m": [
+            0.2269163216825067,
+            0.23700168381687114
+          ]
+        }
+      },
+      "original_caps_from_p14": {
+        "l": {
+          "supination": [
+            30.0,
+            95.0
+          ],
+          "extension": [
+            0.0,
+            55.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        },
+        "r": {
+          "supination": [
+            -80.0,
+            95.0
+          ],
+          "extension": [
+            -55.0,
+            65.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        }
+      },
+      "proposals": [
+        {
+          "distance_m": 0.12,
+          "delta_xy_world_m": [
+            -0.040293801575899124,
+            0.11303278058767319,
+            -0.0
+          ],
+          "proposed_tip_world_m": [
+            0.32997506856918335,
+            -0.8826509714126587,
+            -0.06000012159347534
+          ],
+          "tip_horizontal_distance_from_pelvis_m": 0.982707101661946,
+          "shaft_at_hip_height": {
+            "station_m": 0.47423901196536417,
+            "point_world_m": [
+              -0.13529402017593384,
+              -0.5846121311187744,
+              0.5536599159240723
+            ],
+            "within_wood_0_to_1p05": true,
+            "horizontal_distance_m": 0.6420291581865974
+          },
+          "arms_fixed_current_shoulders": {
+            "l": {
+              "shoulder_to_wrist_m": 0.419154488422256,
+              "geometric_elbow_flexion_deg": 59.09232713703845,
+              "flexion_change_vs_R31_deg": 43.24327432795205,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.03290785849094391,
+                -0.3150295615196228,
+                0.6668298840522766
+              ],
+              "original_cap_anatomy": {
+                "supination": 94.42175021066258,
+                "extension": 23.888797447170607,
+                "deviation_radial": -3.304333303033919,
+                "elbow_flexion": 59.09232713703845
+              },
+              "clearance_status": "not_checked"
+            },
+            "r": {
+              "shoulder_to_wrist_m": 0.3527870191215916,
+              "geometric_elbow_flexion_deg": 81.01514663119214,
+              "flexion_change_vs_R31_deg": 46.01519961587378,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.41550201177597046,
+                -0.12709176540374756,
+                0.9250108599662781
+              ],
+              "original_cap_anatomy": {
+                "supination": -74.24351931696084,
+                "extension": 2.5326815229413424,
+                "deviation_radial": -34.999467389834756,
+                "elbow_flexion": 81.01514663119214
+              },
+              "clearance_status": "not_checked"
+            }
+          },
+          "native_pose_created": false,
+          "full_grasp_matrices_preserved_by_construction": true,
+          "tool_Z_rotation_unchanged": true
+        },
+        {
+          "distance_m": 0.15,
+          "delta_xy_world_m": [
+            -0.05036725476384163,
+            0.14129097759723663,
+            -0.0
+          ],
+          "proposed_tip_world_m": [
+            0.31990161538124084,
+            -0.8543927669525146,
+            -0.06000012159347534
+          ],
+          "tip_horizontal_distance_from_pelvis_m": 0.9527070935023888,
+          "shaft_at_hip_height": {
+            "station_m": 0.47423901196536417,
+            "point_world_m": [
+              -0.14536747336387634,
+              -0.5563539266586304,
+              0.5536599159240723
+            ],
+            "within_wood_0_to_1p05": true,
+            "horizontal_distance_m": 0.6167307322372013
+          },
+          "arms_fixed_current_shoulders": {
+            "l": {
+              "shoulder_to_wrist_m": 0.40887802402680723,
+              "geometric_elbow_flexion_deg": 63.87415072007704,
+              "flexion_change_vs_R31_deg": 48.02509791099064,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.03693706542253494,
+                -0.28930771350860596,
+                0.669239342212677
+              ],
+              "original_cap_anatomy": {
+                "supination": 94.44757465055143,
+                "extension": 22.462473500003096,
+                "deviation_radial": -2.4081316234611507,
+                "elbow_flexion": 63.87415072007704
+              },
+              "clearance_status": "not_checked"
+            },
+            "r": {
+              "shoulder_to_wrist_m": 0.3333637888289647,
+              "geometric_elbow_flexion_deg": 88.1509209066249,
+              "flexion_change_vs_R31_deg": 53.15097389130655,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.424967497587204,
+                -0.09876390546560287,
+                0.9254982471466064
+              ],
+              "original_cap_anatomy": {
+                "supination": -76.09520056042705,
+                "extension": 2.6875136471162007,
+                "deviation_radial": -34.99993701001254,
+                "elbow_flexion": 88.1509209066249
+              },
+              "clearance_status": "not_checked"
+            }
+          },
+          "native_pose_created": false,
+          "full_grasp_matrices_preserved_by_construction": true,
+          "tool_Z_rotation_unchanged": true
+        },
+        {
+          "distance_m": 0.18,
+          "delta_xy_world_m": [
+            -0.060440707951784134,
+            0.16954918205738068,
+            -0.0
+          ],
+          "proposed_tip_world_m": [
+            0.30982816219329834,
+            -0.8261345624923706,
+            -0.06000012159347534
+          ],
+          "tip_horizontal_distance_from_pelvis_m": 0.9227070851739942,
+          "shaft_at_hip_height": {
+            "station_m": 0.47423901196536417,
+            "point_world_m": [
+              -0.15544092655181885,
+              -0.5280957221984863,
+              0.5536599159240723
+            ],
+            "within_wood_0_to_1p05": true,
+            "horizontal_distance_m": 0.591871758875588
+          },
+          "arms_fixed_current_shoulders": {
+            "l": {
+              "shoulder_to_wrist_m": 0.4005895213650806,
+              "geometric_elbow_flexion_deg": 67.50888516850476,
+              "flexion_change_vs_R31_deg": 51.65983235941836,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.03924191743135452,
+                -0.26535123586654663,
+                0.6736042499542236
+              ],
+              "original_cap_anatomy": {
+                "supination": 94.46785035852164,
+                "extension": 20.277007661599303,
+                "deviation_radial": -1.488800858642093,
+                "elbow_flexion": 67.50888516850476
+              },
+              "clearance_status": "not_checked"
+            },
+            "r": {
+              "shoulder_to_wrist_m": 0.315601222516493,
+              "geometric_elbow_flexion_deg": 94.29574733967131,
+              "flexion_change_vs_R31_deg": 59.29580032435295,
+              "length_reachable": true,
+              "original_bound_circle_feasible": true,
+              "circle_elbow_world_m": [
+                -0.43129682540893555,
+                -0.07012316584587097,
+                0.9284494519233704
+              ],
+              "original_cap_anatomy": {
+                "supination": -77.7182716375004,
+                "extension": 3.6340043323084106,
+                "deviation_radial": -34.99864133909062,
+                "elbow_flexion": 94.29574733967131
+              },
+              "clearance_status": "not_checked"
+            }
+          },
+          "native_pose_created": false,
+          "full_grasp_matrices_preserved_by_construction": true,
+          "tool_Z_rotation_unchanged": true
+        }
+      ]
+    }
+  },
+  "preferred_first_trial_distance_m": 0.15,
+  "constraints": {
+    "delta_z_m": 0,
+    "delta_rotation_deg": 0,
+    "left_source_axial_offset_m": 0.255,
+    "right_full_source_contact": true,
+    "near_lockout_task_cap_retained": false
+  },
+  "limitations": [
+    "No final R32 scene or animation is inspected or saved.",
+    "Predicted elbow flexion follows original fixed limb lengths at unchanged current shoulders; native shoulder refitting may change it.",
+    "Original reach/wrist/elbow-circle caps are tested without apply; actual mesh clearance, sleeve joins and pixels require the native fitter and later final independent inspection.",
+    "No old near-lockout requirement is imposed: bringing the wrists closer legitimately increases elbow flexion."
+  ],
+  "scene_saved": false,
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_pose_r32/out/workspace_measure.json",
+    "raw_sha256": "9b176641b6a4278967bcd5447c2c4266ef8f3b85a968d3660adf289cbfda0b37",
+    "normalization": "Repository prefix and separator only; values and verdict unchanged."
+  }
+}

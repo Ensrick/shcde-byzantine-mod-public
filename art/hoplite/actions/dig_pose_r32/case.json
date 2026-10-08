@@ -1,0 +1,28 @@
+{
+  "schema": "hoplite_closer_hip_static_pair_r32/1",
+  "status": "PROPOSED_CLOSER_FINISH_AUTHOR_PENDING",
+  "current_review_scope": "ONE safe closer buried finish only. Closer starting-pose trials failed scoped left-arm/armor clearance; no start candidate was saved. Retain R31 start as reference, and leave the closer start and connected motion unresolved.",
+  "author_request": "Bring the shovel in closer to his hips in the spot closer to him",
+  "scope": "Move the R31 rigid shovel toward the hips horizontally in both static poses. Preserve the two complete grips, midpoint LH station, buried finish height and shaft diagonal. The start may sit up to12cm lower to accommodate its closer position, continuing the author's lower-shovel direction. A small rigid axial roll can accommodate the closer start without changing either hand's grip; refit arms within original source bounds and review the working spot before motion.",
+  "source_pair": "art/hoplite/actions/dig_pose_r31/selected_poses.json",
+  "protected_reference": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "protected_reference_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "preserved": "Original anatomy caps, complete RH contact and station, source LH palm/radial/fingers at axial offset .255m, source mesh/rest/lengths/scales, R31 pelvis/spine/leg support, feet and back-shield mount. No extra lean or new hand slide.",
+  "shoulder_accommodation": "Simple inward translation at fixed R31 shoulders failed both proxy and actual arm/armor clearance. Modest clavicle adjustment is allowed to accommodate arms without changing hand grips or the lower-body stance; actual anatomy and geometry must still pass.",
+  "rigid_axial_roll_allowance_deg": 10,
+  "allowed_start_lowering_m": 0.12,
+  "style_targets": {
+    "max_lh_travel_from_revised_start_m": 0.06,
+    "preferred_lh_travel_m": 0,
+    "start_tip_z_max_m": 0.2,
+    "finish_tip_z_max_m": -0.06,
+    "additional_lean_max_deg": 0,
+    "max_pitch_deg": 48,
+    "minimum_horizontal_distance_reduction_m": 0.12,
+    "preferred_inward_translation_m": 0.15
+  },
+  "style_scope": "Local static review targets, not physical anatomy bounds. Bringing the same-height tool closer can require more elbow flex; no claim of near-lockout or forceful motion.",
+  "author_approved": false,
+  "installed": false,
+  "installed_state": "B4 unchanged"
+}

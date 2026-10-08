@@ -1,0 +1,63 @@
+{
+  "schema": "hoplite_closer_finish_review_r32/1",
+  "scope": "ONE static closer finish. R31 starting hold retained; no closer-start, connecting motion, complete action or author approval.",
+  "native_finish": {
+    "path": "art/hoplite/actions/dig_pose_r32/out/closer_finish.blend",
+    "sha256": "19b897bec7e91d3925f840e32514d03407e00fba81ac35ffd6fafde5ed0e4bcd"
+  },
+  "native_images": [
+    {
+      "path": "art/hoplite/review/dig_pose_r32/finish/right/f00001.png",
+      "sha256": "d16128737241772686bf673b9c9ff32d0bd8763d14c66d33f82d26382828e891"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r32/finish/front34/f00001.png",
+      "sha256": "2edcda11850a4409e4f08c8186e18de2f05702f1e75bff7c4c91a91794aaa08f"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r32/finish/left/f00001.png",
+      "sha256": "0ba60c32a55dd9f7b17db92623b51f81096fa9e8284db97beef2c70290ed6d2e"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r32/finish/game/f00001.png",
+      "sha256": "8dd9d038cec16a7e4394292af5a7d899048473eeed02234b4d027371b6d6d6ff"
+    }
+  ],
+  "old_images": [
+    {
+      "path": "art/hoplite/review/dig_pose_r31/finish/right/f00001.png",
+      "sha256": "052e58601de164b5b43284f53a88d8ddfe70568277b940f55b00647835eea607"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/finish/front34/f00001.png",
+      "sha256": "9fea92a9b12d3b172d3b981db47e48e50ac166f729d6a92b8fe7af6ddba23e4c"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/finish/left/f00001.png",
+      "sha256": "8367a03d2de90baee9a56e181e19804cadd6ec177cdf9d28db474dbac66fd9b8"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/finish/game/f00001.png",
+      "sha256": "7abfe8dba531bb2df83b079557a3ee68ab095810932f473b749e6a244ba4ce66"
+    }
+  ],
+  "boards": [
+    {
+      "path": "art/hoplite/review/dig_pose_r32/closer_finish_before_after_side_oblique.png",
+      "sha256": "510e02cfb8c95df9b2483ddca59693afb1d6c21bd80138e01c4a2a3173ede85a"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r32/closer_finish_before_after_left_game.png",
+      "sha256": "fdf351e8319672a1abef013a8f5613ab962b9a2ec7b6bb2dfc29bc617f81d575"
+    }
+  ],
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_pose_r32/out/finish_review_final_cpu/render_manifest.json",
+    "sha256": "4eb654d7afc7fa609fbc766c99e6e0952a69abfbb06d4a5a1936e26e15046034"
+  },
+  "inward_horizontal_translation_m": 0.15,
+  "right_shield_hidden_diagnostic": true,
+  "preview_only_soil": true,
+  "author_approved": false,
+  "installed": false
+}
