@@ -1,0 +1,20 @@
+{
+  "candidate_sha256": "495ba55518b27c70ba01a67e6a66cb220a1d433e654b875820772a4caf2079bb",
+  "dependencies": {
+    "art/varangian/composite_review/render.py": "4522a44052e0b57282f46d1844276b7e64ffd7e75609515693fba226b350e070",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art/varangian/review_tools/sword_celebrate_r1/render.py": "f7b5c1d46b7e51f4a1e90664d7edb6ecd794cf9ccf04aa26223bb8ad220a4049"
+  },
+  "native_frame_range": [
+    25,
+    125
+  ],
+  "native_fps": 30,
+  "rendered_views": [
+    "quarter",
+    "side",
+    "game"
+  ],
+  "source_files_unchanged": true
+}

@@ -1,0 +1,2546 @@
+{
+  "candidate_sha256": "9eed000c414771152c54e2860e7b9cef9ea34b701ba200805c2c3e84a433750a",
+  "sample_count": 361,
+  "actual_boot_mesh": "Varangian_Armour_BG",
+  "actual_boot_vertex_count": 5455,
+  "nonempty_sole_samples": {
+    "l": 11,
+    "r": 11
+  },
+  "loop_basis_error": 3.5762786865234375e-07,
+  "rows": [
+    {
+      "frame": 25.0,
+      "elbow_flex_deg": 91.25169614158554,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 0.0,
+      "sole_vertical_change_m": {
+        "l": 0.0,
+        "r": 0.0
+      }
+    },
+    {
+      "frame": 25.25,
+      "elbow_flex_deg": 91.27925595488654,
+      "largest_quarter_frame_bone_rotation_deg": 0.5581290681101506,
+      "limb_length_error_m": 7.653677690233618e-08
+    },
+    {
+      "frame": 25.5,
+      "elbow_flex_deg": 91.3067338059175,
+      "largest_quarter_frame_bone_rotation_deg": 0.5581290681101506,
+      "limb_length_error_m": 1.1313913705901513e-07
+    },
+    {
+      "frame": 25.75,
+      "elbow_flex_deg": 91.33415018524593,
+      "largest_quarter_frame_bone_rotation_deg": 0.5581290681101506,
+      "limb_length_error_m": 1.4972641360078143e-07
+    },
+    {
+      "frame": 26.0,
+      "elbow_flex_deg": 91.3614914324935,
+      "largest_quarter_frame_bone_rotation_deg": 0.5567249839880369,
+      "limb_length_error_m": 9.357515177998987e-08,
+      "sole_vertical_change_m": {
+        "l": 1.773238182067871e-06,
+        "r": 4.908069968223572e-07
+      }
+    },
+    {
+      "frame": 26.25,
+      "elbow_flex_deg": 91.38876437784936,
+      "largest_quarter_frame_bone_rotation_deg": 0.5567249839880369,
+      "limb_length_error_m": 1.7618182690526396e-07
+    },
+    {
+      "frame": 26.5,
+      "elbow_flex_deg": 91.41595536093517,
+      "largest_quarter_frame_bone_rotation_deg": 0.5553173246887797,
+      "limb_length_error_m": 1.3058845393931762e-07
+    },
+    {
+      "frame": 26.75,
+      "elbow_flex_deg": 91.44308487231847,
+      "largest_quarter_frame_bone_rotation_deg": 0.5539060902123787,
+      "limb_length_error_m": 9.225283492675374e-08
+    },
+    {
+      "frame": 27.0,
+      "elbow_flex_deg": 91.47011876105337,
+      "largest_quarter_frame_bone_rotation_deg": 0.5539060902123787,
+      "limb_length_error_m": 1.604211553041246e-07,
+      "sole_vertical_change_m": {
+        "l": 3.7066638469696045e-06,
+        "r": 1.159030944108963e-06
+      }
+    },
+    {
+      "frame": 27.25,
+      "elbow_flex_deg": 91.49707751770741,
+      "largest_quarter_frame_bone_rotation_deg": 0.5524912271979812,
+      "limb_length_error_m": 2.859436299407214e-07
+    },
+    {
+      "frame": 27.5,
+      "elbow_flex_deg": 91.52394065171308,
+      "largest_quarter_frame_bone_rotation_deg": 0.5510727890064399,
+      "limb_length_error_m": 1.5673175646213622e-07
+    },
+    {
+      "frame": 27.75,
+      "elbow_flex_deg": 91.55073548382703,
+      "largest_quarter_frame_bone_rotation_deg": 0.5510727890064399,
+      "limb_length_error_m": 1.2403415972084275e-07
+    },
+    {
+      "frame": 28.0,
+      "elbow_flex_deg": 91.57742103291427,
+      "largest_quarter_frame_bone_rotation_deg": 0.5496506689160492,
+      "limb_length_error_m": 1.2048139153009174e-07,
+      "sole_vertical_change_m": {
+        "l": 5.732756108045578e-06,
+        "r": 1.5879049897193909e-06
+      }
+    },
+    {
+      "frame": 28.25,
+      "elbow_flex_deg": 91.60402461973148,
+      "largest_quarter_frame_bone_rotation_deg": 0.5467952763170136,
+      "limb_length_error_m": 1.3877557594743628e-07
+    },
+    {
+      "frame": 28.5,
+      "elbow_flex_deg": 91.63052575371113,
+      "largest_quarter_frame_bone_rotation_deg": 0.5453620038083687,
+      "limb_length_error_m": 9.59159960345346e-08
+    },
+    {
+      "frame": 28.75,
+      "elbow_flex_deg": 91.65697907636658,
+      "largest_quarter_frame_bone_rotation_deg": 0.5439249426791686,
+      "limb_length_error_m": 1.3678014687545925e-07
+    },
+    {
+      "frame": 29.0,
+      "elbow_flex_deg": 91.68330945561698,
+      "largest_quarter_frame_bone_rotation_deg": 0.5439249426791686,
+      "limb_length_error_m": 1.2690537180837236e-07,
+      "sole_vertical_change_m": {
+        "l": 7.533468306064606e-06,
+        "r": 2.1723099052906036e-06
+      }
+    },
+    {
+      "frame": 29.25,
+      "elbow_flex_deg": 91.70953055184066,
+      "largest_quarter_frame_bone_rotation_deg": 0.5424840929294132,
+      "limb_length_error_m": 9.886724217089693e-08
+    },
+    {
+      "frame": 29.5,
+      "elbow_flex_deg": 91.73564919522678,
+      "largest_quarter_frame_bone_rotation_deg": 0.5424840929294132,
+      "limb_length_error_m": 2.026372384889008e-07
+    },
+    {
+      "frame": 29.75,
+      "elbow_flex_deg": 91.76167221596454,
+      "largest_quarter_frame_bone_rotation_deg": 0.5395908141248253,
+      "limb_length_error_m": 1.4461229903839357e-07
+    },
+    {
+      "frame": 30.0,
+      "elbow_flex_deg": 91.78762010462141,
+      "largest_quarter_frame_bone_rotation_deg": 0.5381383317091398,
+      "limb_length_error_m": 1.4461214423167057e-07,
+      "sole_vertical_change_m": {
+        "l": 9.531620889902115e-06,
+        "r": 2.791639417409897e-06
+      }
+    },
+    {
+      "frame": 30.25,
+      "elbow_flex_deg": 91.81341772911655,
+      "largest_quarter_frame_bone_rotation_deg": 0.5366819539511932,
+      "limb_length_error_m": 1.5934652432270102e-07
+    },
+    {
+      "frame": 30.5,
+      "elbow_flex_deg": 91.83912656115248,
+      "largest_quarter_frame_bone_rotation_deg": 0.5366819539511932,
+      "limb_length_error_m": 1.9813418983272157e-07
+    },
+    {
+      "frame": 30.75,
+      "elbow_flex_deg": 91.86472611016168,
+      "largest_quarter_frame_bone_rotation_deg": 0.5366819539511932,
+      "limb_length_error_m": 1.6492420440439304e-07
+    },
+    {
+      "frame": 31.0,
+      "elbow_flex_deg": 91.89020271576584,
+      "largest_quarter_frame_bone_rotation_deg": 0.5352215741292798,
+      "limb_length_error_m": 1.8012199465289314e-07,
+      "sole_vertical_change_m": {
+        "l": 1.1356081813573837e-05,
+        "r": 3.2526440918445587e-06
+      }
+    },
+    {
+      "frame": 31.25,
+      "elbow_flex_deg": 91.9357190963948,
+      "largest_quarter_frame_bone_rotation_deg": 0.9683277647420494,
+      "limb_length_error_m": 1.8462504353111697e-07
+    },
+    {
+      "frame": 31.5,
+      "elbow_flex_deg": 91.98090762794361,
+      "largest_quarter_frame_bone_rotation_deg": 0.9667098636824026,
+      "limb_length_error_m": 1.9328473103985555e-07
+    },
+    {
+      "frame": 31.75,
+      "elbow_flex_deg": 92.02579563116893,
+      "largest_quarter_frame_bone_rotation_deg": 0.9634658439917639,
+      "limb_length_error_m": 2.2427435009131358e-07
+    },
+    {
+      "frame": 32.0,
+      "elbow_flex_deg": 92.07034212493575,
+      "largest_quarter_frame_bone_rotation_deg": 0.961839725360772,
+      "limb_length_error_m": 2.257501791058658e-07,
+      "sole_vertical_change_m": {
+        "l": 1.5527475625276566e-05,
+        "r": 4.609581083059311e-06
+      }
+    },
+    {
+      "frame": 32.25,
+      "elbow_flex_deg": 92.11453344886573,
+      "largest_quarter_frame_bone_rotation_deg": 0.9602108319654298,
+      "limb_length_error_m": 2.5526294206157374e-07
+    },
+    {
+      "frame": 32.5,
+      "elbow_flex_deg": 92.15838326333721,
+      "largest_quarter_frame_bone_rotation_deg": 0.9569447208816942,
+      "limb_length_error_m": 2.7297181981467133e-07
+    },
+    {
+      "frame": 32.75,
+      "elbow_flex_deg": 92.20187107778268,
+      "largest_quarter_frame_bone_rotation_deg": 0.955307503193301,
+      "limb_length_error_m": 2.877274986462508e-07
+    },
+    {
+      "frame": 33.0,
+      "elbow_flex_deg": 92.24498323182381,
+      "largest_quarter_frame_bone_rotation_deg": 0.9520246368017579,
+      "limb_length_error_m": 3.0395994798926296e-07,
+      "sole_vertical_change_m": {
+        "l": 1.9710976630449295e-05,
+        "r": 6.20819628238678e-06
+      }
+    },
+    {
+      "frame": 33.25,
+      "elbow_flex_deg": 92.28768557451473,
+      "largest_quarter_frame_bone_rotation_deg": 0.9495550965299752,
+      "limb_length_error_m": 3.201911218247977e-07
+    },
+    {
+      "frame": 33.5,
+      "elbow_flex_deg": 92.32999859642295,
+      "largest_quarter_frame_bone_rotation_deg": 0.9462522731794509,
+      "limb_length_error_m": 3.3642493413310604e-07
+    },
+    {
+      "frame": 33.75,
+      "elbow_flex_deg": 92.3719222975485,
+      "largest_quarter_frame_bone_rotation_deg": 0.9445964859142517,
+      "limb_length_error_m": 3.6741381560789765e-07
+    },
+    {
+      "frame": 34.0,
+      "elbow_flex_deg": 92.41339520618881,
+      "largest_quarter_frame_bone_rotation_deg": 0.941276266925685,
+      "limb_length_error_m": 3.393739501922344e-07,
+      "sole_vertical_change_m": {
+        "l": 2.3502390831708908e-05,
+        "r": 7.563270628452301e-06
+      }
+    },
+    {
+      "frame": 34.25,
+      "elbow_flex_deg": 92.45445830347893,
+      "largest_quarter_frame_bone_rotation_deg": 0.9379443085494824,
+      "limb_length_error_m": 3.836455272632211e-07
+    },
+    {
+      "frame": 34.5,
+      "elbow_flex_deg": 92.49507743847299,
+      "largest_quarter_frame_bone_rotation_deg": 0.935437522402382,
+      "limb_length_error_m": 3.8509743917336525e-07
+    },
+    {
+      "frame": 34.75,
+      "elbow_flex_deg": 92.535252611171,
+      "largest_quarter_frame_bone_rotation_deg": 0.9312445333039346,
+      "limb_length_error_m": 4.190382125179859e-07
+    },
+    {
+      "frame": 35.0,
+      "elbow_flex_deg": 92.57494967062712,
+      "largest_quarter_frame_bone_rotation_deg": 0.9287197111885571,
+      "limb_length_error_m": 4.19037947896328e-07,
+      "sole_vertical_change_m": {
+        "l": 2.782745286822319e-05,
+        "r": 8.863862603902817e-06
+      }
+    },
+    {
+      "frame": 35.25,
+      "elbow_flex_deg": 92.61418910740885,
+      "largest_quarter_frame_bone_rotation_deg": 0.924496306403962,
+      "limb_length_error_m": 4.6478268954375235e-07
+    },
+    {
+      "frame": 35.5,
+      "elbow_flex_deg": 92.65295726113784,
+      "largest_quarter_frame_bone_rotation_deg": 0.9211036233771698,
+      "limb_length_error_m": 4.5150128187565475e-07
+    },
+    {
+      "frame": 35.75,
+      "elbow_flex_deg": 92.6912336412466,
+      "largest_quarter_frame_bone_rotation_deg": 0.9185508401748774,
+      "limb_length_error_m": 4.824910572048813e-07
+    },
+    {
+      "frame": 36.0,
+      "elbow_flex_deg": 92.72899775716759,
+      "largest_quarter_frame_bone_rotation_deg": 0.9142804778397385,
+      "limb_length_error_m": 4.854410713683865e-07,
+      "sole_vertical_change_m": {
+        "l": 3.200210630893707e-05,
+        "r": 1.037493348121643e-05
+      }
+    },
+    {
+      "frame": 36.25,
+      "elbow_flex_deg": 92.76627009946836,
+      "largest_quarter_frame_bone_rotation_deg": 0.9108498018856881,
+      "limb_length_error_m": 5.149554218181196e-07
+    },
+    {
+      "frame": 36.5,
+      "elbow_flex_deg": 92.80303700777053,
+      "largest_quarter_frame_bone_rotation_deg": 0.9074061058835323,
+      "limb_length_error_m": 5.164307460558959e-07
+    },
+    {
+      "frame": 36.75,
+      "elbow_flex_deg": 92.83924384056077,
+      "largest_quarter_frame_bone_rotation_deg": 0.902215909166263,
+      "limb_length_error_m": 5.326618750384204e-07
+    },
+    {
+      "frame": 37.0,
+      "elbow_flex_deg": 92.87495889973076,
+      "largest_quarter_frame_bone_rotation_deg": 0.8978678534293153,
+      "limb_length_error_m": 5.488966224598268e-07,
+      "sole_vertical_change_m": {
+        "l": 3.6300159990787506e-05,
+        "r": 1.1656899005174637e-05
+      }
+    },
+    {
+      "frame": 37.25,
+      "elbow_flex_deg": 92.92404063910648,
+      "largest_quarter_frame_bone_rotation_deg": 1.2013653882081279,
+      "limb_length_error_m": 5.651259131905784e-07
+    },
+    {
+      "frame": 37.5,
+      "elbow_flex_deg": 92.97233007653847,
+      "largest_quarter_frame_bone_rotation_deg": 1.197449982266418,
+      "limb_length_error_m": 6.270839113392546e-07
+    },
+    {
+      "frame": 37.75,
+      "elbow_flex_deg": 93.01984770259425,
+      "largest_quarter_frame_bone_rotation_deg": 1.19220941290402,
+      "limb_length_error_m": 6.433139967954027e-07
+    },
+    {
+      "frame": 38.0,
+      "elbow_flex_deg": 93.06653204557128,
+      "largest_quarter_frame_bone_rotation_deg": 1.1882639114412796,
+      "limb_length_error_m": 6.757789116629276e-07,
+      "sole_vertical_change_m": {
+        "l": 4.2833853513002396e-05,
+        "r": 1.4571938663721085e-05
+      }
+    },
+    {
+      "frame": 38.25,
+      "elbow_flex_deg": 93.11239676584792,
+      "largest_quarter_frame_bone_rotation_deg": 1.182982574387273,
+      "limb_length_error_m": 7.067676166122583e-07
+    },
+    {
+      "frame": 38.5,
+      "elbow_flex_deg": 93.15737356153245,
+      "largest_quarter_frame_bone_rotation_deg": 1.178342101176484,
+      "limb_length_error_m": 7.082434338584465e-07
+    },
+    {
+      "frame": 38.75,
+      "elbow_flex_deg": 93.20152390432742,
+      "largest_quarter_frame_bone_rotation_deg": 1.1716809591884292,
+      "limb_length_error_m": 7.554651666463741e-07
+    },
+    {
+      "frame": 39.0,
+      "elbow_flex_deg": 93.24471802063857,
+      "largest_quarter_frame_bone_rotation_deg": 1.165653317245893,
+      "limb_length_error_m": 7.864536798324329e-07,
+      "sole_vertical_change_m": {
+        "l": 4.956405609846115e-05,
+        "r": 1.7256010323762894e-05
+      }
+    },
+    {
+      "frame": 39.25,
+      "elbow_flex_deg": 93.28695591046593,
+      "largest_quarter_frame_bone_rotation_deg": 1.1609435816480518,
+      "limb_length_error_m": 8.026626705515127e-07
+    },
+    {
+      "frame": 39.5,
+      "elbow_flex_deg": 93.32827172475534,
+      "largest_quarter_frame_bone_rotation_deg": 1.1548599108099804,
+      "limb_length_error_m": 8.336527533847615e-07
+    },
+    {
+      "frame": 39.75,
+      "elbow_flex_deg": 93.36860399180426,
+      "largest_quarter_frame_bone_rotation_deg": 1.147380533503699,
+      "limb_length_error_m": 8.513610256083437e-07
+    },
+    {
+      "frame": 40.0,
+      "elbow_flex_deg": 93.40795954180187,
+      "largest_quarter_frame_bone_rotation_deg": 1.1405386049460504,
+      "limb_length_error_m": 8.971055574791276e-07,
+      "sole_vertical_change_m": {
+        "l": 5.6288670748472214e-05,
+        "r": 1.9996892660856247e-05
+      }
+    },
+    {
+      "frame": 40.25,
+      "elbow_flex_deg": 93.44627690304566,
+      "largest_quarter_frame_bone_rotation_deg": 1.1336552683665584,
+      "limb_length_error_m": 9.162898652742557e-07
+    },
+    {
+      "frame": 40.5,
+      "elbow_flex_deg": 93.48361071704895,
+      "largest_quarter_frame_bone_rotation_deg": 1.1260351251303513,
+      "limb_length_error_m": 9.310451945659937e-07
+    },
+    {
+      "frame": 40.75,
+      "elbow_flex_deg": 93.51984487059586,
+      "largest_quarter_frame_bone_rotation_deg": 1.1176629140335024,
+      "limb_length_error_m": 9.79743032925029e-07
+    },
+    {
+      "frame": 41.0,
+      "elbow_flex_deg": 93.55506132595644,
+      "largest_quarter_frame_bone_rotation_deg": 1.1106378510287327,
+      "limb_length_error_m": 1.0107314355883856e-06,
+      "sole_vertical_change_m": {
+        "l": 6.32675364613533e-05,
+        "r": 2.2934284061193466e-05
+      }
+    },
+    {
+      "frame": 41.25,
+      "elbow_flex_deg": 93.58916446048232,
+      "largest_quarter_frame_bone_rotation_deg": 1.1021487796640532,
+      "limb_length_error_m": 1.0284169373597774e-06
+    },
+    {
+      "frame": 41.5,
+      "elbow_flex_deg": 93.6221952553085,
+      "largest_quarter_frame_bone_rotation_deg": 1.0935937542852006,
+      "limb_length_error_m": 1.0579313137887292e-06
+    },
+    {
+      "frame": 41.75,
+      "elbow_flex_deg": 93.65414005005665,
+      "largest_quarter_frame_bone_rotation_deg": 1.0849711740665884,
+      "limb_length_error_m": 1.0933463139017885e-06
+    },
+    {
+      "frame": 42.0,
+      "elbow_flex_deg": 93.6849442032134,
+      "largest_quarter_frame_bone_rotation_deg": 1.0770066398858247,
+      "limb_length_error_m": 1.1066258952807662e-06,
+      "sole_vertical_change_m": {
+        "l": 7.011927664279938e-05,
+        "r": 2.5847461074590683e-05
+      }
+    },
+    {
+      "frame": 42.25,
+      "elbow_flex_deg": 93.71464186572462,
+      "largest_quarter_frame_bone_rotation_deg": 1.0667835681732825,
+      "limb_length_error_m": 1.142042604512783e-06
+    },
+    {
+      "frame": 42.5,
+      "elbow_flex_deg": 93.74320571683361,
+      "largest_quarter_frame_bone_rotation_deg": 1.05720282655249,
+      "limb_length_error_m": 1.158276224294541e-06
+    },
+    {
+      "frame": 42.75,
+      "elbow_flex_deg": 93.77063575654039,
+      "largest_quarter_frame_bone_rotation_deg": 1.0482811053925725,
+      "limb_length_error_m": 1.1892653707379353e-06
+    },
+    {
+      "frame": 43.0,
+      "elbow_flex_deg": 93.79691149427742,
+      "largest_quarter_frame_bone_rotation_deg": 1.0392827580479038,
+      "limb_length_error_m": 1.2231830091302687e-06,
+      "sole_vertical_change_m": {
+        "l": 7.744412869215012e-05,
+        "r": 2.893153578042984e-05
+      }
+    },
+    {
+      "frame": 43.25,
+      "elbow_flex_deg": 93.84778274321567,
+      "largest_quarter_frame_bone_rotation_deg": 0.9429378171629964,
+      "limb_length_error_m": 1.2541721770703562e-06
+    },
+    {
+      "frame": 43.5,
+      "elbow_flex_deg": 93.89838761477631,
+      "largest_quarter_frame_bone_rotation_deg": 0.9320846465718462,
+      "limb_length_error_m": 1.2718793288152286e-06
+    },
+    {
+      "frame": 43.75,
+      "elbow_flex_deg": 93.94860316555423,
+      "largest_quarter_frame_bone_rotation_deg": 0.9228015657161526,
+      "limb_length_error_m": 1.3191010456159447e-06
+    },
+    {
+      "frame": 44.0,
+      "elbow_flex_deg": 93.99844988611699,
+      "largest_quarter_frame_bone_rotation_deg": 0.9125667406883,
+      "limb_length_error_m": 1.3500891358486644e-06,
+      "sole_vertical_change_m": {
+        "l": 8.561182767152786e-05,
+        "r": 3.2611656934022903e-05
+      }
+    },
+    {
+      "frame": 44.25,
+      "elbow_flex_deg": 94.04783898400535,
+      "largest_quarter_frame_bone_rotation_deg": 0.9013479415331426,
+      "limb_length_error_m": 1.3692710922608153e-06
+    },
+    {
+      "frame": 44.5,
+      "elbow_flex_deg": 94.0968660818677,
+      "largest_quarter_frame_bone_rotation_deg": 0.8908667494474936,
+      "limb_length_error_m": 1.4164717026809992e-06
+    },
+    {
+      "frame": 44.75,
+      "elbow_flex_deg": 94.14535359478563,
+      "largest_quarter_frame_bone_rotation_deg": 0.8899877361178246,
+      "limb_length_error_m": 1.4474614570408884e-06
+    },
+    {
+      "frame": 45.0,
+      "elbow_flex_deg": 94.1933971454075,
+      "largest_quarter_frame_bone_rotation_deg": 0.8899877361178246,
+      "limb_length_error_m": 1.4799268232418283e-06,
+      "sole_vertical_change_m": {
+        "l": 9.427033364772797e-05,
+        "r": 3.675464540719986e-05
+      }
+    },
+    {
+      "frame": 45.25,
+      "elbow_flex_deg": 94.24087379032825,
+      "largest_quarter_frame_bone_rotation_deg": 0.8899877361178246,
+      "limb_length_error_m": 1.4828765493024587e-06
+    },
+    {
+      "frame": 45.5,
+      "elbow_flex_deg": 94.28783134087209,
+      "largest_quarter_frame_bone_rotation_deg": 0.8891078690145094,
+      "limb_length_error_m": 1.5596116623023404e-06
+    },
+    {
+      "frame": 45.75,
+      "elbow_flex_deg": 94.33420149514731,
+      "largest_quarter_frame_bone_rotation_deg": 0.888227148137548,
+      "limb_length_error_m": 1.5758457417996974e-06
+    },
+    {
+      "frame": 46.0,
+      "elbow_flex_deg": 94.37997059277556,
+      "largest_quarter_frame_bone_rotation_deg": 0.8873455201260875,
+      "limb_length_error_m": 1.6083108597131357e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00010308949276804924,
+        "r": 4.100799560546875e-05
+      }
+    },
+    {
+      "frame": 46.25,
+      "elbow_flex_deg": 94.42509082243267,
+      "largest_quarter_frame_bone_rotation_deg": 0.8864630383409807,
+      "limb_length_error_m": 1.625995137255476e-06
+    },
+    {
+      "frame": 46.5,
+      "elbow_flex_deg": 94.46963048601032,
+      "largest_quarter_frame_bone_rotation_deg": 0.8864630383409807,
+      "limb_length_error_m": 1.6879735398045437e-06
+    },
+    {
+      "frame": 46.75,
+      "elbow_flex_deg": 94.51342565896844,
+      "largest_quarter_frame_bone_rotation_deg": 0.8846953533672697,
+      "limb_length_error_m": 1.7219154329062292e-06
+    },
+    {
+      "frame": 47.0,
+      "elbow_flex_deg": 94.55654464319873,
+      "largest_quarter_frame_bone_rotation_deg": 0.8829241999381207,
+      "limb_length_error_m": 1.754378481405583e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00011185649782419205,
+        "r": 4.527019336819649e-05
+      }
+    },
+    {
+      "frame": 47.25,
+      "elbow_flex_deg": 94.59897377832286,
+      "largest_quarter_frame_bone_rotation_deg": 0.8811494713318281,
+      "limb_length_error_m": 1.8030774291688534e-06
+    },
+    {
+      "frame": 47.5,
+      "elbow_flex_deg": 94.64063110207076,
+      "largest_quarter_frame_bone_rotation_deg": 0.8793711675483918,
+      "limb_length_error_m": 1.8207621676202823e-06
+    },
+    {
+      "frame": 47.75,
+      "elbow_flex_deg": 94.68154393519913,
+      "largest_quarter_frame_bone_rotation_deg": 0.877589235226959,
+      "limb_length_error_m": 1.8399459075918445e-06
+    },
+    {
+      "frame": 48.0,
+      "elbow_flex_deg": 94.72166446638379,
+      "largest_quarter_frame_bone_rotation_deg": 0.8758036743675295,
+      "limb_length_error_m": 1.8709354977636261e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00012113898992538452,
+        "r": 4.948815330862999e-05
+      }
+    },
+    {
+      "frame": 48.25,
+      "elbow_flex_deg": 94.7609995258139,
+      "largest_quarter_frame_bone_rotation_deg": 0.8731185562500683,
+      "limb_length_error_m": 1.919633515409802e-06
+    },
+    {
+      "frame": 48.5,
+      "elbow_flex_deg": 94.79952179273276,
+      "largest_quarter_frame_bone_rotation_deg": 0.8713238173239416,
+      "limb_length_error_m": 1.9373421614038433e-06
+    },
+    {
+      "frame": 48.75,
+      "elbow_flex_deg": 94.83721760676207,
+      "largest_quarter_frame_bone_rotation_deg": 0.8686248253847287,
+      "limb_length_error_m": 1.955025728708759e-06
+    },
+    {
+      "frame": 49.0,
+      "elbow_flex_deg": 94.87404598676677,
+      "largest_quarter_frame_bone_rotation_deg": 0.8659174024307592,
+      "limb_length_error_m": 2.0022486900417302e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00013041915372014046,
+        "r": 5.40134496986866e-05
+      }
+    },
+    {
+      "frame": 49.25,
+      "elbow_flex_deg": 94.92801814158821,
+      "largest_quarter_frame_bone_rotation_deg": 0.9202534782689147,
+      "limb_length_error_m": 2.0494708988377797e-06
+    },
+    {
+      "frame": 49.5,
+      "elbow_flex_deg": 94.98127995673597,
+      "largest_quarter_frame_bone_rotation_deg": 0.9176984539108011,
+      "limb_length_error_m": 2.067178521483748e-06
+    },
+    {
+      "frame": 49.75,
+      "elbow_flex_deg": 95.03385192277756,
+      "largest_quarter_frame_bone_rotation_deg": 0.9168451071513726,
+      "limb_length_error_m": 2.1158761386169678e-06
+    },
+    {
+      "frame": 50.0,
+      "elbow_flex_deg": 95.08573403971297,
+      "largest_quarter_frame_bone_rotation_deg": 0.9159910133400037,
+      "limb_length_error_m": 2.1320868340557464e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0001401565968990326,
+        "r": 5.952967330813408e-05
+      }
+    },
+    {
+      "frame": 50.25,
+      "elbow_flex_deg": 95.13683751508302,
+      "largest_quarter_frame_bone_rotation_deg": 0.9134240361508424,
+      "limb_length_error_m": 2.164550218328176e-06
+    },
+    {
+      "frame": 50.5,
+      "elbow_flex_deg": 95.18719649983352,
+      "largest_quarter_frame_bone_rotation_deg": 0.9125667406883,
+      "limb_length_error_m": 2.197017723970518e-06
+    },
+    {
+      "frame": 50.75,
+      "elbow_flex_deg": 95.23673586188362,
+      "largest_quarter_frame_bone_rotation_deg": 0.9099900518239127,
+      "limb_length_error_m": 2.229482938043148e-06
+    },
+    {
+      "frame": 51.0,
+      "elbow_flex_deg": 95.28548292199001,
+      "largest_quarter_frame_bone_rotation_deg": 0.9082682038228348,
+      "limb_length_error_m": 2.278179821096904e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00015002861618995667,
+        "r": 6.50240108370781e-05
+      }
+    },
+    {
+      "frame": 51.25,
+      "elbow_flex_deg": 95.33340352920682,
+      "largest_quarter_frame_bone_rotation_deg": 0.9065431541705835,
+      "limb_length_error_m": 2.2958651959975596e-06
+    },
+    {
+      "frame": 51.5,
+      "elbow_flex_deg": 95.38042938164236,
+      "largest_quarter_frame_bone_rotation_deg": 0.9030830230257373,
+      "limb_length_error_m": 2.3283305680271704e-06
+    },
+    {
+      "frame": 51.75,
+      "elbow_flex_deg": 95.42656730948579,
+      "largest_quarter_frame_bone_rotation_deg": 0.9004792268480816,
+      "limb_length_error_m": 2.360796456019054e-06
+    },
+    {
+      "frame": 52.0,
+      "elbow_flex_deg": 95.47178999198044,
+      "largest_quarter_frame_bone_rotation_deg": 0.8996095516676685,
+      "limb_length_error_m": 2.393261347405362e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0001603798009455204,
+        "r": 7.101939991116524e-05
+      }
+    },
+    {
+      "frame": 52.25,
+      "elbow_flex_deg": 95.51613158007217,
+      "largest_quarter_frame_bone_rotation_deg": 0.8969956169279635,
+      "limb_length_error_m": 2.4419357782107243e-06
+    },
+    {
+      "frame": 52.5,
+      "elbow_flex_deg": 95.55950328130174,
+      "largest_quarter_frame_bone_rotation_deg": 0.893498560072917,
+      "limb_length_error_m": 2.461119379293386e-06
+    },
+    {
+      "frame": 52.75,
+      "elbow_flex_deg": 95.60191875604752,
+      "largest_quarter_frame_bone_rotation_deg": 0.8908667494474936,
+      "limb_length_error_m": 2.496536600671284e-06
+    },
+    {
+      "frame": 53.0,
+      "elbow_flex_deg": 95.64334385336365,
+      "largest_quarter_frame_bone_rotation_deg": 0.888227148137548,
+      "limb_length_error_m": 2.5275270088970236e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00017077522352337837,
+        "r": 7.69137404859066e-05
+      }
+    },
+    {
+      "frame": 53.25,
+      "elbow_flex_deg": 95.68377857325012,
+      "largest_quarter_frame_bone_rotation_deg": 0.8864630383409807,
+      "limb_length_error_m": 2.561468457937255e-06
+    },
+    {
+      "frame": 53.5,
+      "elbow_flex_deg": 95.7231682741936,
+      "largest_quarter_frame_bone_rotation_deg": 0.8838102569003712,
+      "limb_length_error_m": 2.5939084935117096e-06
+    },
+    {
+      "frame": 53.75,
+      "elbow_flex_deg": 95.7615675977074,
+      "largest_quarter_frame_bone_rotation_deg": 0.8802607463269331,
+      "limb_length_error_m": 2.6411330650566445e-06
+    },
+    {
+      "frame": 54.0,
+      "elbow_flex_deg": 95.79890141171069,
+      "largest_quarter_frame_bone_rotation_deg": 0.877589235226959,
+      "limb_length_error_m": 2.6603173236827704e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00018180441111326218,
+        "r": 8.313730359077454e-05
+      }
+    },
+    {
+      "frame": 54.25,
+      "elbow_flex_deg": 95.83517654639263,
+      "largest_quarter_frame_bone_rotation_deg": 0.8740144849701035,
+      "limb_length_error_m": 2.707539021623573e-06
+    },
+    {
+      "frame": 54.5,
+      "elbow_flex_deg": 95.87038617156405,
+      "largest_quarter_frame_bone_rotation_deg": 0.870425113839556,
+      "limb_length_error_m": 2.7252478917161316e-06
+    },
+    {
+      "frame": 54.75,
+      "elbow_flex_deg": 95.90453028722494,
+      "largest_quarter_frame_bone_rotation_deg": 0.8686248253847287,
+      "limb_length_error_m": 2.7444076593219346e-06
+    },
+    {
+      "frame": 55.0,
+      "elbow_flex_deg": 95.93757474242946,
+      "largest_quarter_frame_bone_rotation_deg": 0.8659174024307592,
+      "limb_length_error_m": 2.822621253950608e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00019310088828206062,
+        "r": 8.95787961781025e-05
+      }
+    },
+    {
+      "frame": 55.25,
+      "elbow_flex_deg": 96.02103282389784,
+      "largest_quarter_frame_bone_rotation_deg": 0.9470790462341397,
+      "limb_length_error_m": 2.7945819528890636e-06
+    },
+    {
+      "frame": 55.5,
+      "elbow_flex_deg": 96.103999131746,
+      "largest_quarter_frame_bone_rotation_deg": 0.9429378171629964,
+      "limb_length_error_m": 2.85508616325314e-06
+    },
+    {
+      "frame": 55.75,
+      "elbow_flex_deg": 96.18644634521722,
+      "largest_quarter_frame_bone_rotation_deg": 0.9362739004105912,
+      "limb_length_error_m": 2.874247947273756e-06
+    },
+    {
+      "frame": 56.0,
+      "elbow_flex_deg": 96.26834031336567,
+      "largest_quarter_frame_bone_rotation_deg": 0.9312445333039346,
+      "limb_length_error_m": 2.8890055315256014e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00020200759172439575,
+        "r": 9.493902325630188e-05
+      }
+    },
+    {
+      "frame": 56.25,
+      "elbow_flex_deg": 96.34974250789388,
+      "largest_quarter_frame_bone_rotation_deg": 0.9261879521623038,
+      "limb_length_error_m": 2.922947124228692e-06
+    },
+    {
+      "frame": 56.5,
+      "elbow_flex_deg": 96.430618777856,
+      "largest_quarter_frame_bone_rotation_deg": 0.9194025861087192,
+      "limb_length_error_m": 2.925898482483702e-06
+    },
+    {
+      "frame": 56.75,
+      "elbow_flex_deg": 96.51093497230619,
+      "largest_quarter_frame_bone_rotation_deg": 0.9151361724766942,
+      "limb_length_error_m": 2.956888534508262e-06
+    },
+    {
+      "frame": 57.0,
+      "elbow_flex_deg": 96.59071158181193,
+      "largest_quarter_frame_bone_rotation_deg": 0.9091295547101969,
+      "limb_length_error_m": 3.005563658842192e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00021094782277941704,
+        "r": 0.00010039051994681358
+      }
+    },
+    {
+      "frame": 57.25,
+      "elbow_flex_deg": 96.66990079504906,
+      "largest_quarter_frame_bone_rotation_deg": 0.9048146894237471,
+      "limb_length_error_m": 2.9922807623650183e-06
+    },
+    {
+      "frame": 57.5,
+      "elbow_flex_deg": 96.7484957818284,
+      "largest_quarter_frame_bone_rotation_deg": 0.898739129435315,
+      "limb_length_error_m": 3.00999030368454e-06
+    },
+    {
+      "frame": 57.75,
+      "elbow_flex_deg": 96.82655801385248,
+      "largest_quarter_frame_bone_rotation_deg": 0.893498560072917,
+      "limb_length_error_m": 3.0572140394674596e-06
+    },
+    {
+      "frame": 58.0,
+      "elbow_flex_deg": 96.90401235904042,
+      "largest_quarter_frame_bone_rotation_deg": 0.8864630383409807,
+      "limb_length_error_m": 3.0601641595601192e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002203504554927349,
+        "r": 0.00010602269321680069
+      }
+    },
+    {
+      "frame": 58.25,
+      "elbow_flex_deg": 96.98083832682472,
+      "largest_quarter_frame_bone_rotation_deg": 0.8811494713318281,
+      "limb_length_error_m": 3.091154247375494e-06
+    },
+    {
+      "frame": 58.5,
+      "elbow_flex_deg": 97.05710421909708,
+      "largest_quarter_frame_bone_rotation_deg": 0.877589235226959,
+      "limb_length_error_m": 3.1383551226810136e-06
+    },
+    {
+      "frame": 58.75,
+      "elbow_flex_deg": 97.1327417339658,
+      "largest_quarter_frame_bone_rotation_deg": 0.8713238173239416,
+      "limb_length_error_m": 3.172296742681713e-06
+    },
+    {
+      "frame": 59.0,
+      "elbow_flex_deg": 97.20774404124171,
+      "largest_quarter_frame_bone_rotation_deg": 0.8668208016701991,
+      "limb_length_error_m": 3.1900048817201654e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00023008231073617935,
+        "r": 0.00011153239756822586
+      }
+    },
+    {
+      "frame": 59.25,
+      "elbow_flex_deg": 97.28211114092481,
+      "largest_quarter_frame_bone_rotation_deg": 0.8613861055249846,
+      "limb_length_error_m": 3.2091883445800606e-06
+    },
+    {
+      "frame": 59.5,
+      "elbow_flex_deg": 97.35583620282593,
+      "largest_quarter_frame_bone_rotation_deg": 0.8550020130851383,
+      "limb_length_error_m": 3.2254239371448667e-06
+    },
+    {
+      "frame": 59.75,
+      "elbow_flex_deg": 97.42892605713423,
+      "largest_quarter_frame_bone_rotation_deg": 0.850412552849713,
+      "limb_length_error_m": 3.2593418782672634e-06
+    },
+    {
+      "frame": 60.0,
+      "elbow_flex_deg": 97.50136021328223,
+      "largest_quarter_frame_bone_rotation_deg": 0.8467230767591424,
+      "limb_length_error_m": 3.2622927543246583e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00024047866463661194,
+        "r": 0.00011757900938391685
+      }
+    },
+    {
+      "frame": 60.25,
+      "elbow_flex_deg": 97.57313867126989,
+      "largest_quarter_frame_bone_rotation_deg": 0.8402275668584603,
+      "limb_length_error_m": 3.2932830884568887e-06
+    },
+    {
+      "frame": 60.5,
+      "elbow_flex_deg": 97.64424777071889,
+      "largest_quarter_frame_bone_rotation_deg": 0.835556998126641,
+      "limb_length_error_m": 3.3272239095966105e-06
+    },
+    {
+      "frame": 60.75,
+      "elbow_flex_deg": 97.71465336068339,
+      "largest_quarter_frame_bone_rotation_deg": 0.8318016213827504,
+      "limb_length_error_m": 3.358214507351298e-06
+    },
+    {
+      "frame": 61.0,
+      "elbow_flex_deg": 97.7843895921092,
+      "largest_quarter_frame_bone_rotation_deg": 0.8280292758876406,
+      "limb_length_error_m": 3.3759001646094244e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002511939965188503,
+        "r": 0.00012366985902190208
+      }
+    },
+    {
+      "frame": 61.25,
+      "elbow_flex_deg": 97.83328008618815,
+      "largest_quarter_frame_bone_rotation_deg": 0.5841661761130623,
+      "limb_length_error_m": 3.3936089976066564e-06
+    },
+    {
+      "frame": 61.5,
+      "elbow_flex_deg": 97.88179491986276,
+      "largest_quarter_frame_bone_rotation_deg": 0.5787820126955353,
+      "limb_length_error_m": 3.3936083133484507e-06
+    },
+    {
+      "frame": 61.75,
+      "elbow_flex_deg": 97.9300502063489,
+      "largest_quarter_frame_bone_rotation_deg": 0.576071067925275,
+      "limb_length_error_m": 3.411315817408722e-06
+    },
+    {
+      "frame": 62.0,
+      "elbow_flex_deg": 97.97794349280903,
+      "largest_quarter_frame_bone_rotation_deg": 0.5733473165503208,
+      "limb_length_error_m": 3.443783205464568e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00025797728449106216,
+        "r": 0.0001266072504222393
+      }
+    },
+    {
+      "frame": 62.25,
+      "elbow_flex_deg": 98.02550209999983,
+      "largest_quarter_frame_bone_rotation_deg": 0.5678605935735378,
+      "limb_length_error_m": 3.4290263993680403e-06
+    },
+    {
+      "frame": 62.5,
+      "elbow_flex_deg": 98.07273285811047,
+      "largest_quarter_frame_bone_rotation_deg": 0.5664806285569308,
+      "limb_length_error_m": 3.461468994256367e-06
+    },
+    {
+      "frame": 62.75,
+      "elbow_flex_deg": 98.1196221067626,
+      "largest_quarter_frame_bone_rotation_deg": 0.5623203496613055,
+      "limb_length_error_m": 3.4614944650901425e-06
+    },
+    {
+      "frame": 63.0,
+      "elbow_flex_deg": 98.16617667614541,
+      "largest_quarter_frame_bone_rotation_deg": 0.5581290681101506,
+      "limb_length_error_m": 3.479178383891668e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002654055133461952,
+        "r": 0.00012977607548236847
+      }
+    },
+    {
+      "frame": 63.25,
+      "elbow_flex_deg": 98.2123692455022,
+      "largest_quarter_frame_bone_rotation_deg": 0.5567249839880369,
+      "limb_length_error_m": 3.480653869430972e-06
+    },
+    {
+      "frame": 63.5,
+      "elbow_flex_deg": 98.25826128653553,
+      "largest_quarter_frame_bone_rotation_deg": 0.5539060902123787,
+      "limb_length_error_m": 3.498364207446536e-06
+    },
+    {
+      "frame": 63.75,
+      "elbow_flex_deg": 98.30377083697532,
+      "largest_quarter_frame_bone_rotation_deg": 0.5510727890064399,
+      "limb_length_error_m": 3.5293527884810993e-06
+    },
+    {
+      "frame": 64.0,
+      "elbow_flex_deg": 98.3489661987133,
+      "largest_quarter_frame_bone_rotation_deg": 0.5510727890064399,
+      "limb_length_error_m": 3.5308304265901924e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002728598192334175,
+        "r": 0.00013314653187990189
+      }
+    },
+    {
+      "frame": 64.25,
+      "elbow_flex_deg": 98.3937654094794,
+      "largest_quarter_frame_bone_rotation_deg": 0.5482248135659561,
+      "limb_length_error_m": 3.530828679015885e-06
+    },
+    {
+      "frame": 64.5,
+      "elbow_flex_deg": 98.43826409192204,
+      "largest_quarter_frame_bone_rotation_deg": 0.5453620038083687,
+      "limb_length_error_m": 3.549990028439698e-06
+    },
+    {
+      "frame": 64.75,
+      "elbow_flex_deg": 98.48235979320364,
+      "largest_quarter_frame_bone_rotation_deg": 0.5439249426791686,
+      "limb_length_error_m": 3.595738835765472e-06
+    },
+    {
+      "frame": 65.0,
+      "elbow_flex_deg": 98.52608666427007,
+      "largest_quarter_frame_bone_rotation_deg": 0.5439249426791686,
+      "limb_length_error_m": 3.5972158036606805e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002807588316500187,
+        "r": 0.0001363847404718399
+      }
+    },
+    {
+      "frame": 65.25,
+      "elbow_flex_deg": 98.5694925164455,
+      "largest_quarter_frame_bone_rotation_deg": 0.5424840929294132,
+      "limb_length_error_m": 3.5986902825191347e-06
+    },
+    {
+      "frame": 65.5,
+      "elbow_flex_deg": 98.61252270821657,
+      "largest_quarter_frame_bone_rotation_deg": 0.5424840929294132,
+      "limb_length_error_m": 3.601642066183852e-06
+    },
+    {
+      "frame": 65.75,
+      "elbow_flex_deg": 98.65515674901579,
+      "largest_quarter_frame_bone_rotation_deg": 0.5395908141248253,
+      "limb_length_error_m": 3.603118764947122e-06
+    },
+    {
+      "frame": 66.0,
+      "elbow_flex_deg": 98.6974766011132,
+      "largest_quarter_frame_bone_rotation_deg": 0.5395908141248253,
+      "limb_length_error_m": 3.6341081235957695e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00028907740488648415,
+        "r": 0.00013963831588625908
+      }
+    },
+    {
+      "frame": 66.25,
+      "elbow_flex_deg": 98.73939347204956,
+      "largest_quarter_frame_bone_rotation_deg": 0.5366819539511932,
+      "limb_length_error_m": 3.622278300238757e-06
+    },
+    {
+      "frame": 66.5,
+      "elbow_flex_deg": 98.78094151277075,
+      "largest_quarter_frame_bone_rotation_deg": 0.5381383317091398,
+      "limb_length_error_m": 3.6532700873892487e-06
+    },
+    {
+      "frame": 66.75,
+      "elbow_flex_deg": 98.82212072327675,
+      "largest_quarter_frame_bone_rotation_deg": 0.5381383317091398,
+      "limb_length_error_m": 3.6857364970194206e-06
+    },
+    {
+      "frame": 67.0,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.5366819539511932,
+      "limb_length_error_m": 3.6857356183056522e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029772520065307617,
+        "r": 0.00014312239363789558
+      }
+    },
+    {
+      "frame": 67.25,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857363619607897e-06
+    },
+    {
+      "frame": 67.5,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.70049439391007e-06
+    },
+    {
+      "frame": 67.75,
+      "elbow_flex_deg": 98.86292427337841,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004944613144852e-06
+    },
+    {
+      "frame": 68.0,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857368344855868e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029794545844197273,
+        "r": 0.00014292867854237556
+      }
+    },
+    {
+      "frame": 68.25,
+      "elbow_flex_deg": 98.86289695262174,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857364970194206e-06
+    },
+    {
+      "frame": 68.5,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857365645348583e-06
+    },
+    {
+      "frame": 68.75,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004951346647497e-06
+    },
+    {
+      "frame": 69.0,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6709799603046323e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002978718839585781,
+        "r": 0.00014294125139713287
+      }
+    },
+    {
+      "frame": 69.25,
+      "elbow_flex_deg": 98.8629037828109,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857375086130073e-06
+    },
+    {
+      "frame": 69.5,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004947981145175e-06
+    },
+    {
+      "frame": 69.75,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7152510637683545e-06
+    },
+    {
+      "frame": 70.0,
+      "elbow_flex_deg": 98.86289695262174,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857375086130073e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029791519045829773,
+        "r": 0.00014305533841252327
+      }
+    },
+    {
+      "frame": 70.25,
+      "elbow_flex_deg": 98.8629037828109,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.670979152145537e-06
+    },
+    {
+      "frame": 70.5,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6709793543310276e-06
+    },
+    {
+      "frame": 70.75,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004950673713566e-06
+    },
+    {
+      "frame": 71.0,
+      "elbow_flex_deg": 98.8629037828109,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.685736091690872e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029797060415148735,
+        "r": 0.00014312565326690674
+      }
+    },
+    {
+      "frame": 71.25,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004950673713566e-06
+    },
+    {
+      "frame": 71.5,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6709806325446737e-06
+    },
+    {
+      "frame": 71.75,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004944613144852e-06
+    },
+    {
+      "frame": 72.0,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.685736699537978e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002978518605232239,
+        "r": 0.00014305021613836288
+      }
+    },
+    {
+      "frame": 72.25,
+      "elbow_flex_deg": 98.86292427337841,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857365645348583e-06
+    },
+    {
+      "frame": 72.5,
+      "elbow_flex_deg": 98.86292427337841,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.700495201930387e-06
+    },
+    {
+      "frame": 72.75,
+      "elbow_flex_deg": 98.86289695262174,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857356183056522e-06
+    },
+    {
+      "frame": 73.0,
+      "elbow_flex_deg": 98.86292427337841,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004942590873613e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029779691249132156,
+        "r": 0.0001430818811058998
+      }
+    },
+    {
+      "frame": 73.25,
+      "elbow_flex_deg": 98.86289695262174,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.700494663430587e-06
+    },
+    {
+      "frame": 73.5,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857362268466476e-06
+    },
+    {
+      "frame": 73.75,
+      "elbow_flex_deg": 98.8629037828109,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7019689631268005e-06
+    },
+    {
+      "frame": 74.0,
+      "elbow_flex_deg": 98.8629037828109,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857368344855868e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029790913686156273,
+        "r": 0.00014313217252492905
+      }
+    },
+    {
+      "frame": 74.25,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.685736699537978e-06
+    },
+    {
+      "frame": 74.5,
+      "elbow_flex_deg": 98.8629037828109,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004953364477844e-06
+    },
+    {
+      "frame": 74.75,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.670979893011239e-06
+    },
+    {
+      "frame": 75.0,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6709800948359073e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002979808486998081,
+        "r": 0.00014310097321867943
+      }
+    },
+    {
+      "frame": 75.25,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.685735821254421e-06
+    },
+    {
+      "frame": 75.5,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6709794890565917e-06
+    },
+    {
+      "frame": 75.75,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.7004950000779635e-06
+    },
+    {
+      "frame": 76.0,
+      "elbow_flex_deg": 98.86293110356759,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857366320364182e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029781367629766464,
+        "r": 0.00014307862147688866
+      }
+    },
+    {
+      "frame": 76.25,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6709794217076874e-06
+    },
+    {
+      "frame": 76.5,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6709794890565917e-06
+    },
+    {
+      "frame": 76.75,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6709800275702698e-06
+    },
+    {
+      "frame": 77.0,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6872129301757095e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029772985726594925,
+        "r": 0.00014298316091299057
+      }
+    },
+    {
+      "frame": 77.25,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.670980498179932e-06
+    },
+    {
+      "frame": 77.5,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857370368376108e-06
+    },
+    {
+      "frame": 77.75,
+      "elbow_flex_deg": 98.8629037828109,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6872127953252454e-06
+    },
+    {
+      "frame": 78.0,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857365645348583e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002978160046041012,
+        "r": 0.00014313682913780212
+      }
+    },
+    {
+      "frame": 78.25,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857373738735655e-06
+    },
+    {
+      "frame": 78.5,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.6857363619607897e-06
+    },
+    {
+      "frame": 78.75,
+      "elbow_flex_deg": 98.86291061300007,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.670979893011239e-06
+    },
+    {
+      "frame": 79.0,
+      "elbow_flex_deg": 98.86291744318925,
+      "largest_quarter_frame_bone_rotation_deg": 0.0,
+      "limb_length_error_m": 3.672453522451935e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029783742502331734,
+        "r": 0.00014311820268630981
+      }
+    },
+    {
+      "frame": 79.25,
+      "elbow_flex_deg": 98.83121853525121,
+      "largest_quarter_frame_bone_rotation_deg": 0.41495811118378123,
+      "limb_length_error_m": 3.669504336403784e-06
+    },
+    {
+      "frame": 79.5,
+      "elbow_flex_deg": 98.79924641974638,
+      "largest_quarter_frame_bone_rotation_deg": 0.41495811118378123,
+      "limb_length_error_m": 3.668028376174748e-06
+    },
+    {
+      "frame": 79.75,
+      "elbow_flex_deg": 98.7671035495123,
+      "largest_quarter_frame_bone_rotation_deg": 0.41495811118378123,
+      "limb_length_error_m": 3.666577020153272e-06
+    },
+    {
+      "frame": 80.0,
+      "elbow_flex_deg": 98.7347147924681,
+      "largest_quarter_frame_bone_rotation_deg": 0.4187134612472453,
+      "limb_length_error_m": 3.6503180315533568e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00029122456908226013,
+        "r": 0.00014055054634809494
+      }
+    },
+    {
+      "frame": 80.25,
+      "elbow_flex_deg": 98.70211429955964,
+      "largest_quarter_frame_bone_rotation_deg": 0.4187134612472453,
+      "limb_length_error_m": 3.6355847570640476e-06
+    },
+    {
+      "frame": 80.5,
+      "elbow_flex_deg": 98.66926108965187,
+      "largest_quarter_frame_bone_rotation_deg": 0.4205785831383348,
+      "limb_length_error_m": 3.619327866258293e-06
+    },
+    {
+      "frame": 80.75,
+      "elbow_flex_deg": 98.6362302948257,
+      "largest_quarter_frame_bone_rotation_deg": 0.4224354340972262,
+      "limb_length_error_m": 3.6178745603104856e-06
+    },
+    {
+      "frame": 81.0,
+      "elbow_flex_deg": 98.60293312262188,
+      "largest_quarter_frame_bone_rotation_deg": 0.4242841742064783,
+      "limb_length_error_m": 3.616398803127363e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002845730632543564,
+        "r": 0.0001380504108965397
+      }
+    },
+    {
+      "frame": 81.25,
+      "elbow_flex_deg": 98.5694447051213,
+      "largest_quarter_frame_bone_rotation_deg": 0.42612491018779675,
+      "limb_length_error_m": 3.5839324896008717e-06
+    },
+    {
+      "frame": 81.5,
+      "elbow_flex_deg": 98.53573089137812,
+      "largest_quarter_frame_bone_rotation_deg": 0.42978271661217654,
+      "limb_length_error_m": 3.5839321520236833e-06
+    },
+    {
+      "frame": 81.75,
+      "elbow_flex_deg": 98.5017985115815,
+      "largest_quarter_frame_bone_rotation_deg": 0.42978271661217654,
+      "limb_length_error_m": 3.597214569675544e-06
+    },
+    {
+      "frame": 82.0,
+      "elbow_flex_deg": 98.46764756573144,
+      "largest_quarter_frame_bone_rotation_deg": 0.4334096271027327,
+      "limb_length_error_m": 3.5367082936860195e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002785138785839081,
+        "r": 0.00013587484136223793
+      }
+    },
+    {
+      "frame": 82.25,
+      "elbow_flex_deg": 98.43327805382793,
+      "largest_quarter_frame_bone_rotation_deg": 0.4387938172006861,
+      "limb_length_error_m": 3.549991107035244e-06
+    },
+    {
+      "frame": 82.5,
+      "elbow_flex_deg": 98.39869680606016,
+      "largest_quarter_frame_bone_rotation_deg": 0.44057393525312066,
+      "limb_length_error_m": 3.5470387865499386e-06
+    },
+    {
+      "frame": 82.75,
+      "elbow_flex_deg": 98.3638833318606,
+      "largest_quarter_frame_bone_rotation_deg": 0.44411272029512777,
+      "limb_length_error_m": 3.530829755321596e-06
+    },
+    {
+      "frame": 83.0,
+      "elbow_flex_deg": 98.32887861236429,
+      "largest_quarter_frame_bone_rotation_deg": 0.4476235442502201,
+      "limb_length_error_m": 3.53083029241974e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002725650556385517,
+        "r": 0.00013347342610359192
+      }
+    },
+    {
+      "frame": 83.25,
+      "elbow_flex_deg": 98.29366898719287,
+      "largest_quarter_frame_bone_rotation_deg": 0.4562824632096509,
+      "limb_length_error_m": 3.5293527211044395e-06
+    },
+    {
+      "frame": 83.5,
+      "elbow_flex_deg": 98.25825445634635,
+      "largest_quarter_frame_bone_rotation_deg": 0.46139982236272425,
+      "limb_length_error_m": 3.499837941123296e-06
+    },
+    {
+      "frame": 83.75,
+      "elbow_flex_deg": 98.22260086887889,
+      "largest_quarter_frame_bone_rotation_deg": 0.464780072310793,
+      "limb_length_error_m": 3.496887441126195e-06
+    },
+    {
+      "frame": 84.0,
+      "elbow_flex_deg": 98.186769696493,
+      "largest_quarter_frame_bone_rotation_deg": 0.47146794808614617,
+      "limb_length_error_m": 3.5101682941407475e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00026662182062864304,
+        "r": 0.00013089599087834358
+      }
+    },
+    {
+      "frame": 84.25,
+      "elbow_flex_deg": 98.15073361843201,
+      "largest_quarter_frame_bone_rotation_deg": 0.47969661848871903,
+      "limb_length_error_m": 3.4791789215171676e-06
+    },
+    {
+      "frame": 84.5,
+      "elbow_flex_deg": 98.11446531393925,
+      "largest_quarter_frame_bone_rotation_deg": 0.4861793217847074,
+      "limb_length_error_m": 3.4777027637655777e-06
+    },
+    {
+      "frame": 84.75,
+      "elbow_flex_deg": 98.07801942452805,
+      "largest_quarter_frame_bone_rotation_deg": 0.4941631192333647,
+      "limb_length_error_m": 3.4614927909432103e-06
+    },
+    {
+      "frame": 85.0,
+      "elbow_flex_deg": 98.0413822898201,
+      "largest_quarter_frame_bone_rotation_deg": 0.5004584192140008,
+      "limb_length_error_m": 3.4600172376803018e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002610250376164913,
+        "r": 0.0001285141333937645
+      }
+    },
+    {
+      "frame": 85.25,
+      "elbow_flex_deg": 97.97149579423254,
+      "largest_quarter_frame_bone_rotation_deg": 0.8829241999381207,
+      "limb_length_error_m": 3.39803604246236e-06
+    },
+    {
+      "frame": 85.5,
+      "elbow_flex_deg": 97.90088529859295,
+      "largest_quarter_frame_bone_rotation_deg": 0.8891078690145094,
+      "limb_length_error_m": 3.409841812782033e-06
+    },
+    {
+      "frame": 85.75,
+      "elbow_flex_deg": 97.82951665195549,
+      "largest_quarter_frame_bone_rotation_deg": 0.8969956169279635,
+      "limb_length_error_m": 3.3626185728385938e-06
+    },
+    {
+      "frame": 86.0,
+      "elbow_flex_deg": 97.75738985432015,
+      "largest_quarter_frame_bone_rotation_deg": 0.9048146894237471,
+      "limb_length_error_m": 3.346385250679873e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00024947943165898323,
+        "r": 0.00012237858027219772
+      }
+    },
+    {
+      "frame": 86.25,
+      "elbow_flex_deg": 97.68451173587611,
+      "largest_quarter_frame_bone_rotation_deg": 0.9125667406883,
+      "limb_length_error_m": 3.3286779650559817e-06
+    },
+    {
+      "frame": 86.5,
+      "elbow_flex_deg": 97.61095059851507,
+      "largest_quarter_frame_bone_rotation_deg": 0.9194025861087192,
+      "limb_length_error_m": 3.3109914702594834e-06
+    },
+    {
+      "frame": 86.75,
+      "elbow_flex_deg": 97.53665863091285,
+      "largest_quarter_frame_bone_rotation_deg": 0.9270326544635639,
+      "limb_length_error_m": 3.291806937311126e-06
+    },
+    {
+      "frame": 87.0,
+      "elbow_flex_deg": 97.4616426632586,
+      "largest_quarter_frame_bone_rotation_deg": 0.9362739004105912,
+      "limb_length_error_m": 3.259340947289746e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002385876141488552,
+        "r": 0.00011606467887759209
+      }
+    },
+    {
+      "frame": 87.25,
+      "elbow_flex_deg": 97.38594367668735,
+      "largest_quarter_frame_bone_rotation_deg": 0.9437675784254472,
+      "limb_length_error_m": 3.2416325822792746e-06
+    },
+    {
+      "frame": 87.5,
+      "elbow_flex_deg": 97.30953435044242,
+      "largest_quarter_frame_bone_rotation_deg": 0.9520246368017579,
+      "limb_length_error_m": 3.2091884779317237e-06
+    },
+    {
+      "frame": 87.75,
+      "elbow_flex_deg": 97.23242834490213,
+      "largest_quarter_frame_bone_rotation_deg": 0.9593953714115537,
+      "limb_length_error_m": 3.1929571102790044e-06
+    },
+    {
+      "frame": 88.0,
+      "elbow_flex_deg": 97.1546529808232,
+      "largest_quarter_frame_bone_rotation_deg": 0.9683277647420494,
+      "limb_length_error_m": 3.1722963444863472e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00022836308926343918,
+        "r": 0.00011049862951040268
+      }
+    },
+    {
+      "frame": 88.25,
+      "elbow_flex_deg": 97.07621508839478,
+      "largest_quarter_frame_bone_rotation_deg": 0.9763772494006152,
+      "limb_length_error_m": 3.1250738531246602e-06
+    },
+    {
+      "frame": 88.5,
+      "elbow_flex_deg": 96.99714198837354,
+      "largest_quarter_frame_bone_rotation_deg": 0.983565383171819,
+      "limb_length_error_m": 3.1073634876033207e-06
+    },
+    {
+      "frame": 88.75,
+      "elbow_flex_deg": 96.91737220905696,
+      "largest_quarter_frame_bone_rotation_deg": 0.9922802776659321,
+      "limb_length_error_m": 3.1044349845243957e-06
+    },
+    {
+      "frame": 89.0,
+      "elbow_flex_deg": 96.83701503347176,
+      "largest_quarter_frame_bone_rotation_deg": 1.0009192930272346,
+      "limb_length_error_m": 3.0572143026458276e-06,
+      "sole_vertical_change_m": {
+        "l": 0.0002181003801524639,
+        "r": 0.00010464712977409363
+      }
+    },
+    {
+      "frame": 89.25,
+      "elbow_flex_deg": 96.75599532953707,
+      "largest_quarter_frame_bone_rotation_deg": 1.007932403200957,
+      "limb_length_error_m": 3.039504698335027e-06
+    },
+    {
+      "frame": 89.5,
+      "elbow_flex_deg": 96.67436773876625,
+      "largest_quarter_frame_bone_rotation_deg": 1.0164384433168556,
+      "limb_length_error_m": 3.00703841658867e-06
+    },
+    {
+      "frame": 89.75,
+      "elbow_flex_deg": 96.59213226115929,
+      "largest_quarter_frame_bone_rotation_deg": 1.0241098129718378,
+      "limb_length_error_m": 2.9893549330223257e-06
+    },
+    {
+      "frame": 90.0,
+      "elbow_flex_deg": 96.50930938728372,
+      "largest_quarter_frame_bone_rotation_deg": 1.0317241932359327,
+      "limb_length_error_m": 2.987877481819279e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00020867399871349335,
+        "r": 9.895442053675652e-05
+      }
+    },
+    {
+      "frame": 90.25,
+      "elbow_flex_deg": 96.42587179638284,
+      "largest_quarter_frame_bone_rotation_deg": 1.0407878542645395,
+      "limb_length_error_m": 2.9406548512217467e-06
+    },
+    {
+      "frame": 90.5,
+      "elbow_flex_deg": 96.34189462053753,
+      "largest_quarter_frame_bone_rotation_deg": 1.0475341601738082,
+      "limb_length_error_m": 2.9229463394397914e-06
+    },
+    {
+      "frame": 90.75,
+      "elbow_flex_deg": 96.2573095578561,
+      "largest_quarter_frame_bone_rotation_deg": 1.054979493255945,
+      "limb_length_error_m": 2.8890058576258593e-06
+    },
+    {
+      "frame": 91.0,
+      "elbow_flex_deg": 96.17217808004106,
+      "largest_quarter_frame_bone_rotation_deg": 1.062372639423955,
+      "limb_length_error_m": 2.872771746154079e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00019941478967666626,
+        "r": 9.353552013635635e-05
+      }
+    },
+    {
+      "frame": 91.25,
+      "elbow_flex_deg": 96.13111498275094,
+      "largest_quarter_frame_bone_rotation_deg": 1.0294457915392046,
+      "limb_length_error_m": 2.825571892461909e-06
+    },
+    {
+      "frame": 91.5,
+      "elbow_flex_deg": 96.08860388535679,
+      "largest_quarter_frame_bone_rotation_deg": 1.033240281788264,
+      "limb_length_error_m": 2.8063876925249476e-06
+    },
+    {
+      "frame": 91.75,
+      "elbow_flex_deg": 96.04461063691274,
+      "largest_quarter_frame_bone_rotation_deg": 1.0385293028050868,
+      "limb_length_error_m": 2.7739225470502227e-06
+    },
+    {
+      "frame": 92.0,
+      "elbow_flex_deg": 95.99913523741878,
+      "largest_quarter_frame_bone_rotation_deg": 1.0430414965255264,
+      "limb_length_error_m": 2.72522439381806e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00018642423674464226,
+        "r": 8.601183071732521e-05
+      }
+    },
+    {
+      "frame": 92.25,
+      "elbow_flex_deg": 95.95225281895581,
+      "largest_quarter_frame_bone_rotation_deg": 1.0490274102811021,
+      "limb_length_error_m": 2.6898317339735245e-06
+    },
+    {
+      "frame": 92.5,
+      "elbow_flex_deg": 95.90392923057797,
+      "largest_quarter_frame_bone_rotation_deg": 1.0527514642043458,
+      "limb_length_error_m": 2.657365587424576e-06
+    },
+    {
+      "frame": 92.75,
+      "elbow_flex_deg": 95.85419179304195,
+      "largest_quarter_frame_bone_rotation_deg": 1.05720282655249,
+      "limb_length_error_m": 2.6101426823105234e-06
+    },
+    {
+      "frame": 93.0,
+      "elbow_flex_deg": 95.80310197805025,
+      "largest_quarter_frame_bone_rotation_deg": 1.0608980656151727,
+      "limb_length_error_m": 2.561467738373957e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00017365533858537674,
+        "r": 7.878011092543602e-05
+      }
+    },
+    {
+      "frame": 93.25,
+      "elbow_flex_deg": 95.75065295541373,
+      "largest_quarter_frame_bone_rotation_deg": 1.0653154904608784,
+      "limb_length_error_m": 2.527526115167489e-06
+    },
+    {
+      "frame": 93.5,
+      "elbow_flex_deg": 95.69689253645656,
+      "largest_quarter_frame_bone_rotation_deg": 1.0689826617149407,
+      "limb_length_error_m": 2.464071550689617e-06
+    },
+    {
+      "frame": 93.75,
+      "elbow_flex_deg": 95.64182072117875,
+      "largest_quarter_frame_bone_rotation_deg": 1.071176966707513,
+      "limb_length_error_m": 2.4611195702517463e-06
+    },
+    {
+      "frame": 94.0,
+      "elbow_flex_deg": 95.58550581147199,
+      "largest_quarter_frame_bone_rotation_deg": 1.075552236479435,
+      "limb_length_error_m": 2.424251146257439e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00016121799126267433,
+        "r": 7.179146632552147e-05
+      }
+    },
+    {
+      "frame": 94.25,
+      "elbow_flex_deg": 95.52792731676878,
+      "largest_quarter_frame_bone_rotation_deg": 1.077733094537079,
+      "limb_length_error_m": 2.360795762573753e-06
+    },
+    {
+      "frame": 94.5,
+      "elbow_flex_deg": 95.46916719933915,
+      "largest_quarter_frame_bone_rotation_deg": 1.0813582174390632,
+      "limb_length_error_m": 2.3445632251067883e-06
+    },
+    {
+      "frame": 94.75,
+      "elbow_flex_deg": 95.4092527799398,
+      "largest_quarter_frame_bone_rotation_deg": 1.083527442830777,
+      "limb_length_error_m": 2.294413086412206e-06
+    },
+    {
+      "frame": 95.0,
+      "elbow_flex_deg": 95.34817722838154,
+      "largest_quarter_frame_bone_rotation_deg": 1.0864130910334016,
+      "limb_length_error_m": 2.2619464548206958e-06,
+      "sole_vertical_change_m": {
+        "l": 0.000149640254676342,
+        "r": 6.500491872429848e-05
+      }
+    },
+    {
+      "frame": 95.25,
+      "elbow_flex_deg": 95.28603616731277,
+      "largest_quarter_frame_bone_rotation_deg": 1.0885721778630661,
+      "limb_length_error_m": 2.198492894719961e-06
+    },
+    {
+      "frame": 95.5,
+      "elbow_flex_deg": 95.2228022759768,
+      "largest_quarter_frame_bone_rotation_deg": 1.089290948551504,
+      "limb_length_error_m": 2.1807833159165346e-06
+    },
+    {
+      "frame": 95.75,
+      "elbow_flex_deg": 95.15856434683283,
+      "largest_quarter_frame_bone_rotation_deg": 1.0914444858524681,
+      "limb_length_error_m": 2.1483187537113535e-06
+    },
+    {
+      "frame": 96.0,
+      "elbow_flex_deg": 95.09332237988086,
+      "largest_quarter_frame_bone_rotation_deg": 1.092161335550202,
+      "limb_length_error_m": 2.1143998490957827e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00013811886310577393,
+        "r": 5.8570411056280136e-05
+      }
+    },
+    {
+      "frame": 96.25,
+      "elbow_flex_deg": 95.02718565814763,
+      "largest_quarter_frame_bone_rotation_deg": 1.0935937542852006,
+      "limb_length_error_m": 2.067178185904961e-06
+    },
+    {
+      "frame": 96.5,
+      "elbow_flex_deg": 94.96009954011977,
+      "largest_quarter_frame_bone_rotation_deg": 1.0935937542852006,
+      "limb_length_error_m": 2.0199569026740916e-06
+    },
+    {
+      "frame": 96.75,
+      "elbow_flex_deg": 94.89218013901316,
+      "largest_quarter_frame_bone_rotation_deg": 1.0943092166007595,
+      "limb_length_error_m": 2.0007722246334625e-06
+    },
+    {
+      "frame": 97.0,
+      "elbow_flex_deg": 94.82343428501699,
+      "largest_quarter_frame_bone_rotation_deg": 1.0943092166007595,
+      "limb_length_error_m": 1.9683312562357447e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00012722192332148552,
+        "r": 5.237944424152374e-05
+      }
+    },
+    {
+      "frame": 97.25,
+      "elbow_flex_deg": 94.78407873501936,
+      "largest_quarter_frame_bone_rotation_deg": 0.9312445333039346,
+      "limb_length_error_m": 1.9343918708086827e-06
+    },
+    {
+      "frame": 97.5,
+      "elbow_flex_deg": 94.74371914721377,
+      "largest_quarter_frame_bone_rotation_deg": 0.9329240127878172,
+      "limb_length_error_m": 1.9034013885033119e-06
+    },
+    {
+      "frame": 97.75,
+      "elbow_flex_deg": 94.70234869141099,
+      "largest_quarter_frame_bone_rotation_deg": 0.935437522402382,
+      "limb_length_error_m": 1.839945466222681e-06
+    },
+    {
+      "frame": 98.0,
+      "elbow_flex_deg": 94.6600288393136,
+      "largest_quarter_frame_bone_rotation_deg": 0.9371094246451541,
+      "limb_length_error_m": 1.8222378304483255e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00011717993766069412,
+        "r": 4.756450653076172e-05
+      }
+    },
+    {
+      "frame": 98.25,
+      "elbow_flex_deg": 94.6168210626241,
+      "largest_quarter_frame_bone_rotation_deg": 0.9379443085494824,
+      "limb_length_error_m": 1.7868443189239525e-06
+    },
+    {
+      "frame": 98.5,
+      "elbow_flex_deg": 94.57265705945079,
+      "largest_quarter_frame_bone_rotation_deg": 0.9396117284806118,
+      "limb_length_error_m": 1.7396229122362827e-06
+    },
+    {
+      "frame": 98.75,
+      "elbow_flex_deg": 94.5276256222529,
+      "largest_quarter_frame_bone_rotation_deg": 0.9404443712291186,
+      "limb_length_error_m": 1.7233904328062266e-06
+    },
+    {
+      "frame": 99.0,
+      "elbow_flex_deg": 94.48171992084124,
+      "largest_quarter_frame_bone_rotation_deg": 0.941276266925685,
+      "limb_length_error_m": 1.6894505813908056e-06,
+      "sole_vertical_change_m": {
+        "l": 0.00010756682604551315,
+        "r": 4.308437928557396e-05
+      }
+    },
+    {
+      "frame": 99.25,
+      "elbow_flex_deg": 94.43499459672918,
+      "largest_quarter_frame_bone_rotation_deg": 0.941276266925685,
+      "limb_length_error_m": 1.642227578105282e-06
+    },
+    {
+      "frame": 99.5,
+      "elbow_flex_deg": 94.38744281972755,
+      "largest_quarter_frame_bone_rotation_deg": 0.9429378171629964,
+      "limb_length_error_m": 1.6097861735286934e-06
+    },
+    {
+      "frame": 99.75,
+      "elbow_flex_deg": 94.33911923134971,
+      "largest_quarter_frame_bone_rotation_deg": 0.9429378171629964,
+      "limb_length_error_m": 1.5920778975303529e-06
+    },
+    {
+      "frame": 100.0,
+      "elbow_flex_deg": 94.2900170014065,
+      "largest_quarter_frame_bone_rotation_deg": 0.941276266925685,
+      "limb_length_error_m": 1.5448578296883841e-06,
+      "sole_vertical_change_m": {
+        "l": 9.807432070374489e-05,
+        "r": 3.878353163599968e-05
+      }
+    },
+    {
+      "frame": 100.25,
+      "elbow_flex_deg": 94.24019760160043,
+      "largest_quarter_frame_bone_rotation_deg": 0.9429378171629964,
+      "limb_length_error_m": 1.4976337601446676e-06
+    },
+    {
+      "frame": 100.5,
+      "elbow_flex_deg": 94.18966786212067,
+      "largest_quarter_frame_bone_rotation_deg": 0.941276266925685,
+      "limb_length_error_m": 1.450412408329771e-06
+    },
+    {
+      "frame": 100.75,
+      "elbow_flex_deg": 94.13852340561562,
+      "largest_quarter_frame_bone_rotation_deg": 0.9437675784254472,
+      "limb_length_error_m": 1.4327042227590958e-06
+    },
+    {
+      "frame": 101.0,
+      "elbow_flex_deg": 94.08671642076106,
+      "largest_quarter_frame_bone_rotation_deg": 0.957762315869686,
+      "limb_length_error_m": 1.4150198643231304e-06,
+      "sole_vertical_change_m": {
+        "l": 8.899811655282974e-05,
+        "r": 3.4344382584095e-05
+      }
+    },
+    {
+      "frame": 101.25,
+      "elbow_flex_deg": 94.03431520944874,
+      "largest_quarter_frame_bone_rotation_deg": 0.9699429977590517,
+      "limb_length_error_m": 1.3530408683043449e-06
+    },
+    {
+      "frame": 101.5,
+      "elbow_flex_deg": 93.9813880735703,
+      "largest_quarter_frame_bone_rotation_deg": 0.9827693459683952,
+      "limb_length_error_m": 1.3353327011217386e-06
+    },
+    {
+      "frame": 101.75,
+      "elbow_flex_deg": 93.92791452255827,
+      "largest_quarter_frame_bone_rotation_deg": 0.9954303822554832,
+      "limb_length_error_m": 1.3028681538351794e-06
+    },
+    {
+      "frame": 102.0,
+      "elbow_flex_deg": 93.87393553754765,
+      "largest_quarter_frame_bone_rotation_deg": 1.0063782149996616,
+      "limb_length_error_m": 1.2556459870749492e-06,
+      "sole_vertical_change_m": {
+        "l": 7.990514859557152e-05,
+        "r": 3.0337832868099213e-05
+      }
+    },
+    {
+      "frame": 102.25,
+      "elbow_flex_deg": 93.819512590241,
+      "largest_quarter_frame_bone_rotation_deg": 1.0187458733175563,
+      "limb_length_error_m": 1.2217285140503353e-06
+    },
+    {
+      "frame": 102.5,
+      "elbow_flex_deg": 93.76468666177331,
+      "largest_quarter_frame_bone_rotation_deg": 1.0294457915392046,
+      "limb_length_error_m": 1.1907411971573412e-06
+    },
+    {
+      "frame": 102.75,
+      "elbow_flex_deg": 93.7094987332796,
+      "largest_quarter_frame_bone_rotation_deg": 1.0392827580479038,
+      "limb_length_error_m": 1.158276395393787e-06
+    },
+    {
+      "frame": 103.0,
+      "elbow_flex_deg": 93.65391465381404,
+      "largest_quarter_frame_bone_rotation_deg": 1.0497732882828086,
+      "limb_length_error_m": 1.094820943167707e-06,
+      "sole_vertical_change_m": {
+        "l": 7.118703797459602e-05,
+        "r": 2.6205554604530334e-05
+      }
+    },
+    {
+      "frame": 103.25,
+      "elbow_flex_deg": 93.62370472711507,
+      "largest_quarter_frame_bone_rotation_deg": 1.2429921895481821,
+      "limb_length_error_m": 1.0933466544349457e-06
+    },
+    {
+      "frame": 103.5,
+      "elbow_flex_deg": 93.59201947955539,
+      "largest_quarter_frame_bone_rotation_deg": 1.254899236983924,
+      "limb_length_error_m": 1.0594054400542285e-06
+    },
+    {
+      "frame": 103.75,
+      "elbow_flex_deg": 93.55876328848659,
+      "largest_quarter_frame_bone_rotation_deg": 1.2673120385833645,
+      "limb_length_error_m": 1.0269410241070531e-06
+    },
+    {
+      "frame": 104.0,
+      "elbow_flex_deg": 93.5240727576921,
+      "largest_quarter_frame_bone_rotation_deg": 1.278992729281144,
+      "limb_length_error_m": 9.812174423529108e-07,
+      "sole_vertical_change_m": {
+        "l": 6.329221650958061e-05,
+        "r": 2.3039989173412323e-05
+      }
+    },
+    {
+      "frame": 104.25,
+      "elbow_flex_deg": 93.48785226452353,
+      "largest_quarter_frame_bone_rotation_deg": 1.2905676587684942,
+      "limb_length_error_m": 9.635103105642973e-07
+    },
+    {
+      "frame": 104.5,
+      "elbow_flex_deg": 93.45019060144007,
+      "largest_quarter_frame_bone_rotation_deg": 1.3014384384410984,
+      "limb_length_error_m": 9.31044801935621e-07
+    },
+    {
+      "frame": 104.75,
+      "elbow_flex_deg": 93.41108093825258,
+      "largest_quarter_frame_bone_rotation_deg": 1.312219251715729,
+      "limb_length_error_m": 9.148134311603995e-07
+    },
+    {
+      "frame": 105.0,
+      "elbow_flex_deg": 93.37053010515021,
+      "largest_quarter_frame_bone_rotation_deg": 1.3223203544462374,
+      "limb_length_error_m": 8.823485634773531e-07,
+      "sole_vertical_change_m": {
+        "l": 5.584722384810448e-05,
+        "r": 2.008490264415741e-05
+      }
+    },
+    {
+      "frame": 105.25,
+      "elbow_flex_deg": 93.32858591345716,
+      "largest_quarter_frame_bone_rotation_deg": 1.3329322272606157,
+      "limb_length_error_m": 8.498833169584552e-07
+    },
+    {
+      "frame": 105.5,
+      "elbow_flex_deg": 93.28526885374094,
+      "largest_quarter_frame_bone_rotation_deg": 1.34346021681425,
+      "limb_length_error_m": 8.336523665275486e-07
+    },
+    {
+      "frame": 105.75,
+      "elbow_flex_deg": 93.24052428448819,
+      "largest_quarter_frame_bone_rotation_deg": 1.3521710558835434,
+      "limb_length_error_m": 7.87929162679446e-07
+    },
+    {
+      "frame": 106.0,
+      "elbow_flex_deg": 93.19448197929313,
+      "largest_quarter_frame_bone_rotation_deg": 1.3614010960514635,
+      "limb_length_error_m": 7.702207821258522e-07,
+      "sole_vertical_change_m": {
+        "l": 4.8312824219465256e-05,
+        "r": 1.710653305053711e-05
+      }
+    },
+    {
+      "frame": 106.25,
+      "elbow_flex_deg": 93.1470668060749,
+      "largest_quarter_frame_bone_rotation_deg": 1.3705689174649132,
+      "limb_length_error_m": 7.097202875117059e-07
+    },
+    {
+      "frame": 106.5,
+      "elbow_flex_deg": 93.09842219880608,
+      "largest_quarter_frame_bone_rotation_deg": 1.3785408154433758,
+      "limb_length_error_m": 7.052920778516381e-07
+    },
+    {
+      "frame": 106.75,
+      "elbow_flex_deg": 93.04852083672996,
+      "largest_quarter_frame_bone_rotation_deg": 1.3864637420865593,
+      "limb_length_error_m": 6.743037407608288e-07
+    },
+    {
+      "frame": 107.0,
+      "elbow_flex_deg": 92.99738321041407,
+      "largest_quarter_frame_bone_rotation_deg": 1.393786438001079,
+      "limb_length_error_m": 6.433144862649787e-07,
+      "sole_vertical_change_m": {
+        "l": 4.094233736395836e-05,
+        "r": 1.3920478522777557e-05
+      }
+    },
+    {
+      "frame": 107.25,
+      "elbow_flex_deg": 92.94507079156095,
+      "largest_quarter_frame_bone_rotation_deg": 1.3999500433967809,
+      "limb_length_error_m": 6.108509483238045e-07
+    },
+    {
+      "frame": 107.5,
+      "elbow_flex_deg": 92.89156308960307,
+      "largest_quarter_frame_bone_rotation_deg": 1.4066432018965702,
+      "limb_length_error_m": 5.798842726695286e-07
+    },
+    {
+      "frame": 107.75,
+      "elbow_flex_deg": 92.83696255737799,
+      "largest_quarter_frame_bone_rotation_deg": 1.4133045573280367,
+      "limb_length_error_m": 5.459447401795492e-07
+    },
+    {
+      "frame": 108.0,
+      "elbow_flex_deg": 92.78125553450737,
+      "largest_quarter_frame_bone_rotation_deg": 1.4188318879138695,
+      "limb_length_error_m": 5.311873102764597e-07,
+      "sole_vertical_change_m": {
+        "l": 3.3777207136154175e-05,
+        "r": 1.1160504072904587e-05
+      }
+    },
+    {
+      "frame": 108.25,
+      "elbow_flex_deg": 92.72451032288289,
+      "largest_quarter_frame_bone_rotation_deg": 1.4243377674368403,
+      "limb_length_error_m": 4.987236486703184e-07
+    },
+    {
+      "frame": 108.5,
+      "elbow_flex_deg": 92.6667474130721,
+      "largest_quarter_frame_bone_rotation_deg": 1.429274820267996,
+      "limb_length_error_m": 4.515020811807213e-07
+    },
+    {
+      "frame": 108.75,
+      "elbow_flex_deg": 92.60797363526413,
+      "largest_quarter_frame_bone_rotation_deg": 1.4331030345760822,
+      "limb_length_error_m": 4.5002702063479116e-07
+    },
+    {
+      "frame": 109.0,
+      "elbow_flex_deg": 92.54829144229656,
+      "largest_quarter_frame_bone_rotation_deg": 1.436376296014105,
+      "limb_length_error_m": 4.175626206887051e-07,
+      "sole_vertical_change_m": {
+        "l": 2.6633962988853455e-05,
+        "r": 8.303206413984299e-06
+      }
+    },
+    {
+      "frame": 109.25,
+      "elbow_flex_deg": 92.50076698605162,
+      "largest_quarter_frame_bone_rotation_deg": 1.1176629140335024,
+      "limb_length_error_m": 3.9985354299831855e-07
+    },
+    {
+      "frame": 109.5,
+      "elbow_flex_deg": 92.45252535994382,
+      "largest_quarter_frame_bone_rotation_deg": 1.124644114417196,
+      "limb_length_error_m": 3.6888776698551506e-07
+    },
+    {
+      "frame": 109.75,
+      "elbow_flex_deg": 92.40364169605404,
+      "largest_quarter_frame_bone_rotation_deg": 1.1308903224131726,
+      "limb_length_error_m": 3.526331144448891e-07
+    },
+    {
+      "frame": 110.0,
+      "elbow_flex_deg": 92.35409550381476,
+      "largest_quarter_frame_bone_rotation_deg": 1.1364135975741858,
+      "limb_length_error_m": 3.3642419744461804e-07,
+      "sole_vertical_change_m": {
+        "l": 2.2128690034151077e-05,
+        "r": 6.909947842359543e-06
+      }
+    },
+    {
+      "frame": 110.25,
+      "elbow_flex_deg": 92.30386629265848,
+      "largest_quarter_frame_bone_rotation_deg": 1.1425954523815762,
+      "limb_length_error_m": 3.5067493608931244e-07
+    },
+    {
+      "frame": 110.5,
+      "elbow_flex_deg": 92.25304968523359,
+      "largest_quarter_frame_bone_rotation_deg": 1.1487441167384687,
+      "limb_length_error_m": 2.8920240920105034e-07
+    },
+    {
+      "frame": 110.75,
+      "elbow_flex_deg": 92.20161153059422,
+      "largest_quarter_frame_bone_rotation_deg": 1.1535036913729098,
+      "limb_length_error_m": 3.0226717767645184e-07
+    },
+    {
+      "frame": 111.0,
+      "elbow_flex_deg": 92.14957914949707,
+      "largest_quarter_frame_bone_rotation_deg": 1.1589192843327893,
+      "limb_length_error_m": 2.56738167545012e-07,
+      "sole_vertical_change_m": {
+        "l": 1.7638318240642548e-05,
+        "r": 5.434267222881317e-06
+      }
+    },
+    {
+      "frame": 111.25,
+      "elbow_flex_deg": 92.09697303250964,
+      "largest_quarter_frame_bone_rotation_deg": 1.1636372375019757,
+      "limb_length_error_m": 2.552644992465103e-07
+    },
+    {
+      "frame": 111.5,
+      "elbow_flex_deg": 92.04381367019943,
+      "largest_quarter_frame_bone_rotation_deg": 1.168336087485827,
+      "limb_length_error_m": 2.2427435009131358e-07
+    },
+    {
+      "frame": 111.75,
+      "elbow_flex_deg": 91.99009423237727,
+      "largest_quarter_frame_bone_rotation_deg": 1.1716809591884292,
+      "limb_length_error_m": 2.242746092590009e-07
+    },
+    {
+      "frame": 112.0,
+      "elbow_flex_deg": 91.93586253036737,
+      "largest_quarter_frame_bone_rotation_deg": 1.1763476859388404,
+      "limb_length_error_m": 2.08042376118045e-07,
+      "sole_vertical_change_m": {
+        "l": 1.3149809092283249e-05,
+        "r": 4.111789166927338e-06
+      }
+    },
+    {
+      "frame": 112.25,
+      "elbow_flex_deg": 91.88115271511558,
+      "largest_quarter_frame_bone_rotation_deg": 1.179669825918111,
+      "limb_length_error_m": 1.9181151492131399e-07
+    },
+    {
+      "frame": 112.5,
+      "elbow_flex_deg": 91.82593063567602,
+      "largest_quarter_frame_bone_rotation_deg": 1.182982574387273,
+      "limb_length_error_m": 1.7560085972812e-07
+    },
+    {
+      "frame": 112.75,
+      "elbow_flex_deg": 91.7702441033729,
+      "largest_quarter_frame_bone_rotation_deg": 1.186945791653173,
+      "limb_length_error_m": 1.5786990657795652e-07
+    },
+    {
+      "frame": 113.0,
+      "elbow_flex_deg": 91.71414775971958,
+      "largest_quarter_frame_bone_rotation_deg": 1.1889223843659513,
+      "limb_length_error_m": 1.2835815942080497e-07,
+      "sole_vertical_change_m": {
+        "l": 8.916016668081284e-06,
+        "r": 2.8652139008045197e-06
+      }
+    },
+    {
+      "frame": 113.25,
+      "elbow_flex_deg": 91.65762111414855,
+      "largest_quarter_frame_bone_rotation_deg": 1.1915527542483466,
+      "limb_length_error_m": 1.7955911357780963e-07
+    },
+    {
+      "frame": 113.5,
+      "elbow_flex_deg": 91.60063684590314,
+      "largest_quarter_frame_bone_rotation_deg": 1.1941773611586297,
+      "limb_length_error_m": 1.1517602652166836e-07
+    },
+    {
+      "frame": 113.75,
+      "elbow_flex_deg": 91.54331106819923,
+      "largest_quarter_frame_bone_rotation_deg": 1.1954874768188029,
+      "limb_length_error_m": 1.1145049344518654e-07
+    },
+    {
+      "frame": 114.0,
+      "elbow_flex_deg": 91.4856232904693,
+      "largest_quarter_frame_bone_rotation_deg": 1.1961420010403605,
+      "limb_length_error_m": 1.2230824804337903e-07,
+      "sole_vertical_change_m": {
+        "l": 4.45730984210968e-06,
+        "r": 1.3532117009162903e-06
+      }
+    },
+    {
+      "frame": 114.25,
+      "elbow_flex_deg": 91.42760083347004,
+      "largest_quarter_frame_bone_rotation_deg": 1.197449982266418,
+      "limb_length_error_m": 2.1670926525496625e-07
+    },
+    {
+      "frame": 114.5,
+      "elbow_flex_deg": 91.36926418776896,
+      "largest_quarter_frame_bone_rotation_deg": 1.197449982266418,
+      "limb_length_error_m": 1.3502948260912806e-07
+    },
+    {
+      "frame": 114.75,
+      "elbow_flex_deg": 91.31062701374441,
+      "largest_quarter_frame_bone_rotation_deg": 1.1981034392709178,
+      "limb_length_error_m": 1.3181692171126969e-07
+    },
+    {
+      "frame": 115.0,
+      "elbow_flex_deg": 91.25171663215305,
+      "largest_quarter_frame_bone_rotation_deg": 1.1981034392709178,
+      "limb_length_error_m": 1.028735698363481e-07,
+      "sole_vertical_change_m": {
+        "l": 9.406358003616333e-08,
+        "r": 2.0023435354232788e-08
+      }
+    }
+  ],
+  "limitations": [
+    "Sampled native limb/sole observations and loop closure only; no clinical joint limits or continuous contacts."
+  ]
+}
