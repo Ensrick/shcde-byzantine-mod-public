@@ -31,7 +31,7 @@ version wait; unrelated work continues.
 | --- | --- |
 | Script Extender | Fresh official GitLab stable releases API. Install the complete official package, verifying its published archive checksum and members. Compare installed assembly version and hash; match supported game build. |
 | SE-bundled RedBird, R3, Noesis, Lua, native helpers and preloader | Maintain as the official SE bundle. Replacing one DLL from an unrelated newer package does not establish a compatible stack. Verify package signatures/manifests and preserve config. |
-| BepInEx / game bootstrap | Check the game's supported distribution/channel and official release notes during dependency review. Maintain the current supported stack rather than mixing incompatible major versions. Record its version/hash separately. |
+| BepInEx / game bootstrap | Check the game's supported distribution/channel and official release notes during dependency review. Maintain the current supported stack rather than mixing incompatible major versions. Record its version/hash separately. Before swapping the core, `py -3 tools/abi/check_candidate_bepinex.py --game <game> --candidate-core <staged BepInEx/core>` must pass (every plugin, the SE bundle and the patchers still link); then the author's go, the install lock and a journal entry (CONVENTIONS.md 4a). |
 | Game/native library | Record game build and native binary hash; re-audit offsets/hooks when they change. Supported-game metadata is a gate, not evidence of working callbacks. |
 | Shared mod APIs / companion plugins | Record actual deployed versions/hashes and owner release notes. Check declared required versions and readiness; preserve unrelated installations. Dependencies without a version authority remain explicitly unknown until inventoried. |
 | Build/test tools and third-party packages | Use declared/pinned versions and lockfiles where available. Check official stable/security releases when maintaining the owning component; rebuild and test compatibility before changing the pin. |
@@ -67,6 +67,10 @@ From now on:
    and record the PASS line; any BROKEN plugin is a blocker, not a note.
 4. **Our own APIs live in our assemblies** (runtime/sdk), never inside a
    modified Script Extender build: an official release silently deletes them.
+5. **BepInEx is a binary dependency too.** Its core assemblies (BepInEx,
+   Harmony, MonoMod, Mono.Cecil) are what every plugin and the SE itself are
+   compiled against: `tools/abi/check_candidate_bepinex.py` before any core
+   swap (it was swapped unchecked on 2026-10-08 at 07:48).
 
 See [tools/abi/README.md](tools/abi/README.md) for every tool and command.
 
