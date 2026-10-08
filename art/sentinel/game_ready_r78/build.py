@@ -81,6 +81,9 @@ def main():
     deps.pinned(GAME,inventory)
     plan=dict(source_commit=commit,version='0.1.58',baseline_receipt_sha256=sha(BASE/'3_installed.json'),build_folder=str(source),units=str(units),rows=rows,game=str(GAME),build=str(build),checker=str(check),production=str(units/'checks/bin/Release/net9.0/UnitsChecks.dll'),abi=str(abi),dependency_inventory=inventory,dependency_checker=str(delta/'tools/dependencies/check_script_extender.ps1'),stack_checker=str(delta/'runtime/icon-bearer/checks/check_dependency_stack.ps1'),lock_api=str(delta/'tools/game_install/install_lock.py'),atlas_sha256=sha(GAME/'BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/manifest.json'))
     plan['promotable']=not args.offline_candidate
+    roster_record=REPO/'runtime/roster-balance/installed.json'
+    assert sha(roster_record)==sha(BASE/'4_installed.json'),'Roster source receipt advanced'
+    plan['baseline_roster_receipt_sha256']=sha(roster_record)
     plan['currency']=read(currency)
     plan['tool_hashes']={k:sha(Path(plan[k])) for k in ['checker','production','abi','dependency_checker','stack_checker','lock_api']}
     (ROOT/'build_plan.json').write_text(json.dumps(plan,indent=2)+'\n')

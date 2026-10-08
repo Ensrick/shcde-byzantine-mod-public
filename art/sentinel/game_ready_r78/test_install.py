@@ -18,6 +18,7 @@ def case(parent,name,after_copy=0,fail_abi=False,fail_journal=False,running=Fals
     units=game/'BepInEx/plugins/ByzantineUnits';units.mkdir(parents=True)
     record=repo/'runtime/units/installed.json';record.parent.mkdir(parents=True);shutil.copy2(baseline/'3_installed.json',record)
     (repo/'runtime/roster-balance').mkdir(parents=True)
+    roster_record=repo/'runtime/roster-balance/installed.json';shutil.copy2(baseline/'4_installed.json',roster_record)
     actual=Path(real_plan['game'])
     for rel in ['BepInEx/config/protected.cfg','BepInEx/plugins/Unrelated/keep.bin']:
         p=game/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b'protected fixture')
@@ -28,7 +29,7 @@ def case(parent,name,after_copy=0,fail_abi=False,fail_journal=False,running=Fals
         target=game/Path(row['target']).relative_to(actual);target.parent.mkdir(parents=True,exist_ok=True)
         old=[baseline/'1_ByzantineUnits.dll',baseline/'2_info.json',baseline/'ByzantineRosterBalance_ByzantineRosterBalance.dll',baseline/'ByzantineRosterBalance_info.json',baseline/'StrongholdStaticPreview_StrongholdStaticPreview.dll',baseline/'StrongholdStaticPreview_info.json'][i]
         shutil.copy2(old,target);rows.append(dict(row,target=str(target)))
-    plan=dict(real_plan,game=str(game),rows=rows,promotable=True,baseline_receipt_sha256=sha(record))
+    plan=dict(real_plan,game=str(game),rows=rows,promotable=True,baseline_receipt_sha256=sha(record),baseline_roster_receipt_sha256=sha(roster_record))
     spec=importlib.util.spec_from_file_location('fixture_install_'+name,recipe/'install.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     module.REPO=repo;module.HERE=recipe;module.ROOT=out
     module.closed=lambda:(_ for _ in ()).throw(AssertionError('simulated game running')) if running else None
@@ -71,7 +72,7 @@ def case(parent,name,after_copy=0,fail_abi=False,fail_journal=False,running=Fals
             failures['journal_raised']=True;raise OSError('injected journal failure')
     lock=types.SimpleNamespace(journal=journal)
     if advance:Path(rows[0]['target']).write_bytes(b'advanced owner bytes')
-    original={str(p):sha(p) for p in game.rglob('*') if p.is_file()};old_record=record.read_bytes();error=None
+    original={str(p):sha(p) for p in game.rglob('*') if p.is_file()};old_record=record.read_bytes();old_roster_record=roster_record.read_bytes();error=None
     try:module.install(plan,False,lock)
     except (OSError,AssertionError) as e:error=str(e)
     finally:module.subprocess.check_output=original_command;module.shutil.copy2=original_copy
@@ -80,11 +81,14 @@ def case(parent,name,after_copy=0,fail_abi=False,fail_journal=False,running=Fals
     if expects_error:
         assert {str(p):sha(p) for p in game.rglob('*') if p.is_file()}==original,(name,'game restoration')
         assert record.read_bytes()==old_record,(name,'source receipt restoration')
+        assert roster_record.read_bytes()==old_roster_record,(name,'roster receipt restoration')
         for p in [out/'install_receipt.json',recipe/'install_receipt.json',repo/'runtime/roster-balance/sentinel-r78-installed.json']:
             if p.exists():assert json.loads(p.read_text())['status']=='ROLLED_BACK'
     else:
         for row in rows:assert sha(Path(row['target']))==row['sha256']
         assert json.loads(record.read_text())['version']=='0.1.58'
+        assert json.loads(roster_record.read_text())['version']=='0.1.4'
+        assert json.loads(roster_record.read_text())['hp']['sentinel']==17000
         assert json.loads((out/'install_receipt.json').read_text())['status']=='INSTALLED'
     return dict(name=name,passed=True,expected_failure=expects_error,error=error,game_or_receipt_restore_verified=expects_error)
 def main():

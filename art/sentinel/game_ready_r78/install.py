@@ -17,6 +17,7 @@ def closed():
 def install(plan,dry,lock):
     assert plan.get('promotable') is True,'Offline candidate is unpromotable; supported dependency update and fresh rebuild required'
     game=Path(plan['game']);build=Path(plan['build']);rows=plan['rows'];record=REPO/'runtime/units/installed.json'
+    roster_record=REPO/'runtime/roster-balance/installed.json'
     deps=load(HERE/'dependencies.py')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()
     for name in ['install.py','dependencies.py']:
@@ -24,6 +25,7 @@ def install(plan,dry,lock):
     for k,v in plan['tool_hashes'].items():assert sha(Path(plan[k]))==v,'Build tool changed'
     def pins():
         assert sha(record)==plan['baseline_receipt_sha256'],'Installed units source advanced'
+        assert sha(roster_record)==plan['baseline_roster_receipt_sha256'],'Roster source receipt advanced'
         for row in rows:
             assert sha(Path(row['target']))==row['before_sha256'],'Installed companion advanced'
             assert sha(Path(row['candidate']))==row['sha256'],'Candidate bytes changed'
@@ -56,6 +58,7 @@ def install(plan,dry,lock):
     backup=REPO/'runtime/units/backups'/('sentinel-r78-'+stamp);backup.mkdir(parents=True,exist_ok=False)
     assert backup.resolve().is_relative_to((REPO/'runtime/units/backups').resolve())
     shutil.copy2(record,backup/'installed.json')
+    shutil.copy2(roster_record,backup/'roster-installed.json')
     for i,row in enumerate(rows):shutil.copy2(row['target'],backup/(str(i)+'_'+Path(row['target']).name))
     changed=False
     try:
@@ -77,6 +80,18 @@ def install(plan,dry,lock):
         receipt.update(version='0.1.58',sourceCommit=plan['source_commit'],installedAt=at,buildFolder=plan['build_folder'],builtFrom='Committed R78 retained-image handoff delta over exact0.1.57; exact deployed companion-table patch recipe; atlas and unrelated logic unchanged')
         result=dict(status='INSTALLED',version='0.1.58',sourceCommit=plan['source_commit'],installerCommit=commit,installedAt=at,files=rows,backup=backup.relative_to(REPO).as_posix(),protectedFiles=len(saved),protectedPreserved=True,atlasUnchanged=True,dependencyInventory=plan['dependency_inventory'],abi=read(runroot/'abi_installed.json')['Summary'],abiPassLine=abi.strip().splitlines()[-1],sequence=read(runroot/'sequence_installed.json'),stats=dict(hp=17000,lightMelee=16,heavyMelee=14,gold=20,bow=1,leather=1,movement='walk at live Crossbowman base'),liveAcceptance='pending author',gameStarted=False,logsFolder=str(runroot))
         receipt.setdefault('sentinelUpdates',[]).append(result)
+        balance=read(roster_record)
+        balance.update(version='0.1.4',installedAt=at,rosterDllSha256=rows[2]['sha256'],sourceCommit=plan['source_commit'],builtFrom='Committed R78 guarded Sentinel profile-table delta over exact installed0.1.3; other algorithms unchanged')
+        balance['hp']['sentinel']=17000
+        balance['baselineSourceInputs']=balance.pop('sourceInputs',[])
+        patch_source=Path(plan['build'])/'delta/art/sentinel/game_ready_r78/checks/Program.cs'
+        balance['sourceInputs']=[dict(path=str(patch_source),sha256=sha(patch_source),role='committed exact baseline DLL table-patch recipe')]
+        balance['baselineAssemblySha256']=rows[2]['before_sha256']
+        for f in balance['files']:
+            for row in rows[2:4]:
+                if Path(f['path']).name.lower()==Path(row['target']).name.lower():f['sha256']=row['sha256']
+        balance.setdefault('sentinelUpdates',[]).append(result)
+        write(roster_record,balance)
         write(record,receipt);write(ROOT/'install_receipt.json',result);write(HERE/'install_receipt.json',result)
         # Separate current companion receipts; historical ABI and recruitment receipts stay immutable.
         write(REPO/'runtime/roster-balance/sentinel-r78-installed.json',result)
@@ -87,6 +102,7 @@ def install(plan,dry,lock):
             closed()
             for i,row in enumerate(rows):shutil.copy2(backup/(str(i)+'_'+Path(row['target']).name),row['target'])
             shutil.copy2(backup/'installed.json',record)
+            shutil.copy2(backup/'roster-installed.json',roster_record)
             run(['dotnet',plan['abi'],'--game',game,'--native','--quiet'],runroot/'abi_rollback.log')
             lock.journal(str(game),dict(session='Sol Sentinel R78',action='rollback',summary='Restored six baseline files and receipt after failed R78 install',receipt=str(runroot)))
         failure=dict(status='ROLLED_BACK' if changed else 'REFUSED',error=str(e),rolledBack=changed,backup=str(backup),gameStarted=False,liveAcceptance='OPEN')
