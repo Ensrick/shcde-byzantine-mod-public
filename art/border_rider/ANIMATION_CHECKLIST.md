@@ -324,3 +324,12 @@ poses check real endpoints and protected original motion/other visible surfaces.
 Complete native material front/side/loop review: review/bow_mount_r135/README.md.
 Author source verdict, other action/variant propagation, final export/timing and
 live acceptance remain pending. No game launch or install.
+
+
+## R135 bow mount source approval
+
+Author: "Excellent! What do we need next?" Shown R135 bow/case saddle fit is
+3D-APPROVED; exact source/media in review/bow_mount_r135/approval.json.
+Next uncompleted source task: spear-ready stationary rest and attentive states,
+shield carried and bow cased. Other actions/variants, export and live QA pending.
+No game launch or install.
