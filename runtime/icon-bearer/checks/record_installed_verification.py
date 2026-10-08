@@ -23,6 +23,13 @@ def main():
         '/ByzantineIconBearerController/ByzantineIconBearerController.dll'))
     assert owned['Status'] == 'OK' and not owned['Errors'], owned
     assert owned['Sha256'].upper() == sha(target/'ByzantineIconBearerController.dll')
+    main_owner = next(p for p in abi['Plugins'] if p['Path'].replace('\\','/').endswith(
+        '/ByzantineUnits/ByzantineUnits.dll'))
+    current_owner_hash = sha(args.game/'BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll')
+    assert main_owner['Sha256'].upper() == current_owner_hash, 'Owner changed after ABI audit'
+    owner_receipt = json.loads((ROOT/'runtime/units/installed.json').read_text())
+    owner_file = next(f for f in owner_receipt['files'] if f['path'] == 'ByzantineUnits.dll')
+    assert owner_file['sha256'].upper() == current_owner_hash, 'Owner receipt mismatch'
     config = args.game/'BepInEx/config/ByzantinePreview.cfg'
     assert 'BroadCheer = true' in config.read_text(encoding='utf-8-sig')
     current = json.loads((ROOT/'art/icon_bearer/review/victory_r8/CURRENT.json').read_text())
@@ -36,7 +43,10 @@ def main():
         'approvedSceneSha256':receipt['victory']['sceneSha256'],
         'files':receipt['files'], 'allOwnedHashesMatch':True,
         'initialOwnerDllSha256':receipt['ownerDllSha256'],
-        'currentOwnerDllSha256':sha(args.game/'BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'),
+        'currentOwnerDllSha256':current_owner_hash,
+        'currentOwnerAssembly':main_owner['Assembly'],
+        'currentOwnerSourceCommit':owner_receipt['sourceCommit'],
+        'currentOwnerReceipt':'runtime/units/installed.json',
         'nativeMenuSetting':receipt['nativeMenuConfig']['setting'],
         'nativeMenuConfigSha256':sha(config), 'rollback':receipt['backup'],
         'bootstrap':receipt['dependencyStack']['bootstrap'],
@@ -44,7 +54,7 @@ def main():
         'wholeInstallAbi':{
             'checkedAtUtc':abi['CheckedAtUtc'], 'seVersion':abi['SeVersion'],
             'seSha256':abi['SeSha256'], 'nativeSha256':abi['NativeSha256'],
-            'summary':abi['Summary'], 'owner':owned['Assembly'],
+            'summary':abi['Summary'], 'controller':owned['Assembly'],
             'controllerStatus':owned['Status'], 'controllerErrors':owned['Errors'],
             'blockedAssemblies':current['integration_blockers'],
             'warnings':[{ 'assembly':p['Assembly'], 'warnings':p['Warnings'] }

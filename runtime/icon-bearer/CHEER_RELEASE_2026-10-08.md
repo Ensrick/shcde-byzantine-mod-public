@@ -133,3 +133,14 @@ Coordination notice: the cheer delivery also maintained the complete official
 BepInEx5.4.23.5 bundle. Any pending owner plan that pins older bootstrap bytes
 must refresh its dependency review and committed build rather than relaxing the
 hash gate. No owner art, source, DLL or installation receipt was changed here.
+
+Resolved at08:44 Chicago: the Sentinel chat installed ByzantineUnits0.1.57
+from `d270e0d7ae0574f721da9e444e07f0ef2e12d0b8` against the maintained stack.
+The cheer chat then reran its exact whole-install gate: **PASS,23 assemblies,
+zero broken references**,370 SE patterns located and53 native sites checked.
+Five existing shared-site warnings remain recorded; this offline audit does
+not establish live hook coexistence or author acceptance. The private cheer
+controller has zero errors/warnings, and all twelve installed cheer/art hashes
+still match. Fresh official dependency review also passes all276 members.
+`CHEER_INSTALL_VERIFICATION_2026-10-08.json` pins both the unchanged cheer DLL
+and the corrected shared owner. The earlier blocker above is historical.
