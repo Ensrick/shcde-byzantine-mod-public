@@ -77,4 +77,4 @@ These approvals concern displayed motion on the revised armor/helmet, not the le
 
 | Victory (R118) | PROPOSED - rejected shield | animation_review/victory_shield_r119/r118_verdict.json | Author: "No good, his shield is upside down, the right arm is fine" (2026-10-08) | Right arm/sword motion separately 3D-approved. Failed scene/media frozen; whole action rejected. |
 
-| Victory shield correction (R119) | PROPOSED | animation_review/victory_shield_r119/manifest.json | Author verdict pending | Kite turned180 degrees within its face plane;169 source RED/candidate GREEN samples, every66-bone pose/sword world matrix and protected data exact. Full three-view inspection; no export/install. |
+| Victory shield correction (R119) | 3D-APPROVED | animation_review/victory_facings_r120/r119_approval.json; exact scene hash, review commit0bb8bc0a | Author: "Ok, good, next?" (2026-10-08) | Corrected full celebration on sword/shield kit approved. Native migration, idle transition, eight-facing export and game Cheer routing/QA remain open. |

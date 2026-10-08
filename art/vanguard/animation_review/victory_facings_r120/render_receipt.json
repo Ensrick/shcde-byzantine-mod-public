@@ -1,0 +1,7557 @@
+{
+  "schema": "vanguard_celebration_facing_review/1",
+  "state": "PROPOSED facing review from3D-approved R119",
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-victory-shield-r119\\vanguard_victory_shield_r119.blend",
+  "sha256": "faced2e90051e5d6a8a334a9639962fa38fb158820732a7bf6fbe852fa68795d",
+  "source_commit": "0bb8bc0a",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R118_Actual_Hoplite_Celebration",
+  "root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-victory-facings-r120",
+  "config": "art/hoplite/sprites/sprite_config.json",
+  "config_sha256": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+  "camera": {
+    "type": "ORTHO",
+    "elevation_deg": 30.0,
+    "looks_from": "-Y",
+    "px_per_m": 57.37,
+    "ortho_scale_m": 6.693393707,
+    "canvas": [
+      384,
+      384
+    ],
+    "pivot_px_bottom_left": [
+      192,
+      144
+    ],
+    "pivot_px_top_left": [
+      192,
+      240
+    ],
+    "pivot_projected_check": [
+      192.0,
+      144.000172
+    ],
+    "location_m": [
+      0.0,
+      -25.562426,
+      15.720581
+    ],
+    "view_dir": [
+      0.0,
+      0.866025,
+      -0.5
+    ],
+    "ground_point_m": [
+      0.0,
+      0.0,
+      -0.004000000189989805
+    ]
+  },
+  "lighting": {
+    "key": {
+      "location_m": [
+        -4.6,
+        -2.6,
+        5.8
+      ],
+      "energy_w": 380.0,
+      "size_m": 1.600000023841858,
+      "aimed_at_target": true,
+      "rotation_euler": [
+        0.833352,
+        0.0,
+        -1.056345
+      ]
+    },
+    "fill": {
+      "location_m": [
+        -0.4,
+        -5.0,
+        2.4
+      ],
+      "energy_w": 220.0,
+      "size_m": 4.0,
+      "aimed_at_target": true,
+      "rotation_euler": [
+        1.298615,
+        -0.0,
+        -0.07983
+      ]
+    },
+    "world": {
+      "color": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "strength": 0.4
+    },
+    "preset": "hoplite-b"
+  },
+  "samples": 8,
+  "source_fps": 24,
+  "preview_fps": 12,
+  "frames": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83
+  ],
+  "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "shadow": {
+    "source": "WGP:106, VSF:15-24: posed-mesh silhouette projected to (x + 0.035 z, y - 0.09 z), union rasterised at 3x, Lanczos down, black at alpha 149/255.",
+    "shear": [
+      0.035,
+      -0.09
+    ],
+    "alpha": 149,
+    "supersample": 3,
+    "exclude_objects": [
+      "Byzantine_Right_Hand_Spear",
+      "B2_Blood"
+    ],
+    "exclude_note": "the spear per the brief; the deaths' blood pool lies flat on the ground and casts nothing"
+  },
+  "rows": [
+    {
+      "key": "p001_d0",
+      "frame": 1,
+      "facing": 0,
+      "image": "p001_d0.png",
+      "bounds_px": [
+        157.81,
+        140.17,
+        218.67,
+        254.82
+      ],
+      "body_bounds_px": [
+        157.81,
+        140.17,
+        215.91,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p001_d1",
+      "frame": 1,
+      "facing": 1,
+      "image": "p001_d1.png",
+      "bounds_px": [
+        172.34,
+        144.93,
+        211.17,
+        256.33
+      ],
+      "body_bounds_px": [
+        172.34,
+        144.93,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p001_d2",
+      "frame": 1,
+      "facing": 2,
+      "image": "p001_d2.png",
+      "bounds_px": [
+        168.64,
+        143.35,
+        231.65,
+        255.51
+      ],
+      "body_bounds_px": [
+        168.64,
+        143.35,
+        230.6,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p001_d3",
+      "frame": 1,
+      "facing": 3,
+      "image": "p001_d3.png",
+      "bounds_px": [
+        167.36,
+        136.35,
+        243.1,
+        249.97
+      ],
+      "body_bounds_px": [
+        167.36,
+        136.35,
+        241.74,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p001_d4",
+      "frame": 1,
+      "facing": 4,
+      "image": "p001_d4.png",
+      "bounds_px": [
+        168.09,
+        128.04,
+        228.04,
+        260.69
+      ],
+      "body_bounds_px": [
+        168.09,
+        128.04,
+        226.19,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p001_d5",
+      "frame": 1,
+      "facing": 5,
+      "image": "p001_d5.png",
+      "bounds_px": [
+        172.86,
+        123.28,
+        211.87,
+        266.71
+      ],
+      "body_bounds_px": [
+        172.86,
+        123.28,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p001_d6",
+      "frame": 1,
+      "facing": 6,
+      "image": "p001_d6.png",
+      "bounds_px": [
+        153.4,
+        124.87,
+        217.75,
+        259.69
+      ],
+      "body_bounds_px": [
+        153.4,
+        124.87,
+        215.36,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p001_d7",
+      "frame": 1,
+      "facing": 7,
+      "image": "p001_d7.png",
+      "bounds_px": [
+        142.26,
+        131.86,
+        219.01,
+        250.1
+      ],
+      "body_bounds_px": [
+        142.26,
+        131.86,
+        216.64,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p003_d0",
+      "frame": 3,
+      "facing": 0,
+      "image": "p003_d0.png",
+      "bounds_px": [
+        154.73,
+        137.34,
+        220.27,
+        254.87
+      ],
+      "body_bounds_px": [
+        154.73,
+        137.34,
+        217.3,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p003_d1",
+      "frame": 3,
+      "facing": 1,
+      "image": "p003_d1.png",
+      "bounds_px": [
+        172.34,
+        140.92,
+        211.17,
+        257.72
+      ],
+      "body_bounds_px": [
+        172.34,
+        140.92,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p003_d2",
+      "frame": 3,
+      "facing": 2,
+      "image": "p003_d2.png",
+      "bounds_px": [
+        168.79,
+        138.65,
+        233.9,
+        256.47
+      ],
+      "body_bounds_px": [
+        168.79,
+        138.65,
+        232.71,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p003_d3",
+      "frame": 3,
+      "facing": 3,
+      "image": "p003_d3.png",
+      "bounds_px": [
+        165.79,
+        130.46,
+        246.6,
+        250.5
+      ],
+      "body_bounds_px": [
+        165.79,
+        130.46,
+        245.11,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p003_d4",
+      "frame": 3,
+      "facing": 4,
+      "image": "p003_d4.png",
+      "bounds_px": [
+        166.7,
+        121.71,
+        231.4,
+        261.9
+      ],
+      "body_bounds_px": [
+        166.7,
+        121.71,
+        229.27,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p003_d5",
+      "frame": 3,
+      "facing": 5,
+      "image": "p003_d5.png",
+      "bounds_px": [
+        172.86,
+        117.55,
+        211.87,
+        268.57
+      ],
+      "body_bounds_px": [
+        172.86,
+        117.55,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p003_d6",
+      "frame": 3,
+      "facing": 6,
+      "image": "p003_d6.png",
+      "bounds_px": [
+        151.29,
+        120.4,
+        217.71,
+        261.47
+      ],
+      "body_bounds_px": [
+        151.29,
+        120.4,
+        215.21,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p003_d7",
+      "frame": 3,
+      "facing": 7,
+      "image": "p003_d7.png",
+      "bounds_px": [
+        138.89,
+        128.6,
+        220.74,
+        250.1
+      ],
+      "body_bounds_px": [
+        138.89,
+        128.6,
+        218.21,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p005_d0",
+      "frame": 5,
+      "facing": 0,
+      "image": "p005_d0.png",
+      "bounds_px": [
+        152.2,
+        134.79,
+        221.33,
+        255.51
+      ],
+      "body_bounds_px": [
+        152.2,
+        134.79,
+        218.15,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p005_d1",
+      "frame": 5,
+      "facing": 1,
+      "image": "p005_d1.png",
+      "bounds_px": [
+        172.34,
+        137.76,
+        211.17,
+        258.48
+      ],
+      "body_bounds_px": [
+        172.34,
+        137.76,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p005_d2",
+      "frame": 5,
+      "facing": 2,
+      "image": "p005_d2.png",
+      "bounds_px": [
+        169.54,
+        133.41,
+        234.25,
+        257.17
+      ],
+      "body_bounds_px": [
+        169.54,
+        133.41,
+        233.01,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p005_d3",
+      "frame": 5,
+      "facing": 3,
+      "image": "p005_d3.png",
+      "bounds_px": [
+        165.36,
+        124.27,
+        248.4,
+        250.81
+      ],
+      "body_bounds_px": [
+        165.36,
+        124.27,
+        246.84,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p005_d4",
+      "frame": 5,
+      "facing": 4,
+      "image": "p005_d4.png",
+      "bounds_px": [
+        165.85,
+        115.7,
+        234.11,
+        262.13
+      ],
+      "body_bounds_px": [
+        165.85,
+        115.7,
+        231.8,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p005_d5",
+      "frame": 5,
+      "facing": 5,
+      "image": "p005_d5.png",
+      "bounds_px": [
+        172.86,
+        112.73,
+        211.87,
+        269.52
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.73,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p005_d6",
+      "frame": 5,
+      "facing": 6,
+      "image": "p005_d6.png",
+      "bounds_px": [
+        150.99,
+        117.09,
+        217.13,
+        262.93
+      ],
+      "body_bounds_px": [
+        150.99,
+        117.09,
+        214.46,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p005_d7",
+      "frame": 5,
+      "facing": 7,
+      "image": "p005_d7.png",
+      "bounds_px": [
+        137.16,
+        126.22,
+        221.67,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.16,
+        126.22,
+        218.64,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p007_d0",
+      "frame": 7,
+      "facing": 0,
+      "image": "p007_d0.png",
+      "bounds_px": [
+        153.31,
+        133.74,
+        222.0,
+        258.02
+      ],
+      "body_bounds_px": [
+        153.31,
+        133.74,
+        218.6,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p007_d1",
+      "frame": 7,
+      "facing": 1,
+      "image": "p007_d1.png",
+      "bounds_px": [
+        172.34,
+        134.94,
+        211.17,
+        259.22
+      ],
+      "body_bounds_px": [
+        172.34,
+        134.94,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p007_d2",
+      "frame": 7,
+      "facing": 2,
+      "image": "p007_d2.png",
+      "bounds_px": [
+        168.25,
+        128.48,
+        235.08,
+        257.67
+      ],
+      "body_bounds_px": [
+        168.25,
+        128.48,
+        233.7,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p007_d3",
+      "frame": 7,
+      "facing": 3,
+      "image": "p007_d3.png",
+      "bounds_px": [
+        165.34,
+        118.14,
+        247.87,
+        250.74
+      ],
+      "body_bounds_px": [
+        165.34,
+        118.14,
+        246.15,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p007_d4",
+      "frame": 7,
+      "facing": 4,
+      "image": "p007_d4.png",
+      "bounds_px": [
+        165.4,
+        109.98,
+        233.17,
+        262.65
+      ],
+      "body_bounds_px": [
+        165.4,
+        109.98,
+        230.69,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p007_d5",
+      "frame": 7,
+      "facing": 5,
+      "image": "p007_d5.png",
+      "bounds_px": [
+        172.86,
+        108.78,
+        211.87,
+        269.38
+      ],
+      "body_bounds_px": [
+        172.86,
+        108.78,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p007_d6",
+      "frame": 7,
+      "facing": 6,
+      "image": "p007_d6.png",
+      "bounds_px": [
+        150.3,
+        115.23,
+        220.53,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.3,
+        115.23,
+        215.75,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p007_d7",
+      "frame": 7,
+      "facing": 7,
+      "image": "p007_d7.png",
+      "bounds_px": [
+        137.85,
+        125.57,
+        222.94,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.85,
+        125.57,
+        218.66,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p009_d0",
+      "frame": 9,
+      "facing": 0,
+      "image": "p009_d0.png",
+      "bounds_px": [
+        153.66,
+        131.94,
+        223.75,
+        259.81
+      ],
+      "body_bounds_px": [
+        153.66,
+        131.94,
+        220.18,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p009_d1",
+      "frame": 9,
+      "facing": 1,
+      "image": "p009_d1.png",
+      "bounds_px": [
+        172.34,
+        132.7,
+        211.17,
+        260.56
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.7,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p009_d2",
+      "frame": 9,
+      "facing": 2,
+      "image": "p009_d2.png",
+      "bounds_px": [
+        165.02,
+        125.11,
+        234.95,
+        258.68
+      ],
+      "body_bounds_px": [
+        165.02,
+        125.11,
+        233.47,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p009_d3",
+      "frame": 9,
+      "facing": 3,
+      "image": "p009_d3.png",
+      "bounds_px": [
+        163.48,
+        113.62,
+        247.17,
+        251.01
+      ],
+      "body_bounds_px": [
+        163.48,
+        113.62,
+        245.35,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p009_d4",
+      "frame": 9,
+      "facing": 4,
+      "image": "p009_d4.png",
+      "bounds_px": [
+        163.82,
+        104.96,
+        232.9,
+        262.66
+      ],
+      "body_bounds_px": [
+        163.82,
+        104.96,
+        230.34,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p009_d5",
+      "frame": 9,
+      "facing": 5,
+      "image": "p009_d5.png",
+      "bounds_px": [
+        172.86,
+        104.21,
+        211.87,
+        269.09
+      ],
+      "body_bounds_px": [
+        172.86,
+        104.21,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p009_d6",
+      "frame": 9,
+      "facing": 6,
+      "image": "p009_d6.png",
+      "bounds_px": [
+        150.53,
+        111.8,
+        223.89,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.53,
+        111.8,
+        218.98,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p009_d7",
+      "frame": 9,
+      "facing": 7,
+      "image": "p009_d7.png",
+      "bounds_px": [
+        138.65,
+        123.29,
+        225.41,
+        251.15
+      ],
+      "body_bounds_px": [
+        138.65,
+        123.29,
+        220.52,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p011_d0",
+      "frame": 11,
+      "facing": 0,
+      "image": "p011_d0.png",
+      "bounds_px": [
+        153.66,
+        131.94,
+        223.75,
+        259.81
+      ],
+      "body_bounds_px": [
+        153.66,
+        131.94,
+        220.18,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p011_d1",
+      "frame": 11,
+      "facing": 1,
+      "image": "p011_d1.png",
+      "bounds_px": [
+        172.34,
+        132.7,
+        211.17,
+        260.56
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.7,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p011_d2",
+      "frame": 11,
+      "facing": 2,
+      "image": "p011_d2.png",
+      "bounds_px": [
+        165.02,
+        125.11,
+        234.95,
+        258.68
+      ],
+      "body_bounds_px": [
+        165.02,
+        125.11,
+        233.47,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p011_d3",
+      "frame": 11,
+      "facing": 3,
+      "image": "p011_d3.png",
+      "bounds_px": [
+        163.48,
+        113.62,
+        247.17,
+        251.01
+      ],
+      "body_bounds_px": [
+        163.48,
+        113.62,
+        245.35,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p011_d4",
+      "frame": 11,
+      "facing": 4,
+      "image": "p011_d4.png",
+      "bounds_px": [
+        163.82,
+        104.96,
+        232.9,
+        262.66
+      ],
+      "body_bounds_px": [
+        163.82,
+        104.96,
+        230.34,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p011_d5",
+      "frame": 11,
+      "facing": 5,
+      "image": "p011_d5.png",
+      "bounds_px": [
+        172.86,
+        104.21,
+        211.87,
+        269.09
+      ],
+      "body_bounds_px": [
+        172.86,
+        104.21,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p011_d6",
+      "frame": 11,
+      "facing": 6,
+      "image": "p011_d6.png",
+      "bounds_px": [
+        150.53,
+        111.8,
+        223.89,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.53,
+        111.8,
+        218.98,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p011_d7",
+      "frame": 11,
+      "facing": 7,
+      "image": "p011_d7.png",
+      "bounds_px": [
+        138.65,
+        123.29,
+        225.41,
+        251.15
+      ],
+      "body_bounds_px": [
+        138.65,
+        123.29,
+        220.52,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p013_d0",
+      "frame": 13,
+      "facing": 0,
+      "image": "p013_d0.png",
+      "bounds_px": [
+        153.31,
+        133.74,
+        222.0,
+        258.02
+      ],
+      "body_bounds_px": [
+        153.31,
+        133.74,
+        218.6,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p013_d1",
+      "frame": 13,
+      "facing": 1,
+      "image": "p013_d1.png",
+      "bounds_px": [
+        172.34,
+        134.94,
+        211.17,
+        259.22
+      ],
+      "body_bounds_px": [
+        172.34,
+        134.94,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p013_d2",
+      "frame": 13,
+      "facing": 2,
+      "image": "p013_d2.png",
+      "bounds_px": [
+        168.25,
+        128.48,
+        235.08,
+        257.67
+      ],
+      "body_bounds_px": [
+        168.25,
+        128.48,
+        233.7,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p013_d3",
+      "frame": 13,
+      "facing": 3,
+      "image": "p013_d3.png",
+      "bounds_px": [
+        165.34,
+        118.14,
+        247.87,
+        250.74
+      ],
+      "body_bounds_px": [
+        165.34,
+        118.14,
+        246.15,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p013_d4",
+      "frame": 13,
+      "facing": 4,
+      "image": "p013_d4.png",
+      "bounds_px": [
+        165.4,
+        109.98,
+        233.17,
+        262.65
+      ],
+      "body_bounds_px": [
+        165.4,
+        109.98,
+        230.69,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p013_d5",
+      "frame": 13,
+      "facing": 5,
+      "image": "p013_d5.png",
+      "bounds_px": [
+        172.86,
+        108.78,
+        211.87,
+        269.38
+      ],
+      "body_bounds_px": [
+        172.86,
+        108.78,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p013_d6",
+      "frame": 13,
+      "facing": 6,
+      "image": "p013_d6.png",
+      "bounds_px": [
+        150.3,
+        115.23,
+        220.53,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.3,
+        115.23,
+        215.75,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p013_d7",
+      "frame": 13,
+      "facing": 7,
+      "image": "p013_d7.png",
+      "bounds_px": [
+        137.85,
+        125.57,
+        222.94,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.85,
+        125.57,
+        218.66,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p015_d0",
+      "frame": 15,
+      "facing": 0,
+      "image": "p015_d0.png",
+      "bounds_px": [
+        152.2,
+        134.79,
+        221.33,
+        255.51
+      ],
+      "body_bounds_px": [
+        152.2,
+        134.79,
+        218.15,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p015_d1",
+      "frame": 15,
+      "facing": 1,
+      "image": "p015_d1.png",
+      "bounds_px": [
+        172.34,
+        137.76,
+        211.17,
+        258.48
+      ],
+      "body_bounds_px": [
+        172.34,
+        137.76,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p015_d2",
+      "frame": 15,
+      "facing": 2,
+      "image": "p015_d2.png",
+      "bounds_px": [
+        169.54,
+        133.41,
+        234.25,
+        257.17
+      ],
+      "body_bounds_px": [
+        169.54,
+        133.41,
+        233.01,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p015_d3",
+      "frame": 15,
+      "facing": 3,
+      "image": "p015_d3.png",
+      "bounds_px": [
+        165.36,
+        124.27,
+        248.4,
+        250.81
+      ],
+      "body_bounds_px": [
+        165.36,
+        124.27,
+        246.84,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p015_d4",
+      "frame": 15,
+      "facing": 4,
+      "image": "p015_d4.png",
+      "bounds_px": [
+        165.85,
+        115.7,
+        234.11,
+        262.13
+      ],
+      "body_bounds_px": [
+        165.85,
+        115.7,
+        231.8,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p015_d5",
+      "frame": 15,
+      "facing": 5,
+      "image": "p015_d5.png",
+      "bounds_px": [
+        172.86,
+        112.73,
+        211.87,
+        269.52
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.73,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p015_d6",
+      "frame": 15,
+      "facing": 6,
+      "image": "p015_d6.png",
+      "bounds_px": [
+        150.99,
+        117.09,
+        217.13,
+        262.93
+      ],
+      "body_bounds_px": [
+        150.99,
+        117.09,
+        214.46,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p015_d7",
+      "frame": 15,
+      "facing": 7,
+      "image": "p015_d7.png",
+      "bounds_px": [
+        137.16,
+        126.22,
+        221.67,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.16,
+        126.22,
+        218.64,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p017_d0",
+      "frame": 17,
+      "facing": 0,
+      "image": "p017_d0.png",
+      "bounds_px": [
+        154.73,
+        137.34,
+        220.27,
+        254.87
+      ],
+      "body_bounds_px": [
+        154.73,
+        137.34,
+        217.3,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p017_d1",
+      "frame": 17,
+      "facing": 1,
+      "image": "p017_d1.png",
+      "bounds_px": [
+        172.34,
+        140.92,
+        211.17,
+        257.72
+      ],
+      "body_bounds_px": [
+        172.34,
+        140.92,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p017_d2",
+      "frame": 17,
+      "facing": 2,
+      "image": "p017_d2.png",
+      "bounds_px": [
+        168.79,
+        138.65,
+        233.9,
+        256.47
+      ],
+      "body_bounds_px": [
+        168.79,
+        138.65,
+        232.71,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p017_d3",
+      "frame": 17,
+      "facing": 3,
+      "image": "p017_d3.png",
+      "bounds_px": [
+        165.79,
+        130.46,
+        246.6,
+        250.5
+      ],
+      "body_bounds_px": [
+        165.79,
+        130.46,
+        245.11,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p017_d4",
+      "frame": 17,
+      "facing": 4,
+      "image": "p017_d4.png",
+      "bounds_px": [
+        166.7,
+        121.71,
+        231.4,
+        261.9
+      ],
+      "body_bounds_px": [
+        166.7,
+        121.71,
+        229.27,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p017_d5",
+      "frame": 17,
+      "facing": 5,
+      "image": "p017_d5.png",
+      "bounds_px": [
+        172.86,
+        117.55,
+        211.87,
+        268.57
+      ],
+      "body_bounds_px": [
+        172.86,
+        117.55,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p017_d6",
+      "frame": 17,
+      "facing": 6,
+      "image": "p017_d6.png",
+      "bounds_px": [
+        151.29,
+        120.4,
+        217.71,
+        261.47
+      ],
+      "body_bounds_px": [
+        151.29,
+        120.4,
+        215.21,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p017_d7",
+      "frame": 17,
+      "facing": 7,
+      "image": "p017_d7.png",
+      "bounds_px": [
+        138.89,
+        128.6,
+        220.74,
+        250.1
+      ],
+      "body_bounds_px": [
+        138.89,
+        128.6,
+        218.21,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p019_d0",
+      "frame": 19,
+      "facing": 0,
+      "image": "p019_d0.png",
+      "bounds_px": [
+        157.81,
+        140.17,
+        218.67,
+        254.82
+      ],
+      "body_bounds_px": [
+        157.81,
+        140.17,
+        215.91,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p019_d1",
+      "frame": 19,
+      "facing": 1,
+      "image": "p019_d1.png",
+      "bounds_px": [
+        172.34,
+        144.93,
+        211.17,
+        256.33
+      ],
+      "body_bounds_px": [
+        172.34,
+        144.93,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p019_d2",
+      "frame": 19,
+      "facing": 2,
+      "image": "p019_d2.png",
+      "bounds_px": [
+        168.64,
+        143.35,
+        231.65,
+        255.51
+      ],
+      "body_bounds_px": [
+        168.64,
+        143.35,
+        230.6,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p019_d3",
+      "frame": 19,
+      "facing": 3,
+      "image": "p019_d3.png",
+      "bounds_px": [
+        167.36,
+        136.35,
+        243.1,
+        249.97
+      ],
+      "body_bounds_px": [
+        167.36,
+        136.35,
+        241.74,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p019_d4",
+      "frame": 19,
+      "facing": 4,
+      "image": "p019_d4.png",
+      "bounds_px": [
+        168.09,
+        128.04,
+        228.04,
+        260.69
+      ],
+      "body_bounds_px": [
+        168.09,
+        128.04,
+        226.19,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p019_d5",
+      "frame": 19,
+      "facing": 5,
+      "image": "p019_d5.png",
+      "bounds_px": [
+        172.86,
+        123.28,
+        211.87,
+        266.71
+      ],
+      "body_bounds_px": [
+        172.86,
+        123.28,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p019_d6",
+      "frame": 19,
+      "facing": 6,
+      "image": "p019_d6.png",
+      "bounds_px": [
+        153.4,
+        124.87,
+        217.75,
+        259.69
+      ],
+      "body_bounds_px": [
+        153.4,
+        124.87,
+        215.36,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p019_d7",
+      "frame": 19,
+      "facing": 7,
+      "image": "p019_d7.png",
+      "bounds_px": [
+        142.26,
+        131.86,
+        219.01,
+        250.1
+      ],
+      "body_bounds_px": [
+        142.26,
+        131.86,
+        216.64,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p021_d0",
+      "frame": 21,
+      "facing": 0,
+      "image": "p021_d0.png",
+      "bounds_px": [
+        154.73,
+        137.34,
+        220.27,
+        254.87
+      ],
+      "body_bounds_px": [
+        154.73,
+        137.34,
+        217.3,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p021_d1",
+      "frame": 21,
+      "facing": 1,
+      "image": "p021_d1.png",
+      "bounds_px": [
+        172.34,
+        140.92,
+        211.17,
+        257.72
+      ],
+      "body_bounds_px": [
+        172.34,
+        140.92,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p021_d2",
+      "frame": 21,
+      "facing": 2,
+      "image": "p021_d2.png",
+      "bounds_px": [
+        168.79,
+        138.65,
+        233.9,
+        256.47
+      ],
+      "body_bounds_px": [
+        168.79,
+        138.65,
+        232.71,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p021_d3",
+      "frame": 21,
+      "facing": 3,
+      "image": "p021_d3.png",
+      "bounds_px": [
+        165.79,
+        130.46,
+        246.6,
+        250.5
+      ],
+      "body_bounds_px": [
+        165.79,
+        130.46,
+        245.11,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p021_d4",
+      "frame": 21,
+      "facing": 4,
+      "image": "p021_d4.png",
+      "bounds_px": [
+        166.7,
+        121.71,
+        231.4,
+        261.9
+      ],
+      "body_bounds_px": [
+        166.7,
+        121.71,
+        229.27,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p021_d5",
+      "frame": 21,
+      "facing": 5,
+      "image": "p021_d5.png",
+      "bounds_px": [
+        172.86,
+        117.55,
+        211.87,
+        268.57
+      ],
+      "body_bounds_px": [
+        172.86,
+        117.55,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p021_d6",
+      "frame": 21,
+      "facing": 6,
+      "image": "p021_d6.png",
+      "bounds_px": [
+        151.29,
+        120.4,
+        217.71,
+        261.47
+      ],
+      "body_bounds_px": [
+        151.29,
+        120.4,
+        215.21,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p021_d7",
+      "frame": 21,
+      "facing": 7,
+      "image": "p021_d7.png",
+      "bounds_px": [
+        138.89,
+        128.6,
+        220.74,
+        250.1
+      ],
+      "body_bounds_px": [
+        138.89,
+        128.6,
+        218.21,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p023_d0",
+      "frame": 23,
+      "facing": 0,
+      "image": "p023_d0.png",
+      "bounds_px": [
+        152.2,
+        134.79,
+        221.33,
+        255.51
+      ],
+      "body_bounds_px": [
+        152.2,
+        134.79,
+        218.15,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p023_d1",
+      "frame": 23,
+      "facing": 1,
+      "image": "p023_d1.png",
+      "bounds_px": [
+        172.34,
+        137.76,
+        211.17,
+        258.48
+      ],
+      "body_bounds_px": [
+        172.34,
+        137.76,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p023_d2",
+      "frame": 23,
+      "facing": 2,
+      "image": "p023_d2.png",
+      "bounds_px": [
+        169.54,
+        133.41,
+        234.25,
+        257.17
+      ],
+      "body_bounds_px": [
+        169.54,
+        133.41,
+        233.01,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p023_d3",
+      "frame": 23,
+      "facing": 3,
+      "image": "p023_d3.png",
+      "bounds_px": [
+        165.36,
+        124.27,
+        248.4,
+        250.81
+      ],
+      "body_bounds_px": [
+        165.36,
+        124.27,
+        246.84,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p023_d4",
+      "frame": 23,
+      "facing": 4,
+      "image": "p023_d4.png",
+      "bounds_px": [
+        165.85,
+        115.7,
+        234.11,
+        262.13
+      ],
+      "body_bounds_px": [
+        165.85,
+        115.7,
+        231.8,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p023_d5",
+      "frame": 23,
+      "facing": 5,
+      "image": "p023_d5.png",
+      "bounds_px": [
+        172.86,
+        112.73,
+        211.87,
+        269.52
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.73,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p023_d6",
+      "frame": 23,
+      "facing": 6,
+      "image": "p023_d6.png",
+      "bounds_px": [
+        150.99,
+        117.09,
+        217.13,
+        262.93
+      ],
+      "body_bounds_px": [
+        150.99,
+        117.09,
+        214.46,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p023_d7",
+      "frame": 23,
+      "facing": 7,
+      "image": "p023_d7.png",
+      "bounds_px": [
+        137.16,
+        126.22,
+        221.67,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.16,
+        126.22,
+        218.64,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p025_d0",
+      "frame": 25,
+      "facing": 0,
+      "image": "p025_d0.png",
+      "bounds_px": [
+        153.31,
+        133.74,
+        222.0,
+        258.02
+      ],
+      "body_bounds_px": [
+        153.31,
+        133.74,
+        218.6,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p025_d1",
+      "frame": 25,
+      "facing": 1,
+      "image": "p025_d1.png",
+      "bounds_px": [
+        172.34,
+        134.94,
+        211.17,
+        259.22
+      ],
+      "body_bounds_px": [
+        172.34,
+        134.94,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p025_d2",
+      "frame": 25,
+      "facing": 2,
+      "image": "p025_d2.png",
+      "bounds_px": [
+        168.25,
+        128.48,
+        235.08,
+        257.67
+      ],
+      "body_bounds_px": [
+        168.25,
+        128.48,
+        233.7,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p025_d3",
+      "frame": 25,
+      "facing": 3,
+      "image": "p025_d3.png",
+      "bounds_px": [
+        165.34,
+        118.14,
+        247.87,
+        250.74
+      ],
+      "body_bounds_px": [
+        165.34,
+        118.14,
+        246.15,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p025_d4",
+      "frame": 25,
+      "facing": 4,
+      "image": "p025_d4.png",
+      "bounds_px": [
+        165.4,
+        109.98,
+        233.17,
+        262.65
+      ],
+      "body_bounds_px": [
+        165.4,
+        109.98,
+        230.69,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p025_d5",
+      "frame": 25,
+      "facing": 5,
+      "image": "p025_d5.png",
+      "bounds_px": [
+        172.86,
+        108.78,
+        211.87,
+        269.38
+      ],
+      "body_bounds_px": [
+        172.86,
+        108.78,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p025_d6",
+      "frame": 25,
+      "facing": 6,
+      "image": "p025_d6.png",
+      "bounds_px": [
+        150.3,
+        115.23,
+        220.53,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.3,
+        115.23,
+        215.75,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p025_d7",
+      "frame": 25,
+      "facing": 7,
+      "image": "p025_d7.png",
+      "bounds_px": [
+        137.85,
+        125.57,
+        222.94,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.85,
+        125.57,
+        218.66,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p027_d0",
+      "frame": 27,
+      "facing": 0,
+      "image": "p027_d0.png",
+      "bounds_px": [
+        153.66,
+        131.94,
+        223.75,
+        259.81
+      ],
+      "body_bounds_px": [
+        153.66,
+        131.94,
+        220.18,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p027_d1",
+      "frame": 27,
+      "facing": 1,
+      "image": "p027_d1.png",
+      "bounds_px": [
+        172.34,
+        132.7,
+        211.17,
+        260.56
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.7,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p027_d2",
+      "frame": 27,
+      "facing": 2,
+      "image": "p027_d2.png",
+      "bounds_px": [
+        165.02,
+        125.11,
+        234.95,
+        258.68
+      ],
+      "body_bounds_px": [
+        165.02,
+        125.11,
+        233.47,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p027_d3",
+      "frame": 27,
+      "facing": 3,
+      "image": "p027_d3.png",
+      "bounds_px": [
+        163.48,
+        113.62,
+        247.17,
+        251.01
+      ],
+      "body_bounds_px": [
+        163.48,
+        113.62,
+        245.35,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p027_d4",
+      "frame": 27,
+      "facing": 4,
+      "image": "p027_d4.png",
+      "bounds_px": [
+        163.82,
+        104.96,
+        232.9,
+        262.66
+      ],
+      "body_bounds_px": [
+        163.82,
+        104.96,
+        230.34,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p027_d5",
+      "frame": 27,
+      "facing": 5,
+      "image": "p027_d5.png",
+      "bounds_px": [
+        172.86,
+        104.21,
+        211.87,
+        269.09
+      ],
+      "body_bounds_px": [
+        172.86,
+        104.21,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p027_d6",
+      "frame": 27,
+      "facing": 6,
+      "image": "p027_d6.png",
+      "bounds_px": [
+        150.53,
+        111.8,
+        223.89,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.53,
+        111.8,
+        218.98,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p027_d7",
+      "frame": 27,
+      "facing": 7,
+      "image": "p027_d7.png",
+      "bounds_px": [
+        138.65,
+        123.29,
+        225.41,
+        251.15
+      ],
+      "body_bounds_px": [
+        138.65,
+        123.29,
+        220.52,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p029_d0",
+      "frame": 29,
+      "facing": 0,
+      "image": "p029_d0.png",
+      "bounds_px": [
+        153.66,
+        131.94,
+        223.75,
+        259.81
+      ],
+      "body_bounds_px": [
+        153.66,
+        131.94,
+        220.18,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p029_d1",
+      "frame": 29,
+      "facing": 1,
+      "image": "p029_d1.png",
+      "bounds_px": [
+        172.34,
+        132.7,
+        211.17,
+        260.56
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.7,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p029_d2",
+      "frame": 29,
+      "facing": 2,
+      "image": "p029_d2.png",
+      "bounds_px": [
+        165.02,
+        125.11,
+        234.95,
+        258.68
+      ],
+      "body_bounds_px": [
+        165.02,
+        125.11,
+        233.47,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p029_d3",
+      "frame": 29,
+      "facing": 3,
+      "image": "p029_d3.png",
+      "bounds_px": [
+        163.48,
+        113.62,
+        247.17,
+        251.01
+      ],
+      "body_bounds_px": [
+        163.48,
+        113.62,
+        245.35,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p029_d4",
+      "frame": 29,
+      "facing": 4,
+      "image": "p029_d4.png",
+      "bounds_px": [
+        163.82,
+        104.96,
+        232.9,
+        262.66
+      ],
+      "body_bounds_px": [
+        163.82,
+        104.96,
+        230.34,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p029_d5",
+      "frame": 29,
+      "facing": 5,
+      "image": "p029_d5.png",
+      "bounds_px": [
+        172.86,
+        104.21,
+        211.87,
+        269.09
+      ],
+      "body_bounds_px": [
+        172.86,
+        104.21,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p029_d6",
+      "frame": 29,
+      "facing": 6,
+      "image": "p029_d6.png",
+      "bounds_px": [
+        150.53,
+        111.8,
+        223.89,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.53,
+        111.8,
+        218.98,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p029_d7",
+      "frame": 29,
+      "facing": 7,
+      "image": "p029_d7.png",
+      "bounds_px": [
+        138.65,
+        123.29,
+        225.41,
+        251.15
+      ],
+      "body_bounds_px": [
+        138.65,
+        123.29,
+        220.52,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p031_d0",
+      "frame": 31,
+      "facing": 0,
+      "image": "p031_d0.png",
+      "bounds_px": [
+        153.31,
+        133.74,
+        222.0,
+        258.02
+      ],
+      "body_bounds_px": [
+        153.31,
+        133.74,
+        218.6,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p031_d1",
+      "frame": 31,
+      "facing": 1,
+      "image": "p031_d1.png",
+      "bounds_px": [
+        172.34,
+        134.94,
+        211.17,
+        259.22
+      ],
+      "body_bounds_px": [
+        172.34,
+        134.94,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p031_d2",
+      "frame": 31,
+      "facing": 2,
+      "image": "p031_d2.png",
+      "bounds_px": [
+        168.25,
+        128.48,
+        235.08,
+        257.67
+      ],
+      "body_bounds_px": [
+        168.25,
+        128.48,
+        233.7,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p031_d3",
+      "frame": 31,
+      "facing": 3,
+      "image": "p031_d3.png",
+      "bounds_px": [
+        165.34,
+        118.14,
+        247.87,
+        250.74
+      ],
+      "body_bounds_px": [
+        165.34,
+        118.14,
+        246.15,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p031_d4",
+      "frame": 31,
+      "facing": 4,
+      "image": "p031_d4.png",
+      "bounds_px": [
+        165.4,
+        109.98,
+        233.17,
+        262.65
+      ],
+      "body_bounds_px": [
+        165.4,
+        109.98,
+        230.69,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p031_d5",
+      "frame": 31,
+      "facing": 5,
+      "image": "p031_d5.png",
+      "bounds_px": [
+        172.86,
+        108.78,
+        211.87,
+        269.38
+      ],
+      "body_bounds_px": [
+        172.86,
+        108.78,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p031_d6",
+      "frame": 31,
+      "facing": 6,
+      "image": "p031_d6.png",
+      "bounds_px": [
+        150.3,
+        115.23,
+        220.53,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.3,
+        115.23,
+        215.75,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p031_d7",
+      "frame": 31,
+      "facing": 7,
+      "image": "p031_d7.png",
+      "bounds_px": [
+        137.85,
+        125.57,
+        222.94,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.85,
+        125.57,
+        218.66,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p033_d0",
+      "frame": 33,
+      "facing": 0,
+      "image": "p033_d0.png",
+      "bounds_px": [
+        152.2,
+        134.79,
+        221.33,
+        255.51
+      ],
+      "body_bounds_px": [
+        152.2,
+        134.79,
+        218.15,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p033_d1",
+      "frame": 33,
+      "facing": 1,
+      "image": "p033_d1.png",
+      "bounds_px": [
+        172.34,
+        137.76,
+        211.17,
+        258.48
+      ],
+      "body_bounds_px": [
+        172.34,
+        137.76,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p033_d2",
+      "frame": 33,
+      "facing": 2,
+      "image": "p033_d2.png",
+      "bounds_px": [
+        169.54,
+        133.41,
+        234.25,
+        257.17
+      ],
+      "body_bounds_px": [
+        169.54,
+        133.41,
+        233.01,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p033_d3",
+      "frame": 33,
+      "facing": 3,
+      "image": "p033_d3.png",
+      "bounds_px": [
+        165.36,
+        124.27,
+        248.4,
+        250.81
+      ],
+      "body_bounds_px": [
+        165.36,
+        124.27,
+        246.84,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p033_d4",
+      "frame": 33,
+      "facing": 4,
+      "image": "p033_d4.png",
+      "bounds_px": [
+        165.85,
+        115.7,
+        234.11,
+        262.13
+      ],
+      "body_bounds_px": [
+        165.85,
+        115.7,
+        231.8,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p033_d5",
+      "frame": 33,
+      "facing": 5,
+      "image": "p033_d5.png",
+      "bounds_px": [
+        172.86,
+        112.73,
+        211.87,
+        269.52
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.73,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p033_d6",
+      "frame": 33,
+      "facing": 6,
+      "image": "p033_d6.png",
+      "bounds_px": [
+        150.99,
+        117.09,
+        217.13,
+        262.93
+      ],
+      "body_bounds_px": [
+        150.99,
+        117.09,
+        214.46,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p033_d7",
+      "frame": 33,
+      "facing": 7,
+      "image": "p033_d7.png",
+      "bounds_px": [
+        137.16,
+        126.22,
+        221.67,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.16,
+        126.22,
+        218.64,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p035_d0",
+      "frame": 35,
+      "facing": 0,
+      "image": "p035_d0.png",
+      "bounds_px": [
+        151.98,
+        132.62,
+        223.62,
+        255.66
+      ],
+      "body_bounds_px": [
+        151.98,
+        132.62,
+        220.33,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p035_d1",
+      "frame": 35,
+      "facing": 1,
+      "image": "p035_d1.png",
+      "bounds_px": [
+        172.34,
+        135.62,
+        211.17,
+        258.66
+      ],
+      "body_bounds_px": [
+        172.34,
+        135.62,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p035_d2",
+      "frame": 35,
+      "facing": 2,
+      "image": "p035_d2.png",
+      "bounds_px": [
+        170.19,
+        131.25,
+        234.55,
+        258.39
+      ],
+      "body_bounds_px": [
+        170.19,
+        131.25,
+        233.26,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p035_d3",
+      "frame": 35,
+      "facing": 3,
+      "image": "p035_d3.png",
+      "bounds_px": [
+        164.89,
+        122.06,
+        248.6,
+        251.41
+      ],
+      "body_bounds_px": [
+        164.89,
+        122.06,
+        246.99,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p035_d4",
+      "frame": 35,
+      "facing": 4,
+      "image": "p035_d4.png",
+      "bounds_px": [
+        163.67,
+        113.45,
+        234.39,
+        262.3
+      ],
+      "body_bounds_px": [
+        163.67,
+        113.45,
+        232.02,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p035_d5",
+      "frame": 35,
+      "facing": 5,
+      "image": "p035_d5.png",
+      "bounds_px": [
+        172.86,
+        110.45,
+        211.87,
+        269.65
+      ],
+      "body_bounds_px": [
+        172.86,
+        110.45,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p035_d6",
+      "frame": 35,
+      "facing": 6,
+      "image": "p035_d6.png",
+      "bounds_px": [
+        150.74,
+        114.82,
+        216.19,
+        263.14
+      ],
+      "body_bounds_px": [
+        150.74,
+        114.82,
+        213.81,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p035_d7",
+      "frame": 35,
+      "facing": 7,
+      "image": "p035_d7.png",
+      "bounds_px": [
+        137.01,
+        124.0,
+        222.09,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.01,
+        124.0,
+        219.11,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p037_d0",
+      "frame": 37,
+      "facing": 0,
+      "image": "p037_d0.png",
+      "bounds_px": [
+        153.93,
+        132.22,
+        223.37,
+        261.06
+      ],
+      "body_bounds_px": [
+        153.93,
+        132.22,
+        219.75,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p037_d1",
+      "frame": 37,
+      "facing": 1,
+      "image": "p037_d1.png",
+      "bounds_px": [
+        172.34,
+        132.51,
+        211.17,
+        261.35
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.51,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p037_d2",
+      "frame": 37,
+      "facing": 2,
+      "image": "p037_d2.png",
+      "bounds_px": [
+        162.6,
+        124.02,
+        234.72,
+        258.53
+      ],
+      "body_bounds_px": [
+        162.6,
+        124.02,
+        233.2,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p037_d3",
+      "frame": 37,
+      "facing": 3,
+      "image": "p037_d3.png",
+      "bounds_px": [
+        162.01,
+        111.72,
+        246.63,
+        250.75
+      ],
+      "body_bounds_px": [
+        162.01,
+        111.72,
+        244.77,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p037_d4",
+      "frame": 37,
+      "facing": 4,
+      "image": "p037_d4.png",
+      "bounds_px": [
+        164.25,
+        102.82,
+        232.7,
+        262.57
+      ],
+      "body_bounds_px": [
+        164.25,
+        102.82,
+        230.07,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p037_d5",
+      "frame": 37,
+      "facing": 5,
+      "image": "p037_d5.png",
+      "bounds_px": [
+        172.86,
+        102.53,
+        211.87,
+        268.86
+      ],
+      "body_bounds_px": [
+        172.86,
+        102.53,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p037_d6",
+      "frame": 37,
+      "facing": 6,
+      "image": "p037_d6.png",
+      "bounds_px": [
+        150.8,
+        111.02,
+        226.35,
+        262.6
+      ],
+      "body_bounds_px": [
+        150.8,
+        111.02,
+        221.4,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p037_d7",
+      "frame": 37,
+      "facing": 7,
+      "image": "p037_d7.png",
+      "bounds_px": [
+        139.23,
+        123.32,
+        226.94,
+        252.16
+      ],
+      "body_bounds_px": [
+        139.23,
+        123.32,
+        221.99,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p039_d0",
+      "frame": 39,
+      "facing": 0,
+      "image": "p039_d0.png",
+      "bounds_px": [
+        153.93,
+        132.22,
+        223.37,
+        261.06
+      ],
+      "body_bounds_px": [
+        153.93,
+        132.22,
+        219.75,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p039_d1",
+      "frame": 39,
+      "facing": 1,
+      "image": "p039_d1.png",
+      "bounds_px": [
+        172.34,
+        132.51,
+        211.17,
+        261.35
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.51,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p039_d2",
+      "frame": 39,
+      "facing": 2,
+      "image": "p039_d2.png",
+      "bounds_px": [
+        162.6,
+        124.02,
+        234.72,
+        258.53
+      ],
+      "body_bounds_px": [
+        162.6,
+        124.02,
+        233.2,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p039_d3",
+      "frame": 39,
+      "facing": 3,
+      "image": "p039_d3.png",
+      "bounds_px": [
+        162.01,
+        111.72,
+        246.63,
+        250.75
+      ],
+      "body_bounds_px": [
+        162.01,
+        111.72,
+        244.77,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p039_d4",
+      "frame": 39,
+      "facing": 4,
+      "image": "p039_d4.png",
+      "bounds_px": [
+        164.25,
+        102.82,
+        232.7,
+        262.57
+      ],
+      "body_bounds_px": [
+        164.25,
+        102.82,
+        230.07,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p039_d5",
+      "frame": 39,
+      "facing": 5,
+      "image": "p039_d5.png",
+      "bounds_px": [
+        172.86,
+        102.53,
+        211.87,
+        268.86
+      ],
+      "body_bounds_px": [
+        172.86,
+        102.53,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p039_d6",
+      "frame": 39,
+      "facing": 6,
+      "image": "p039_d6.png",
+      "bounds_px": [
+        150.8,
+        111.02,
+        226.35,
+        262.6
+      ],
+      "body_bounds_px": [
+        150.8,
+        111.02,
+        221.4,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p039_d7",
+      "frame": 39,
+      "facing": 7,
+      "image": "p039_d7.png",
+      "bounds_px": [
+        139.23,
+        123.32,
+        226.94,
+        252.16
+      ],
+      "body_bounds_px": [
+        139.23,
+        123.32,
+        221.99,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p041_d0",
+      "frame": 41,
+      "facing": 0,
+      "image": "p041_d0.png",
+      "bounds_px": [
+        153.79,
+        132.32,
+        223.67,
+        260.25
+      ],
+      "body_bounds_px": [
+        153.79,
+        132.32,
+        220.09,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p041_d1",
+      "frame": 41,
+      "facing": 1,
+      "image": "p041_d1.png",
+      "bounds_px": [
+        172.34,
+        132.97,
+        211.18,
+        260.9
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.97,
+        211.14,
+        249.28
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p041_d2",
+      "frame": 41,
+      "facing": 2,
+      "image": "p041_d2.png",
+      "bounds_px": [
+        164.14,
+        125.08,
+        234.81,
+        258.65
+      ],
+      "body_bounds_px": [
+        164.14,
+        125.08,
+        233.32,
+        243.38
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p041_d3",
+      "frame": 41,
+      "facing": 3,
+      "image": "p041_d3.png",
+      "bounds_px": [
+        162.82,
+        113.27,
+        246.97,
+        250.97
+      ],
+      "body_bounds_px": [
+        162.82,
+        113.27,
+        245.15,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p041_d4",
+      "frame": 41,
+      "facing": 4,
+      "image": "p041_d4.png",
+      "bounds_px": [
+        163.91,
+        104.45,
+        232.78,
+        262.59
+      ],
+      "body_bounds_px": [
+        163.91,
+        104.45,
+        230.21,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p041_d5",
+      "frame": 41,
+      "facing": 5,
+      "image": "p041_d5.png",
+      "bounds_px": [
+        172.86,
+        103.8,
+        211.87,
+        269.01
+      ],
+      "body_bounds_px": [
+        172.86,
+        103.8,
+        211.66,
+        247.17
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p041_d6",
+      "frame": 41,
+      "facing": 6,
+      "image": "p041_d6.png",
+      "bounds_px": [
+        150.68,
+        111.7,
+        224.78,
+        262.59
+      ],
+      "body_bounds_px": [
+        150.68,
+        111.7,
+        219.86,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p041_d7",
+      "frame": 41,
+      "facing": 7,
+      "image": "p041_d7.png",
+      "bounds_px": [
+        138.85,
+        123.51,
+        226.09,
+        251.44
+      ],
+      "body_bounds_px": [
+        138.85,
+        123.51,
+        221.18,
+        248.6
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p043_d0",
+      "frame": 43,
+      "facing": 0,
+      "image": "p043_d0.png",
+      "bounds_px": [
+        153.59,
+        134.16,
+        222.48,
+        259.19
+      ],
+      "body_bounds_px": [
+        153.59,
+        134.16,
+        219.03,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p043_d1",
+      "frame": 43,
+      "facing": 1,
+      "image": "p043_d1.png",
+      "bounds_px": [
+        172.35,
+        134.31,
+        211.17,
+        260.07
+      ],
+      "body_bounds_px": [
+        172.35,
+        134.31,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p043_d2",
+      "frame": 43,
+      "facing": 2,
+      "image": "p043_d2.png",
+      "bounds_px": [
+        165.98,
+        127.78,
+        234.83,
+        257.95
+      ],
+      "body_bounds_px": [
+        165.98,
+        127.78,
+        233.41,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p043_d3",
+      "frame": 43,
+      "facing": 3,
+      "image": "p043_d3.png",
+      "bounds_px": [
+        164.21,
+        116.64,
+        247.51,
+        250.72
+      ],
+      "body_bounds_px": [
+        164.21,
+        116.64,
+        245.75,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p043_d4",
+      "frame": 43,
+      "facing": 4,
+      "image": "p043_d4.png",
+      "bounds_px": [
+        164.97,
+        108.13,
+        232.92,
+        262.56
+      ],
+      "body_bounds_px": [
+        164.97,
+        108.13,
+        230.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p043_d5",
+      "frame": 43,
+      "facing": 5,
+      "image": "p043_d5.png",
+      "bounds_px": [
+        172.86,
+        107.25,
+        211.86,
+        269.22
+      ],
+      "body_bounds_px": [
+        172.86,
+        107.25,
+        211.65,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p043_d6",
+      "frame": 43,
+      "facing": 6,
+      "image": "p043_d6.png",
+      "bounds_px": [
+        150.59,
+        114.51,
+        222.82,
+        262.55
+      ],
+      "body_bounds_px": [
+        150.59,
+        114.51,
+        218.02,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p043_d7",
+      "frame": 43,
+      "facing": 7,
+      "image": "p043_d7.png",
+      "bounds_px": [
+        138.25,
+        125.65,
+        224.59,
+        250.68
+      ],
+      "body_bounds_px": [
+        138.25,
+        125.65,
+        219.79,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p045_d0",
+      "frame": 45,
+      "facing": 0,
+      "image": "p045_d0.png",
+      "bounds_px": [
+        153.59,
+        134.16,
+        222.48,
+        259.19
+      ],
+      "body_bounds_px": [
+        153.59,
+        134.16,
+        219.03,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p045_d1",
+      "frame": 45,
+      "facing": 1,
+      "image": "p045_d1.png",
+      "bounds_px": [
+        172.35,
+        134.31,
+        211.17,
+        260.07
+      ],
+      "body_bounds_px": [
+        172.35,
+        134.31,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p045_d2",
+      "frame": 45,
+      "facing": 2,
+      "image": "p045_d2.png",
+      "bounds_px": [
+        165.98,
+        127.78,
+        234.83,
+        257.95
+      ],
+      "body_bounds_px": [
+        165.98,
+        127.78,
+        233.41,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p045_d3",
+      "frame": 45,
+      "facing": 3,
+      "image": "p045_d3.png",
+      "bounds_px": [
+        164.21,
+        116.64,
+        247.51,
+        250.72
+      ],
+      "body_bounds_px": [
+        164.21,
+        116.64,
+        245.75,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p045_d4",
+      "frame": 45,
+      "facing": 4,
+      "image": "p045_d4.png",
+      "bounds_px": [
+        164.97,
+        108.13,
+        232.92,
+        262.56
+      ],
+      "body_bounds_px": [
+        164.97,
+        108.13,
+        230.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p045_d5",
+      "frame": 45,
+      "facing": 5,
+      "image": "p045_d5.png",
+      "bounds_px": [
+        172.86,
+        107.25,
+        211.86,
+        269.22
+      ],
+      "body_bounds_px": [
+        172.86,
+        107.25,
+        211.65,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p045_d6",
+      "frame": 45,
+      "facing": 6,
+      "image": "p045_d6.png",
+      "bounds_px": [
+        150.59,
+        114.51,
+        222.82,
+        262.55
+      ],
+      "body_bounds_px": [
+        150.59,
+        114.51,
+        218.02,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p045_d7",
+      "frame": 45,
+      "facing": 7,
+      "image": "p045_d7.png",
+      "bounds_px": [
+        138.25,
+        125.65,
+        224.59,
+        250.68
+      ],
+      "body_bounds_px": [
+        138.25,
+        125.65,
+        219.79,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p047_d0",
+      "frame": 47,
+      "facing": 0,
+      "image": "p047_d0.png",
+      "bounds_px": [
+        153.22,
+        134.05,
+        222.18,
+        258.08
+      ],
+      "body_bounds_px": [
+        153.22,
+        134.05,
+        218.79,
+        250.73
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p047_d1",
+      "frame": 47,
+      "facing": 1,
+      "image": "p047_d1.png",
+      "bounds_px": [
+        172.35,
+        135.11,
+        211.18,
+        259.21
+      ],
+      "body_bounds_px": [
+        172.35,
+        135.11,
+        211.14,
+        249.29
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p047_d2",
+      "frame": 47,
+      "facing": 2,
+      "image": "p047_d2.png",
+      "bounds_px": [
+        168.1,
+        128.65,
+        234.7,
+        257.75
+      ],
+      "body_bounds_px": [
+        168.1,
+        128.65,
+        233.31,
+        243.39
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p047_d3",
+      "frame": 47,
+      "facing": 3,
+      "image": "p047_d3.png",
+      "bounds_px": [
+        165.15,
+        118.29,
+        247.86,
+        250.68
+      ],
+      "body_bounds_px": [
+        165.15,
+        118.29,
+        246.14,
+        248.77
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p047_d4",
+      "frame": 47,
+      "facing": 4,
+      "image": "p047_d4.png",
+      "bounds_px": [
+        165.21,
+        110.15,
+        233.25,
+        262.46
+      ],
+      "body_bounds_px": [
+        165.21,
+        110.15,
+        230.78,
+        250.57
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p047_d5",
+      "frame": 47,
+      "facing": 5,
+      "image": "p047_d5.png",
+      "bounds_px": [
+        172.86,
+        109.02,
+        211.86,
+        269.36
+      ],
+      "body_bounds_px": [
+        172.86,
+        109.02,
+        211.65,
+        247.17
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p047_d6",
+      "frame": 47,
+      "facing": 6,
+      "image": "p047_d6.png",
+      "bounds_px": [
+        150.69,
+        115.55,
+        220.66,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.69,
+        115.55,
+        215.9,
+        243.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p047_d7",
+      "frame": 47,
+      "facing": 7,
+      "image": "p047_d7.png",
+      "bounds_px": [
+        137.86,
+        125.92,
+        222.93,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.86,
+        125.92,
+        218.85,
+        248.6
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p049_d0",
+      "frame": 49,
+      "facing": 0,
+      "image": "p049_d0.png",
+      "bounds_px": [
+        152.59,
+        134.11,
+        221.13,
+        255.73
+      ],
+      "body_bounds_px": [
+        152.59,
+        134.11,
+        217.89,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p049_d1",
+      "frame": 49,
+      "facing": 1,
+      "image": "p049_d1.png",
+      "bounds_px": [
+        172.36,
+        135.95,
+        211.17,
+        257.57
+      ],
+      "body_bounds_px": [
+        172.36,
+        135.95,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p049_d2",
+      "frame": 49,
+      "facing": 2,
+      "image": "p049_d2.png",
+      "bounds_px": [
+        169.7,
+        131.02,
+        234.25,
+        257.12
+      ],
+      "body_bounds_px": [
+        169.7,
+        131.02,
+        232.94,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p049_d3",
+      "frame": 49,
+      "facing": 3,
+      "image": "p049_d3.png",
+      "bounds_px": [
+        165.33,
+        122.21,
+        248.28,
+        250.57
+      ],
+      "body_bounds_px": [
+        165.33,
+        122.21,
+        246.66,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p049_d4",
+      "frame": 49,
+      "facing": 4,
+      "image": "p049_d4.png",
+      "bounds_px": [
+        166.11,
+        114.67,
+        233.72,
+        262.18
+      ],
+      "body_bounds_px": [
+        166.11,
+        114.67,
+        231.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p049_d5",
+      "frame": 49,
+      "facing": 5,
+      "image": "p049_d5.png",
+      "bounds_px": [
+        172.86,
+        112.83,
+        211.85,
+        269.51
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.83,
+        211.64,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p049_d6",
+      "frame": 49,
+      "facing": 6,
+      "image": "p049_d6.png",
+      "bounds_px": [
+        151.06,
+        117.76,
+        216.97,
+        262.76
+      ],
+      "body_bounds_px": [
+        151.06,
+        117.76,
+        214.3,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p049_d7",
+      "frame": 49,
+      "facing": 7,
+      "image": "p049_d7.png",
+      "bounds_px": [
+        137.34,
+        126.58,
+        221.54,
+        250.09
+      ],
+      "body_bounds_px": [
+        137.34,
+        126.58,
+        218.67,
+        248.58
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p051_d0",
+      "frame": 51,
+      "facing": 0,
+      "image": "p051_d0.png",
+      "bounds_px": [
+        152.59,
+        134.11,
+        221.13,
+        255.73
+      ],
+      "body_bounds_px": [
+        152.59,
+        134.11,
+        217.89,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p051_d1",
+      "frame": 51,
+      "facing": 1,
+      "image": "p051_d1.png",
+      "bounds_px": [
+        172.36,
+        135.95,
+        211.17,
+        257.57
+      ],
+      "body_bounds_px": [
+        172.36,
+        135.95,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p051_d2",
+      "frame": 51,
+      "facing": 2,
+      "image": "p051_d2.png",
+      "bounds_px": [
+        169.7,
+        131.02,
+        234.25,
+        257.12
+      ],
+      "body_bounds_px": [
+        169.7,
+        131.02,
+        232.94,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p051_d3",
+      "frame": 51,
+      "facing": 3,
+      "image": "p051_d3.png",
+      "bounds_px": [
+        165.33,
+        122.21,
+        248.28,
+        250.57
+      ],
+      "body_bounds_px": [
+        165.33,
+        122.21,
+        246.66,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p051_d4",
+      "frame": 51,
+      "facing": 4,
+      "image": "p051_d4.png",
+      "bounds_px": [
+        166.11,
+        114.67,
+        233.72,
+        262.18
+      ],
+      "body_bounds_px": [
+        166.11,
+        114.67,
+        231.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p051_d5",
+      "frame": 51,
+      "facing": 5,
+      "image": "p051_d5.png",
+      "bounds_px": [
+        172.86,
+        112.83,
+        211.85,
+        269.51
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.83,
+        211.64,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p051_d6",
+      "frame": 51,
+      "facing": 6,
+      "image": "p051_d6.png",
+      "bounds_px": [
+        151.06,
+        117.76,
+        216.97,
+        262.76
+      ],
+      "body_bounds_px": [
+        151.06,
+        117.76,
+        214.3,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p051_d7",
+      "frame": 51,
+      "facing": 7,
+      "image": "p051_d7.png",
+      "bounds_px": [
+        137.34,
+        126.58,
+        221.54,
+        250.09
+      ],
+      "body_bounds_px": [
+        137.34,
+        126.58,
+        218.67,
+        248.58
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p053_d0",
+      "frame": 53,
+      "facing": 0,
+      "image": "p053_d0.png",
+      "bounds_px": [
+        152.9,
+        134.02,
+        221.72,
+        256.91
+      ],
+      "body_bounds_px": [
+        152.9,
+        134.02,
+        218.41,
+        250.73
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p053_d1",
+      "frame": 53,
+      "facing": 1,
+      "image": "p053_d1.png",
+      "bounds_px": [
+        172.35,
+        135.48,
+        211.18,
+        258.36
+      ],
+      "body_bounds_px": [
+        172.35,
+        135.48,
+        211.14,
+        249.29
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p053_d2",
+      "frame": 53,
+      "facing": 2,
+      "image": "p053_d2.png",
+      "bounds_px": [
+        170.18,
+        129.74,
+        234.51,
+        257.47
+      ],
+      "body_bounds_px": [
+        170.18,
+        129.74,
+        233.16,
+        243.39
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p053_d3",
+      "frame": 53,
+      "facing": 3,
+      "image": "p053_d3.png",
+      "bounds_px": [
+        165.18,
+        120.16,
+        248.12,
+        250.64
+      ],
+      "body_bounds_px": [
+        165.18,
+        120.16,
+        246.44,
+        248.77
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p053_d4",
+      "frame": 53,
+      "facing": 4,
+      "image": "p053_d4.png",
+      "bounds_px": [
+        165.59,
+        112.35,
+        233.52,
+        262.34
+      ],
+      "body_bounds_px": [
+        165.59,
+        112.35,
+        231.1,
+        250.57
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p053_d5",
+      "frame": 53,
+      "facing": 5,
+      "image": "p053_d5.png",
+      "bounds_px": [
+        172.86,
+        110.89,
+        211.86,
+        269.46
+      ],
+      "body_bounds_px": [
+        172.86,
+        110.89,
+        211.65,
+        247.17
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p053_d6",
+      "frame": 53,
+      "facing": 6,
+      "image": "p053_d6.png",
+      "bounds_px": [
+        150.84,
+        116.64,
+        218.39,
+        262.72
+      ],
+      "body_bounds_px": [
+        150.84,
+        116.64,
+        213.82,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p053_d7",
+      "frame": 53,
+      "facing": 7,
+      "image": "p053_d7.png",
+      "bounds_px": [
+        137.56,
+        126.22,
+        221.76,
+        250.09
+      ],
+      "body_bounds_px": [
+        137.56,
+        126.22,
+        218.82,
+        248.6
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p055_d0",
+      "frame": 55,
+      "facing": 0,
+      "image": "p055_d0.png",
+      "bounds_px": [
+        153.59,
+        134.16,
+        222.48,
+        259.19
+      ],
+      "body_bounds_px": [
+        153.59,
+        134.16,
+        219.03,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p055_d1",
+      "frame": 55,
+      "facing": 1,
+      "image": "p055_d1.png",
+      "bounds_px": [
+        172.35,
+        134.31,
+        211.17,
+        260.07
+      ],
+      "body_bounds_px": [
+        172.35,
+        134.31,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p055_d2",
+      "frame": 55,
+      "facing": 2,
+      "image": "p055_d2.png",
+      "bounds_px": [
+        165.98,
+        127.78,
+        234.83,
+        257.95
+      ],
+      "body_bounds_px": [
+        165.98,
+        127.78,
+        233.41,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p055_d3",
+      "frame": 55,
+      "facing": 3,
+      "image": "p055_d3.png",
+      "bounds_px": [
+        164.21,
+        116.64,
+        247.51,
+        250.72
+      ],
+      "body_bounds_px": [
+        164.21,
+        116.64,
+        245.75,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p055_d4",
+      "frame": 55,
+      "facing": 4,
+      "image": "p055_d4.png",
+      "bounds_px": [
+        164.97,
+        108.13,
+        232.92,
+        262.56
+      ],
+      "body_bounds_px": [
+        164.97,
+        108.13,
+        230.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p055_d5",
+      "frame": 55,
+      "facing": 5,
+      "image": "p055_d5.png",
+      "bounds_px": [
+        172.86,
+        107.25,
+        211.86,
+        269.22
+      ],
+      "body_bounds_px": [
+        172.86,
+        107.25,
+        211.65,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p055_d6",
+      "frame": 55,
+      "facing": 6,
+      "image": "p055_d6.png",
+      "bounds_px": [
+        150.59,
+        114.51,
+        222.82,
+        262.55
+      ],
+      "body_bounds_px": [
+        150.59,
+        114.51,
+        218.02,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p055_d7",
+      "frame": 55,
+      "facing": 7,
+      "image": "p055_d7.png",
+      "bounds_px": [
+        138.25,
+        125.65,
+        224.59,
+        250.68
+      ],
+      "body_bounds_px": [
+        138.25,
+        125.65,
+        219.79,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p057_d0",
+      "frame": 57,
+      "facing": 0,
+      "image": "p057_d0.png",
+      "bounds_px": [
+        153.59,
+        134.16,
+        222.48,
+        259.19
+      ],
+      "body_bounds_px": [
+        153.59,
+        134.16,
+        219.03,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p057_d1",
+      "frame": 57,
+      "facing": 1,
+      "image": "p057_d1.png",
+      "bounds_px": [
+        172.35,
+        134.31,
+        211.17,
+        260.07
+      ],
+      "body_bounds_px": [
+        172.35,
+        134.31,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p057_d2",
+      "frame": 57,
+      "facing": 2,
+      "image": "p057_d2.png",
+      "bounds_px": [
+        165.98,
+        127.78,
+        234.83,
+        257.95
+      ],
+      "body_bounds_px": [
+        165.98,
+        127.78,
+        233.41,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p057_d3",
+      "frame": 57,
+      "facing": 3,
+      "image": "p057_d3.png",
+      "bounds_px": [
+        164.21,
+        116.64,
+        247.51,
+        250.72
+      ],
+      "body_bounds_px": [
+        164.21,
+        116.64,
+        245.75,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p057_d4",
+      "frame": 57,
+      "facing": 4,
+      "image": "p057_d4.png",
+      "bounds_px": [
+        164.97,
+        108.13,
+        232.92,
+        262.56
+      ],
+      "body_bounds_px": [
+        164.97,
+        108.13,
+        230.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p057_d5",
+      "frame": 57,
+      "facing": 5,
+      "image": "p057_d5.png",
+      "bounds_px": [
+        172.86,
+        107.25,
+        211.86,
+        269.22
+      ],
+      "body_bounds_px": [
+        172.86,
+        107.25,
+        211.65,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p057_d6",
+      "frame": 57,
+      "facing": 6,
+      "image": "p057_d6.png",
+      "bounds_px": [
+        150.59,
+        114.51,
+        222.82,
+        262.55
+      ],
+      "body_bounds_px": [
+        150.59,
+        114.51,
+        218.02,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p057_d7",
+      "frame": 57,
+      "facing": 7,
+      "image": "p057_d7.png",
+      "bounds_px": [
+        138.25,
+        125.65,
+        224.59,
+        250.68
+      ],
+      "body_bounds_px": [
+        138.25,
+        125.65,
+        219.79,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p059_d0",
+      "frame": 59,
+      "facing": 0,
+      "image": "p059_d0.png",
+      "bounds_px": [
+        153.68,
+        132.95,
+        223.35,
+        259.59
+      ],
+      "body_bounds_px": [
+        153.68,
+        132.95,
+        219.83,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p059_d1",
+      "frame": 59,
+      "facing": 1,
+      "image": "p059_d1.png",
+      "bounds_px": [
+        172.34,
+        133.67,
+        211.18,
+        260.43
+      ],
+      "body_bounds_px": [
+        172.34,
+        133.67,
+        211.14,
+        249.28
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p059_d2",
+      "frame": 59,
+      "facing": 2,
+      "image": "p059_d2.png",
+      "bounds_px": [
+        165.33,
+        126.33,
+        234.84,
+        258.44
+      ],
+      "body_bounds_px": [
+        165.33,
+        126.33,
+        233.39,
+        243.38
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p059_d3",
+      "frame": 59,
+      "facing": 3,
+      "image": "p059_d3.png",
+      "bounds_px": [
+        163.64,
+        114.94,
+        247.26,
+        250.97
+      ],
+      "body_bounds_px": [
+        163.64,
+        114.94,
+        245.47,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p059_d4",
+      "frame": 59,
+      "facing": 4,
+      "image": "p059_d4.png",
+      "bounds_px": [
+        164.17,
+        106.29,
+        232.86,
+        262.59
+      ],
+      "body_bounds_px": [
+        164.17,
+        106.29,
+        230.32,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p059_d5",
+      "frame": 59,
+      "facing": 5,
+      "image": "p059_d5.png",
+      "bounds_px": [
+        172.86,
+        105.45,
+        211.87,
+        269.13
+      ],
+      "body_bounds_px": [
+        172.86,
+        105.45,
+        211.66,
+        247.17
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p059_d6",
+      "frame": 59,
+      "facing": 6,
+      "image": "p059_d6.png",
+      "bounds_px": [
+        150.61,
+        112.91,
+        223.53,
+        262.58
+      ],
+      "body_bounds_px": [
+        150.61,
+        112.91,
+        218.67,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p059_d7",
+      "frame": 59,
+      "facing": 7,
+      "image": "p059_d7.png",
+      "bounds_px": [
+        138.53,
+        124.3,
+        225.22,
+        250.94
+      ],
+      "body_bounds_px": [
+        138.53,
+        124.3,
+        220.36,
+        248.6
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p061_d0",
+      "frame": 61,
+      "facing": 0,
+      "image": "p061_d0.png",
+      "bounds_px": [
+        153.93,
+        132.22,
+        223.37,
+        261.06
+      ],
+      "body_bounds_px": [
+        153.93,
+        132.22,
+        219.75,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p061_d1",
+      "frame": 61,
+      "facing": 1,
+      "image": "p061_d1.png",
+      "bounds_px": [
+        172.34,
+        132.51,
+        211.17,
+        261.35
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.51,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p061_d2",
+      "frame": 61,
+      "facing": 2,
+      "image": "p061_d2.png",
+      "bounds_px": [
+        162.6,
+        124.02,
+        234.72,
+        258.53
+      ],
+      "body_bounds_px": [
+        162.6,
+        124.02,
+        233.2,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p061_d3",
+      "frame": 61,
+      "facing": 3,
+      "image": "p061_d3.png",
+      "bounds_px": [
+        162.01,
+        111.72,
+        246.63,
+        250.75
+      ],
+      "body_bounds_px": [
+        162.01,
+        111.72,
+        244.77,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p061_d4",
+      "frame": 61,
+      "facing": 4,
+      "image": "p061_d4.png",
+      "bounds_px": [
+        164.25,
+        102.82,
+        232.7,
+        262.57
+      ],
+      "body_bounds_px": [
+        164.25,
+        102.82,
+        230.07,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p061_d5",
+      "frame": 61,
+      "facing": 5,
+      "image": "p061_d5.png",
+      "bounds_px": [
+        172.86,
+        102.53,
+        211.87,
+        268.86
+      ],
+      "body_bounds_px": [
+        172.86,
+        102.53,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p061_d6",
+      "frame": 61,
+      "facing": 6,
+      "image": "p061_d6.png",
+      "bounds_px": [
+        150.8,
+        111.02,
+        226.35,
+        262.6
+      ],
+      "body_bounds_px": [
+        150.8,
+        111.02,
+        221.4,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p061_d7",
+      "frame": 61,
+      "facing": 7,
+      "image": "p061_d7.png",
+      "bounds_px": [
+        139.23,
+        123.32,
+        226.94,
+        252.16
+      ],
+      "body_bounds_px": [
+        139.23,
+        123.32,
+        221.99,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p063_d0",
+      "frame": 63,
+      "facing": 0,
+      "image": "p063_d0.png",
+      "bounds_px": [
+        153.93,
+        132.22,
+        223.37,
+        261.06
+      ],
+      "body_bounds_px": [
+        153.93,
+        132.22,
+        219.75,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p063_d1",
+      "frame": 63,
+      "facing": 1,
+      "image": "p063_d1.png",
+      "bounds_px": [
+        172.34,
+        132.51,
+        211.17,
+        261.35
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.51,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p063_d2",
+      "frame": 63,
+      "facing": 2,
+      "image": "p063_d2.png",
+      "bounds_px": [
+        162.6,
+        124.02,
+        234.72,
+        258.53
+      ],
+      "body_bounds_px": [
+        162.6,
+        124.02,
+        233.2,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p063_d3",
+      "frame": 63,
+      "facing": 3,
+      "image": "p063_d3.png",
+      "bounds_px": [
+        162.01,
+        111.72,
+        246.63,
+        250.75
+      ],
+      "body_bounds_px": [
+        162.01,
+        111.72,
+        244.77,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p063_d4",
+      "frame": 63,
+      "facing": 4,
+      "image": "p063_d4.png",
+      "bounds_px": [
+        164.25,
+        102.82,
+        232.7,
+        262.57
+      ],
+      "body_bounds_px": [
+        164.25,
+        102.82,
+        230.07,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p063_d5",
+      "frame": 63,
+      "facing": 5,
+      "image": "p063_d5.png",
+      "bounds_px": [
+        172.86,
+        102.53,
+        211.87,
+        268.86
+      ],
+      "body_bounds_px": [
+        172.86,
+        102.53,
+        211.66,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p063_d6",
+      "frame": 63,
+      "facing": 6,
+      "image": "p063_d6.png",
+      "bounds_px": [
+        150.8,
+        111.02,
+        226.35,
+        262.6
+      ],
+      "body_bounds_px": [
+        150.8,
+        111.02,
+        221.4,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p063_d7",
+      "frame": 63,
+      "facing": 7,
+      "image": "p063_d7.png",
+      "bounds_px": [
+        139.23,
+        123.32,
+        226.94,
+        252.16
+      ],
+      "body_bounds_px": [
+        139.23,
+        123.32,
+        221.99,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p065_d0",
+      "frame": 65,
+      "facing": 0,
+      "image": "p065_d0.png",
+      "bounds_px": [
+        153.79,
+        132.32,
+        223.67,
+        260.25
+      ],
+      "body_bounds_px": [
+        153.79,
+        132.32,
+        220.09,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p065_d1",
+      "frame": 65,
+      "facing": 1,
+      "image": "p065_d1.png",
+      "bounds_px": [
+        172.34,
+        132.97,
+        211.18,
+        260.9
+      ],
+      "body_bounds_px": [
+        172.34,
+        132.97,
+        211.14,
+        249.28
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p065_d2",
+      "frame": 65,
+      "facing": 2,
+      "image": "p065_d2.png",
+      "bounds_px": [
+        164.14,
+        125.08,
+        234.81,
+        258.65
+      ],
+      "body_bounds_px": [
+        164.14,
+        125.08,
+        233.32,
+        243.38
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p065_d3",
+      "frame": 65,
+      "facing": 3,
+      "image": "p065_d3.png",
+      "bounds_px": [
+        162.82,
+        113.27,
+        246.97,
+        250.97
+      ],
+      "body_bounds_px": [
+        162.82,
+        113.27,
+        245.15,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p065_d4",
+      "frame": 65,
+      "facing": 4,
+      "image": "p065_d4.png",
+      "bounds_px": [
+        163.91,
+        104.45,
+        232.78,
+        262.59
+      ],
+      "body_bounds_px": [
+        163.91,
+        104.45,
+        230.21,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p065_d5",
+      "frame": 65,
+      "facing": 5,
+      "image": "p065_d5.png",
+      "bounds_px": [
+        172.86,
+        103.8,
+        211.87,
+        269.01
+      ],
+      "body_bounds_px": [
+        172.86,
+        103.8,
+        211.66,
+        247.17
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p065_d6",
+      "frame": 65,
+      "facing": 6,
+      "image": "p065_d6.png",
+      "bounds_px": [
+        150.68,
+        111.7,
+        224.78,
+        262.59
+      ],
+      "body_bounds_px": [
+        150.68,
+        111.7,
+        219.86,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p065_d7",
+      "frame": 65,
+      "facing": 7,
+      "image": "p065_d7.png",
+      "bounds_px": [
+        138.85,
+        123.51,
+        226.09,
+        251.44
+      ],
+      "body_bounds_px": [
+        138.85,
+        123.51,
+        221.18,
+        248.6
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p067_d0",
+      "frame": 67,
+      "facing": 0,
+      "image": "p067_d0.png",
+      "bounds_px": [
+        153.59,
+        134.16,
+        222.48,
+        259.19
+      ],
+      "body_bounds_px": [
+        153.59,
+        134.16,
+        219.03,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p067_d1",
+      "frame": 67,
+      "facing": 1,
+      "image": "p067_d1.png",
+      "bounds_px": [
+        172.35,
+        134.31,
+        211.17,
+        260.07
+      ],
+      "body_bounds_px": [
+        172.35,
+        134.31,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p067_d2",
+      "frame": 67,
+      "facing": 2,
+      "image": "p067_d2.png",
+      "bounds_px": [
+        165.98,
+        127.78,
+        234.83,
+        257.95
+      ],
+      "body_bounds_px": [
+        165.98,
+        127.78,
+        233.41,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p067_d3",
+      "frame": 67,
+      "facing": 3,
+      "image": "p067_d3.png",
+      "bounds_px": [
+        164.21,
+        116.64,
+        247.51,
+        250.72
+      ],
+      "body_bounds_px": [
+        164.21,
+        116.64,
+        245.75,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p067_d4",
+      "frame": 67,
+      "facing": 4,
+      "image": "p067_d4.png",
+      "bounds_px": [
+        164.97,
+        108.13,
+        232.92,
+        262.56
+      ],
+      "body_bounds_px": [
+        164.97,
+        108.13,
+        230.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p067_d5",
+      "frame": 67,
+      "facing": 5,
+      "image": "p067_d5.png",
+      "bounds_px": [
+        172.86,
+        107.25,
+        211.86,
+        269.22
+      ],
+      "body_bounds_px": [
+        172.86,
+        107.25,
+        211.65,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p067_d6",
+      "frame": 67,
+      "facing": 6,
+      "image": "p067_d6.png",
+      "bounds_px": [
+        150.59,
+        114.51,
+        222.82,
+        262.55
+      ],
+      "body_bounds_px": [
+        150.59,
+        114.51,
+        218.02,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p067_d7",
+      "frame": 67,
+      "facing": 7,
+      "image": "p067_d7.png",
+      "bounds_px": [
+        138.25,
+        125.65,
+        224.59,
+        250.68
+      ],
+      "body_bounds_px": [
+        138.25,
+        125.65,
+        219.79,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p069_d0",
+      "frame": 69,
+      "facing": 0,
+      "image": "p069_d0.png",
+      "bounds_px": [
+        153.59,
+        134.16,
+        222.48,
+        259.19
+      ],
+      "body_bounds_px": [
+        153.59,
+        134.16,
+        219.03,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p069_d1",
+      "frame": 69,
+      "facing": 1,
+      "image": "p069_d1.png",
+      "bounds_px": [
+        172.35,
+        134.31,
+        211.17,
+        260.07
+      ],
+      "body_bounds_px": [
+        172.35,
+        134.31,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p069_d2",
+      "frame": 69,
+      "facing": 2,
+      "image": "p069_d2.png",
+      "bounds_px": [
+        165.98,
+        127.78,
+        234.83,
+        257.95
+      ],
+      "body_bounds_px": [
+        165.98,
+        127.78,
+        233.41,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p069_d3",
+      "frame": 69,
+      "facing": 3,
+      "image": "p069_d3.png",
+      "bounds_px": [
+        164.21,
+        116.64,
+        247.51,
+        250.72
+      ],
+      "body_bounds_px": [
+        164.21,
+        116.64,
+        245.75,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p069_d4",
+      "frame": 69,
+      "facing": 4,
+      "image": "p069_d4.png",
+      "bounds_px": [
+        164.97,
+        108.13,
+        232.92,
+        262.56
+      ],
+      "body_bounds_px": [
+        164.97,
+        108.13,
+        230.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p069_d5",
+      "frame": 69,
+      "facing": 5,
+      "image": "p069_d5.png",
+      "bounds_px": [
+        172.86,
+        107.25,
+        211.86,
+        269.22
+      ],
+      "body_bounds_px": [
+        172.86,
+        107.25,
+        211.65,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p069_d6",
+      "frame": 69,
+      "facing": 6,
+      "image": "p069_d6.png",
+      "bounds_px": [
+        150.59,
+        114.51,
+        222.82,
+        262.55
+      ],
+      "body_bounds_px": [
+        150.59,
+        114.51,
+        218.02,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p069_d7",
+      "frame": 69,
+      "facing": 7,
+      "image": "p069_d7.png",
+      "bounds_px": [
+        138.25,
+        125.65,
+        224.59,
+        250.68
+      ],
+      "body_bounds_px": [
+        138.25,
+        125.65,
+        219.79,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p071_d0",
+      "frame": 71,
+      "facing": 0,
+      "image": "p071_d0.png",
+      "bounds_px": [
+        153.22,
+        134.05,
+        222.18,
+        258.08
+      ],
+      "body_bounds_px": [
+        153.22,
+        134.05,
+        218.79,
+        250.73
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p071_d1",
+      "frame": 71,
+      "facing": 1,
+      "image": "p071_d1.png",
+      "bounds_px": [
+        172.35,
+        135.11,
+        211.18,
+        259.21
+      ],
+      "body_bounds_px": [
+        172.35,
+        135.11,
+        211.14,
+        249.29
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p071_d2",
+      "frame": 71,
+      "facing": 2,
+      "image": "p071_d2.png",
+      "bounds_px": [
+        168.1,
+        128.65,
+        234.7,
+        257.75
+      ],
+      "body_bounds_px": [
+        168.1,
+        128.65,
+        233.31,
+        243.39
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p071_d3",
+      "frame": 71,
+      "facing": 3,
+      "image": "p071_d3.png",
+      "bounds_px": [
+        165.15,
+        118.29,
+        247.86,
+        250.68
+      ],
+      "body_bounds_px": [
+        165.15,
+        118.29,
+        246.14,
+        248.77
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p071_d4",
+      "frame": 71,
+      "facing": 4,
+      "image": "p071_d4.png",
+      "bounds_px": [
+        165.21,
+        110.15,
+        233.25,
+        262.46
+      ],
+      "body_bounds_px": [
+        165.21,
+        110.15,
+        230.78,
+        250.57
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p071_d5",
+      "frame": 71,
+      "facing": 5,
+      "image": "p071_d5.png",
+      "bounds_px": [
+        172.86,
+        109.02,
+        211.86,
+        269.36
+      ],
+      "body_bounds_px": [
+        172.86,
+        109.02,
+        211.65,
+        247.17
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p071_d6",
+      "frame": 71,
+      "facing": 6,
+      "image": "p071_d6.png",
+      "bounds_px": [
+        150.69,
+        115.55,
+        220.66,
+        262.65
+      ],
+      "body_bounds_px": [
+        150.69,
+        115.55,
+        215.9,
+        243.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p071_d7",
+      "frame": 71,
+      "facing": 7,
+      "image": "p071_d7.png",
+      "bounds_px": [
+        137.86,
+        125.92,
+        222.93,
+        250.1
+      ],
+      "body_bounds_px": [
+        137.86,
+        125.92,
+        218.85,
+        248.6
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p073_d0",
+      "frame": 73,
+      "facing": 0,
+      "image": "p073_d0.png",
+      "bounds_px": [
+        152.59,
+        134.11,
+        221.13,
+        255.73
+      ],
+      "body_bounds_px": [
+        152.59,
+        134.11,
+        217.89,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p073_d1",
+      "frame": 73,
+      "facing": 1,
+      "image": "p073_d1.png",
+      "bounds_px": [
+        172.36,
+        135.95,
+        211.17,
+        257.57
+      ],
+      "body_bounds_px": [
+        172.36,
+        135.95,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p073_d2",
+      "frame": 73,
+      "facing": 2,
+      "image": "p073_d2.png",
+      "bounds_px": [
+        169.7,
+        131.02,
+        234.25,
+        257.12
+      ],
+      "body_bounds_px": [
+        169.7,
+        131.02,
+        232.94,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p073_d3",
+      "frame": 73,
+      "facing": 3,
+      "image": "p073_d3.png",
+      "bounds_px": [
+        165.33,
+        122.21,
+        248.28,
+        250.57
+      ],
+      "body_bounds_px": [
+        165.33,
+        122.21,
+        246.66,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p073_d4",
+      "frame": 73,
+      "facing": 4,
+      "image": "p073_d4.png",
+      "bounds_px": [
+        166.11,
+        114.67,
+        233.72,
+        262.18
+      ],
+      "body_bounds_px": [
+        166.11,
+        114.67,
+        231.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p073_d5",
+      "frame": 73,
+      "facing": 5,
+      "image": "p073_d5.png",
+      "bounds_px": [
+        172.86,
+        112.83,
+        211.85,
+        269.51
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.83,
+        211.64,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p073_d6",
+      "frame": 73,
+      "facing": 6,
+      "image": "p073_d6.png",
+      "bounds_px": [
+        151.06,
+        117.76,
+        216.97,
+        262.76
+      ],
+      "body_bounds_px": [
+        151.06,
+        117.76,
+        214.3,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p073_d7",
+      "frame": 73,
+      "facing": 7,
+      "image": "p073_d7.png",
+      "bounds_px": [
+        137.34,
+        126.58,
+        221.54,
+        250.09
+      ],
+      "body_bounds_px": [
+        137.34,
+        126.58,
+        218.67,
+        248.58
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p075_d0",
+      "frame": 75,
+      "facing": 0,
+      "image": "p075_d0.png",
+      "bounds_px": [
+        152.59,
+        134.11,
+        221.13,
+        255.73
+      ],
+      "body_bounds_px": [
+        152.59,
+        134.11,
+        217.89,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p075_d1",
+      "frame": 75,
+      "facing": 1,
+      "image": "p075_d1.png",
+      "bounds_px": [
+        172.36,
+        135.95,
+        211.17,
+        257.57
+      ],
+      "body_bounds_px": [
+        172.36,
+        135.95,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p075_d2",
+      "frame": 75,
+      "facing": 2,
+      "image": "p075_d2.png",
+      "bounds_px": [
+        169.7,
+        131.02,
+        234.25,
+        257.12
+      ],
+      "body_bounds_px": [
+        169.7,
+        131.02,
+        232.94,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p075_d3",
+      "frame": 75,
+      "facing": 3,
+      "image": "p075_d3.png",
+      "bounds_px": [
+        165.33,
+        122.21,
+        248.28,
+        250.57
+      ],
+      "body_bounds_px": [
+        165.33,
+        122.21,
+        246.66,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p075_d4",
+      "frame": 75,
+      "facing": 4,
+      "image": "p075_d4.png",
+      "bounds_px": [
+        166.11,
+        114.67,
+        233.72,
+        262.18
+      ],
+      "body_bounds_px": [
+        166.11,
+        114.67,
+        231.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p075_d5",
+      "frame": 75,
+      "facing": 5,
+      "image": "p075_d5.png",
+      "bounds_px": [
+        172.86,
+        112.83,
+        211.85,
+        269.51
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.83,
+        211.64,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p075_d6",
+      "frame": 75,
+      "facing": 6,
+      "image": "p075_d6.png",
+      "bounds_px": [
+        151.06,
+        117.76,
+        216.97,
+        262.76
+      ],
+      "body_bounds_px": [
+        151.06,
+        117.76,
+        214.3,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p075_d7",
+      "frame": 75,
+      "facing": 7,
+      "image": "p075_d7.png",
+      "bounds_px": [
+        137.34,
+        126.58,
+        221.54,
+        250.09
+      ],
+      "body_bounds_px": [
+        137.34,
+        126.58,
+        218.67,
+        248.58
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p077_d0",
+      "frame": 77,
+      "facing": 0,
+      "image": "p077_d0.png",
+      "bounds_px": [
+        152.9,
+        134.02,
+        221.72,
+        256.91
+      ],
+      "body_bounds_px": [
+        152.9,
+        134.02,
+        218.41,
+        250.73
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p077_d1",
+      "frame": 77,
+      "facing": 1,
+      "image": "p077_d1.png",
+      "bounds_px": [
+        172.35,
+        135.48,
+        211.18,
+        258.36
+      ],
+      "body_bounds_px": [
+        172.35,
+        135.48,
+        211.14,
+        249.29
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p077_d2",
+      "frame": 77,
+      "facing": 2,
+      "image": "p077_d2.png",
+      "bounds_px": [
+        170.18,
+        129.74,
+        234.51,
+        257.47
+      ],
+      "body_bounds_px": [
+        170.18,
+        129.74,
+        233.16,
+        243.39
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p077_d3",
+      "frame": 77,
+      "facing": 3,
+      "image": "p077_d3.png",
+      "bounds_px": [
+        165.18,
+        120.16,
+        248.12,
+        250.64
+      ],
+      "body_bounds_px": [
+        165.18,
+        120.16,
+        246.44,
+        248.77
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p077_d4",
+      "frame": 77,
+      "facing": 4,
+      "image": "p077_d4.png",
+      "bounds_px": [
+        165.59,
+        112.35,
+        233.52,
+        262.34
+      ],
+      "body_bounds_px": [
+        165.59,
+        112.35,
+        231.1,
+        250.57
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p077_d5",
+      "frame": 77,
+      "facing": 5,
+      "image": "p077_d5.png",
+      "bounds_px": [
+        172.86,
+        110.89,
+        211.86,
+        269.46
+      ],
+      "body_bounds_px": [
+        172.86,
+        110.89,
+        211.65,
+        247.17
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p077_d6",
+      "frame": 77,
+      "facing": 6,
+      "image": "p077_d6.png",
+      "bounds_px": [
+        150.84,
+        116.64,
+        218.39,
+        262.72
+      ],
+      "body_bounds_px": [
+        150.84,
+        116.64,
+        213.82,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p077_d7",
+      "frame": 77,
+      "facing": 7,
+      "image": "p077_d7.png",
+      "bounds_px": [
+        137.56,
+        126.22,
+        221.76,
+        250.09
+      ],
+      "body_bounds_px": [
+        137.56,
+        126.22,
+        218.82,
+        248.6
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p079_d0",
+      "frame": 79,
+      "facing": 0,
+      "image": "p079_d0.png",
+      "bounds_px": [
+        153.59,
+        134.16,
+        222.48,
+        259.19
+      ],
+      "body_bounds_px": [
+        153.59,
+        134.16,
+        219.03,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p079_d1",
+      "frame": 79,
+      "facing": 1,
+      "image": "p079_d1.png",
+      "bounds_px": [
+        172.35,
+        134.31,
+        211.17,
+        260.07
+      ],
+      "body_bounds_px": [
+        172.35,
+        134.31,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p079_d2",
+      "frame": 79,
+      "facing": 2,
+      "image": "p079_d2.png",
+      "bounds_px": [
+        165.98,
+        127.78,
+        234.83,
+        257.95
+      ],
+      "body_bounds_px": [
+        165.98,
+        127.78,
+        233.41,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p079_d3",
+      "frame": 79,
+      "facing": 3,
+      "image": "p079_d3.png",
+      "bounds_px": [
+        164.21,
+        116.64,
+        247.51,
+        250.72
+      ],
+      "body_bounds_px": [
+        164.21,
+        116.64,
+        245.75,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p079_d4",
+      "frame": 79,
+      "facing": 4,
+      "image": "p079_d4.png",
+      "bounds_px": [
+        164.97,
+        108.13,
+        232.92,
+        262.56
+      ],
+      "body_bounds_px": [
+        164.97,
+        108.13,
+        230.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p079_d5",
+      "frame": 79,
+      "facing": 5,
+      "image": "p079_d5.png",
+      "bounds_px": [
+        172.86,
+        107.25,
+        211.86,
+        269.22
+      ],
+      "body_bounds_px": [
+        172.86,
+        107.25,
+        211.65,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p079_d6",
+      "frame": 79,
+      "facing": 6,
+      "image": "p079_d6.png",
+      "bounds_px": [
+        150.59,
+        114.51,
+        222.82,
+        262.55
+      ],
+      "body_bounds_px": [
+        150.59,
+        114.51,
+        218.02,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p079_d7",
+      "frame": 79,
+      "facing": 7,
+      "image": "p079_d7.png",
+      "bounds_px": [
+        138.25,
+        125.65,
+        224.59,
+        250.68
+      ],
+      "body_bounds_px": [
+        138.25,
+        125.65,
+        219.79,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p081_d0",
+      "frame": 81,
+      "facing": 0,
+      "image": "p081_d0.png",
+      "bounds_px": [
+        153.59,
+        134.16,
+        222.48,
+        259.19
+      ],
+      "body_bounds_px": [
+        153.59,
+        134.16,
+        219.03,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p081_d1",
+      "frame": 81,
+      "facing": 1,
+      "image": "p081_d1.png",
+      "bounds_px": [
+        172.35,
+        134.31,
+        211.17,
+        260.07
+      ],
+      "body_bounds_px": [
+        172.35,
+        134.31,
+        211.14,
+        249.27
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p081_d2",
+      "frame": 81,
+      "facing": 2,
+      "image": "p081_d2.png",
+      "bounds_px": [
+        165.98,
+        127.78,
+        234.83,
+        257.95
+      ],
+      "body_bounds_px": [
+        165.98,
+        127.78,
+        233.41,
+        243.37
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p081_d3",
+      "frame": 81,
+      "facing": 3,
+      "image": "p081_d3.png",
+      "bounds_px": [
+        164.21,
+        116.64,
+        247.51,
+        250.72
+      ],
+      "body_bounds_px": [
+        164.21,
+        116.64,
+        245.75,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p081_d4",
+      "frame": 81,
+      "facing": 4,
+      "image": "p081_d4.png",
+      "bounds_px": [
+        164.97,
+        108.13,
+        232.92,
+        262.56
+      ],
+      "body_bounds_px": [
+        164.97,
+        108.13,
+        230.41,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p081_d5",
+      "frame": 81,
+      "facing": 5,
+      "image": "p081_d5.png",
+      "bounds_px": [
+        172.86,
+        107.25,
+        211.86,
+        269.22
+      ],
+      "body_bounds_px": [
+        172.86,
+        107.25,
+        211.65,
+        247.16
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p081_d6",
+      "frame": 81,
+      "facing": 6,
+      "image": "p081_d6.png",
+      "bounds_px": [
+        150.59,
+        114.51,
+        222.82,
+        262.55
+      ],
+      "body_bounds_px": [
+        150.59,
+        114.51,
+        218.02,
+        243.25
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p081_d7",
+      "frame": 81,
+      "facing": 7,
+      "image": "p081_d7.png",
+      "bounds_px": [
+        138.25,
+        125.65,
+        224.59,
+        250.68
+      ],
+      "body_bounds_px": [
+        138.25,
+        125.65,
+        219.79,
+        248.59
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p083_d0",
+      "frame": 83,
+      "facing": 0,
+      "image": "p083_d0.png",
+      "bounds_px": [
+        156.95,
+        135.53,
+        223.33,
+        256.47
+      ],
+      "body_bounds_px": [
+        156.95,
+        135.53,
+        220.1,
+        250.72
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p083_d1",
+      "frame": 83,
+      "facing": 1,
+      "image": "p083_d1.png",
+      "bounds_px": [
+        172.34,
+        137.43,
+        211.18,
+        258.87
+      ],
+      "body_bounds_px": [
+        172.34,
+        137.43,
+        211.14,
+        249.28
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p083_d2",
+      "frame": 83,
+      "facing": 2,
+      "image": "p083_d2.png",
+      "bounds_px": [
+        170.13,
+        132.78,
+        235.18,
+        258.2
+      ],
+      "body_bounds_px": [
+        170.13,
+        132.78,
+        233.84,
+        243.38
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p083_d3",
+      "frame": 83,
+      "facing": 3,
+      "image": "p083_d3.png",
+      "bounds_px": [
+        164.3,
+        123.09,
+        245.69,
+        250.94
+      ],
+      "body_bounds_px": [
+        164.3,
+        123.09,
+        244.03,
+        248.76
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p083_d4",
+      "frame": 83,
+      "facing": 4,
+      "image": "p083_d4.png",
+      "bounds_px": [
+        163.9,
+        114.54,
+        229.47,
+        262.66
+      ],
+      "body_bounds_px": [
+        163.9,
+        114.54,
+        227.05,
+        250.56
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p083_d5",
+      "frame": 83,
+      "facing": 5,
+      "image": "p083_d5.png",
+      "bounds_px": [
+        172.86,
+        112.14,
+        211.87,
+        268.25
+      ],
+      "body_bounds_px": [
+        172.86,
+        112.14,
+        211.66,
+        247.17
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p083_d6",
+      "frame": 83,
+      "facing": 6,
+      "image": "p083_d6.png",
+      "bounds_px": [
+        150.16,
+        117.29,
+        217.63,
+        260.7
+      ],
+      "body_bounds_px": [
+        150.16,
+        117.29,
+        213.87,
+        243.26
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    },
+    {
+      "key": "p083_d7",
+      "frame": 83,
+      "facing": 7,
+      "image": "p083_d7.png",
+      "bounds_px": [
+        139.97,
+        126.98,
+        222.62,
+        250.1
+      ],
+      "body_bounds_px": [
+        139.97,
+        126.98,
+        219.7,
+        248.6
+      ],
+      "rendered_objects": 17,
+      "shadow_objects": 17,
+      "shadow_vertices": 53590,
+      "shadow_triangles": 99168
+    }
+  ],
+  "limits": "Offline facing diagnostic; no native66-to70 migration, team-mask pass, atlas packing, installation, idle transition or Cheer routing. Existing red materials and exact source body/weapon action."
+}
