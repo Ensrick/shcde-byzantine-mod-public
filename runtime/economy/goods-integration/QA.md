@@ -23,3 +23,9 @@ These failed trials were not installed. Final source/checks build with all
 warnings treated as errors. Retain final committed-export check/ABI/currency
 results in the stage plan; passing mock boundaries does not prove native output,
 UI placement, archive behavior or in-game acceptance.
+
+The first deployment dry run refused an installer byte mismatch caused solely by
+the checkout/export's CRLF/LF difference. No plugin was copied. Source comparison
+now hashes normalized UTF-8 line endings while retaining every other character;
+the changed installer is committed and staged again. Binary/dependency hashes
+remain exact bytes. Preserve the first stage as failure evidence.

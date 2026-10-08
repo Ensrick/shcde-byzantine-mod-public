@@ -31,7 +31,13 @@ $goodsExpectedManifest = @($goodsPlan.files) | ConvertTo-Json -Depth 8 -Compress
 $goodsActualManifest = @(Get-Content -LiteralPath (Join-Path $goodsStage 'bundle/new-files.json') -Raw | ConvertFrom-Json) | ConvertTo-Json -Depth 8 -Compress
 if ($goodsActualManifest -cne $goodsExpectedManifest) { throw 'New-files install manifest differs from the verified plan.' }
 $goodsPrivateVersion = Join-Path $goodsStage ('export/runtime/economy/goods-integration/install.ps1')
-if ((Get-FileHash -LiteralPath $PSCommandPath).Hash -cne (Get-FileHash -LiteralPath $goodsPrivateVersion).Hash) {
+function Get-GoodsSourceHash([string]$SourcePath) {
+    $goodsNormalizedBytes = [Text.Encoding]::UTF8.GetBytes([IO.File]::ReadAllText($SourcePath).Replace("`r`n", "`n"))
+    $goodsSourceHasher = [Security.Cryptography.SHA256]::Create()
+    try { [BitConverter]::ToString($goodsSourceHasher.ComputeHash($goodsNormalizedBytes)).Replace('-', '') }
+    finally { $goodsSourceHasher.Dispose() }
+}
+if ((Get-GoodsSourceHash $PSCommandPath) -cne (Get-GoodsSourceHash $goodsPrivateVersion)) {
     throw 'Installer bytes differ from the committed export; restage before installing.'
 }
 pwsh -NoProfile -File (Join-Path $goodsRepo 'tools/dependencies/check_script_extender.ps1') -GamePath $goodsGame -OutputPath (Join-Path $goodsStage 'preinstall-currency.json')
