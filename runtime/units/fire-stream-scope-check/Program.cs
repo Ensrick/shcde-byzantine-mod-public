@@ -63,10 +63,17 @@ foreach (string method in new[] { ".ctor", "Dispose" })
     var b = after.Types.Single(t => t.Name == "FireDamageHook").Methods.Single(m => m.Name == method);
     if (Method(a) != Method(b)) throw new Exception("Native attach/detach changed: " + method);
 }
-if (!before.AssemblyReferences.Select(r => r.FullName).Order().SequenceEqual(after.AssemblyReferences.Select(r => r.FullName).Order())) throw new Exception("Assembly dependencies changed.");
+string sePath = Path.Combine(args[2], "BepInEx/plugins/000shcdese/SHCDESE.dll");
+using var runtimeSe = ModuleDefinition.ReadModule(sePath);
+var baselineReferences = before.AssemblyReferences.Select(DependencyIdentity.Read).ToArray();
+var candidateReferences = after.AssemblyReferences.Select(DependencyIdentity.Read).ToArray();
+var runtimeIdentity = DependencyIdentity.Read(runtimeSe.Assembly.Name);
+var dependencyScope = DependencyScope.Validate(baselineReferences, candidateReferences, runtimeIdentity,
+    Sha(sePath), Sha(args[0]), before.Assembly.Name.Version.ToString());
+var dependencyValidatorChecks = DependencyScope.SelfCheck(baselineReferences, runtimeIdentity);
 if (after.Assembly.Name.Version != new Version(args[5]+".0")) throw new Exception("Expected " + args[5] + " candidate.");
 foreach (var t in Types(after.Types).Where(t => Owned(t.FullName)))
 foreach (var m in t.Methods.Where(m => m.HasBody))
     if (m.Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().Any(c => c.Name == "playSFX" || c.Name == "OnUnitTakeMeleeDamage")) throw new Exception("Forbidden attack audio call.");
-File.WriteAllText(args[3], JsonSerializer.Serialize(new { baselineSha256=Sha(args[0]), candidateSha256=Sha(args[1]), preservedMethods=preserved, preservedTypes=oldTypes.Count, version=args[5], allowedTypes=owned, liveAcceptance="pending author" },new JsonSerializerOptions{WriteIndented=true}));
-Console.WriteLine($"PASS {preserved} unrelated methods / {oldTypes.Count} type layouts preserved; no added attack audio/dependencies.");
+File.WriteAllText(args[3], JsonSerializer.Serialize(new { baselineSha256=Sha(args[0]), candidateSha256=Sha(args[1]), preservedMethods=preserved, preservedTypes=oldTypes.Count, version=args[5], allowedTypes=owned, dependencyScope, dependencyValidatorChecks, liveAcceptance="pending author" },new JsonSerializerOptions{WriteIndented=true}));
+Console.WriteLine($"PASS {preserved} unrelated methods / {oldTypes.Count} type layouts preserved; no added attack audio; {dependencyScope.UnchangedOtherReferences} other references exact; {dependencyScope.Mode}; {dependencyValidatorChecks.Length} validator checks.");
