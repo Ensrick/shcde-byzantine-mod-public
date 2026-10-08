@@ -21,3 +21,9 @@ labeled first-frame diagnostic through the inherited palette/material masks.
 The four-view starting comparison is in Downloads. All new complete native
 actions remain failed/unselected. R28 shield resting fit and R26 sword angle
 retain their scoped approvals. No game, browser, sprite or runtime changes.
+
+On 2026-10-08 the author requested a new GIF of this existing test. Unchanged F
+was rendered at 49 phases through all four production views. Both encoded loops
+were fully opened as 12 decoded pages and copied to Downloads with verified
+hashes. The cape bunching/collapse remains visible and OPEN; no repair or current
+preview promotion is claimed. See `gif_review_2026-10-08.json` for exact coverage.

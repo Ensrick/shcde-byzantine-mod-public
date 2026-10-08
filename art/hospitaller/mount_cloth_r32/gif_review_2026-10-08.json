@@ -1,0 +1,89 @@
+{
+  "request": "Ok, give me a new preview gif",
+  "date": "2026-10-08",
+  "state": "Requested preview delivered; mounting cloth defect remains OPEN",
+  "trial": "seam-only-f, FAILED later native motion; NOT_SELECTED",
+  "author_review": "Diagnostic only, no approval or current-action promotion",
+  "candidate_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+  "candidate_unchanged_after_render": true,
+  "native_samples_sha256": "a5af85f9ad37b9b9035d374f9455191544aee3bbaf783bbb1c7f4db46c0b8e1b",
+  "render": {
+    "helper": "art/hospitaller/mount_clearance_r27/render.py",
+    "helper_sha256": "abd4a90e8924aea2a245c9817bb0f3409ddaa0534ce8fd0cf448a999a24b7f8a",
+    "receipt_sha256": "cc539cb9d00d413956bb8e13d693c926c2919a19c56364f7fc4802e77e36333a",
+    "engine": "CYCLES",
+    "samples": 8,
+    "source_fps": 24,
+    "source_frames": "1,4,7,...,142,144",
+    "sampled_frames": 49,
+    "views": ["front_left", "left", "back_left", "right"],
+    "resolution_per_view": [400, 440],
+    "neutral_and_mask_images": 392,
+    "native_palette_sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+    "team": 1,
+    "inherited_lighting_and_materials": true,
+    "unobstructed": false,
+    "game_timing_verified": false
+  },
+  "encoding": {
+    "helper": "art/hospitaller/mount_clearance_r27/compose.py",
+    "helper_sha256": "74abb108ed66de59f5311b26f0276c85c31835998b69389be0f9c4c7fe1496ac",
+    "receipt_sha256": "853a148580ff79344b9c1e039a3c56149b1d28bc07a17a5d19b6e05b53614d11",
+    "frame_dimensions": [800, 486],
+    "frames_per_gif": 49,
+    "loop_ms": 6960,
+    "final_hold_ms": 1000,
+    "every_encoded_frame_and_duration_checked": true,
+    "silhouette_checks": 196,
+    "neutral_mask_alpha_equal": true,
+    "minimum_margin_pixels": 17
+  },
+  "visual_review": {
+    "reviewer": "Sol, self-review; not independent or author acceptance",
+    "decoder": "art/hospitaller/mount_cloth_r31/decode.py",
+    "decoder_sha256": "e27b026cd182715727e729bc2bb0fa5579e27b3c45b1ddbafd4cf7f233471eb4",
+    "decoded_manifest_sha256": "044098e89547720d77bea9f49cc45a2921556221abc0ee6221942cf0cc2e705b",
+    "opened_pages": [
+      "Crusader_Mount_R32_Test_page_01.png",
+      "Crusader_Mount_R32_Test_page_02.png",
+      "Crusader_Mount_R32_Test_page_03.png",
+      "Crusader_Mount_R32_Test_page_04.png",
+      "Crusader_Mount_R32_Test_page_05.png",
+      "Crusader_Mount_R32_Test_page_06.png",
+      "Crusader_Mount_R32_Test_Rear_Right_page_01.png",
+      "Crusader_Mount_R32_Test_Rear_Right_page_02.png",
+      "Crusader_Mount_R32_Test_Rear_Right_page_03.png",
+      "Crusader_Mount_R32_Test_Rear_Right_page_04.png",
+      "Crusader_Mount_R32_Test_Rear_Right_page_05.png",
+      "Crusader_Mount_R32_Test_Rear_Right_page_06.png"
+    ],
+    "coverage": "All 49 encoded frames in both GIFs, four views, 196 view samples; decoded contact pages opened with image tool",
+    "observations": [
+      "Standing cape has full-length initial drape, mantle remains the inherited test garment",
+      "Cape hem retracts and gathers during lift, pronounced folded bunching during climb",
+      "Later seated cape collapses/retracts into shoulder and back region, rather than hanging normally"
+    ],
+    "limitations": [
+      "Contact pages displayed at 2048px width, not native per-pixel cloth inspection",
+      "49 phases sampled across 144 source frames; continuous or every-source-frame visual review not claimed",
+      "No new native physics or whole-source preservation audit; this is an unchanged frozen test render"
+    ]
+  },
+  "downloads": {
+    "copy_hashes_verified": true,
+    "files": {
+      "Crusader_Mount_R32_Test.gif": {
+        "sha256": "80d16bc33ba7d2ddf19bd71cf437f994a0c6b358c0981f36239eb39665a8bbfc",
+        "bytes": 2568528,
+        "views": ["front_left", "left"]
+      },
+      "Crusader_Mount_R32_Test_Rear_Right.gif": {
+        "sha256": "fcad11cebda4fbbeb5ff47e1b67a2a5c71ebbfe468c6b8e9ec337b1ddff3857f",
+        "bytes": 2576430,
+        "views": ["back_left", "right"]
+      }
+    }
+  },
+  "unchanged": ["model", "animation", "native physics", "current preview pointer", "dismount", "game", "sprites", "runtime", "installation"],
+  "remaining": "Correct full mounting garment motion; no failed test promoted as fixed"
+}
