@@ -1,5 +1,25 @@
 # Instructions for agents working in this repository
 
+## Non-negotiables (read these first; every row links to its detail)
+
+Several AI sessions work in this checkout and on ONE live game install at the same time. Each rule
+below exists because breaking it has already cost the author a play session.
+
+| # | Rule |
+|---|---|
+| 1 | **The game install is shared and live.** Write into it only with the game closed, no other installer running, from a commit, with a receipt and a rollback ([CONVENTIONS.md](CONVENTIONS.md) section 4). After ANY write, run `dotnet tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll --game <game> --native`; a BROKEN plugin is a blocker you fix or roll back before you stop ([tools/abi/README.md](tools/abi/README.md)). |
+| 2 | **Dependencies change only through their gate, together with their dependents.** The Script Extender is updated only by `tools/dependencies/update_script_extender.ps1`, whose compatibility gate must pass; every plugin it names is migrated or rebuilt and installed in the same transaction (`-DependentBundle`). Never hand the game back between a dependency swap and its rebuilds ([DEPENDENCY_MAINTENANCE.md](DEPENDENCY_MAINTENANCE.md), [incident 2026-10-08](docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)). |
+| 3 | **Code we own lives in our repositories and our assemblies, committed.** No private builds of third-party binaries (the Script Extender fork lost the Garrison APIs; they now live in `runtime/sdk`). Never install bytes built from an uncommitted working tree. |
+| 4 | **Bind to the Script Extender by name, not by accident.** New code must not read unnamed reverse-engineered members (`N0000....` fields) or another plugin's private members by string without a test that guards the contract. |
+| 5 | **Announce environment changes.** Before changing anything other sessions also run on (Script Extender, BepInEx, shared plugins, configs), claim it in [WORK_LOG.md](WORK_LOG.md); afterwards, record what changed and the AbiCheck result there and in your report to the author. |
+| 6 | **The author tests in game; you never launch it or touch the desktop.** A build, a passing check or a "ready" log line is not acceptance; issues close only on the author's verdict ([FAILED_CHANGE_REVIEW.md](FAILED_CHANGE_REVIEW.md)). |
+| 7 | **Shared checkout.** Claim before editing, stage and commit by pathspec, never rewrite, revert or sweep another session's uncommitted or staged work ([CONVENTIONS.md](CONVENTIONS.md) section 1). |
+| 8 | **After any failure,** follow FAILED_CHANGE_REVIEW.md before the next correction: preserve the log and installed bytes first (the next launch overwrites `BepInEx/LogOutput.log`). |
+
+The sections below are the detailed rules, newest at the bottom.
+
+## Detailed rules
+
 Mandatory engineering rule (author, 2026-10-07): after any failed change or
 missed specification, read [ENGINEERING_REVIEW.md](ENGINEERING_REVIEW.md) and
 [FAILED_CHANGE_REVIEW.md](FAILED_CHANGE_REVIEW.md) before further corrections.

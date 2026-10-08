@@ -17,6 +17,12 @@ Precedence: the author's live instruction, then this file, then AGENTS.md, then 
   edit to a copy of `git show HEAD:<path>`, stage that copy's blob with
   `git hash-object -w --path=<path>` and `git update-index --cacheinfo 100644,<blob>,<path>`, and
   commit with no pathspec after `git diff --cached --name-only` shows only your files.
+  **When other sessions already have files staged** (`git status` shows `MM`/`A `; common, as on
+  2026-10-08), that recipe either sweeps their staged work into your commit or replaces their staged
+  version. Use `py -3 tools/git/rowcommit.py . <spec.json> <message>` instead: it commits your whole
+  files and your rows from a temporary index built from HEAD, moves HEAD only if nobody else
+  committed meanwhile, and applies the same rows to the shared index's staged version and to the
+  working tree, so nobody's staged or unstaged work changes and nobody's next commit reverts yours.
 - Never run `git add -A`, `git add .`, `git commit -a`, `git stash`, `git checkout -- .`,
   `git clean` or `git reset --hard` in a shared checkout. Stage by explicit pathspec, commit by
   pathspec (`git commit -- <paths>`), and verify with `git log -1 --stat`.
