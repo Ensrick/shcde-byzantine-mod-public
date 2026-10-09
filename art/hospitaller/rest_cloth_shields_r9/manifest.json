@@ -1,0 +1,1701 @@
+{
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED static clothed rest and four shields; author pending",
+  "candidate": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\shields_c\\rest_cloth_shields_r9.blend",
+  "candidate_sha256": "135071a46c500bf2b5a948c5ff523604f9f12322bd0b8e413cc4734f1e32f3a9",
+  "source_r8_commit": "5af721e97f",
+  "approved_source_scope": "Author \"Good\" approves shown R8B wrist/sword/body rest, not its clipping garments or full action bank.",
+  "author_request": "Good, let's see the clothed variant, with the other shields, and try to fix clipping with the mantle. The arms in the clothed variants are going through mantle.",
+  "fitted": {
+    "source": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\mantle_c\\rest_mantle_r9.blend",
+    "source_sha256": "f9ea27c3722b4e13204171dc35f957110cde90c6d273780e89aaa2a155b776f1",
+    "bank": "D:\\CodexArtScratch\\hospitaller-equipment-options-r4\\shields_b\\shield_choices.blend",
+    "bank_sha256": "bf0d5c47f5fc2f442f914c1386bbc735fe8784958689a1ed5e8e2e5abc22c4db",
+    "candidate_sha256": "135071a46c500bf2b5a948c5ff523604f9f12322bd0b8e413cc4734f1e32f3a9",
+    "shapes": {
+      "templar_heater": {
+        "board": "R9 board | templar_heater",
+        "objects": [
+          "R9 board | templar_heater",
+          "R9 board | templar_heater | Studs",
+          "R9 board | templar_heater | Studs_Middle",
+          "R9 support | templar_heater | Handle 0",
+          "R9 support | templar_heater | Handle 1",
+          "R9 support | templar_heater | Strap 0",
+          "R9 support | templar_heater | Strap 1"
+        ],
+        "offset": 0.12,
+        "shift_history": [
+          {
+            "offset": 0.0,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 210,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.012,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 205,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.024,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 179,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.036000000000000004,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 140,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.048,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 121,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.06,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 93,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.07200000000000001,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 74,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.084,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 66,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.096,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 44,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.108,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 18,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.12,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 0,
+              "R6 | fitted static cloak": 0
+            }
+          }
+        ],
+        "actual_contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        },
+        "source_geometry_sha256": {
+          "Shield_Main": "03d76c04d258b75cafdbac023450e81a06261f5270cd0d729208a51f24f9d68a",
+          "Handle": "dea6b8c4752d7c08ed72614cbaf475310cbecbf333ec65186c78a6bc6edb46ec",
+          "Strap": "9fffd3384b73f1005d55a16647449871e83c9ec54dfeea704a5d4e6695cca372",
+          "Studs": "b2d6a5afa43b0a6367188e77933cf480f79e0daf4cad8c5ad1d0c111d2b30e7b",
+          "Studs_Middle": "22a8e1d1477f03bdfcb6800cc2b27c9b38fb45e7753deda811995099ccd933f0"
+        },
+        "paint_slot": 5,
+        "ground_gap": 1.1423271894454956,
+        "connectors": [
+          {
+            "object": "R9 support | templar_heater | Handle 0",
+            "board_endpoint": [
+              0.6821274161338806,
+              -0.6110166311264038,
+              3.20831036567688
+            ],
+            "extension": 0.26660016741005166
+          },
+          {
+            "object": "R9 support | templar_heater | Handle 1",
+            "board_endpoint": [
+              0.5996353626251221,
+              -0.6431951522827148,
+              2.3193678855895996
+            ],
+            "extension": 0.25809122388989636
+          },
+          {
+            "object": "R9 support | templar_heater | Strap 0",
+            "board_endpoint": [
+              1.1336970329284668,
+              -0.05723762512207031,
+              3.0640947818756104
+            ],
+            "extension": 0.23898848220813307
+          },
+          {
+            "object": "R9 support | templar_heater | Strap 1",
+            "board_endpoint": [
+              1.1058812141418457,
+              -0.11899742484092712,
+              2.320263385772705
+            ],
+            "extension": 0.23780914159659006
+          }
+        ]
+      },
+      "medieval_heater": {
+        "board": "R9 board | medieval_heater",
+        "objects": [
+          "R9 board | medieval_heater",
+          "R9 support | medieval_heater | Handle 0",
+          "R9 support | medieval_heater | Handle 1",
+          "R9 support | medieval_heater | Strap 0",
+          "R9 support | medieval_heater | Strap 1"
+        ],
+        "offset": 0.192,
+        "shift_history": [
+          {
+            "offset": 0.0,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 205,
+              "R6 | fitted static cloak": 142
+            }
+          },
+          {
+            "offset": 0.012,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 196,
+              "R6 | fitted static cloak": 172
+            }
+          },
+          {
+            "offset": 0.024,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 179,
+              "R6 | fitted static cloak": 216
+            }
+          },
+          {
+            "offset": 0.036000000000000004,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 168,
+              "R6 | fitted static cloak": 192
+            }
+          },
+          {
+            "offset": 0.048,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 150,
+              "R6 | fitted static cloak": 166
+            }
+          },
+          {
+            "offset": 0.06,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 128,
+              "R6 | fitted static cloak": 104
+            }
+          },
+          {
+            "offset": 0.07200000000000001,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 115,
+              "R6 | fitted static cloak": 24
+            }
+          },
+          {
+            "offset": 0.084,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 100,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.096,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 102,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.108,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 94,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.12,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 86,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.132,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 79,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.14400000000000002,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 61,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.156,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 46,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.168,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 27,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.18,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 5,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.192,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 0,
+              "R6 | fitted static cloak": 0
+            }
+          }
+        ],
+        "actual_contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        },
+        "source_geometry_sha256": {
+          "polySurface17.001": "337d1f19b976361e84ec1b189192022fa2b6699aa8b411f733533eb87bacf8a1"
+        },
+        "paint_slot": 1,
+        "ground_gap": 1.1395870447158813,
+        "connectors": [
+          {
+            "object": "R9 support | medieval_heater | Handle 0",
+            "board_endpoint": [
+              0.7844271659851074,
+              -0.6971800923347473,
+              3.2088420391082764
+            ],
+            "extension": 0.4003524145636038
+          },
+          {
+            "object": "R9 support | medieval_heater | Handle 1",
+            "board_endpoint": [
+              0.6356056928634644,
+              -0.6734915971755981,
+              2.3195548057556152
+            ],
+            "extension": 0.30512073216812496
+          },
+          {
+            "object": "R9 support | medieval_heater | Strap 0",
+            "board_endpoint": [
+              1.21493661403656,
+              -0.1256629228591919,
+              3.0645172595977783
+            ],
+            "extension": 0.345205564466487
+          },
+          {
+            "object": "R9 support | medieval_heater | Strap 1",
+            "board_endpoint": [
+              1.2142002582550049,
+              -0.2102307379245758,
+              2.320826530456543
+            ],
+            "extension": 0.3794313460979356
+          }
+        ]
+      },
+      "crusader_kite": {
+        "board": "R9 board | crusader_kite",
+        "objects": [
+          "R9 board | crusader_kite",
+          "R9 support | crusader_kite | Handle 0",
+          "R9 support | crusader_kite | Handle 1",
+          "R9 support | crusader_kite | Strap 0",
+          "R9 support | crusader_kite | Strap 1"
+        ],
+        "offset": 0.07200000000000001,
+        "shift_history": [
+          {
+            "offset": 0.0,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 72,
+              "R6 | fitted static cloak": 45
+            }
+          },
+          {
+            "offset": 0.012,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 50,
+              "R6 | fitted static cloak": 44
+            }
+          },
+          {
+            "offset": 0.024,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 24,
+              "R6 | fitted static cloak": 36
+            }
+          },
+          {
+            "offset": 0.036000000000000004,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 8,
+              "R6 | fitted static cloak": 29
+            }
+          },
+          {
+            "offset": 0.048,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 0,
+              "R6 | fitted static cloak": 17
+            }
+          },
+          {
+            "offset": 0.06,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 0,
+              "R6 | fitted static cloak": 4
+            }
+          },
+          {
+            "offset": 0.07200000000000001,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 0,
+              "R6 | fitted static cloak": 0
+            }
+          }
+        ],
+        "actual_contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        },
+        "source_geometry_sha256": {
+          "Shield": "65a7656ead867ad683701ff1ddd18fc3e6b3bff3b84a168304ccadae9dfc0db8"
+        },
+        "paint_slot": 1,
+        "ground_gap": 1.0209081172943115,
+        "connectors": [
+          {
+            "object": "R9 support | crusader_kite | Handle 0",
+            "board_endpoint": [
+              0.7530661225318909,
+              -0.67076575756073,
+              3.20867919921875
+            ],
+            "extension": 0.35934927003416306
+          },
+          {
+            "object": "R9 support | crusader_kite | Handle 1",
+            "board_endpoint": [
+              0.6329593658447266,
+              -0.6712627410888672,
+              2.3195412158966064
+            ],
+            "extension": 0.3016608222204741
+          },
+          {
+            "object": "R9 support | crusader_kite | Strap 0",
+            "board_endpoint": [
+              1.1949384212493896,
+              -0.10881909728050232,
+              3.06441330909729
+            ],
+            "extension": 0.3190588137684972
+          },
+          {
+            "object": "R9 support | crusader_kite | Strap 1",
+            "board_endpoint": [
+              1.1816825866699219,
+              -0.1828421950340271,
+              2.32065749168396
+            ],
+            "extension": 0.33691594747904674
+          }
+        ]
+      },
+      "triangular_kite": {
+        "board": "R9 board | triangular_kite",
+        "objects": [
+          "R9 board | triangular_kite",
+          "R9 support | triangular_kite | Handle 0",
+          "R9 support | triangular_kite | Handle 1",
+          "R9 support | triangular_kite | Strap 0",
+          "R9 support | triangular_kite | Strap 1"
+        ],
+        "offset": 0.168,
+        "shift_history": [
+          {
+            "offset": 0.0,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 214,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.012,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 200,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.024,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 191,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.036000000000000004,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 191,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.048,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 175,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.06,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 160,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.07200000000000001,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 151,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.084,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 147,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.096,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 133,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.108,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 106,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.12,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 80,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.132,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 56,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.14400000000000002,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 33,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.156,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 10,
+              "R6 | fitted static cloak": 0
+            }
+          },
+          {
+            "offset": 0.168,
+            "contacts": {
+              "Foot R1 | body": 0,
+              "Helmet": 0,
+              "R9 | posed static mantle": 0,
+              "R6 | fitted static cloak": 0
+            }
+          }
+        ],
+        "actual_contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        },
+        "source_geometry_sha256": {
+          "R20 | enlarged mounted cataphract_kite_no_boss": "ecf9fff59ee1a9db18a9c30165c423baf35cd6ecde158dc776ca73278a439a23"
+        },
+        "paint_slot": 3,
+        "ground_gap": 1.0152928829193115,
+        "connectors": [
+          {
+            "object": "R9 support | triangular_kite | Handle 0",
+            "board_endpoint": [
+              0.7164708375930786,
+              -0.6399428248405457,
+              3.208488941192627
+            ],
+            "extension": 0.31150259860703955
+          },
+          {
+            "object": "R9 support | triangular_kite | Handle 1",
+            "board_endpoint": [
+              0.5991610288619995,
+              -0.6427956223487854,
+              2.3193655014038086
+            ],
+            "extension": 0.25747104298250634
+          },
+          {
+            "object": "R9 support | triangular_kite | Strap 0",
+            "board_endpoint": [
+              1.1597073078155518,
+              -0.0791451632976532,
+              3.06423020362854
+            ],
+            "extension": 0.272995735466684
+          },
+          {
+            "object": "R9 support | triangular_kite | Strap 1",
+            "board_endpoint": [
+              1.1481173038482666,
+              -0.15457141399383545,
+              2.3204829692840576
+            ],
+            "extension": 0.293030916628486
+          }
+        ]
+      }
+    },
+    "common_supports": [
+      "R6 shield | templar_heater | Handle",
+      "R6 shield | templar_heater | Strap"
+    ],
+    "mantle": {
+      "source": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-wrist-r8-20261009\\candidate_f\\rest_wrist_r8.blend",
+      "source_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+      "baseline": {
+        "Right": {
+          "region": {
+            "vertices": 125,
+            "triangles": 225
+          },
+          "crossings": 267
+        },
+        "Left": {
+          "region": {
+            "vertices": 118,
+            "triangles": 214
+          },
+          "crossings": 254
+        },
+        "Foot R1 | body": 812,
+        "Helmet": 36,
+        "R6 shield | templar_heater | Shield_Main": 0
+      },
+      "candidate": {
+        "Right": {
+          "region": {
+            "vertices": 125,
+            "triangles": 225
+          },
+          "crossings": 0
+        },
+        "Left": {
+          "region": {
+            "vertices": 118,
+            "triangles": 214
+          },
+          "crossings": 0
+        },
+        "Foot R1 | body": 0,
+        "Helmet": 0,
+        "R6 shield | templar_heater | Shield_Main": 210
+      },
+      "clearance": 0.055,
+      "maximum_base_displacement": 0.4465451324208681,
+      "changed_base_vertices": 480,
+      "base_vertices": 1425,
+      "original_retained": "R6 | fitted static mantle",
+      "derived_mantle": "R9 | posed static mantle",
+      "live_simulation": false,
+      "body_pose_changed": false,
+      "sword_changed": false,
+      "pending_author_review": true,
+      "actual_arm_contact_iterations": [
+        356,
+        298,
+        220,
+        182,
+        168,
+        144,
+        100,
+        86,
+        68,
+        58,
+        50,
+        42,
+        38,
+        40,
+        36,
+        34,
+        32,
+        27,
+        24,
+        20,
+        14,
+        12,
+        12,
+        10,
+        0
+      ],
+      "candidate_sha256": "f9ea27c3722b4e13204171dc35f957110cde90c6d273780e89aaa2a155b776f1"
+    },
+    "static_only": true,
+    "author_review_pending": true
+  },
+  "audit": {
+    "source_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+    "candidate_sha256": "135071a46c500bf2b5a948c5ff523604f9f12322bd0b8e413cc4734f1e32f3a9",
+    "inherited_asset_receipt_sha256": "5ca2cca041e30d9db6fe99b7e93173835af588596d00e540d27d2a6421033807",
+    "protected_counts": {
+      "meshes": 102,
+      "materials": 30,
+      "images": 59
+    },
+    "preserved_original_action_sets": 105,
+    "protected_bones": 78,
+    "changed_original_assets": {
+      "meshes": [],
+      "materials": [],
+      "images": []
+    },
+    "unchanged_original_object_matrices": true,
+    "source_RED": {
+      "Right": {
+        "region": {
+          "vertices": 125,
+          "triangles": 225
+        },
+        "crossings": 267
+      },
+      "Left": {
+        "region": {
+          "vertices": 118,
+          "triangles": 214
+        },
+        "crossings": 254
+      },
+      "Foot R1 | body": 812,
+      "Helmet": 36,
+      "R6 shield | templar_heater | Shield_Main": 0
+    },
+    "candidate_mantle": {
+      "Right": {
+        "region": {
+          "vertices": 125,
+          "triangles": 225
+        },
+        "crossings": 0
+      },
+      "Left": {
+        "region": {
+          "vertices": 118,
+          "triangles": 214
+        },
+        "crossings": 0
+      },
+      "Foot R1 | body": 0,
+      "Helmet": 0,
+      "R6 shield | templar_heater | Shield_Main": 210
+    },
+    "static_samples": [
+      {
+        "frame": 1,
+        "choice": "templar_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 1,
+        "choice": "medieval_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 1,
+        "choice": "crusader_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 1,
+        "choice": "triangular_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 60.5,
+        "choice": "templar_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 60.5,
+        "choice": "medieval_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 60.5,
+        "choice": "crusader_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 60.5,
+        "choice": "triangular_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 135,
+        "choice": "templar_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 135,
+        "choice": "medieval_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 135,
+        "choice": "crusader_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 135,
+        "choice": "triangular_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 269.5,
+        "choice": "templar_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 269.5,
+        "choice": "medieval_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 269.5,
+        "choice": "crusader_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 269.5,
+        "choice": "triangular_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 270,
+        "choice": "templar_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 270,
+        "choice": "medieval_heater",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 270,
+        "choice": "crusader_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      },
+      {
+        "frame": 270,
+        "choice": "triangular_kite",
+        "pose_delta": 0.0,
+        "contacts": {
+          "Foot R1 | body": 0,
+          "Helmet": 0,
+          "R9 | posed static mantle": 0,
+          "R6 | fitted static cloak": 0
+        }
+      }
+    ],
+    "invalid_choice_refused_without_mutation": true,
+    "coverage_limitations": [],
+    "full_motion_checked": false,
+    "open_contacts": "Inherited cloak/body contacts, garment-layer seam and complete motion fits are separate pending work."
+  },
+  "guard": {
+    "source_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+    "candidate_sha256": "135071a46c500bf2b5a948c5ff523604f9f12322bd0b8e413cc4734f1e32f3a9",
+    "constraint_and_IK_configuration_preserved": true,
+    "protected_pose_bones": 78,
+    "configuration_sha256": "2599e54cbd310d1fca7bd0991ba4ec6d29c3c43d899347c9c19c6449d6b7000e",
+    "native_elbow_profile": {
+      "type": "LIMIT_ROTATION",
+      "mute": false,
+      "influence": 1.0,
+      "owner_space": "LOCAL",
+      "euler_order": "XYZ",
+      "use_transform_limit": true,
+      "use_limit_x": true,
+      "min_x": -0.13962634015954636,
+      "max_x": 0.13962634015954636,
+      "use_limit_y": true,
+      "min_y": -1.2217304763960306,
+      "max_y": 1.2217304763960306,
+      "use_limit_z": true,
+      "min_z": -1.8537389154766926,
+      "max_z": 0.5024555747156523
+    },
+    "static_rest_checks": [
+      {
+        "frame": 1,
+        "measured": {
+          "signed_flex": 9.999982521914252,
+          "hinge_error": 2.3478775271918838e-06,
+          "forearm_off_axis_error": 0.0,
+          "upper_twist": -40.04100046195927,
+          "forearm_twist": -8.537735648293941e-06,
+          "wrist_bend": 28.996256724968493,
+          "wrist_twist": -3.467777190972387e-06,
+          "socket_gap": 0.0,
+          "blade_direction": [
+            1.4901161193847656e-07,
+            -0.8000001907348633,
+            -0.6000000238418579
+          ],
+          "blade_forward": 0.8000001907348633
+        }
+      },
+      {
+        "frame": 60.5,
+        "measured": {
+          "signed_flex": 9.999982521914252,
+          "hinge_error": 2.3478775271918838e-06,
+          "forearm_off_axis_error": 0.0,
+          "upper_twist": -40.04100046195927,
+          "forearm_twist": -8.537735648293941e-06,
+          "wrist_bend": 28.996256724968493,
+          "wrist_twist": -3.467777190972387e-06,
+          "socket_gap": 0.0,
+          "blade_direction": [
+            1.4901161193847656e-07,
+            -0.8000001907348633,
+            -0.6000000238418579
+          ],
+          "blade_forward": 0.8000001907348633
+        }
+      },
+      {
+        "frame": 135,
+        "measured": {
+          "signed_flex": 9.999982521914252,
+          "hinge_error": 2.3478775271918838e-06,
+          "forearm_off_axis_error": 0.0,
+          "upper_twist": -40.04100046195927,
+          "forearm_twist": -8.537735648293941e-06,
+          "wrist_bend": 28.996256724968493,
+          "wrist_twist": -3.467777190972387e-06,
+          "socket_gap": 0.0,
+          "blade_direction": [
+            1.4901161193847656e-07,
+            -0.8000001907348633,
+            -0.6000000238418579
+          ],
+          "blade_forward": 0.8000001907348633
+        }
+      },
+      {
+        "frame": 269.5,
+        "measured": {
+          "signed_flex": 9.999982521914252,
+          "hinge_error": 2.3478775271918838e-06,
+          "forearm_off_axis_error": 0.0,
+          "upper_twist": -40.04100046195927,
+          "forearm_twist": -8.537735648293941e-06,
+          "wrist_bend": 28.996256724968493,
+          "wrist_twist": -3.467777190972387e-06,
+          "socket_gap": 0.0,
+          "blade_direction": [
+            1.4901161193847656e-07,
+            -0.8000001907348633,
+            -0.6000000238418579
+          ],
+          "blade_forward": 0.8000001907348633
+        }
+      },
+      {
+        "frame": 270,
+        "measured": {
+          "signed_flex": 9.999982521914252,
+          "hinge_error": 2.3478775271918838e-06,
+          "forearm_off_axis_error": 0.0,
+          "upper_twist": -40.04100046195927,
+          "forearm_twist": -8.537735648293941e-06,
+          "wrist_bend": 28.996256724968493,
+          "wrist_twist": -3.467777190972387e-06,
+          "socket_gap": 0.0,
+          "blade_direction": [
+            1.4901161193847656e-07,
+            -0.8000001907348633,
+            -0.6000000238418579
+          ],
+          "blade_forward": 0.8000001907348633
+        }
+      }
+    ]
+  },
+  "render": {
+    "source_sha256": "135071a46c500bf2b5a948c5ff523604f9f12322bd0b8e413cc4734f1e32f3a9",
+    "shapes": [
+      "templar_heater",
+      "medieval_heater",
+      "crusader_kite",
+      "triangular_kite"
+    ],
+    "views": [
+      "front",
+      "right",
+      "front_left",
+      "left",
+      "back"
+    ],
+    "samples": 32,
+    "lighting": "hoplite-b",
+    "dimensions": [
+      520,
+      620
+    ],
+    "static_only": true
+  },
+  "publication": {
+    "native_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "panels": [
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\templar_heater",
+        "view": "front",
+        "margin": 110,
+        "alpha_identical": true,
+        "nonblank_pixels": 62135,
+        "neutral_sha256": "bc8daf499f2e23df6b98cf62e609cdf8f47f904550b2be9f1b0f2a6d0787cdab",
+        "mask_sha256": "98733c5e4d649f8f3df054aeeeb8f0d78374361f760d57311cc1896b075d1a88"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\medieval_heater",
+        "view": "front",
+        "margin": 110,
+        "alpha_identical": true,
+        "nonblank_pixels": 60817,
+        "neutral_sha256": "6502afa79f35dcc605373aca867cf667b54caa3ec3ee4df2ae30865e91810fc7",
+        "mask_sha256": "396a05f6753c5522b4d48662d9d29795bc0f994ed20ccc34738cae3a11f0a551"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\crusader_kite",
+        "view": "front",
+        "margin": 110,
+        "alpha_identical": true,
+        "nonblank_pixels": 60107,
+        "neutral_sha256": "131e0338f2dcf3ff80e71914e913c3ba6ce1de747815d68f3509fba94760fdbe",
+        "mask_sha256": "4eaff9efdfb93a8d20e853ef835c658011fc9f90b344495f5a6f25b3d4cffb81"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\triangular_kite",
+        "view": "front",
+        "margin": 110,
+        "alpha_identical": true,
+        "nonblank_pixels": 60230,
+        "neutral_sha256": "e495130d7370d336c84e627c902c6b155cd0c18ed6b701c28aab3e842f4e88f3",
+        "mask_sha256": "bd8eb40e19446831c9cba3143cc372b9e6174d633f7ac7cf79e1f53222a41215"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\templar_heater",
+        "view": "front",
+        "margin": 110,
+        "alpha_identical": true,
+        "nonblank_pixels": 62135,
+        "neutral_sha256": "bc8daf499f2e23df6b98cf62e609cdf8f47f904550b2be9f1b0f2a6d0787cdab",
+        "mask_sha256": "98733c5e4d649f8f3df054aeeeb8f0d78374361f760d57311cc1896b075d1a88"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\templar_heater",
+        "view": "right",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 48505,
+        "neutral_sha256": "76200d5602f34c320487da0861f7a624cdf7e6237ad1b4546836e6edb28f5e84",
+        "mask_sha256": "daa3c53a1ecc460049d56d64be2c3afff9867953894070833862616184df6edc"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\templar_heater",
+        "view": "front_left",
+        "margin": 54,
+        "alpha_identical": true,
+        "nonblank_pixels": 51122,
+        "neutral_sha256": "60ef5f91c9ce0213139e1e5388e7777516b952a7ec6eff57d028f881709c0276",
+        "mask_sha256": "0f2f08d26065efc82a6125f5fac6eac7c8a798977ff31f747f942186598c26b7"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\templar_heater",
+        "view": "left",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 49772,
+        "neutral_sha256": "f48e738cb64c2b39b94dcea3473c0fbc7f218298cb652e80dde5c0b7cf4ff1ae",
+        "mask_sha256": "596d7ccc14bdf7399bebef2c241161d73ed8cf0a664e096deb71b63411a4814e"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\templar_heater",
+        "view": "back",
+        "margin": 117,
+        "alpha_identical": true,
+        "nonblank_pixels": 64194,
+        "neutral_sha256": "73b7e120c66fa2a71132a995fcbe9d3af386750ebb1f06ded0b4b833d9a39c49",
+        "mask_sha256": "e15859a483d47cf6b42b34f9a5399c68b9369487bc78b6426082bc81bf397643"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\medieval_heater",
+        "view": "front",
+        "margin": 110,
+        "alpha_identical": true,
+        "nonblank_pixels": 60817,
+        "neutral_sha256": "6502afa79f35dcc605373aca867cf667b54caa3ec3ee4df2ae30865e91810fc7",
+        "mask_sha256": "396a05f6753c5522b4d48662d9d29795bc0f994ed20ccc34738cae3a11f0a551"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\medieval_heater",
+        "view": "right",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 46367,
+        "neutral_sha256": "70a051e5ea7ed584bbcfd8f74921b7340cf674e3df9571211a1e3f399a89116c",
+        "mask_sha256": "9a67d8fcfc090d6aef3eafc9a6a25235c473e62cced740f01ed07e7197ccadf0"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\medieval_heater",
+        "view": "front_left",
+        "margin": 54,
+        "alpha_identical": true,
+        "nonblank_pixels": 49454,
+        "neutral_sha256": "f138a62598b298620592e9e3cda627e16b5174410adc511b6166c5887588c480",
+        "mask_sha256": "0455eb81a2b73f9c581e448eeab78256d9eadfafa2d257b0978b91ba55c373fd"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\medieval_heater",
+        "view": "left",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 47939,
+        "neutral_sha256": "7c1be79805e6d3701fe41b07f4cdaecb79a0ecc4f4fdefbe49d2b07404f83f68",
+        "mask_sha256": "0b379c907bf531e3f1c594dce44a2a6555b464c2b777f68b74b6f564797ec06b"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\medieval_heater",
+        "view": "back",
+        "margin": 117,
+        "alpha_identical": true,
+        "nonblank_pixels": 62649,
+        "neutral_sha256": "0613234219045386bbad3b667144e2e0ffc3879151b0a79c463a2e995f9ae4da",
+        "mask_sha256": "1c8c134e417726b1a3e765f36732d09e17f267886bfae104ce2ee857f7ab1bf3"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\crusader_kite",
+        "view": "front",
+        "margin": 110,
+        "alpha_identical": true,
+        "nonblank_pixels": 60107,
+        "neutral_sha256": "131e0338f2dcf3ff80e71914e913c3ba6ce1de747815d68f3509fba94760fdbe",
+        "mask_sha256": "4eaff9efdfb93a8d20e853ef835c658011fc9f90b344495f5a6f25b3d4cffb81"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\crusader_kite",
+        "view": "right",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 47054,
+        "neutral_sha256": "18be711433390eca841a9ba933090fc25eec388648b9067b4aafa82306f0d22a",
+        "mask_sha256": "4c9109eff4224e4ca60c0e225fce7a985e56871963c4d3e529114c7887c9be2e"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\crusader_kite",
+        "view": "front_left",
+        "margin": 54,
+        "alpha_identical": true,
+        "nonblank_pixels": 48228,
+        "neutral_sha256": "75724c85374ae3fea51567eaa6f21d0b72ad50dd229919bfc7c38ef5e09d8c8b",
+        "mask_sha256": "0a34377299022e565d57887963f3fe4400d4f5b10388231dbc0d8e8c6c873cd1"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\crusader_kite",
+        "view": "left",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 48583,
+        "neutral_sha256": "536e0e18533028496ac65e9336889d5481a3d5c7dd4ea77d46d12b0acfbb664d",
+        "mask_sha256": "3c63288789af3bf331ab0839d0223066a00673c4b8bed7cb12037e00226ae4ee"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\crusader_kite",
+        "view": "back",
+        "margin": 117,
+        "alpha_identical": true,
+        "nonblank_pixels": 62298,
+        "neutral_sha256": "899a97122c764ca73b615fc7f16be84fc72e665e225eeaaffa2987121b2e9891",
+        "mask_sha256": "558514fd6beb08aa5c61977049b8d73e29f9b2747668c18f565db71863a62f7e"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\triangular_kite",
+        "view": "front",
+        "margin": 110,
+        "alpha_identical": true,
+        "nonblank_pixels": 60230,
+        "neutral_sha256": "e495130d7370d336c84e627c902c6b155cd0c18ed6b701c28aab3e842f4e88f3",
+        "mask_sha256": "bd8eb40e19446831c9cba3143cc372b9e6174d633f7ac7cf79e1f53222a41215"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\triangular_kite",
+        "view": "right",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 47310,
+        "neutral_sha256": "bfcc2fdfc24204729ca40c5101e927f22743adbc6da786135de7334abdf146c5",
+        "mask_sha256": "9bbfd4d50c728b66bc15afdf186ca24d8ce7d5762a82de531d84aa139854dbf1"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\triangular_kite",
+        "view": "front_left",
+        "margin": 54,
+        "alpha_identical": true,
+        "nonblank_pixels": 48249,
+        "neutral_sha256": "a1f2951b4e895654687c2d4c655de657497e7023450be550c08c69bd2a5dbec4",
+        "mask_sha256": "2ebd5994d90b9199e6ab808aa3520d7659dd1250fda6f423bd2d1d0ef064e929"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\triangular_kite",
+        "view": "left",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 48860,
+        "neutral_sha256": "fe6a4c590e13b59f088b75f6249550a6f33c08ba8956d62d009ff6f6e0da10c4",
+        "mask_sha256": "ca1336ea6d25457c3ef50c21b3b933d36e0944f647679acaf7e7f802650e74ff"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\triangular_kite",
+        "view": "back",
+        "margin": 117,
+        "alpha_identical": true,
+        "nonblank_pixels": 62384,
+        "neutral_sha256": "314b9d7153b48dbd3478e2ed8bbb27eab7d6ad48363ae2661eae91711cb009c0",
+        "mask_sha256": "ff065d43b0ea4d86c940478cec733195d49021ab288ac8b25dfeb27bf32ebec1"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-wrist-r8-20261009\\views_f",
+        "view": "right",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 47431,
+        "neutral_sha256": "ab75a16f10f5ae56596a990bd7e864b57281f1e89dd87c62fbdaf04524bdf804",
+        "mask_sha256": "e2a419be175a1485e58e8ab6d3e95e1a914c068fa2b0e2df5ae01929321290a2"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\templar_heater",
+        "view": "right",
+        "margin": 81,
+        "alpha_identical": true,
+        "nonblank_pixels": 48505,
+        "neutral_sha256": "76200d5602f34c320487da0861f7a624cdf7e6237ad1b4546836e6edb28f5e84",
+        "mask_sha256": "daa3c53a1ecc460049d56d64be2c3afff9867953894070833862616184df6edc"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-wrist-r8-20261009\\views_f",
+        "view": "back",
+        "margin": 117,
+        "alpha_identical": true,
+        "nonblank_pixels": 62177,
+        "neutral_sha256": "f1df5bb76603243c3639790a294c830660607be69f6f5e1c329347f7a186874a",
+        "mask_sha256": "f3770acce15f09b2986e6403d29655b513bf74ada36d3a8c784446d984a34b84"
+      },
+      {
+        "folder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\views_c\\templar_heater",
+        "view": "back",
+        "margin": 117,
+        "alpha_identical": true,
+        "nonblank_pixels": 64194,
+        "neutral_sha256": "73b7e120c66fa2a71132a995fcbe9d3af386750ebb1f06ded0b4b833d9a39c49",
+        "mask_sha256": "e15859a483d47cf6b42b34f9a5399c68b9369487bc78b6426082bc81bf397643"
+      }
+    ],
+    "published": [
+      {
+        "path": "C:\\Users\\danjo\\Downloads\\Crusader_Clothed_crusader_kite_R9.png",
+        "sha256": "3844cf412751f9dc59543c398ab09c12a2efc932d510c752f3abb249b584ec09",
+        "dimensions": [
+          1590,
+          1390
+        ]
+      },
+      {
+        "path": "C:\\Users\\danjo\\Downloads\\Crusader_Clothed_Four_Shields_R9.png",
+        "sha256": "35f3bedf628e945ac9ed25dcee567a4e91a80f4268ccd5736015225bba7ee2a7",
+        "dimensions": [
+          2120,
+          740
+        ]
+      },
+      {
+        "path": "C:\\Users\\danjo\\Downloads\\Crusader_Clothed_medieval_heater_R9.png",
+        "sha256": "e9a14be1e95fa7f23804e85bbb955602d555a885320f24e47fb235dfbd2077db",
+        "dimensions": [
+          1590,
+          1390
+        ]
+      },
+      {
+        "path": "C:\\Users\\danjo\\Downloads\\Crusader_Clothed_templar_heater_R9.png",
+        "sha256": "2e99c6d5219ae300fd2c4b84f9a9c0dd9d407974db215bc2199c9b9f60dd082d",
+        "dimensions": [
+          1590,
+          1390
+        ]
+      },
+      {
+        "path": "C:\\Users\\danjo\\Downloads\\Crusader_Clothed_triangular_kite_R9.png",
+        "sha256": "2786f6a0d396aba26262030591678251de2b6b78ed03b770637dbd973319e93e",
+        "dimensions": [
+          1590,
+          1390
+        ]
+      },
+      {
+        "path": "C:\\Users\\danjo\\Downloads\\Crusader_Mantle_Before_After_R9.png",
+        "sha256": "f8606bd2128770212f1fc39247d96a6b32f6470bf4b49ad5afb4d7e39b635179",
+        "dimensions": [
+          1060,
+          1390
+        ]
+      }
+    ]
+  },
+  "failed_trials": {
+    "mantle_a": {
+      "source": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-wrist-r8-20261009\\candidate_f\\rest_wrist_r8.blend",
+      "source_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+      "baseline": {
+        "Right": {
+          "region": {
+            "vertices": 125,
+            "triangles": 225
+          },
+          "crossings": 267
+        },
+        "Left": {
+          "region": {
+            "vertices": 118,
+            "triangles": 214
+          },
+          "crossings": 254
+        },
+        "Foot R1 | body": 812,
+        "Helmet": 36,
+        "R6 shield | templar_heater | Shield_Main": 0
+      },
+      "candidate": {
+        "Right": {
+          "region": {
+            "vertices": 125,
+            "triangles": 225
+          },
+          "crossings": 198
+        },
+        "Left": {
+          "region": {
+            "vertices": 118,
+            "triangles": 214
+          },
+          "crossings": 210
+        },
+        "Foot R1 | body": 705,
+        "Helmet": 48,
+        "R6 shield | templar_heater | Shield_Main": 0
+      },
+      "clearance": 0.055,
+      "maximum_base_displacement": 0.30612056802797377,
+      "changed_base_vertices": 68,
+      "base_vertices": 377,
+      "original_retained": "R6 | fitted static mantle",
+      "derived_mantle": "R9 | posed static mantle",
+      "live_simulation": false,
+      "body_pose_changed": false,
+      "sword_changed": false,
+      "pending_author_review": true,
+      "candidate_sha256": "3a90fc76fdd178c32b851932f8f19d7039dca7b491698ecd926e252e67f74b7b"
+    },
+    "mantle_b": {
+      "source": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-wrist-r8-20261009\\candidate_f\\rest_wrist_r8.blend",
+      "source_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+      "baseline": {
+        "Right": {
+          "region": {
+            "vertices": 125,
+            "triangles": 225
+          },
+          "crossings": 267
+        },
+        "Left": {
+          "region": {
+            "vertices": 118,
+            "triangles": 214
+          },
+          "crossings": 254
+        },
+        "Foot R1 | body": 812,
+        "Helmet": 36,
+        "R6 shield | templar_heater | Shield_Main": 0
+      },
+      "candidate": {
+        "Right": {
+          "region": {
+            "vertices": 125,
+            "triangles": 225
+          },
+          "crossings": 0
+        },
+        "Left": {
+          "region": {
+            "vertices": 118,
+            "triangles": 214
+          },
+          "crossings": 0
+        },
+        "Foot R1 | body": 182,
+        "Helmet": 34,
+        "R6 shield | templar_heater | Shield_Main": 210
+      },
+      "clearance": 0.055,
+      "maximum_base_displacement": 0.4465451324208681,
+      "changed_base_vertices": 394,
+      "base_vertices": 1425,
+      "original_retained": "R6 | fitted static mantle",
+      "derived_mantle": "R9 | posed static mantle",
+      "live_simulation": false,
+      "body_pose_changed": false,
+      "sword_changed": false,
+      "pending_author_review": true,
+      "actual_arm_contact_iterations": [
+        140,
+        116,
+        86,
+        82,
+        78,
+        70,
+        44,
+        44,
+        46,
+        46,
+        44,
+        42,
+        38,
+        40,
+        36,
+        34,
+        32,
+        27,
+        24,
+        20,
+        14,
+        12,
+        12,
+        10,
+        0
+      ],
+      "candidate_sha256": "6204938912413cf7de3fea8b9c1eaeb498af7705935fe64d14049e9efe0152ad"
+    }
+  },
+  "recipe_hashes": {
+    "audit.py": "a31d84619be8943e7eef41710ffefc54ee31287b3360ab79c9800e61f0af9b1f",
+    "compose.py": "aeeec905ef1f9cda7dbbae555fa966358ac219db1f5d14b26527da8c68a023ab",
+    "fit_mantle.py": "28a306143d3e74023af7a6bc04fcc35eec567c9995bc306489829d349e115e44",
+    "guard_check.py": "117ef0d7ce914ffe5ea074f18f15b3e05541d5dfe7c8acad6d82b6928d6327c4",
+    "prepare_commit.py": "0777c88a63d3f0ca6e909bbe587bf2ddfa1fff27ce9c21795383760f186a3513",
+    "probe.py": "841afc4aa2fe733d1e6bc9fa6dd44a96c1ef45b6d6d5f297568ac78397cb8ce2",
+    "record.py": "c9cc9dd214f24ca1e44d92b772ff0b1f9ffa1d842ab74ad423e436f4750887b3",
+    "render.py": "9211cf28dec25669d4df309bbb7748040117bd272a19de9d9d5803e6dcff3d37",
+    "shields.py": "8cb1069e33fbcef2a1e38b9de284d4da684038ae1840b22c4d3292bcb8f2ff85",
+    "test_record.py": "c24990d1fc4e3c60e5001d5956d10336c7d69e65e305cf37b78271b135190d3d"
+  },
+  "inspected_views": "All four shapes, five fixed angles each; right/rear before-after garment proof.",
+  "limitations": [
+    "Static fitted copy, no new cloth bake or full-motion contact pass",
+    "Inherited cloak/body and garment-layer contact debt remains; no body faces hidden or removed",
+    "Alternate donor-back strap comfort and complete one-handed animations pending author review",
+    "New heater source rights unresolved: private review, not cleared for public export",
+    "No sprites, runtime, installation, game or desktop changes"
+  ]
+}

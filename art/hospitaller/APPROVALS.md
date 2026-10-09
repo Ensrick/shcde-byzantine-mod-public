@@ -200,3 +200,6 @@ Regular Swordsman/Knight replacements reuse this model without cloak/mantle,
 retain native stats; regular Knight has 50/50 mounted lance/shield or sword/shield
 and needs no transfer animations. See variant_plan_2026_10_08/DESIGN.md for the
 confirmed scope, pending work items and recommendation. No new actions or install.
+## R8B Wrist And Sword-Down Rest (2026-10-09)
+Author: "Good, let's see the clothed variant, with the other shields, and try to fix clipping with the mantle. The arms in the clothed variants are going through mantle."
+Credit is limited to the shown R8B body/wrist/sword rest in commit5af721e97f, scene 2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950. The same message rejects inherited mantle clipping and requests the four shield review. R9 garment/alternate shields and full one-handed motion are proposed, not approved. Evidence: rest_wrist_r8/manifest.json and rest_cloth_shields_r9/manifest.json.
