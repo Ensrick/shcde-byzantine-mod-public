@@ -1,0 +1,212 @@
+{
+  "date": "2026-10-09",
+  "state": "CORRECTED RUNNING; incomplete/uninstalled",
+  "author_report": "It's been an entire night. This typically takes most agents about 10 to 30 minutes. Something is wrong, you need to figure out what.",
+  "original_failure": {
+    "packed_actions": 16,
+    "complete_raw_actions": 17,
+    "stage": "finish standing_aim_3",
+    "exit_code": 120,
+    "scratch_D_free_bytes": 0,
+    "empty_file": "031_2_lower_m.png"
+  },
+  "migration": {
+    "ended": "2026-10-09T18:09:22.8996997+00:00",
+    "bytes": 7021876602.0,
+    "files": 67211,
+    "source_directories_preserved": true
+  },
+  "shadow_regression": {
+    "cases": 120,
+    "original_seconds": 74.94007909993525,
+    "candidate_seconds": 37.8883705001208,
+    "speedup": 1.9779177122356402,
+    "exact_shadow_pixels": true
+  },
+  "verified_resume": {
+    "complete_stages_skipped": 16,
+    "verification_seconds": 4.389,
+    "already_rendered_action_recovered": "standing_aim_3",
+    "stage_timings": [
+      {
+        "action": "standing_aim_3",
+        "stage": "finish",
+        "seconds": 120.09004783630371,
+        "exit_code": 0
+      },
+      {
+        "action": "standing_aim_3",
+        "stage": "pack",
+        "seconds": 5.024667739868164,
+        "exit_code": 0
+      }
+    ],
+    "completed_actions": 17,
+    "actual_current_stage": "render"
+  },
+  "sample_benchmark": [
+    {
+      "file": "000_0_lower_samples8.png",
+      "samples": 8,
+      "seconds": 3.5317886999982875
+    },
+    {
+      "file": "000_0_lower_samples16.png",
+      "samples": 16,
+      "seconds": 0.284669099986786
+    },
+    {
+      "file": "000_0_lower.png",
+      "samples": 64,
+      "seconds": 0.20734339999035
+    },
+    {
+      "file": "000_0_lower_id.png",
+      "samples": 1,
+      "seconds": 0.24869100001524203
+    },
+    {
+      "file": "000_0_upper_samples8.png",
+      "samples": 8,
+      "seconds": 0.30004239999107085
+    },
+    {
+      "file": "000_0_upper_samples16.png",
+      "samples": 16,
+      "seconds": 0.1820820000139065
+    },
+    {
+      "file": "000_0_upper.png",
+      "samples": 64,
+      "seconds": 0.1895098999957554
+    },
+    {
+      "file": "000_0_upper_id.png",
+      "samples": 1,
+      "seconds": 0.29420350000145845
+    },
+    {
+      "file": "000_3_lower_samples8.png",
+      "samples": 8,
+      "seconds": 0.29245130001800135
+    },
+    {
+      "file": "000_3_lower_samples16.png",
+      "samples": 16,
+      "seconds": 0.21157859999220818
+    },
+    {
+      "file": "000_3_lower.png",
+      "samples": 64,
+      "seconds": 0.22893280000425875
+    },
+    {
+      "file": "000_3_lower_id.png",
+      "samples": 1,
+      "seconds": 0.22539879998657852
+    },
+    {
+      "file": "000_3_upper_samples8.png",
+      "samples": 8,
+      "seconds": 0.33661520000896417
+    },
+    {
+      "file": "000_3_upper_samples16.png",
+      "samples": 16,
+      "seconds": 0.273027599992929
+    },
+    {
+      "file": "000_3_upper.png",
+      "samples": 64,
+      "seconds": 0.2945047999965027
+    },
+    {
+      "file": "000_3_upper_id.png",
+      "samples": 1,
+      "seconds": 0.29591719998279586
+    },
+    {
+      "file": "001_0_lower_samples8.png",
+      "samples": 8,
+      "seconds": 0.23385600000619888
+    },
+    {
+      "file": "001_0_lower_samples16.png",
+      "samples": 16,
+      "seconds": 0.2081315999967046
+    },
+    {
+      "file": "001_0_lower.png",
+      "samples": 64,
+      "seconds": 0.33183009998174384
+    },
+    {
+      "file": "001_0_lower_id.png",
+      "samples": 1,
+      "seconds": 0.27000809999299236
+    },
+    {
+      "file": "001_0_upper_samples8.png",
+      "samples": 8,
+      "seconds": 0.2591839999950025
+    },
+    {
+      "file": "001_0_upper_samples16.png",
+      "samples": 16,
+      "seconds": 0.22111749998293817
+    },
+    {
+      "file": "001_0_upper.png",
+      "samples": 64,
+      "seconds": 0.2921929000003729
+    },
+    {
+      "file": "001_0_upper_id.png",
+      "samples": 1,
+      "seconds": 0.31063029999495484
+    },
+    {
+      "file": "001_3_lower_samples8.png",
+      "samples": 8,
+      "seconds": 0.2795734999817796
+    },
+    {
+      "file": "001_3_lower_samples16.png",
+      "samples": 16,
+      "seconds": 0.2019072000111919
+    },
+    {
+      "file": "001_3_lower.png",
+      "samples": 64,
+      "seconds": 0.24120879999827594
+    },
+    {
+      "file": "001_3_lower_id.png",
+      "samples": 1,
+      "seconds": 0.24500490000355057
+    },
+    {
+      "file": "001_3_upper_samples8.png",
+      "samples": 8,
+      "seconds": 0.23957880001398735
+    },
+    {
+      "file": "001_3_upper_samples16.png",
+      "samples": 16,
+      "seconds": 0.22776199999498203
+    },
+    {
+      "file": "001_3_upper.png",
+      "samples": 64,
+      "seconds": 0.30788639999809675
+    },
+    {
+      "file": "001_3_upper_id.png",
+      "samples": 1,
+      "seconds": 0.33510989998467267
+    }
+  ],
+  "sample_decision": "Keep64: little timing benefit and additional pixel noise at8/16. Original render, lighting and source scenes unchanged.",
+  "regression_tests": "3 PASS: zero-space refusal, corrupt packed page rejection,120 exact real shadows",
+  "installed": false
+}

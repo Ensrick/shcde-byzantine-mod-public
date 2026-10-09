@@ -1264,12 +1264,15 @@
   "directional_export_r138": {
     "review": "art/border_rider/game_ready_r138/README.md",
     "inputs": "art/border_rider/game_ready_r138/inputs.json",
-    "state": "EXPORT RUNNING from committed a02c7a145a5; completed native eight-facing smoke proof; full base bank not yet complete",
+    "state": "EXPORT RUNNING after verified disk-full recovery;17 blocks packed as of2026-10-09; full base bank incomplete",
     "proof": "art/border_rider/game_ready_r138/spear_relaxed_native_eight_facings.jpg",
     "active": true,
     "installed": false,
     "remaining": "Full base bank generation; six coats/all shield patterns and no-blood disease variant; independent native gait/shot timing and owner colour on both layers; installation and author game QA",
     "job_start_receipt": "art/border_rider/game_ready_r138/STARTED.json",
-    "native_routing_contract": "art/border_rider/game_ready_r138/NATIVE_ROUTING.md"
+    "native_routing_contract": "art/border_rider/game_ready_r138/NATIVE_ROUTING.md",
+    "performance_incident": "art/border_rider/game_ready_r138/PERFORMANCE_INCIDENT_2026-10-09.md",
+    "performance_checks": "art/border_rider/game_ready_r138/PERFORMANCE_CHECKS.json",
+    "live_progress": "art/border_rider/game_ready_r138/_work/progress.json"
   }
 }
