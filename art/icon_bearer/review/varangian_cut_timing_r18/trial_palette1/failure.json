@@ -1,0 +1,29 @@
+{
+  "stage": "GIF palette encoding before preview publication",
+  "failure": "Pixel-preservation assertion failed at frame0",
+  "source_sha256": "afaba3c2227dffdc65aafb4b5d20adfdee4ffeacbcffa0f4378616a7f1e4a8e2",
+  "failed_gif_sha256": "b6a0ff24fa69cac9af378487855310a68a72001f9572def7c210e4659db08594",
+  "frame0_color_count": 89,
+  "difference_extrema": [
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "difference_bbox": [
+    0,
+    0,
+    576,
+    399
+  ],
+  "source_palette_entries": 128,
+  "limits": "Encoding failure only; native scene and source pixel stream untouched. No installation or live failure attributed."
+}
