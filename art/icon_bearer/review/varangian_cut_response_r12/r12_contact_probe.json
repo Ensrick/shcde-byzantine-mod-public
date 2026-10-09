@@ -1,0 +1,129 @@
+{
+  "scene_sha256": "957a977d61ebd75abcb5bf8c1d17781291b5be67f8ede3de714a1a7b5a667521",
+  "body_hide_render": false,
+  "body_hide_viewport_at_inspection": false,
+  "body_mesh_vertices": 2932,
+  "actual_cape_colliders": [
+    {
+      "name": "IB_R83F_ActualCollider_Male_Peasant_Body",
+      "source": "Male_Peasant_Body"
+    },
+    {
+      "name": "IB_R83F_ActualCollider_IB_Varangian_Lamellar_Torso",
+      "source": "IB_Varangian_Lamellar_Torso"
+    },
+    {
+      "name": "IB_R83F_ActualCollider_Male_Peasant_Arms",
+      "source": "Male_Peasant_Arms"
+    },
+    {
+      "name": "IB_R83F_ActualCollider_Male_Peasant_Legs",
+      "source": "Male_Peasant_Legs"
+    },
+    {
+      "name": "IB_R83F_ActualCollider_Male_Peasant_Feet",
+      "source": "Male_Peasant_Feet"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Collider_Ground",
+      "source": "floor box at GROUND_Z"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Collider_Byzantine_Padded_Sleeve_L",
+      "source": "Byzantine_Padded_Sleeve_L"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Collider_Byzantine_Padded_Sleeve_R",
+      "source": "Byzantine_Padded_Sleeve_R"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Actual_CapeCollider_IB_Helmet10_shell",
+      "source": "IB_Helmet10_shell"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Actual_CapeCollider_IB_Varangian_Lamellar_T",
+      "source": "IB_Varangian_Lamellar_Torso"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Actual_CapeCollider_IB_Scabbard_Belt_Hanger",
+      "source": "IB_Scabbard_Belt_Hanger"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Actual_CapeCollider_IB_Icon_Standard",
+      "source": "IB_Icon_Standard"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Actual_CapeCollider_IB_Spathion",
+      "source": "IB_Spathion"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Collider_IB_Scabbard",
+      "source": "IB_Scabbard"
+    }
+  ],
+  "rows": [
+    {
+      "frame": 247,
+      "triangle_crossings": 0,
+      "cape_indices": [],
+      "fully_sewn_indices_in_pairs": [],
+      "crossing_region_bounds_m": null
+    },
+    {
+      "frame": 248,
+      "triangle_crossings": 4,
+      "cape_indices": [
+        171,
+        1327,
+        1391,
+        3171
+      ],
+      "fully_sewn_indices_in_pairs": [],
+      "crossing_region_bounds_m": [
+        [
+          -0.055610112845897675,
+          0.24732688069343567,
+          1.2147201299667358
+        ],
+        [
+          -0.023263871669769287,
+          0.25598791241645813,
+          1.236695408821106
+        ]
+      ]
+    },
+    {
+      "frame": 249,
+      "triangle_crossings": 18,
+      "cape_indices": [
+        194,
+        1373,
+        1375,
+        1437,
+        3161,
+        3194
+      ],
+      "fully_sewn_indices_in_pairs": [],
+      "crossing_region_bounds_m": [
+        [
+          0.10574149340391159,
+          -0.37896010279655457,
+          1.199048638343811
+        ],
+        [
+          0.12094046920537949,
+          -0.36329227685928345,
+          1.2280584573745728
+        ]
+      ]
+    },
+    {
+      "frame": 250,
+      "triangle_crossings": 0,
+      "cape_indices": [],
+      "fully_sewn_indices_in_pairs": [],
+      "crossing_region_bounds_m": null
+    }
+  ],
+  "limits": "Actual triangle overlap location at four native integer poses, not containment or continuous clearance. Visibility is separately recorded; numerical overlap alone is not a rendered-depth verdict."
+}

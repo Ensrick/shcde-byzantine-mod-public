@@ -1,0 +1,1411 @@
+{
+  "scene_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+  "clock": {
+    "source_file": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_r4\\icon_bearer_varangian_cut_r4_BODY_ONLY.blend",
+    "source_sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de",
+    "source_first": 85,
+    "source_last": 130,
+    "factor": 9,
+    "first": 325,
+    "last": 952,
+    "original_duration_seconds": 1.5,
+    "native_duration_seconds": 20.9,
+    "intended_playback_rate": "Inverse piecewise source clock, exactly once",
+    "original_body_motion_preserved": true,
+    "additional_rest_preroll_frames": 240,
+    "independent_actions": [
+      {
+        "object": "Shared_Humanoid_CC0_Rig",
+        "source_action": "IB_Varangian_Cut_R4_Horizontal_Drive",
+        "candidate_action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+        "curves": 650
+      },
+      {
+        "object": "IB_Mantle_Clasp",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Clasp",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Clasp",
+        "curves": 10
+      },
+      {
+        "object": "IB_Mantle_Fastening_-1",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_-1",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_-1",
+        "curves": 10
+      },
+      {
+        "object": "IB_Mantle_Fastening_1",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_1",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_1",
+        "curves": 10
+      }
+    ],
+    "mapped_samples": 181,
+    "max_equipped_matrix_errors": {
+      "native_bone_matrix": 0.0,
+      "independent_clasp_world_matrix": 0.0,
+      "sword_world_matrix": 0.0,
+      "standard_world_matrix": 0.0
+    },
+    "limits": "Exact curve retiming and saved-body audit do not certify native cloth settling or in-game attack timing.",
+    "knots": [
+      [
+        1,
+        1
+      ],
+      [
+        84,
+        84
+      ],
+      [
+        85,
+        325
+      ],
+      [
+        115,
+        595
+      ],
+      [
+        121.75,
+        919
+      ],
+      [
+        130,
+        952
+      ],
+      [
+        190,
+        1192
+      ]
+    ],
+    "active_source_end": 121.75,
+    "active_end": 919.0,
+    "recovered_native_pose_error": 7.152557373046875e-07,
+    "recovered_independent_prop_error": 1.1920928955078125e-07,
+    "active_runtime_seconds": 1.225,
+    "late_recovery_factor": 48,
+    "held_diagnostic_factor": 4
+  },
+  "cloths": [
+    {
+      "object": "IB_Cut_Response_R17_Cape_Display",
+      "solver": "IB_Cut_Response_R17_Cape",
+      "free_vertices": 3770,
+      "settings": {
+        "mass": 0.30000001192092896,
+        "quality": 12,
+        "air_damping": 7.0,
+        "tension_stiffness": 15.0,
+        "compression_stiffness": 15.0,
+        "shear_stiffness": 15.0,
+        "bending_stiffness": 0.5,
+        "tension_damping": 5.0,
+        "compression_damping": 5.0,
+        "shear_damping": 5.0,
+        "bending_damping": 0.5,
+        "pin_stiffness": 1.0,
+        "goal_default": 0.0,
+        "goal_spring": 1.0,
+        "goal_friction": 0.0
+      },
+      "rows": [
+        {
+          "source_frame": 85,
+          "native_frame": 325.0,
+          "anchor_relative_rms_mm": 0.0,
+          "anchor_relative_max_mm": 0.0,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.0
+        },
+        {
+          "source_frame": 86,
+          "native_frame": 334.0,
+          "anchor_relative_rms_mm": 62.54779338263761,
+          "anchor_relative_max_mm": 150.05046154093944,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.010606452822685242
+        },
+        {
+          "source_frame": 87,
+          "native_frame": 343.0,
+          "anchor_relative_rms_mm": 173.00905866002103,
+          "anchor_relative_max_mm": 412.9015122657672,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.04063655063509941
+        },
+        {
+          "source_frame": 88,
+          "native_frame": 352.0,
+          "anchor_relative_rms_mm": 170.79335361911117,
+          "anchor_relative_max_mm": 402.2998878022938,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.08740640431642532
+        },
+        {
+          "source_frame": 89,
+          "native_frame": 361.0,
+          "anchor_relative_rms_mm": 170.7415554097908,
+          "anchor_relative_max_mm": 395.83954544723224,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.1482321172952652
+        },
+        {
+          "source_frame": 90,
+          "native_frame": 370.0,
+          "anchor_relative_rms_mm": 171.08488915208562,
+          "anchor_relative_max_mm": 388.54292507379637,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.22042979300022125
+        },
+        {
+          "source_frame": 91,
+          "native_frame": 379.0,
+          "anchor_relative_rms_mm": 173.06755805662178,
+          "anchor_relative_max_mm": 384.19001978964,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.301315575838089
+        },
+        {
+          "source_frame": 92,
+          "native_frame": 388.0,
+          "anchor_relative_rms_mm": 180.12292142724817,
+          "anchor_relative_max_mm": 400.0517947871061,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.38820552825927734
+        },
+        {
+          "source_frame": 93,
+          "native_frame": 397.0,
+          "anchor_relative_rms_mm": 198.50486867873988,
+          "anchor_relative_max_mm": 447.47942626569477,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.4784157872200012
+        },
+        {
+          "source_frame": 94,
+          "native_frame": 406.0,
+          "anchor_relative_rms_mm": 231.08485668699083,
+          "anchor_relative_max_mm": 519.3231992108538,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.5692624449729919
+        },
+        {
+          "source_frame": 95,
+          "native_frame": 415.0,
+          "anchor_relative_rms_mm": 273.29564599855877,
+          "anchor_relative_max_mm": 596.0048344717766,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.6580616235733032
+        },
+        {
+          "source_frame": 96,
+          "native_frame": 424.0,
+          "anchor_relative_rms_mm": 317.51529121011697,
+          "anchor_relative_max_mm": 688.5444964307577,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.7421294450759888
+        },
+        {
+          "source_frame": 97,
+          "native_frame": 433.0,
+          "anchor_relative_rms_mm": 359.6973314080001,
+          "anchor_relative_max_mm": 760.1493208943878,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.8187819719314575
+        },
+        {
+          "source_frame": 98,
+          "native_frame": 442.0,
+          "anchor_relative_rms_mm": 392.38322399845987,
+          "anchor_relative_max_mm": 818.3410849285815,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.8853353261947632
+        },
+        {
+          "source_frame": 99,
+          "native_frame": 451.0,
+          "anchor_relative_rms_mm": 411.6776666905699,
+          "anchor_relative_max_mm": 850.286560975629,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.9391056895256042
+        },
+        {
+          "source_frame": 100,
+          "native_frame": 460.0,
+          "anchor_relative_rms_mm": 339.3419755069441,
+          "anchor_relative_max_mm": 692.919785178374,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.9774090647697449
+        },
+        {
+          "source_frame": 101,
+          "native_frame": 469.0,
+          "anchor_relative_rms_mm": 309.90407833993436,
+          "anchor_relative_max_mm": 718.8470320036718,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 0.9975616335868835
+        },
+        {
+          "source_frame": 102,
+          "native_frame": 478.0,
+          "anchor_relative_rms_mm": 323.4551925415367,
+          "anchor_relative_max_mm": 709.0749914250343,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 103,
+          "native_frame": 487.0,
+          "anchor_relative_rms_mm": 330.71761641802254,
+          "anchor_relative_max_mm": 732.990511091031,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 104,
+          "native_frame": 496.0,
+          "anchor_relative_rms_mm": 308.3737843408454,
+          "anchor_relative_max_mm": 716.5671572284006,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 105,
+          "native_frame": 505.0,
+          "anchor_relative_rms_mm": 285.37917245384943,
+          "anchor_relative_max_mm": 672.3270895516938,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 106,
+          "native_frame": 514.0,
+          "anchor_relative_rms_mm": 260.7227071593713,
+          "anchor_relative_max_mm": 627.2133083747151,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 107,
+          "native_frame": 523.0,
+          "anchor_relative_rms_mm": 259.4202599566855,
+          "anchor_relative_max_mm": 585.5749308451146,
+          "actual_air_damping": 7.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 108,
+          "native_frame": 532.0,
+          "anchor_relative_rms_mm": 264.5252032284999,
+          "anchor_relative_max_mm": 615.8959311904667,
+          "actual_air_damping": 7.105337619781494,
+          "actual_wind_weight": 0.9648874998092651
+        },
+        {
+          "source_frame": 109,
+          "native_frame": 541.0,
+          "anchor_relative_rms_mm": 261.06290320913587,
+          "anchor_relative_max_mm": 652.5662761765088,
+          "actual_air_damping": 7.433073043823242,
+          "actual_wind_weight": 0.8556423783302307
+        },
+        {
+          "source_frame": 110,
+          "native_frame": 550.0,
+          "anchor_relative_rms_mm": 251.84041572798694,
+          "anchor_relative_max_mm": 665.7800409299144,
+          "actual_air_damping": 7.911692142486572,
+          "actual_wind_weight": 0.6961026191711426
+        },
+        {
+          "source_frame": 111,
+          "native_frame": 559.0,
+          "anchor_relative_rms_mm": 238.0687973727788,
+          "anchor_relative_max_mm": 639.2897256246491,
+          "actual_air_damping": 8.467822074890137,
+          "actual_wind_weight": 0.5107258558273315
+        },
+        {
+          "source_frame": 112,
+          "native_frame": 568.0,
+          "anchor_relative_rms_mm": 222.2392087710723,
+          "anchor_relative_max_mm": 604.9956507953414,
+          "actual_air_damping": 9.028091430664062,
+          "actual_wind_weight": 0.32396966218948364
+        },
+        {
+          "source_frame": 113,
+          "native_frame": 577.0,
+          "anchor_relative_rms_mm": 205.33085706732044,
+          "anchor_relative_max_mm": 566.7075060108609,
+          "actual_air_damping": 9.519124984741211,
+          "actual_wind_weight": 0.16029156744480133
+        },
+        {
+          "source_frame": 114,
+          "native_frame": 586.0,
+          "anchor_relative_rms_mm": 189.62882518708355,
+          "anchor_relative_max_mm": 528.1522768457753,
+          "actual_air_damping": 9.867552757263184,
+          "actual_wind_weight": 0.04414915293455124
+        },
+        {
+          "source_frame": 115,
+          "native_frame": 595.0,
+          "anchor_relative_rms_mm": 201.02331607090602,
+          "anchor_relative_max_mm": 444.86424404048944,
+          "actual_air_damping": 10.0,
+          "actual_wind_weight": 0.0
+        },
+        {
+          "source_frame": 116,
+          "native_frame": 643.0,
+          "anchor_relative_rms_mm": 216.953602647216,
+          "anchor_relative_max_mm": 501.19851558295505,
+          "actual_air_damping": 10.0,
+          "actual_wind_weight": 0.0
+        },
+        {
+          "source_frame": 117,
+          "native_frame": 691.0,
+          "anchor_relative_rms_mm": 198.62208616537131,
+          "anchor_relative_max_mm": 513.4475097957261,
+          "actual_air_damping": 10.0,
+          "actual_wind_weight": 0.0
+        },
+        {
+          "source_frame": 118,
+          "native_frame": 739.0,
+          "anchor_relative_rms_mm": 184.0896055996806,
+          "anchor_relative_max_mm": 497.75272714209166,
+          "actual_air_damping": 10.0,
+          "actual_wind_weight": 0.0
+        },
+        {
+          "source_frame": 119,
+          "native_frame": 787.0,
+          "anchor_relative_rms_mm": 173.79792150096586,
+          "anchor_relative_max_mm": 485.7342389647067,
+          "actual_air_damping": 10.0,
+          "actual_wind_weight": 0.0
+        },
+        {
+          "source_frame": 120,
+          "native_frame": 835.0,
+          "anchor_relative_rms_mm": 102.83421105229105,
+          "anchor_relative_max_mm": 336.2806898564773,
+          "actual_air_damping": 10.0,
+          "actual_wind_weight": 0.0
+        },
+        {
+          "source_frame": 121,
+          "native_frame": 883.0,
+          "anchor_relative_rms_mm": 35.884528409428434,
+          "anchor_relative_max_mm": 160.19069957835836,
+          "actual_air_damping": 10.0,
+          "actual_wind_weight": 0.0
+        },
+        {
+          "source_frame": 121.75,
+          "native_frame": 919.0,
+          "anchor_relative_rms_mm": 32.33074341304387,
+          "anchor_relative_max_mm": 147.78393461984908,
+          "actual_air_damping": 10.0,
+          "actual_wind_weight": 0.0
+        }
+      ],
+      "peak_anchor_relative_rms_mm": 411.6776666905699,
+      "end_anchor_relative_rms_mm": 32.33074341304387
+    },
+    {
+      "object": "IB_Cut_Response_R15_Banner_Main",
+      "solver": "IB_Cut_Settle_R10_IB_Banner",
+      "free_vertices": 1463,
+      "settings": {
+        "mass": 0.0020000000949949026,
+        "quality": 14,
+        "air_damping": 4.0,
+        "tension_stiffness": 35.0,
+        "compression_stiffness": 35.0,
+        "shear_stiffness": 15.0,
+        "bending_stiffness": 0.00800000037997961,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "bending_damping": 2.0,
+        "pin_stiffness": 1.0,
+        "goal_default": 0.0,
+        "goal_spring": 1.0,
+        "goal_friction": 0.0
+      },
+      "rows": [
+        {
+          "source_frame": 85,
+          "native_frame": 325.0,
+          "anchor_relative_rms_mm": 0.0,
+          "anchor_relative_max_mm": 0.0,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 86,
+          "native_frame": 334.0,
+          "anchor_relative_rms_mm": 33.25533766318423,
+          "anchor_relative_max_mm": 56.731922120220744,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 87,
+          "native_frame": 343.0,
+          "anchor_relative_rms_mm": 12.214721897161379,
+          "anchor_relative_max_mm": 30.420760045072978,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 88,
+          "native_frame": 352.0,
+          "anchor_relative_rms_mm": 3.293186304338301,
+          "anchor_relative_max_mm": 16.66993933769427,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 89,
+          "native_frame": 361.0,
+          "anchor_relative_rms_mm": 4.188444980253906,
+          "anchor_relative_max_mm": 16.46511239156938,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 90,
+          "native_frame": 370.0,
+          "anchor_relative_rms_mm": 4.5673223644482235,
+          "anchor_relative_max_mm": 15.54665519141751,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 91,
+          "native_frame": 379.0,
+          "anchor_relative_rms_mm": 6.846623724797207,
+          "anchor_relative_max_mm": 17.54235142165357,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 92,
+          "native_frame": 388.0,
+          "anchor_relative_rms_mm": 8.121870388783348,
+          "anchor_relative_max_mm": 21.573073493501095,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 93,
+          "native_frame": 397.0,
+          "anchor_relative_rms_mm": 6.647378662974431,
+          "anchor_relative_max_mm": 26.908549597354124,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 94,
+          "native_frame": 406.0,
+          "anchor_relative_rms_mm": 5.65368483736263,
+          "anchor_relative_max_mm": 29.051488170619685,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 95,
+          "native_frame": 415.0,
+          "anchor_relative_rms_mm": 6.329680594183702,
+          "anchor_relative_max_mm": 30.44099797648872,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 96,
+          "native_frame": 424.0,
+          "anchor_relative_rms_mm": 6.151840717190686,
+          "anchor_relative_max_mm": 28.601321792495312,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 97,
+          "native_frame": 433.0,
+          "anchor_relative_rms_mm": 6.424762662322733,
+          "anchor_relative_max_mm": 26.868545625353843,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 98,
+          "native_frame": 442.0,
+          "anchor_relative_rms_mm": 19.68706141462716,
+          "anchor_relative_max_mm": 44.21945951402714,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 99,
+          "native_frame": 451.0,
+          "anchor_relative_rms_mm": 61.70055551848843,
+          "anchor_relative_max_mm": 83.49722690322194,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 100,
+          "native_frame": 460.0,
+          "anchor_relative_rms_mm": 31.897794200938392,
+          "anchor_relative_max_mm": 52.68716649183997,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 101,
+          "native_frame": 469.0,
+          "anchor_relative_rms_mm": 21.6952500372411,
+          "anchor_relative_max_mm": 48.46837181466114,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 102,
+          "native_frame": 478.0,
+          "anchor_relative_rms_mm": 62.599534084589905,
+          "anchor_relative_max_mm": 99.24954188162167,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 103,
+          "native_frame": 487.0,
+          "anchor_relative_rms_mm": 33.9601587702294,
+          "anchor_relative_max_mm": 72.11838477560264,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 104,
+          "native_frame": 496.0,
+          "anchor_relative_rms_mm": 38.97551601915251,
+          "anchor_relative_max_mm": 87.00115165815137,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 105,
+          "native_frame": 505.0,
+          "anchor_relative_rms_mm": 35.8827028248202,
+          "anchor_relative_max_mm": 86.0100692016342,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 106,
+          "native_frame": 514.0,
+          "anchor_relative_rms_mm": 19.955390939385016,
+          "anchor_relative_max_mm": 59.501932679185295,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 107,
+          "native_frame": 523.0,
+          "anchor_relative_rms_mm": 16.541463229261268,
+          "anchor_relative_max_mm": 47.76834809694015,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 108,
+          "native_frame": 532.0,
+          "anchor_relative_rms_mm": 6.48307805978617,
+          "anchor_relative_max_mm": 21.638298589774084,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 109,
+          "native_frame": 541.0,
+          "anchor_relative_rms_mm": 7.384383068876798,
+          "anchor_relative_max_mm": 22.31092204637935,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 110,
+          "native_frame": 550.0,
+          "anchor_relative_rms_mm": 7.370891811073473,
+          "anchor_relative_max_mm": 23.361411696118864,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 111,
+          "native_frame": 559.0,
+          "anchor_relative_rms_mm": 7.00885516653517,
+          "anchor_relative_max_mm": 22.92521121966945,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 112,
+          "native_frame": 568.0,
+          "anchor_relative_rms_mm": 7.538083194826521,
+          "anchor_relative_max_mm": 23.459993387943083,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 113,
+          "native_frame": 577.0,
+          "anchor_relative_rms_mm": 8.054720786583067,
+          "anchor_relative_max_mm": 24.088491682958118,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 114,
+          "native_frame": 586.0,
+          "anchor_relative_rms_mm": 6.994272266477299,
+          "anchor_relative_max_mm": 22.390307430908955,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 115,
+          "native_frame": 595.0,
+          "anchor_relative_rms_mm": 8.289334563197372,
+          "anchor_relative_max_mm": 22.23192957341817,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 116,
+          "native_frame": 643.0,
+          "anchor_relative_rms_mm": 5.438064836206056,
+          "anchor_relative_max_mm": 19.441963176756794,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 117,
+          "native_frame": 691.0,
+          "anchor_relative_rms_mm": 5.4305302989255955,
+          "anchor_relative_max_mm": 19.377253671794993,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 118,
+          "native_frame": 739.0,
+          "anchor_relative_rms_mm": 5.431997870922918,
+          "anchor_relative_max_mm": 19.38649025253332,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 119,
+          "native_frame": 787.0,
+          "anchor_relative_rms_mm": 5.434319468023332,
+          "anchor_relative_max_mm": 19.403882457701158,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 120,
+          "native_frame": 835.0,
+          "anchor_relative_rms_mm": 5.650420842211809,
+          "anchor_relative_max_mm": 20.21009461607833,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 121,
+          "native_frame": 883.0,
+          "anchor_relative_rms_mm": 5.453289384373565,
+          "anchor_relative_max_mm": 19.163405486741556,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 121.75,
+          "native_frame": 919.0,
+          "anchor_relative_rms_mm": 5.435596307796932,
+          "anchor_relative_max_mm": 19.409987581271825,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        }
+      ],
+      "peak_anchor_relative_rms_mm": 62.599534084589905,
+      "end_anchor_relative_rms_mm": 5.435596307796932
+    },
+    {
+      "object": "IB_Cut_Response_R15_Banner_Left",
+      "solver": "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Left",
+      "free_vertices": 329,
+      "settings": {
+        "mass": 0.0020000000949949026,
+        "quality": 14,
+        "air_damping": 4.0,
+        "tension_stiffness": 35.0,
+        "compression_stiffness": 35.0,
+        "shear_stiffness": 15.0,
+        "bending_stiffness": 0.00800000037997961,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "bending_damping": 2.0,
+        "pin_stiffness": 1.0,
+        "goal_default": 0.0,
+        "goal_spring": 1.0,
+        "goal_friction": 0.0
+      },
+      "rows": [
+        {
+          "source_frame": 85,
+          "native_frame": 325.0,
+          "anchor_relative_rms_mm": 0.0,
+          "anchor_relative_max_mm": 0.0,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 86,
+          "native_frame": 334.0,
+          "anchor_relative_rms_mm": 16.631909335871814,
+          "anchor_relative_max_mm": 23.501152704485758,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 87,
+          "native_frame": 343.0,
+          "anchor_relative_rms_mm": 8.992486875502513,
+          "anchor_relative_max_mm": 13.965071547715503,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 88,
+          "native_frame": 352.0,
+          "anchor_relative_rms_mm": 2.9562044942888406,
+          "anchor_relative_max_mm": 8.050310930852142,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 89,
+          "native_frame": 361.0,
+          "anchor_relative_rms_mm": 1.6583490327248362,
+          "anchor_relative_max_mm": 5.604917826514813,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 90,
+          "native_frame": 370.0,
+          "anchor_relative_rms_mm": 4.042305114391606,
+          "anchor_relative_max_mm": 8.444747038136699,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 91,
+          "native_frame": 379.0,
+          "anchor_relative_rms_mm": 7.9586298283554395,
+          "anchor_relative_max_mm": 12.753753483768246,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 92,
+          "native_frame": 388.0,
+          "anchor_relative_rms_mm": 9.669530543819757,
+          "anchor_relative_max_mm": 15.420839647241294,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 93,
+          "native_frame": 397.0,
+          "anchor_relative_rms_mm": 8.178905046949154,
+          "anchor_relative_max_mm": 13.833968967671787,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 94,
+          "native_frame": 406.0,
+          "anchor_relative_rms_mm": 6.022135064072839,
+          "anchor_relative_max_mm": 11.136696083578608,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 95,
+          "native_frame": 415.0,
+          "anchor_relative_rms_mm": 3.011058276007241,
+          "anchor_relative_max_mm": 8.686423866226475,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 96,
+          "native_frame": 424.0,
+          "anchor_relative_rms_mm": 1.918762638725024,
+          "anchor_relative_max_mm": 7.491615080387808,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 97,
+          "native_frame": 433.0,
+          "anchor_relative_rms_mm": 1.6709949967845827,
+          "anchor_relative_max_mm": 6.832586360168858,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 98,
+          "native_frame": 442.0,
+          "anchor_relative_rms_mm": 12.185017958574544,
+          "anchor_relative_max_mm": 19.108561870650085,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 99,
+          "native_frame": 451.0,
+          "anchor_relative_rms_mm": 54.24492734339217,
+          "anchor_relative_max_mm": 64.22121255141754,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 100,
+          "native_frame": 460.0,
+          "anchor_relative_rms_mm": 18.72818703042298,
+          "anchor_relative_max_mm": 34.12839335045158,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 101,
+          "native_frame": 469.0,
+          "anchor_relative_rms_mm": 24.642152170609585,
+          "anchor_relative_max_mm": 32.82559940765573,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 102,
+          "native_frame": 478.0,
+          "anchor_relative_rms_mm": 26.79043610504156,
+          "anchor_relative_max_mm": 38.475840832656615,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 103,
+          "native_frame": 487.0,
+          "anchor_relative_rms_mm": 12.651867648971363,
+          "anchor_relative_max_mm": 23.196962255422733,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 104,
+          "native_frame": 496.0,
+          "anchor_relative_rms_mm": 7.5416305914232336,
+          "anchor_relative_max_mm": 26.220082384670985,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 105,
+          "native_frame": 505.0,
+          "anchor_relative_rms_mm": 10.719202210371305,
+          "anchor_relative_max_mm": 29.34584907196316,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 106,
+          "native_frame": 514.0,
+          "anchor_relative_rms_mm": 15.038191782268244,
+          "anchor_relative_max_mm": 28.32040711562272,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 107,
+          "native_frame": 523.0,
+          "anchor_relative_rms_mm": 13.154716208220327,
+          "anchor_relative_max_mm": 27.12320560884994,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 108,
+          "native_frame": 532.0,
+          "anchor_relative_rms_mm": 5.445320707415309,
+          "anchor_relative_max_mm": 15.83273825944572,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 109,
+          "native_frame": 541.0,
+          "anchor_relative_rms_mm": 5.581247833639682,
+          "anchor_relative_max_mm": 16.312828093894634,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 110,
+          "native_frame": 550.0,
+          "anchor_relative_rms_mm": 4.0534837564532165,
+          "anchor_relative_max_mm": 13.951638105201363,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 111,
+          "native_frame": 559.0,
+          "anchor_relative_rms_mm": 2.707519053113811,
+          "anchor_relative_max_mm": 12.941467174806265,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 112,
+          "native_frame": 568.0,
+          "anchor_relative_rms_mm": 2.5633980251977206,
+          "anchor_relative_max_mm": 10.895926579981335,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 113,
+          "native_frame": 577.0,
+          "anchor_relative_rms_mm": 2.555828613626548,
+          "anchor_relative_max_mm": 9.596565025298274,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 114,
+          "native_frame": 586.0,
+          "anchor_relative_rms_mm": 2.369264585939668,
+          "anchor_relative_max_mm": 9.155860154323921,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 115,
+          "native_frame": 595.0,
+          "anchor_relative_rms_mm": 3.7980573961017057,
+          "anchor_relative_max_mm": 9.469271202664629,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 116,
+          "native_frame": 643.0,
+          "anchor_relative_rms_mm": 2.1080872203313152,
+          "anchor_relative_max_mm": 8.872936994736419,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 117,
+          "native_frame": 691.0,
+          "anchor_relative_rms_mm": 2.109112486772933,
+          "anchor_relative_max_mm": 8.879659273731427,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 118,
+          "native_frame": 739.0,
+          "anchor_relative_rms_mm": 2.1124197794648336,
+          "anchor_relative_max_mm": 9.004128130865624,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 119,
+          "native_frame": 787.0,
+          "anchor_relative_rms_mm": 2.123262413899403,
+          "anchor_relative_max_mm": 9.007427783223275,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 120,
+          "native_frame": 835.0,
+          "anchor_relative_rms_mm": 2.245915357737668,
+          "anchor_relative_max_mm": 9.660295929955776,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 121,
+          "native_frame": 883.0,
+          "anchor_relative_rms_mm": 2.100492956469859,
+          "anchor_relative_max_mm": 9.219003254186875,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 121.75,
+          "native_frame": 919.0,
+          "anchor_relative_rms_mm": 2.0727324969087637,
+          "anchor_relative_max_mm": 8.938454512885587,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        }
+      ],
+      "peak_anchor_relative_rms_mm": 54.24492734339217,
+      "end_anchor_relative_rms_mm": 2.0727324969087637
+    },
+    {
+      "object": "IB_Cut_Response_R15_Banner_Right",
+      "solver": "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Right",
+      "free_vertices": 329,
+      "settings": {
+        "mass": 0.0020000000949949026,
+        "quality": 14,
+        "air_damping": 4.0,
+        "tension_stiffness": 35.0,
+        "compression_stiffness": 35.0,
+        "shear_stiffness": 15.0,
+        "bending_stiffness": 0.00800000037997961,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "bending_damping": 2.0,
+        "pin_stiffness": 1.0,
+        "goal_default": 0.0,
+        "goal_spring": 1.0,
+        "goal_friction": 0.0
+      },
+      "rows": [
+        {
+          "source_frame": 85,
+          "native_frame": 325.0,
+          "anchor_relative_rms_mm": 0.0,
+          "anchor_relative_max_mm": 0.0,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 86,
+          "native_frame": 334.0,
+          "anchor_relative_rms_mm": 39.20686419436455,
+          "anchor_relative_max_mm": 56.192698359377864,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 87,
+          "native_frame": 343.0,
+          "anchor_relative_rms_mm": 21.366961075347337,
+          "anchor_relative_max_mm": 30.053537025325518,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 88,
+          "native_frame": 352.0,
+          "anchor_relative_rms_mm": 3.462340625103493,
+          "anchor_relative_max_mm": 9.171285344320534,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 89,
+          "native_frame": 361.0,
+          "anchor_relative_rms_mm": 6.946826587750743,
+          "anchor_relative_max_mm": 15.153445288770989,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 90,
+          "native_frame": 370.0,
+          "anchor_relative_rms_mm": 6.5786740797197085,
+          "anchor_relative_max_mm": 16.033120951190696,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 91,
+          "native_frame": 379.0,
+          "anchor_relative_rms_mm": 7.470415199586416,
+          "anchor_relative_max_mm": 17.939505700125267,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 92,
+          "native_frame": 388.0,
+          "anchor_relative_rms_mm": 8.758086288514727,
+          "anchor_relative_max_mm": 20.478233652344542,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 93,
+          "native_frame": 397.0,
+          "anchor_relative_rms_mm": 9.69143995407506,
+          "anchor_relative_max_mm": 23.86901322136162,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 94,
+          "native_frame": 406.0,
+          "anchor_relative_rms_mm": 9.74514344835886,
+          "anchor_relative_max_mm": 24.489455599243637,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 95,
+          "native_frame": 415.0,
+          "anchor_relative_rms_mm": 11.056124921526031,
+          "anchor_relative_max_mm": 24.77494435786191,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 96,
+          "native_frame": 424.0,
+          "anchor_relative_rms_mm": 10.88941391956444,
+          "anchor_relative_max_mm": 23.407577288644756,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 97,
+          "native_frame": 433.0,
+          "anchor_relative_rms_mm": 10.269035820754853,
+          "anchor_relative_max_mm": 22.12615660815198,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 98,
+          "native_frame": 442.0,
+          "anchor_relative_rms_mm": 22.415484948395424,
+          "anchor_relative_max_mm": 33.88046486781425,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 99,
+          "native_frame": 451.0,
+          "anchor_relative_rms_mm": 60.38575212917351,
+          "anchor_relative_max_mm": 71.84570832741801,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 100,
+          "native_frame": 460.0,
+          "anchor_relative_rms_mm": 27.41220970563787,
+          "anchor_relative_max_mm": 34.574481500865566,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 101,
+          "native_frame": 469.0,
+          "anchor_relative_rms_mm": 20.699374940062842,
+          "anchor_relative_max_mm": 39.26124552800586,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 102,
+          "native_frame": 478.0,
+          "anchor_relative_rms_mm": 56.301092231559196,
+          "anchor_relative_max_mm": 83.12569923997502,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 103,
+          "native_frame": 487.0,
+          "anchor_relative_rms_mm": 50.00184809061269,
+          "anchor_relative_max_mm": 74.12609064570921,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 104,
+          "native_frame": 496.0,
+          "anchor_relative_rms_mm": 52.06358664756555,
+          "anchor_relative_max_mm": 85.02501650504544,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 105,
+          "native_frame": 505.0,
+          "anchor_relative_rms_mm": 53.849366731120064,
+          "anchor_relative_max_mm": 88.68473809275704,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 106,
+          "native_frame": 514.0,
+          "anchor_relative_rms_mm": 29.371099794752578,
+          "anchor_relative_max_mm": 62.745185241813424,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 107,
+          "native_frame": 523.0,
+          "anchor_relative_rms_mm": 33.81921239077897,
+          "anchor_relative_max_mm": 59.003700286867925,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 108,
+          "native_frame": 532.0,
+          "anchor_relative_rms_mm": 6.189896095363229,
+          "anchor_relative_max_mm": 24.901752857973545,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 109,
+          "native_frame": 541.0,
+          "anchor_relative_rms_mm": 8.054863351385507,
+          "anchor_relative_max_mm": 21.4627449835244,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 110,
+          "native_frame": 550.0,
+          "anchor_relative_rms_mm": 7.633560522236053,
+          "anchor_relative_max_mm": 15.193049135584404,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 111,
+          "native_frame": 559.0,
+          "anchor_relative_rms_mm": 7.547052051687194,
+          "anchor_relative_max_mm": 16.20417527514309,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 112,
+          "native_frame": 568.0,
+          "anchor_relative_rms_mm": 8.439081233874665,
+          "anchor_relative_max_mm": 15.188757599884882,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 113,
+          "native_frame": 577.0,
+          "anchor_relative_rms_mm": 9.172851723178182,
+          "anchor_relative_max_mm": 16.555164124861683,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 114,
+          "native_frame": 586.0,
+          "anchor_relative_rms_mm": 7.323801604198747,
+          "anchor_relative_max_mm": 14.760035603007374,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 115,
+          "native_frame": 595.0,
+          "anchor_relative_rms_mm": 7.105762106360157,
+          "anchor_relative_max_mm": 13.950468579391082,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 116,
+          "native_frame": 643.0,
+          "anchor_relative_rms_mm": 2.6421783718516023,
+          "anchor_relative_max_mm": 8.665319573320971,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 117,
+          "native_frame": 691.0,
+          "anchor_relative_rms_mm": 2.641549130555743,
+          "anchor_relative_max_mm": 8.693703789658928,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 118,
+          "native_frame": 739.0,
+          "anchor_relative_rms_mm": 2.6401997541801077,
+          "anchor_relative_max_mm": 8.718736529896738,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 119,
+          "native_frame": 787.0,
+          "anchor_relative_rms_mm": 2.638783565834297,
+          "anchor_relative_max_mm": 8.745991985391624,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 120,
+          "native_frame": 835.0,
+          "anchor_relative_rms_mm": 3.4506741862983192,
+          "anchor_relative_max_mm": 9.845691216115695,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 121,
+          "native_frame": 883.0,
+          "anchor_relative_rms_mm": 2.7699542077873818,
+          "anchor_relative_max_mm": 8.841532464441167,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        },
+        {
+          "source_frame": 121.75,
+          "native_frame": 919.0,
+          "anchor_relative_rms_mm": 2.6363989675162234,
+          "anchor_relative_max_mm": 8.688659043346973,
+          "actual_air_damping": 4.0,
+          "actual_wind_weight": 1.0
+        }
+      ],
+      "peak_anchor_relative_rms_mm": 60.38575212917351,
+      "end_anchor_relative_rms_mm": 2.6363989675162234
+    }
+  ],
+  "limits": "Anchor-relative position diagnostics at 38 source phases isolate rigid anchor travel, but include changing body contacts. Not a natural-motion or visual-acceptance test."
+}

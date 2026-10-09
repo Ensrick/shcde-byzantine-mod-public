@@ -1,0 +1,283 @@
+{
+  "candidate_sha256": "957a977d61ebd75abcb5bf8c1d17781291b5be67f8ede3de714a1a7b5a667521",
+  "baseline_sha256": "54f4ddfd6061cd4c763017af6a93b5299cf755d5a4358d06602df0d7cec8f1c0",
+  "body_grip_fastening_matrix_max_error": 0.0,
+  "preserved_pose_samples": 38,
+  "material_tables_identical": true,
+  "materials_compared": 52,
+  "texture_input_tables_identical": true,
+  "images_compared": 44,
+  "cache_files_hash_and_point_counts_verified": 2980,
+  "verbatim_cape_keys_verified": 745,
+  "sewn_pins": 195,
+  "max_sewn_pin_error_mm": 0.0009488385402376703,
+  "actual_effective_inputs": [
+    {
+      "source_frame": 85,
+      "native_frame": 205.0,
+      "sewn_pin_max_error_mm": 0.0002368194660730939,
+      "actual_air": 3.0,
+      "actual_wind": 0.0
+    },
+    {
+      "source_frame": 86,
+      "native_frame": 208.0,
+      "sewn_pin_max_error_mm": 0.0001774376438582019,
+      "actual_air": 3.0,
+      "actual_wind": 0.019675925374031067
+    },
+    {
+      "source_frame": 87,
+      "native_frame": 211.0,
+      "sewn_pin_max_error_mm": 0.00015496053579063847,
+      "actual_air": 3.0,
+      "actual_wind": 0.07407407462596893
+    },
+    {
+      "source_frame": 88,
+      "native_frame": 214.0,
+      "sewn_pin_max_error_mm": 0.00018648080889684495,
+      "actual_air": 3.0,
+      "actual_wind": 0.15625
+    },
+    {
+      "source_frame": 89,
+      "native_frame": 217.0,
+      "sewn_pin_max_error_mm": 0.00018015693946972378,
+      "actual_air": 3.0,
+      "actual_wind": 0.25925925374031067
+    },
+    {
+      "source_frame": 90,
+      "native_frame": 220.0,
+      "sewn_pin_max_error_mm": 0.00030547688591697926,
+      "actual_air": 3.0,
+      "actual_wind": 0.37615740299224854
+    },
+    {
+      "source_frame": 91,
+      "native_frame": 223.0,
+      "sewn_pin_max_error_mm": 0.0001673693237052781,
+      "actual_air": 3.0,
+      "actual_wind": 0.5
+    },
+    {
+      "source_frame": 92,
+      "native_frame": 226.0,
+      "sewn_pin_max_error_mm": 0.0003407200260440067,
+      "actual_air": 3.0,
+      "actual_wind": 0.6238425970077515
+    },
+    {
+      "source_frame": 93,
+      "native_frame": 229.0,
+      "sewn_pin_max_error_mm": 0.0001629791447646695,
+      "actual_air": 3.0,
+      "actual_wind": 0.7407407164573669
+    },
+    {
+      "source_frame": 94,
+      "native_frame": 232.0,
+      "sewn_pin_max_error_mm": 0.00033375347055209853,
+      "actual_air": 3.0,
+      "actual_wind": 0.84375
+    },
+    {
+      "source_frame": 95,
+      "native_frame": 235.0,
+      "sewn_pin_max_error_mm": 0.00021646597202616563,
+      "actual_air": 3.0,
+      "actual_wind": 0.9259259104728699
+    },
+    {
+      "source_frame": 96,
+      "native_frame": 238.0,
+      "sewn_pin_max_error_mm": 0.00016185907998302098,
+      "actual_air": 3.0,
+      "actual_wind": 0.9803240895271301
+    },
+    {
+      "source_frame": 97,
+      "native_frame": 241.0,
+      "sewn_pin_max_error_mm": 0.00016465402107852204,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 98,
+      "native_frame": 244.0,
+      "sewn_pin_max_error_mm": 0.00015134528571042396,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 99,
+      "native_frame": 247.0,
+      "sewn_pin_max_error_mm": 0.00021151194203838851,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 100,
+      "native_frame": 250.0,
+      "sewn_pin_max_error_mm": 0.0001625490201924283,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 101,
+      "native_frame": 253.0,
+      "sewn_pin_max_error_mm": 0.000173474537705813,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 102,
+      "native_frame": 256.0,
+      "sewn_pin_max_error_mm": 0.00015319820267280557,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 103,
+      "native_frame": 259.0,
+      "sewn_pin_max_error_mm": 0.0001759853906623788,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 104,
+      "native_frame": 262.0,
+      "sewn_pin_max_error_mm": 0.0001584292340953914,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 105,
+      "native_frame": 265.0,
+      "sewn_pin_max_error_mm": 0.0009488385402376703,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 106,
+      "native_frame": 268.0,
+      "sewn_pin_max_error_mm": 0.0001585775502457449,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 107,
+      "native_frame": 271.0,
+      "sewn_pin_max_error_mm": 0.000349726606817894,
+      "actual_air": 3.0,
+      "actual_wind": 1.0
+    },
+    {
+      "source_frame": 108,
+      "native_frame": 280.0,
+      "sewn_pin_max_error_mm": 0.0001640262283179946,
+      "actual_air": 3.2457873821258545,
+      "actual_wind": 0.9648874998092651
+    },
+    {
+      "source_frame": 109,
+      "native_frame": 289.0,
+      "sewn_pin_max_error_mm": 0.00016172500588898232,
+      "actual_air": 4.01050329208374,
+      "actual_wind": 0.8556423783302307
+    },
+    {
+      "source_frame": 110,
+      "native_frame": 298.0,
+      "sewn_pin_max_error_mm": 0.00015793641383674394,
+      "actual_air": 5.127281665802002,
+      "actual_wind": 0.6961026191711426
+    },
+    {
+      "source_frame": 111,
+      "native_frame": 307.0,
+      "sewn_pin_max_error_mm": 0.0001738917352818165,
+      "actual_air": 6.4249186515808105,
+      "actual_wind": 0.5107258558273315
+    },
+    {
+      "source_frame": 112,
+      "native_frame": 316.0,
+      "sewn_pin_max_error_mm": 0.00034860287578403925,
+      "actual_air": 7.732212543487549,
+      "actual_wind": 0.32396966218948364
+    },
+    {
+      "source_frame": 113,
+      "native_frame": 325.0,
+      "sewn_pin_max_error_mm": 0.00015295105422569386,
+      "actual_air": 8.877959251403809,
+      "actual_wind": 0.16029156744480133
+    },
+    {
+      "source_frame": 114,
+      "native_frame": 334.0,
+      "sewn_pin_max_error_mm": 0.00016750423210997944,
+      "actual_air": 9.690956115722656,
+      "actual_wind": 0.04414915293455124
+    },
+    {
+      "source_frame": 115,
+      "native_frame": 343.0,
+      "sewn_pin_max_error_mm": 0.0001603786595152723,
+      "actual_air": 10.0,
+      "actual_wind": 0.0
+    },
+    {
+      "source_frame": 116,
+      "native_frame": 391.0,
+      "sewn_pin_max_error_mm": 0.00016623238344803926,
+      "actual_air": 10.0,
+      "actual_wind": 0.0
+    },
+    {
+      "source_frame": 117,
+      "native_frame": 439.0,
+      "sewn_pin_max_error_mm": 0.0001606688790555075,
+      "actual_air": 10.0,
+      "actual_wind": 0.0
+    },
+    {
+      "source_frame": 118,
+      "native_frame": 487.0,
+      "sewn_pin_max_error_mm": 0.0001566451927752131,
+      "actual_air": 10.0,
+      "actual_wind": 0.0
+    },
+    {
+      "source_frame": 119,
+      "native_frame": 535.0,
+      "sewn_pin_max_error_mm": 0.00017322013218134332,
+      "actual_air": 10.0,
+      "actual_wind": 0.0
+    },
+    {
+      "source_frame": 120,
+      "native_frame": 583.0,
+      "sewn_pin_max_error_mm": 0.00015660538645597444,
+      "actual_air": 10.0,
+      "actual_wind": 0.0
+    },
+    {
+      "source_frame": 121,
+      "native_frame": 631.0,
+      "sewn_pin_max_error_mm": 0.000160370303254693,
+      "actual_air": 10.0,
+      "actual_wind": 0.0
+    },
+    {
+      "source_frame": 121.75,
+      "native_frame": 667.0,
+      "sewn_pin_max_error_mm": 0.00023116452688934719,
+      "actual_air": 10.0,
+      "actual_wind": 0.0
+    }
+  ],
+  "limits": "38 saved source-phase preservation and input/pin samples, every native cache header/hash and frozen cape key. Saved material tables and packed textures compare exactly; external texture files are not historical-byte evidence. Not continuous collision or author approval. Weighted pendant/cloth motion intentionally rebaked, not compared as protected actions."
+}

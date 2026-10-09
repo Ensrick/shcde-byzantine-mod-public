@@ -1,0 +1,368 @@
+{
+  "scene_sha256": "ef95858b088b1bc9d9cdcbb7e8f9f270dca4675eaacee3e2ec851782c71fc987",
+  "cloth_collision_inputs": {
+    "distance_min": 0.004999999888241291,
+    "collision_quality": 8,
+    "vertex_group_object_collisions": "Fixed collar excluded",
+    "vertex_group_self_collisions": "Fixed collar excluded"
+  },
+  "collider_inputs": {
+    "IB_R83F_ActualCollider_Male_Peasant_Body": {
+      "use_culling": false,
+      "use_normal": true,
+      "thickness_outer": 0.003000000026077032,
+      "thickness_inner": 0.0010000000474974513
+    }
+  },
+  "rna_descriptions": {
+    "use_culling": "Cloth collision acts with respect to the collider normals (improves penetration recovery)",
+    "use_normal": "Cloth collision impulses act in the direction of the collider normals (more reliable in some cases)"
+  },
+  "rows": [
+    {
+      "frame": 453,
+      "display_crossings": 0,
+      "native_surface_crossings": 0,
+      "contact_vertex_groups": {},
+      "native_vertex_body_distance_mm": [],
+      "collider_max_geometry_difference_mm": {
+        "IB_R83F_ActualCollider_Male_Peasant_Body": 0.0
+      }
+    },
+    {
+      "frame": 453.25,
+      "display_crossings": 4,
+      "native_surface_crossings": 0,
+      "contact_vertex_groups": {
+        "169": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1387": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "3169": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1323": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        }
+      },
+      "native_vertex_body_distance_mm": [
+        1.88221235293895,
+        5.991791840642691,
+        15.910889953374863,
+        10.486718267202377
+      ],
+      "collider_max_geometry_difference_mm": {
+        "IB_R83F_ActualCollider_Male_Peasant_Body": 0.0
+      }
+    },
+    {
+      "frame": 453.5,
+      "display_crossings": 10,
+      "native_surface_crossings": 0,
+      "contact_vertex_groups": {
+        "3169": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1508": {
+          "Graded shoulder support and sewn collar": 0.6678571701049805,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5648214221000671,
+          "Source interpolated graded support": 0.5969642996788025,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1509": {
+          "Graded shoulder support and sewn collar": 0.6642857193946838,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5553571581840515,
+          "Source interpolated graded support": 0.5910714268684387,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "263": {
+          "Graded shoulder support and sewn collar": 0.6642857193946838,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5553571581840515,
+          "Source interpolated graded support": 0.5910714268684387,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "169": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1387": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1323": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "3228": {
+          "Graded shoulder support and sewn collar": 0.6678571105003357,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5648214221000671,
+          "Source interpolated graded support": 0.5969642996788025,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        }
+      },
+      "native_vertex_body_distance_mm": [
+        15.55604301393032,
+        7.06965709105134,
+        15.357780270278454,
+        14.465197920799255,
+        2.0226233173161745,
+        6.094144657254219,
+        11.159398593008518,
+        11.316369287669659
+      ],
+      "collider_max_geometry_difference_mm": {
+        "IB_R83F_ActualCollider_Male_Peasant_Body": 0.0
+      }
+    },
+    {
+      "frame": 453.75,
+      "display_crossings": 4,
+      "native_surface_crossings": 0,
+      "contact_vertex_groups": {
+        "169": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1387": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "3169": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1323": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        }
+      },
+      "native_vertex_body_distance_mm": [
+        2.2491333074867725,
+        6.177819333970547,
+        15.190253965556622,
+        11.899762786924839
+      ],
+      "collider_max_geometry_difference_mm": {
+        "IB_R83F_ActualCollider_Male_Peasant_Body": 0.0
+      }
+    },
+    {
+      "frame": 454,
+      "display_crossings": 4,
+      "native_surface_crossings": 0,
+      "contact_vertex_groups": {
+        "169": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1387": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "3169": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1323": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        }
+      },
+      "native_vertex_body_distance_mm": [
+        2.5570555590093136,
+        6.236399058252573,
+        14.825746417045593,
+        12.766269966959953
+      ],
+      "collider_max_geometry_difference_mm": {
+        "IB_R83F_ActualCollider_Male_Peasant_Body": 0.0
+      }
+    },
+    {
+      "frame": 454.5,
+      "display_crossings": 4,
+      "native_surface_crossings": 0,
+      "contact_vertex_groups": {
+        "169": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1387": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "3169": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1323": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        }
+      },
+      "native_vertex_body_distance_mm": [
+        3.3332272432744503,
+        7.870448753237724,
+        15.364044345915318,
+        14.182382263243198
+      ],
+      "collider_max_geometry_difference_mm": {
+        "IB_R83F_ActualCollider_Male_Peasant_Body": 0.0
+      }
+    },
+    {
+      "frame": 455,
+      "display_crossings": 4,
+      "native_surface_crossings": 0,
+      "contact_vertex_groups": {
+        "169": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1387": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "3169": {
+          "Graded shoulder support and sewn collar": 0.6749999523162842,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5837500095367432,
+          "Source interpolated graded support": 0.6087499856948853,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1323": {
+          "Graded shoulder support and sewn collar": 0.6785714030265808,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.5932142734527588,
+          "Source interpolated graded support": 0.614642858505249,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        }
+      },
+      "native_vertex_body_distance_mm": [
+        4.67390613630414,
+        8.359311148524284,
+        14.99763410538435,
+        16.16605371236801
+      ],
+      "collider_max_geometry_difference_mm": {
+        "IB_R83F_ActualCollider_Male_Peasant_Body": 0.0
+      }
+    },
+    {
+      "frame": 455.25,
+      "display_crossings": 0,
+      "native_surface_crossings": 0,
+      "contact_vertex_groups": {},
+      "native_vertex_body_distance_mm": [],
+      "collider_max_geometry_difference_mm": {
+        "IB_R83F_ActualCollider_Male_Peasant_Body": 0.0
+      }
+    }
+  ],
+  "limits": "Saved integer/fractional geometry and native-surface-versus-thickness diagnostics. Not continuous contact, vertex signed containment or author review."
+}

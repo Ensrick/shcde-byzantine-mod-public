@@ -1,0 +1,666 @@
+{
+  "candidate_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+  "native_frames": [
+    325.0,
+    334.0,
+    343.0,
+    352.0,
+    361.0,
+    370.0,
+    379.0,
+    388.0,
+    397.0,
+    406.0,
+    415.0,
+    424.0,
+    433.0,
+    442.0,
+    451.0,
+    460.0,
+    469.0,
+    478.0,
+    487.0,
+    496.0,
+    505.0,
+    514.0,
+    523.0,
+    532.0,
+    541.0,
+    550.0,
+    559.0,
+    568.0,
+    577.0,
+    586.0,
+    595.0,
+    643.0,
+    691.0,
+    739.0,
+    787.0,
+    835.0,
+    883.0,
+    919.0
+  ],
+  "source_frames": [
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    121.75
+  ],
+  "clock": {
+    "source_file": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_r4\\icon_bearer_varangian_cut_r4_BODY_ONLY.blend",
+    "source_sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de",
+    "source_first": 85,
+    "source_last": 130,
+    "factor": 9,
+    "first": 325,
+    "last": 952,
+    "original_duration_seconds": 1.5,
+    "native_duration_seconds": 20.9,
+    "intended_playback_rate": "Inverse piecewise source clock, exactly once",
+    "original_body_motion_preserved": true,
+    "additional_rest_preroll_frames": 240,
+    "independent_actions": [
+      {
+        "object": "Shared_Humanoid_CC0_Rig",
+        "source_action": "IB_Varangian_Cut_R4_Horizontal_Drive",
+        "candidate_action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+        "curves": 650
+      },
+      {
+        "object": "IB_Mantle_Clasp",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Clasp",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Clasp",
+        "curves": 10
+      },
+      {
+        "object": "IB_Mantle_Fastening_-1",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_-1",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_-1",
+        "curves": 10
+      },
+      {
+        "object": "IB_Mantle_Fastening_1",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_1",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_1",
+        "curves": 10
+      }
+    ],
+    "mapped_samples": 181,
+    "max_equipped_matrix_errors": {
+      "native_bone_matrix": 0.0,
+      "independent_clasp_world_matrix": 0.0,
+      "sword_world_matrix": 0.0,
+      "standard_world_matrix": 0.0
+    },
+    "limits": "Exact curve retiming and saved-body audit do not certify native cloth settling or in-game attack timing.",
+    "knots": [
+      [
+        1,
+        1
+      ],
+      [
+        84,
+        84
+      ],
+      [
+        85,
+        325
+      ],
+      [
+        115,
+        595
+      ],
+      [
+        121.75,
+        919
+      ],
+      [
+        130,
+        952
+      ],
+      [
+        190,
+        1192
+      ]
+    ],
+    "active_source_end": 121.75,
+    "active_end": 919.0,
+    "recovered_native_pose_error": 7.152557373046875e-07,
+    "recovered_independent_prop_error": 1.1920928955078125e-07,
+    "active_runtime_seconds": 1.225,
+    "late_recovery_factor": 48,
+    "held_diagnostic_factor": 4
+  },
+  "intended_playback_factor": 9,
+  "fast_gif_durations_ms": [
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    40,
+    30,
+    30,
+    10
+  ],
+  "video_decodes": {
+    "fast": {
+      "decoded_frames": 111,
+      "fps": 90,
+      "seconds_including_last_sample": 1.2333333333333334
+    },
+    "source": {
+      "decoded_frames": 595,
+      "fps": 30,
+      "seconds_including_last_sample": 19.833333333333332
+    }
+  },
+  "preview_tail_frames": 0,
+  "agent_review": {
+    "viewed": [
+      "All38 phases in quarter,side,rear and game-camera production-material sheets",
+      "Aligned38-phase close-banner before/after sheet",
+      "Actual entry/end quarter and side pair",
+      "Rear cape pair: prior end,candidate start,candidate actual end",
+      "Full-size quarter source104 and rear source112 renders"
+    ],
+    "assessment": "Accepted body/weapon/standard path remains intact. Cloth shows folding and directional response without the rejected body/scabbard surface crossings. Rendered entry/end retains the body pose; cloth return still differs and original endpoint guard remains RED. Source proposal only; no export or installation.",
+    "playback_limits": "Stills/sequences inspected; no interactive playback or live-game observation claimed. GIF frame count/durations and fast/source MP4 decode counts verified in packaging. Continuous perceived motion and loop join still need author review."
+  },
+  "author_review": "pending",
+  "method": "Actual Cycles renders. Fixed cameras, resampling, labels, fixed 96-color GIF palette only; fast video inverts native clock into original phase time; source video retains native intervals. Final sample retained once. No cloth filtering or forced return.",
+  "files": {
+    "boundary_pair.jpg": {
+      "sha256": "ed811f9405747770722510b68442ea52accc226c2e1fe359a35e1c018b6621a1",
+      "bytes": 89573
+    },
+    "sheet_game.jpg": {
+      "sha256": "1393a684da523166294ab6bb6338ea0a275c5049c9b3e3605df50510fff6755e",
+      "bytes": 228379
+    },
+    "sheet_quarter.jpg": {
+      "sha256": "658d202d6221b6114dbb2e6464d2f00d2db6114dfb184edc01335941e3bd1d13",
+      "bytes": 242069
+    },
+    "sheet_rear.jpg": {
+      "sha256": "3379c3fd03cf4b0a0ae243643221d420e017879c442373d0c38ec019ff9a2cb4",
+      "bytes": 217085
+    },
+    "sheet_side.jpg": {
+      "sha256": "4f3b561ab97fc39d1664eb9227bb07abb112ac0ce97641529eaee031a2a63c15",
+      "bytes": 195838
+    },
+    "icon_bearer_cloth_response.gif": {
+      "sha256": "afaba3c2227dffdc65aafb4b5d20adfdee4ffeacbcffa0f4378616a7f1e4a8e2",
+      "bytes": 1761220
+    },
+    "response_compare_quarter.gif": {
+      "sha256": "fbd632a994ad1666546c93192dfc878cf54325ea8f2aa0d025d0ffe83dd7d91f",
+      "bytes": 1721149
+    },
+    "response_compare_rear.gif": {
+      "sha256": "31ed54dd08b91d1a903888bf6dc7a2996f10ae069bc42f715fd308fce5ff0e43",
+      "bytes": 1781635
+    },
+    "response_compare_side.gif": {
+      "sha256": "335c01634bde20d9d3312f181a7c0878689a1689c900f311b849f87dfa8297b1",
+      "bytes": 1352820
+    },
+    "cape_boundary_pair.jpg": {
+      "sha256": "a3baca030c5c77e468e58bf561c5b6d6cfa1379c8704c8154208ffb184a4e173",
+      "bytes": 64389
+    },
+    "response_compare_banner.gif": {
+      "sha256": "d2e2a89bc7445663ac7b97e179cd011cfca826a0c443c0744e1389de417d506b",
+      "bytes": 1907381
+    },
+    "sheet_banner_compare.jpg": {
+      "sha256": "17ce88436b2edf386fdd89d6f99560222945088b07b60ec9881b833b23765aed",
+      "bytes": 185264
+    },
+    "cut_response_fast.gif": {
+      "sha256": "feea2a5390dc9a1f509771fd6cc5738737d46647def615e94c37b2feb9754bc2",
+      "bytes": 1676084
+    },
+    "cut_response_fast.mp4": {
+      "sha256": "265739bf6725e011e0c62f47102b095ce517bf6d5d50ead36754190e7e1486a3",
+      "bytes": 202376
+    },
+    "cut_response_source.mp4": {
+      "sha256": "bdf73fed0fcb788db4ff76aabe1adb4eb5cbc032ca8d8154b1a5b2ee3ccc5ad1",
+      "bytes": 526153
+    }
+  },
+  "baseline_sha256": "54f4ddfd6061cd4c763017af6a93b5299cf755d5a4358d06602df0d7cec8f1c0",
+  "aligned_comparison": "Same production cameras, original38 source phases and identical GIF durations; R11 left, candidate right.",
+  "banner_close_render_receipt": {
+    "candidate_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+    "action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+    "frames": [
+      325.0,
+      334.0,
+      343.0,
+      352.0,
+      361.0,
+      370.0,
+      379.0,
+      388.0,
+      397.0,
+      406.0,
+      415.0,
+      424.0,
+      433.0,
+      442.0,
+      451.0,
+      460.0,
+      469.0,
+      478.0,
+      487.0,
+      496.0,
+      505.0,
+      514.0,
+      523.0,
+      532.0,
+      541.0,
+      550.0,
+      559.0,
+      568.0,
+      577.0,
+      586.0,
+      595.0,
+      643.0,
+      691.0,
+      739.0,
+      787.0,
+      835.0,
+      883.0,
+      919.0
+    ],
+    "fps": 30,
+    "step": 9,
+    "clock": {
+      "source_file": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_r4\\icon_bearer_varangian_cut_r4_BODY_ONLY.blend",
+      "source_sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de",
+      "source_first": 85,
+      "source_last": 130,
+      "factor": 9,
+      "first": 325,
+      "last": 952,
+      "original_duration_seconds": 1.5,
+      "native_duration_seconds": 20.9,
+      "intended_playback_rate": "Inverse piecewise source clock, exactly once",
+      "original_body_motion_preserved": true,
+      "additional_rest_preroll_frames": 240,
+      "independent_actions": [
+        {
+          "object": "Shared_Humanoid_CC0_Rig",
+          "source_action": "IB_Varangian_Cut_R4_Horizontal_Drive",
+          "candidate_action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+          "curves": 650
+        },
+        {
+          "object": "IB_Mantle_Clasp",
+          "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Clasp",
+          "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Clasp",
+          "curves": 10
+        },
+        {
+          "object": "IB_Mantle_Fastening_-1",
+          "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_-1",
+          "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_-1",
+          "curves": 10
+        },
+        {
+          "object": "IB_Mantle_Fastening_1",
+          "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_1",
+          "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_1",
+          "curves": 10
+        }
+      ],
+      "mapped_samples": 181,
+      "max_equipped_matrix_errors": {
+        "native_bone_matrix": 0.0,
+        "independent_clasp_world_matrix": 0.0,
+        "sword_world_matrix": 0.0,
+        "standard_world_matrix": 0.0
+      },
+      "limits": "Exact curve retiming and saved-body audit do not certify native cloth settling or in-game attack timing.",
+      "knots": [
+        [
+          1,
+          1
+        ],
+        [
+          84,
+          84
+        ],
+        [
+          85,
+          325
+        ],
+        [
+          115,
+          595
+        ],
+        [
+          121.75,
+          919
+        ],
+        [
+          130,
+          952
+        ],
+        [
+          190,
+          1192
+        ]
+      ],
+      "active_source_end": 121.75,
+      "active_end": 919.0,
+      "recovered_native_pose_error": 7.152557373046875e-07,
+      "recovered_independent_prop_error": 1.1920928955078125e-07,
+      "active_runtime_seconds": 1.225,
+      "late_recovery_factor": 48,
+      "held_diagnostic_factor": 4
+    },
+    "source_frames": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      121.75
+    ],
+    "intended_playback_factor": 9,
+    "active_end": 919,
+    "preview_tail_frames": 0,
+    "views": [
+      [
+        "banner",
+        -35,
+        8
+      ]
+    ],
+    "body_only": false,
+    "method": "Cycles OptiX8 samples/source production lighting, approved R96 full-mask red multiply .374; no source save."
+  },
+  "baseline_banner_close_render_receipt": {
+    "candidate_sha256": "54f4ddfd6061cd4c763017af6a93b5299cf755d5a4358d06602df0d7cec8f1c0",
+    "action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+    "frames": [
+      325.0,
+      334.0,
+      343.0,
+      352.0,
+      361.0,
+      370.0,
+      379.0,
+      388.0,
+      397.0,
+      406.0,
+      415.0,
+      424.0,
+      433.0,
+      442.0,
+      451.0,
+      460.0,
+      469.0,
+      478.0,
+      487.0,
+      496.0,
+      505.0,
+      514.0,
+      523.0,
+      532.0,
+      541.0,
+      550.0,
+      559.0,
+      568.0,
+      577.0,
+      586.0,
+      595.0,
+      643.0,
+      691.0,
+      739.0,
+      787.0,
+      835.0,
+      883.0,
+      919.0
+    ],
+    "fps": 30,
+    "step": 9,
+    "clock": {
+      "source_file": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_r4\\icon_bearer_varangian_cut_r4_BODY_ONLY.blend",
+      "source_sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de",
+      "source_first": 85,
+      "source_last": 130,
+      "factor": 9,
+      "first": 325,
+      "last": 952,
+      "original_duration_seconds": 1.5,
+      "native_duration_seconds": 20.9,
+      "intended_playback_rate": "Inverse piecewise source clock, exactly once",
+      "original_body_motion_preserved": true,
+      "additional_rest_preroll_frames": 240,
+      "independent_actions": [
+        {
+          "object": "Shared_Humanoid_CC0_Rig",
+          "source_action": "IB_Varangian_Cut_R4_Horizontal_Drive",
+          "candidate_action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+          "curves": 650
+        },
+        {
+          "object": "IB_Mantle_Clasp",
+          "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Clasp",
+          "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Clasp",
+          "curves": 10
+        },
+        {
+          "object": "IB_Mantle_Fastening_-1",
+          "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_-1",
+          "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_-1",
+          "curves": 10
+        },
+        {
+          "object": "IB_Mantle_Fastening_1",
+          "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_1",
+          "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_1",
+          "curves": 10
+        }
+      ],
+      "mapped_samples": 181,
+      "max_equipped_matrix_errors": {
+        "native_bone_matrix": 0.0,
+        "independent_clasp_world_matrix": 0.0,
+        "sword_world_matrix": 0.0,
+        "standard_world_matrix": 0.0
+      },
+      "limits": "Exact curve retiming and saved-body audit do not certify native cloth settling or in-game attack timing.",
+      "knots": [
+        [
+          1,
+          1
+        ],
+        [
+          84,
+          84
+        ],
+        [
+          85,
+          325
+        ],
+        [
+          115,
+          595
+        ],
+        [
+          121.75,
+          919
+        ],
+        [
+          130,
+          952
+        ],
+        [
+          190,
+          1192
+        ]
+      ],
+      "active_source_end": 121.75,
+      "active_end": 919.0,
+      "recovered_native_pose_error": 7.152557373046875e-07,
+      "recovered_independent_prop_error": 1.1920928955078125e-07,
+      "active_runtime_seconds": 1.225,
+      "late_recovery_factor": 48,
+      "held_diagnostic_factor": 4
+    },
+    "source_frames": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      121.75
+    ],
+    "intended_playback_factor": 9,
+    "active_end": 919,
+    "preview_tail_frames": 0,
+    "views": [
+      [
+        "banner",
+        -35,
+        8
+      ]
+    ],
+    "body_only": false,
+    "method": "Cycles OptiX8 samples/source production lighting, approved R96 full-mask red multiply .374; no source save."
+  },
+  "artifact_name_correction": "Rename only: cut_response_* reflects PROPOSED cloth response; endpoint settling guard is still RED. Encoded media bytes/durations unchanged."
+}

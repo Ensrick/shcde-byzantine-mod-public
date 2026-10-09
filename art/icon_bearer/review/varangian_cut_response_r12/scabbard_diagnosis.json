@@ -1,0 +1,228 @@
+{
+  "scene_sha256": "d5d8f929517f38a80012be87b06edfe048eff4273d7b0f1e4a3df00d53cf9f4c",
+  "collider": "IB_Cut_Settle_R10_Collider_IB_Scabbard",
+  "collision_settings": {
+    "thickness_outer": 0.003000000026077032,
+    "thickness_inner": 0.0010000000474974513,
+    "cloth_friction": 0.05000000074505806,
+    "use_culling": false,
+    "use_normal": true
+  },
+  "cloth_collision_distance": 0.004999999888241291,
+  "rows": [
+    {
+      "frame": 500.0,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 9.541398640621973e-05
+    },
+    {
+      "frame": 500.25,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 7.634573255449234e-05
+    },
+    {
+      "frame": 500.5,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 9.884312124119401e-05
+    },
+    {
+      "frame": 500.75,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00018671101460071904
+    },
+    {
+      "frame": 501.0,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00013075715880680268
+    },
+    {
+      "frame": 501.25,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 7.450580596923828e-05
+    },
+    {
+      "frame": 501.5,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 7.450580596923828e-05
+    },
+    {
+      "frame": 501.75,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 7.563807258101907e-05
+    },
+    {
+      "frame": 502.0,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00013493575361575808
+    },
+    {
+      "frame": 502.25,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 7.450580596923828e-05
+    },
+    {
+      "frame": 502.5,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00012489448945403258
+    },
+    {
+      "frame": 502.75,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00012489448945403258
+    },
+    {
+      "frame": 503.0,
+      "native_crossings": 6,
+      "native_vertex_distances_mm": {
+        "1960": 17.415814101696014,
+        "3450": 14.222496189177036,
+        "492": 17.218036577105522,
+        "1959": 11.198976077139378
+      },
+      "contact_vertex_groups": {
+        "1960": {
+          "Graded shoulder support and sewn collar": 0.6142857074737549,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.4228571355342865,
+          "Source interpolated graded support": 0.508571445941925,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "3450": {
+          "Graded shoulder support and sewn collar": 0.6178570985794067,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.4323214292526245,
+          "Source interpolated graded support": 0.514464259147644,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "492": {
+          "Graded shoulder support and sewn collar": 0.6142857074737549,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.4228571355342865,
+          "Source interpolated graded support": 0.508571445941925,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        },
+        "1959": {
+          "Graded shoulder support and sewn collar": 0.6178570985794067,
+          "Only fixed sewn collar excluded": 0,
+          "R83F sewn collar and narrow shoulder transition": 0.4323214292526245,
+          "Source interpolated graded support": 0.514464259147644,
+          "Fixed collar excluded": 0,
+          "R85 original sewn neckline only": 0
+        }
+      },
+      "collider_max_geometry_difference_mm": 6.664001874625056e-05
+    },
+    {
+      "frame": 503.25,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00010457388198091238
+    },
+    {
+      "frame": 503.5,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 7.450580596923828e-05
+    },
+    {
+      "frame": 503.75,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00012667356532751996
+    },
+    {
+      "frame": 504.0,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 7.028863677424641e-05
+    },
+    {
+      "frame": 504.25,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 6.497935780328665e-05
+    },
+    {
+      "frame": 504.5,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 8.246807495975077e-05
+    },
+    {
+      "frame": 504.75,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00011175870895385742
+    },
+    {
+      "frame": 505.0,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00013348812510944095
+    },
+    {
+      "frame": 505.25,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 9.996002811937584e-05
+    },
+    {
+      "frame": 505.5,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.00013265381615433736
+    },
+    {
+      "frame": 505.75,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 9.996002811937584e-05
+    },
+    {
+      "frame": 506.0,
+      "native_crossings": 0,
+      "native_vertex_distances_mm": {},
+      "contact_vertex_groups": {},
+      "collider_max_geometry_difference_mm": 0.0001844677091112725
+    }
+  ],
+  "limits": "25 quarter-native contact/collider poses; no simulation, scene save or continuous proof."
+}

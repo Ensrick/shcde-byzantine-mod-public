@@ -1,0 +1,215 @@
+{
+  "source_sha256": "c088a3539d9a782423a671b3c9481ec3b276d813ee375a4dfbc36c705a324bfd",
+  "rows": [
+    {
+      "requested": "IB_Cut_Response_R14_Frozen_IB_Banner",
+      "actual": "IB_Cut_Response_R14_Frozen_IB_Banner",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [
+        "SOLIDIFY"
+      ],
+      "action": null,
+      "shape_action": "IB_Cut_Response_R14_Frozen_IB_Banner_Verbatim",
+      "material_slots": [
+        "IB_Banner_Team",
+        "IB_Banner_Gold"
+      ]
+    },
+    {
+      "requested": "IB_Cut_Response_R14_Frozen_IB_Standard_Side_Cloth_Left",
+      "actual": "IB_Cut_Response_R14_Frozen_IB_Standard_Side_Cloth_Left",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [
+        "SOLIDIFY"
+      ],
+      "action": null,
+      "shape_action": "IB_Cut_Response_R14_Frozen_IB_Standard_Side_Cloth_Left_Verbatim",
+      "material_slots": [
+        "IB_Standard_Ornaments_Gold",
+        "IB_Banner_Team"
+      ]
+    },
+    {
+      "requested": "IB_Cut_Response_R14_Frozen_IB_Standard_Side_Cloth_Right",
+      "actual": "IB_Cut_Response_R14_Frozen_IB_Standard_Side_Cloth_Right",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [
+        "SOLIDIFY"
+      ],
+      "action": null,
+      "shape_action": "IB_Cut_Response_R14_Frozen_IB_Standard_Side_Cloth_Right_Verbati",
+      "material_slots": [
+        "IB_Standard_Ornaments_Gold",
+        "IB_Banner_Team"
+      ]
+    },
+    {
+      "requested": "IB_Cut_Response_R12_Pendant_1",
+      "actual": "IB_Cut_Response_R12_Pendant_1",
+      "parent": "IB_Icon_Standard",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [],
+      "action": "IB_Cut_Response_R14_Pendant_1",
+      "shape_action": null,
+      "material_slots": [
+        "IB_Standard_Ornaments_Gold",
+        "IB_Banner_Team"
+      ]
+    },
+    {
+      "requested": "IB_Cut_Response_R12_Pendant_2",
+      "actual": "IB_Cut_Response_R12_Pendant_2",
+      "parent": "IB_Icon_Standard",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [],
+      "action": "IB_Cut_Response_R14_Pendant_2",
+      "shape_action": null,
+      "material_slots": [
+        "IB_Standard_Ornaments_Gold",
+        "IB_Banner_Team"
+      ]
+    },
+    {
+      "requested": "IB_Cut_Response_R12_Pendant_3",
+      "actual": "IB_Cut_Response_R12_Pendant_3",
+      "parent": "IB_Icon_Standard",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [],
+      "action": "IB_Cut_Response_R14_Pendant_3",
+      "shape_action": null,
+      "material_slots": [
+        "IB_Standard_Ornaments_Gold",
+        "IB_Banner_Team"
+      ]
+    },
+    {
+      "requested": "IB_Cut_Response_R12_Pendant_4",
+      "actual": "IB_Cut_Response_R12_Pendant_4",
+      "parent": "IB_Icon_Standard",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [],
+      "action": "IB_Cut_Response_R14_Pendant_4",
+      "shape_action": null,
+      "material_slots": [
+        "IB_Standard_Ornaments_Gold",
+        "IB_Banner_Team"
+      ]
+    },
+    {
+      "requested": "IB_Cut_Response_R12_Pendant_5",
+      "actual": "IB_Cut_Response_R12_Pendant_5",
+      "parent": "IB_Icon_Standard",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [],
+      "action": "IB_Cut_Response_R14_Pendant_5",
+      "shape_action": null,
+      "material_slots": [
+        "IB_Standard_Ornaments_Gold",
+        "IB_Banner_Team"
+      ]
+    },
+    {
+      "requested": "IB_Cut_Response_R12_Conforming_Eagle_Print",
+      "actual": "IB_Cut_Response_R12_Conforming_Eagle_Print",
+      "parent": "IB_Banner",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "constraints": [],
+      "modifiers": [],
+      "action": null,
+      "shape_action": "IB_Cut_Response_R14_Print",
+      "material_slots": [
+        "IB_R39_Eagle_Gold_Print"
+      ]
+    }
+  ],
+  "all_imported_objects": [
+    {
+      "name": "Camera",
+      "type": "CAMERA"
+    },
+    {
+      "name": "Cube",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Banner",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Conforming_Eagle_Print",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Pendant_1",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Pendant_2",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Pendant_3",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Pendant_4",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R12_Pendant_5",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R14_Frozen_IB_Banner",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R14_Frozen_IB_Standard_Side_Cloth_Left",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Cut_Response_R14_Frozen_IB_Standard_Side_Cloth_Right",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_Icon_Standard",
+      "type": "MESH"
+    },
+    {
+      "name": "IB_R64_Standard_Palm_Socket",
+      "type": "EMPTY"
+    },
+    {
+      "name": "Light",
+      "type": "LIGHT"
+    },
+    {
+      "name": "Shared_Humanoid_CC0_Rig",
+      "type": "ARMATURE"
+    },
+    {
+      "name": "Shared_Humanoid_Height",
+      "type": "EMPTY"
+    }
+  ]
+}

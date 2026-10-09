@@ -1,0 +1,807 @@
+{
+  "candidate_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+  "baseline_sha256": "54f4ddfd6061cd4c763017af6a93b5299cf755d5a4358d06602df0d7cec8f1c0",
+  "cloths": [
+    {
+      "previous_object": "IB_Cut_Settle_R11_Cape_Display",
+      "candidate_object": "IB_Cut_Response_R17_Cape_Display",
+      "previous_peak_rms_mm": 409.52884895484976,
+      "candidate_peak_rms_mm": 411.6776666905699,
+      "previous_end_rms_mm": 32.00756736563578,
+      "candidate_end_rms_mm": 32.33074341304387,
+      "phase_pairs": [
+        {
+          "source_frame": 85,
+          "previous_rms_mm": 0.0,
+          "candidate_rms_mm": 0.0
+        },
+        {
+          "source_frame": 86,
+          "previous_rms_mm": 62.35889446080048,
+          "candidate_rms_mm": 62.54779338263761
+        },
+        {
+          "source_frame": 87,
+          "previous_rms_mm": 175.02147682448953,
+          "candidate_rms_mm": 173.00905866002103
+        },
+        {
+          "source_frame": 88,
+          "previous_rms_mm": 173.9556493865368,
+          "candidate_rms_mm": 170.79335361911117
+        },
+        {
+          "source_frame": 89,
+          "previous_rms_mm": 173.8929330550131,
+          "candidate_rms_mm": 170.7415554097908
+        },
+        {
+          "source_frame": 90,
+          "previous_rms_mm": 174.25549903780202,
+          "candidate_rms_mm": 171.08488915208562
+        },
+        {
+          "source_frame": 91,
+          "previous_rms_mm": 176.83983556012632,
+          "candidate_rms_mm": 173.06755805662178
+        },
+        {
+          "source_frame": 92,
+          "previous_rms_mm": 184.4529066789283,
+          "candidate_rms_mm": 180.12292142724817
+        },
+        {
+          "source_frame": 93,
+          "previous_rms_mm": 202.38814592323067,
+          "candidate_rms_mm": 198.50486867873988
+        },
+        {
+          "source_frame": 94,
+          "previous_rms_mm": 234.19467964289598,
+          "candidate_rms_mm": 231.08485668699083
+        },
+        {
+          "source_frame": 95,
+          "previous_rms_mm": 274.7383405372062,
+          "candidate_rms_mm": 273.29564599855877
+        },
+        {
+          "source_frame": 96,
+          "previous_rms_mm": 316.851531523848,
+          "candidate_rms_mm": 317.51529121011697
+        },
+        {
+          "source_frame": 97,
+          "previous_rms_mm": 355.68461923403015,
+          "candidate_rms_mm": 359.6973314080001
+        },
+        {
+          "source_frame": 98,
+          "previous_rms_mm": 387.86414584214464,
+          "candidate_rms_mm": 392.38322399845987
+        },
+        {
+          "source_frame": 99,
+          "previous_rms_mm": 409.52884895484976,
+          "candidate_rms_mm": 411.6776666905699
+        },
+        {
+          "source_frame": 100,
+          "previous_rms_mm": 341.6136691022803,
+          "candidate_rms_mm": 339.3419755069441
+        },
+        {
+          "source_frame": 101,
+          "previous_rms_mm": 306.5382533441423,
+          "candidate_rms_mm": 309.90407833993436
+        },
+        {
+          "source_frame": 102,
+          "previous_rms_mm": 320.4452669627002,
+          "candidate_rms_mm": 323.4551925415367
+        },
+        {
+          "source_frame": 103,
+          "previous_rms_mm": 329.3013475934627,
+          "candidate_rms_mm": 330.71761641802254
+        },
+        {
+          "source_frame": 104,
+          "previous_rms_mm": 310.0632470943523,
+          "candidate_rms_mm": 308.3737843408454
+        },
+        {
+          "source_frame": 105,
+          "previous_rms_mm": 283.08106849630997,
+          "candidate_rms_mm": 285.37917245384943
+        },
+        {
+          "source_frame": 106,
+          "previous_rms_mm": 261.5505289307395,
+          "candidate_rms_mm": 260.7227071593713
+        },
+        {
+          "source_frame": 107,
+          "previous_rms_mm": 251.2776495616548,
+          "candidate_rms_mm": 259.4202599566855
+        },
+        {
+          "source_frame": 108,
+          "previous_rms_mm": 249.56248397737556,
+          "candidate_rms_mm": 264.5252032284999
+        },
+        {
+          "source_frame": 109,
+          "previous_rms_mm": 248.93095404163142,
+          "candidate_rms_mm": 261.06290320913587
+        },
+        {
+          "source_frame": 110,
+          "previous_rms_mm": 243.9805780029698,
+          "candidate_rms_mm": 251.84041572798694
+        },
+        {
+          "source_frame": 111,
+          "previous_rms_mm": 238.91164328376013,
+          "candidate_rms_mm": 238.0687973727788
+        },
+        {
+          "source_frame": 112,
+          "previous_rms_mm": 238.40755686861928,
+          "candidate_rms_mm": 222.2392087710723
+        },
+        {
+          "source_frame": 113,
+          "previous_rms_mm": 239.08766741027617,
+          "candidate_rms_mm": 205.33085706732044
+        },
+        {
+          "source_frame": 114,
+          "previous_rms_mm": 224.55646440236947,
+          "candidate_rms_mm": 189.62882518708355
+        },
+        {
+          "source_frame": 115,
+          "previous_rms_mm": 211.79876878741774,
+          "candidate_rms_mm": 201.02331607090602
+        },
+        {
+          "source_frame": 116,
+          "previous_rms_mm": 221.14469197636984,
+          "candidate_rms_mm": 216.953602647216
+        },
+        {
+          "source_frame": 117,
+          "previous_rms_mm": 203.57874078331858,
+          "candidate_rms_mm": 198.62208616537131
+        },
+        {
+          "source_frame": 118,
+          "previous_rms_mm": 193.8375770269661,
+          "candidate_rms_mm": 184.0896055996806
+        },
+        {
+          "source_frame": 119,
+          "previous_rms_mm": 180.81960474787033,
+          "candidate_rms_mm": 173.79792150096586
+        },
+        {
+          "source_frame": 120,
+          "previous_rms_mm": 107.29264509922841,
+          "candidate_rms_mm": 102.83421105229105
+        },
+        {
+          "source_frame": 121,
+          "previous_rms_mm": 37.06622881801098,
+          "candidate_rms_mm": 35.884528409428434
+        },
+        {
+          "source_frame": 121.75,
+          "previous_rms_mm": 32.00756736563578,
+          "candidate_rms_mm": 32.33074341304387
+        }
+      ]
+    },
+    {
+      "previous_object": "IB_Cut_Settle_R10_IB_Banner",
+      "candidate_object": "IB_Cut_Response_R15_Banner_Main",
+      "previous_peak_rms_mm": 34.78240643518056,
+      "candidate_peak_rms_mm": 62.599534084589905,
+      "previous_end_rms_mm": 1.5943270803820961,
+      "candidate_end_rms_mm": 5.435596307796932,
+      "phase_pairs": [
+        {
+          "source_frame": 85,
+          "previous_rms_mm": 0.0,
+          "candidate_rms_mm": 0.0
+        },
+        {
+          "source_frame": 86,
+          "previous_rms_mm": 9.864317098190337,
+          "candidate_rms_mm": 33.25533766318423
+        },
+        {
+          "source_frame": 87,
+          "previous_rms_mm": 4.982714058861699,
+          "candidate_rms_mm": 12.214721897161379
+        },
+        {
+          "source_frame": 88,
+          "previous_rms_mm": 1.3017330711932888,
+          "candidate_rms_mm": 3.293186304338301
+        },
+        {
+          "source_frame": 89,
+          "previous_rms_mm": 1.3043231338094146,
+          "candidate_rms_mm": 4.188444980253906
+        },
+        {
+          "source_frame": 90,
+          "previous_rms_mm": 1.4557928986936284,
+          "candidate_rms_mm": 4.5673223644482235
+        },
+        {
+          "source_frame": 91,
+          "previous_rms_mm": 2.0679427461748934,
+          "candidate_rms_mm": 6.846623724797207
+        },
+        {
+          "source_frame": 92,
+          "previous_rms_mm": 2.8036697357814444,
+          "candidate_rms_mm": 8.121870388783348
+        },
+        {
+          "source_frame": 93,
+          "previous_rms_mm": 2.298818581247601,
+          "candidate_rms_mm": 6.647378662974431
+        },
+        {
+          "source_frame": 94,
+          "previous_rms_mm": 1.9313229851860056,
+          "candidate_rms_mm": 5.65368483736263
+        },
+        {
+          "source_frame": 95,
+          "previous_rms_mm": 2.091570331741176,
+          "candidate_rms_mm": 6.329680594183702
+        },
+        {
+          "source_frame": 96,
+          "previous_rms_mm": 2.208929069423168,
+          "candidate_rms_mm": 6.151840717190686
+        },
+        {
+          "source_frame": 97,
+          "previous_rms_mm": 2.2164069850738986,
+          "candidate_rms_mm": 6.424762662322733
+        },
+        {
+          "source_frame": 98,
+          "previous_rms_mm": 6.08074588362866,
+          "candidate_rms_mm": 19.68706141462716
+        },
+        {
+          "source_frame": 99,
+          "previous_rms_mm": 34.78240643518056,
+          "candidate_rms_mm": 61.70055551848843
+        },
+        {
+          "source_frame": 100,
+          "previous_rms_mm": 12.278540858029567,
+          "candidate_rms_mm": 31.897794200938392
+        },
+        {
+          "source_frame": 101,
+          "previous_rms_mm": 7.643783484058101,
+          "candidate_rms_mm": 21.6952500372411
+        },
+        {
+          "source_frame": 102,
+          "previous_rms_mm": 17.776329494822882,
+          "candidate_rms_mm": 62.599534084589905
+        },
+        {
+          "source_frame": 103,
+          "previous_rms_mm": 14.727128208567823,
+          "candidate_rms_mm": 33.9601587702294
+        },
+        {
+          "source_frame": 104,
+          "previous_rms_mm": 12.764104826890641,
+          "candidate_rms_mm": 38.97551601915251
+        },
+        {
+          "source_frame": 105,
+          "previous_rms_mm": 12.324533502824996,
+          "candidate_rms_mm": 35.8827028248202
+        },
+        {
+          "source_frame": 106,
+          "previous_rms_mm": 7.080293648907155,
+          "candidate_rms_mm": 19.955390939385016
+        },
+        {
+          "source_frame": 107,
+          "previous_rms_mm": 12.76455161730092,
+          "candidate_rms_mm": 16.541463229261268
+        },
+        {
+          "source_frame": 108,
+          "previous_rms_mm": 3.667584001885465,
+          "candidate_rms_mm": 6.48307805978617
+        },
+        {
+          "source_frame": 109,
+          "previous_rms_mm": 5.366615622481648,
+          "candidate_rms_mm": 7.384383068876798
+        },
+        {
+          "source_frame": 110,
+          "previous_rms_mm": 5.4998151001744775,
+          "candidate_rms_mm": 7.370891811073473
+        },
+        {
+          "source_frame": 111,
+          "previous_rms_mm": 4.922590204635369,
+          "candidate_rms_mm": 7.00885516653517
+        },
+        {
+          "source_frame": 112,
+          "previous_rms_mm": 5.671357275232286,
+          "candidate_rms_mm": 7.538083194826521
+        },
+        {
+          "source_frame": 113,
+          "previous_rms_mm": 6.4232633091810145,
+          "candidate_rms_mm": 8.054720786583067
+        },
+        {
+          "source_frame": 114,
+          "previous_rms_mm": 4.983981559712206,
+          "candidate_rms_mm": 6.994272266477299
+        },
+        {
+          "source_frame": 115,
+          "previous_rms_mm": 6.2842178344020825,
+          "candidate_rms_mm": 8.289334563197372
+        },
+        {
+          "source_frame": 116,
+          "previous_rms_mm": 1.595240400830027,
+          "candidate_rms_mm": 5.438064836206056
+        },
+        {
+          "source_frame": 117,
+          "previous_rms_mm": 1.5882027121441724,
+          "candidate_rms_mm": 5.4305302989255955
+        },
+        {
+          "source_frame": 118,
+          "previous_rms_mm": 1.589695163731392,
+          "candidate_rms_mm": 5.431997870922918
+        },
+        {
+          "source_frame": 119,
+          "previous_rms_mm": 1.5919187468990206,
+          "candidate_rms_mm": 5.434319468023332
+        },
+        {
+          "source_frame": 120,
+          "previous_rms_mm": 2.3875837546872782,
+          "candidate_rms_mm": 5.650420842211809
+        },
+        {
+          "source_frame": 121,
+          "previous_rms_mm": 1.731533644008992,
+          "candidate_rms_mm": 5.453289384373565
+        },
+        {
+          "source_frame": 121.75,
+          "previous_rms_mm": 1.5943270803820961,
+          "candidate_rms_mm": 5.435596307796932
+        }
+      ]
+    },
+    {
+      "previous_object": "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Left",
+      "candidate_object": "IB_Cut_Response_R15_Banner_Left",
+      "previous_peak_rms_mm": 31.171693474913774,
+      "candidate_peak_rms_mm": 54.24492734339217,
+      "previous_end_rms_mm": 0.7454964065424995,
+      "candidate_end_rms_mm": 2.0727324969087637,
+      "phase_pairs": [
+        {
+          "source_frame": 85,
+          "previous_rms_mm": 0.0,
+          "candidate_rms_mm": 0.0
+        },
+        {
+          "source_frame": 86,
+          "previous_rms_mm": 4.940338857421105,
+          "candidate_rms_mm": 16.631909335871814
+        },
+        {
+          "source_frame": 87,
+          "previous_rms_mm": 0.9083205687053638,
+          "candidate_rms_mm": 8.992486875502513
+        },
+        {
+          "source_frame": 88,
+          "previous_rms_mm": 0.5795414120942345,
+          "candidate_rms_mm": 2.9562044942888406
+        },
+        {
+          "source_frame": 89,
+          "previous_rms_mm": 0.5823497205364147,
+          "candidate_rms_mm": 1.6583490327248362
+        },
+        {
+          "source_frame": 90,
+          "previous_rms_mm": 1.1050185377057549,
+          "candidate_rms_mm": 4.042305114391606
+        },
+        {
+          "source_frame": 91,
+          "previous_rms_mm": 2.217112588566343,
+          "candidate_rms_mm": 7.9586298283554395
+        },
+        {
+          "source_frame": 92,
+          "previous_rms_mm": 3.13133890808029,
+          "candidate_rms_mm": 9.669530543819757
+        },
+        {
+          "source_frame": 93,
+          "previous_rms_mm": 2.649283327633873,
+          "candidate_rms_mm": 8.178905046949154
+        },
+        {
+          "source_frame": 94,
+          "previous_rms_mm": 1.876264778163092,
+          "candidate_rms_mm": 6.022135064072839
+        },
+        {
+          "source_frame": 95,
+          "previous_rms_mm": 0.9906855424524869,
+          "candidate_rms_mm": 3.011058276007241
+        },
+        {
+          "source_frame": 96,
+          "previous_rms_mm": 0.6071879773990438,
+          "candidate_rms_mm": 1.918762638725024
+        },
+        {
+          "source_frame": 97,
+          "previous_rms_mm": 0.5860480445489669,
+          "candidate_rms_mm": 1.6709949967845827
+        },
+        {
+          "source_frame": 98,
+          "previous_rms_mm": 3.4990871635479763,
+          "candidate_rms_mm": 12.185017958574544
+        },
+        {
+          "source_frame": 99,
+          "previous_rms_mm": 31.171693474913774,
+          "candidate_rms_mm": 54.24492734339217
+        },
+        {
+          "source_frame": 100,
+          "previous_rms_mm": 12.11204340398748,
+          "candidate_rms_mm": 18.72818703042298
+        },
+        {
+          "source_frame": 101,
+          "previous_rms_mm": 5.639262120192482,
+          "candidate_rms_mm": 24.642152170609585
+        },
+        {
+          "source_frame": 102,
+          "previous_rms_mm": 8.188769377860272,
+          "candidate_rms_mm": 26.79043610504156
+        },
+        {
+          "source_frame": 103,
+          "previous_rms_mm": 4.9492903539795865,
+          "candidate_rms_mm": 12.651867648971363
+        },
+        {
+          "source_frame": 104,
+          "previous_rms_mm": 2.858999520734493,
+          "candidate_rms_mm": 7.5416305914232336
+        },
+        {
+          "source_frame": 105,
+          "previous_rms_mm": 3.449622165057554,
+          "candidate_rms_mm": 10.719202210371305
+        },
+        {
+          "source_frame": 106,
+          "previous_rms_mm": 4.211432382661298,
+          "candidate_rms_mm": 15.038191782268244
+        },
+        {
+          "source_frame": 107,
+          "previous_rms_mm": 4.542185238383192,
+          "candidate_rms_mm": 13.154716208220327
+        },
+        {
+          "source_frame": 108,
+          "previous_rms_mm": 3.234455977420586,
+          "candidate_rms_mm": 5.445320707415309
+        },
+        {
+          "source_frame": 109,
+          "previous_rms_mm": 3.8020050359879685,
+          "candidate_rms_mm": 5.581247833639682
+        },
+        {
+          "source_frame": 110,
+          "previous_rms_mm": 2.3730330434719993,
+          "candidate_rms_mm": 4.0534837564532165
+        },
+        {
+          "source_frame": 111,
+          "previous_rms_mm": 1.1621988866135597,
+          "candidate_rms_mm": 2.707519053113811
+        },
+        {
+          "source_frame": 112,
+          "previous_rms_mm": 1.4359733246637576,
+          "candidate_rms_mm": 2.5633980251977206
+        },
+        {
+          "source_frame": 113,
+          "previous_rms_mm": 1.707473106104035,
+          "candidate_rms_mm": 2.555828613626548
+        },
+        {
+          "source_frame": 114,
+          "previous_rms_mm": 1.387418440304342,
+          "candidate_rms_mm": 2.369264585939668
+        },
+        {
+          "source_frame": 115,
+          "previous_rms_mm": 3.220042574826075,
+          "candidate_rms_mm": 3.7980573961017057
+        },
+        {
+          "source_frame": 116,
+          "previous_rms_mm": 0.8388385918307818,
+          "candidate_rms_mm": 2.1080872203313152
+        },
+        {
+          "source_frame": 117,
+          "previous_rms_mm": 0.8220345073874319,
+          "candidate_rms_mm": 2.109112486772933
+        },
+        {
+          "source_frame": 118,
+          "previous_rms_mm": 0.8284834676918119,
+          "candidate_rms_mm": 2.1124197794648336
+        },
+        {
+          "source_frame": 119,
+          "previous_rms_mm": 0.8387068787737727,
+          "candidate_rms_mm": 2.123262413899403
+        },
+        {
+          "source_frame": 120,
+          "previous_rms_mm": 1.1712891816491093,
+          "candidate_rms_mm": 2.245915357737668
+        },
+        {
+          "source_frame": 121,
+          "previous_rms_mm": 0.8348210536167707,
+          "candidate_rms_mm": 2.100492956469859
+        },
+        {
+          "source_frame": 121.75,
+          "previous_rms_mm": 0.7454964065424995,
+          "candidate_rms_mm": 2.0727324969087637
+        }
+      ]
+    },
+    {
+      "previous_object": "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Right",
+      "candidate_object": "IB_Cut_Response_R15_Banner_Right",
+      "previous_peak_rms_mm": 32.52579094182327,
+      "candidate_peak_rms_mm": 60.38575212917351,
+      "previous_end_rms_mm": 1.352650437072768,
+      "candidate_end_rms_mm": 2.6363989675162234,
+      "phase_pairs": [
+        {
+          "source_frame": 85,
+          "previous_rms_mm": 0.0,
+          "candidate_rms_mm": 0.0
+        },
+        {
+          "source_frame": 86,
+          "previous_rms_mm": 11.5430832528155,
+          "candidate_rms_mm": 39.20686419436455
+        },
+        {
+          "source_frame": 87,
+          "previous_rms_mm": 2.43290396600936,
+          "candidate_rms_mm": 21.366961075347337
+        },
+        {
+          "source_frame": 88,
+          "previous_rms_mm": 1.8519653053680865,
+          "candidate_rms_mm": 3.462340625103493
+        },
+        {
+          "source_frame": 89,
+          "previous_rms_mm": 1.897220285217555,
+          "candidate_rms_mm": 6.946826587750743
+        },
+        {
+          "source_frame": 90,
+          "previous_rms_mm": 2.2481017113280166,
+          "candidate_rms_mm": 6.5786740797197085
+        },
+        {
+          "source_frame": 91,
+          "previous_rms_mm": 2.6636294262925944,
+          "candidate_rms_mm": 7.470415199586416
+        },
+        {
+          "source_frame": 92,
+          "previous_rms_mm": 3.0007620421014694,
+          "candidate_rms_mm": 8.758086288514727
+        },
+        {
+          "source_frame": 93,
+          "previous_rms_mm": 3.1412526921647,
+          "candidate_rms_mm": 9.69143995407506
+        },
+        {
+          "source_frame": 94,
+          "previous_rms_mm": 3.327859044697898,
+          "candidate_rms_mm": 9.74514344835886
+        },
+        {
+          "source_frame": 95,
+          "previous_rms_mm": 3.656472966522733,
+          "candidate_rms_mm": 11.056124921526031
+        },
+        {
+          "source_frame": 96,
+          "previous_rms_mm": 3.5632584110448438,
+          "candidate_rms_mm": 10.88941391956444
+        },
+        {
+          "source_frame": 97,
+          "previous_rms_mm": 3.330696904793798,
+          "candidate_rms_mm": 10.269035820754853
+        },
+        {
+          "source_frame": 98,
+          "previous_rms_mm": 6.522051139153483,
+          "candidate_rms_mm": 22.415484948395424
+        },
+        {
+          "source_frame": 99,
+          "previous_rms_mm": 32.52579094182327,
+          "candidate_rms_mm": 60.38575212917351
+        },
+        {
+          "source_frame": 100,
+          "previous_rms_mm": 10.923981747509723,
+          "candidate_rms_mm": 27.41220970563787
+        },
+        {
+          "source_frame": 101,
+          "previous_rms_mm": 9.878565993192316,
+          "candidate_rms_mm": 20.699374940062842
+        },
+        {
+          "source_frame": 102,
+          "previous_rms_mm": 19.782507339050486,
+          "candidate_rms_mm": 56.301092231559196
+        },
+        {
+          "source_frame": 103,
+          "previous_rms_mm": 18.96764808951573,
+          "candidate_rms_mm": 50.00184809061269
+        },
+        {
+          "source_frame": 104,
+          "previous_rms_mm": 18.673551227742177,
+          "candidate_rms_mm": 52.06358664756555
+        },
+        {
+          "source_frame": 105,
+          "previous_rms_mm": 18.54826331712182,
+          "candidate_rms_mm": 53.849366731120064
+        },
+        {
+          "source_frame": 106,
+          "previous_rms_mm": 10.980661730501705,
+          "candidate_rms_mm": 29.371099794752578
+        },
+        {
+          "source_frame": 107,
+          "previous_rms_mm": 22.723863525241033,
+          "candidate_rms_mm": 33.81921239077897
+        },
+        {
+          "source_frame": 108,
+          "previous_rms_mm": 4.954654189473567,
+          "candidate_rms_mm": 6.189896095363229
+        },
+        {
+          "source_frame": 109,
+          "previous_rms_mm": 7.5335455849560375,
+          "candidate_rms_mm": 8.054863351385507
+        },
+        {
+          "source_frame": 110,
+          "previous_rms_mm": 7.527695900246118,
+          "candidate_rms_mm": 7.633560522236053
+        },
+        {
+          "source_frame": 111,
+          "previous_rms_mm": 7.218211617681191,
+          "candidate_rms_mm": 7.547052051687194
+        },
+        {
+          "source_frame": 112,
+          "previous_rms_mm": 8.20124505113444,
+          "candidate_rms_mm": 8.439081233874665
+        },
+        {
+          "source_frame": 113,
+          "previous_rms_mm": 8.971856616169283,
+          "candidate_rms_mm": 9.172851723178182
+        },
+        {
+          "source_frame": 114,
+          "previous_rms_mm": 7.065768994915937,
+          "candidate_rms_mm": 7.323801604198747
+        },
+        {
+          "source_frame": 115,
+          "previous_rms_mm": 6.514680233960014,
+          "candidate_rms_mm": 7.105762106360157
+        },
+        {
+          "source_frame": 116,
+          "previous_rms_mm": 1.3443633099977579,
+          "candidate_rms_mm": 2.6421783718516023
+        },
+        {
+          "source_frame": 117,
+          "previous_rms_mm": 1.3907700454771594,
+          "candidate_rms_mm": 2.641549130555743
+        },
+        {
+          "source_frame": 118,
+          "previous_rms_mm": 1.3433698470838749,
+          "candidate_rms_mm": 2.6401997541801077
+        },
+        {
+          "source_frame": 119,
+          "previous_rms_mm": 1.3288362239686446,
+          "candidate_rms_mm": 2.638783565834297
+        },
+        {
+          "source_frame": 120,
+          "previous_rms_mm": 2.6429184063963063,
+          "candidate_rms_mm": 3.4506741862983192
+        },
+        {
+          "source_frame": 121,
+          "previous_rms_mm": 1.6190078231882035,
+          "candidate_rms_mm": 2.7699542077873818
+        },
+        {
+          "source_frame": 121.75,
+          "previous_rms_mm": 1.352650437072768,
+          "candidate_rms_mm": 2.6363989675162234
+        }
+      ]
+    }
+  ],
+  "limits": "38 anchor-relative displacement samples include changing body contacts; larger displacement does not itself prove better or more natural motion. Review the matching renders and actual boundary."
+}

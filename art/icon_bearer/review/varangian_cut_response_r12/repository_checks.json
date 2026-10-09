@@ -1,0 +1,27 @@
+{
+  "scope": "art/icon_bearer/review/varangian_cut_response_r12 and owned ledger rows only",
+  "owned_case_personal_path_search": {
+    "passed": true,
+    "tool": "rg",
+    "extensions": [".py", ".ps1", ".md", ".json"],
+    "matches": 0
+  },
+  "repository_tracked_text_check": {
+    "passed": false,
+    "tool": "tools/check_personal_paths.ps1",
+    "reported_lines": 15979,
+    "limits": "Existing repository-wide findings are outside this cloth correction; no global privacy pass or cleanup is claimed. Recheck owned source files before publication."
+  },
+  "ledger_before_publication": {
+    "passed": true,
+    "tool": "tools/project_work_items.py",
+    "parents": 27,
+    "children": 169,
+    "limits": "Shared checkout may change concurrently; validate again after scoped publication."
+  },
+  "sequential_check_runner_syntax": {
+    "passed": true,
+    "tool": "System.Management.Automation.Language.Parser",
+    "limits": "Syntax only; actual source checks are separate receipts."
+  }
+}
