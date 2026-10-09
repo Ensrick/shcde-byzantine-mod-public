@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 O=Path(__file__).resolve().parent;R=O.parents[2]
 sys.path.insert(0,str(R/'art/hoplite/sprites'))
-from finish_sprites import shadow_coverage
+from export_support import shadow_coverage
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 ap=argparse.ArgumentParser();ap.add_argument('block');ap.add_argument('--smoke',action='store_true');args=ap.parse_args()
 src=O/'_work'/('smoke' if args.smoke else 'raw')/args.block;out=O/'_work'/('smoke_finished' if args.smoke else 'finished')/args.block;out.mkdir(parents=True,exist_ok=True)
@@ -31,6 +31,7 @@ for row in receipt['frames']:
     assert teams>0,('Team selection empty',row['key'])
     composite=Image.alpha_composite(body['lower'],body['upper']);composite.save(out/(row['key']+'_composite.png'))
     records.append(dict(row,images=images,shadow_only_pixels=int(((np.asarray(coverage)>0)&(np.asarray(Image.open(src/row['images']['lower']['path']).getchannel('A'))==0)).sum())))
+    if len(records)%32==0:print('FINISH PROGRESS',args.block,len(records),'/',len(receipt['frames']),flush=True)
 finished=dict(receipt,raw_receipt_sha256=sha(src/'frames.json'),finish_sha256=sha(Path(__file__)),frames=records,finish='Geometric 3x projected silhouette, alpha149; original opaque beauty RGB exact; masks derived from 3D emission IDs; no outline/AI painting')
 (out/'frames.json').write_text(json.dumps(finished,indent=2)+'\n')
 if args.smoke:
