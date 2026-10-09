@@ -1,0 +1,522 @@
+[
+  {
+    "kit": "rest_sword",
+    "objects": [
+      {
+        "name": "Byzantine_Left_Forearm_Shield",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Shared_Humanoid_CC0_Rig"
+      },
+      {
+        "name": "Shield_Leather_Forearm_Band",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Byzantine_Left_Forearm_Shield"
+      },
+      {
+        "name": "Shield_Band_lower_Rivet",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Byzantine_Left_Forearm_Shield"
+      },
+      {
+        "name": "Shield_Band_upper_Rivet",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Byzantine_Left_Forearm_Shield"
+      },
+      {
+        "name": "Vanguard_Kite_Shield",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "Shared_Humanoid_CC0_Rig"
+      },
+      {
+        "name": "Vanguard_Javelin_Throw",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Shared_Humanoid_Height"
+      },
+      {
+        "name": "Vanguard_Javelin_Left_A",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Shared_Humanoid_CC0_Rig"
+      },
+      {
+        "name": "Vanguard_Javelin_Left_B",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "Shared_Humanoid_CC0_Rig"
+      },
+      {
+        "name": "Vanguard_Javelin_Left_C",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "Shared_Humanoid_CC0_Rig"
+      },
+      {
+        "name": "Vanguard_Death_Shield",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Shared_Humanoid_Height"
+      },
+      {
+        "name": "Vanguard_Death_Javelin",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Shared_Humanoid_Height"
+      },
+      {
+        "name": "Vanguard_Kite_Shield_Melee",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Shared_Humanoid_CC0_Rig"
+      },
+      {
+        "name": "Sheathed_Upper_suspension_ring",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Upper_leather_hanger",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Upper_brass_suspension_band",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Short_straight_quillons",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Right_quillon_finial",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Right_finial_collar",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Pommel_rivet_2_1",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Pommel_rivet_2_-1",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Pommel_rivet_1_1",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Pommel_rivet_1_-1",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Lower_suspension_ring",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Lower_brass_suspension_band",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Left_quillon_finial",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Left_finial_collar",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Leather_over_wood_core",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Continuous_rounded_grip_and_pommel",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Brass_chape",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Blade_base_cuff",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Drawn_Straight_double_edged_blade",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Short_straight_quillons",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Right_quillon_finial",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Right_finial_collar",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Pommel_rivet_2_1",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Pommel_rivet_2_-1",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Pommel_rivet_1_1",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Pommel_rivet_1_-1",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Left_quillon_finial",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Left_finial_collar",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Continuous_rounded_grip_and_pommel",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Blade_base_cuff",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      }
+    ]
+  },
+  {
+    "kit": "rest_javelin",
+    "objects": [
+      {
+        "name": "Byzantine_Left_Forearm_Shield",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Vanguard_R73_Original_Motion_Review_Rig"
+      },
+      {
+        "name": "Shield_Leather_Forearm_Band",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Byzantine_Left_Forearm_Shield"
+      },
+      {
+        "name": "Shield_Band_lower_Rivet",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Byzantine_Left_Forearm_Shield"
+      },
+      {
+        "name": "Shield_Band_upper_Rivet",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Byzantine_Left_Forearm_Shield"
+      },
+      {
+        "name": "Vanguard_Kite_Shield",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "Vanguard_R73_Original_Motion_Review_Rig"
+      },
+      {
+        "name": "Vanguard_Javelin_Throw",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "Vanguard_R73_Original_Motion_Review_Rig"
+      },
+      {
+        "name": "Vanguard_Javelin_Left_A",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Vanguard_R73_Original_Motion_Review_Rig"
+      },
+      {
+        "name": "Vanguard_Javelin_Left_B",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "Vanguard_R73_Original_Motion_Review_Rig"
+      },
+      {
+        "name": "Vanguard_Javelin_Left_C",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "Vanguard_R73_Original_Motion_Review_Rig"
+      },
+      {
+        "name": "Vanguard_Death_Shield",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Shared_Humanoid_Height"
+      },
+      {
+        "name": "Vanguard_Death_Javelin",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Shared_Humanoid_Height"
+      },
+      {
+        "name": "Vanguard_Kite_Shield_Melee",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "Vanguard_R73_Original_Motion_Review_Rig"
+      },
+      {
+        "name": "R84_Right_Palm_Javelin_Socket",
+        "type": "EMPTY",
+        "hidden": false,
+        "parent": "Vanguard_R73_Original_Motion_Review_Rig"
+      },
+      {
+        "name": "Sheathed_Upper_suspension_ring",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Upper_leather_hanger",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Upper_brass_suspension_band",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Short_straight_quillons",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Right_quillon_finial",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Right_finial_collar",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Pommel_rivet_2_1",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Pommel_rivet_2_-1",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Pommel_rivet_1_1",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Pommel_rivet_1_-1",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Lower_suspension_ring",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Lower_brass_suspension_band",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Left_quillon_finial",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Left_finial_collar",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Leather_over_wood_core",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Continuous_rounded_grip_and_pommel",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Brass_chape",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Sheathed_Blade_base_cuff",
+        "type": "MESH",
+        "hidden": false,
+        "parent": "SPATHION_SHEATHED__mouth_grip_origin"
+      },
+      {
+        "name": "Drawn_Straight_double_edged_blade",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Short_straight_quillons",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Right_quillon_finial",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Right_finial_collar",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Pommel_rivet_2_1",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Pommel_rivet_2_-1",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Pommel_rivet_1_1",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Pommel_rivet_1_-1",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Left_quillon_finial",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Left_finial_collar",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Continuous_rounded_grip_and_pommel",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      },
+      {
+        "name": "Drawn_Blade_base_cuff",
+        "type": "MESH",
+        "hidden": true,
+        "parent": "SPATHION_DRAWN__grip_origin"
+      }
+    ]
+  }
+]
