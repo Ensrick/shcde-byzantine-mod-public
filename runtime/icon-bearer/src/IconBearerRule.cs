@@ -7,13 +7,13 @@ namespace ByzantineIconBearer
     {
         internal const int Carrier = 79, Gm = 209, NativeCarrierSpeed = 1;
         internal const int CutFrames = 64, ThrustFrames = 64;
-        // 1.35x playback, rounded to the native 40-Hz simulation clock.
-        // Cut has 15 nonzero native sequence entries; thrust has 14.
-        internal const int CutPlaybackUpdates = 144, ThrustPlaybackUpdates = 73;
-        // Loaded banks include a settled-pose cloth tail. Continuous combat uses all
-        // windup/contact/recovery phases, then chains immediately instead of waiting in that tail.
-        internal const int CutPhases = 48, ThrustPhases = 56;
-        internal const int CutUpdates = 108, ThrustUpdates = 64;
+        // R19 cut: complete 1.531250-second action at80% original speed.
+        // Quantize to61 native40-Hz beats (1.525s); all64 bank phases are active.
+        // Original thrust keeps its accepted1.35x clock and excludes only its cloth tail.
+        // Cut has15 nonzero native sequence entries; thrust has14.
+        internal const int CutPlaybackUpdates = 61, ThrustPlaybackUpdates = 73;
+        internal const int CutPhases = 64, ThrustPhases = 56;
+        internal const int CutUpdates = 61, ThrustUpdates = 64;
         internal static int DefaultSpeed(int liveCarrier, int liveCrossbow) =>
             Math.Max(0, Math.Min(6, liveCarrier + liveCrossbow - NativeCarrierSpeed));
         internal static bool Runs(int speed, int liveCrossbow) => speed < liveCrossbow;
@@ -28,9 +28,16 @@ namespace ByzantineIconBearer
             // across the whole sequence instead of speeding each attack differently.
             return (phase + 1) * updates / count - phase * updates / count - 1;
         }
-        internal static int CombatPhase(long elapsed, int state, int variant) =>
-            (int)Math.Min(state == 107 || variant == 0 ? CutPhases - 1 : ThrustPhases - 1,
-                Math.Max(0, elapsed) * 64 / (state == 107 || variant == 0 ? CutPlaybackUpdates : ThrustPlaybackUpdates));
+        internal static int CombatPhase(long elapsed, int state, int variant)
+        {
+            bool cut = state == 107 || variant == 0;
+            // Include the final recovery sample on the last live beat, then the
+            // native cycle immediately starts the next complete action at phase0.
+            if (cut) return (int)Math.Min(CutPhases - 1,
+                Math.Max(0, elapsed) * (CutPhases - 1) / (CutUpdates - 1));
+            return (int)Math.Min(ThrustPhases - 1,
+                Math.Max(0, elapsed) * 64 / ThrustPlaybackUpdates);
+        }
         internal static int TravelSlot(int nativeSlot, int speed, int crossbow, int facing)
         {
             int phase = nativeSlot >= 1472 && nativeSlot <= 1599 ? (nativeSlot - 1472) / 8 :

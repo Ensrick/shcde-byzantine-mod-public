@@ -136,7 +136,9 @@ internal static unsafe class Program {
     if(args.Length>1&&args[1]=="--chaining-regression") {
      bool nativeOrder=NativeOrderChecks.EnemyCursor(module,manager);
      bool orders=selection(manager,0)==0&&nativeOrder;
-     bool tail=IconBearerRule.CombatPhase(IconBearerRule.CutUpdates-1,106,0)<=47&&
+     // New cut bank has no standing tail:61 beats include its final phase63.
+     // Older full-tail cut clocks must still fail the historical0.1.3 regression.
+     bool tail=IconBearerRule.CutUpdates==61&&IconBearerRule.CombatPhase(60,106,0)==63&&
                IconBearerRule.CombatPhase(IconBearerRule.ThrustUpdates-1,106,1)<=55;
      Console.WriteLine(orders?"ATTACK_ORDER_PASS":"EXPECTED_HEALER_ONLY_ORDER_REJECTION");
      Console.WriteLine(tail?"CHAIN_TAIL_PASS":"EXPECTED_SETTLED_POSE_GAP");

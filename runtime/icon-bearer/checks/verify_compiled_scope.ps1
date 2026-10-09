@@ -21,7 +21,9 @@ function MethodText($method){
  return $text
 }
 try{
- $count=0
+ $count=0;$changed=0
+ $allowed=@('System.Int32 ByzantineIconBearer.IconBearerRule::Delay(System.Int32,System.Int32,System.UInt32)',
+ 'System.Int32 ByzantineIconBearer.IconBearerRule::CombatPhase(System.Int64,System.Int32,System.Int32)')
  foreach($name in @('ByzantineIconBearer.IconBearerController','ByzantineIconBearer.IconBearerRule','ByzantineIconBearer.SpriteScale','ByzantineUnits.NativeGuard')){
   $a=$old.MainModule.Types|Where-Object FullName -ceq $name;$b=$new.MainModule.Types|Where-Object FullName -ceq $name
   if(-not $a -or -not $b){throw "Missing protected type: $name"}
@@ -31,10 +33,14 @@ try{
    if(-not $pair.b -or $pair.a.Methods.Count -ne $pair.b.Methods.Count){throw 'Protected method set changed.'}
    foreach($m in $pair.a.Methods){
     $other=$pair.b.Methods|Where-Object FullName -ceq $m.FullName
-    if(-not $other -or (MethodText $m) -cne (MethodText $other)){throw "Protected compiled behavior changed: $($m.FullName)"}
-    $count++
+    if(-not $other){throw "Missing protected method: $($m.FullName)"}
+    if((MethodText $m) -cne (MethodText $other)){
+     if($m.FullName -cnotin $allowed){throw "Protected compiled behavior changed: $($m.FullName)"}
+     $changed++
+    }else{$count++}
    }
   }
  }
- Write-Output "COMPILED SCOPE PASS: $count protected methods unchanged, including native hook installation/FSM/orders, speed/attack timing, world scale and guards. Private Cheer adds no native hook."
+ if($changed -ne 2){throw 'Expected exactly the two approved timing-method changes from0.1.5.'}
+ Write-Output "COMPILED SCOPE PASS: $count protected methods unchanged; only Delay/CombatPhase change for approved R19 cut clock. Native hooks/FSM/orders, pace, world scale and guards preserved. Clock and unchanged thrust are separately regression-tested."
 }finally{$old.Dispose();$new.Dispose()}

@@ -15,6 +15,7 @@ if (-not $DryRun) { Assert-GameClosed }
 $owned=@('runtime/icon-bearer/src','runtime/icon-bearer/checks','runtime/icon-bearer/startup-checks','runtime/icon-bearer/IconBearerController.csproj',
  'runtime/icon-bearer/info.json','runtime/icon-bearer/install.ps1','runtime/icon-bearer/rollback.ps1',
  'runtime/preview/tools/unit_icon_bearer_attacks.py','runtime/preview/tools/unit_icon_bearer_final.py','runtime/preview/tools/unit_icon_bearer_victory.py',
+ 'runtime/preview/tools/icon_bearer_cut_timing.py','art/icon_bearer/cut_playback.json','art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json','art/icon_bearer/review/varangian_cut_install_r20/FINAL.json',
  'art/icon_bearer/review/victory_r8/CURRENT.json','tools/dependencies/check_script_extender.ps1','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1')
 $dirty=Invoke-Native git (@('-C',$repo,'status','--porcelain','--')+$owned)
 if ($dirty.ExitCode -ne 0 -or $dirty.Output.Trim()) { throw "Commit install inputs first: $($dirty.Output)" }
@@ -25,6 +26,7 @@ $source=Join-Path $run 'src';New-Item -ItemType Directory -Path $source | Out-Nu
 $export=Invoke-Native git @('-C',$repo,'archive','--format=tar','-o',(Join-Path $run 'source.tar'),$commit,'--',
  'runtime/icon-bearer','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1','runtime/preview/tools/unit_icon_bearer_attacks.py',
  'runtime/preview/tools/unit_icon_bearer_final.py','runtime/preview/tools/unit_icon_bearer_victory.py',
+ 'runtime/preview/tools/icon_bearer_cut_timing.py','art/icon_bearer/cut_playback.json','art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json','art/icon_bearer/review/varangian_cut_install_r20/FINAL.json',
  'art/icon_bearer/review/victory_r8/CURRENT.json','tools/dependencies/check_script_extender.ps1')
 if ($export.ExitCode -ne 0) { throw $export.Output }
 $unpack=Invoke-Native tar.exe @('-xf',(Join-Path $run 'source.tar'),'-C',$source)
@@ -47,6 +49,7 @@ $atlas=Join-Path $repo 'runtime\preview\out\identity_units\IconBearerAttacks\bod
 $victoryAtlas=Join-Path $repo 'runtime/preview/out/identity_units/IconBearerVictory/body_bedouin_healer'
 & (Join-Path $project 'checks/reproduce_victory.ps1') -GamePath $paths.Game -AtlasPath $atlas -VictoryPath $victoryAtlas -RepoPath $repo
 & (Join-Path $project 'checks\reproduce_serialization_failure.ps1') -GamePath $paths.Game -AtlasPath $atlas -RepoPath $repo
+& (Join-Path $project 'checks/reproduce_cut_clock.ps1') -AtlasPath $atlas -RepoPath $repo
 & (Join-Path $project 'checks\reproduce_chaining.ps1') -GamePath $paths.Game -RepoPath $repo
 & (Join-Path $project 'checks\reproduce_presentation.ps1') -AtlasPath $atlas -RepoPath $repo
 # The regression exports its failed baseline from Git; the archive has no .git.
@@ -107,6 +110,16 @@ $liveModule=Join-Path $repo 'runtime\preview\tools\unit_icon_bearer_attacks.py'
 if ([IO.File]::ReadAllText($exportModule).Replace("`r`n","`n") -cne [IO.File]::ReadAllText($liveModule).Replace("`r`n","`n")) {
  throw 'Attack export module differs from the selected committed source.'
 }
+$cutProfile=Get-Content -LiteralPath (Join-Path $source 'art/icon_bearer/cut_playback.json') -Raw | ConvertFrom-Json
+$cutFinal=Get-Content -LiteralPath (Join-Path $source 'art/icon_bearer/review/varangian_cut_install_r20/FINAL.json') -Raw | ConvertFrom-Json
+if($cutProfile.freeze_state -cne 'FINAL' -or $cutProfile.rate -ne 0.8 -or $cutProfile.export_phases -ne 64 -or
+ $cutProfile.scene_sha256 -cne 'e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218' -or
+ $cutProfile.cloak_return_guard.state -cne 'AUTHOR_RESOLVED' -or
+ $cutProfile.installation_authorization.author_words -cne 'Install, the the cloak rest issue is fixed' -or
+ $cutFinal.native_cycle_updates -ne 61){throw 'Exact R19 author approval/FINAL clock/cloth resolution missing.'}
+foreach($input in $cutFinal.inputs.PSObject.Properties){
+ if((Get-Sha (Join-Path $repo $input.Name)) -ine $input.Value){throw "Frozen render input changed: $($input.Name)"}
+}
 $moduleHash=Get-Sha $liveModule
 $sceneHashes=[ordered]@{}
 foreach ($block in @('thrust','cut')) {
@@ -119,6 +132,7 @@ foreach ($block in @('thrust','cut')) {
    throw "Uncommitted or changed approved attack input: $block"
   }
  }
+ if($block -eq 'cut' -and $first.sha256 -ine $cutProfile.scene_sha256){throw 'Cut raw bank does not use the selected R17 source.'}
  $sceneHashes[$block]=$raw.frames[0].source.sha256
 }
 $provenance=Join-Path (Split-Path $atlas -Parent) 'sources.json'
@@ -148,7 +162,7 @@ Assert-GameClosed
 $previousRecord=Read-Record
 if($previousRecord){foreach($file in $previousRecord.files){if((Get-Sha (Join-Path $paths.Target $file.name)) -ine $file.sha256){throw 'Installed companion baseline differs from receipt.'}}}
 $lockTool=Join-Path $repo 'tools/game_install/install_lock.py'
-$lockResult=Invoke-Native py @('-3.13','-B',$lockTool,'acquire','--game',$paths.Game,'--session','Sol Icon Bearer installer','--purpose','Approved private cheer/controller transaction')
+$lockResult=Invoke-Native py @('-3.13','-B',$lockTool,'acquire','--game',$paths.Game,'--session','Sol Icon Bearer installer','--purpose','Approved R19 cut atlas/controller transaction')
 if($lockResult.ExitCode -ne 0){throw $lockResult.Output}
 $installToken=$lockResult.Output.Trim()
 try {
@@ -182,10 +196,11 @@ try {
  if ((Compare-Fingerprint $before (Get-OthersFingerprint $paths)).Count -or (Get-Sha $owner) -cne $ownerSha) { throw 'Other installed files changed during install.' }
  & (Join-Path $project 'checks/check_installed_abi.ps1') -GamePath $paths.Game -RepoPath $repo -OutputPath (Join-Path $run 'abi-after-write.json')
  $abiAfter=Get-Content -LiteralPath (Join-Path $run 'abi-after-write.json') -Raw | ConvertFrom-Json
- $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.5';state='INSTALLED';
+ $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.6';state='INSTALLED';
   sourceCommit=$commit;installed=(Get-Date -Format o);target='BepInEx/plugins/ByzantineIconBearerController';
   backup=$backup.Substring($repo.Length+1).Replace('\','/');hadPrevious=$hadPrevious;
   ownerDllSha256=$ownerSha;approvedSceneSha256=$sceneHashes;
+  cut=[ordered]@{sceneSha256=$cutProfile.scene_sha256;rate=0.8;intendedSeconds=1.53125;nativeSeconds=1.525;updates=61;phases=64;facings=8;authorWords=$cutProfile.installation_authorization.author_words;clockRegression='committed0.1.5 Rule RED; candidate real Paint full clock GREEN, controlled Unity/native snapshots';historicalClothDiagnostics='retained; visible rest resolved by author'};
   victory=[ordered]@{sceneSha256=$approval.candidate_sha256;action=$approval.action;authorWords=$approval.author_words;frames=136;facings=8;fps=30;nativeHealingStateWritten=$false;
    regression='0.1.4 real Paint RED; production candidate full loader/paint GREEN in desktop and installed game Mono. Unity hosting/native controller are doubles in managed tests.'};
   dependencyStack=$freshDependencies;
@@ -199,17 +214,17 @@ try {
   installedMonoChecks='passed; complete production managed startup and art loader run in isolated process using game embedded Mono and installed managed profile; Unity hosting and native hook are controlled doubles';
   baselineRegression='failed commit actual adapter RED (exit17); same fixture candidate GREEN; forced clean builds';
   serializationRegression='failed 0.1.1 actual loader RED (exact FileNotFoundException/exit17) in installed Mono; candidate same atlas GREEN';
-  presentationRegression='previous 0.1.2 production Paint/full-size sprite and 195/98 attack clocks RED; candidate 95% geometry and 108/64 active-cycle clocks GREEN (accepted playback rate retained)';
-  presentation=[ordered]@{worldScale=0.95;attackPlaybackRate=1.35;cutUpdates=108;thrustUpdates=64;cutPlayablePhases=48;thrustPlayablePhases=56;meleeAudio='OPEN I-09; no audio implementation changed'};
+  presentationRegression='previous 0.1.2 production Paint/full-size sprite and 195/98 attack clocks RED; candidate95% geometry and61/64 active-cycle clocks GREEN (approved R19 cut, original thrust retained)';
+  presentation=[ordered]@{worldScale=0.95;cutPlaybackRate=0.8;thrustPlaybackRate=1.35;cutUpdates=61;thrustUpdates=64;cutPlayablePhases=64;thrustPlayablePhases=56;meleeAudio='OPEN I-09; no audio implementation changed'};
   auditChecks='passed; 10 session/file/config regressions; loaded versus activated, walk versus run, overwrite and stale-version evidence';
   review='runtime/icon-bearer/CHAINING_REVIEW_2026-10-07.md; formal self-audit; prior attack speed accepted, current size/chaining/orders require author review';
   diagnostics='IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true';
   atlasChecks='1024 frames; all facings, hashes, page bounds, pivots and mask strength verified';
   others=[ordered]@{count=$before.Count;unchanged=$true};liveAcceptance='pending'}
  Write-Json $RecordPath $record
- $journal=Invoke-Native py @('-3.13','-B',$lockTool,'record','--game',$paths.Game,'--session','Sol Icon Bearer installer','--summary','Installed committed private cheer/controller 0.1.5; owned hashes and protected files verified; author live verdict pending.','--receipt','runtime/icon-bearer/installed.json','--abicheck',('PASS: '+$abiAfter.Summary.Targets+' assemblies; '+$abiAfter.Summary.Warnings+' warnings.'))
+ $journal=Invoke-Native py @('-3.13','-B',$lockTool,'record','--game',$paths.Game,'--session','Sol Icon Bearer installer','--summary','Installed approved R19 cut/controller0.1.6 at80% timing/61 beats; all8facings and protected files verified; author live verdict pending.','--receipt','runtime/icon-bearer/installed.json','--abicheck',('PASS: '+$abiAfter.Summary.Targets+' assemblies; '+$abiAfter.Summary.Warnings+' warnings.'))
  if($journal.ExitCode -ne 0){throw $journal.Output}
- Write-Host "INSTALLED 0.1.5 from $commit. Approved R11 Cheer: 136 phases, eight facings, 30fps and complete native-cloth recovery. Other units, attacks, pace and size preserved. Live review pending. Rollback: runtime/icon-bearer/rollback.ps1."
+ Write-Host "INSTALLED0.1.6 from $commit. Approved R19 cut:64 phases/eightfacings,80% timing/61 native beats with final recovery and immediate chaining. Thrust/Cheer/pace/size/other units preserved. Live review pending. Rollback: runtime/icon-bearer/rollback.ps1."
 } catch {
  if(Get-Process -Name $script:GameProcess -ErrorAction SilentlyContinue){throw 'Game started during installation; further writes stopped. Retained rollback backup needs recovery after the game closes.'}
  if (Test-Path -LiteralPath $paths.Target) { Move-Item -LiteralPath $paths.Target -Destination (Join-Path $backup 'failed') }

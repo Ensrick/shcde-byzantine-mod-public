@@ -34,4 +34,4 @@ foreach($name in @('IconBearerController.cs','IconBearerRule.cs')) {Copy-Item -L
 $green=Run-Case
 [IO.File]::WriteAllText((Join-Path $run 'candidate-green.log'),$green.Output,$Utf8NoBom)
 if($green.ExitCode -ne 0 -or $green.Output -notmatch 'ATTACK_ORDER_PASS' -or $green.Output -notmatch 'CHAIN_TAIL_PASS' -or $green.Output -notmatch 'NATIVE_ORDER queued=1 command=4 target=2 global=102') {throw $green.Output}
-Write-Output 'GREEN: actual native cursor, right-click order construction and exact selection gate pass; settled tails excluded at accepted playback speed.'
+Write-Output 'GREEN: actual native cursor, right-click order construction and exact selection gate pass; R19 full cut recovery chains after61 beats; original thrust tail excluded.'

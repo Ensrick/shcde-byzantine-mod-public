@@ -1,5 +1,20 @@
 # Byzantine Icon Bearer controller
 
+## 0.1.6 (2026-10-08)
+
+- Deliver the author's approved R17 Varangian sword cut with R19 playback at80% speed.
+  Author: "Install, the the cloak rest issue is fixed". Original source/native cloth
+  unchanged; historical cloak measurements retained beside the author's visual verdict.
+- Replace the private cut bank, all64 phases/eightfacings, and its native clock
+  together:61 beats at40Hz (1.525s versus1.531250s approved). Include final recovery
+  and immediately chain into the next attack without an added standing interval.
+- Preserve original thrust timing,136-phase Cheer,95% scale, default pace, damage,
+  aura, voices and other units. Proper melee sounds remain OPEN I-09.
+- Gate on installed0.1.5 cut-clock RED/candidate production Paint GREEN, historical
+  startup/order/serialization/presentation/Cheer regressions, native repeated FSM
+  chaining, complete atlas/provenance, exact compiled-method scope and whole-install ABI.
+  Tests name controlled Unity/native boundaries; author live acceptance remains pending.
+
 ## 0.1.5 (2026-10-08)
 
 - Author approved the exact R11 cheer: “Fine good enough, get it installed.”

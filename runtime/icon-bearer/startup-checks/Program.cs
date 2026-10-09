@@ -50,18 +50,54 @@ internal static partial class Program {
   catch(InvalidDataException){rejected=true;}
   Check(rejected,message);Check(UnityEngine.Object.Assets.Count==0,message+" cleanup");
  }
+ // Actual production Paint/loader with controlled Unity/native boundaries.
+ private static int CutClockChecks() {
+  int updates=IconBearerRule.CutUpdates;
+  if(updates!=61||IconBearerRule.CombatPhase(60,106,0)!=63) {
+   Console.WriteLine("EXPECTED_LEGACY_CUT_CLOCK: updates="+updates+" phase60="+IconBearerRule.CombatPhase(60,106,0));return 17;
+  }
+  Check(Math.Abs(updates/40.0-1.53125)<=1.0/80,"Approved80% cut duration quantized within half a native beat");
+  Reset();Start();
+  var art=(AttackArt)typeof(Plugin).GetField("attacks",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
+  foreach(int state in new[]{106,107})for(int facing=0;facing<8;facing++) {
+   int global=1000+state*8+facing;
+   var renderer=Bind(id:global,global:global,facing:facing);
+   var motion=IconBearerController.Motions[global];motion.State=state;motion.Variant=0;motion.Started=0;
+   for(int tick=0;tick<61;tick++) {
+    motion.LastBeat=(uint)tick;Paint();int expected=tick*63/60;
+    art.Frame(expected,facing,false,out Sprite frame,out Material[] materials);
+    Check(SameScaled(renderer.sprite,frame)&&ReferenceEquals(renderer.sharedMaterial,materials[0]),"R19 full cut Paint phase/facing/state "+tick+"/"+facing+"/"+state);
+   }
+   motion.Started=motion.LastBeat=61;Paint();
+   art.Frame(0,facing,false,out Sprite first,out Material[] firstMaterials);
+   Check(SameScaled(renderer.sprite,first),"Next native cycle starts phase0 immediately after final recovery, no standing tail");
+  }
+  // Original thrust mapping/complete runtime presentation remains byte-compatible.
+  for(int facing=0;facing<8;facing++) {
+   int global=3000+facing;var renderer=Bind(id:global,global:global,facing:facing);
+   var motion=IconBearerController.Motions[global];motion.State=106;motion.Variant=1;motion.Started=0;
+   for(int tick=0;tick<64;tick++) {
+    motion.LastBeat=(uint)tick;Paint();int expected=Math.Min(55,tick*64/73);
+    art.Frame(expected,facing,true,out Sprite frame,out Material[] materials);
+    Check(SameScaled(renderer.sprite,frame)&&ReferenceEquals(renderer.sharedMaterial,materials[0]),"Original thrust Paint preserved "+tick+"/"+facing);
+   }
+  }
+  Check(IconBearerRule.CombatPhase(-1,106,0)==0&&IconBearerRule.CombatPhase(600,106,0)==63,"Cut phase clamps safely at both boundaries");
+  Console.WriteLine("CUT_CLOCK_PASS: "+assertions+" production Paint/clock checks,61 beats/full64-phase cut,8facings, original thrust, next-cycle reset. Unity/native snapshot controlled; real native FSM chaining tested separately.");return 0;
+ }
  public static int Main(string[] args) {
   if(args.Length<1||args.Length>2)throw new ArgumentException("Supply the verified private attack atlas directory, optional --presentation-regression.");
   string atlas=Path.Combine(AppContext.BaseDirectory,"attacks");Directory.CreateDirectory(atlas);
   foreach(string file in new[]{"manifest.json","frames.tsv","page0.png","page0_m.png"})
    File.Copy(Path.Combine(args[0],file),Path.Combine(atlas,file),true);
+  if(args.Length==2 && args[1]=="--cut-clock-regression") return CutClockChecks();
   if(args.Length==2 && args[1]=="--victory-regression")
    return VictoryChecks(Environment.GetEnvironmentVariable("ICON_BEARER_TEST_VICTORY_ATLAS"));
   if(args.Length==2) {
    if(args[1]!="--presentation-regression")throw new ArgumentException("Unknown fixture mode");
    Reset();Start();var renderer=Bind(facing:3);Paint();
    bool size=SameScaled(renderer.sprite,UnitSprites.artByVariant[0].Normal[3].Sprite);
-   bool timing=IconBearerRule.CutUpdates==108&&IconBearerRule.ThrustUpdates==64;
+   bool timing=IconBearerRule.CutUpdates==61&&IconBearerRule.ThrustUpdates==64;
    Console.WriteLine(size?"PRESENTATION_SIZE_PASS":"EXPECTED_PREVIOUS_SIZE: production Paint retains original full-size sprite.");
    Console.WriteLine(timing?"PRESENTATION_TIMING_PASS":"EXPECTED_PREVIOUS_TIMING: production attack clocks remain 195/98 updates.");
    return size&&timing?0:17;
@@ -110,13 +146,13 @@ internal static partial class Program {
   for(int variant=0;variant<2;variant++)for(int facing=0;facing<8;facing++) {
    var fighting=Bind(id:40+variant*8+facing,global:70+variant*8+facing,facing:facing);
    var motion=IconBearerController.Motions[70+variant*8+facing];motion.State=106;motion.Variant=variant;
-   motion.Started=0;motion.LastBeat=(uint)(variant==0?108:64);Paint();
+   motion.Started=0;motion.LastBeat=(uint)(variant==0?60:64);Paint();
    var art=(AttackArt)typeof(Plugin).GetField("attacks",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
-   art.Frame(variant==0?47:55,facing,variant==1,out Sprite last,out Material[] material);
+   art.Frame(variant==0?63:55,facing,variant==1,out Sprite last,out Material[] material);
    Check(SameScaled(fighting.sprite,last)&&ReferenceEquals(fighting.sharedMaterial,material[0]),"Complete scaled attack bank/recovery with original texture/pivot/team material, variant/facing "+variant+"/"+facing);
   }
-  Check(IconBearerRule.CombatPhase(100,106,0)==44&&IconBearerRule.CombatPhase(108,106,0)==47&&
-   IconBearerRule.CombatPhase(50,106,1)==43&&IconBearerRule.CombatPhase(64,106,1)==55,"Original accepted playback rate preserved, complete recovery ends before settled tail");
+  Check(IconBearerRule.CombatPhase(30,106,0)==31&&IconBearerRule.CombatPhase(60,106,0)==63&&
+   IconBearerRule.CombatPhase(50,106,1)==43&&IconBearerRule.CombatPhase(64,106,1)==55,"Approved R19 cut includes complete recovery; original thrust timing preserved");
   var normal=Bind(id:22,global:52);Paint();normal.sprite=new Sprite("later-plugin-overwrite");Camera.Observe();
   Check(plugin.Logger.Messages.Any(m=>m.Contains("global=52")&&m.Contains("finalMatches=false")),"Later renderer overwrite detected");
   var stock=Bind(id:23,global:53,key:"stock:healer");Paint();Check(stock.sprite.name=="native-run","Ordinary Healer renderer unchanged");

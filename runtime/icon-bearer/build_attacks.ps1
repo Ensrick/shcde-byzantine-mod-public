@@ -17,4 +17,4 @@ if (-not $ReusePacked) {
 & py -3.13 -B (Join-Path $PSScriptRoot 'checks\verify_atlas.py') $atlas
 if ($LASTEXITCODE -ne 0) {throw 'Private attack bank contract failed.'}
 & (Join-Path $tools 'build_identity.ps1') -Unit icon_bearer_attacks -Blocks thrust,cut -TeamColour -TeamMaskStrength 1.0 `
- -MaxSlot 1023 -SourcesOnly -Note 'Private slots: thrust0-511, cut512-1023; stock carrier coverage is inapplicable. Dedicated verify_atlas.py passed. Approved R94/R85W scenes read only; 64 phases by eight facings, source team materials and R96 tint preserved.'
+ -MaxSlot 1023 -SourcesOnly -Note 'Private slots: thrust0-511, cut512-1023; stock carrier coverage is inapplicable. Dedicated verify_atlas.py passed. Approved R94 thrust and R17/R19 cut scenes read only;64 phases by8facings, R19 rate0.8/full1.531250s, source team materials and R96 tint preserved.'

@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.5")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.6")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin
@@ -34,7 +34,7 @@ namespace ByzantineIconBearer
             string folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
             bool tracing = Config.Bind("Diagnostics", "TraceMovement", true, "Bounded exact-unit startup/movement/final-camera observations; no game input. Restart to change.").Value;
             diagnostics = new Diagnostics(log, tracing, Path.Combine(folder, "diagnostics"));
-            diagnostics.Event("awake", "version=0.1.5 movementTracing=" + tracing);
+            diagnostics.Event("awake", "version=0.1.6 movementTracing=" + tracing);
             if (!Config.Bind("General", "Enabled", true, "Exact Icon Bearer fighter behavior and approved sword animations; restart to change.").Value)
             { diagnostics.Event("disabled", "reason=config"); return; }
             diagnostics.Event("library-subscribed");
@@ -74,7 +74,7 @@ namespace ByzantineIconBearer
                 controller = new IconBearerController(log, identity);
                 controller.Install(module, image); image = null;
                 scaledSprites = new SpriteScale();
-                diagnostics.Event("presentation", "scale=0.95 attackRate=1.35 cutUpdates=108 thrustUpdates=64 audio=unresolved");
+                diagnostics.Event("presentation", "scale=0.95 cutRate=0.8 cutSource=R17/R19 cutUpdates=61 cutPhases=64 thrustRate=1.35 thrustUpdates=64 audio=unresolved");
                 diagnostics.Event("controller-ready", "nativeHook=true");
                 // Optional presentation cannot disable previously working combat.
                 // A bad/missing bank emits an explicit capability failure instead.
