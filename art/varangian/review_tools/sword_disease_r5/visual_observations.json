@@ -1,0 +1,37 @@
+{
+  "candidate_sha256": "611922f1e821886692a96fcc20a4dc283f08288e875ea06d8ea19331eebaf69a",
+  "remaining_visual_views": [],
+  "views": {
+    "game": {
+      "native_frames_inspected": 163,
+      "banks_inspected": [1, 2, 3, 4, 5, 6, 7],
+      "observations": [
+        "Guard retained at0..1; early body drops and moves forward, knees buckle and sword separates. No renewed body launch visible.",
+        "Board turns outward with arm, rolls rapidly around impact25..27, then settles diagonally at the left side. This fast board turn remains an author-review point; not declared natural by a numeric gate.",
+        "Body extends into a lower prone resting pose; cloak billows briefly and then settles over the back. No obvious whole-body clipping or camera cutoff at this view.",
+        "Late body/equipment rest and hold132..162 stay stable. Native sample inspection only; no real-time MP4 playback or independent review."
+      ]
+    },
+    "side": {
+      "native_frames_inspected": 163,
+      "banks_inspected": [1, 2, 3, 4, 5, 6, 7],
+      "observations": [
+        "Early forward body descent, knee fold and sword separation are visible; no upward body launch or renewed flailing.",
+        "Board pivots and turns quickly at impact25..27, independent of body motion; it rests obliquely along the left arm. Fast roll remains an author-review point.",
+        "Hips lower and legs extend through the guided finish. Lower prone body, helmet and equipment remain stable on the ground in the samples. Cloth billows and settles over the back; no obvious major cloth/body penetration or camera cutoff.",
+        "Late rest and hold132..162 are stable. Native frame samples inspected; no independent review or real-time MP4 playback claimed."
+      ]
+    },
+    "quarter": {
+      "native_frames_inspected": 163,
+      "banks_inspected": [1, 2, 3, 4, 5, 6, 7],
+      "observations": [
+        "Forward descent and knee buckle read continuously across native samples; sword release is visible and the right arm opens outward.",
+        "Fast board roll around impact25..27 is more conspicuous at this lower angle. Body does not launch with it. This remains an author-review point.",
+        "Guided finish extends the body into a low prone pose, without the raw trial's raised curled hips. Cloth lifts briefly, then settles; no obvious whole-body gear clipping or camera cutoff at this view.",
+        "Late body/equipment pose and hold remain stable. Native frame sample inspection, not a real-time playback claim."
+      ]
+    }
+  },
+  "limits": "Same-agent native frame samples inspected in readable banks. Author acceptance and independent review remain pending."
+}

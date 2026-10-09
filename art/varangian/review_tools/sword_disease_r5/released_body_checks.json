@@ -1,0 +1,5768 @@
+{
+  "candidate_sha256": "81c3d27505149f30f7ebfaaae36614adc1608688456a025b6b1aede6238fa766",
+  "original_bones": 65,
+  "sample_count": 325,
+  "relative_mount_error": 2.2351741790771484e-06,
+  "shield_strap_anchor_error_m": 1.341104507446289e-07,
+  "shield_strap_joint_angle_max_deg": 75.00002599272723,
+  "shield_strap_nominal_limit_deg": 75,
+  "shield_strap_soft_tolerance_deg": 0.01,
+  "shield_strap_observed_overshoot_deg": 2.5992727231027857e-05,
+  "finger_basis_error": 3.8743019104003906e-07,
+  "corpse_hold_matrix_error": 1.1324882507324219e-06,
+  "actual_surface_coverage": {
+    "Varangian_Armour_Torso": {
+      "vertices": 4304,
+      "triangles": 6897
+    },
+    "CC0_Head_Only": {
+      "vertices": 1571,
+      "triangles": 2786
+    },
+    "Varangian_Helmet_Steel": {
+      "vertices": 27049,
+      "triangles": 52992
+    },
+    "Varangian_Helmet_Silver": {
+      "vertices": 97607,
+      "triangles": 194848
+    },
+    "Varangian_Helmet_Gold": {
+      "vertices": 61918,
+      "triangles": 121872
+    },
+    "Varangian_Helmet_Mail": {
+      "vertices": 175248,
+      "triangles": 350496
+    },
+    "Varangian_Helmet_Coif": {
+      "vertices": 18596,
+      "triangles": 36608
+    },
+    "Varangian_Armour_BG | legs": {
+      "vertices": 5455,
+      "triangles": 3832
+    },
+    "Varangian_Armour_Torso | legs": {
+      "vertices": 4304,
+      "triangles": 1782
+    },
+    "Varangian_Core_sword_shield_Shield": {
+      "vertices": 851,
+      "triangles": 1672
+    },
+    "Varangian_Core_sword_shield_Weapon": {
+      "vertices": 16771,
+      "triangles": 21500
+    }
+  },
+  "rows": [
+    {
+      "frame": 0.0,
+      "limb_length_error_m": 0.0,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.6616244056093434,
+      "sword_min_z": 0.8231460910904712
+    },
+    {
+      "frame": 0.5,
+      "limb_length_error_m": 3.803315833800225e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 1.0,
+      "limb_length_error_m": 3.803315833800225e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.6616242756573631,
+      "sword_min_z": 0.8231460929590597
+    },
+    {
+      "frame": 1.5,
+      "limb_length_error_m": 8.949562457089e-08,
+      "half_frame_rotation_deg": 16.470799692905235
+    },
+    {
+      "frame": 2.0,
+      "limb_length_error_m": 9.241695997364019e-08,
+      "half_frame_rotation_deg": 16.470751881581045,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.650161011768062,
+      "sword_min_z": 0.740409905849111
+    },
+    {
+      "frame": 2.5,
+      "limb_length_error_m": 8.113995440817146e-08,
+      "half_frame_rotation_deg": 15.709858562757868
+    },
+    {
+      "frame": 3.0,
+      "limb_length_error_m": 9.430750763650408e-08,
+      "half_frame_rotation_deg": 15.709809043886386,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.6377590871033263,
+      "sword_min_z": 0.6537032135146261
+    },
+    {
+      "frame": 3.5,
+      "limb_length_error_m": 8.547239564032916e-08,
+      "half_frame_rotation_deg": 7.57964533707074
+    },
+    {
+      "frame": 4.0,
+      "limb_length_error_m": 6.981798547980866e-08,
+      "half_frame_rotation_deg": 7.57964533707074,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.6117184277916446,
+      "sword_min_z": 0.5566782532055388
+    },
+    {
+      "frame": 4.5,
+      "limb_length_error_m": 6.154058704993526e-08,
+      "half_frame_rotation_deg": 6.8487958859723355
+    },
+    {
+      "frame": 5.0,
+      "limb_length_error_m": 7.36244512161699e-08,
+      "half_frame_rotation_deg": 6.8487958859723355,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.5736091124900103,
+      "sword_min_z": 0.4488740625439753
+    },
+    {
+      "frame": 5.5,
+      "limb_length_error_m": 1.1119840226392341e-07,
+      "half_frame_rotation_deg": 6.534450943574485
+    },
+    {
+      "frame": 6.0,
+      "limb_length_error_m": 5.7429052013890924e-08,
+      "half_frame_rotation_deg": 6.534450943574485,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.5226697362084024,
+      "sword_min_z": 0.32969250091738356
+    },
+    {
+      "frame": 6.5,
+      "limb_length_error_m": 9.485079523197104e-08,
+      "half_frame_rotation_deg": 7.912034785482118
+    },
+    {
+      "frame": 7.0,
+      "limb_length_error_m": 7.263087126174739e-08,
+      "half_frame_rotation_deg": 7.912034785482118,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4554308035056725,
+      "sword_min_z": 0.2004912694711494
+    },
+    {
+      "frame": 7.5,
+      "limb_length_error_m": 9.346296286905087e-08,
+      "half_frame_rotation_deg": 7.813509306704685
+    },
+    {
+      "frame": 8.0,
+      "limb_length_error_m": 1.1147991713089667e-07,
+      "half_frame_rotation_deg": 7.813409415188072,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.37632873870487626,
+      "sword_min_z": 0.06134596776194269
+    },
+    {
+      "frame": 8.5,
+      "limb_length_error_m": 1.154651251278338e-07,
+      "half_frame_rotation_deg": 7.876810646158716
+    },
+    {
+      "frame": 9.0,
+      "limb_length_error_m": 1.0190841026602726e-07,
+      "half_frame_rotation_deg": 7.876810646158716,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.296374799552721,
+      "sword_min_z": -0.002057790894415379
+    },
+    {
+      "frame": 9.5,
+      "limb_length_error_m": 1.0979082770701254e-07,
+      "half_frame_rotation_deg": 9.105969781646918
+    },
+    {
+      "frame": 10.0,
+      "limb_length_error_m": 1.4924691565942894e-07,
+      "half_frame_rotation_deg": 9.105969781646918,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.22455585623695806,
+      "sword_min_z": -0.002050060414246574
+    },
+    {
+      "frame": 10.5,
+      "limb_length_error_m": 5.972516475827305e-08,
+      "half_frame_rotation_deg": 8.105595516371109
+    },
+    {
+      "frame": 11.0,
+      "limb_length_error_m": 1.3456413866519412e-07,
+      "half_frame_rotation_deg": 7.757268675305153,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.19563782085545234,
+      "sword_min_z": -0.002024792216603122
+    },
+    {
+      "frame": 11.5,
+      "limb_length_error_m": 1.7226075887943892e-07,
+      "half_frame_rotation_deg": 9.845891004623569
+    },
+    {
+      "frame": 12.0,
+      "limb_length_error_m": 1.1166467350776088e-07,
+      "half_frame_rotation_deg": 9.845732202725367,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.19125309006165092,
+      "sword_min_z": -0.0020306691035369417
+    },
+    {
+      "frame": 12.5,
+      "limb_length_error_m": 1.5708532913327744e-07,
+      "half_frame_rotation_deg": 10.999217964851706
+    },
+    {
+      "frame": 13.0,
+      "limb_length_error_m": 7.436394294790816e-08,
+      "half_frame_rotation_deg": 10.99936054505063,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.3828981895791088,
+      "sword_min_z": -0.002020459787889395
+    },
+    {
+      "frame": 13.5,
+      "limb_length_error_m": 1.6158956706036065e-07,
+      "half_frame_rotation_deg": 10.821470829438585
+    },
+    {
+      "frame": 14.0,
+      "limb_length_error_m": 8.491980985070313e-08,
+      "half_frame_rotation_deg": 10.821398258678654,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.41377557972088785,
+      "sword_min_z": 0.007110691791152757
+    },
+    {
+      "frame": 14.5,
+      "limb_length_error_m": 8.641630200312278e-08,
+      "half_frame_rotation_deg": 12.16514320900393
+    },
+    {
+      "frame": 15.0,
+      "limb_length_error_m": 9.280317242454927e-08,
+      "half_frame_rotation_deg": 12.16514320900393,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.42290675480526885,
+      "sword_min_z": 0.02002941094395004
+    },
+    {
+      "frame": 15.5,
+      "limb_length_error_m": 8.08410824393313e-08,
+      "half_frame_rotation_deg": 18.301667758420294
+    },
+    {
+      "frame": 16.0,
+      "limb_length_error_m": 2.021277064057081e-07,
+      "half_frame_rotation_deg": 18.30162506973798,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4401724519361445,
+      "sword_min_z": 0.020491374193614853
+    },
+    {
+      "frame": 16.5,
+      "limb_length_error_m": 1.8957392444729493e-07,
+      "half_frame_rotation_deg": 12.43886303999219
+    },
+    {
+      "frame": 17.0,
+      "limb_length_error_m": 1.8007279706244717e-07,
+      "half_frame_rotation_deg": 12.43886303999219,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4301798511093551,
+      "sword_min_z": 0.010052281731938742
+    },
+    {
+      "frame": 17.5,
+      "limb_length_error_m": 1.9879353674312483e-07,
+      "half_frame_rotation_deg": 6.8917705824564095
+    },
+    {
+      "frame": 18.0,
+      "limb_length_error_m": 8.562454123506313e-08,
+      "half_frame_rotation_deg": 6.8917705824564095,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4084591644734836,
+      "sword_min_z": -0.002009353808496435
+    },
+    {
+      "frame": 18.5,
+      "limb_length_error_m": 2.182180627308128e-07,
+      "half_frame_rotation_deg": 6.727892999926647
+    },
+    {
+      "frame": 19.0,
+      "limb_length_error_m": 1.5306494483002808e-07,
+      "half_frame_rotation_deg": 6.72800954002936,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.37673162373919505,
+      "sword_min_z": -0.002012825377403042
+    },
+    {
+      "frame": 19.5,
+      "limb_length_error_m": 7.370853288835022e-08,
+      "half_frame_rotation_deg": 10.445844576033734
+    },
+    {
+      "frame": 20.0,
+      "limb_length_error_m": 8.874758800070381e-08,
+      "half_frame_rotation_deg": 10.445919708114605,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.32578226322561193,
+      "sword_min_z": -0.0020128152026351945
+    },
+    {
+      "frame": 20.5,
+      "limb_length_error_m": 1.5093600508331306e-07,
+      "half_frame_rotation_deg": 9.942677346483588
+    },
+    {
+      "frame": 21.0,
+      "limb_length_error_m": 8.333646256408755e-08,
+      "half_frame_rotation_deg": 9.942677346483588,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.2675772830370369,
+      "sword_min_z": -0.0019952852492802417
+    },
+    {
+      "frame": 21.5,
+      "limb_length_error_m": 1.5764835886722395e-07,
+      "half_frame_rotation_deg": 6.962993660687187
+    },
+    {
+      "frame": 22.0,
+      "limb_length_error_m": 9.463301958723136e-08,
+      "half_frame_rotation_deg": 6.962993660687187,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.21472227442236352,
+      "sword_min_z": -0.002012749362236003
+    },
+    {
+      "frame": 22.5,
+      "limb_length_error_m": 1.8556233738475925e-07,
+      "half_frame_rotation_deg": 7.380173304826188
+    },
+    {
+      "frame": 23.0,
+      "limb_length_error_m": 2.1817405210233787e-07,
+      "half_frame_rotation_deg": 7.380167954813225,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.14841905147028134,
+      "sword_min_z": -0.0019920710225539637
+    },
+    {
+      "frame": 23.5,
+      "limb_length_error_m": 1.4779533819009316e-07,
+      "half_frame_rotation_deg": 9.62160125265869
+    },
+    {
+      "frame": 24.0,
+      "limb_length_error_m": 1.168287002695223e-07,
+      "half_frame_rotation_deg": 10.834934839839974,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.08283616292918794,
+      "sword_min_z": -0.0019961170424690616
+    },
+    {
+      "frame": 24.5,
+      "limb_length_error_m": 1.3118595998395932e-07,
+      "half_frame_rotation_deg": 10.794927006776623
+    },
+    {
+      "frame": 25.0,
+      "limb_length_error_m": 9.998180355852426e-08,
+      "half_frame_rotation_deg": 11.299722382670172,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.19794608740968822,
+      "sword_min_z": -0.0019933738195578657
+    },
+    {
+      "frame": 25.5,
+      "limb_length_error_m": 1.2259463741393084e-07,
+      "half_frame_rotation_deg": 11.946604476320202
+    },
+    {
+      "frame": 26.0,
+      "limb_length_error_m": 1.2274051314209444e-07,
+      "half_frame_rotation_deg": 11.771594539216965,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4430362133848069,
+      "sword_min_z": -0.002011738865379864
+    },
+    {
+      "frame": 26.5,
+      "limb_length_error_m": 1.8692590458835312e-07,
+      "half_frame_rotation_deg": 8.932054382358176
+    },
+    {
+      "frame": 27.0,
+      "limb_length_error_m": 1.9649740951033223e-07,
+      "half_frame_rotation_deg": 4.536969804767072,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4832428039889777,
+      "sword_min_z": -0.002011723403184673
+    },
+    {
+      "frame": 27.5,
+      "limb_length_error_m": 1.6778289418928338e-07,
+      "half_frame_rotation_deg": 4.141685840044101
+    },
+    {
+      "frame": 28.0,
+      "limb_length_error_m": 1.1419830792114283e-07,
+      "half_frame_rotation_deg": 4.141685840044101,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.46855167517992224,
+      "sword_min_z": -0.0020117370300233306
+    },
+    {
+      "frame": 28.5,
+      "limb_length_error_m": 1.3540868332162503e-07,
+      "half_frame_rotation_deg": 3.8546428713060834
+    },
+    {
+      "frame": 29.0,
+      "limb_length_error_m": 1.2222148343399297e-07,
+      "half_frame_rotation_deg": 3.8544396731782755,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4509618214056682,
+      "sword_min_z": -0.0020117789845996437
+    },
+    {
+      "frame": 29.5,
+      "limb_length_error_m": 1.4244655544004559e-07,
+      "half_frame_rotation_deg": 3.6677407210842086
+    },
+    {
+      "frame": 30.0,
+      "limb_length_error_m": 7.084500591725273e-08,
+      "half_frame_rotation_deg": 3.8489520430669937,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4283465733480568,
+      "sword_min_z": -0.002011881029523488
+    },
+    {
+      "frame": 30.5,
+      "limb_length_error_m": 1.6923447371253175e-07,
+      "half_frame_rotation_deg": 4.7451409645486295
+    },
+    {
+      "frame": 31.0,
+      "limb_length_error_m": 1.7514628652959274e-07,
+      "half_frame_rotation_deg": 4.570666116150506,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.4064257297976125,
+      "sword_min_z": -0.001995967109128041
+    },
+    {
+      "frame": 31.5,
+      "limb_length_error_m": 1.5877441833511696e-07,
+      "half_frame_rotation_deg": 3.926077258514308
+    },
+    {
+      "frame": 32.0,
+      "limb_length_error_m": 1.0955331153361669e-07,
+      "half_frame_rotation_deg": 3.9262766146607078,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.387451401302801,
+      "sword_min_z": -0.00201367559759048
+    },
+    {
+      "frame": 32.5,
+      "limb_length_error_m": 9.422121929197891e-08,
+      "half_frame_rotation_deg": 4.197821884171966
+    },
+    {
+      "frame": 33.0,
+      "limb_length_error_m": 1.0359749974542254e-07,
+      "half_frame_rotation_deg": 4.198015491273928,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.37882700358864796,
+      "sword_min_z": -0.0020127018402963798
+    },
+    {
+      "frame": 33.5,
+      "limb_length_error_m": 1.2545890509807478e-07,
+      "half_frame_rotation_deg": 5.305683263303089
+    },
+    {
+      "frame": 34.0,
+      "limb_length_error_m": 8.821735346387083e-08,
+      "half_frame_rotation_deg": 5.305683263303089,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.38445241013573883,
+      "sword_min_z": -0.0020127275979104076
+    },
+    {
+      "frame": 34.5,
+      "limb_length_error_m": 1.2499263229992508e-07,
+      "half_frame_rotation_deg": 4.905118708578051
+    },
+    {
+      "frame": 35.0,
+      "limb_length_error_m": 1.0416052959039135e-07,
+      "half_frame_rotation_deg": 4.9052783642499005,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.3848735228128093,
+      "sword_min_z": -0.002012772442451932
+    },
+    {
+      "frame": 35.5,
+      "limb_length_error_m": 7.411972079846008e-08,
+      "half_frame_rotation_deg": 5.229581722457629
+    },
+    {
+      "frame": 36.0,
+      "limb_length_error_m": 1.3460814007881794e-07,
+      "half_frame_rotation_deg": 5.229581722457629,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.38056640087821303,
+      "sword_min_z": -0.00201280475977296
+    },
+    {
+      "frame": 36.5,
+      "limb_length_error_m": 9.449226212598916e-08,
+      "half_frame_rotation_deg": 3.7874444820437363
+    },
+    {
+      "frame": 37.0,
+      "limb_length_error_m": 1.4868388581446013e-07,
+      "half_frame_rotation_deg": 3.7874444820437363,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.36728333676360214,
+      "sword_min_z": -0.0020128185323884315
+    },
+    {
+      "frame": 37.5,
+      "limb_length_error_m": 2.1001012190380308e-07,
+      "half_frame_rotation_deg": 4.21828598469897
+    },
+    {
+      "frame": 38.0,
+      "limb_length_error_m": 1.4244655544004559e-07,
+      "half_frame_rotation_deg": 3.950130196563331,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.3565764427405085,
+      "sword_min_z": -0.002006703446450063
+    },
+    {
+      "frame": 38.5,
+      "limb_length_error_m": 1.5403266906410806e-07,
+      "half_frame_rotation_deg": 4.4334634105374064
+    },
+    {
+      "frame": 39.0,
+      "limb_length_error_m": 1.2250299841198853e-07,
+      "half_frame_rotation_deg": 4.131466169498469,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.3300576204936765,
+      "sword_min_z": -0.0020067576847058594
+    },
+    {
+      "frame": 39.5,
+      "limb_length_error_m": 1.6834592386771874e-07,
+      "half_frame_rotation_deg": 4.034642261598014
+    },
+    {
+      "frame": 40.0,
+      "limb_length_error_m": 1.4695079353366225e-07,
+      "half_frame_rotation_deg": 3.984267908921878,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.3229446975273551,
+      "sword_min_z": -0.0020140354901708735
+    },
+    {
+      "frame": 40.5,
+      "limb_length_error_m": 1.1180543096900308e-07,
+      "half_frame_rotation_deg": 4.123310496742651
+    },
+    {
+      "frame": 41.0,
+      "limb_length_error_m": 9.642819831512384e-08,
+      "half_frame_rotation_deg": 4.123310496742651,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.31071500472227553,
+      "sword_min_z": -0.0020072160055415664
+    },
+    {
+      "frame": 41.5,
+      "limb_length_error_m": 1.3287504929682115e-07,
+      "half_frame_rotation_deg": 4.447215569544404
+    },
+    {
+      "frame": 42.0,
+      "limb_length_error_m": 1.2499263229992508e-07,
+      "half_frame_rotation_deg": 4.447391446915532,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.2800545346456105,
+      "sword_min_z": -0.0020140400367594236
+    },
+    {
+      "frame": 42.5,
+      "limb_length_error_m": 1.7993203965671611e-07,
+      "half_frame_rotation_deg": 5.0996621329338785
+    },
+    {
+      "frame": 43.0,
+      "limb_length_error_m": 2.071949735116263e-07,
+      "half_frame_rotation_deg": 5.0998158121902035,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.24237915617901026,
+      "sword_min_z": -0.0020137446927570024
+    },
+    {
+      "frame": 43.5,
+      "limb_length_error_m": 1.0021932084214313e-07,
+      "half_frame_rotation_deg": 4.811490475435517
+    },
+    {
+      "frame": 44.0,
+      "limb_length_error_m": 1.9199317191631593e-07,
+      "half_frame_rotation_deg": 4.811490475435517,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.1861614710757139,
+      "sword_min_z": -0.002006795787988576
+    },
+    {
+      "frame": 44.5,
+      "limb_length_error_m": 1.103538574964702e-07,
+      "half_frame_rotation_deg": 10.15403413525505
+    },
+    {
+      "frame": 45.0,
+      "limb_length_error_m": 1.1373203634423845e-07,
+      "half_frame_rotation_deg": 10.15395644185324,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.13160044902260948,
+      "sword_min_z": -0.002006697993134951
+    },
+    {
+      "frame": 45.5,
+      "limb_length_error_m": 1.697975035019894e-07,
+      "half_frame_rotation_deg": 11.899650340870949
+    },
+    {
+      "frame": 46.0,
+      "limb_length_error_m": 1.0021932084214313e-07,
+      "half_frame_rotation_deg": 11.899572874840226,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.12746446070858897,
+      "sword_min_z": -0.002012839513034912
+    },
+    {
+      "frame": 46.5,
+      "limb_length_error_m": 1.7791742923378706e-07,
+      "half_frame_rotation_deg": 10.18693771780794
+    },
+    {
+      "frame": 47.0,
+      "limb_length_error_m": 1.2668172166829805e-07,
+      "half_frame_rotation_deg": 10.18693771780794,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.13880703409545253,
+      "sword_min_z": -0.002012815463410377
+    },
+    {
+      "frame": 47.5,
+      "limb_length_error_m": 8.445448546057222e-08,
+      "half_frame_rotation_deg": 7.728539192108787
+    },
+    {
+      "frame": 48.0,
+      "limb_length_error_m": 1.1912481923115337e-07,
+      "half_frame_rotation_deg": 7.728539192108787,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.1537285183895874,
+      "sword_min_z": -0.002012791618720852
+    },
+    {
+      "frame": 48.5,
+      "limb_length_error_m": 1.1968725541211533e-07,
+      "half_frame_rotation_deg": 6.989375693243184
+    },
+    {
+      "frame": 49.0,
+      "limb_length_error_m": 9.061343367311459e-08,
+      "half_frame_rotation_deg": 6.989267918248019,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.16016118631911114,
+      "sword_min_z": -0.0020127682552496112
+    },
+    {
+      "frame": 49.5,
+      "limb_length_error_m": 1.2696323659078246e-07,
+      "half_frame_rotation_deg": 5.101964760457819
+    },
+    {
+      "frame": 50.0,
+      "limb_length_error_m": 1.0275295503348048e-07,
+      "half_frame_rotation_deg": 5.101964760457819,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.17347587879588766,
+      "sword_min_z": -0.0020127359172474844
+    },
+    {
+      "frame": 50.5,
+      "limb_length_error_m": 1.7697613330369677e-07,
+      "half_frame_rotation_deg": 5.607169520814744
+    },
+    {
+      "frame": 51.0,
+      "limb_length_error_m": 1.5942147280068042e-07,
+      "half_frame_rotation_deg": 5.607029501936759,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.16730922353491817,
+      "sword_min_z": -0.0020127053466441926
+    },
+    {
+      "frame": 51.5,
+      "limb_length_error_m": 8.220236608069698e-08,
+      "half_frame_rotation_deg": 5.647243094448855
+    },
+    {
+      "frame": 52.0,
+      "limb_length_error_m": 1.245328920262967e-07,
+      "half_frame_rotation_deg": 5.647243094448855,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.1387372608588165,
+      "sword_min_z": -0.002012684937079085
+    },
+    {
+      "frame": 52.5,
+      "limb_length_error_m": 1.7566531035351218e-07,
+      "half_frame_rotation_deg": 8.314739323851486
+    },
+    {
+      "frame": 53.0,
+      "limb_length_error_m": 1.0472355937984901e-07,
+      "half_frame_rotation_deg": 8.314739323851486,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.11029865655601201,
+      "sword_min_z": -0.0020126333738939434
+    },
+    {
+      "frame": 53.5,
+      "limb_length_error_m": 9.698189934459478e-08,
+      "half_frame_rotation_deg": 5.346696841721723
+    },
+    {
+      "frame": 54.0,
+      "limb_length_error_m": 1.2065638274605384e-07,
+      "half_frame_rotation_deg": 5.346552781346592,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.081703283389778,
+      "sword_min_z": -0.0019959637211948295
+    },
+    {
+      "frame": 54.5,
+      "limb_length_error_m": 1.1100566976729453e-07,
+      "half_frame_rotation_deg": 4.976740925988452
+    },
+    {
+      "frame": 55.0,
+      "limb_length_error_m": 1.1945175465433167e-07,
+      "half_frame_rotation_deg": 4.976583831637541,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.05979092358237603,
+      "sword_min_z": -0.001995984040386173
+    },
+    {
+      "frame": 55.5,
+      "limb_length_error_m": 6.250873596513884e-08,
+      "half_frame_rotation_deg": 6.752872709268676
+    },
+    {
+      "frame": 56.0,
+      "limb_length_error_m": 1.3277047405946263e-07,
+      "half_frame_rotation_deg": 6.752757022939609,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.034509660854058266,
+      "sword_min_z": -0.0020123694956331595
+    },
+    {
+      "frame": 56.5,
+      "limb_length_error_m": 8.166017568395079e-08,
+      "half_frame_rotation_deg": 6.930638200815189
+    },
+    {
+      "frame": 57.0,
+      "limb_length_error_m": 1.2744027397260105e-07,
+      "half_frame_rotation_deg": 6.930751325823318,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.02174625336975239,
+      "sword_min_z": -0.0020118393094334386
+    },
+    {
+      "frame": 57.5,
+      "limb_length_error_m": 5.209445309850569e-08,
+      "half_frame_rotation_deg": 6.436768566272724
+    },
+    {
+      "frame": 58.0,
+      "limb_length_error_m": 1.1462542043316759e-07,
+      "half_frame_rotation_deg": 6.436646903528133,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01980461857394039,
+      "sword_min_z": -0.002011844726337808
+    },
+    {
+      "frame": 58.5,
+      "limb_length_error_m": 1.3740569460019003e-07,
+      "half_frame_rotation_deg": 6.290329737354473
+    },
+    {
+      "frame": 59.0,
+      "limb_length_error_m": 1.05634908681429e-07,
+      "half_frame_rotation_deg": 6.290329737354473,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020847965611543895,
+      "sword_min_z": -0.0019960680659030783
+    },
+    {
+      "frame": 59.5,
+      "limb_length_error_m": 1.1435705501994242e-07,
+      "half_frame_rotation_deg": 6.4064041065437864
+    },
+    {
+      "frame": 60.0,
+      "limb_length_error_m": 1.2065638274605384e-07,
+      "half_frame_rotation_deg": 6.4064041065437864,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.022250619379339254,
+      "sword_min_z": -0.0019960538484894708
+    },
+    {
+      "frame": 60.5,
+      "limb_length_error_m": 9.49745071754382e-08,
+      "half_frame_rotation_deg": 7.220095641424806
+    },
+    {
+      "frame": 61.0,
+      "limb_length_error_m": 5.9280541725437175e-08,
+      "half_frame_rotation_deg": 7.22020407067788,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020059373450052986,
+      "sword_min_z": -0.0019981032221780062
+    },
+    {
+      "frame": 61.5,
+      "limb_length_error_m": 7.842791555079387e-08,
+      "half_frame_rotation_deg": 6.121372628516338
+    },
+    {
+      "frame": 62.0,
+      "limb_length_error_m": 5.825745073156918e-08,
+      "half_frame_rotation_deg": 6.121372628516338,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.022281670670978804,
+      "sword_min_z": -0.002012654521184997
+    },
+    {
+      "frame": 62.5,
+      "limb_length_error_m": 9.763960759356927e-08,
+      "half_frame_rotation_deg": 4.146597172944163
+    },
+    {
+      "frame": 63.0,
+      "limb_length_error_m": 1.393120831194583e-07,
+      "half_frame_rotation_deg": 4.146597827202072,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.018028982693119755,
+      "sword_min_z": -0.0020126838846758234
+    },
+    {
+      "frame": 63.5,
+      "limb_length_error_m": 9.085571553435479e-08,
+      "half_frame_rotation_deg": 2.142377412190298
+    },
+    {
+      "frame": 64.0,
+      "limb_length_error_m": 1.154473233122566e-07,
+      "half_frame_rotation_deg": 2.142377412190298,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020282587616729297,
+      "sword_min_z": -0.002012711779043788
+    },
+    {
+      "frame": 64.5,
+      "limb_length_error_m": 6.907688232526965e-08,
+      "half_frame_rotation_deg": 1.9069412183867815
+    },
+    {
+      "frame": 65.0,
+      "limb_length_error_m": 1.1375135045010865e-07,
+      "half_frame_rotation_deg": 1.907351670067217,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.021155494911840544,
+      "sword_min_z": -0.0020127415039311
+    },
+    {
+      "frame": 65.5,
+      "limb_length_error_m": 8.685806476838032e-08,
+      "half_frame_rotation_deg": 1.8182734101289686
+    },
+    {
+      "frame": 66.0,
+      "limb_length_error_m": 1.1048054557316611e-07,
+      "half_frame_rotation_deg": 1.8178428947678462,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.015983338500231536,
+      "sword_min_z": -0.0020127571058439833
+    },
+    {
+      "frame": 66.5,
+      "limb_length_error_m": 1.551815413669555e-07,
+      "half_frame_rotation_deg": 1.1908956687058503
+    },
+    {
+      "frame": 67.0,
+      "limb_length_error_m": 9.975307269094458e-08,
+      "half_frame_rotation_deg": 1.1915527542483466,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.018125705888998922,
+      "sword_min_z": -0.002012793384654026
+    },
+    {
+      "frame": 67.5,
+      "limb_length_error_m": 1.212620873436432e-07,
+      "half_frame_rotation_deg": 2.3056789109522517
+    },
+    {
+      "frame": 68.0,
+      "limb_length_error_m": 8.368585707740905e-08,
+      "half_frame_rotation_deg": 2.3056789109522517,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019280715998367476,
+      "sword_min_z": -0.0020128044171128165
+    },
+    {
+      "frame": 68.5,
+      "limb_length_error_m": 9.501129488720395e-08,
+      "half_frame_rotation_deg": 3.48137623481606
+    },
+    {
+      "frame": 69.0,
+      "limb_length_error_m": 1.7722918393969778e-07,
+      "half_frame_rotation_deg": 3.48137623481606,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.016733493508139075,
+      "sword_min_z": -0.0020128277187716898
+    },
+    {
+      "frame": 69.5,
+      "limb_length_error_m": 7.607941643339444e-08,
+      "half_frame_rotation_deg": 2.0642276683674816
+    },
+    {
+      "frame": 70.0,
+      "limb_length_error_m": 8.08410824393313e-08,
+      "half_frame_rotation_deg": 2.0642276683674816,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020020409687255852,
+      "sword_min_z": -0.00201284777387533
+    },
+    {
+      "frame": 70.5,
+      "limb_length_error_m": 5.6738262171895926e-08,
+      "half_frame_rotation_deg": 1.8422221877931488
+    },
+    {
+      "frame": 71.0,
+      "limb_length_error_m": 8.459524292181442e-08,
+      "half_frame_rotation_deg": 1.8422221877931488,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019691394706344706,
+      "sword_min_z": -0.0020066877306013087
+    },
+    {
+      "frame": 71.5,
+      "limb_length_error_m": 7.46828296149804e-08,
+      "half_frame_rotation_deg": 1.6403983153906172
+    },
+    {
+      "frame": 72.0,
+      "limb_length_error_m": 8.849346735950725e-08,
+      "half_frame_rotation_deg": 1.640875468137166,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01941001458715258,
+      "sword_min_z": -0.0020067555564846212
+    },
+    {
+      "frame": 72.5,
+      "limb_length_error_m": 8.41360085213072e-08,
+      "half_frame_rotation_deg": 1.7332024435211077
+    },
+    {
+      "frame": 73.0,
+      "limb_length_error_m": 1.0693717361620614e-07,
+      "half_frame_rotation_deg": 1.2617413789849843,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020166064419079505,
+      "sword_min_z": -0.0020068081414170713
+    },
+    {
+      "frame": 73.5,
+      "limb_length_error_m": 6.31737231415741e-08,
+      "half_frame_rotation_deg": 1.3960309021953687
+    },
+    {
+      "frame": 74.0,
+      "limb_length_error_m": 1.1317593107129653e-07,
+      "half_frame_rotation_deg": 1.3960309021953687,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019850619181383616,
+      "sword_min_z": -0.0020068582777110835
+    },
+    {
+      "frame": 74.5,
+      "limb_length_error_m": 8.089157105262146e-08,
+      "half_frame_rotation_deg": 1.7031362709598288
+    },
+    {
+      "frame": 75.0,
+      "limb_length_error_m": 1.0130412061992722e-07,
+      "half_frame_rotation_deg": 1.703595707903218,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.02001750588112433,
+      "sword_min_z": -0.0020135704211888816
+    },
+    {
+      "frame": 75.5,
+      "limb_length_error_m": 8.832183848173081e-08,
+      "half_frame_rotation_deg": 1.3659926907210047
+    },
+    {
+      "frame": 76.0,
+      "limb_length_error_m": 1.2076990885123706e-07,
+      "half_frame_rotation_deg": 1.3665655728376394,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019914265723695673,
+      "sword_min_z": -0.0020068338222393386
+    },
+    {
+      "frame": 76.5,
+      "limb_length_error_m": 9.517845483975051e-08,
+      "half_frame_rotation_deg": 1.0971663701079404
+    },
+    {
+      "frame": 77.0,
+      "limb_length_error_m": 7.423267830292124e-08,
+      "half_frame_rotation_deg": 1.0978795912676778,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01997559272102742,
+      "sword_min_z": -0.002006783723143654
+    },
+    {
+      "frame": 77.5,
+      "limb_length_error_m": 7.992274625445717e-08,
+      "half_frame_rotation_deg": 0.8098705242880742
+    },
+    {
+      "frame": 78.0,
+      "limb_length_error_m": 7.360158182923016e-08,
+      "half_frame_rotation_deg": 0.8089035189119884,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.02000010320704071,
+      "sword_min_z": -0.002006720629519766
+    },
+    {
+      "frame": 78.5,
+      "limb_length_error_m": 7.16497126976301e-08,
+      "half_frame_rotation_deg": 0.772273267754063
+    },
+    {
+      "frame": 79.0,
+      "limb_length_error_m": 1.3301275589294725e-07,
+      "half_frame_rotation_deg": 0.7671890990514876,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020026912905322825,
+      "sword_min_z": -0.0020067079918333203
+    },
+    {
+      "frame": 79.5,
+      "limb_length_error_m": 1.003652784492548e-07,
+      "half_frame_rotation_deg": 1.0564622846360725
+    },
+    {
+      "frame": 80.0,
+      "limb_length_error_m": 1.1693129955969717e-07,
+      "half_frame_rotation_deg": 1.0564622846360725,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020054349532307503,
+      "sword_min_z": -0.0020128341085743524
+    },
+    {
+      "frame": 80.5,
+      "limb_length_error_m": 7.572752275253336e-08,
+      "half_frame_rotation_deg": 1.3311693981245178
+    },
+    {
+      "frame": 81.0,
+      "limb_length_error_m": 9.4732225314198e-08,
+      "half_frame_rotation_deg": 1.3311693981245178,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01989870656065848,
+      "sword_min_z": -0.0020128127333731843
+    },
+    {
+      "frame": 81.5,
+      "limb_length_error_m": 1.254940945050187e-07,
+      "half_frame_rotation_deg": 1.2838790893020535
+    },
+    {
+      "frame": 82.0,
+      "limb_length_error_m": 1.0942056252738475e-07,
+      "half_frame_rotation_deg": 1.2838790893020535,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019925938019007522,
+      "sword_min_z": -0.0020128097693735657
+    },
+    {
+      "frame": 82.5,
+      "limb_length_error_m": 8.004388718507727e-08,
+      "half_frame_rotation_deg": 1.1099329541620464
+    },
+    {
+      "frame": 83.0,
+      "limb_length_error_m": 8.346078136239887e-08,
+      "half_frame_rotation_deg": 1.1099329541620464,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01995883420911368,
+      "sword_min_z": -0.002012786701067009
+    },
+    {
+      "frame": 83.5,
+      "limb_length_error_m": 7.757580695877397e-08,
+      "half_frame_rotation_deg": 0.7143600937815249
+    },
+    {
+      "frame": 84.0,
+      "limb_length_error_m": 9.585583965465716e-08,
+      "half_frame_rotation_deg": 0.7099639599161225,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01999526558786907,
+      "sword_min_z": -0.002012772266219577
+    },
+    {
+      "frame": 84.5,
+      "limb_length_error_m": 1.2139453337001171e-07,
+      "half_frame_rotation_deg": 0.7783304182482478
+    },
+    {
+      "frame": 85.0,
+      "limb_length_error_m": 8.379925620083384e-08,
+      "half_frame_rotation_deg": 0.7773241392844346,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020030915700850332,
+      "sword_min_z": -0.0020127483243843926
+    },
+    {
+      "frame": 85.5,
+      "limb_length_error_m": 1.2879308336488648e-07,
+      "half_frame_rotation_deg": 0.8632014951011799
+    },
+    {
+      "frame": 86.0,
+      "limb_length_error_m": 8.211032709315447e-08,
+      "half_frame_rotation_deg": 0.8641077224658231,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.02006591912821043,
+      "sword_min_z": -0.0020127396389192156
+    },
+    {
+      "frame": 86.5,
+      "limb_length_error_m": 9.191569869115845e-08,
+      "half_frame_rotation_deg": 0.8411585536588447
+    },
+    {
+      "frame": 87.0,
+      "limb_length_error_m": 1.0936855537879708e-07,
+      "half_frame_rotation_deg": 0.8411585536588447,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01991414997504251,
+      "sword_min_z": -0.002012711729546899
+    },
+    {
+      "frame": 87.5,
+      "limb_length_error_m": 1.1218370438159653e-07,
+      "half_frame_rotation_deg": 1.0638450787986218
+    },
+    {
+      "frame": 88.0,
+      "limb_length_error_m": 1.308340806804864e-07,
+      "half_frame_rotation_deg": 1.0638450787986218,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01994816815811276,
+      "sword_min_z": -0.00201268391947353
+    },
+    {
+      "frame": 88.5,
+      "limb_length_error_m": 1.3831267062225372e-07,
+      "half_frame_rotation_deg": 1.3329322272606157
+    },
+    {
+      "frame": 89.0,
+      "limb_length_error_m": 9.660990971105399e-08,
+      "half_frame_rotation_deg": 1.3323448309919947,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01998571920089587,
+      "sword_min_z": -0.0020126795873137877
+    },
+    {
+      "frame": 89.5,
+      "limb_length_error_m": 1.0979908626751467e-07,
+      "half_frame_rotation_deg": 0.870425113839556
+    },
+    {
+      "frame": 90.0,
+      "limb_length_error_m": 7.333237570655848e-08,
+      "half_frame_rotation_deg": 0.870425113839556,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020026138425517426,
+      "sword_min_z": -0.002012639768375842
+    },
+    {
+      "frame": 90.5,
+      "limb_length_error_m": 1.309836456242497e-07,
+      "half_frame_rotation_deg": 0.4909851602786047
+    },
+    {
+      "frame": 91.0,
+      "limb_length_error_m": 1.2939131671663162e-07,
+      "half_frame_rotation_deg": 0.4925767010769235,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020064751207730713,
+      "sword_min_z": -0.001995904759115763
+    },
+    {
+      "frame": 91.5,
+      "limb_length_error_m": 7.985957010264721e-08,
+      "half_frame_rotation_deg": 0.4130676162071422
+    },
+    {
+      "frame": 92.0,
+      "limb_length_error_m": 9.942757100978028e-08,
+      "half_frame_rotation_deg": 0.41684001506310486,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019905348298572045,
+      "sword_min_z": -0.0019960507628181967
+    },
+    {
+      "frame": 92.5,
+      "limb_length_error_m": 1.2696323659078246e-07,
+      "half_frame_rotation_deg": 0.8166075454089398
+    },
+    {
+      "frame": 93.0,
+      "limb_length_error_m": 8.098272943901641e-08,
+      "half_frame_rotation_deg": 0.817565479440034,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019924927499200357,
+      "sword_min_z": -0.0019959282134234535
+    },
+    {
+      "frame": 93.5,
+      "limb_length_error_m": 8.379925620083384e-08,
+      "half_frame_rotation_deg": 0.7380708286809596
+    },
+    {
+      "frame": 94.0,
+      "limb_length_error_m": 7.27148604107164e-08,
+      "half_frame_rotation_deg": 0.7380708286809596,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019940307921872513,
+      "sword_min_z": -0.001996096487617227
+    },
+    {
+      "frame": 94.5,
+      "limb_length_error_m": 7.220699749926895e-08,
+      "half_frame_rotation_deg": 0.8194779324076376
+    },
+    {
+      "frame": 95.0,
+      "limb_length_error_m": 7.118841499620387e-08,
+      "half_frame_rotation_deg": 0.8194779324076376,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01994964318126563,
+      "sword_min_z": -0.001995903194555046
+    },
+    {
+      "frame": 95.5,
+      "limb_length_error_m": 1.4676224877052668e-07,
+      "half_frame_rotation_deg": 0.773286056741929
+    },
+    {
+      "frame": 96.0,
+      "limb_length_error_m": 8.67945877391918e-08,
+      "half_frame_rotation_deg": 0.7671890990514876,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01996941898679941,
+      "sword_min_z": -0.0019960339895516016
+    },
+    {
+      "frame": 96.5,
+      "limb_length_error_m": 1.8736579210365534e-07,
+      "half_frame_rotation_deg": 0.6293155941566978
+    },
+    {
+      "frame": 97.0,
+      "limb_length_error_m": 9.663881361809956e-08,
+      "half_frame_rotation_deg": 0.6305580482554054,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019994488784552206,
+      "sword_min_z": -0.0019960421448178833
+    },
+    {
+      "frame": 97.5,
+      "limb_length_error_m": 8.28604139468947e-08,
+      "half_frame_rotation_deg": 0.4829488557507029
+    },
+    {
+      "frame": 98.0,
+      "limb_length_error_m": 8.08410824393313e-08,
+      "half_frame_rotation_deg": 0.4813254585232084,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020036456873830655,
+      "sword_min_z": -0.0019958829988390298
+    },
+    {
+      "frame": 98.5,
+      "limb_length_error_m": 7.241200805641057e-08,
+      "half_frame_rotation_deg": 0.35827357084905204
+    },
+    {
+      "frame": 99.0,
+      "limb_length_error_m": 1.0891574631077816e-07,
+      "half_frame_rotation_deg": 0.356082280744668,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019889596209846594,
+      "sword_min_z": -0.0019973873063998185
+    },
+    {
+      "frame": 99.5,
+      "limb_length_error_m": 8.379925620083384e-08,
+      "half_frame_rotation_deg": 0.17245846124184028
+    },
+    {
+      "frame": 100.0,
+      "limb_length_error_m": 7.910504493113812e-08,
+      "half_frame_rotation_deg": 0.17245846124184028,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019924483594672332,
+      "sword_min_z": -0.002012637392770803
+    },
+    {
+      "frame": 100.5,
+      "limb_length_error_m": 7.490597228598794e-08,
+      "half_frame_rotation_deg": 0.3753437076887948
+    },
+    {
+      "frame": 101.0,
+      "limb_length_error_m": 8.379925620083384e-08,
+      "half_frame_rotation_deg": 0.3753437076887948,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019978610117685314,
+      "sword_min_z": -0.0020126669154725274
+    },
+    {
+      "frame": 101.5,
+      "limb_length_error_m": 1.1001957062051204e-07,
+      "half_frame_rotation_deg": 0.4458716007281118
+    },
+    {
+      "frame": 102.0,
+      "limb_length_error_m": 9.19146308508978e-08,
+      "half_frame_rotation_deg": 0.4476235442502201,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020006252202999675,
+      "sword_min_z": -0.002012677256137272
+    },
+    {
+      "frame": 102.5,
+      "limb_length_error_m": 1.0556810409179107e-07,
+      "half_frame_rotation_deg": 0.5112888047209667
+    },
+    {
+      "frame": 103.0,
+      "limb_length_error_m": 1.3019622971399691e-07,
+      "half_frame_rotation_deg": 0.5082179409979585,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020030689912777677,
+      "sword_min_z": -0.002012705933382212
+    },
+    {
+      "frame": 103.5,
+      "limb_length_error_m": 1.264408614198853e-07,
+      "half_frame_rotation_deg": 0.4845667568103497
+    },
+    {
+      "frame": 104.0,
+      "limb_length_error_m": 8.379925620083384e-08,
+      "half_frame_rotation_deg": 0.4861793217847074,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020059781937751903,
+      "sword_min_z": -0.0020127297998258423
+    },
+    {
+      "frame": 104.5,
+      "limb_length_error_m": 1.2819740466407659e-07,
+      "half_frame_rotation_deg": 0.5664806285569308
+    },
+    {
+      "frame": 105.0,
+      "limb_length_error_m": 1.2256435216739803e-07,
+      "half_frame_rotation_deg": 0.5706105451272614,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019904522654775436,
+      "sword_min_z": -0.0020127545655190017
+    },
+    {
+      "frame": 105.5,
+      "limb_length_error_m": 9.049375016001449e-08,
+      "half_frame_rotation_deg": 0.6464930930324567
+    },
+    {
+      "frame": 106.0,
+      "limb_length_error_m": 7.852508593364504e-08,
+      "half_frame_rotation_deg": 0.6501149075615618,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.0199378601623047,
+      "sword_min_z": -0.0020127568147216557
+    },
+    {
+      "frame": 106.5,
+      "limb_length_error_m": 8.27392730162746e-08,
+      "half_frame_rotation_deg": 0.4458716007281118
+    },
+    {
+      "frame": 107.0,
+      "limb_length_error_m": 7.085654370186933e-08,
+      "half_frame_rotation_deg": 0.4476235442502201,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019966641407501123,
+      "sword_min_z": -0.0020127847759350177
+    },
+    {
+      "frame": 107.5,
+      "limb_length_error_m": 9.135160100592898e-08,
+      "half_frame_rotation_deg": 0.33571759148659897
+    },
+    {
+      "frame": 108.0,
+      "limb_length_error_m": 1.1021310009073915e-07,
+      "half_frame_rotation_deg": 0.3380409230214611,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019974976262366134,
+      "sword_min_z": -0.002012799225467675
+    },
+    {
+      "frame": 108.5,
+      "limb_length_error_m": 9.185444344028681e-08,
+      "half_frame_rotation_deg": 0.2564085030934521
+    },
+    {
+      "frame": 109.0,
+      "limb_length_error_m": 1.1787014167485843e-07,
+      "half_frame_rotation_deg": 0.2564085030934521,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019974005640395254,
+      "sword_min_z": -0.0020128130741824644
+    },
+    {
+      "frame": 109.5,
+      "limb_length_error_m": 6.802064891897608e-08,
+      "half_frame_rotation_deg": 0.5395908141248253
+    },
+    {
+      "frame": 110.0,
+      "limb_length_error_m": 1.0599833144553372e-07,
+      "half_frame_rotation_deg": 0.5381383317091398,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019965047277983067,
+      "sword_min_z": -0.002012814721145381
+    },
+    {
+      "frame": 110.5,
+      "limb_length_error_m": 9.545620224815643e-08,
+      "half_frame_rotation_deg": 0.47146794808614617
+    },
+    {
+      "frame": 111.0,
+      "limb_length_error_m": 1.1223708892837969e-07,
+      "half_frame_rotation_deg": 0.4698049037449539,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019956041385703366,
+      "sword_min_z": -0.002012830112278735
+    },
+    {
+      "frame": 111.5,
+      "limb_length_error_m": 9.489693986175496e-08,
+      "half_frame_rotation_deg": 0.33337806493288447
+    },
+    {
+      "frame": 112.0,
+      "limb_length_error_m": 9.349405069580818e-08,
+      "half_frame_rotation_deg": 0.3310219965147739,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019947908735788056,
+      "sword_min_z": -0.0020128323784727627
+    },
+    {
+      "frame": 112.5,
+      "limb_length_error_m": 1.292153557486131e-07,
+      "half_frame_rotation_deg": 0.2373881338022591
+    },
+    {
+      "frame": 113.0,
+      "limb_length_error_m": 8.566741627191732e-08,
+      "half_frame_rotation_deg": 0.2373881338022591,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01994307968456646,
+      "sword_min_z": -0.002006711893174147
+    },
+    {
+      "frame": 113.5,
+      "limb_length_error_m": 8.192157169295555e-08,
+      "half_frame_rotation_deg": 0.2017411097196981
+    },
+    {
+      "frame": 114.0,
+      "limb_length_error_m": 9.4732225314198e-08,
+      "half_frame_rotation_deg": 0.19782343594174043,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01993984490932918,
+      "sword_min_z": -0.0020067340065660355
+    },
+    {
+      "frame": 114.5,
+      "limb_length_error_m": 9.285454088958645e-08,
+      "half_frame_rotation_deg": 0.17693865179075874
+    },
+    {
+      "frame": 115.0,
+      "limb_length_error_m": 8.728706876737213e-08,
+      "half_frame_rotation_deg": 0.17245846124184028,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019936340479239173,
+      "sword_min_z": -0.002006760645207377
+    },
+    {
+      "frame": 115.5,
+      "limb_length_error_m": 8.46169574963973e-08,
+      "half_frame_rotation_deg": 0.14265250287968312
+    },
+    {
+      "frame": 116.0,
+      "limb_length_error_m": 7.360158182923016e-08,
+      "half_frame_rotation_deg": 0.14803749339042993,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.0199524687633775,
+      "sword_min_z": -0.002006781268627675
+    },
+    {
+      "frame": 116.5,
+      "limb_length_error_m": 9.665640826606037e-08,
+      "half_frame_rotation_deg": 0.2373881338022591
+    },
+    {
+      "frame": 117.0,
+      "limb_length_error_m": 1.6332826666132227e-07,
+      "half_frame_rotation_deg": 0.23406786145283956,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019984622064274427,
+      "sword_min_z": -0.0020067835075834387
+    },
+    {
+      "frame": 117.5,
+      "limb_length_error_m": 1.736252424888729e-07,
+      "half_frame_rotation_deg": 0.33337806493288447
+    },
+    {
+      "frame": 118.0,
+      "limb_length_error_m": 9.021972566247705e-08,
+      "half_frame_rotation_deg": 0.33337806493288447,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020012944783939945,
+      "sword_min_z": -0.0020067783731188837
+    },
+    {
+      "frame": 118.5,
+      "limb_length_error_m": 1.2256435216739803e-07,
+      "half_frame_rotation_deg": 0.42978271661217654
+    },
+    {
+      "frame": 119.0,
+      "limb_length_error_m": 6.415433291551143e-08,
+      "half_frame_rotation_deg": 0.43159997381822307,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020047800946643712,
+      "sword_min_z": -0.0020067514109217907
+    },
+    {
+      "frame": 119.5,
+      "limb_length_error_m": 7.053432346526556e-08,
+      "half_frame_rotation_deg": 0.38359398923678845
+    },
+    {
+      "frame": 120.0,
+      "limb_length_error_m": 1.0641264885924429e-07,
+      "half_frame_rotation_deg": 0.38359398923678845,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019907628085176543,
+      "sword_min_z": -0.00200671232094652
+    },
+    {
+      "frame": 120.5,
+      "limb_length_error_m": 1.3925151265414826e-07,
+      "half_frame_rotation_deg": 0.055952909680744456
+    },
+    {
+      "frame": 121.0,
+      "limb_length_error_m": 6.32338500866636e-08,
+      "half_frame_rotation_deg": 0.06852804166478502,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01995506219876353,
+      "sword_min_z": -0.0020067160592903838
+    },
+    {
+      "frame": 121.5,
+      "limb_length_error_m": 9.008478385474916e-08,
+      "half_frame_rotation_deg": 0.3064667994379169
+    },
+    {
+      "frame": 122.0,
+      "limb_length_error_m": 8.098272943901641e-08,
+      "half_frame_rotation_deg": 0.3039021701262829,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020013004390511846,
+      "sword_min_z": -0.0020128394904235167
+    },
+    {
+      "frame": 122.5,
+      "limb_length_error_m": 9.029384465120138e-08,
+      "half_frame_rotation_deg": 0.36476849378035237
+    },
+    {
+      "frame": 123.0,
+      "limb_length_error_m": 1.3673783882950374e-07,
+      "half_frame_rotation_deg": 0.36476849378035237,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.02006037331713159,
+      "sword_min_z": -0.0020128167313537455
+    },
+    {
+      "frame": 123.5,
+      "limb_length_error_m": 6.284318954108414e-08,
+      "half_frame_rotation_deg": 0.23069980445965635
+    },
+    {
+      "frame": 124.0,
+      "limb_length_error_m": 1.237258153152787e-07,
+      "half_frame_rotation_deg": 0.23069980445965635,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019918712113531994,
+      "sword_min_z": -0.0020128090435303746
+    },
+    {
+      "frame": 124.5,
+      "limb_length_error_m": 1.084817203844679e-07,
+      "half_frame_rotation_deg": 0.10467831195095843
+    },
+    {
+      "frame": 125.0,
+      "limb_length_error_m": 8.086158850839631e-08,
+      "half_frame_rotation_deg": 0.11190581936148891,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019970726854978943,
+      "sword_min_z": -0.0020128015600667376
+    },
+    {
+      "frame": 125.5,
+      "limb_length_error_m": 1.0738591915693263e-07,
+      "half_frame_rotation_deg": 0.03956468118525214
+    },
+    {
+      "frame": 126.0,
+      "limb_length_error_m": 1.4676224877052668e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020025362983270983,
+      "sword_min_z": -0.0020127964437381338
+    },
+    {
+      "frame": 126.5,
+      "limb_length_error_m": 6.252874651391238e-08,
+      "half_frame_rotation_deg": 0.1312212074681015
+    },
+    {
+      "frame": 127.0,
+      "limb_length_error_m": 9.729861427665298e-08,
+      "half_frame_rotation_deg": 0.12511451142200766,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.020073520562791075,
+      "sword_min_z": -0.002012785260044704
+    },
+    {
+      "frame": 127.5,
+      "limb_length_error_m": 6.004429692341162e-08,
+      "half_frame_rotation_deg": 0.23406786145283956
+    },
+    {
+      "frame": 128.0,
+      "limb_length_error_m": 9.049375016001449e-08,
+      "half_frame_rotation_deg": 0.23406786145283956,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01992793830322573,
+      "sword_min_z": -0.0020127743963275976
+    },
+    {
+      "frame": 128.5,
+      "limb_length_error_m": 9.246381127425707e-08,
+      "half_frame_rotation_deg": 0.3380409230214611
+    },
+    {
+      "frame": 129.0,
+      "limb_length_error_m": 6.429556489995214e-08,
+      "half_frame_rotation_deg": 0.3380409230214611,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01996109038001495,
+      "sword_min_z": -0.0020127645527279123
+    },
+    {
+      "frame": 129.5,
+      "limb_length_error_m": 1.473679532848493e-07,
+      "half_frame_rotation_deg": 0.18974557664965
+    },
+    {
+      "frame": 130.0,
+      "limb_length_error_m": 6.394891455263618e-08,
+      "half_frame_rotation_deg": 0.18974557664965,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.02000960229926879,
+      "sword_min_z": -0.002012750874397992
+    },
+    {
+      "frame": 130.5,
+      "limb_length_error_m": 9.725768476687158e-08,
+      "half_frame_rotation_deg": 0.16312936999074168
+    },
+    {
+      "frame": 131.0,
+      "limb_length_error_m": 7.826115711040416e-08,
+      "half_frame_rotation_deg": 0.16312936999074168,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.02006000302045946,
+      "sword_min_z": -0.002012735421666554
+    },
+    {
+      "frame": 131.5,
+      "limb_length_error_m": 9.907949699572427e-08,
+      "half_frame_rotation_deg": 0.2825484107794578
+    },
+    {
+      "frame": 132.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.2825484107794578,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915872383014344,
+      "sword_min_z": -0.0020127343313961765
+    },
+    {
+      "frame": 132.5,
+      "limb_length_error_m": 5.1818825161364934e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 133.0,
+      "limb_length_error_m": 8.192157169295555e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01991594149584089,
+      "sword_min_z": -0.0020127264718569314
+    },
+    {
+      "frame": 133.5,
+      "limb_length_error_m": 1.244420363422094e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 134.0,
+      "limb_length_error_m": 7.53496758598704e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915687708295854,
+      "sword_min_z": -0.0020127264718569314
+    },
+    {
+      "frame": 134.5,
+      "limb_length_error_m": 1.244420363422094e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 135.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915693611630342,
+      "sword_min_z": -0.0020127264718569314
+    },
+    {
+      "frame": 135.5,
+      "limb_length_error_m": 4.90870245839492e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 136.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915693576424226,
+      "sword_min_z": -0.0020127264718569314
+    },
+    {
+      "frame": 136.5,
+      "limb_length_error_m": 5.021292970308622e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 137.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915693576424226,
+      "sword_min_z": -0.002012728568273392
+    },
+    {
+      "frame": 137.5,
+      "limb_length_error_m": 1.244420363422094e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 138.0,
+      "limb_length_error_m": 6.959548118357084e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915665119980663,
+      "sword_min_z": -0.0020127264718569314
+    },
+    {
+      "frame": 138.5,
+      "limb_length_error_m": 7.335085033810529e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 139.0,
+      "limb_length_error_m": 1.1505361532937464e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01991579784051639,
+      "sword_min_z": -0.0020127195602375157
+    },
+    {
+      "frame": 139.5,
+      "limb_length_error_m": 1.1505361532937464e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 140.0,
+      "limb_length_error_m": 1.1787014167485843e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915920985622643,
+      "sword_min_z": -0.002012716406366421
+    },
+    {
+      "frame": 140.5,
+      "limb_length_error_m": 7.241200805641057e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 141.0,
+      "limb_length_error_m": 1.2631972051702078e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.0199162136575885,
+      "sword_min_z": -0.002012727475101117
+    },
+    {
+      "frame": 141.5,
+      "limb_length_error_m": 4.90870245839492e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 142.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.0199156925155472,
+      "sword_min_z": -0.0020127253233428975
+    },
+    {
+      "frame": 142.5,
+      "limb_length_error_m": 6.033353735016012e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 143.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.0199156925155472,
+      "sword_min_z": -0.0020127354799102104
+    },
+    {
+      "frame": 143.5,
+      "limb_length_error_m": 5.021292970308622e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 144.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915841014748553,
+      "sword_min_z": -0.0020127315771705165
+    },
+    {
+      "frame": 144.5,
+      "limb_length_error_m": 8.28604139468947e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 145.0,
+      "limb_length_error_m": 9.4732225314198e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01991562089828336,
+      "sword_min_z": -0.002012729570699555
+    },
+    {
+      "frame": 145.5,
+      "limb_length_error_m": 7.992274625445717e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 146.0,
+      "limb_length_error_m": 1.2256435216739803e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019916003559400902,
+      "sword_min_z": -0.0020127233180032428
+    },
+    {
+      "frame": 146.5,
+      "limb_length_error_m": 1.1223708892837969e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 147.0,
+      "limb_length_error_m": 1.159924574445359e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915798795775097,
+      "sword_min_z": -0.0020127233180032428
+    },
+    {
+      "frame": 147.5,
+      "limb_length_error_m": 8.28604139468947e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 148.0,
+      "limb_length_error_m": 8.28604139468947e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01991586963548725,
+      "sword_min_z": -0.0020127233180032428
+    },
+    {
+      "frame": 148.5,
+      "limb_length_error_m": 8.47380984270174e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 149.0,
+      "limb_length_error_m": 1.0505948930261688e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019916070544024528,
+      "sword_min_z": -0.0020127233180032428
+    },
+    {
+      "frame": 149.5,
+      "limb_length_error_m": 1.4112919671793733e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 150.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01991607891607608,
+      "sword_min_z": -0.0020127264721702155
+    },
+    {
+      "frame": 150.5,
+      "limb_length_error_m": 5.025987350609773e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 151.0,
+      "limb_length_error_m": 1.141147731864578e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915716657881943,
+      "sword_min_z": -0.0020127233180032428
+    },
+    {
+      "frame": 151.5,
+      "limb_length_error_m": 7.241200805641057e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 152.0,
+      "limb_length_error_m": 1.0505948930261688e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01991595228470716,
+      "sword_min_z": -0.002012716406366421
+    },
+    {
+      "frame": 152.5,
+      "limb_length_error_m": 1.0505948930261688e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 153.0,
+      "limb_length_error_m": 8.004388718507727e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915713190060608,
+      "sword_min_z": -0.002012727475101117
+    },
+    {
+      "frame": 153.5,
+      "limb_length_error_m": 7.992274625445717e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 154.0,
+      "limb_length_error_m": 1.1223708892837969e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915598098474457,
+      "sword_min_z": -0.0020127253233428975
+    },
+    {
+      "frame": 154.5,
+      "limb_length_error_m": 1.244420363422094e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 155.0,
+      "limb_length_error_m": 1.0505948930261688e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019916109779275493,
+      "sword_min_z": -0.0020127284775272765
+    },
+    {
+      "frame": 155.5,
+      "limb_length_error_m": 7.335085033810529e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 156.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915799107600607,
+      "sword_min_z": -0.0020127354802234945
+    },
+    {
+      "frame": 156.5,
+      "limb_length_error_m": 8.098272943901641e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 157.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915911453781687,
+      "sword_min_z": -0.0020127284775272765
+    },
+    {
+      "frame": 157.5,
+      "limb_length_error_m": 8.098272943901641e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 158.0,
+      "limb_length_error_m": 1.2068666799258665e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.01991576953830912,
+      "sword_min_z": -0.0020127354802234945
+    },
+    {
+      "frame": 158.5,
+      "limb_length_error_m": 7.522853490149473e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 159.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915911114875395,
+      "sword_min_z": -0.0020127284775272765
+    },
+    {
+      "frame": 159.5,
+      "limb_length_error_m": 1.253808784296151e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 160.0,
+      "limb_length_error_m": 6.636208133015131e-08,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915734637284715,
+      "sword_min_z": -0.0020127354802234945
+    },
+    {
+      "frame": 160.5,
+      "limb_length_error_m": 1.1693129955969717e-07,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 161.0,
+      "limb_length_error_m": 1.0412064713194447e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915945191663675,
+      "sword_min_z": -0.0020127284775272765
+    },
+    {
+      "frame": 161.5,
+      "limb_length_error_m": 8.28604139468947e-08,
+      "half_frame_rotation_deg": 0.0
+    },
+    {
+      "frame": 162.0,
+      "limb_length_error_m": 1.0412064713194447e-07,
+      "half_frame_rotation_deg": 0.0,
+      "shield_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_contacts": {
+        "Varangian_Armour_Torso": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_BG | legs": 0,
+        "Varangian_Armour_Torso | legs": 0
+      },
+      "sword_shield": 0,
+      "shield_min_z": 0.019915994138207715,
+      "sword_min_z": -0.0020127354802234945
+    }
+  ],
+  "all_passed": true,
+  "limits": [
+    "Actual sampled surface intersections, no containment or continuous contact proof.",
+    "Cloth surfaces excluded; separate fresh solve and visual review.",
+    "Body-first Bullet is fitted onto original native lengths with explicit floor fit; shield arm additionally uses a native-length outward/reach and forearm-roll guide. Clinical calibration absent.",
+    "Shield guard mount retained through frame1; during death a shared anchor and bounded75deg passive pivot replace the rigid relative transform gate. Local angles are bounded geometrically to75deg with .01deg numerical decomposition tolerance. No shield rigid body or native strap solver; loosened attachment is an artist approximation."
+  ]
+}

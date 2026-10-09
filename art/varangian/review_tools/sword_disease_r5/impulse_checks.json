@@ -1,0 +1,121 @@
+{
+  "all_passed": true,
+  "authoring_sha256": "be1897a03e0e75efd2b63e166ffc0c3b5aafb5a0ae48cb195f58eebab6b575c1",
+  "force_pulse": {
+    "method": "Native Bullet scene gravity includes brief horizontal acceleration as an art stand-in for an impact shove. Force scales with segment mass; all physical segments and sword share it. This is not a calibrated point-contact impact.",
+    "direction_world": [
+      0,
+      -1,
+      0
+    ],
+    "horizontal_acceleration_m_s2": 4,
+    "active_frames": [
+      2,
+      6
+    ],
+    "ends_at_frame": 7,
+    "nominal_duration_seconds": 0.16666666666666666,
+    "nominal_unrestrained_delta_velocity_m_s": 0.6666666666666666,
+    "vertical_acceleration_m_s2": -9.81,
+    "nominal_segment_force_N": {
+      "pelvis": 46.0,
+      "spine_01": 35.20000076293945,
+      "spine_02": 37.599998474121094,
+      "spine_03": 53.071998596191406,
+      "neck_01": 3.200000047683716,
+      "Head": 31.007999420166016,
+      "clavicle_l": 1.600000023841858,
+      "upperarm_l": 14.67199993133545,
+      "lowerarm_l": 20.18400001525879,
+      "hand_l": 1.9520000219345093,
+      "thigh_l": 49.3120002746582,
+      "calf_l": 13.855999946594238,
+      "foot_l": 4.383999824523926,
+      "clavicle_r": 1.600000023841858,
+      "upperarm_r": 8.67199993133545,
+      "lowerarm_r": 6.184000015258789,
+      "hand_r": 1.9520000219345093,
+      "thigh_r": 49.3120002746582,
+      "calf_r": 13.855999946594238,
+      "foot_r": 4.383999824523926,
+      "sword": 5.199999809265137
+    }
+  },
+  "native_acceleration_samples": [
+    {
+      "frame": 0,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        0.0,
+        -9.8100004196167
+      ]
+    },
+    {
+      "frame": 1,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        0.0,
+        -9.8100004196167
+      ]
+    },
+    {
+      "frame": 2,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        -4.0,
+        -9.8100004196167
+      ]
+    },
+    {
+      "frame": 3,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        -4.0,
+        -9.8100004196167
+      ]
+    },
+    {
+      "frame": 4,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        -4.0,
+        -9.8100004196167
+      ]
+    },
+    {
+      "frame": 5,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        -4.0,
+        -9.8100004196167
+      ]
+    },
+    {
+      "frame": 6,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        -4.0,
+        -9.8100004196167
+      ]
+    },
+    {
+      "frame": 7,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        0.0,
+        -9.8100004196167
+      ]
+    },
+    {
+      "frame": 8,
+      "actual_scene_acceleration_m_s2": [
+        0.0,
+        0.0,
+        -9.8100004196167
+      ]
+    }
+  ],
+  "baseline_r4_head_y_displacement_by8_m": -0.013574294745922089,
+  "candidate_head_y_displacement_by8_m": -0.11080856621265411,
+  "limits": "Verifies actual native acceleration pulse/release and observed trajectory change. Global horizontal acceleration approximates a shove, not a calibrated external point-contact force or proof of natural motion."
+}
