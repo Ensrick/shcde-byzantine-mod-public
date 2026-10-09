@@ -6,8 +6,9 @@ previous sword behavior. This is a rigid equipment replacement, not new motion.
 The original eight action scenes are immutable. `prepare_asset.py --source
 <approved R3 blend>` joins the approved evaluated pieces in the original sword
 and scabbard local frames. `icon_bearer_spathion.py` swaps only those mesh
-pointers in each temporary renderer scene, including the two dropped swords.
-Original objects, parents, matrices, action keys, visibility, colliders and
+pointers in each temporary renderer scene, including the visible keyed death
+drops and hidden baked rigid-body sword helpers. Original objects, parents,
+matrices, action keys, visibility, native cloth collision helpers/settings and
 cloth caches remain intact. The existing camera, scale, team masks, shadow,
 timing and gameplay controller are retained. No other unit adopts this gear.
 

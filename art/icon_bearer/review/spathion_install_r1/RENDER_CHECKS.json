@@ -1,0 +1,159 @@
+{
+  "state": "RENDERED",
+  "totalFrames": 3712,
+  "blocks": {
+    "walk": {
+      "frames": 256,
+      "facings": 8,
+      "phases": 16,
+      "normal": 128,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_walk_r86/icon_bearer_walk_r86_LOCAL.blend",
+      "sourceSha256": "9be13287cedecd66a321ec58494c06c9789e926b1049cdbd15c3e5d135154401"
+    },
+    "run": {
+      "frames": 256,
+      "facings": 8,
+      "phases": 16,
+      "normal": 128,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_run_r88/icon_bearer_run_r88_LOCAL.blend",
+      "sourceSha256": "fc83c15a1ceffdceb11d55a7408f71b8e5fe8262b6e80851c33241868ef0a1ab"
+    },
+    "idle": {
+      "frames": 256,
+      "facings": 8,
+      "phases": 32,
+      "normal": 256,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_idle_r89/icon_bearer_idle_r89_LOCAL.blend",
+      "sourceSha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218"
+    },
+    "heal": {
+      "frames": 256,
+      "facings": 8,
+      "phases": 32,
+      "normal": 256,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_idle_r89/icon_bearer_idle_r89_LOCAL.blend",
+      "sourceSha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218"
+    },
+    "death_arrow": {
+      "frames": 192,
+      "facings": 8,
+      "phases": 24,
+      "normal": 192,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_death_arrow_r90d/icon_bearer_death_arrow_r90d_LOCAL.blend",
+      "sourceSha256": "b8074156bf1543d4a0c20e8b70cc2b49e257cdb5a49dc079e00fde9e016a1570"
+    },
+    "death_struck": {
+      "frames": 192,
+      "facings": 8,
+      "phases": 24,
+      "normal": 192,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_death_melee_r91/icon_bearer_death_melee_r91_LOCAL.blend",
+      "sourceSha256": "fdb638530a45993d3bc121a112456798d503139ff66f4a7c7f5832235e68df30"
+    },
+    "death_doubled": {
+      "frames": 192,
+      "facings": 8,
+      "phases": 24,
+      "normal": 192,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_death_melee_r91/icon_bearer_death_melee_r91_LOCAL.blend",
+      "sourceSha256": "fdb638530a45993d3bc121a112456798d503139ff66f4a7c7f5832235e68df30"
+    },
+    "thrust": {
+      "frames": 512,
+      "facings": 8,
+      "phases": 64,
+      "normal": 512,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_thrust_r94/icon_bearer_thrust_r94_LOCAL.blend",
+      "sourceSha256": "8cfbf0e32351778d72e4ae1a85a76e1b3f7ec502fbba7d2f924d071d66bda560"
+    },
+    "cut": {
+      "frames": 512,
+      "facings": 8,
+      "phases": 64,
+      "normal": 512,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_varangian_cut_response_r17/icon_bearer_varangian_cut_response_r17_LOCAL.blend",
+      "sourceSha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218"
+    },
+    "victory": {
+      "frames": 1088,
+      "facings": 8,
+      "phases": 136,
+      "normal": 1088,
+      "mask": "native 3D material pass",
+      "camera": "unchanged30deg/57.37px-per-m",
+      "source": "art/icon_bearer/final_scenes/icon_bearer_victory_r11/icon_bearer_victory_r11_LOCAL.blend",
+      "sourceSha256": "f0713e4e77c94c485644f65ebf6ce98bcd6c45297eaaaa86796813246970c067"
+    }
+  },
+  "renderInputs": {
+    "art/hoplite/sprites/finish_sprites.py": "6b78483f57a5dd2406aa04cde0e8829b398d9b9db508df9262296daf9fbe084d",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art/icon_bearer/ANIMATION_CHECKLIST.json": "8ae6c4111e37a378e1f01ab0082f09fd1e17b90cf0fd5b244068fc4ce548f89b",
+    "art/icon_bearer/final_scenes/icon_bearer_death_arrow_r90d/body_receipt.json": "7aaabfa7813d6ce6273252dd5967c91da4180c130bb161a5f270ea09fc456085",
+    "art/icon_bearer/final_scenes/icon_bearer_death_arrow_r90d/icon_bearer_death_arrow_r90d_LOCAL.blend": "b8074156bf1543d4a0c20e8b70cc2b49e257cdb5a49dc079e00fde9e016a1570",
+    "art/icon_bearer/final_scenes/icon_bearer_death_arrow_r90d/receipt.json": "758f347b5a6f21a52ba9b5dc1949740277d53a7e0be1ce0fa8c8713cf59fa0e0",
+    "art/icon_bearer/final_scenes/icon_bearer_death_melee_r91/body_receipt.json": "e01dadfb4b98cafe53eb3159501e93ffe2c50adc1b717b260576a65bd2e77d2d",
+    "art/icon_bearer/final_scenes/icon_bearer_death_melee_r91/icon_bearer_death_melee_r91_LOCAL.blend": "fdb638530a45993d3bc121a112456798d503139ff66f4a7c7f5832235e68df30",
+    "art/icon_bearer/final_scenes/icon_bearer_death_melee_r91/receipt.json": "f321760ec38da080548601d3348f369cce6d805d84345509fed0e9a4b40fdda2",
+    "art/icon_bearer/final_scenes/icon_bearer_idle_r89/body_receipt.json": "bf526b0a83dbd798ada5f5567b760766d69243021f2101dbe5fd75f170bfe01a",
+    "art/icon_bearer/final_scenes/icon_bearer_idle_r89/icon_bearer_idle_r89_LOCAL.blend": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218",
+    "art/icon_bearer/final_scenes/icon_bearer_idle_r89/receipt.json": "91c533ecc8820a679b573a6a1cdb828d67240dcc43915c26fd94a74971eceb9d",
+    "art/icon_bearer/final_scenes/icon_bearer_run_r88/body_receipt.json": "efb9c3ea937225bdba6753a9407cb4a98570db54239969adcbd799e692f3e5bd",
+    "art/icon_bearer/final_scenes/icon_bearer_run_r88/icon_bearer_run_r88_LOCAL.blend": "fc83c15a1ceffdceb11d55a7408f71b8e5fe8262b6e80851c33241868ef0a1ab",
+    "art/icon_bearer/final_scenes/icon_bearer_run_r88/receipt.json": "7197ddecb50949071fd74009b22a325ad868a6e5f75846fd50822007c9dbbc3c",
+    "art/icon_bearer/final_scenes/icon_bearer_walk_r86/body_receipt.json": "04701847ad1f336f92d0ae1906360cd4e541930b54bc74dad5fe385842a879e9",
+    "art/icon_bearer/final_scenes/icon_bearer_walk_r86/icon_bearer_walk_r86_LOCAL.blend": "9be13287cedecd66a321ec58494c06c9789e926b1049cdbd15c3e5d135154401",
+    "art/icon_bearer/final_scenes/icon_bearer_walk_r86/receipt.json": "a98e9c29914308e08430625fb492069531bc73cb1b6e4551fa79e0cca451c5dd",
+    "art/icon_bearer/review/spathion_fit_r1/APPROVAL.json": "812cc1673791614446a83b1a2e3f40bd6a7056c29feb39a3c2dae5d2d7e72396",
+    "art/icon_bearer/review/spathion_install_r1/approved_r3_prop_meshes.blend": "69b180fdb1dd9393ecd64e52d2f10cace6e62da9c1e5dd73f20527ccde8d23c1",
+    "art/icon_bearer/review/spathion_install_r1/asset.json": "03449401e5e3f0e39ccf035abccdbec3b30c72dee18b5bf85e41dab2f6672f75",
+    "runtime/preview/tools/build_preview_assets.py": "86449500a0174c20adf54465328842786e01dbfc660fb87a4b93fa010fbad282",
+    "runtime/preview/tools/icon_bearer_spathion.py": "ed75b2cbf446e3557c13219692f6f30c3fa43735025b6c1055c7a31f8bc6da7d",
+    "runtime/preview/tools/identity_gear.py": "c5d3d85c9fb00128724e8c92182ffcffdfa4182de875b9efadb62a558bc52af1",
+    "runtime/preview/tools/render_identity_sprites.py": "fce753b3662079ae3bd847c18ddf59cbf7fb2013bf7bec5efb4c986eb23790d7",
+    "runtime/preview/tools/unit_icon_bearer_final.py": "d3ffb14c349ae5167df0db83465fd82382500d238f85ae12b5fef19cb96d7069",
+    "art/icon_bearer/cut_playback.json": "e6cd42ce797b51c76699e3acf7fda5ca9afa837ccdcc59350c8b49f219eac8eb",
+    "art/icon_bearer/final_scenes/icon_bearer_thrust_r94/icon_bearer_thrust_r94_LOCAL.blend": "8cfbf0e32351778d72e4ae1a85a76e1b3f7ec502fbba7d2f924d071d66bda560",
+    "art/icon_bearer/final_scenes/icon_bearer_varangian_cut_response_r17/icon_bearer_varangian_cut_response_r17_LOCAL.blend": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+    "art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json": "66457c9cde008599b1e47e8144fb69bb58034def0fe23042a0d905ec699fd157",
+    "runtime/preview/tools/icon_bearer_cut_timing.py": "80a3a34441a863391a3d2c70af9249afd260021eb10928774d4d9789b1be6ef9",
+    "runtime/preview/tools/unit_icon_bearer_attacks.py": "b25cf5db980ffc9927f35ca4ebb53a8f47c273bb2edc826b44bc440781fd9790",
+    "art/icon_bearer/final_scenes/icon_bearer_victory_r11/icon_bearer_victory_r11_LOCAL.blend": "f0713e4e77c94c485644f65ebf6ce98bcd6c45297eaaaa86796813246970c067",
+    "art/icon_bearer/review/victory_r8/CURRENT.json": "5033dbc7f5b21552d670122bcc08d30eb275dd80b1aaf8eaa368eadadd872559",
+    "runtime/preview/tools/unit_icon_bearer_victory.py": "375460fe40183331012b1206ff2f298a5be528d2976f9d9b71c554f4452c398d"
+  },
+  "checks": "Complete phases/facings/alternates, fixed camera, immutable source hashes, rendered team masks; pack round-trip and dedicated atlas gates",
+  "review": "Agent visual review required separately; GIFs at45ms/frame for attachment inspection, not a gameplay clock; live acceptance pending",
+  "agentVisualReview": {
+    "reviewer": "Sol; self-review",
+    "date": "2026-10-09",
+    "media": [
+      "base_sprite_review.png",
+      "attacks_sprite_review.png",
+      "victory_sprite_review.png"
+    ],
+    "coverage": "Beginning, middle and recovery/end finished sprites in facings 3 and 5 for all ten blocks; static equipped R3 approval retained. All phases/eight facings checked by export, coverage and atlas gates.",
+    "observation": "Approved sword/sheath visible in held and dropped states; representative attachment, recovery, shadow and framing reviewed without an obvious new artifact.",
+    "preservation": "Source scenes and controller behavior hashes preserved; 48 death samples retain body, bones and cloth exactly.",
+    "limits": "Representative visual inspection, not every frame viewed manually or a new cloth/contact simulation. Author in-game acceptance pending."
+  }
+}

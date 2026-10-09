@@ -2,7 +2,8 @@
 
 Install from committed FINAL.json; no desktop/game launch, no dependency swap.
 Snapshots and rollback live on the game's drive. Shared owner receipt changes
-are exact owned JSON object replacements through rowcommit, not a whole rewrite.
+are semantic owned JSON object replacements through the tested private-index
+receipt helper, not a whole shared-file rewrite.
 """
 import argparse
 import copy
@@ -97,6 +98,10 @@ def main():
         if unit != 'IconBearer':
             writes[target + '/sources.json'] = sources
         previous = game / target / 'frames.tsv'
+        previous_manifest=json.loads((previous.parent/'manifest.json').read_text())
+        previous_names={'manifest.json','frames.tsv'} | {n for page in previous_manifest['pages'] for n in (page['name'],page['mask'])}
+        if unit != 'IconBearer':previous_names.add('sources.json')
+        assert {p.name for p in previous.parent.iterdir()} == previous_names, ('Unexpected file in owned bank',unit)
         def slots(path):
             return {tuple(line.split('\t')[:2]) for line in path.read_text().splitlines()[1:]}
         assert slots(previous) == slots(atlas / 'frames.tsv'), ('Slot coverage changed', unit)
