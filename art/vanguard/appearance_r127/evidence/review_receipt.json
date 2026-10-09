@@ -1,0 +1,256 @@
+{
+  "state": "PROPOSED small 3D review, not exported/installed",
+  "source": {
+    "name": "rest_javelin",
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+    "sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+    "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+    "first": 3808,
+    "samples": [
+      1.0,
+      5.875,
+      10.75,
+      15.625,
+      20.5,
+      25.375,
+      30.25,
+      35.125,
+      40.0,
+      44.875,
+      49.75,
+      54.625,
+      59.5,
+      64.375,
+      69.25,
+      74.125,
+      79.0,
+      83.875,
+      88.75,
+      93.625,
+      98.5,
+      103.375,
+      108.25,
+      113.125,
+      118.0,
+      122.875,
+      127.75,
+      132.625,
+      137.5,
+      142.375,
+      147.25,
+      152.125
+    ],
+    "kind": "idle",
+    "authority": "javelin_palm_r105/manifest.json"
+  },
+  "change": {
+    "allowed_materials": [
+      "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team",
+      "Kite_Shield_Back",
+      "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team",
+      "Vanguard_Look2_Skirt_Team",
+      "Kite_Shield_Pad",
+      "Kite_Shield_Leather",
+      "Vanguard_Bold_Scratches_Helmet_R32_0",
+      "Vanguard_Look2_Linen_Team",
+      "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team",
+      "Vanguard_Nordwar_Scale_Original_PBR_R17",
+      "Vanguard_Bold_Scratches_Helmet_R32_1",
+      "Kite_Shield_Straps"
+    ],
+    "shield_meshes": [
+      "Kite_Shield_Model"
+    ],
+    "new_uv": "Vanguard_R125_PaintProjection",
+    "pattern": "chevrons_white",
+    "mask_strength": 0.94,
+    "boss_policy": "only chevrons and diagonal stripes retain boss",
+    "new_modifier": "Vanguard_R126_PatternBoss",
+    "cross_layout": "Exact R125 top-row artwork; uniform physical projection, not R126 smaller raised redraw"
+  },
+  "chi_rho_face_fit": {
+    "original_uniform_placement": {
+      "size": 0.7,
+      "center_z": -0.18,
+      "margin": 0,
+      "boundary_samples": 800,
+      "outside": 0,
+      "minimum_clearance": 0.027990805361628845
+    },
+    "candidate": {
+      "size": 0.7,
+      "center_z": -0.18,
+      "margin": 0.008,
+      "boundary_samples": 800,
+      "outside": 0,
+      "minimum_clearance": 0.027990805361628845
+    },
+    "finding": "Original size already fits; presumed clipping disproved by actual face-boundary check. Preserve size/position, correct outward-facing orientation only."
+  },
+  "cross_projections": {
+    "cross_bs_gold": {
+      "donor_width": 0.4532494843006134,
+      "donor_height": 1.0045999884605408,
+      "uniform_metres_factor": 1.1584180354046563,
+      "physical_width": 0.5250523771516902,
+      "physical_height": 1.163746745,
+      "x_uv_factor": 0.9923193012217807
+    },
+    "four_discs_gold": {
+      "donor_width": 0.4532494843006134,
+      "donor_height": 1.0045999884605408,
+      "uniform_metres_factor": 1.1584180354046563,
+      "physical_width": 0.5250523771516902,
+      "physical_height": 1.163746745,
+      "x_uv_factor": 0.9923193012217807
+    }
+  },
+  "boss_tests": [
+    {
+      "pattern": "chevrons_white",
+      "boss_expected": true,
+      "boss_faces": 2865,
+      "other_shield_material_face_counts": {
+        "0": 2865,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    },
+    {
+      "pattern": "chevrons_gold",
+      "boss_expected": true,
+      "boss_faces": 2865,
+      "other_shield_material_face_counts": {
+        "0": 2865,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    },
+    {
+      "pattern": "diagonal_white",
+      "boss_expected": true,
+      "boss_faces": 2865,
+      "other_shield_material_face_counts": {
+        "0": 2865,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    },
+    {
+      "pattern": "diagonal_gold",
+      "boss_expected": true,
+      "boss_faces": 2865,
+      "other_shield_material_face_counts": {
+        "0": 2865,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    },
+    {
+      "pattern": "cross_bs_gold",
+      "boss_expected": false,
+      "boss_faces": 0,
+      "other_shield_material_face_counts": {
+        "0": 0,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    },
+    {
+      "pattern": "four_discs_gold",
+      "boss_expected": false,
+      "boss_faces": 0,
+      "other_shield_material_face_counts": {
+        "0": 0,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    },
+    {
+      "pattern": "crescent_star",
+      "boss_expected": false,
+      "boss_faces": 0,
+      "other_shield_material_face_counts": {
+        "0": 0,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    },
+    {
+      "pattern": "flower_border",
+      "boss_expected": false,
+      "boss_faces": 0,
+      "other_shield_material_face_counts": {
+        "0": 0,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    },
+    {
+      "pattern": "chi_rho_gold",
+      "boss_expected": false,
+      "boss_faces": 0,
+      "other_shield_material_face_counts": {
+        "0": 0,
+        "1": 512,
+        "2": 224,
+        "3": 1056,
+        "4": 154,
+        "5": 844
+      }
+    }
+  ],
+  "body_geometry_rigs_original_materials_original_indices_preserved": true,
+  "mask_index_roundtrip": "pass",
+  "images": [
+    {
+      "key": "cross_bs_gold",
+      "view": "body",
+      "path": "C:\\CodexArtReviews\\vanguard-r127\\review\\cross_bs_gold_body.png",
+      "sha256": "63980354fb0e54102885552dd691659ce64b3f3c6c546068ca3eb466385c3076"
+    },
+    {
+      "key": "cross_bs_gold",
+      "view": "shield",
+      "path": "C:\\CodexArtReviews\\vanguard-r127\\review\\cross_bs_gold_shield.png",
+      "sha256": "bda9a54d00b015d5c3d93856759c63de61fda7aaf664ea4cb8d85fc79df461f2"
+    },
+    {
+      "key": "four_discs_gold",
+      "view": "body",
+      "path": "C:\\CodexArtReviews\\vanguard-r127\\review\\four_discs_gold_body.png",
+      "sha256": "7ebe46d53ed7b252314e1f72bd9ca90640ea6eb7b6d3fc02fcb8a99eb920730c"
+    },
+    {
+      "key": "four_discs_gold",
+      "view": "shield",
+      "path": "C:\\CodexArtReviews\\vanguard-r127\\review\\four_discs_gold_shield.png",
+      "sha256": "7d5add1d0a9c04ab2c95d1d5aa5fb2e7c8b149fcd13f40c2798d389313a10ec9"
+    }
+  ],
+  "limits": "Saved rest pose with source skinning/geometry unchanged. Geometry-nodes boss filtering checked for all9 retained patterns; no complete animation bank or live palette acceptance."
+}
