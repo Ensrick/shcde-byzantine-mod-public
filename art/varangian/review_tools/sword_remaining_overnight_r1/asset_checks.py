@@ -21,5 +21,7 @@ for section in ('meshes','materials'):
   assert n in b[section],('Lost source asset',section,n)
   diff,count=p.field_differences(v,b[section][n]);assert not count,(section,n,diff[:5])
 assert ai==bi,('Decoded source texture pixels changed',ai,bi)
+diff,count=p.field_differences(a['rig'],b['rig']);assert not count,('Original rig rest/modes changed',diff[:5])
+report['original_native_bone_count']=len(a['rig']['bones'])
 report['passed']=True;report['source_snapshot_unsupported']=au;report['candidate_snapshot_unsupported']=bu
 record('asset_checks.json',report);print('ORIGINAL_ASSETS_PRESERVED',len(a['meshes']),len(a['materials']),len(ai),flush=True)

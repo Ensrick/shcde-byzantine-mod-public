@@ -27,6 +27,7 @@ props=[bpy.data.objects[n] for n in ('Varangian_Core_sword_shield_Weapon','Varan
 if ACTION=='arrow':props += [bpy.data.objects['Overnight arrow shaft'],bpy.data.objects['Overnight arrow fletching']]
 for name,signature in source_signatures.items():assert bind_signature(bpy.data.objects[name])==signature,('Underlying body bind/masks changed',name)
 body=[o for o in sc.objects if o.type=='MESH' and not o.hide_render and o not in props and ('Armour' in o.name or 'Helmet' in o.name or o.name in ('CC0_Head_Only','Male_Peasant_Arms','Male_Peasant_Body','Male_Peasant_Legs'))]
+if ACTION=='climb':body.append(bpy.data.objects['Overnight ladder preview only'])
 assert body
 issues=[];mins={o.name:100 for o in props};maxfinger=0
 def mesh(o,dg):

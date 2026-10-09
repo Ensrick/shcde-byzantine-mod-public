@@ -14,7 +14,8 @@ Workers run hidden, below normal priority, with two Blender threads.
 2. Arrow: same approved weighted fall, immediate frame2 arrow, dropped sword.
    Coarse entry search is followed by actual per-frame arrow/body surface tests.
    This is a derivative attempt, not a new independent physics solve.
-3. Ladder: original R7 sword model and fingers, Vanguard R94 checkpoint movement,
+3. Ladder: use `climb_r2` and `progress_climb_r2.json`; the `climb` R1 folder is a
+   preserved failed attempt, not the morning selection. Original R7 sword model and fingers, Vanguard R94 checkpoint movement,
    30 degree lean, sword carried in right hand, shield on back, left arm and legs climb.
    Three continuous cycles are authored for fresh native cloth; the settled final
    cloth cycle is moved back by root travel for the displayed cycle. Ladder is preview only;
@@ -33,7 +34,10 @@ the approved native sources, repair actionable failures, package full clips. Sho
 reviewable attempts at 08:00, and explicitly identify any remaining failure/incomplete
 attempt. Do not mark new animations approved without the author's verdict.
 
-Resume with the bundled Python and this directory's runner.py. It skips only stages
+Resume with the bundled Python and this directory's launch.py (`--climb-r2` selects
+revision_runner.py; no flag selects the death/main batch). The launcher refuses an
+active recorded runner in either batch. Verify actual PID and child command lines
+before launch as well. Workers skip only stages
 whose own completion record has exit_code 0. To rebuild an affected action, archive
 its receipts/logs/candidate/frames first and remove only its dependent stage entries;
 do not mix renders from different candidate hashes. Do not modify donor scenes.
@@ -41,7 +45,7 @@ do not mix renders from different candidate hashes. Do not modify donor scenes.
 The morning report automation should pause itself after delivery. Any overnight prep
 automation should remain quiet and pause when preparation is complete or at 08:00.
 
-## Midnight preparation checkpoint, October 9
+## Historical midnight preparation checkpoint, October 9
 
 Failed checker/native/cloth/crash evidence is preserved under output `failures/20261009_0002`
 and the climb's per-trial failure folders. See output `heartbeat_repair_record.json`.
@@ -63,3 +67,44 @@ freezing an exploded solve. Owned follow-on PID16896 waits for that runner to fi
 then retries the failed death checker stages once using corrected helpers. Verify actual
 PID/command lines and live progress before any further launch. Complete3-view visual
 inspection, contacts, cloth seam, material/gear preservation and author verdict remain pending.
+
+## 01:00 preparation continuation, October 9
+
+This section supersedes the historical PID/inspection state above. At06:30UTC the
+owned main runner45680 and render child41836 were still preparing arrow views.
+Owned revision runner50484 waits for that main batch to finish, then solves new R2
+cloth and runs asset/contact/camera/render/package/video stages serially. Read live
+progress and verify command lines before acting; do not start duplicate workers.
+
+Melee is packaged: all489 native samples inspected across21 game/quarter/side banks,
+including impact, blood growth, cloak settling and final hold. `melee/visual_review.json`
+pins the rendered scene. Asset comparison passes original geometry/material/rest/modes
+and actual decoded textures. Nineteen shield/BG contacts reproduce identical native
+triangle pairs in approved R5, on its left forearm sleeve; raw reports are retained in
+`source_contact_audit.json`. No approved source was changed. MP4s each163 samples,
+30fps; native bank review does not establish real-time playback or in-game acceptance.
+
+Complete R1 climb review (all435 native samples,18 banks) found unbound sword and
+chest clasps floating, plus shield/torso penetration. Exact native/log/media receipts
+remain under `climb`, linked by `failures/climb_rendered_r1`. R2 bone mounts now
+retain the original hand-relative grasp and chest-relative clasps. Shield is16cm lower
+and4cm farther behind its previous mount, same mesh/material/orientation.
+
+Actual preview ladder triangles revealed the original guard sword crossed its rungs.
+An initial contact-free120degree shoulder trial was visually rejected for carrying the
+hand behind the shoulder. A natural upright sword carry preserves the wrist, elbow
+bend,40 finger bases and hand-relative weapon, rotating only the right upper arm.
+The first -60/30degree X/Y trial had four actual ladder contacts at62/63/134/135,
+preserved under `climb_r2/failures/four_ladder_contact_frames`. The -60/35 trial includes
+those phases in its regression; full145-frame checks and fresh-cloth full visual review
+remain mandatory. Precloth scene SHA starts43586f3e; fresh cloth/cameras will change
+the candidate hash. Always use final manifest/render receipts, never mix old proof
+images with new banks. Proof filenames include their exact candidate SHA prefix.
+
+Next heartbeat: read both progress files and stage logs; inspect arrow complete banks;
+run arrow original asset/source-contact audits if absent; inspect R2 all three complete
+native banks, actual cloth contact/seam/ascent/centering/shadow and original appearance.
+The current main runner was loaded before the assets stage was added, so its deaths
+need explicit asset checks (melee done, arrow pending). R2 pipeline includes assets.
+Do not re-author approved R5's body/cloth to remove inherited attachment contacts.
+All three new author verdicts remain pending; no sprites, installation or game use.
