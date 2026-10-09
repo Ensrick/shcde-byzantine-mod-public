@@ -23,11 +23,17 @@ REVIEW.mkdir(exist_ok=True)
 BLADE_BASE = 0.095
 BLADE_TIP = 0.875
 BLADE_WIDTH = 0.060
+BLADE_CURVE_START = 0.780
+BLADE_CURVE_HALF_WIDTH = 0.0185
 GUARD_Z = 0.075
 GRIP_BOTTOM = -0.082
 POMMEL_BOTTOM = -0.159
 SCABBARD_MOUTH = 0.096
 SCABBARD_TIP = 0.898
+SCABBARD_STATIONS = [(.094,.035,.010), (.19,.0325,.010),
+                     (.32,.0285,.0095), (.50,.0265,.0085),
+                     (.67,.0230,.007), (.795,.0210,.006),
+                     (.86,.008,.004), (.89,.004,.0025)]
 
 
 def material(name, color, metallic=0.0, roughness=0.5):
@@ -168,6 +174,24 @@ def smooth_profile(control, steps=3):
     return result
 
 
+def blade_half_width_at(z):
+    """Continuous outline: gentle triangular sides, then a late curved point."""
+    slope = (BLADE_CURVE_HALF_WIDTH-BLADE_WIDTH/2) / (BLADE_CURVE_START-BLADE_BASE)
+    if z <= BLADE_CURVE_START:
+        return BLADE_WIDTH/2 + slope*(z-BLADE_BASE)
+    distance = BLADE_TIP-BLADE_CURVE_START
+    t = (z-BLADE_CURVE_START)/distance
+    return cubic_hermite(BLADE_CURVE_HALF_WIDTH,.00035,slope,-.30,distance,t)
+
+
+def sheath_half_width_at(z):
+    for (az,aw,_),(bz,bw,_) in zip(SCABBARD_STATIONS,SCABBARD_STATIONS[1:]):
+        if z <= bz:
+            t = (z-az)/(bz-az)
+            return aw+(bw-aw)*t
+    return SCABBARD_STATIONS[-1][1]
+
+
 def continuous_hilt(parent, prefix):
     """One rounded mesh for pommel, palm and top ferrule; material boundaries only."""
     controls = [
@@ -275,24 +299,20 @@ def blade(root_ob, prefix):
     # with no broad planar strip down the middle of either face.
     sections = []
     # A gentle triangular taper retains width through most of the blade.
-    # The final 155 mm curves inward more strongly to a sharp fighting tip;
+    # Only the final 95 mm curves inward more strongly to a sharp fighting tip;
     # the photographed replica's slightly blunt point is not copied.
-    straight_end = .720
-    straight_end_width = .0195
     for k in range(9):
         t = k/8
-        z = BLADE_BASE + (straight_end-BLADE_BASE)*t
-        half_width = .030 + (straight_end_width-.030)*t
+        z = BLADE_BASE + (BLADE_CURVE_START-BLADE_BASE)*t
+        half_width = blade_half_width_at(z)
         thickness = .0042 + (.0017-.0042)*t
         sections.append((z, [(-half_width, 0), (0, -thickness),
                              (half_width, 0), (0, thickness)]))
-    tip_distance = BLADE_TIP-straight_end
-    straight_slope = (straight_end_width-.030)/(straight_end-BLADE_BASE)
+    tip_distance = BLADE_TIP-BLADE_CURVE_START
     for k in range(1,7):
         t = k/6
-        z = straight_end + tip_distance*t
-        half_width = cubic_hermite(straight_end_width,.00035,
-                                   straight_slope,-.18,tip_distance,t)
+        z = BLADE_CURVE_START + tip_distance*t
+        half_width = blade_half_width_at(z)
         thickness = cubic_hermite(.0017,.00010,-.0018,-.012,tip_distance,t)
         sections.append((z, [(-half_width, 0), (0, -thickness),
                              (half_width, 0), (0, thickness)]))
@@ -339,11 +359,9 @@ def guard_and_hilt(parent, prefix):
 def scabbard(parent, prefix):
     # Cross-sections account for the steel and thin wood/leather walls; near-tip
     # taper preserves a snug fit and an oval mouth rather than a round tube.
-    stations = [(.094,.035,.010), (.19,.0325,.010), (.32,.0285,.0095),
-                (.50,.0265,.0085), (.67,.0230,.007), (.795,.0155,.006),
-                (.86,.008,.004), (.89,.004,.0025)]
     loft(prefix + "_Leather_over_wood_core",
-         [(z, flat_oval(w,d)) for z,w,d in stations], leather, parent, smooth=True)
+         [(z, flat_oval(w,d)) for z,w,d in SCABBARD_STATIONS],
+         leather, parent, smooth=True)
     # No metal mouth cap on the sheath: the sword's broader cuff closes it.
     loft(prefix + "_Brass_chape", [
         (.858, flat_oval(.010,.005)), (.883, flat_oval(.007,.004)),
@@ -433,6 +451,8 @@ def main():
     render("drawn_side_90", (3,0,.34), (-.20,0,.34), hidden_parent=sheathed)
     render("drawn_side_hilt_90", (1.6,0,-.005), (-.20,0,-.005), .43,
            resolution=(1000,1200), samples=64, hidden_parent=sheathed)
+    render("tip_front_closeup", (-.20,-1.8,.78), (-.20,0,.78), .22,
+           resolution=(1000,1200), samples=64, hidden_parent=sheathed)
     render("hilt_and_cuff", (.18,-1.6,.05), (-.20,0,-.005), .43,
            resolution=(1000,1200), samples=64)
     render("sheathed_lid", (.58,-1.6,.09), (.20,0,.045), .46,
@@ -446,17 +466,24 @@ def main():
         "lid_overhang_each_side_m": .040 - .035,
     }
     assert all(value > 0 for value in joins.values()), joins
+    sheath_clearance = min(sheath_half_width_at(BLADE_BASE+k*.001)-
+                          blade_half_width_at(BLADE_BASE+k*.001)
+                          for k in range(781))
+    assert sheath_clearance >= .0015, sheath_clearance
     report = {
         "units": "metres", "axis": "+Z blade/tip, +Y cutting edge",
         "root_frames": [drawn.name, sheathed.name],
         "overall_length_m": BLADE_TIP - POMMEL_BOTTOM,
         "blade_exposed_length_m": BLADE_TIP - BLADE_BASE,
         "blade_base_width_m": BLADE_WIDTH,
+        "blade_curve_start_m": BLADE_CURVE_START,
+        "blade_curve_length_m": BLADE_TIP-BLADE_CURVE_START,
         "guard_span_m": .158,
         "scabbard_length_m": SCABBARD_TIP - SCABBARD_MOUTH,
         "object_count": len([o for o in bpy.data.objects if o.type == "MESH"]),
         "triangle_count": sum(len(p.vertices)-2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons),
         "measured_join_overlaps": joins,
+        "minimum_sampled_sheath_side_clearance_m": sheath_clearance,
         "review_state": "CANDIDATE; author 3D review pending; not installed"
     }
     (OUT / "dimensions.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
