@@ -34,7 +34,8 @@ No export, runtime wiring or game installation belongs to this round.
 
 ## Review evidence
 
-Status: **PROPOSED**, native self-review complete; author verdict pending.
+Status: **3D-APPROVED shown previews**, 2026-10-08. Author: “Excellent.”
+See `author_approval.json` for exact candidate/media and scope.
 The exact master hash is `f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c`.
 `saved_checks.json` covers 6,160 shield poses (16 designs × 385 phases):
 zero sampled body/floor failures, at the documented 2 mm floor tolerance.

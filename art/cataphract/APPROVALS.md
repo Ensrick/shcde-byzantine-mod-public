@@ -48,4 +48,4 @@ actions, variant combinations or deployment.
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).
 
-| Shared shield death | PROPOSED R72, 2026-10-08 | review/shared_shield_drop_r72/README.md; saved_checks.json; visual_review.json | All16 retained designs share R71 teardrop motion, one round-family ground fit; 6160 sampled contacts clear; full two-shape native previews | Author verdict, other equipment/export/game pending; R71 shown approvals unchanged |
+| Shared shield death | 3D-APPROVED shown R72 previews, 2026-10-08 | review/shared_shield_drop_r72/author_approval.json; candidate248138ce; exact video/gallery hashes | Author: Excellent. Shown complete round/white-chevron teardrop shared fall includes inherited horse arrow, rider blood and spear drop;16 mounted appearances. One original carrier and common round-family ground fit | Other action/loadout combinations, cheer/export/game pending; R69/R71 approvals unchanged |
