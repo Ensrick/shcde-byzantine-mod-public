@@ -1,6 +1,22 @@
 {
   "note": "Third-party models whose renders can appear in shipped sprites, keyed like the prepared gear files (art/<unit>/gear/_source/prepared/<key>.blend and its sidecar .json's key), which the identity renderer records per atlas in sources.json. build_release.ps1 fails when a packaged file (approved_art.json) contains a model that is missing here or not 'verified', when an atlas's recorded gear names a model its review did not list, or when the repo-root CREDITS.md shipped with the build lacks the model's credit: every string of each creditsRows entry must appear in one table row, and a model with a 'changes' heading needs that heading followed by at least one '- ' line. Record the evidence for a model's status in its note.",
   "models": {
+    "landscape_wildmesh_wolf_demo": {
+      "title": "WOLF - Realistic 3D Model (DEMO FREE)",
+      "licence": "CC BY-NC4.0",
+      "status": "verified",
+      "prepared": [],
+      "creditsRows": [
+        [
+          "WOLF - Realistic 3D Model (DEMO FREE)",
+          "WildMesh 3D",
+          "CC BY-NC4.0"
+        ]
+      ],
+      "changes": "Our changes to WildMesh wolf demo:",
+      "source": "https://sketchfab.com/3d-models/wolf-realistic-3d-model-demo-free-8840b859a566485c874a27b1731e1db8",
+      "note": "Exact Sketchfab archive UID and API BY-NC4.0 verified2026-10-08; two demo clips only, full100+ claim not included. Local noncommercial donor retarget review only; no model redistribution/production export/install. Companion source_receipt.json and registry hold all source/recipe SHA256. Candidate landscape0adeed88e1; source/author approval and L-28 remain open."
+    },
     "landscape_quaternius_animals": {
       "title": "Ultimate Animated Animal Pack deer/stag/wolf",
       "licence": "CC0-1.0",

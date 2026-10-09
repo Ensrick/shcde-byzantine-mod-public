@@ -268,3 +268,12 @@ Our changes to Quaternius landscape animals:
 - corrected FBX import opacity to match donor opaque material intent;
 - reviewed bounded whole-model death ground-contact translation, no new limb deformation;
 - exact licence evidence/archive/FBX/helper hashes in companion shcde-landscape-themes/docs/assets/; no Stronghold1DE animal art used.
+## Realistic landscape wolf demo -2026-10-08
+
+| Model | Author | Page | Licence | Use |
+|---|---|---|---|---|
+| WOLF - Realistic 3D Model (DEMO FREE) | WildMesh 3D | https://sketchfab.com/3d-models/wolf-realistic-3d-model-demo-free-8840b859a566485c874a27b1731e1db8 | CC BY-NC4.0 | Local noncommercial realistic wolf rig-fit proposal; no export/install |
+
+Our changes to WildMesh wolf demo:
+- retained original geometry, UVs, skin weights, rest rig and two demo clips; adapted12 Quaternius CC0 wolf animations with anatomical rest mapping and original-length paw IK;
+- separate bounded root ground contact and uniform review scale; exact source/archive/licence/recipe hashes and unresolved deformation/reach checks in companion shcde-landscape-themes/art/animals/wolf_demo_fit_r1/. Attribution required; no commercial use.
