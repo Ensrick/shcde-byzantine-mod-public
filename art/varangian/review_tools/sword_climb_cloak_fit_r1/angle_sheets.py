@@ -14,5 +14,8 @@ def sheet(name,views,frame=0):
   x=i%cols*size;y=i//cols*(size+header);im.paste(bg.convert('RGB'),(x,y+header));d.text((x+12,y+12),label+' | frame '+str(frame),fill='white')
  im.save(OUT/name,quality=94)
 sheet('outfit_multiple_angles.jpg',[('front','Front'),('left','Sword/sheath side'),('rear','Back shield'),('left_quarter','Front quarter'),('right','Opposite side'),('rear_cloak_diagnostic','CLOAK DIAGNOSTIC: shield hidden')])
-sheet('sword_sheath_closeups.jpg',[('sheath_left','Sword hilt and leather sheath: side'),('sheath_quarter','Sword/sheath: front quarter'),('sheath_rear_quarter','Sword/sheath: rear quarter')],72)
+views=[('sheath_left','Leather sheath: profile'),('sheath_quarter','Sheath: front quarter'),('sheath_rear_quarter','Sheath: rear quarter')]
+if (OUT/'hilt_receipt.json').exists():
+ hilt=json.loads((OUT/'hilt_receipt.json').read_text());assert hilt['candidate_sha256']==r['candidate_sha256'] and all(sha(x['file'])==x['sha256'] for x in hilt['samples']);views.insert(0,('sheath_hilt','Exposed sword hilt at left hip'))
+sheet('sword_sheath_closeups.jpg',views,72)
 record('angle_sheets_receipt.json',dict(candidate_sha256=r['candidate_sha256'],outputs={n:sha(OUT/n) for n in ('outfit_multiple_angles.jpg','sword_sheath_closeups.jpg')},author_review='pending',shield_hidden_only_in_labeled_diagnostic=True))

@@ -8,10 +8,10 @@ progress=dict(revision=REVISION,runner_pid=os.getpid(),status='running_checks',s
 def save():record('review_progress.json',progress)
 def stage(name,python=False):
  log=OUT/f'{name}_driver.log';assert not log.exists(),'Preserve existing stage log before another attempt'
- cmd=[sys.executable,str(H/(name+'.py'))] if python else [BLENDER,'--background','--threads','2','--python-exit-code','1','--python',str(H/(name+'.py'))]
+ cmd=[sys.executable,str(H/(name+'.py'))] if python else [BLENDER,'--background','--threads','4','--python-exit-code','1','--python',str(H/(name+'.py'))]
  row=dict(name=name,status='running',log=log.name,start=time.time());progress['stages'].append(row);save()
  with log.open('w',encoding='utf-8') as f:
-  child=subprocess.Popen(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW);row['pid']=child.pid;save();code=child.wait()
+  child=subprocess.Popen(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS);row['pid']=child.pid;save();code=child.wait()
  row.update(status='complete' if code==0 else 'failed',exit_code=code,end=time.time(),pid=None);save()
  if code:raise RuntimeError(f'Owned stage {name} failed; candidate/log preserved')
 r=json.loads((OUT/'manifest.json').read_text());assert sha(OUT/r['candidate'])==r['candidate_sha256'];progress['candidate_sha256']=r['candidate_sha256'];save()
