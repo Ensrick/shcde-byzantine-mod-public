@@ -1,0 +1,37 @@
+{
+  "reviewer": "Authoring agent self-review; not independent or author acceptance",
+  "scene_sha256": "2de6a475c03c077c03b7476508a01728901ba408859e167e875c73bcdad57f96",
+  "gif_sha256": "5ce3eb1fef3644ca198dcdcc8480c82fd8d63aca69824d55a4722e602cd5fbef",
+  "self_review_status": "ready for author native review",
+  "actually_inspected_images": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_game_1.jpg": "21a15e04a712ade31668d98beee07abdf7028ca52014a39a98e68c76d27d2126",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_game_2.jpg": "9654f6b11cb0a6c9c9a0895ac730ecaaa65c274404a858ebc48beee4565b0a49",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_game_3.jpg": "f5192baa4f3da111884001cf18ccd5e70466e4f50a8c093cc40b7288e0cb49ea",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_game_4.jpg": "80433c9957314d02fae694cfbae16c154aef4dc4b50b24955d840e003993b20a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_game_5.jpg": "257f5252770062a3de9a517734ad03db6cdb34036d87a8121c6572110211c6a9",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_right_1.jpg": "39b5fcf5f521629baa3830da83aab7d07677d28e566023205e698776904bc1a2",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_right_2.jpg": "ac7c14522deb653a48c46793b4486e8f253d1fb3be3295326ee90feee0715132",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_right_3.jpg": "7291f143b61cc845aae75cad15c8566270f6fb7aad85ebcc5ae4be155aa453f6",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_right_4.jpg": "77475eebd97e45d8c549b4aba5de4e76ee943b636458920c2baf3b4bcf78ff53",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_right_5.jpg": "fb569130ba6286d9befdfd99e8c04a329eb730576fec9e268a0cd7dae3fc59ec",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_opposite_1.jpg": "784eb13c44429dfcc69c916ba07e53ffe0b6301551986c703d93ce417c50ebc4",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_opposite_2.jpg": "3e406f2c83929311ff0781b6a16e8176917b3547023fd4f5780e961e0aea6319",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_opposite_3.jpg": "ee8d6590c1142525de83941f53cb7c0887b3978df31ea606e2440d80db97b4c3",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_opposite_4.jpg": "60c4a718a57b191b438ee6d94a2385e7cce1d19d9caeb3958a2c9bf409eda313",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_opposite_5.jpg": "9f79fa0bdab84aff7ab9cdb0bd5d4c828f681732265474d4e1d653fac1e16477",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\inspect_encoded_gif_start.png": "99ca9d59e14a809437ca0ff335509a233321af61f7b8db5e9515b60984307cc7",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r73\\review\\game\\p193.png": "3d52b521f894ef5b502460e89c7c4c07bffdaafe4fe7c6eeb6cba78821fe4e44",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r73\\review\\opposite\\p033.png": "dce9396d023e555079b818f1a6d4983ce184d59e613c7bba462feea48e49a140"
+  },
+  "coverage": "All fifteen phase sheets:97 native fall poses per each of game/right/opposite views, plus final pose and critical falling pose at full native PNG resolution and decoded GIF start.",
+  "observations": [
+    "Complete original lance fall and shield drop remain visually consistent with the approved source; exact original equipped geometry preservation also passes independently of the images.",
+    "Original-sized arrow remains in horse front flank through fall and corpse, as in the approved arrow donor; entry is hidden from some opposing views by the intact horse/armor.",
+    "Released lance and shield remain inside the native and composed frame; no new visible missing gear or arrow drift observed in sampled images.",
+    "The current ruddy/gold appearance and original fall timing are retained. GIF duration is5.85s with one-second final hold; sampled numerical hold verifies no drift."
+  ],
+  "real_time_playback_observed": false,
+  "limitations": "Static phase inspection and discrete geometry checks, not continuous collision/containment proof or real-time motion acceptance. Author native verdict, other palettes/loadouts, sprites and game acceptance remain separate.",
+  "author_native_approval": false,
+  "installed": false
+}

@@ -1,0 +1,292 @@
+{
+  "scene_sha256": "2de6a475c03c077c03b7476508a01728901ba408859e167e875c73bcdad57f96",
+  "source_sha256": "c941a0566bb689b9860165a829a209420d8bfb0c4bc85f7c7852fe9035e6cdbd",
+  "protected_samples_per_scene": 11,
+  "protected_categories": [
+    "meshes",
+    "curves",
+    "rigs",
+    "objects",
+    "materials",
+    "actions"
+  ],
+  "protected_actual_visible_surfaces": 54,
+  "arrow_samples": 11,
+  "arrow_checks": [
+    {
+      "frame": 1,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.2036539316177368,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.032791529575637024,
+          "local_z_max_m": -0.03041950281275796,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.005972424218013916,
+          "local_z_max_m": 0.0010409903110489838,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 14,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.2758278846740723,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 36,
+          "local_z_min_m": -0.03436048188755947,
+          "local_z_max_m": -0.03330291035498123,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.006004497047666368,
+          "local_z_max_m": 0.001050794411214695,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 15,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.2958937883377075,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 36,
+          "local_z_min_m": -0.03461862712862507,
+          "local_z_max_m": -0.03366956061401688,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.00601630235822892,
+          "local_z_max_m": 0.0010569894692386006,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 32.5,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.4499666690826416,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.03425240367330873,
+          "local_z_max_m": -0.03226776765557693,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.006093819569643166,
+          "local_z_max_m": 0.0011063874631246362,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 40.5,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.1917335987091064,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.03273306740431303,
+          "local_z_max_m": -0.031228095189173688,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.006003490752034768,
+          "local_z_max_m": 0.0010549944784059573,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 73,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.087980031967163,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.03154517968254944,
+          "local_z_max_m": -0.030344229607655482,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.00593587408034324,
+          "local_z_max_m": 0.0010011879396545353,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 113,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.088045358657837,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.031569973018622965,
+          "local_z_max_m": -0.03036938218500107,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.005935623459384809,
+          "local_z_max_m": 0.0010016002601264118,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 153,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.0884275436401367,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.031658017276922745,
+          "local_z_max_m": -0.030481732762902114,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.005921476232662037,
+          "local_z_max_m": 0.0009937028876892962,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 193,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.0884275436401367,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.031658017276922745,
+          "local_z_max_m": -0.030481732762902114,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.005921476232662037,
+          "local_z_max_m": 0.0009937028876892962,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 213,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.0884275436401367,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.031658017276922745,
+          "local_z_max_m": -0.030481732762902114,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.005921476232662037,
+          "local_z_max_m": 0.0009937028876892962,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    },
+    {
+      "frame": 233,
+      "anchor_error_m": 0.0,
+      "axis_error_rad": 0.0,
+      "minimum_exposed_z_m": 1.0884275436401367,
+      "unintended_arrow_surface_crossings": {},
+      "intentional_measured_entry_contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": {
+          "actual_crossing_points": 32,
+          "local_z_min_m": -0.031658017276922745,
+          "local_z_max_m": -0.030481732762902114,
+          "points_beyond_entry_25mm": 0
+        },
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "actual_crossing_points": 88,
+          "local_z_min_m": -0.005921476232662037,
+          "local_z_max_m": 0.0009937028876892962,
+          "points_beyond_entry_25mm": 0
+        }
+      },
+      "arrow_hold_drift_m": 0.0
+    }
+  ],
+  "failed_samples": [],
+  "arrow_hold_max_drift_m": 0.0,
+  "evaluated_broad_phase_bounds_actual_surface_checks": 1188,
+  "maximum_anchor_error_m": 0.0,
+  "maximum_axis_error_rad": 0.0,
+  "minimum_exposed_arrow_z_m": 1.087980031967163,
+  "blood_full_from": 73,
+  "bulk_surface_actual_reference_proof": [
+    {
+      "object": "Mameluke_R71_Arrow_Horse_Front_Flank",
+      "vertices": 33,
+      "triangles": 38,
+      "max_world_difference_m": 1.1920928955078125e-07,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Cataphract_R6_Front_Quarter_Armor",
+      "vertices": 4154,
+      "triangles": 8112,
+      "max_world_difference_m": 0.0,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+      "vertices": 77068,
+      "triangles": 153568,
+      "max_world_difference_m": 2.384185791015625e-07,
+      "triangle_indices_exact": true
+    }
+  ],
+  "limitations": "Discrete half-phase original action preservation and quarter-phase arrow surface/floor/attachment checks; intentional embedded shaft/head penetrates host shell/horse only within first25mm outward of entry. No continuous containment, natural-motion, other loadout/palette or game acceptance claim.",
+  "status": "NUMERICAL PASS; author visual approval pending",
+  "installed": false
+}

@@ -1,0 +1,60 @@
+{
+  "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r72\\Mameluke_R72_Ordinary_Lance_Death_Joint_Kit_Clear_Review.blend",
+  "source_sha256": "c941a0566bb689b9860165a829a209420d8bfb0c4bc85f7c7852fe9035e6cdbd",
+  "source_approval": "../design_r72/AUTHOR_APPROVAL_2026-10-09.json",
+  "arrow_source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r71\\Mameluke_R71_Arrow_Death_Sabre_Outward_Review.blend",
+  "arrow_source_sha256": "9bd2201b07d1c1c0eceb9ce4c8cd599d848d66440d01e935ab563dd473544634",
+  "arrow_approval": "../design_r71/AUTHOR_APPROVAL_2026-10-09.json",
+  "frames": [
+    1,
+    233
+  ],
+  "fps": 40,
+  "hold_from": 193,
+  "allowed_changes": "Append only the approved R71 original-sized horse-front-flank arrow with its exact raw geometry/materials and quarter-key attachment. Keep approved R72 entire equipped action and existing raw assets unchanged; no resimulation or fit edits.",
+  "provenance": "Original Quaternius CC0 horse Death foundation; mounted rider fit/prop dynamics are local adaptations, not mounted-human mocap.",
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r73\\Mameluke_R73_Arrow_Lance_Death_Review.blend",
+  "sha256": "2de6a475c03c077c03b7476508a01728901ba408859e167e875c73bcdad57f96",
+  "anchor": {
+    "object": "Cataphract_R6_Front_Quarter_Armor",
+    "ids": [
+      72,
+      1619,
+      1048
+    ],
+    "weights": [
+      0.029936147391884438,
+      0.9652519993199716,
+      0.004811853288143939
+    ],
+    "entry_frame1": [
+      -0.23698651790618896,
+      -0.6000000238418579,
+      1.149999976158142
+    ],
+    "raw_triangle_normal_frame1": [
+      -0.9976629614830017,
+      0.05691487342119217,
+      0.037805620580911636
+    ],
+    "signed_outward_frame1": [
+      -0.9835524559020996,
+      -0.09176857769489288,
+      0.15557368099689484
+    ],
+    "outward_local": [
+      0.0716267079114914,
+      0.17526452243328094,
+      0.9819124937057495
+    ]
+  },
+  "arrow": "Mameluke_R71_Arrow_Horse_Front_Flank",
+  "arrow_length_m": 0.682,
+  "arrow_exposed_length_m": 0.5885,
+  "shaft_diameter_m": 0.0132,
+  "blood": "Mameluke_R70_Death_Ground_Blood",
+  "incoming_projectile": false,
+  "rider_chest_arrow": false,
+  "status": "PROPOSED native review",
+  "installed": false
+}

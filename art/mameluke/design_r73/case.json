@@ -1,0 +1,64 @@
+{
+  "author_request": "Do it",
+  "source_lance_approval": "../design_r72/AUTHOR_APPROVAL_2026-10-09.json",
+  "source_arrow_approval": "../design_r71/AUTHOR_APPROVAL_2026-10-09.json",
+  "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r72\\Mameluke_R72_Ordinary_Lance_Death_Joint_Kit_Clear_Review.blend",
+  "source_sha256": "c941a0566bb689b9860165a829a209420d8bfb0c4bc85f7c7852fe9035e6cdbd",
+  "arrow_source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r71\\Mameluke_R71_Arrow_Death_Sabre_Outward_Review.blend",
+  "arrow_source_sha256": "9bd2201b07d1c1c0eceb9ce4c8cd599d848d66440d01e935ab563dd473544634",
+  "candidate": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r73\\Mameluke_R73_Arrow_Lance_Death_Review.blend",
+  "candidate_sha256": "2de6a475c03c077c03b7476508a01728901ba408859e167e875c73bcdad57f96",
+  "allowed_changes": "Append only the approved R71 original-sized horse-front-flank arrow with its exact raw geometry/materials and quarter-key attachment. Keep approved R72 entire equipped action and existing raw assets unchanged; no resimulation or fit edits.",
+  "frames": [
+    1,
+    233
+  ],
+  "fps": 40,
+  "hold_from": 193,
+  "provenance": "Original Quaternius CC0 horse Death foundation; mounted rider fit/prop dynamics are local adaptations, not mounted-human mocap.",
+  "checks": {
+    "saved_checks": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\saved_checks.json",
+      "sha256": "488c974fee761e6b8c6e06e3af13c40fa38edc21ebe285a4ee120ceba0333d5c"
+    },
+    "arrow_donor_checks": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\arrow_donor_checks.json",
+      "sha256": "cf72254ffaa4ae36020fb89a6de7ac57c2095d632332ff6414f8a8b2c9fe314b"
+    },
+    "whole_arrow_floor_checks": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\whole_arrow_floor_checks.json",
+      "sha256": "f4443f69ad143d8b93a53f66a5d8ec5dafa5141b0f85166b61cf09d2ec3fbd78"
+    },
+    "render_bow_checks": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\render_bow_checks.json",
+      "sha256": "f05d49671fd57290d7177425a74a5bb845713c4ba4bdc419ee2ce99d64e7fef9"
+    },
+    "framing_checks": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\framing_checks.json",
+      "sha256": "9729ad1bfa86db0bc17e9ddcf3f06dec1be201020b1d83856455f988a3246d76"
+    }
+  },
+  "media": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\media_receipt.json",
+  "visual_review": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r73\\visual_review.json",
+  "readiness": "READY FOR AUTHOR NATIVE REVIEW",
+  "author_native_approval": false,
+  "other_loadouts_palettes": "Separate pending coverage",
+  "sprite_export": false,
+  "installed": false,
+  "game_acceptance": false,
+  "recipes": {
+    "build.py": "6c81b77ab70047240504bf2254609a845c905be0259ec16237ece37546c9126e",
+    "check_arrow_donor.py": "92a82e3b3989d1de1cef5c14a9dd614adfbdc3f9d015cb5bd88a8ddf742bd4d3",
+    "check_render_bow.py": "4d68e94b3fc17791eadbd4c166a86959967f764a67de8f1fed37a0d0934d69d0",
+    "check_whole_arrow_floor.py": "418331764ca2ae3194fea43e01ed43cb27e9a72e7959e632a18601f8e1dd77c5",
+    "compose.py": "ac6e6cd6d86679d0effac89a29ade07ca2c8bcab37a9228a9ccd998032b1c97c",
+    "finish.py": "5c5e46d6362137a9d47047e96231990a28b3ec0271875bb6da51b7b75541eb47",
+    "intake.py": "13b9d21df53398cf19722cdc9391474eb87bbbc2564dfc507613295b5fd0d846",
+    "package.py": "296b580183107519a00043ed04500814f2d8886c2d7a5787af951e9092e0a2cb",
+    "prepare.py": "2b5a0bcaf9ee744992f79f2811e205bcbe3910dfc7ebdd0320477c7259bb7a4a",
+    "record_review.py": "227f23eb3d907389e61804d05d24feeaf5144286a2a5470ecf9af592a6a227d1",
+    "render.py": "1492b9e04454a17507f2013ffff2472c1ef041c18cc1846dfc0696849af408a5",
+    "update_tracking.py": "c53726671fac64a93920c326b0780b889c5df749d409fed9567df5f00796f242",
+    "verify.py": "aecfeb6ce04db3f3c02bbdb6a54c396396c6b9a1e825414ce9da9a302ac16d82"
+  }
+}

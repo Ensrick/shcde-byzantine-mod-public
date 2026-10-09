@@ -1,0 +1,90 @@
+{
+  "scene_sha256": "2de6a475c03c077c03b7476508a01728901ba408859e167e875c73bcdad57f96",
+  "arrow_source_sha256": "9bd2201b07d1c1c0eceb9ce4c8cd599d848d66440d01e935ab563dd473544634",
+  "raw_mesh_materials_and_action_keys_exact": true,
+  "native_independence_proof": [
+    {
+      "scene": "approved_arrow",
+      "frame": 1,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "approved_arrow",
+      "frame": 8,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "approved_arrow",
+      "frame": 14,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "approved_arrow",
+      "frame": 32.5,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "approved_arrow",
+      "frame": 40.5,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "approved_arrow",
+      "frame": 73,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "approved_arrow",
+      "frame": 193,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "approved_arrow",
+      "frame": 233,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "candidate",
+      "frame": 1,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "candidate",
+      "frame": 8,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "candidate",
+      "frame": 14,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "candidate",
+      "frame": 32.5,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "candidate",
+      "frame": 40.5,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "candidate",
+      "frame": 73,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "candidate",
+      "frame": 193,
+      "independence_error_m": 0.0
+    },
+    {
+      "scene": "candidate",
+      "frame": 233,
+      "independence_error_m": 0.0
+    }
+  ],
+  "compared_quarter_phases_per_scene": 929,
+  "failed_samples": [],
+  "scope": "Exact saved approved rigid arrow mesh/material fingerprints/action keys and native world motion; independence proven at8 equipped samples per scene. Not equipped contact or natural motion."
+}
