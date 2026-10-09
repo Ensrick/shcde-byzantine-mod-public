@@ -2,7 +2,7 @@
   "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
   "additionalGainDB": 0.8,
   "beforeMedianLUFS": -14.8,
-  "afterMedianLUFS": -14.12,
+  "afterMedianLUFS": -14.19,
   "maxTruePeakDBTP": -1.5,
   "clips": 25,
   "allDurationsUnchanged": true,
@@ -72,13 +72,18 @@
       "truePeakDBTP": -1.5
     },
     {
-      "baselineWavSHA256": "80045556af4f7cc7b3c4a99e156da381cb2bbc75ceb0d294fbd3c46984638dea",
+      "baselineWavSHA256": "6d4478149c36dd83a0d2dd1362ed65aac0d4002e6228720e92aae5e18f74a9f1",
       "name": "Sentinel_ATKNT.wav",
-      "wavSHA256": "7ae3ccab8f2760a257db3fb0d29da7bd9a786aa7470d6b6b55503987d6417b2f",
-      "frames": 88200,
+      "wavSHA256": "90f9eb9c855ebca667924c8acdcbb8193f916a0e973f79b8d580e48d9f439c63",
+      "frames": 95256,
       "clippedSamples": 0,
-      "lufs": -12.97,
-      "truePeakDBTP": -1.5
+      "lufs": -14.64,
+      "truePeakDBTP": -2.31,
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": -0.845,
+      "sourceMP3SHA256": "2c49dc7994d61abc9fe9f517b7e18bf3e874d4ae15dfe7c513d9db4a2ac06aaa",
+      "sourceDecodedWavSHA256": "6d4478149c36dd83a0d2dd1362ed65aac0d4002e6228720e92aae5e18f74a9f1",
+      "sourceLUFS": -13.78
     },
     {
       "baselineWavSHA256": "53018b9b571472f474f827dacbc1e13dd07fe00c73851e04087bcf8a8796c02c",
@@ -126,13 +131,18 @@
       "truePeakDBTP": -1.5
     },
     {
-      "baselineWavSHA256": "d1f800728383645766787c2ece24d85c11da20aa72a888cbf06dc33a12297b7b",
+      "baselineWavSHA256": "be9ee6d312c784c35f48d40467b2c1932b59d9c5ea161abbe5aec3169d0be02f",
       "name": "Sentinel_m4.wav",
-      "wavSHA256": "8ce3744aa42bc668f7f3bd4d216b1c302465072b6cb8527ba3dee3a30505235c",
-      "frames": 56448,
+      "wavSHA256": "27f38ac8ef2282629aa78fe7dcd96c1486bb53653bdeb433ee9cdbe15f5d3652",
+      "frames": 98784,
       "clippedSamples": 0,
-      "lufs": -12.23,
-      "truePeakDBTP": -1.5
+      "lufs": -14.62,
+      "truePeakDBTP": -1.94,
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": -0.685,
+      "sourceMP3SHA256": "d9b392f3706df17365df8fd3ac621280e240c94e50b21e2cc988d3a26327874e",
+      "sourceDecodedWavSHA256": "be9ee6d312c784c35f48d40467b2c1932b59d9c5ea161abbe5aec3169d0be02f",
+      "sourceLUFS": -13.94
     },
     {
       "baselineWavSHA256": "b0a3e908825d1a7ba8e4825d4dc74d14a9750390896866738802fb6c5170f89b",
@@ -233,5 +243,7 @@
       "lufs": -13.3,
       "truePeakDBTP": -1.5
     }
-  ]
+  ],
+  "replacementBundle": "2026.10.08.1",
+  "replacementDurationBasis": "Each new raw take retains its own decoded frame count; new recordings replace the old durations."
 }

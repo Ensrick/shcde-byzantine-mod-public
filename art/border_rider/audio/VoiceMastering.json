@@ -99,13 +99,18 @@
       "truePeakDBTP": -1.5
     },
     {
-      "baselineWavSHA256": "859ef480ca1486a7ac2091d349349d3589f555dd37a8a47c9120b122b9f85c1a",
+      "baselineWavSHA256": "d7d5247b3fcecc1da95c265b211a57eaa78c4e523657e4ed165b2e400d989bab",
       "name": "BorderRider_M4.wav",
-      "wavSHA256": "d6b71648978bdea185a3d9086ef5002d814fb3514b9e7108568961c6b06bf331",
-      "frames": 74088,
+      "wavSHA256": "3fbc0484ad521e55b0a0f3bff389f0626cebff2bc63b18b916f84394f8867d92",
+      "frames": 77616,
       "clippedSamples": 0,
-      "lufs": -15.65,
-      "truePeakDBTP": -1.5
+      "lufs": -14.41,
+      "truePeakDBTP": -1.5,
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": 7.62,
+      "sourceMP3SHA256": "66f976d541c147d21bade9284a54fa612d81bc6e362ee76c5b685cd6b4eb6958",
+      "sourceDecodedWavSHA256": "d7d5247b3fcecc1da95c265b211a57eaa78c4e523657e4ed165b2e400d989bab",
+      "sourceLUFS": -21.41
     },
     {
       "baselineWavSHA256": "fcef836b7f2cfee0ae0985c787aac5280c046766d5dd648788c843d97fbe3420",
@@ -188,5 +193,7 @@
       "lufs": -13.31,
       "truePeakDBTP": -1.5
     }
-  ]
+  ],
+  "replacementBundle": "2026.10.08.1",
+  "replacementDurationBasis": "Each new raw take retains its own decoded frame count; new recordings replace the old durations."
 }

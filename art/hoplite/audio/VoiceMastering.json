@@ -2,7 +2,7 @@
   "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
   "additionalGainDB": 5.31,
   "beforeMedianLUFS": -18.17,
-  "afterMedianLUFS": -14.09,
+  "afterMedianLUFS": -14.25,
   "maxTruePeakDBTP": -1.5,
   "clips": 27,
   "allDurationsUnchanged": true,
@@ -144,13 +144,18 @@
       "truePeakDBTP": -1.5
     },
     {
-      "baselineWavSHA256": "84cad5b15372298aa37e63d147c78a5a1e9ab032c8ac33bc5ddcd262a57e06b3",
+      "baselineWavSHA256": "14408c030d855ba52d5ad2dd09b761ee61b9caba11a862805f482415220ec401",
       "name": "Hoplite_M4.wav",
-      "wavSHA256": "480f52e3156a1cc9804483af91c5aede0c8536c94516bfc2c0d16a8b572c7778",
-      "frames": 70560,
+      "wavSHA256": "ab8371b0529d27d2d7ed814e93c6cb35f0e4ea53d131f4de20450a6332cbecc2",
+      "frames": 95256,
       "clippedSamples": 0,
-      "lufs": -13.54,
-      "truePeakDBTP": -1.5
+      "lufs": -14.81,
+      "truePeakDBTP": -1.5,
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": 1.955,
+      "sourceMP3SHA256": "05bfae30692d8a107e76f03e491e79623a8e0ac240bac7d0dbecc651134cec9e",
+      "sourceDecodedWavSHA256": "14408c030d855ba52d5ad2dd09b761ee61b9caba11a862805f482415220ec401",
+      "sourceLUFS": -16.66
     },
     {
       "baselineWavSHA256": "0a770f4121b788a66f1cdac5391dd502799ecf3d46f26be228792d372871bc90",
@@ -251,5 +256,7 @@
       "lufs": -15.2,
       "truePeakDBTP": -1.5
     }
-  ]
+  ],
+  "replacementBundle": "2026.10.08.1",
+  "replacementDurationBasis": "Each new raw take retains its own decoded frame count; new recordings replace the old durations."
 }

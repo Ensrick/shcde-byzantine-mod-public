@@ -35,6 +35,27 @@ FAMILIES = (
 )
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 
+def replacement(name):
+    """Pinned new take; old named Downloads MP3s must not restore superseded words."""
+    registry = HERE / "replacements_20261008/manifest.json"
+    if not registry.exists():
+        return None
+    data = json.loads(registry.read_text(encoding="utf-8"))
+    return next((row for row in data["entries"] if row["name"] == name), None)
+
+def replacement_raw(row):
+    path = (ROOT / row["rawPath"]).resolve()
+    if not path.is_relative_to((HERE / "replacements_20261008/raw").resolve()):
+        raise ValueError("Replacement raw path outside the pinned source directory")
+    raw = path.read_bytes()
+    if sha(raw) != row["rawWavSHA256"]:
+        raise ValueError("Pinned replacement source changed: " + row["name"])
+    return raw
+
+def clip_gain(name, family_gain):
+    row = replacement(name)
+    return row["gainDB"] if row else family_gain
+
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -133,7 +154,9 @@ def main():
             previous_hashes = {e["name"]: e["wavSHA256"] for e in previous.get("entries", [])}
             for path in paths:
                 relative = path.relative_to(ROOT).as_posix()
-                raw = subprocess.run(["git", "show", BASELINE + ":" + relative], cwd=ROOT,
+                new_take = replacement(path.name)
+                raw = replacement_raw(new_take) if new_take else subprocess.run(
+                    ["git", "show", BASELINE + ":" + relative], cwd=ROOT,
                     capture_output=True, check=True).stdout
                 if sha(path.read_bytes()) not in (sha(raw), previous_hashes.get(path.name)):
                     raise ValueError("Unreviewed recording change: " + relative + "; update baseline before mastering")
@@ -145,7 +168,8 @@ def main():
                 gain = round(gain, 3)
                 if not 0 <= gain <= 12:
                     raise ValueError(f"Unsafe mastering gain for {name}: {gain}")
-                after = list(pool.map(lambda source: process(source, dest_dir/source.name, gain), inputs))
+                after = list(pool.map(lambda source: process(source, dest_dir/source.name,
+                    clip_gain(source.name, gain)), inputs))
                 median_after = statistics.median(e["lufs"] for e in after)
                 if abs(median_after - TARGET) <= 0.15:
                     break

@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-08",
+  "author_report": "Last I recall playing, I wasn't able to place the byzantine barracks in skirmish",
+  "reported_play_version": "unknown; recollection is not attributed to the currently installed build",
+  "state": "OPEN: failed author placement; actual failure stage/cause unestablished",
+  "installed_garrison_version": "0.5.5",
+  "installed_sdk_version": "1.0.0",
+  "installed_se_version": "2.14.1.0",
+  "config_enabled": true,
+  "abi": "PASS:24 assemblies,0broken,5existing warnings",
+  "dependency_graph": "PASS:20 unique plugin GUIDs, no missing hard dependency or cycle",
+  "current_log_empty": true,
+  "evidence": [
+    {
+      "path": "BepInEx/LogOutput.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "modified_chicago": "2026-10-08T18:48:06.180198-05:00",
+      "stable_during_capture": true
+    },
+    {
+      "path": "BepInEx/config/StrongholdStaticPreview.cfg",
+      "sha256": "78b5a8c61b0232ad382fb32a2a8f68c44f6f9ca47b9ce33c050ce095a3947042",
+      "bytes": 805,
+      "modified_chicago": "2026-10-08T17:09:32.384889-05:00",
+      "stable_during_capture": true
+    },
+    {
+      "path": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+      "sha256": "d06b1fc4cab16c5a6bf0afff858e447ba620a173cc732f91cce42959fd373396",
+      "bytes": 93184,
+      "modified_chicago": "2026-10-08T16:07:28-05:00",
+      "stable_during_capture": true
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+      "sha256": "fcfdaf11545500048af11db82a815113433ce59beb4edeaf69e8de1661db8471",
+      "bytes": 59904,
+      "modified_chicago": "2026-10-08T07:45:34.434787-05:00",
+      "stable_during_capture": true
+    },
+    {
+      "path": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+      "sha256": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+      "bytes": 1583104,
+      "modified_chicago": "2026-10-08T16:37:40-05:00",
+      "stable_during_capture": true
+    }
+  ],
+  "installed_receipt_authority": "art/sentinel/game_ready_r78/install_receipt.json (two Garrison files; 2026-10-08 16:10 CDT)",
+  "historical_receipt": "../stronghold-static-preview/native-integration-installed.json remains 0.5.4 / October4; not current installed authority",
+  "production_diagnostics": "Existing build-availability, native mapper start, cursor start, committed map click and paid-placement queue/rejection logs identify the failed stage when an author attempt is captured.",
+  "pending": "Author detail: missing button, disabled button, or selected cursor failing placement. No current failed paid-placement trace.",
+  "garrison_runtime_changed": false,
+  "game_launched_or_controlled": false
+}

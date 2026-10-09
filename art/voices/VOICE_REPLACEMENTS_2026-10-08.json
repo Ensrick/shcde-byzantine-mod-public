@@ -125,8 +125,13 @@
       "slot": "M4",
       "target_mp3": "BorderRider_M4.mp3",
       "expected_greek": "Το άλογο δεν περνά!",
-      "text_identification": "Filename/profile candidate; ASR wording unresolved, do not reject the take from ASR alone",
-      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+      "text_identification": "Larger unprompted Greek ASR identifies the horse refusing passage; it writes DEM before PERNA. The expected text is retained; machine transcription is not pronunciation/listening approval.",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt",
+      "second_transcription": {
+        "source_basename": "ElevenLabs_2026-10-08T22_41_08_Eugene - Expressove, Calm and Brisk_pvc_sp100_s50_sb75_v4.mp3",
+        "model": "faster-whisper medium multilingual, CPU int8; Greek, no text prompt",
+        "transcript": "ΤΟ ΆΛΟΓΟ ΔΕΜ ΠΕΡΝΑ!!!"
+      }
     },
     {
       "source_basename": "ElevenLabs_2026-10-08T22_41_40_Elias - Professional, confident & warm_pvc_sp100_s50_sb75_v4.mp3",
@@ -236,8 +241,9 @@
   "missing": [],
   "installed": false,
   "originals_replaced": false,
-  "scope": "Intake only. All nine requested sources collected and decode without clipped samples. Machine transcription identifies both earlier Theos files as Sentinel and the new 18:46 CDT Theos file as Icon Bearer M4. Border Rider text still unresolved by ASR; original masters and installed banks unchanged.",
+  "scope": "All nine supplied takes mapped and prepared as pinned WAVs/eight banks; installation pending. Border Rider rechecked with larger unprompted Greek ASR. Other170 clips preserved.",
   "transcription_limit": "Machine transcription is slot-identification evidence, not author listening acceptance, pronunciation/performance approval, or in-game trigger verification.",
   "reproduction": "Ignored offline helper used faster-whisper 1.2.1 / small multilingual model, CPU int8, fixed Greek, beam 5, temperature 0, no prompt, no previous-text conditioning or VAD; existing FFmpeg 7.1 decoded float32 mono PCM. Sources were not uploaded or played.",
-  "decoder_note": "PyAV 19.0.1 rejected metadata_errors from faster-whisper 1.2.1 on first attempt. Used existing FFmpeg decoding and supplied PCM arrays to inference; no package or game runtime change outside the ignored intake environment."
+  "decoder_note": "PyAV 19.0.1 rejected metadata_errors from faster-whisper 1.2.1 on first attempt. Used existing FFmpeg decoding and supplied PCM arrays to inference; no package or game runtime change outside the ignored intake environment.",
+  "replacement_bundle": "art/voices/replacements_20261008/manifest.json"
 }

@@ -117,13 +117,18 @@
       "truePeakDBTP": -1.5
     },
     {
-      "baselineWavSHA256": "a59d3325aa66eccc62d6c67b496bf22a17a885363e75b9ad15629ca946b9604f",
+      "baselineWavSHA256": "e7e90246f4525721ade6221ca2eb11b6d9bc4c303015f5b6dd2794609bcd98fb",
       "name": "Vanguard_M4.wav",
-      "wavSHA256": "bf4c67c4ee9b29f17dba0bf9d0fc5ea8e6bf37b80432adbfb05b3abec6f5a0f3",
-      "frames": 67032,
+      "wavSHA256": "314130252bce0e4562844debbde212131341b83c79f7ea4dcbe0a1423ef5cae2",
+      "frames": 84672,
       "clippedSamples": 0,
-      "lufs": -14.59,
-      "truePeakDBTP": -1.5
+      "lufs": -14.6,
+      "truePeakDBTP": -1.5,
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": 4.205,
+      "sourceMP3SHA256": "9897757e386591e8a5aebfaf273d5f6fa6d221d17f91069abd9b31eecd11e596",
+      "sourceDecodedWavSHA256": "e7e90246f4525721ade6221ca2eb11b6d9bc4c303015f5b6dd2794609bcd98fb",
+      "sourceLUFS": -17.15
     },
     {
       "baselineWavSHA256": "c5d70bcfeb529c291c4b6567bbbaf1273dff80d20f03bedb82527aeb04ac7ed0",
@@ -224,5 +229,7 @@
       "lufs": -13.75,
       "truePeakDBTP": -1.5
     }
-  ]
+  ],
+  "replacementBundle": "2026.10.08.1",
+  "replacementDurationBasis": "Each new raw take retains its own decoded frame count; new recordings replace the old durations."
 }

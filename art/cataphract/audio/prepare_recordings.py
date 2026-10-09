@@ -43,7 +43,8 @@ def main():
     parser.add_argument("--source", type=Path, default=Path.home()/"Downloads")
     parser.add_argument("--calibrate", action="store_true")
     args = parser.parse_args()
-    absent = [n for n in NAMES if not (args.source/(n+".mp3")).is_file()]
+    absent = [n for n in NAMES if not (args.source/(n+".mp3")).is_file()
+              and mastering.replacement(n+".wav") is None]
     if absent:
         raise SystemExit("Missing recordings: " + ", ".join(absent))
     profile_path = ROOT/"mastering_profile.json"
@@ -54,15 +55,20 @@ def main():
         inputs, sources = [], []
         for name in NAMES:
             source = args.source/(name+".mp3")
-            original_hash = mastering.sha(source.read_bytes())
+            replacement = mastering.replacement(name+".wav")
+            original_hash = replacement["sourceMP3SHA256"] if replacement else mastering.sha(source.read_bytes())
             wav = source_dir/(name+".wav")
-            subprocess.run([mastering.FF, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
-                "-i", str(source), "-map", "0:a:0", "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", str(wav)], check=True)
+            if replacement:
+                wav.write_bytes(mastering.replacement_raw(replacement))
+            else:
+                subprocess.run([mastering.FF, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+                    "-i", str(source), "-map", "0:a:0", "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", str(wav)], check=True)
             frames, _ = mastering.pcm(wav.read_bytes())
-            if frames <= 0 or mastering.sha(source.read_bytes()) != original_hash:
+            if frames <= 0 or (not replacement and mastering.sha(source.read_bytes()) != original_hash):
                 raise ValueError("Empty decode or changed original: " + name)
             inputs.append(wav)
-            sources.append({"name": source.name, "sha256": original_hash, "decodedWavSHA256": mastering.sha(wav.read_bytes()), "frames":frames})
+            sources.append({"name": replacement["sourceBasename"] if replacement else source.name,
+                            "sha256": original_hash, "decodedWavSHA256": mastering.sha(wav.read_bytes()), "frames":frames})
         before = list(pool.map(mastering.measure, inputs))
         median_before = statistics.median(e["lufs"] for e in before)
         gain = mastering.TARGET-median_before if profile is None or args.calibrate else profile["gainDB"]
@@ -70,7 +76,7 @@ def main():
             gain = round(gain,3)
             if not -12 <= gain <= 12:
                 raise ValueError("Gain outside supported range")
-            after = list(pool.map(lambda p: mastering.process(p,dest_dir/p.name,gain),inputs))
+            after = list(pool.map(lambda p: mastering.process(p,dest_dir/p.name,mastering.clip_gain(p.name,gain)),inputs))
             median_after = statistics.median(e["lufs"] for e in after)
             if abs(median_after-mastering.TARGET) <= .15:
                 break

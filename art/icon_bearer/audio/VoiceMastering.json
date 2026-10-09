@@ -2,7 +2,7 @@
   "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
   "additionalGainDB": 0.2,
   "beforeMedianLUFS": -14.2,
-  "afterMedianLUFS": -14.0,
+  "afterMedianLUFS": -14.129999999999999,
   "maxTruePeakDBTP": -1.5,
   "clips": 24,
   "allDurationsUnchanged": true,
@@ -117,13 +117,18 @@
       "truePeakDBTP": -1.5
     },
     {
-      "baselineWavSHA256": "a6205e56433cb29b89f2b05d2f91cb3681234e8bd9f3c9edb5b2dafe2037f654",
+      "baselineWavSHA256": "6d3131c4f7f0f52e4783ea9dbe1233e427afdfd743806df3d1df4dee71fd62be",
       "name": "IconBearer_M4.wav",
-      "wavSHA256": "c4657621d77c07deafcf44838bc60a7727ef915a31227a4d121096b6f2ea359b",
-      "frames": 77616,
+      "wavSHA256": "c0d9f59934115d9558efabe855269d68c783ad522b02a4c16057627db8fd59f6",
+      "frames": 88200,
       "clippedSamples": 0,
-      "lufs": -13.96,
-      "truePeakDBTP": -1.5
+      "lufs": -14.22,
+      "truePeakDBTP": -2.22,
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": -1.14,
+      "sourceMP3SHA256": "25a95a6e738c1476b55704e4360b260dd0de1d4bf4f156ddf81c2dfd6f8cb7cb",
+      "sourceDecodedWavSHA256": "6d3131c4f7f0f52e4783ea9dbe1233e427afdfd743806df3d1df4dee71fd62be",
+      "sourceLUFS": -13.07
     },
     {
       "baselineWavSHA256": "b62826ea898a0c7120d4678634c8329245928dd9e986a9a90e823361959315d4",
@@ -224,5 +229,7 @@
       "lufs": -14.65,
       "truePeakDBTP": -2.05
     }
-  ]
+  ],
+  "replacementBundle": "2026.10.08.1",
+  "replacementDurationBasis": "Each new raw take retains its own decoded frame count; new recordings replace the old durations."
 }

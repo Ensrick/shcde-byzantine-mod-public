@@ -111,14 +111,17 @@
     },
     {
       "name": "FireSiphoner_M4.wav",
-      "wavSHA256": "7ec0030fc0674f6ff22cb59ccb5bc181bea78600ecae9beee329eb9945809149",
-      "frames": 74088,
+      "wavSHA256": "2c8a667ec4311206f7b8a4cbcd1822fc16c60938d83998339203a3cc303cdfaa",
+      "frames": 84672,
       "clippedSamples": 0,
-      "lufs": -14.58,
-      "truePeakDBTP": -1.5,
-      "sourceMP3SHA256": "22c40fe1286ca3bbe4f3ac41da6d18caec0dae327897bfb5354961ffd49e1afd",
-      "sourceDecodedWavSHA256": "b0b61281c2c7d181a829b36e56ef097a57f88c70ec8641f0208cf82be8f62a45",
-      "sourceLUFS": -17.38
+      "lufs": -14.12,
+      "truePeakDBTP": -2.41,
+      "sourceMP3SHA256": "3b5959829fa34ebc6f21c6b948dfb157562ea98610179124475ab36dec90852c",
+      "sourceDecodedWavSHA256": "08c01de34981c1f2e904607b39746ace2ac68586929ef7500c0bc0da4d75367c",
+      "sourceLUFS": -13.87,
+      "baselineWavSHA256": "08c01de34981c1f2e904607b39746ace2ac68586929ef7500c0bc0da4d75367c",
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": -0.255
     },
     {
       "name": "FireSiphoner_M5.wav",
@@ -219,5 +222,7 @@
       "sourceDecodedWavSHA256": "c9a14a770aff243b4a2a4b93bff2fa1a92c86dd2a46297c91f72bbae4c56227c",
       "sourceLUFS": -17.42
     }
-  ]
+  ],
+  "replacementBundle": "2026.10.08.1",
+  "replacementDurationBasis": "Each new raw take retains its own decoded frame count; new recordings replace the old durations."
 }

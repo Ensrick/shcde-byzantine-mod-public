@@ -111,14 +111,17 @@
     },
     {
       "name": "Cataphract_m4.wav",
-      "wavSHA256": "d7dbfcb570dcaa905b196e95ad0511833a02e07a75473c2fabaf916f2fee5328",
-      "frames": 98784,
+      "wavSHA256": "29fb0376f3d796f8f54d25f05b895dc1091e56b9662d9a0662c18ce3c9ba0175",
+      "frames": 127008,
       "clippedSamples": 0,
-      "lufs": -14.09,
+      "lufs": -13.81,
       "truePeakDBTP": -1.5,
-      "sourceMP3SHA256": "1b6c5f1bc79bd62b9ed5ecd71a6922ce7b3fbe8e40720cb4e6313ab8c9e78de0",
-      "sourceDecodedWavSHA256": "3757012cac5a44ff563179a5d2b2fda203b4ed9cd9b5f212a8279818ca93a532",
-      "sourceLUFS": -18.56
+      "sourceMP3SHA256": "e47b28a9727234bd69dab4bb05fb91cc4d615a79aadc5ddbd28687abd40ced6e",
+      "sourceDecodedWavSHA256": "78e541e20e3be6677820be896146b3e12468d97db091f9f3f15b75f088a08845",
+      "sourceLUFS": -16.45,
+      "baselineWavSHA256": "78e541e20e3be6677820be896146b3e12468d97db091f9f3f15b75f088a08845",
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": 2.72
     },
     {
       "name": "Cataphract_m5.wav",
@@ -230,5 +233,7 @@
       "sourceDecodedWavSHA256": "f9e938888a2d748b16cd24a6ed3acbf6d7e10311f68dd949d664e4fb33fd4fac",
       "sourceLUFS": -18.84
     }
-  ]
+  ],
+  "replacementBundle": "2026.10.08.1",
+  "replacementDurationBasis": "Each new raw take retains its own decoded frame count; new recordings replace the old durations."
 }

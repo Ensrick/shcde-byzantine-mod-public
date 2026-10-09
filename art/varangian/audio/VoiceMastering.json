@@ -2,7 +2,7 @@
   "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
   "additionalGainDB": 8.86,
   "beforeMedianLUFS": -21.585,
-  "afterMedianLUFS": -14.105,
+  "afterMedianLUFS": -13.995000000000001,
   "maxTruePeakDBTP": -1.5,
   "clips": 20,
   "allDurationsUnchanged": true,
@@ -81,13 +81,18 @@
       "truePeakDBTP": -1.5
     },
     {
-      "baselineWavSHA256": "2d3fce62da63eb0b1abebe35a8363fda72b2a02444602cc586a971f997c0deb2",
+      "baselineWavSHA256": "13569082ddc30e89285ce84ee76d3974f1cceba2984a736a375b40543ec37077",
       "name": "Varangian_m4.wav",
-      "wavSHA256": "edbdf92c99689dd154bbe6c28f859f878e21ea2a4dd9a5f8b5951e3d7d28a890",
-      "frames": 95256,
+      "wavSHA256": "ed1feacc690ff13232c8c55933e9969bf0a9b41e6fbd40c2bfed6880ee1dff7c",
+      "frames": 98784,
       "clippedSamples": 0,
-      "lufs": -14.26,
-      "truePeakDBTP": -1.5
+      "lufs": -13.72,
+      "truePeakDBTP": -1.5,
+      "replacementBundle": "2026.10.08.1",
+      "replacementGainDB": 9.6,
+      "sourceMP3SHA256": "6cc9eca68abc3c5ef2b166e98b81a8f0abc3db6ab53918c3f59d77b8d29c0fa9",
+      "sourceDecodedWavSHA256": "13569082ddc30e89285ce84ee76d3974f1cceba2984a736a375b40543ec37077",
+      "sourceLUFS": -21.15
     },
     {
       "baselineWavSHA256": "586e4b221b2b907dd68999f0e8c00800bf71f39e01272c05a095c97adee79b10",
@@ -188,5 +193,7 @@
       "lufs": -15.47,
       "truePeakDBTP": -1.5
     }
-  ]
+  ],
+  "replacementBundle": "2026.10.08.1",
+  "replacementDurationBasis": "Each new raw take retains its own decoded frame count; new recordings replace the old durations."
 }
