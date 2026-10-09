@@ -312,3 +312,19 @@ retain their earlier rights records. New fronts are painted with clean
 supplied grain and independently selectable crosses/patterns.
 Source/texture/candidate and final review hashes: equipment_options_r4/manifest.json.
 
+## WildMesh bear motion adaptation for wolf side-rest (2026-10-08)
+
+Our changes to WildMesh bear rest clips:
+- Retarget complete Trans_Stand_to_Lying, Lying_Breathing_01 and Trans_Lying_to_Stand
+  to the original realistic wolf skin/rig; native-length paw/tail targets,
+  distributed neck raise/head leveling, whole-pose joins and rigid projection.
+- Preserve original human-authored donor clips and all84 protected wolf actions;
+  old rejected rest curves remain available. No source mesh/map redistribution.
+
+Realistic Animated Bear 3D Model by WildMesh 3D,
+[primary source](https://sketchfab.com/3d-models/bffc3c87d2d148ff8533e1cc8a11c9f1),
+[CC BY4.0](https://creativecommons.org/licenses/by/4.0/). Wolf demo retains
+its separately credited CC BY-NC4.0 model terms. This is local offline review,
+not installed sprites. Exact sources, licences, input hashes and adaptations:
+companion art/animals/downloads_r2/source_receipts.json and wolf_rest_r9/README.md.
+
