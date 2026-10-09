@@ -40,3 +40,26 @@ do not mix renders from different candidate hashes. Do not modify donor scenes.
 
 The morning report automation should pause itself after delivery. Any overnight prep
 automation should remain quiet and pause when preparation is complete or at 08:00.
+
+## Midnight preparation checkpoint, October 9
+
+Failed checker/native/cloth/crash evidence is preserved under output `failures/20261009_0002`
+and the climb's per-trial failure folders. See output `heartbeat_repair_record.json`.
+The approved underlying torso and legs are intentionally masked empty; checks now require
+identical source bind geometry, weights and Mask settings before permitting only those
+empty surfaces. Actual clothed torso/legs remain in Armour BG/Torso surface tests.
+
+The original donor and current 65-bone rig have exactly identical native rest matrices
+and parents. Direct immutable local samples, normalized quaternions and sign continuity
+now pass all145 native finite/body-transfer frames (zero rotation error, 0.168mm maximum
+position difference). The R7 sword/socket strike curves were frozen at the guard before
+climbing. Native root rises0.6m along the30degree lean; head world Z rises1.6201to2.1397m,
+Y moves-0.7389to-1.0389m. Four front diagnostic frames were inspected with cloak hidden,
+using unique verified filenames. This is limited diagnostic coverage, not whole-clip approval.
+
+Runner PID32460 continues the fresh quality20 cloth solve; at frame50 it had passed the
+former frame30-40 crash neighborhood. A bounded2.5m cloth/body divergence guard prevents
+freezing an exploded solve. Owned follow-on PID16896 waits for that runner to finish and
+then retries the failed death checker stages once using corrected helpers. Verify actual
+PID/command lines and live progress before any further launch. Complete3-view visual
+inspection, contacts, cloth seam, material/gear preservation and author verdict remain pending.
