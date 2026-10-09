@@ -214,9 +214,9 @@ def continuous_hilt(parent, prefix):
         (-.104,.0215,.0139), (-.082,.0220,.0141),
         # Convex wood grip: full in the palm and still substantial by the guard.
         (-.061,.0235,.0150), (-.020,.0250,.0158), (.013,.0246,.0157),
-        (.041,.0235,.0150), (.053,.0230,.0148),
-        (.062,.0222,.0144), (.069,.0205,.0120),
-        (.076,.0155,.0078)
+        (.041,.0235,.0150), (.053,.0234,.0149),
+        (.062,.0232,.0148), (.069,.0230,.0146),
+        (.076,.0228,.0144)
     ]
     assert max(w for z,w,_ in controls if -.082 <= z < .053) > \
            max(w for z,w,_ in controls if z < -.082)
@@ -234,7 +234,7 @@ def continuous_hilt(parent, prefix):
     material_indices = [1]
     for i in range(len(profile)-1):
         zmid = (profile[i][0]+profile[i+1][0])/2
-        mat = 1 if zmid < -.082 or zmid >= .053 else 0
+        mat = 1 if zmid < -.082 or zmid >= .069 else 0
         for j in range(sides):
             faces.append((i*sides+j, i*sides+(j+1)%sides,
                           (i+1)*sides+(j+1)%sides, (i+1)*sides+j))
