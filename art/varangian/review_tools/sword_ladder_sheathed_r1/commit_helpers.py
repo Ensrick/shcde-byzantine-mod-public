@@ -1,0 +1,8 @@
+"""Commit only owned helpers and scoped direction/claim rows, private Git index."""
+import subprocess,sys,json
+from common import *
+claim='2026-10-09 Sol claim: owned art/varangian/review_tools/sword_ladder_sheathed_r1 and review/sword_ladder_sheathed_r1. Author changes sword climb to sword sheathed at side and all four limbs climbing. Audit current equipment for existing scabbard, preserve overnight R3 and approved sources; build isolated four-limb/side-sheath native preview. No runtime/game/export/install changes; unrelated dirty art preserved.'
+direction='\n## Varangian sword ladder equipment - author direction, 2026-10-09\n\nThe sword may be sheathed at his side while climbing: “The sword can be in a sheath at his side. Does he not have a sheath? He can use all 4 limbs to climb”. Both hands and both feet climb; this supersedes the prior fixed right arm carrying an unsheathed sword. Fit a belt sheath to the existing sword, retain the round shield on his back, the 30-degree ladder lean, visible ascent and no ground shadow. The isolated correction is art/varangian/review_tools/sword_ladder_sheathed_r1; new animation approval remains pending.\n'
+spec=dict(whole=[p.relative_to(ROOT).as_posix() for p in sorted(H.iterdir()) if p.suffix in ('.py','.md')],rows=[dict(path='WORK_LOG.md',after=None,text=claim),dict(path='DESIGN.md',after=None,text=direction.rstrip())])
+record('commit_helpers_spec.json',spec);msg=OUT/'commit_helpers_message.txt';msg.write_text('Varangian: sheath sword at hip and restore four-limb climbing review\n')
+subprocess.run([sys.executable,str(ROOT/'tools/git/rowcommit.py'),str(ROOT),str(OUT/'commit_helpers_spec.json'),str(msg)],check=True)

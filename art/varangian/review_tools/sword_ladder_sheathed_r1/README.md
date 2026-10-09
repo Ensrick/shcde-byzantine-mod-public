@@ -1,0 +1,15 @@
+# Varangian sword climb: sheathed sword and four limbs
+
+Author, October 9: “The sword can be in a sheath at his side. Does he not have a sheath? He can use all 4 limbs to climb”. This supersedes the prior held-sword/right-arm carry.
+
+The complete current R3 scene contains no sheath, including hidden objects (inventory.json). This isolated candidate imports the Vanguard R94 belt scabbard and suspension, fitting only these new meshes to the unchanged Varangian sword. The sword blade is wide along its local Y axis, so its mount rotates 90 degrees about the blade axis relative to the scabbard. Both are rigidly attached to the pelvis at the left hip. The sword, original outfit, round shield, skeleton/rest, original 40 finger bases, and non-right-arm motion are protected.
+
+The four right shoulder/arm/hand bone rotations now use the same immutable R94 sample bank as the other climbing limbs. Exact common rest matrices and all145 frame donor hand positions are checked. Root ascends 0.519615m in world Z with the existing 30-degree lean. The preview ladder remains preview-only; the ground shadow receiver remains hidden.
+
+Source: `../review/sword_remaining_overnight_r1/climb_r3/Varangian_Sword_Climb_Overnight_R3.blend`, SHA256 `20d73439c2405a0d25677072404da7d1976dfd9ff49de018cee4106a169a4c81`. Appearance source R7 SHA256 `f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520`. Donor: `D:/Codex-art-work/shcde-byzantine-mod/vanguard-ladder-arm-r94/dense_curve_preserved/vanguard_ladder_arm_r94.blend`, SHA256 `45e29d189196e2fb5a9c8399610edbecef24d7e43e57094b263ee94473f48c9b`. Its author-approved R94 climb is an existing edited checkpoint, not independent human reference evidence. Local source discovery also found Quaternius UAL2 ClimbUp_1m, which was not inspected or retargeted in this correction.
+
+Native frame review and acceptance remain pending until recorded in REVIEW.md. Asset/transfer/contact reports distinguish numeric coverage from visual acceptance. Checks include actual new sword/scabbard/suspension surfaces versus clothed torso, legs, arms, feet, helmet, shield, ladder and rendered cloth throughout all145 frames; nearest hand-head/ladder distances do not certify palm grip. The fitted sheath intentionally contains the blade; that mutual containment is excluded from body contact tests. Every other contact is reported.
+
+Known inherited limitation: R3's frozen cloth retains prior torso/shield contacts and a pinned endpoint velocity residual. There is no new cloth physics solve. Fresh checks will record its current contacts with the restored right arm and sheathed equipment. Do not describe this candidate as a fully cleared climb or an approved animation while those remain unresolved.
+
+Run bundled Python `launch.py` for the hidden low-priority serial checks/render/package worker. It refuses an active owned PID. Preserve a failed candidate/log/receipt and use a new revision before repair. No sprites, game state, installation or desktop interaction. Author approval remains pending.
