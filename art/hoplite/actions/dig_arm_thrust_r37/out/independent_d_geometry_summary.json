@@ -1,0 +1,266 @@
+{
+  "schema": "hoplite_r37_independent_saved_motion_geometry_summary/1",
+  "receipt_sha256": "66685240f408a3730e89a31cfc8ed47068f5a39b702afb0fc50f42a1c6ba360e",
+  "selected_mechanical_receipt": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/out/independent_d_mechanical_corrected.json",
+    "sha256": "509889d47a0382984edf994c41f99be6980785789c8277bcb083ec8ff79e0680"
+  },
+  "original_raw_mechanical_receipt": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/out/independent_d_mechanical.json",
+    "sha256": "a2eaddeb06e074a2c2cd0da67a875a3cf6e6a823a53f82c6832126a6f7dfaff7"
+  },
+  "candidate": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/out/hoplite_arm_thrust_r37_d.blend",
+    "sha256": "5839770ac2f3922b09c6f91df553d9630171c0b7555226d7b8a65e6f8c3f3463",
+    "bytes": 20745391
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/inspect_saved_motion.py",
+    "sha256": "ca8a1f3e3bd1d41322665dbeb3dce0b075058d664a03acfe804bf965cee290da",
+    "bytes": 62756
+  },
+  "source_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+  "native_samples": 775,
+  "geometry_samples": 388,
+  "complete_motion_coverage": true,
+  "mechanical_stage_passed": true,
+  "overall_geometry_passed": false,
+  "declared_phase_boundaries_s": {
+    "ready": 1.0,
+    "shove": 2.3,
+    "post_burial_rejoin": 2.8499999999999996,
+    "lever": 3.4000000000000004,
+    "lift": 3.9000000000000004,
+    "toss": 4.5,
+    "return": 5.95,
+    "reset": 6.45
+  },
+  "refusals": [
+    {
+      "check": "Actual arm-mesh/cuirass source-new contacts l",
+      "failed_frame_count": 337,
+      "frame_ranges": [
+        [
+          1.0,
+          159.0
+        ],
+        [
+          211.0,
+          388.0
+        ]
+      ],
+      "sample_spacing_frames": 1.0,
+      "first_frame": 1.0,
+      "first_evidence": {
+        "count": 9
+      }
+    },
+    {
+      "check": "Additional arm-mesh/cuirass contacts beyond refused seed l",
+      "failed_frame_count": 332,
+      "frame_ranges": [
+        [
+          3.0,
+          157.0
+        ],
+        [
+          211.0,
+          387.0
+        ]
+      ],
+      "sample_spacing_frames": 1.0,
+      "first_frame": 3.0,
+      "first_evidence": {
+        "count": 3
+      }
+    },
+    {
+      "check": "Source-new forearm enclosure l",
+      "failed_frame_count": 242,
+      "frame_ranges": [
+        [
+          20.0,
+          145.0
+        ],
+        [
+          230.0,
+          345.0
+        ]
+      ],
+      "sample_spacing_frames": 1.0,
+      "first_frame": 20.0,
+      "first_evidence": {
+        "new_inside_centerline_sample_ids": 0,
+        "new_inside_forearm_skin_vertex_ids": 1,
+        "passed": false
+      }
+    },
+    {
+      "check": "Actual arm/shield contact r/crossing",
+      "failed_frame_count": 82,
+      "frame_ranges": [
+        [
+          46.0,
+          93.0
+        ],
+        [
+          292.0,
+          325.0
+        ]
+      ],
+      "sample_spacing_frames": 1.0,
+      "first_frame": 46.0,
+      "first_evidence": 16
+    }
+  ],
+  "geometry_extrema": [
+    {
+      "side": "l",
+      "max_actual_coat_crossing_pairs": 367,
+      "max_actual_coat_crossing_pairs_frame": 66.0,
+      "actual_coat_crossing_pairs_positive_frame_ranges": [
+        [
+          1.0,
+          164.0
+        ],
+        [
+          190.0,
+          388.0
+        ]
+      ],
+      "max_actual_shield_crossing_pairs": 0,
+      "max_actual_shield_crossing_pairs_frame": 1.0,
+      "actual_shield_crossing_pairs_positive_frame_ranges": [],
+      "max_source_new_centerline_samples": 0,
+      "max_source_new_centerline_samples_frame": 1.0,
+      "source_new_centerline_samples_positive_frame_ranges": [],
+      "max_source_new_forearm_vertices": 30,
+      "max_source_new_forearm_vertices_frame": 54.0,
+      "source_new_forearm_vertices_positive_frame_ranges": [
+        [
+          20.0,
+          145.0
+        ],
+        [
+          230.0,
+          345.0
+        ]
+      ]
+    },
+    {
+      "side": "r",
+      "max_actual_coat_crossing_pairs": 20,
+      "max_actual_coat_crossing_pairs_frame": 199.0,
+      "actual_coat_crossing_pairs_positive_frame_ranges": [
+        [
+          192.0,
+          209.0
+        ]
+      ],
+      "max_actual_shield_crossing_pairs": 181,
+      "max_actual_shield_crossing_pairs_frame": 69.0,
+      "actual_shield_crossing_pairs_positive_frame_ranges": [
+        [
+          46.0,
+          93.0
+        ],
+        [
+          292.0,
+          325.0
+        ]
+      ],
+      "max_source_new_centerline_samples": 0,
+      "max_source_new_centerline_samples_frame": 1.0,
+      "source_new_centerline_samples_positive_frame_ranges": [],
+      "max_source_new_forearm_vertices": 0,
+      "max_source_new_forearm_vertices_frame": 1.0,
+      "source_new_forearm_vertices_positive_frame_ranges": []
+    }
+  ],
+  "all_strict_native_guard_samples_pass": true,
+  "all_blade_left_leg_phase_tests_clear": true,
+  "native_contact_loop_and_soil_pass_except_equipment": true,
+  "ground_press_metrics": {
+    "contact_frame": 69.0,
+    "contact_time_s": 1.1333333333333333,
+    "contact_actual_blade_low_z_m": 1.1631753295660019e-05,
+    "finish_frame": 139.0,
+    "finish_time_s": 2.3,
+    "finish_actual_blade_low_z_m": -0.07998829334974289,
+    "body_pelvis_z_delta_m": 0.0,
+    "body_chest_z_delta_m": 0.0,
+    "both_hand_z_delta_m": {
+      "l": -0.07999977469444275,
+      "r": -0.07999986410140991
+    },
+    "both_shoulder_z_delta_m": {
+      "l": 5.960464477539063e-08,
+      "r": 0.0
+    },
+    "both_elbow_z_delta_m": {
+      "l": -0.02541208267211914,
+      "r": -0.07575488090515137
+    },
+    "elbow_relative_chest_z_delta_m": {
+      "l": -0.02541208267211914,
+      "r": -0.07575488090515137
+    },
+    "hand_relative_shoulder_z_delta_m": {
+      "l": -0.07999983429908752,
+      "r": -0.07999986410140991
+    },
+    "arm_share_of_vertical_hand_drive": {
+      "l": 1.000000745060158,
+      "r": 1.0
+    },
+    "right_elbow_flexion_start_end_deg": [
+      65.01713943628532,
+      44.75526032003745
+    ],
+    "forearm_vertical_projection_start_end_m": {
+      "l": [
+        -0.12422794103622437,
+        -0.17881563305854797
+      ],
+      "r": [
+        -0.09319722652435303,
+        -0.09744220972061157
+      ]
+    }
+  },
+  "loop_seam": {
+    "native_maximum_matrix_error": 2.086162567138672e-06,
+    "tool_error": [
+      0.0,
+      0.0,
+      1.1920928955078125e-07
+    ],
+    "start_vs_protected_native_maximum_matrix_error": 2.4586915969848633e-07
+  },
+  "soil_metrics": {
+    "attached_visible_samples": 333,
+    "maximum_attached_position_error_m": 7.191266260236902e-07,
+    "maximum_attached_orientation_error_deg": 1.4312033734252152e-05,
+    "first_actual_ground_impact": {
+      "frame": 266.0,
+      "t": 4.416666666666667,
+      "soil_world_m": [
+        0.2571156322956085,
+        -0.7686992883682251,
+        0.06534016132354736
+      ],
+      "soil_bottom_world_z_m": -1.862645149230957e-08
+    },
+    "minimum_visible_flight_bottom_z_m": -3.5390257835388184e-08,
+    "postimpact_maximum_translation_m": 0.0
+  },
+  "author_approved": false,
+  "installed": false,
+  "limitations": [
+    "Actual arm-mesh selection includes donor cloth and skin. New R37 D materials have not been independently classified.",
+    "Conservative cuirass hull enclosure is a vertex refusal, not anatomical solid penetration depth; zero centerline samples does not waive surfaces.",
+    "RIGHT arm-plus-padding/cuirass crossings are reported despite no source-new RIGHT arm-mesh identity refusal. They are not cleared.",
+    "Numeric skeletal motion pass is not geometry clearance or naturalness approval.",
+    "Original raw mechanics measured declared rejoin as lever; corrected selected receipt retains that raw refusal with explicit predeclared-phase correction trail. No Blender mechanics rerun."
+  ]
+}

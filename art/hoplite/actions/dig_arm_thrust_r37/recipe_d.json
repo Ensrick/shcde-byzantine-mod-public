@@ -1,0 +1,166 @@
+{
+  "schema": "hoplite_arm_thrust_r37/1",
+  "status": "IN_DEVELOPMENT",
+  "seed_scene": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+  "seed_sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+  "fps": 60,
+  "duration": 6.45,
+  "source_grasps_constant": true,
+  "phase_times": {
+    "ready": 1.0,
+    "shove": 2.3,
+    "lever": 3.4000000000000004,
+    "lift": 3.9000000000000004,
+    "toss": 4.5,
+    "return": 5.95,
+    "reset": 6.45
+  },
+  "actual_blade_burial_m": 0.08,
+  "shove_pitch_delta_deg": 0,
+  "lever_pitch_delta_deg": -6.0,
+  "loaded_lift_world_m": [
+    0.025,
+    -0.025,
+    0.13
+  ],
+  "side_toss_yaw_deg": 14.0,
+  "side_toss_pivot_world_m": [
+    0.06,
+    0.025,
+    0.04
+  ],
+  "soil_release_time": 4.2,
+  "soil_hide_before_reset_s": 0.1,
+  "maximum_small_body_drop_m": 0.149917,
+  "maximum_body_forward_m": 0,
+  "maximum_body_yaw_deg": 4.0,
+  "head_tracking_max_deg": 14.0,
+  "review_limits": "R37 D preserves C fixed-chest arm thrust; explicit post-burial0.55s tool/body rejoin to known AO buried workspace, then original AO lever/lift/toss/recovery shifted in time. Full G/rest/assets/fingers/sourcefeet/caps unchanged. Actual geometry and author review pending.",
+  "body_horizontal_shift_m": [
+    0.04823,
+    -0.14,
+    0
+  ],
+  "chest_elevation_relief_deg": 0,
+  "left_clavicle_reach_deg": 0,
+  "chest_relief_world_yaw": false,
+  "body_preload_before_shove": true,
+  "right_clavicle_source_return": 0,
+  "axial_roll_delta_deg": 2,
+  "native_forearm_clearance_projection": true,
+  "contact_before_pressure": true,
+  "right_elbow_front_down_guide": true,
+  "loaded_lift_body_follow_world_m": [
+    0.015,
+    -0.015,
+    0.07
+  ],
+  "native_helper_sha256": "9fa46a5a05062cfee79ee86c99a65891a3e6e894e2d78ebf4f2dbe0ce3c5baa5",
+  "native_bind_guard_sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755",
+  "action_name": "Hoplite_Arm_Thrust_R37_D",
+  "coherent_body_toss_follow": true,
+  "terminal_seed_anchor_weight": 400.0,
+  "native_samples_per_frame": 2,
+  "body_drop_at_burial_m": 0.05,
+  "additional_spine_bank_deg": -15.0,
+  "spine_bank_axis_world": [
+    -0.950487733,
+    -0.310762197,
+    0.0
+  ],
+  "spine_bank_distribution": [
+    [
+      "spine_01",
+      0.5
+    ],
+    [
+      "spine_02",
+      0.3
+    ],
+    [
+      "spine_03",
+      0.2
+    ]
+  ],
+  "spine_bank_ramp": {
+    "start": 0.95,
+    "end": 2.3
+  },
+  "minimum_forearm_shield_centreline_clearance_m": 0.025,
+  "native_motion_helper_sha256": "81709d8d025561833ffa075bc888cf1538eff3f6650c9b61679f8b2faffd8276",
+  "preparation_axial_roll_bump_deg": -4.0,
+  "preparation_roll_bump_peak_s": 0.5,
+  "left_preparation_guide_world_delta_m": [
+    0.025,
+    0.005,
+    -0.055
+  ],
+  "left_preparation_guide_peak_s": 0.65,
+  "left_preparation_guide_weight": 20.0,
+  "right_preparation_guide_world_delta_m": [
+    0.01,
+    0.045,
+    -0.035
+  ],
+  "right_preparation_guide_peak_s": 0.65,
+  "right_preparation_guide_weight": 20.0,
+  "native_motion_interior_helper_sha256": "56a42da675e290b3fa2943919f8fcda527c25d30a6671d3e5f3466a7006c39f9",
+  "lever_body_drop_extra_m": 0.02,
+  "lever_axial_roll_delta_deg": -4.0,
+  "arm_pressure_start_s": 1.1333333333333333,
+  "arm_pressure_endpoint_tool_matrix": [
+    [
+      -0.8478919267654419,
+      -0.10261334478855133,
+      0.5201438069343567,
+      -0.36900413036346436
+    ],
+    [
+      -0.3890795409679413,
+      0.7868713736534119,
+      -0.47900986671447754,
+      -0.09215667843818665
+    ],
+    [
+      -0.36013343930244446,
+      -0.6085258722305298,
+      -0.70710688829422,
+      0.8701270222663879
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "arm_pressure_start_elbows_world_m": {
+    "l": [
+      0.15377043187618256,
+      -0.22450365126132965,
+      0.6473773717880249
+    ],
+    "r": [
+      -0.01047518476843834,
+      0.02869572676718235,
+      1.0779293775558472
+    ]
+  },
+  "arm_pressure_end_elbows_world_m": {
+    "r": [
+      -0.07811568677425385,
+      -0.05884088575839996,
+      1.001919150352478
+    ],
+    "l": [
+      0.15681248903274536,
+      -0.2538498044013977,
+      0.6196242570877075
+    ]
+  },
+  "arm_pressure_endpoint_reference": {
+    "trial": "lower_socket_yaw25_axial11",
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/ao_arm_yaw_extension_probe.json"
+  },
+  "arm_post_burial_rejoin_duration_s": 0.55
+}

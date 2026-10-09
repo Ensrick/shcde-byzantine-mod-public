@@ -1,0 +1,139 @@
+{
+  "schema": "hoplite_r37_declared_rejoin_saved_mechanical_classification/1",
+  "scope": "Phase-scope correction from existing independently reopened full/half rows only. Already declared post-burial rejoin is distinct from lever; no native or recipe edit, re-fit, physical cap change or extra Blender mechanical run. Raw refused receipt preserved.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/out/hoplite_arm_thrust_r37_d.blend",
+    "sha256": "5839770ac2f3922b09c6f91df553d9630171c0b7555226d7b8a65e6f8c3f3463",
+    "bytes": 20745391
+  },
+  "raw_receipt_sha256": "a2eaddeb06e074a2c2cd0da67a875a3cf6e6a823a53f82c6832126a6f7dfaff7",
+  "recipe": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/recipe_d.json",
+    "sha256": "0a65d9f34a7c99ceb32bc6138d0821ec76298d4162d9d5c4df81b5159a630bc8"
+  },
+  "old_inspector_archive": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/out/independent_inspector_before_declared_rejoin.py",
+    "sha256": "2a219907c8c3c1affe7c3f8fe3818694c82e9b5311a4df027df6deb9ef1f00b9"
+  },
+  "new_inspector_sha256": "ca8a1f3e3bd1d41322665dbeb3dce0b075058d664a03acfe804bf965cee290da",
+  "native_full_half_samples": 775,
+  "all_strict_native_guard_samples_pass": true,
+  "corrected_lever_metric": {
+    "sampled_frames": [
+      172.5,
+      205.0
+    ],
+    "declared_rejoin_interval_s": [
+      2.3,
+      2.8499999999999996
+    ],
+    "declared_lever_interval_s": [
+      2.8499999999999996,
+      3.4000000000000004
+    ],
+    "actual_blade_edge_delta_m": [
+      0.018807433545589447,
+      -0.04975271224975586,
+      0.05562199093401432
+    ],
+    "actual_handle_top_delta_m": [
+      -0.015502333641052246,
+      0.03485259413719177,
+      -0.04476839303970337
+    ],
+    "lower_hand_pivot_delta_m": [
+      -6.705522537231445e-08,
+      2.9802322387695312e-08,
+      5.960464477539063e-08
+    ],
+    "lower_hand_pivot_maximum_drift_m": 3.247966615943575e-07,
+    "original_lever_pivot_3mm_gate_passed": true,
+    "original_lever_sign_gate_passed": true
+  },
+  "other_numeric_refusals": [],
+  "mechanical_passed_after_already_declared_phase_classification": true,
+  "ground_press_metrics": {
+    "contact_frame": 69.0,
+    "contact_time_s": 1.1333333333333333,
+    "contact_actual_blade_low_z_m": 1.1631753295660019e-05,
+    "finish_frame": 139.0,
+    "finish_time_s": 2.3,
+    "finish_actual_blade_low_z_m": -0.07998829334974289,
+    "body_pelvis_z_delta_m": 0.0,
+    "body_chest_z_delta_m": 0.0,
+    "both_hand_z_delta_m": {
+      "l": -0.07999977469444275,
+      "r": -0.07999986410140991
+    },
+    "both_shoulder_z_delta_m": {
+      "l": 5.960464477539063e-08,
+      "r": 0.0
+    },
+    "both_elbow_z_delta_m": {
+      "l": -0.02541208267211914,
+      "r": -0.07575488090515137
+    },
+    "elbow_relative_chest_z_delta_m": {
+      "l": -0.02541208267211914,
+      "r": -0.07575488090515137
+    },
+    "hand_relative_shoulder_z_delta_m": {
+      "l": -0.07999983429908752,
+      "r": -0.07999986410140991
+    },
+    "arm_share_of_vertical_hand_drive": {
+      "l": 1.000000745060158,
+      "r": 1.0
+    },
+    "right_elbow_flexion_start_end_deg": [
+      65.01713943628532,
+      44.75526032003745
+    ],
+    "forearm_vertical_projection_start_end_m": {
+      "l": [
+        -0.12422794103622437,
+        -0.17881563305854797
+      ],
+      "r": [
+        -0.09319722652435303,
+        -0.09744220972061157
+      ]
+    }
+  },
+  "contact_to_burial_maximum_full_world_drift_m": {
+    "pelvis_world_m": 0.0,
+    "chest_world_m": 0.0,
+    "shoulder_l_world_m": 6.664001874625056e-08,
+    "shoulder_r_world_m": 1.666000468656264e-08
+  },
+  "loop_seam": {
+    "native_maximum_matrix_error": 2.086162567138672e-06,
+    "tool_error": [
+      0.0,
+      0.0,
+      1.1920928955078125e-07
+    ],
+    "start_vs_protected_native_maximum_matrix_error": 2.4586915969848633e-07
+  },
+  "soil_metrics": {
+    "attached_visible_samples": 333,
+    "maximum_attached_position_error_m": 7.191266260236902e-07,
+    "maximum_attached_orientation_error_deg": 1.4312033734252152e-05,
+    "first_actual_ground_impact": {
+      "frame": 266.0,
+      "t": 4.416666666666667,
+      "soil_world_m": [
+        0.2571156322956085,
+        -0.7686992883682251,
+        0.06534016132354736
+      ],
+      "soil_bottom_world_z_m": -1.862645149230957e-08
+    },
+    "minimum_visible_flight_bottom_z_m": -3.5390257835388184e-08,
+    "postimpact_maximum_translation_m": 0.0
+  },
+  "known_seed_geometry_remains_refused": true,
+  "dynamic_equipment_checks_deferred": true,
+  "author_approved": false,
+  "installed": false
+}

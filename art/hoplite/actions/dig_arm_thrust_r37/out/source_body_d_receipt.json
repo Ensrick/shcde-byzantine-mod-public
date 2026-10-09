@@ -1,0 +1,42 @@
+{
+  "schema": "hoplite_source_skeletal_action_stage/1",
+  "status": "CANDIDATE_UNAPPROVED",
+  "approved": false,
+  "installed": false,
+  "script": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/write_source_action.py",
+    "sha256": "845316db68fd56d3edc2745b6cd76e39e25a56902412e0f3fcf5c184835015f9"
+  },
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/out/hoplite_arm_thrust_r37_d.blend",
+      "sha256": "5839770ac2f3922b09c6f91df553d9630171c0b7555226d7b8a65e6f8c3f3463"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/recipe_d.json",
+      "sha256": "0a65d9f34a7c99ceb32bc6138d0821ec76298d4162d9d5c4df81b5159a630bc8"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/out/independent_d_mechanical_corrected.json",
+      "sha256": "509889d47a0382984edf994c41f99be6980785789c8277bcb083ec8ff79e0680"
+    }
+  ],
+  "bank": {
+    "path": "art/hoplite/actions/dig_arm_thrust_r37/out/source_body_d.json.gz",
+    "sha256": "955b2471919bdd4b51691d77d0e273005f5aeea970f15d12a094ad397f56bdf4"
+  },
+  "encoding": "gzip UTF-8 JSON",
+  "samples": 775,
+  "bones": 65,
+  "rest_sha256": "27754ff66341511cb070b20bcde801ea6925b1675d4e8e2a807aa01b820b978b",
+  "equipped_geometry_passed": false,
+  "limitations": "Native skeletal matrix_basis only. No prop, soil, armor, mesh, export or installation. This trial remains subject to equipped geometry, pixels and author review; no retargeting certification."
+}
