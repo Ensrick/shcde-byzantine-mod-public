@@ -1,5 +1,11 @@
 # Three Varangian sword/shield attempts, morning review
 
+October9 morning report: [MORNING_REVIEW.md](MORNING_REVIEW.md) supersedes
+historical worker/selection notes below. Melee is packaged for author review;
+arrow R1 and climb R3 are explicitly diagnostics with unresolved defects.
+Arrow R2 entry fitting failed without producing a corrected scene. All owned
+workers exited; both one-time automations pause after the morning presentation.
+
 Requested 2026-10-08 for 08:00 America/Chicago on October 9.
 Author approval is pending for every new attempt. No sprites or game installation.
 
