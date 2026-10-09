@@ -1,0 +1,107 @@
+{
+  "schema": "medium_armor_storage_removal/1",
+  "date": "2026-10-09",
+  "authorization": "Ok, remove them",
+  "auditedManifest": "docs/medium-armor/storage-audit-2026-10-09.json",
+  "auditedManifestSha256": "606c985a4c9865bf8323cd2c274e41129cb73457c042e638ddcea998e04b1265",
+  "sourceCommitBeforeRemoval": "dd6e3ab6570931e6ed26013403dab35f1b31af6d",
+  "state": "REMOVED AND VERIFIED",
+  "plannedFiles": 12,
+  "plannedLogicalBytes": 139724259,
+  "protectedBefore": 301,
+  "protectedAfter": 301,
+  "removedFiles": 12,
+  "removedLogicalBytes": 139724259,
+  "freeBytesBefore": 186352017408,
+  "freeBytesAfter": 186521251840,
+  "files": [
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r1.blend",
+      "bytes": 14529047,
+      "sha256Before": "bf5e328fff79adb1cd72cd5a731d49bfdf04e4bf0888dfe4795078d435c85751",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.3253127+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r2.blend",
+      "bytes": 10014440,
+      "sha256Before": "600c7fd1e86dc48959f12f2ccc5bf3a2c2ec126b77bb36852f8d11d25805c365",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.3525929+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r4.blend",
+      "bytes": 10013508,
+      "sha256Before": "363d875de96bc88d8dbebc99d9f87c7d0af15c927772ee27703ff720850afdad",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.3718590+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r5.blend",
+      "bytes": 10013508,
+      "sha256Before": "c79975f41c1436a10137909d09532e4f702b5f06fafdb4d8fbfa728c40bd0b27",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.3916929+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r6.blend",
+      "bytes": 10013508,
+      "sha256Before": "21e4cecb0598e129948c13618143c3eeafe0bc2d140351d092f1d300d5414ce0",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.4104431+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r7.blend",
+      "bytes": 10013508,
+      "sha256Before": "725a7b765016c3814e7e63201884bec37766e76ddfb13cc1046d2a0b6664a246",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.4301645+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r10_orthographic.blend",
+      "bytes": 10013508,
+      "sha256Before": "89c7fa561f73845becafaa66eb72649b29bfe7b20d3ede97b477ca335761534f",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.4507175+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r10_vertical_90.blend",
+      "bytes": 10013508,
+      "sha256Before": "254f75011e40f89ad880ff0950a14285bcde6fcf365d0c41f1b7f180a28524b8",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.4740431+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r4.blend1",
+      "bytes": 10013508,
+      "sha256Before": "f1242e6d2d0dfeca3f942d46b7d458bf822169e12009bf239ae9f456d8c53fdc",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.4952155+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_rack_r1.blend1",
+      "bytes": 9764726,
+      "sha256Before": "e3322fe300c827b4b4083a6021f1e1129b11454566ee89a50b48765e5abd95d6",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.5184519+00:00"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_rack_r2.blend1",
+      "bytes": 14579196,
+      "sha256Before": "14f86dcd54323a1d2a8ffb931cab2bb7abe1c02240d4afc22e1d393d90946b81",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.5513393+00:00"
+    },
+    {
+      "path": "art/medium_armor/_native/body2_mask.png",
+      "bytes": 20742294,
+      "sha256Before": "a379a7dbb25075071ae70a700815269c0aaa23190cac3fca746059ab36a562f7",
+      "state": "REMOVED",
+      "removedAtUtc": "2026-10-09T21:02:28.5898567+00:00"
+    }
+  ],
+  "deletionMethod": "PowerShell Remove-Item -LiteralPath, individual files, no recursion or wildcard",
+  "gameFilesChanged": false,
+  "observedNetFreeBytesChange": 169234432,
+  "freeSpaceNote": "Net drive free-space change can include concurrent jobs and allocation effects; removed logical bytes are the exact audited file total."
+}
