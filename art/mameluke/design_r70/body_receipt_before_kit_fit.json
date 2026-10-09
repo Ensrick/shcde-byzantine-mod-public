@@ -1,0 +1,6013 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r70\\Mameluke_R70_Ordinary_Death_Body_Current_Materials_DRAFT.blend",
+  "sha256": "e4330ccb89e3494bac3272d8e1a31d1b7a901dbe1a5b47d870aef2a7eaef04a1",
+  "source_scene_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "recipient_scene_sha256": "c3d49fb80bbfbca79f3ac877c5564904116a08f9247113a83f3f181cc8535896",
+  "protected_meshes": {
+    "Male_Peasant_Arms": "646b6d20c806229e99dfb973f93e47e67c70253f57a9b7d8d81503af4fb44d4c",
+    "Male_Peasant_Body": "4e1738e1b2a0f525030ef9a5b6392bfe0487a1ea87c14dcf57e6eb8df2ea05da",
+    "Male_Peasant_Feet": "a593265232f2d52c11b24ff9973517b042705a35e2a5e67ea3ad7a48e06028ea",
+    "Male_Peasant_Legs": "6aa28ea9392bad46322644194467f5a57d1d397bc354e5154615bcd1dc89197c",
+    "Shared_Humanoid_Rectangular_Buckle": "d06ec267a6afffbaaedc0224c7668c27b1ecf8280607c69b048ab5d9ec324513",
+    "CC0_Eyebrows": "df62eaa94ac0d1f0a1bf17c95262229e30896d894c9c122971504871569685a3",
+    "CC0_Eyes": "4cf67fb0841d61a531e7f3b6e12334c639ba7487d49f56646dfd45f8b5bbe6c8",
+    "CC0_Head_Only": "2108e5f6d385ff3c583c42e9cacf7135da1fd2419821cfa3e0b83a3d84c30de4",
+    "Ground": "b013b981e135c5152db9428c3ed1801ce0811454b06e99174075689d812fefb6",
+    "Byzantine_Padded_Sleeve_L": "af0f74ab092150e3a20e6fbedeefcc03beeb20eb31b3a9362a7439ea637d8a95",
+    "Byzantine_Padded_Sleeve_R": "65cd66563c776aeadbd712d453b48f355b0400f4080685df2a3f3bac8f1a454d",
+    "Byzantine_Quilted_Cuirass": "d49f9878c3ed742e72c241e270c450054cd75e59677c8633f95c4dd45b6ec0d5",
+    "Byzantine_Mail_Gorget": "702bfbab4d1896bfbe304fc5522604c671c05815fee745aeb6c1c0eaa5a28f06",
+    "Byzantine_Mail_Front_Slit_Liner": "7545417d5f63bbde21e648e5bc9ea8a9adb0ba9efa85a5912e8a9085bd076f44",
+    "Byzantine_Right_Hand_Spear": "36f0325f15c4a7f1000a31aab620e7207524a1e5825af14137130bfe4f0718a7",
+    "Byzantine_Left_Forearm_Shield": "a465cedefd37afb2c9a2388e121d8a3942ac4d3516f316da82ff42b47d8fc21b",
+    "Byzantine_Fitted_Helmet": "4b2280845100351ffee2e8f4dbf336c1015208e7e0443f00ede2539a89d5f7e5",
+    "Shield_Leather_Forearm_Band": "bf75c3c1a9913f21b6765717f94cd6cf2b70da37d4f22a304b1a33e8dfb7e5f8",
+    "Shield_Band_lower_Rivet": "9f2c9ba3bafceed9607a44790a7931b3d251796e8df61d14a2f3c9bb92de6173",
+    "Shield_Band_upper_Rivet": "f9b3514eb8dbbada25b8b222fe7c57716f9c6f15d5215fab1538e554625f1a07",
+    "Sol_Lamellar_Coat": "336f639dbeb4e27f27d96785b38fa454c74bef203d2de468479024fd2a42bbea",
+    "Sol_Lamellar_Plates": "8a0b2deaac6473c3f157302fe9df0896015993e5c88722bd7b96a52bed524b05",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "303157c20cf34ebca436704c939566efbab0b7d7709f2a71c938cddbd65d311f",
+    "Kenchoo_Sphere": "a0016c3c222fb93c18f7a4b72ba9f5ba3853ded2038d8bc74f398484f7dbc86d",
+    "Kenchoo_Sphere.001": "7d94a157a5fa840892d0e1386c9f1a1b3d4c066f013d29cd2643b6a0f5a53886",
+    "BR_Tack": "62933b6189cf2cca590f46c70391b54fb0aa5ad03d46e68b81be7048a5fb21ac",
+    "Cataphract_Barding": "e23998ba44059705405de2c6ca0f4897215431aad049cf2490ea0eb94b90669d",
+    "Kenchoo_Barding_Collider": "135d203324d93267c2a53f82763def00a3f2dacc1fa3e40d1281057644a279cb",
+    "Cataphract_Skirt": "0a2e4938ca244a5a16c618ef2de6a65964f74d0c52a3e7b22751cb6dde2862bd",
+    "Cataphract_Mace": "19b95541258c49ea162027f770c9e5d000afc77c842d2b2e078b5053607302d0",
+    "Cataphract_Lance": "04a3c08551b23a19da890cdcb3379282c167392354513133f63ce7a7df105596",
+    "Cataphract_Pennant": "9590b8fe4e17df16ece31742a8cfa5384bfb1b4a603e86a82287b0d9da69b396",
+    "Cataphract_Reins": "630f3ac26ae0da51a5445f851d7b61dcba1e6de499a0db813110a332af2d32a6",
+    "Cataphract_Helmet": "2d7836faaf27b1464a180fb9f4a0c743fd6dc39eddb57bab757ffad1652a6ef7",
+    "Cataphract_Plume": "2228d7cb25901f634ce48b50cbab79fef413827fb74eb7ba5649bb7aa549be4e",
+    "Cataphract_Shield": "ab4f76177a545f313d16be3f5f14073e634027ebab4ca9ddc717b844b926e168",
+    "Cataphract_Cloak": "78fd047f0c23e344986b927d2539d18e0e92851007a63b08bccce6be4731199d",
+    "Cataphract_Cloak_Brooch": "dfde20c822e3cc9d7cf600be037d4c590a2bfb4fd0b6254980d5692588cd3151",
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": "dc2f8415c6adcbca3f6f397c0a8f1d04db307bb7d979533590441e256194e206",
+    "Cataphract_R3_Full_Neck_Scale_Hood": "88b4201424cbb0ae297751888b39ec4f5385beb846efd6b1a0f499ad35bda6d2",
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": "5126b7c0b6493869a5f32b1679f79d42a2a08820f9b105ae5321dbbeb8ea3a4b",
+    "Cataphract_Varangian_Torso_R1": "e80b02d280b3884bc9c7bcb56e919b930e7bfbac628dde1bbd94528a76363876",
+    "Cataphract_Native_Cloth_Cloak_R1": "e77bd191d1601680f60126bb59c32fb1fbdfb4b4dae0414a076419a853c686e4",
+    "Cataphract_Cloak_Flat_Pattern_Reference": "fc32bb104a39a7a01c738e084dcf57c8bce85e976321ba6b3eb421112d15018a",
+    "Native_cloak_collider_Rider_torso_helmet_limbs": "1c1350dcb80c3cc1b0d5b29aead49dafee86a004f9ec13d7723a00d1fd769cf1",
+    "Native_cloak_collider_Horse_barding_saddle": "24b19fddc4be744cb3d6a713800dcc0fecc2f2da085b238dfa31a87c34dcb8f0",
+    "Native_cloak_collider_Shield": "2c3d85f7c76e4f257862913a12265e077f2230271bf912a18fbad75e392c948a",
+    "Native_cloak_collider_Weapon_reins": "7c70874d1c5be3dd4f0f5bc7f0c55e0818dacc5dee05a6ec3af0be792d378f70",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": "656f29acefc939cc238c25c5009a91da5643f6769dec53c607aaed6fda791eb7",
+    "Cataphract_Varangian_Gloved_Hands_R2": "561ff216f249bc20aa77076fcfe48575f0902a10aa891e2e572b910b59e35499",
+    "Cataphract_R5_Front_Quarter_Armor": "30051174d1ed365926c7a32526ac2c9113490c4c8d240c7cfe8ad9da31ddcd7b",
+    "Cataphract_R5_Hind_Quarter_Armor": "d8b121844fb72796796f5008bde42b1ffe36c1085daaf13a4a7ddd3b043cf21c",
+    "Cataphract_R6_Front_Quarter_Armor": "01a2b4bde641ea59491853114a683e2e47d96d7608b9aa4c2026d1a17331071f",
+    "Cataphract_R6_Hind_Quarter_Armor": "552b41172ac408b04daa74e767a50dae3773501dafc7a64a4023e117b1f97e6f",
+    "Cataphract_R6_Original_Straps_Stirrups": "08b88838fe1c486270f26cadd650c5d910d1e12d10b95e9d78ed0d0461af12f7",
+    "Cataphract_R6_Team_Saddle_Blanket": "3616d3af034a85689ed204a23d26a607214f57a04362cad42a6b2f33e74249ea",
+    "Cataphract_R6_Curved_Saddle_Seat": "a9205f9e0c72726a89b710cb221bafb9a63197c8238266de0de038d20095b02e",
+    "Cataphract_R6_Curved_Pommel": "9f44c833f424f75b26f027cabbd65d18b51575dbe59e27d3a4c1bea3065093fc",
+    "Cataphract_R6_Curved_Cantle": "382c1373967bef171e0bfda5593794ff188a7c3aeed7dfaf00bc44a1e73f5e4f",
+    "Cataphract_R6_Curved_Leather_Flap_R": "5fd013e37d4c5235377d032035044088607f4cf01f449147c68a035ba19f842b",
+    "Cataphract_R6_Curved_Leather_Flap_L": "7be5012ed1206d482da98709ae434fc3fb1b078a314cb7a7107bfd54f3d30267",
+    "Cataphract_R7_Hind_Quarter_Armor": "51e425b2799446f595692f14509c624118613257d48b98ab81e65bdfa61e7541",
+    "Cataphract_R8_Poll_Cheek_Face_Armor": "cad50a743a2ea8f9bd07d26980866b55d726c64c1d37af9e7ad3f2fa11bdedc3",
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": "ab46910dc6bff224d3f82cabe5200c6a65554354696e8c40ec5a4dcee9efa7f0",
+    "Cataphract_R9_Joined_Poll_Face_Armor": "52138dc7ef21cf6eb6601a1cd0b70e0f4ee42cd439ab8039d1d31e86da939028",
+    "Cataphract_R9_Eye_Blinder_L": "59845c45832d28d0a02f575a793c645134fef8c5ad028be57b96ba47e14744d5",
+    "Cataphract_R9_Eye_Blinder_R": "112ce677a2cd271729964509ce7eb5b4e3bb1b1802642b57d319ad46878e1b20",
+    "Cataphract_R10_Eye_Blinder_L": "59845c45832d28d0a02f575a793c645134fef8c5ad028be57b96ba47e14744d5",
+    "Cataphract_R10_Eye_Blinder_R": "112ce677a2cd271729964509ce7eb5b4e3bb1b1802642b57d319ad46878e1b20",
+    "Cataphract_R10_Team_Leather_Bridle": "5963420379914abb368ae52ec9208638da785f81bc16bab52e4f28d807a8ae45",
+    "Cataphract_R10_Leather_Reins": "2b9dbd035e7e191e2f106a63f1d2bdfad20bed52ddc7d18baefd15198a6cf521",
+    "Cataphract_R10_Front_Leather_Hem": "b899023edf4b8d68133d8bf6a9a9ee81381ae1126e78c1696adc25298d10bd2f",
+    "Cataphract_R10_Hind_Leather_Hem": "e5195db25d02b918e53ce6b3c7272d0f21a9ab4a40a317b056ed79b9e22acf05",
+    "Cataphract_R12_Paired_Front_Leather_Seam": "d03f5b0efcce66ee932290393363283f9173d2b5f4eeed6afa8a58a39a4f0625",
+    "Cataphract_R12_Leather_Tail_Parting_Edges": "3170abc0a6972ed7de2a02466dfd7b8d5efb301b36afcacb6ee71f44ee8f4f4b",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": "99e3d3f5de3f9eb0f88af9066e638debac8dd8f6e3e4dd1b33fbb70ad1fbac77",
+    "Cataphract_R13_Arched_Tail_Opening_Leather": "b80890ec4545a1ffa1f6b8b512cd4896b32a8ceaabd5ffb19918b46d22f25277",
+    "Cataphract_White_Chevrons_R14": "6f617199aa96d571bc253d59205ae7bc05f368d1b6eca3d446693815aa508c18",
+    "Cataphract_R15_Unthickened_Front_Driver": "01a2b4bde641ea59491853114a683e2e47d96d7608b9aa4c2026d1a17331071f",
+    "Cataphract_R15_Split_Front_Leather_Hem": "d78384c7db9704f2fe6fdc1127e4f55e990760d83bc6cfd6f02b183c7282389f",
+    "Cataphract_R15_Open_Front_Seam_Leather": "9924f0a2be3a6305f2a16e9427f4582c54ecb33f54c4228fc1163cf32c6ac892",
+    "Cataphract_Hoplite_chi_rho_R19": "acf0d37caa8ad6405052ec2a95ad38c1fc14e475c17c744a9ef4b740a7c25bb6",
+    "Cataphract_Hoplite_cross_bs_R19": "93dd6a78434a8b0ac1734d5dbf651a1343c3b1ecccc2b8dd59ef205d4eb5f55b",
+    "Cataphract_No_Boss_Shield_R20": "69b080d69e5e9a1c33aa95b565c49e7b9db10fcb9622625134e751a26d98b717",
+    "Cataphract_long_kite_Cross_Bs_R22": "2fbe63d268cd5ca95da6fbf690471859eb40109103a97a5a7840a56005b84745",
+    "Cataphract_long_kite_Cross_Bs_R23": "b3d823b93cd68ce57986d9d799658924e7dd3ab0090ca1c8c02bc81ee77e1e34",
+    "Cataphract_long_kite_Four_Discs_R24": "286d133d145e92eee1962fc9bb4cc065acef3c1fcdaf4e78ddf721bdec0991f8",
+    "Cataphract_long_kite_Four_Discs_R25": "3d07f9c7ae4efd54501eb99b08aba45c7955e5b6e7d3aa6234fcd5f0a04070f6",
+    "Cataphract_Sentinel_Round_crescent_star_board_R26": "3763083c1b6280e914968305f6bae4a59c2844a39d930b8ddf118e0e091bef47",
+    "Cataphract_Sentinel_Round_crescent_star_rim_R26": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "Cataphract_Sentinel_Round_crescent_star_grip_R26": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "Mameluke_Scale_Armor_Backing": "c9fe7f7e874439e8b2c80e7fc9280a0347ba107918fda7651b2cd9435cf1cad4",
+    "Mameluke_Overlapping_Scale_Plates": "fbf843ca4c6f84c7923c051bfe8e3045d7352d0f095270dc11185fc8c3be418e",
+    "Mameluke_Cloth_Waist_Wrap": "e8e732d085afe7ec388977801859e7599ce7d86b4302f021caf961e2619fc233",
+    "Mameluke_Seljuk_Eagle_Helmet": "8121a90738c78eff51f4820b6a22b7063b895ecf1acda70c76479c4e25ef765a",
+    "Mameluke_Broad_Folded_Cloth_Wrap_R2": "62bf1e6d8625a1b1d66f24f3e87e444b6970ed50a964146eb657f9630ad81807",
+    "Mameluke_Sabre": "d3d7d49c904909abc7cb4ccec7ad9cf26fbf9e7f7b5deb5e621a1bff84e8bea3",
+    "Mameluke_Original_Lamellar_Leather_R3": "b3c84771fe701d0784eacc20ce379cbf8e5029db819223ef88021d10ed50b446",
+    "Mameluke_Fitted_Tapered_Sash_R4": "8e3807264a126a5793003947f9020ab23df23cda442105c24588afe3d754a0a7",
+    "Mameluke_Lamellar_Without_Diagonal_Belt_R5": "ef25f04041d8e8f0f9deb17d0cdbf23893a460f28cdcaa9e7f39e9206f1237dc",
+    "Mameluke_Seljuk_Helmet_Uniform_Head_Fit_R7": "8121a90738c78eff51f4820b6a22b7063b895ecf1acda70c76479c4e25ef765a",
+    "Mameluke_Centered_Uniform_Helmet_R8": "8121a90738c78eff51f4820b6a22b7063b895ecf1acda70c76479c4e25ef765a",
+    "Mameluke_Dark_Metal_Lamellar_R8": "ef25f04041d8e8f0f9deb17d0cdbf23893a460f28cdcaa9e7f39e9206f1237dc",
+    "Mameluke_Sabre_Facing_Corrected_R9": "d3d7d49c904909abc7cb4ccec7ad9cf26fbf9e7f7b5deb5e621a1bff84e8bea3",
+    "Mameluke_Sabre_Roll_Corrected_R10": "d3d7d49c904909abc7cb4ccec7ad9cf26fbf9e7f7b5deb5e621a1bff84e8bea3",
+    "Mameluke_CC0_Black_Beard_R11": "8c350917abcc26ef7ffa9edcb04261ad360484794aa49bd9f38ba37d59bfa840",
+    "Mameluke_Helmet_Nasal_Clearance_R12": "90feeda31d0a17f6afb64493e4fc8017df552edb0b4d31810ef6728f5e1daca0",
+    "Mameluke_Complete_Nasal_Outward_Bend_R13": "ff341cb69cc8f01b46a1522b4ee18e90694f5e5d1a521857abe9a8dca2ad4b6d",
+    "Mameluke_Lower_Helmet_R14": "5b2c90500fa36882fffb6aba0ef4ec52f27337a7b92c567c73d808a73aa10e81",
+    "Mameluke_Original_Round_VikingShieldHandle_R16": "ab43eabef1b9a22a778d58d1fe97d99e0c2d65b2b1bdf7001bd255adbf60adbf",
+    "Mameluke_Original_Round_VikingShieldMiddle_R16": "f84c57927daa7f0a9e62bcb0279a7b81d6192b4ed1cccef8c276626fbf43354b",
+    "Mameluke_Original_Round_VikingShieldWood_R16": "8e37f95f67ebdeae7f5152ca3207cb47603c39ad407da41ad6282ce47385574a",
+    "Mameluke_Original_Round_VikingShielRIm_R16": "fb6c692d1284851d0bedbe5f4bd52ea87b4f6900917e7241e1bcecd89d1fa0ef",
+    "Mameluke_Folded_Helmet_Rim_Wrap_R24": "2f51310bbefe6c58e327e8c35bb40aea31dd966772221c4d1a6f3c2d46761b62",
+    "Mameluke_Seljuk_Eagle_Shield_R28": "e1aeeedb0cba9424eb6f26b0c4bef366809b75e2ce243751e7ad4e8f0a18dbbe",
+    "Mameluke_R38_BR_Cavalry_Bow": "3e8ae5c6b90a23a912b69fb4b555d3bcb872964071c6ed6412aca829ce27d6ec",
+    "Mameluke_R38_BR_Riding_Quiver": "8be6e07ec14a27fe74e926f1e16f78e420f32905342d5170f0150dbe34456ec9",
+    "Mameluke_R38_Curved_Leather_Bow_Case": "989d5d2450d7dcec109d44abdf9e06e1f2d82a0975c1ff2385821bf4fe6c13d7",
+    "Mameluke_R38_Matching_Sabre_Scabbard": "ec416fede29d30bb2a7d7d977b1e4e101cf28e1d5dbd3ca9ba404e2b837fc4eb",
+    "Mameluke_R38_Scabbard_Suspension_Ring_1": "8e7708e732939f5b5532a787e0f17e4f230d8ca8ba0577abb070d0651d6de7cc",
+    "Mameluke_R38_Scabbard_Suspension_Ring_2": "e16f23dc59fd3f66374f41f446467d0cdcf761ec677d98aa72219fbd75623005",
+    "Mameluke_Arabic_Lance_R42": "09bb23617fd60f2275307c4d81b84514ea26612da9872c3bd6c0168da88a47cc",
+    "Mameluke_R56_Saddle_Rear_Coverage_Underlap": "ab6382746567fcbe2d7e84d99199ad26d0542e8450b7cabcd502fd52574f0abe"
+  },
+  "materials": {
+    "all-baked-mat": "a1ff0158d7efad6961ece270c6d959ee44d17a8c20d20d1be1f5b92979a6a557",
+    "armor_edge": "8d6642dd627e3c99bcff90f33f42c875b03eaefeffe843c2b2ae19dab6290b48",
+    "armor_leather": "3082c02806687ff92742b052cd0de4e1b74f3dad08e571efb22a77ace6b23098",
+    "belt_leather": "0193c8ef91ab4a0f27440cee58137a1d5bd32ecc6628b12d6186dcd0755d5240",
+    "br_bow": "d782455dc64172cb760bcf34eab5f09fd7cf2a56e0fe29703110b8c932e1f86a",
+    "br_feather": "a136305fa91d77b938176d5c40a0df1fb747856b3f75d8e236ca3e49dd47adf3",
+    "br_felt": "933d568e05853c5599430ecfbab387918ffe1824eba3d454a75c9af8306cae14",
+    "br_iron": "e5766bf772e6227eb50e1e6df044baac7f396a515e03c2b63e245e2e42203867",
+    "br_leather": "74461513d8968d6375ff19aaf307a6776b890c3427e6c8f6b4bac788812a6175",
+    "BR_R12_QuiverLeather": "b7b5e32a552d252da9678b77cdf5a0b5014b1519b6ee1dac189a243ad76b485d",
+    "BR_R12_QuiverLining": "4624a5200d5f269db023ce2902093fd563b3f9620d66e3cce14047b4078c87a3",
+    "br_strap": "0111a6cb92e7be5123d438d3aa8c06d2837f7fccbc199d1482f2549ec6267089",
+    "br_string": "dbaa9f5f0c60549f00258f7101a65d351febb41333c9f7d8602edaa88aeb4408",
+    "br_wood": "14251e86f82aa066dbfd4aef88ea0ba2523e16a3231d903fdac58ae57c4f64ac",
+    "br_wood.001": "14251e86f82aa066dbfd4aef88ea0ba2523e16a3231d903fdac58ae57c4f64ac",
+    "Byzantine dark quilted padding": "72b71febfc631066d0f836f86b0c6cfd5d1be00306a685d7fa2201860e500c73",
+    "Byzantine_Brown_Padded_Linen": "f4f79aa00e70d06d581190049820d72e432cbcb19badf3e582a0860d83f73327",
+    "cat_barding_0": "43d770dc7bbd92c49f266432fb9ac66149d1a9b0276d23f128876dee33f8e392",
+    "cat_barding_1": "9a820890093909a494360b8875d81cca46cfaf9e345577941868f9d5051401fb",
+    "cat_barding_2": "80710f070f325963f99579124f00dd2cd501bd4d95b754b3983b19c3db5382f9",
+    "Cataphract_Chevron_Painted_White_R14": "c54295f00ab8c79f2493cd491dc0a1c5d9afdf393a3c83f514710dc83de7c5d5",
+    "Cataphract_Cloak_Brooch_Gold": "8d19f3da04250eca835f3dfebb1f0ad2b5c19e1515d4ed4cf20716af7458046b",
+    "Cataphract_Cloak_Team": "8272e4515ab533a8b055fd9b5957be7f8af42d9aa064293b5a67e19bc17baaa1",
+    "Cataphract_Helmet_Scales": "b82809b85fec99eb64b23d57b1200e77a66d261c814002889738c69e79edae74",
+    "Cataphract_Helmet_Steel": "b760fdc5b7655beb13c44127d8a97236e31d44ac7b26252f05f8b7f078dfa480",
+    "Cataphract_Hoplite_Chi_Rho_Paint_R19": "2ba78af930d403f4f7a29dd7c9cbdcc2498f7d52d70d767ceaa2d12564d5c99a",
+    "Cataphract_Hoplite_Cross_Gold_Paint_R19": "20d050125f2c5250c0f613c4058219ae50628af4d79fd255382961e718094cfa",
+    "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20": "58e991fc0facee6bb14aff58922ba68668a727b9357e8fdd90b7e815773a3b6b",
+    "cataphract_ornate_mace": "151d4a327d0a06bd0459574ef440ca89591eb868a1ff67ad6b6eccce530ee46e",
+    "Cataphract_Ornate_Mace_Dark_Steel_R2": "c34c4ae2353231ac98d3d676cb24561c8093918bb4cf11ad25d1800a4d647024",
+    "Cataphract_Pennant_Team": "ba636732673e8546e812e34ce5bfc11fc5634ec2f9fe3bf5702070df34276ec9",
+    "Cataphract_Plume_Team": "ba636732673e8546e812e34ce5bfc11fc5634ec2f9fe3bf5702070df34276ec9",
+    "Cataphract_R10_Rider_Matching_Hem_Leather": "7c655b7a7802a2702066827201670129f35db40d0f2fde7bb5eb83101fbadad4",
+    "Cataphract_R10_Team_Leather_Bridle": "d1a0581e2b7e24c5a12cc98d1bad0be2760224c282533f974f9d4c7b8c3ff4cd",
+    "Cataphract_R10_Worn_Brown_Leather": "8adb71425b8aa157e8f8ccea384babca1f636f21b012e08e829a8877c5ff4ad5",
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R3_Full_Neck_Scale_Hood_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R6_Saddle_Leather": "911c89463863edfd16943a4783090c9f855389747464d747ca3e2127b227d142",
+    "Cataphract_R6_Team_Blanket_Cloth": "ecb577fbcfbae2991a47947e9818950b7e2e55c6f030d943b57212851269f2bb",
+    "Cataphract_Shield_Leather": "cc93a4a28ccf0c05f76f52fbce8d773cb744cdeb4639e60c8fed361abddedcb4",
+    "Cataphract_Shield_Steel": "24e619cb5a7593301b18b7422e52020161238df692fe30b9ee18c16e0223846d",
+    "Cataphract_Shield_Team": "4aa5c798db2b345f8de69b8176a7fac598a919a44284c5415ab5f8058beb351a",
+    "Cataphract_Shield_Team.001_No_Boss_R20": "22da597cc5c1bb3f1f4104ddc654f629694c973858c58885d798abd95e37832f",
+    "Cataphract_Varangian_Steel_Lamellae_R4_body": "85b334d485bac7cb2e27034001bc5dba301d294fecf77c01c43e5697474d65c6",
+    "Cataphract_Varangian_Steel_Lamellae_R4_head": "b81118a3eae275f97ba2f5325bcde4c50e7bec441f5393b14fb5bfb2d4d9ccb2",
+    "Cataphract_Varangian_Steel_Lamellae_R4_neck": "0e1f53d2c6c33bc0af9d4b163c9ccc421e7d46535736bfc373e1719e4b07254a",
+    "CC0 brown eyes": "b3cc82189b3cd90c8d4dec859cdf4e35f385f992f9fb50331d5619e2e597dbad",
+    "CC0 Superhero Male skin": "5552b33edb22ef3adde41144957cb01a9af053d89fc6cbf44705d735edf80eeb",
+    "Dark eyebrows": "f447f374a27a3f31e05911d14f8f521553a1bfb0caa9eca974d133386df67b83",
+    "defaultMat": "724a61c39ca5050e6ee6010d72edb9e5804f9c09c5a84650d73938f2c175d6db",
+    "Ground": "d9fea541b613e8f3256bd7c46b72165d6cd5c357ac68100404ebbb449e4a7236",
+    "Hoplite_Black_Beard_0": "2502e7879a25b18b3b6bedcc74d580bcaa61c96912271cb691091aac26896973",
+    "M_VikingShield": "36e8b9c66ac48f327d70ca1d9c75137a174ed83c68652badeee8d545e46b605d",
+    "mail": "775401790dffcebf86d4f17e4f451b8f5bbefb649d266576a83d9c4767771f53",
+    "mail.001": "7f3701bcc0cfacdf27e00eaa50c46fe9889376e73c5cab01fe068cd9263a6581",
+    "Mameluke_AI_Deep_Woven_Team_Cloth_R27": "779488bd029e28c37e708aa6c8c5450554e9c29983e772de02bc247d09eb1616",
+    "Mameluke_Black_Eyebrows_R11": "a2b1d79a85d490e9f09cf24cb56c1ef33233e69bf84d93f0f6e7049cf805c08f",
+    "Mameluke_Dark_Glossy_Leather_Original_Lamellar_R3": "36269debd66cf54f159e63a484e0835e6275968c944a1e4df2c0867642639c5b",
+    "Mameluke_Darker_Ivory_Woven_Trousers_R31": "43a7fa006e0a5211c433b9cf2449b15e27fe8b213ce6b29cc14e06ebedd6b9a3",
+    "Mameluke_Deeper_Brown_Skin_R14": "f0208120bd93bc0be6f46051ca05b4222a6800784eb03d166fc206543d394dc5",
+    "Mameluke_Deeper_Woven_Sash_Team_R23": "7315eb041e6db7a8532bd81ad192c553d30435c60571c58ec314c4ecd80a7ee5",
+    "Mameluke_Gold_Armor_Bindings_R15_limb": "16be68f364e5306d1d51aee564f5d51e712128e3d687f16e41806c1362d14c2d",
+    "Mameluke_Helmet_Matched_Dark_Metal_R8": "886cd034fb48b8e81b2849a54afd4af57379061b34b55fad148c9669f58a4825",
+    "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_bo": "e71e32127b29f66f3c1aea9bad01e1781d2c7514e02e7f164e932e8ca7b66e8e",
+    "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_he": "40872010c99bd44ac0a6a01d53bdce663bdca4c7fcea8a7939712603bcf9a9bb",
+    "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_ne": "5ef690ae703732e16f1eb033e3f3e7ce1854f86cfdd8056be76fc6ac8a6a7834",
+    "Mameluke_Horse_Armor_Gold_Edging_R15": "b6bd876c8555d26d52dfecaabfed381b8c9a92cf89bb457bb276f16a39a2d269",
+    "Mameluke_Ivory_Woven_Helmet_Wrap_R24": "4e01ee0024d270a36788c33b3e4f3d44d534efd1d46fc180e484598146c1190f",
+    "Mameluke_Leather_Laminated_Scale": "cd11e227faa67fed65c77e5c2584440bff6044497e5d102b67a428ca04abf16a",
+    "Mameluke_Original_Round_PBR_R16": "81eb0603962504f8718a5186840dcac52da1ebb0500c553cbbb653ee5cd7a165",
+    "Mameluke_Overlapping_Steel_Scales": "f8fbe808f70cac781a19cb8c02c7c4e767bca8bff426de124bc1db5424240b72",
+    "Mameluke_Plain_Team_Shield": "adf99b043421068576761619907ff30b49fab5f5d9f75bb297f9753eb96fb0fb",
+    "Mameluke_Quaternius_Brown_Eyes_R11": "7a313e94d828c7982f884809823acb58d8a9f4089f22e1d6f765827d8b2eb6dd",
+    "Mameluke_R38_Bow_String": "dbaa9f5f0c60549f00258f7101a65d351febb41333c9f7d8602edaa88aeb4408",
+    "Mameluke_R38_Case_Gold_Fittings": "a84f6a414a4e29d4aac1b25fe4033aa387a14c096789b729a62e20aa506b2702",
+    "Mameluke_R38_Grained_Dark_Leather": "62629c68797b8b0e06d6fb986e0b69187333b238c09495f439d7be55c399997b",
+    "Mameluke_R38_Suspension_Leather": "46f96c21e295bf1d4d01d2dd5c4c95aa2d614dc7a03e408bbf5bac71865d6438",
+    "Mameluke_R41_gold_bow_case_lip": "15fa7d5f835748650916a522a893e38f6f72b11091522b02dbec019204486e8f",
+    "Mameluke_R41_gold_hilt": "a441e8658f4fbf3e7db76ec842340c8b35a85622fba366cdeccb1d76c0c40796",
+    "Mameluke_R41_gold_ring1": "5f3d7fbfb1d60614e09e288275c806e6dcd26e900cae8a853bb6e2000e8f05ea",
+    "Mameluke_R41_gold_ring2": "5f3d7fbfb1d60614e09e288275c806e6dcd26e900cae8a853bb6e2000e8f05ea",
+    "Mameluke_R41_gold_scabbard": "5f3d7fbfb1d60614e09e288275c806e6dcd26e900cae8a853bb6e2000e8f05ea",
+    "Mameluke_R42_gold_Lance_Fittings": "edf92cd5b255a0efce9a7fe43f48730229b8146b5d51acf79cd90ed8c7a70ff9",
+    "Mameluke_R42_Grained_Ash": "425f3c41dc9ed14d6931868ea698ce20ea4558eaa75ad27d93d56596ca76ae81",
+    "Mameluke_R42_Lance_Dark_Steel": "0a16a7e6003b6a119487cd38018f50f1edde05c78ff1339053453a83ff998938",
+    "Mameluke_R42_Lance_Grip_Leather": "cce5e58df27f386c5b7e62a695fb1c1f558cb6fefce9dc2144f0a5727a97d8a6",
+    "Mameluke_Sash_Team_Cloth": "2a964fba22ab4d11dc1c510d8ceb889e0195bfa1b3511edbecd96529388c7f8a",
+    "Mameluke_Textured_Folded_Sash_Team": "ec1819a354141a5edb380ad03d01f20d68e74b226dbd87f07866b20ef7c35b86",
+    "Mameluke_Trouser_Accents_Reversed_R21": "a6bf6e2ad10c1d0819ab3e631dcef7cdda450e3a5d66417e8ead56da20bfbf8e",
+    "Mameluke_warm_Alternating_Crown_R33": "7566fee48aff05134064ce3bf2f14e0aa6d3ab7e81a9302e70cc64a04b0151c2",
+    "Mameluke_warm_Gold_Shield_Eagles_R33": "f96d0884ebb2d72f606d5d89f0278e588fdb3bb21ad9fef5bb7670f542a01678",
+    "Material": "00dc0d60f197ef95c225c2645ffa47b7f7aa9ce115bbf57df0f47c5d3c977483",
+    "Material.001": "00dc0d60f197ef95c225c2645ffa47b7f7aa9ce115bbf57df0f47c5d3c977483",
+    "MI_Peasant": "4aa5b015d180c8373989f7ad722cadcc18b50dd63c645b2ac0856870f3e259a8",
+    "MI_Peasant.001": "ecb220645e6961c811f32c343764f58a6ae8d0979f0aa3076d26b5612a86c774",
+    "MI_Regular_Male": "c174978124f26aa67f8cda1e57ff73c60e9af8e163cd6157cb0158430b37e838",
+    "MI_Regular_Male.001": "aa89d903500c820e46934b533ee5a51dbc01a4ffc448e8f42323a044558161ab",
+    "Plain pewter buckle": "adadd6f3eeab0dcf58890196d5183218b9b87ac352977c1453627bccccbd191f",
+    "R35_Ruddy_gold_Mameluke_Darker_Ivory_Woven_Trousers_R31": "af8b89f67cbe4b53366c62b3ccd91b622111001688d4981b49b432f7e6ddb09e",
+    "R35_Ruddy_gold_Mameluke_Gold_Armor_Bindings_R15_limb": "2c9a8dac63425313f2cdbc10ee38258665abfba82495832002c62b6f2ee865cc",
+    "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S": "f87b987e7eb0589beb54fa3e9d7f66609fbce07d9b8ea2336571c228fdbb901d",
+    "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.001": "05fabd9745a9cd33db270b0445acafd3a718ec6899b6b99e9a695603c633159e",
+    "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.002": "a3280bb0423e90fe757ef365f085e74aa79b4287d004067a004372867b99146b",
+    "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel": "3ee1cd751f166c82e5cee71dd61800680c6216d24dc37cf175a01ea7f6655cc1",
+    "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33": "bd5aad57db2a2eadd02bbb4dc4d93d226f37c6f7b777231054ca92e4532c1b64",
+    "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33": "a0a707b0f2e08a4e476b642069b1e95bcdacae14aca57eb77da5a4b4e3b0786a",
+    "Seljuk_Shield_Original_PBR": "5d3f7e914f1af36d57a2e48b16908acbd0066c2c2eff1d6ff826fe2972a07d92",
+    "Sentinel_Alt_Round_R8_Source_Material": "11cfa276c3d7e5d8732fc884737e28053be553fbbebf889fc1d87e17ee2d789f",
+    "Sentinel_Shield_Team_Paint_R9": "9e6145fae84010aae80c30319d3db9a58bf1d3ec4256600fff61d4cf07e76caf",
+    "shield_back_wood": "d363c2901c0f8b803278671063fc2c3cf07a9c7be3c1281be41279f58c6dc2a0",
+    "shield_boss_iron": "a73feb3f127925518a43704d3265b3260590fae5f498a4dc72578c3d02670992",
+    "shield_rim": "86f18234ff3ab9ca9565cc8ef95289605dae6969452d6591c6318370341271c2",
+    "Sol_Cataphract_Helmet": "03abf53db67f51ba7ff19c93b4043357fd3518a57ed67dfb3d043c6da3fa4e6e",
+    "Sol_Cataphract_Shoulder_L": "75bfed1a6b4dac865dab116a40def4df20292e69b9155b9e52ff418cf729f0f2",
+    "Sol_Cataphract_Shoulder_R": "75bfed1a6b4dac865dab116a40def4df20292e69b9155b9e52ff418cf729f0f2",
+    "Sol_Lamellar_Dark": "2eb04d23a4f890c4ff6b700ad79a5f3fb7fe5d7179ea191a9c9c08b3227ea68b",
+    "Sol_Lamellar_Light": "279a7964c50b5a208915e1b5019832f20c4d15c91e01289276bfe348a28a94a1",
+    "Sol_Lamellar_Undercoat": "3911796ad31801bf5e76fd9f39f577fb85eb22ebbaeb8e2fd3f62c8983963376",
+    "spear_iron": "8d351ffc78baafeeec925c20456433b567b44f74198d38c4db801a95d4c6f39e",
+    "spear_wood": "c7bb74031b142cfc1032b7a7265e99b04635c2d2975b4db4694fb9e4d15cf15f",
+    "Sword": "5840ccd9f783c4da78f1d83f5285c730cb32c7c7b79a18d17bc50b12fc39c532",
+    "Sword.001": "5840ccd9f783c4da78f1d83f5285c730cb32c7c7b79a18d17bc50b12fc39c532",
+    "team_colour": "778f59f4308578cb881f2de394a54139815878313b5129e4943d4b23c8edcfd7",
+    "varangian_armour_bg": "28eadd15cfff7c5658aeb695750436bd530f95cead91a57d5311b0330b1424d8",
+    "Varangian_Armour_Glove": "88933d57ae6f96089674466ea0dfb90f8ed88a9465c230fc6a7fa3f17f96fc68",
+    "varangian_armour_torso_gold_trim": "a25db9c22c19856366396adb42f103e7030eb31c9d13ab36f979042941271f8d",
+    "Varangian_Padded_Team": "cd46c761c514fa5cb497a0ce7f6f018eb90385331f895c58ecdd655856d14d26"
+  },
+  "rest_bones": {
+    "root": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pelvis": [
+      [
+        1.0,
+        0.0,
+        1.5922022100767208e-07,
+        0.0
+      ],
+      [
+        1.5136269837512373e-07,
+        -0.3102652430534363,
+        -0.9506500363349915,
+        0.042999982833862305
+      ],
+      [
+        4.940049080914832e-08,
+        0.9506500363349915,
+        -0.31026530265808105,
+        0.854189932346344
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "spine_01": [
+      [
+        1.0,
+        2.583433911240718e-09,
+        1.5657127505619428e-07,
+        -1.240606806196011e-16
+      ],
+      [
+        1.5586492452257517e-07,
+        -0.11269903182983398,
+        -0.9936291575431824,
+        0.006900038570165634
+      ],
+      [
+        1.507844693549032e-08,
+        0.9936291575431824,
+        -0.11269909143447876,
+        0.9648000001907349
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "spine_02": [
+      [
+        0.9999998211860657,
+        -0.0005442913388833404,
+        0.00025781794101931155,
+        2.475717686412082e-10
+      ],
+      [
+        0.00021318935614544898,
+        -0.08045834302902222,
+        -0.9967578649520874,
+        -0.003899950534105301
+      ],
+      [
+        0.0005632702959701419,
+        0.9967578053474426,
+        -0.08045826852321625,
+        1.0600199699401855
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "spine_03": [
+      [
+        0.9999990463256836,
+        -0.001089499332010746,
+        0.0008284474024549127,
+        -6.525709613924846e-05
+      ],
+      [
+        0.000972757232375443,
+        0.13993677496910095,
+        -0.990159809589386,
+        -0.013546396046876907
+      ],
+      [
+        0.0009628483094274998,
+        0.9901597499847412,
+        0.13993766903877258,
+        1.179525375366211
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "neck_01": [
+      [
+        0.9999998211860657,
+        -0.00020438761566765606,
+        0.0006174989975988865,
+        -0.000276559847407043
+      ],
+      [
+        0.0005559271667152643,
+        -0.22428230941295624,
+        -0.9745237827301025,
+        0.013593660667538643
+      ],
+      [
+        0.00033767480636015534,
+        0.9745240807533264,
+        -0.22428220510482788,
+        1.3715616464614868
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Head": [
+      [
+        0.9814346432685852,
+        -0.00717726768925786,
+        0.19166281819343567,
+        -0.00029187381733208895
+      ],
+      [
+        0.1913008838891983,
+        -0.03520457446575165,
+        -0.9808995723724365,
+        -0.0032109301537275314
+      ],
+      [
+        0.013787591829895973,
+        0.9993542432785034,
+        -0.03317795693874359,
+        1.4445788860321045
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "clavicle_l": [
+      [
+        0.3836987614631653,
+        0.9207565784454346,
+        0.07058634608983994,
+        0.03121989220380783
+      ],
+      [
+        -0.9207693338394165,
+        0.3872907757759094,
+        -0.04678754508495331,
+        -0.05838761478662491
+      ],
+      [
+        -0.0704173892736435,
+        -0.04704147204756737,
+        0.9964076280593872,
+        1.342292308807373
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_Proximal": [
+      [
+        -0.3454970717430115,
+        0.10186406970024109,
+        -0.9328747987747192,
+        0.1977584958076477
+      ],
+      [
+        0.5242024064064026,
+        -0.8035858273506165,
+        -0.2818887233734131,
+        0.025457713752985
+      ],
+      [
+        -0.7783593535423279,
+        -0.5864070653915405,
+        0.2242392897605896,
+        1.2985680103302002
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "upperarm_l": [
+      [
+        -0.9657521843910217,
+        0.10186289995908737,
+        -0.2386348843574524,
+        0.1977584809064865
+      ],
+      [
+        0.06152327358722687,
+        -0.8035861253738403,
+        -0.591999888420105,
+        0.025457682088017464
+      ],
+      [
+        -0.252066433429718,
+        -0.5864068269729614,
+        0.769798219203949,
+        1.2985681295394897
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_Hinge": [
+      [
+        -0.345497190952301,
+        -0.7750890851020813,
+        -0.5290261507034302,
+        0.22236493229866028
+      ],
+      [
+        0.5242021083831787,
+        -0.6269922256469727,
+        0.5762749314308167,
+        -0.16865776479244232
+      ],
+      [
+        -0.778359591960907,
+        -0.07821512222290039,
+        0.6229274272918701,
+        1.1569147109985352
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lowerarm_l": [
+      [
+        -0.6142375469207764,
+        -0.775088369846344,
+        -0.14815647900104523,
+        0.22236491739749908
+      ],
+      [
+        0.7767100930213928,
+        -0.6269931197166443,
+        0.06000858545303345,
+        -0.1686577945947647
+      ],
+      [
+        -0.13940495252609253,
+        -0.07821495831012726,
+        0.9871416091918945,
+        1.1569148302078247
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "hand_l": [
+      [
+        0.9272547960281372,
+        -0.26311638951301575,
+        0.266399085521698,
+        0.03615160286426544
+      ],
+      [
+        0.25288647413253784,
+        0.9647641181945801,
+        0.07265396416187286,
+        -0.3192911446094513
+      ],
+      [
+        -0.2761288583278656,
+        7.450580596923828e-09,
+        0.9611205458641052,
+        1.1381237506866455
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_01_l": [
+      [
+        -0.26316919922828674,
+        0.8503932952880859,
+        0.45560139417648315,
+        0.02406754344701767
+      ],
+      [
+        -0.0900825634598732,
+        0.44852444529533386,
+        -0.8892191052436829,
+        -0.20338645577430725
+      ],
+      [
+        -0.9605344533920288,
+        -0.2750571370124817,
+        -0.04143226891756058,
+        1.1634156703948975
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_02_l": [
+      [
+        -0.3022933900356293,
+        0.6326799392700195,
+        -0.7129755020141602,
+        0.0515579879283905
+      ],
+      [
+        -0.13364277780056,
+        -0.7687124013900757,
+        -0.6254762411117554,
+        -0.1888871192932129
+      ],
+      [
+        -0.943799614906311,
+        -0.09379343688488007,
+        0.3169300854206085,
+        1.1545239686965942
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_03_l": [
+      [
+        -0.2868954539299011,
+        -0.5644840002059937,
+        -0.7739819288253784,
+        0.06919880956411362
+      ],
+      [
+        -0.07669389247894287,
+        -0.7918186187744141,
+        0.6059216260910034,
+        -0.21032088994979858
+      ],
+      [
+        -0.9548866152763367,
+        0.23319610953330994,
+        0.1838768720626831,
+        1.1519087553024292
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_04_leaf_l": [
+      [
+        0.28688693046569824,
+        -0.5644846558570862,
+        0.7739846110343933,
+        0.05567511171102524
+      ],
+      [
+        0.07669467478990555,
+        -0.7918195128440857,
+        -0.6059203147888184,
+        -0.2292911857366562
+      ],
+      [
+        0.9548891186714172,
+        0.2331913858652115,
+        -0.1838698834180832,
+        1.1574956178665161
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_01_l": [
+      [
+        -0.2599532902240753,
+        0.8499119877815247,
+        0.4583384394645691,
+        0.015011783689260483
+      ],
+      [
+        -0.10020926594734192,
+        0.4483490586280823,
+        -0.8882235884666443,
+        -0.2083440124988556
+      ],
+      [
+        -0.9604072570800781,
+        -0.2768265902996063,
+        -0.031380802392959595,
+        1.1422094106674194
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_02_l": [
+      [
+        -0.29579293727874756,
+        0.6354044675827026,
+        -0.7132799029350281,
+        0.04662285000085831
+      ],
+      [
+        -0.13996031880378723,
+        -0.7674619555473328,
+        -0.625630259513855,
+        -0.19166840612888336
+      ],
+      [
+        -0.9449430704116821,
+        -0.08522623777389526,
+        0.31594139337539673,
+        1.1319133043289185
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_03_l": [
+      [
+        -0.2808758616447449,
+        -0.5642817616462708,
+        -0.7763346433639526,
+        0.06574277579784393
+      ],
+      [
+        -0.082229383289814,
+        -0.7917739152908325,
+        0.6052542924880981,
+        -0.21476224064826965
+      ],
+      [
+        -0.9562149047851562,
+        0.23383894562721252,
+        0.17598974704742432,
+        1.1293487548828125
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_04_leaf_l": [
+      [
+        0.28086769580841064,
+        -0.5642823576927185,
+        0.776337206363678,
+        0.04863036051392555
+      ],
+      [
+        0.08223112672567368,
+        -0.7917746305465698,
+        -0.6052531599998474,
+        -0.23877358436584473
+      ],
+      [
+        0.9562171697616577,
+        0.23383525013923645,
+        -0.17598246037960052,
+        1.1364401578903198
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_01_l": [
+      [
+        -0.20402133464813232,
+        0.9134268164634705,
+        0.35217446088790894,
+        0.006931796669960022
+      ],
+      [
+        0.02445761114358902,
+        0.3643845021724701,
+        -0.9309273958206177,
+        -0.22868680953979492
+      ],
+      [
+        -0.9786607027053833,
+        -0.18131591379642487,
+        -0.09668248891830444,
+        1.099222183227539
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_02_l": [
+      [
+        -0.21562087535858154,
+        0.5569313764572144,
+        -0.802081823348999,
+        0.03571374714374542
+      ],
+      [
+        -0.057408180087804794,
+        -0.827212929725647,
+        -0.5589482188224792,
+        -0.21720536053180695
+      ],
+      [
+        -0.9747880101203918,
+        -0.07447496056556702,
+        0.21033698320388794,
+        1.0935089588165283
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_03_l": [
+      [
+        -0.20178326964378357,
+        -0.6628759503364563,
+        -0.7210264801979065,
+        0.05098078399896622
+      ],
+      [
+        -0.01894460991024971,
+        -0.7333897352218628,
+        0.6795442700386047,
+        -0.23988176882266998
+      ],
+      [
+        -0.9792469143867493,
+        0.15078040957450867,
+        0.1354280263185501,
+        1.0914673805236816
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_04_leaf_l": [
+      [
+        0.20177768170833588,
+        -0.6628761887550354,
+        0.7210277915000916,
+        0.0367514044046402
+      ],
+      [
+        0.01894991658627987,
+        -0.7333894968032837,
+        -0.6795443892478943,
+        -0.2556246519088745
+      ],
+      [
+        0.9792479872703552,
+        0.15078048408031464,
+        -0.13542035222053528,
+        1.094704031944275
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_01_l": [
+      [
+        -0.2694556415081024,
+        0.8513676524162292,
+        0.45007434487342834,
+        0.008932767435908318
+      ],
+      [
+        -0.06997151672840118,
+        0.4488166272640228,
+        -0.8908803462982178,
+        -0.21663552522659302
+      ],
+      [
+        -0.9604673385620117,
+        -0.2715451419353485,
+        -0.06136472523212433,
+        1.1186352968215942
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_02_l": [
+      [
+        -0.300817608833313,
+        0.6282117366790771,
+        -0.7175366282463074,
+        0.03932148218154907
+      ],
+      [
+        -0.11288106441497803,
+        -0.7705513834953308,
+        -0.6273027062416077,
+        -0.20061533153057098
+      ],
+      [
+        -0.9469776153564453,
+        -0.10770739614963531,
+        0.30270859599113464,
+        1.1089427471160889
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_03_l": [
+      [
+        -0.29332324862480164,
+        -0.5693784952163696,
+        -0.7679645419120789,
+        0.05707591027021408
+      ],
+      [
+        -0.050701435655355453,
+        -0.79290372133255,
+        0.6072343587875366,
+        -0.22239252924919128
+      ],
+      [
+        -0.9546679258346558,
+        0.21705280244350433,
+        0.20370875298976898,
+        1.1058987379074097
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_04_leaf_l": [
+      [
+        0.2933173179626465,
+        -0.5693783164024353,
+        0.7679668068885803,
+        0.04059688374400139
+      ],
+      [
+        0.05070618540048599,
+        -0.792903482913971,
+        -0.6072339415550232,
+        -0.24534085392951965
+      ],
+      [
+        0.9546695351600647,
+        0.21705277264118195,
+        -0.20370133221149445,
+        1.1121807098388672
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_01_l": [
+      [
+        -0.8571319580078125,
+        0.45977768301963806,
+        -0.23222774267196655,
+        0.05657019838690758
+      ],
+      [
+        0.4362223744392395,
+        0.8876804709434509,
+        0.14742271602153778,
+        -0.28501078486442566
+      ],
+      [
+        0.27392578125,
+        0.025057688355445862,
+        -0.9614242315292358,
+        1.1557587385177612
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_02_l": [
+      [
+        -0.8547995090484619,
+        0.2905845046043396,
+        -0.4299754500389099,
+        0.07476021349430084
+      ],
+      [
+        0.4039791226387024,
+        0.8926742076873779,
+        -0.1998339593410492,
+        -0.24989180266857147
+      ],
+      [
+        0.3257594108581543,
+        -0.3445190489292145,
+        -0.880447268486023,
+        1.1567500829696655
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_03_l": [
+      [
+        -0.8177640438079834,
+        -0.4857904314994812,
+        -0.3086585998535156,
+        0.08600392192602158
+      ],
+      [
+        0.4392624497413635,
+        -0.18025410175323486,
+        -0.8800891041755676,
+        -0.2153516262769699
+      ],
+      [
+        0.3719020187854767,
+        -0.8552870750427246,
+        0.36079469323158264,
+        1.143419623374939
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_04_leaf_l": [
+      [
+        -0.29131510853767395,
+        -0.485791951417923,
+        -0.8241008520126343,
+        0.07047523558139801
+      ],
+      [
+        0.9559493064880371,
+        -0.18025466799736023,
+        -0.23166581988334656,
+        -0.2211136519908905
+      ],
+      [
+        -0.03600645065307617,
+        -0.8552861213684082,
+        0.5169034004211426,
+        1.1160796880722046
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_Twist": [
+      [
+        -0.34549692273139954,
+        -0.7750890254974365,
+        -0.5290263295173645,
+        0.22236494719982147
+      ],
+      [
+        0.5242022275924683,
+        -0.6269921064376831,
+        0.5762748122215271,
+        -0.16865773499011993
+      ],
+      [
+        -0.778359591960907,
+        -0.07821546494960785,
+        0.6229273080825806,
+        1.1569147109985352
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_End": [
+      [
+        -0.14989781379699707,
+        -0.775088906288147,
+        0.6138140559196472,
+        0.03615163266658783
+      ],
+      [
+        0.062210261821746826,
+        -0.6269920468330383,
+        -0.7765374779701233,
+        -0.3192911148071289
+      ],
+      [
+        0.9867423176765442,
+        -0.0782155767083168,
+        0.1422031819820404,
+        1.138123631477356
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_EndDriver": [
+      [
+        -0.6142378449440002,
+        -0.7700173854827881,
+        -0.17258292436599731,
+        0.03615163266658783
+      ],
+      [
+        0.776710033416748,
+        -0.6285764575004578,
+        0.040156491100788116,
+        -0.3192911148071289
+      ],
+      [
+        -0.13940271735191345,
+        -0.10938109457492828,
+        0.984175980091095,
+        1.138123631477356
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "clavicle_r": [
+      [
+        0.5644952654838562,
+        -0.8229756355285645,
+        -0.0636897161602974,
+        -0.031579963862895966
+      ],
+      [
+        0.8227294683456421,
+        0.5672103762626648,
+        -0.037264153361320496,
+        -0.05844710022211075
+      ],
+      [
+        0.06679299473762512,
+        -0.031363945454359055,
+        0.9972738027572632,
+        1.3422430753707886
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "CAT_R1_ARM_R_Proximal": [
+      [
+        -0.9544975757598877,
+        -0.12014079093933105,
+        -0.2729484438896179,
+        -0.17829090356826782
+      ],
+      [
+        0.2904369533061981,
+        -0.16676770150661469,
+        -0.9422500133514404,
+        0.057920899242162704
+      ],
+      [
+        0.06768359243869781,
+        -0.9786496162414551,
+        0.19407248497009277,
+        1.3013969659805298
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "upperarm_r": [
+      [
+        -0.9846147894859314,
+        -0.1201401799917221,
+        -0.1268869936466217,
+        -0.1782909631729126
+      ],
+      [
+        0.14601273834705353,
+        -0.1667679101228714,
+        -0.9751250743865967,
+        0.0579209066927433
+      ],
+      [
+        0.09599091112613678,
+        -0.9786496758460999,
+        0.18174394965171814,
+        1.3013969659805298
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "CAT_R1_ARM_R_Hinge": [
+      [
+        -0.9544974565505981,
+        -0.295232892036438,
+        -0.04209841787815094,
+        -0.20555280148983002
+      ],
+      [
+        0.2904370427131653,
+        -0.8882411122322083,
+        -0.3559132516384125,
+        0.020078584551811218
+      ],
+      [
+        0.06768371164798737,
+        -0.35194551944732666,
+        0.933570384979248,
+        1.0793254375457764
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lowerarm_r": [
+      [
+        -0.9414300322532654,
+        -0.2952333688735962,
+        0.16293202340602875,
+        -0.2055528610944748
+      ],
+      [
+        0.20763403177261353,
+        -0.8882411122322083,
+        -0.40977558493614197,
+        0.020078586414456367
+      ],
+      [
+        0.2657022774219513,
+        -0.35194510221481323,
+        0.8975173234939575,
+        1.0793254375457764
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "hand_r": [
+      [
+        -0.9661449790000916,
+        -0.16207566857337952,
+        0.20073741674423218,
+        -0.2755235433578491
+      ],
+      [
+        0.11691448837518692,
+        -0.968614935874939,
+        -0.21935436129570007,
+        -0.19043606519699097
+      ],
+      [
+        0.229989156126976,
+        -0.18845929205417633,
+        0.9547714591026306,
+        0.9959138631820679
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_01_r": [
+      [
+        0.18413037061691284,
+        0.9138964414596558,
+        0.361786425113678,
+        -0.27786868810653687
+      ],
+      [
+        -0.27618688344955444,
+        -0.30514347553253174,
+        0.9113773107528687,
+        -0.3102070689201355
+      ],
+      [
+        0.9433012008666992,
+        -0.26773279905319214,
+        0.19622036814689636,
+        0.9998416900634766
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_02_r": [
+      [
+        0.24970249831676483,
+        0.5565419793128967,
+        -0.7924076914787292,
+        -0.24831189215183258
+      ],
+      [
+        -0.2766141891479492,
+        0.8252277970314026,
+        0.49242666363716125,
+        -0.3200758695602417
+      ],
+      [
+        0.9279728531837463,
+        0.0962313786149025,
+        0.3600088357925415,
+        0.991182804107666
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_03_r": [
+      [
+        0.1934775859117508,
+        -0.6657758355140686,
+        -0.7206311225891113,
+        -0.232794851064682
+      ],
+      [
+        -0.2480335533618927,
+        0.6774576306343079,
+        -0.6924815773963928,
+        -0.2970675528049469
+      ],
+      [
+        0.9492344856262207,
+        0.3127204179763794,
+        -0.03406219929456711,
+        0.9938658475875854
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_04_leaf_r": [
+      [
+        -0.19347357749938965,
+        -0.6657752990722656,
+        0.7206326723098755,
+        -0.24866566061973572
+      ],
+      [
+        0.248040571808815,
+        0.6774570941925049,
+        0.6924796104431152,
+        -0.28091809153556824
+      ],
+      [
+        -0.9492334723472595,
+        0.31272268295288086,
+        0.03406956046819687,
+        1.001320481300354
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_01_r": [
+      [
+        0.18205134570598602,
+        0.9135572910308838,
+        0.363690048456192,
+        -0.2854193150997162
+      ],
+      [
+        -0.28620731830596924,
+        -0.304624080657959,
+        0.9084545373916626,
+        -0.30148473381996155
+      ],
+      [
+        0.9407141208648682,
+        -0.26947611570358276,
+        0.2060098648071289,
+        0.9791480302810669
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_02_r": [
+      [
+        0.2438002973794937,
+        0.5587999224662781,
+        -0.7926563620567322,
+        -0.2514253556728363
+      ],
+      [
+        -0.2836065888404846,
+        0.8226698637008667,
+        0.4927287995815277,
+        -0.3128199577331543
+      ],
+      [
+        0.9274313449859619,
+        0.10467544198036194,
+        0.35904660820961,
+        0.9691206812858582
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_03_r": [
+      [
+        0.18796642124652863,
+        -0.6656341552734375,
+        -0.7222186326980591,
+        -0.23461782932281494
+      ],
+      [
+        -0.2542075514793396,
+        0.6772992014884949,
+        -0.6903944611549377,
+        -0.2880755662918091
+      ],
+      [
+        0.948708176612854,
+        0.3133646547794342,
+        -0.04190003126859665,
+        0.9722691178321838
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_04_leaf_r": [
+      [
+        -0.18796105682849884,
+        -0.6656339764595032,
+        0.722220242023468,
+        -0.2547028660774231
+      ],
+      [
+        0.2542128562927246,
+        0.6772993206977844,
+        0.6903923749923706,
+        -0.26763853430747986
+      ],
+      [
+        -0.9487078189849854,
+        0.31336477398872375,
+        0.04190710186958313,
+        0.9817246794700623
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_01_r": [
+      [
+        0.11584082990884781,
+        0.9586160778999329,
+        0.2600698471069336,
+        -0.2915988564491272
+      ],
+      [
+        -0.17479363083839417,
+        -0.2380722165107727,
+        0.9553894996643066,
+        -0.27287590503692627
+      ],
+      [
+        0.9777671098709106,
+        -0.1561315506696701,
+        0.13998180627822876,
+        0.9398782253265381
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_02_r": [
+      [
+        0.15106558799743652,
+        0.4740997552871704,
+        -0.8674150705337524,
+        -0.26136314868927
+      ],
+      [
+        -0.21296539902687073,
+        0.8724886178970337,
+        0.4397836923599243,
+        -0.28038468956947327
+      ],
+      [
+        0.9653109312057495,
+        0.11829353868961334,
+        0.23276983201503754,
+        0.9349536895751953
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_03_r": [
+      [
+        0.10213781148195267,
+        -0.7483807802200317,
+        -0.6553582549095154,
+        -0.24837960302829742
+      ],
+      [
+        -0.20719951391220093,
+        0.6283496022224426,
+        -0.7498303651809692,
+        -0.2564907670021057
+      ],
+      [
+        0.9729524254798889,
+        0.21237602829933167,
+        -0.090886190533638,
+        0.9381932616233826
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_04_leaf_r": [
+      [
+        -0.10213232040405273,
+        -0.7483810186386108,
+        0.6553588509559631,
+        -0.2644026577472687
+      ],
+      [
+        0.20720502734184265,
+        0.6283494830131531,
+        0.7498289346694946,
+        -0.24303777515888214
+      ],
+      [
+        -0.9729518294334412,
+        0.2123754769563675,
+        0.09089382737874985,
+        0.942740261554718
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_01_r": [
+      [
+        0.18820559978485107,
+        0.914578914642334,
+        0.35794466733932495,
+        -0.2901465594768524
+      ],
+      [
+        -0.2562029957771301,
+        -0.3061191737651825,
+        0.9168705344200134,
+        -0.28873345255851746
+      ],
+      [
+        0.9481239914894104,
+        -0.2642665207386017,
+        0.17670480906963348,
+        0.9569769501686096
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_02_r": [
+      [
+        0.2460033893585205,
+        0.5528535842895508,
+        -0.7961378693580627,
+        -0.2574869394302368
+      ],
+      [
+        -0.2570001780986786,
+        0.8291851282119751,
+        0.4963904023170471,
+        -0.2996651232242584
+      ],
+      [
+        0.934576690196991,
+        0.08249417692422867,
+        0.3460657596588135,
+        0.9475399851799011
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_03_r": [
+      [
+        0.19708102941513062,
+        -0.6690868139266968,
+        -0.7165766954421997,
+        -0.2418535053730011
+      ],
+      [
+        -0.2220112383365631,
+        0.681466281414032,
+        -0.6973631381988525,
+        -0.27621766924858093
+      ],
+      [
+        0.9549190402030945,
+        0.29652515053749084,
+        -0.014241069555282593,
+        0.9498727321624756
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_04_leaf_r": [
+      [
+        -0.19707389175891876,
+        -0.6690875291824341,
+        0.71657794713974,
+        -0.26112720370292664
+      ],
+      [
+        0.2220154106616974,
+        0.6814664602279663,
+        0.6973616480827332,
+        -0.25658735632896423
+      ],
+      [
+        -0.9549195170402527,
+        0.29652318358421326,
+        0.0142488619312644,
+        0.9584144353866577
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_01_r": [
+      [
+        0.8259150981903076,
+        0.5453672409057617,
+        -0.14296531677246094,
+        -0.25336143374443054
+      ],
+      [
+        0.5518616437911987,
+        -0.8339064121246338,
+        0.0070362091064453125,
+        -0.2260444164276123
+      ],
+      [
+        -0.11538200080394745,
+        -0.08470848202705383,
+        -0.9897028803825378,
+        1.009168028831482
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_02_r": [
+      [
+        0.8248953223228455,
+        0.41614681482315063,
+        -0.38258302211761475,
+        -0.23180192708969116
+      ],
+      [
+        0.5400258302688599,
+        -0.7801823019981384,
+        0.3157346546649933,
+        -0.2590104937553406
+      ],
+      [
+        -0.16709217429161072,
+        -0.46705272793769836,
+        -0.8682985305786133,
+        1.005819320678711
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_03_r": [
+      [
+        0.8044928312301636,
+        -0.42147165536880493,
+        -0.41851282119750977,
+        -0.21587969362735748
+      ],
+      [
+        0.5641710758209229,
+        0.3218797445297241,
+        0.7603322267532349,
+        -0.28886112570762634
+      ],
+      [
+        -0.18574729561805725,
+        -0.8477945327758789,
+        0.4967319965362549,
+        0.9879493713378906
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_04_leaf_r": [
+      [
+        0.20401731133460999,
+        -0.42147067189216614,
+        -0.8835946321487427,
+        -0.2293696403503418
+      ],
+      [
+        0.944577157497406,
+        0.3218793272972107,
+        0.06456330418586731,
+        -0.27855879068374634
+      ],
+      [
+        0.2571995258331299,
+        -0.8477951884269714,
+        0.46378016471862793,
+        0.9608144760131836
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "CAT_R1_ARM_R_Twist": [
+      [
+        -0.9544975161552429,
+        -0.2952328324317932,
+        -0.042098283767700195,
+        -0.20555280148983002
+      ],
+      [
+        0.2904370427131653,
+        -0.8882412314414978,
+        -0.3559128940105438,
+        0.02007858268916607
+      ],
+      [
+        0.06768369674682617,
+        -0.3519451320171356,
+        0.9335705637931824,
+        1.0793254375457764
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "CAT_R1_ARM_R_End": [
+      [
+        0.22503775358200073,
+        -0.2952328622341156,
+        0.9285449385643005,
+        -0.27552348375320435
+      ],
+      [
+        -0.42264920473098755,
+        -0.8882412314414978,
+        -0.1799870878458023,
+        -0.19043603539466858
+      ],
+      [
+        0.8779100179672241,
+        -0.351945161819458,
+        -0.32466769218444824,
+        0.9959138631820679
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "CAT_R1_ARM_R_EndDriver": [
+      [
+        -0.9209882020950317,
+        -0.36388665437698364,
+        0.13916617631912231,
+        -0.27552348375320435
+      ],
+      [
+        0.26601916551589966,
+        -0.8483508825302124,
+        -0.4577493965625763,
+        -0.19043605029582977
+      ],
+      [
+        0.28463059663772583,
+        -0.384561151266098,
+        0.8781221508979797,
+        0.9959138631820679
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thigh_l": [
+      [
+        0.9998120069503784,
+        0.01939072459936142,
+        3.488904098958301e-08,
+        0.09059999883174896
+      ],
+      [
+        -5.096662789583206e-06,
+        0.0002594292163848877,
+        0.9999996423721313,
+        0.03600001335144043
+      ],
+      [
+        0.01939072459936142,
+        -0.9998119473457336,
+        0.0002594888210296631,
+        0.8740799427032471
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "calf_l": [
+      [
+        0.9998129606246948,
+        0.019240882247686386,
+        -0.001948330900631845,
+        0.09808353334665298
+      ],
+      [
+        -0.00045844921260140836,
+        0.12429545819759369,
+        0.9922447800636292,
+        0.03610013425350189
+      ],
+      [
+        0.019333845004439354,
+        -0.9920585751533508,
+        0.12428107857704163,
+        0.4882185757160187
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "foot_l": [
+      [
+        0.9998657703399658,
+        0.007972417399287224,
+        0.014319402165710926,
+        0.10604023188352585
+      ],
+      [
+        0.001376821892336011,
+        -0.911483108997345,
+        0.4113340377807617,
+        0.08750022947788239
+      ],
+      [
+        0.016331233084201813,
+        -0.41125917434692383,
+        -0.9113720655441284,
+        0.07797098159790039
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ball_l": [
+      [
+        -0.9998766779899597,
+        -4.059169441461563e-06,
+        -0.01570761576294899,
+        0.10728400200605392
+      ],
+      [
+        4.090479706064798e-06,
+        -0.9999998807907104,
+        -1.1920928955078125e-07,
+        -0.054699502885341644
+      ],
+      [
+        -0.015707621350884438,
+        -1.1920928955078125e-07,
+        0.9998764991760254,
+        0.013810798525810242
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ball_leaf_l": [
+      [
+        -0.9998766779899597,
+        -4.0605259528092574e-06,
+        -0.015707530081272125,
+        0.10728368163108826
+      ],
+      [
+        4.0907057154981885e-06,
+        -0.9999998211860657,
+        -4.7203336350776226e-08,
+        -0.13359937071800232
+      ],
+      [
+        -0.015707535669207573,
+        -4.721541557728415e-08,
+        0.9998764991760254,
+        0.013810789212584496
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thigh_r": [
+      [
+        0.9998119473457336,
+        -0.019390784204006195,
+        1.9987837163171207e-08,
+        -0.09059999883174896
+      ],
+      [
+        5.018897354602814e-06,
+        0.0002593994140625,
+        1.0,
+        0.03600001335144043
+      ],
+      [
+        -0.019390778616070747,
+        -0.9998120069503784,
+        0.0002595484256744385,
+        0.8740799427032471
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "calf_r": [
+      [
+        0.99981290102005,
+        -0.019240906462073326,
+        0.0019483627984300256,
+        -0.09808355569839478
+      ],
+      [
+        0.0004583972040563822,
+        0.12429546564817429,
+        0.9922451376914978,
+        0.036100123077631
+      ],
+      [
+        -0.019333861768245697,
+        -0.9920588135719299,
+        0.1242811381816864,
+        0.4882185459136963
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "foot_r": [
+      [
+        0.999865710735321,
+        -0.007972422055900097,
+        -0.014318324625492096,
+        -0.10604026168584824
+      ],
+      [
+        -0.0013772922102361917,
+        -0.9114835262298584,
+        0.41133415699005127,
+        0.08750021457672119
+      ],
+      [
+        -0.016330240294337273,
+        -0.41125935316085815,
+        -0.9113723039627075,
+        0.07797092199325562
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ball_r": [
+      [
+        -0.9998766183853149,
+        4.061497747898102e-06,
+        0.01570725627243519,
+        -0.10728403180837631
+      ],
+      [
+        -4.0679315134184435e-06,
+        -0.9999999403953552,
+        8.940696716308594e-08,
+        -0.05469951778650284
+      ],
+      [
+        0.015707246959209442,
+        0.0,
+        0.999876856803894,
+        0.013810738921165466
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ball_leaf_r": [
+      [
+        -0.9998766183853149,
+        4.060527771798661e-06,
+        0.01570754498243332,
+        -0.10728371143341064
+      ],
+      [
+        -4.0669619920663536e-06,
+        -0.9999999403953552,
+        8.939289841691789e-08,
+        -0.13359934091567993
+      ],
+      [
+        0.015707535669207573,
+        -8.422082475867398e-15,
+        0.999876856803894,
+        0.013810738921165466
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "finger_bases": {
+    "index_01_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_02_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_03_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_04_leaf_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_01_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_02_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_03_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_04_leaf_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_01_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_02_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_03_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_04_leaf_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_01_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_02_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_03_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_04_leaf_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_01_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_02_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_03_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_04_leaf_l": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_01_r": [
+      [
+        0.9916725158691406,
+        -0.12437129765748978,
+        -0.03342779725790024,
+        -2.0116567611694336e-07
+      ],
+      [
+        0.12437129020690918,
+        0.8574879169464111,
+        0.4992455244064331,
+        -1.6763806343078613e-08
+      ],
+      [
+        -0.033427879214286804,
+        -0.49924546480178833,
+        0.8658155202865601,
+        1.825392246246338e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_02_r": [
+      [
+        0.9998344779014587,
+        -0.018115602433681488,
+        -0.0014938117237761617,
+        2.942979335784912e-07
+      ],
+      [
+        0.018115591257810593,
+        0.9863274097442627,
+        0.16379788517951965,
+        -6.332993507385254e-08
+      ],
+      [
+        -0.0014939099783077836,
+        -0.16379790008068085,
+        0.9864925146102905,
+        -4.6566128730773926e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_03_r": [
+      [
+        0.9994538426399231,
+        0.032935332506895065,
+        0.0027018985711038113,
+        -1.0058283805847168e-07
+      ],
+      [
+        -0.03293531760573387,
+        0.9860871434211731,
+        0.16293460130691528,
+        6.705522537231445e-08
+      ],
+      [
+        0.0027019972912967205,
+        -0.16293461620807648,
+        0.9866331815719604,
+        -1.1175870895385742e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "index_04_leaf_r": [
+      [
+        1.0000001192092896,
+        1.1175871783564162e-08,
+        5.587935092421503e-08,
+        -1.341104507446289e-07
+      ],
+      [
+        -1.1175874448099421e-08,
+        0.9999999403953552,
+        -5.5879341154252415e-09,
+        -1.6763806343078613e-08
+      ],
+      [
+        -5.587935802964239e-08,
+        5.587932783157612e-09,
+        1.0,
+        6.891787052154541e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_01_r": [
+      [
+        0.9993395209312439,
+        -0.03623148798942566,
+        -0.002774219261482358,
+        -2.8312206268310547e-07
+      ],
+      [
+        0.03623149171471596,
+        0.9876857995986938,
+        0.15219563245773315,
+        -1.6763806343078613e-08
+      ],
+      [
+        -0.0027742183301597834,
+        -0.15219563245773315,
+        0.9883463382720947,
+        9.313225746154785e-09
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_02_r": [
+      [
+        0.9998388886451721,
+        -0.01789882779121399,
+        -0.0014473593328148127,
+        3.3527612686157227e-07
+      ],
+      [
+        0.017898831516504288,
+        0.9868460297584534,
+        0.16066671907901764,
+        2.8870999813079834e-08
+      ],
+      [
+        -0.0014474259223788977,
+        -0.16066668927669525,
+        0.9870074987411499,
+        1.043081283569336e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_03_r": [
+      [
+        0.9995157718658447,
+        0.03101576492190361,
+        0.0025023273192346096,
+        1.0058283805847168e-07
+      ],
+      [
+        -0.031015774235129356,
+        0.9865847826004028,
+        0.16027504205703735,
+        -9.406358003616333e-08
+      ],
+      [
+        0.0025022956542670727,
+        -0.16027502715587616,
+        0.9870691299438477,
+        -1.1175870895385742e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "middle_04_leaf_r": [
+      [
+        1.0,
+        1.4901157641133977e-08,
+        -6.146728281919422e-08,
+        1.4901161193847656e-07
+      ],
+      [
+        -1.4901159417490817e-08,
+        1.0000001192092896,
+        -5.8673322200775146e-08,
+        1.862645149230957e-08
+      ],
+      [
+        6.146728992462158e-08,
+        5.867333641162986e-08,
+        0.9999998807907104,
+        -8.195638656616211e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_01_r": [
+      [
+        0.9909288287162781,
+        -0.00582973612472415,
+        0.13426129519939423,
+        -2.5331974029541016e-07
+      ],
+      [
+        -0.10251093655824661,
+        0.6132364273071289,
+        0.7832192182540894,
+        -5.960464477539063e-08
+      ],
+      [
+        -0.08689989894628525,
+        -0.7898777723312378,
+        0.6070760488510132,
+        1.341104507446289e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_02_r": [
+      [
+        0.999914288520813,
+        0.013071204535663128,
+        -0.00040414207614958286,
+        1.30385160446167e-07
+      ],
+      [
+        -0.013071203604340553,
+        0.998004674911499,
+        -0.06177133694291115,
+        -5.960464477539063e-08
+      ],
+      [
+        -0.0004040899802930653,
+        0.06177132576704025,
+        0.998090386390686,
+        3.725290298461914e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_03_r": [
+      [
+        0.9982905983924866,
+        0.0578206442296505,
+        0.008516261354088783,
+        -4.284083843231201e-08
+      ],
+      [
+        -0.0578206405043602,
+        0.9558608531951904,
+        0.28807416558265686,
+        -2.0116567611694336e-07
+      ],
+      [
+        0.008516272529959679,
+        -0.28807416558265686,
+        0.9575701951980591,
+        -1.6391277313232422e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pinky_04_leaf_r": [
+      [
+        1.0000001192092896,
+        -4.842877743271856e-08,
+        4.842877388000488e-08,
+        -5.960464477539063e-08
+      ],
+      [
+        4.842877743271856e-08,
+        1.0000001192092896,
+        3.72529100900465e-08,
+        -1.4901161193847656e-07
+      ],
+      [
+        -4.8428770327291204e-08,
+        -3.725290653733282e-08,
+        1.000000238418579,
+        1.4901161193847656e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_01_r": [
+      [
+        0.9990354180335999,
+        -0.043770745396614075,
+        -0.003556471783667803,
+        -7.450580596923828e-09
+      ],
+      [
+        0.04377075657248497,
+        0.9859243035316467,
+        0.16136009991168976,
+        -1.955777406692505e-08
+      ],
+      [
+        -0.0035564410500228405,
+        -0.16136009991168976,
+        0.9868890047073364,
+        9.685754776000977e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_02_r": [
+      [
+        0.9997718930244446,
+        -0.021280642598867416,
+        -0.001807088265195489,
+        3.725290298461914e-09
+      ],
+      [
+        0.021280638873577118,
+        0.9854544997215271,
+        0.16860172152519226,
+        -7.078051567077637e-08
+      ],
+      [
+        -0.0018071497324854136,
+        -0.16860172152519226,
+        0.9856826066970825,
+        -1.1175870895385742e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_03_r": [
+      [
+        0.9992907643318176,
+        0.03752363100647926,
+        0.0031555257737636566,
+        6.705522537231445e-08
+      ],
+      [
+        -0.03752361610531807,
+        0.9852511882781982,
+        0.1669507920742035,
+        6.891787052154541e-08
+      ],
+      [
+        0.0031556133180856705,
+        -0.16695083677768707,
+        0.9859601855278015,
+        -6.146728992462158e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ring_04_leaf_r": [
+      [
+        1.0,
+        3.7252860796144205e-09,
+        2.7939677238464355e-08,
+        4.4330954551696777e-07
+      ],
+      [
+        -3.725284747346791e-09,
+        1.000000238418579,
+        -1.210719524635806e-08,
+        -3.725290298461914e-08
+      ],
+      [
+        -2.7939673685750677e-08,
+        1.210719613453648e-08,
+        1.0000001192092896,
+        -9.313225746154785e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_01_r": [
+      [
+        0.9999997615814209,
+        -3.2829124307909296e-08,
+        -5.440234218667683e-08,
+        7.986091077327728e-08
+      ],
+      [
+        3.282912075519562e-08,
+        0.9999998807907104,
+        -2.8114309102988955e-08,
+        -1.8568243831396103e-07
+      ],
+      [
+        5.440232087039476e-08,
+        2.8114298444847918e-08,
+        1.0000001192092896,
+        -5.960464477539063e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_02_r": [
+      [
+        0.9999749064445496,
+        0.0070691537111997604,
+        0.0006809961632825434,
+        4.284083843231201e-08
+      ],
+      [
+        -0.0070691583678126335,
+        0.9815860390663147,
+        0.1908891201019287,
+        -5.9138983488082886e-08
+      ],
+      [
+        0.0006809684564359486,
+        -0.1908891201019287,
+        0.9816112518310547,
+        1.043081283569336e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_03_r": [
+      [
+        0.991875171661377,
+        -0.11859434843063354,
+        -0.04602774232625961,
+        -1.4435499906539917e-07
+      ],
+      [
+        0.11859434098005295,
+        0.7311176061630249,
+        0.6718648672103882,
+        -1.1455267667770386e-07
+      ],
+      [
+        -0.04602767154574394,
+        -0.6718648672103882,
+        0.7392421960830688,
+        -3.050081431865692e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "thumb_04_leaf_r": [
+      [
+        1.0,
+        -3.53902720462429e-08,
+        1.1175868230850483e-08,
+        2.682209014892578e-07
+      ],
+      [
+        3.539026494081554e-08,
+        1.000000238418579,
+        -2.0489094865183688e-08,
+        -8.847564458847046e-08
+      ],
+      [
+        -1.1175869119028903e-08,
+        2.0489101970611046e-08,
+        0.9999998807907104,
+        -5.960464477539063e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "left_control_bases": {
+    "MAM_R19_ARM_L_Proximal": [
+      [
+        0.6010000705718994,
+        0.5080273747444153,
+        -0.6170147061347961,
+        0.0
+      ],
+      [
+        0.09837180376052856,
+        0.7191050052642822,
+        0.6879033446311951,
+        0.0
+      ],
+      [
+        0.7931720614433289,
+        -0.47412678599357605,
+        0.38220658898353577,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_Hinge": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.9989593029022217,
+        -0.0456104539334774,
+        0.0
+      ],
+      [
+        0.0,
+        0.0456104539334774,
+        0.9989593029022217,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_Twist": [
+      [
+        0.9063076972961426,
+        0.0,
+        0.4226182997226715,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.4226182997226715,
+        0.0,
+        0.9063076972961426,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_End": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "MAM_R19_ARM_L_EndDriver": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "original_bone_modes": {
+    "root": "QUATERNION",
+    "pelvis": "QUATERNION",
+    "spine_01": "QUATERNION",
+    "spine_02": "QUATERNION",
+    "spine_03": "QUATERNION",
+    "neck_01": "QUATERNION",
+    "Head": "QUATERNION",
+    "clavicle_l": "QUATERNION",
+    "MAM_R19_ARM_L_Proximal": "XYZ",
+    "upperarm_l": "XYZ",
+    "MAM_R19_ARM_L_Hinge": "XYZ",
+    "lowerarm_l": "XYZ",
+    "hand_l": "XYZ",
+    "index_01_l": "QUATERNION",
+    "index_02_l": "QUATERNION",
+    "index_03_l": "QUATERNION",
+    "index_04_leaf_l": "QUATERNION",
+    "middle_01_l": "QUATERNION",
+    "middle_02_l": "QUATERNION",
+    "middle_03_l": "QUATERNION",
+    "middle_04_leaf_l": "QUATERNION",
+    "pinky_01_l": "QUATERNION",
+    "pinky_02_l": "QUATERNION",
+    "pinky_03_l": "QUATERNION",
+    "pinky_04_leaf_l": "QUATERNION",
+    "ring_01_l": "QUATERNION",
+    "ring_02_l": "QUATERNION",
+    "ring_03_l": "QUATERNION",
+    "ring_04_leaf_l": "QUATERNION",
+    "thumb_01_l": "QUATERNION",
+    "thumb_02_l": "QUATERNION",
+    "thumb_03_l": "QUATERNION",
+    "thumb_04_leaf_l": "QUATERNION",
+    "MAM_R19_ARM_L_Twist": "XYZ",
+    "MAM_R19_ARM_L_End": "XYZ",
+    "MAM_R19_ARM_L_EndDriver": "XYZ",
+    "clavicle_r": "QUATERNION",
+    "CAT_R1_ARM_R_Proximal": "XYZ",
+    "upperarm_r": "XYZ",
+    "CAT_R1_ARM_R_Hinge": "XYZ",
+    "lowerarm_r": "XYZ",
+    "hand_r": "XYZ",
+    "index_01_r": "QUATERNION",
+    "index_02_r": "QUATERNION",
+    "index_03_r": "QUATERNION",
+    "index_04_leaf_r": "QUATERNION",
+    "middle_01_r": "QUATERNION",
+    "middle_02_r": "QUATERNION",
+    "middle_03_r": "QUATERNION",
+    "middle_04_leaf_r": "QUATERNION",
+    "pinky_01_r": "QUATERNION",
+    "pinky_02_r": "QUATERNION",
+    "pinky_03_r": "QUATERNION",
+    "pinky_04_leaf_r": "QUATERNION",
+    "ring_01_r": "QUATERNION",
+    "ring_02_r": "QUATERNION",
+    "ring_03_r": "QUATERNION",
+    "ring_04_leaf_r": "QUATERNION",
+    "thumb_01_r": "QUATERNION",
+    "thumb_02_r": "QUATERNION",
+    "thumb_03_r": "QUATERNION",
+    "thumb_04_leaf_r": "QUATERNION",
+    "CAT_R1_ARM_R_Twist": "XYZ",
+    "CAT_R1_ARM_R_End": "XYZ",
+    "CAT_R1_ARM_R_EndDriver": "XYZ",
+    "thigh_l": "QUATERNION",
+    "calf_l": "QUATERNION",
+    "foot_l": "QUATERNION",
+    "ball_l": "QUATERNION",
+    "ball_leaf_l": "QUATERNION",
+    "thigh_r": "QUATERNION",
+    "calf_r": "QUATERNION",
+    "foot_r": "QUATERNION",
+    "ball_r": "QUATERNION",
+    "ball_leaf_r": "QUATERNION"
+  },
+  "constraints": {
+    "root": [],
+    "pelvis": [],
+    "spine_01": [],
+    "spine_02": [],
+    "spine_03": [],
+    "neck_01": [],
+    "Head": [],
+    "clavicle_l": [],
+    "MAM_R19_ARM_L_Proximal": [
+      [
+        "Mameluke calibrated joint bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "upperarm_l": [
+      [
+        "Mameluke calibrated joint bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "MAM_R19_ARM_L_Hinge": [
+      [
+        "Mameluke calibrated joint bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "lowerarm_l": [
+      [
+        "Mameluke calibrated joint bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "hand_l": [
+      [
+        "Mameluke calibrated joint bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ],
+      [
+        "VG calibrated end driver",
+        "COPY_TRANSFORMS",
+        1.0,
+        false
+      ]
+    ],
+    "index_01_l": [],
+    "index_02_l": [],
+    "index_03_l": [],
+    "index_04_leaf_l": [],
+    "middle_01_l": [],
+    "middle_02_l": [],
+    "middle_03_l": [],
+    "middle_04_leaf_l": [],
+    "pinky_01_l": [],
+    "pinky_02_l": [],
+    "pinky_03_l": [],
+    "pinky_04_leaf_l": [],
+    "ring_01_l": [],
+    "ring_02_l": [],
+    "ring_03_l": [],
+    "ring_04_leaf_l": [],
+    "thumb_01_l": [],
+    "thumb_02_l": [],
+    "thumb_03_l": [],
+    "thumb_04_leaf_l": [],
+    "MAM_R19_ARM_L_Twist": [
+      [
+        "Mameluke calibrated joint bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "MAM_R19_ARM_L_End": [
+      [
+        "Mameluke calibrated joint bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "MAM_R19_ARM_L_EndDriver": [
+      [
+        "Mameluke calibrated joint bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Mameluke no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "clavicle_r": [],
+    "CAT_R1_ARM_R_Proximal": [
+      [
+        "Cataphract anatomical bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "upperarm_r": [
+      [
+        "Cataphract anatomical bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "CAT_R1_ARM_R_Hinge": [
+      [
+        "Cataphract anatomical bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "lowerarm_r": [
+      [
+        "Cataphract anatomical bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "hand_r": [
+      [
+        "Cataphract anatomical bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ],
+      [
+        "VG calibrated end driver",
+        "COPY_TRANSFORMS",
+        1.0,
+        false
+      ]
+    ],
+    "index_01_r": [],
+    "index_02_r": [],
+    "index_03_r": [],
+    "index_04_leaf_r": [],
+    "middle_01_r": [],
+    "middle_02_r": [],
+    "middle_03_r": [],
+    "middle_04_leaf_r": [],
+    "pinky_01_r": [],
+    "pinky_02_r": [],
+    "pinky_03_r": [],
+    "pinky_04_leaf_r": [],
+    "ring_01_r": [],
+    "ring_02_r": [],
+    "ring_03_r": [],
+    "ring_04_leaf_r": [],
+    "thumb_01_r": [],
+    "thumb_02_r": [],
+    "thumb_03_r": [],
+    "thumb_04_leaf_r": [],
+    "CAT_R1_ARM_R_Twist": [
+      [
+        "Cataphract anatomical bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "CAT_R1_ARM_R_End": [
+      [
+        "Cataphract anatomical bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "CAT_R1_ARM_R_EndDriver": [
+      [
+        "Cataphract anatomical bounds",
+        "LIMIT_ROTATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no joint translation",
+        "LIMIT_LOCATION",
+        1.0,
+        false
+      ],
+      [
+        "Cataphract no limb stretch",
+        "LIMIT_SCALE",
+        1.0,
+        false
+      ]
+    ],
+    "thigh_l": [],
+    "calf_l": [],
+    "foot_l": [],
+    "ball_l": [],
+    "ball_leaf_l": [],
+    "thigh_r": [],
+    "calf_r": [],
+    "foot_r": [],
+    "ball_r": [],
+    "ball_leaf_r": []
+  },
+  "cloth_mapping": [
+    {
+      "name": "Cataphract_R6_Front_Quarter_Armor",
+      "vertices": 591,
+      "original_control_uv_retained": true,
+      "original_materials_retained": true,
+      "standing_vs_donor_settled_difference_m": 0.09235417760647528,
+      "motion": "Approved donor physics on common horse and matched control-vertex topology; candidate contacts still require review"
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "vertices": 2162,
+      "original_control_uv_retained": true,
+      "original_materials_retained": true,
+      "standing_vs_donor_settled_difference_m": 0.06534634938173896,
+      "motion": "Approved donor physics on common horse and matched control-vertex topology; candidate contacts still require review"
+    },
+    {
+      "name": "Cataphract_R10_Hind_Leather_Hem",
+      "vertices": 486,
+      "original_control_uv_retained": true,
+      "original_materials_retained": true,
+      "standing_vs_donor_settled_difference_m": 0.01016062498166953,
+      "motion": "Approved donor physics on common horse and matched control-vertex topology; candidate contacts still require review"
+    },
+    {
+      "name": "Cataphract_R15_Split_Front_Leather_Hem",
+      "vertices": 162,
+      "original_control_uv_retained": true,
+      "original_materials_retained": true,
+      "standing_vs_donor_settled_difference_m": 0.010160565379089923,
+      "motion": "Approved donor physics on common horse and matched control-vertex topology; candidate contacts still require review"
+    }
+  ],
+  "allowed_mesh_changes": [
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R10_Hind_Leather_Hem",
+    "Cataphract_R15_Split_Front_Leather_Hem"
+  ],
+  "rider_floor_checks": [
+    {
+      "frame": 1.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.7859307527542114,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 2.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.7858254313468933,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 3.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.783485472202301,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 4.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.7727786898612976,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 5.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.749210000038147,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 6.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.7184479236602783,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 7.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.6893244981765747,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 8.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.661540687084198,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 9.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.6345093846321106,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 10.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.6098522543907166,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 11.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.5887264013290405,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 12.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.5715596675872803,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 13.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.5586012005805969,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 14.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.5473797917366028,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 15.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.5473796725273132,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 16.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.5448749661445618,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 17.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.5349807739257812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 18.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.5197522044181824,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 19.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.4985842704772949,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 20.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.4715425372123718,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 21.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.43868961930274963,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 22.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.40008825063705444,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 23.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.35580116510391235,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 24.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.3058890700340271,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 25.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.250412255525589,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 26.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.18943028151988983,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 27.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.12300210446119308,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 28.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.05118568614125252,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 29.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.008000007830560207,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 30.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.007999991066753864,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 31.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.00799992959946394,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 32.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.007999890483915806,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 33.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.008000010624527931,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 34.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.09434735774993896,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 35.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.16592563688755035,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 36.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.12438094615936279,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 37.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.02099001407623291,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 38.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.013758063316345215,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 39.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.03303694725036621,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 40.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.033641111105680466,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 41.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.019243448972702026,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 42.0,
+      "rider_floor_root_lift_m": 0,
+      "initial_low_z_m": 0.007999978959560394,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 43.0,
+      "rider_floor_root_lift_m": 0.03790026092529297,
+      "initial_low_z_m": -0.03390026092529297,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 44.0,
+      "rider_floor_root_lift_m": 0.06326871299743653,
+      "initial_low_z_m": -0.05926871299743652,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 45.0,
+      "rider_floor_root_lift_m": 0.0583433427810669,
+      "initial_low_z_m": -0.054343342781066895,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 46.0,
+      "rider_floor_root_lift_m": 0.025910786628723145,
+      "initial_low_z_m": -0.021910786628723145,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 47.0,
+      "rider_floor_root_lift_m": 0.01814036750793457,
+      "initial_low_z_m": -0.01414036750793457,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 48.0,
+      "rider_floor_root_lift_m": 0.017812541961669922,
+      "initial_low_z_m": -0.013812541961669922,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 49.0,
+      "rider_floor_root_lift_m": 0.01893549346923828,
+      "initial_low_z_m": -0.014935493469238281,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 50.0,
+      "rider_floor_root_lift_m": 0.014198712348937988,
+      "initial_low_z_m": -0.010198712348937988,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 51.0,
+      "rider_floor_root_lift_m": 0.03042381191253662,
+      "initial_low_z_m": -0.02642381191253662,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 52.0,
+      "rider_floor_root_lift_m": 0.04810696029663086,
+      "initial_low_z_m": -0.04410696029663086,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 53.0,
+      "rider_floor_root_lift_m": 0.0660408058166504,
+      "initial_low_z_m": -0.06204080581665039,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 54.0,
+      "rider_floor_root_lift_m": 0.08306472682952881,
+      "initial_low_z_m": -0.07906472682952881,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 55.0,
+      "rider_floor_root_lift_m": 0.09973900699615479,
+      "initial_low_z_m": -0.09573900699615479,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 56.0,
+      "rider_floor_root_lift_m": 0.11163096809387207,
+      "initial_low_z_m": -0.10763096809387207,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 57.0,
+      "rider_floor_root_lift_m": 0.12764637851715088,
+      "initial_low_z_m": -0.12364637851715088,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 58.0,
+      "rider_floor_root_lift_m": 0.13122110748291016,
+      "initial_low_z_m": -0.12722110748291016,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 59.0,
+      "rider_floor_root_lift_m": 0.130015305519104,
+      "initial_low_z_m": -0.126015305519104,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 60.0,
+      "rider_floor_root_lift_m": 0.12736444854736328,
+      "initial_low_z_m": -0.12336444854736328,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 61.0,
+      "rider_floor_root_lift_m": 0.12190561676025391,
+      "initial_low_z_m": -0.1179056167602539,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 62.0,
+      "rider_floor_root_lift_m": 0.11554139041900635,
+      "initial_low_z_m": -0.11154139041900635,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 63.0,
+      "rider_floor_root_lift_m": 0.1059805669784546,
+      "initial_low_z_m": -0.10198056697845459,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 64.0,
+      "rider_floor_root_lift_m": 0.09625785732269287,
+      "initial_low_z_m": -0.09225785732269287,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 65.0,
+      "rider_floor_root_lift_m": 0.08727889442443848,
+      "initial_low_z_m": -0.08327889442443848,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 66.0,
+      "rider_floor_root_lift_m": 0.07948284530639649,
+      "initial_low_z_m": -0.07548284530639648,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 67.0,
+      "rider_floor_root_lift_m": 0.07651811027526856,
+      "initial_low_z_m": -0.07251811027526855,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 68.0,
+      "rider_floor_root_lift_m": 0.07301776790618897,
+      "initial_low_z_m": -0.06901776790618896,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 69.0,
+      "rider_floor_root_lift_m": 0.07017307662963868,
+      "initial_low_z_m": -0.06617307662963867,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 70.0,
+      "rider_floor_root_lift_m": 0.06958394432067871,
+      "initial_low_z_m": -0.06558394432067871,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 71.0,
+      "rider_floor_root_lift_m": 0.069901517868042,
+      "initial_low_z_m": -0.06590151786804199,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 72.0,
+      "rider_floor_root_lift_m": 0.07066302680969239,
+      "initial_low_z_m": -0.06666302680969238,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 73.0,
+      "rider_floor_root_lift_m": 0.07182937049865723,
+      "initial_low_z_m": -0.06782937049865723,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 74.0,
+      "rider_floor_root_lift_m": 0.07182937049865723,
+      "initial_low_z_m": -0.06782937049865723,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 75.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 76.0,
+      "rider_floor_root_lift_m": 0.07182960891723633,
+      "initial_low_z_m": -0.06782960891723633,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 77.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 78.0,
+      "rider_floor_root_lift_m": 0.07182960891723633,
+      "initial_low_z_m": -0.06782960891723633,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 79.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 80.0,
+      "rider_floor_root_lift_m": 0.07182960891723633,
+      "initial_low_z_m": -0.06782960891723633,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 81.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 82.0,
+      "rider_floor_root_lift_m": 0.07182960891723633,
+      "initial_low_z_m": -0.06782960891723633,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 83.0,
+      "rider_floor_root_lift_m": 0.07182972812652588,
+      "initial_low_z_m": -0.06782972812652588,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 84.0,
+      "rider_floor_root_lift_m": 0.07182972812652588,
+      "initial_low_z_m": -0.06782972812652588,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 85.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 86.0,
+      "rider_floor_root_lift_m": 0.07182925128936768,
+      "initial_low_z_m": -0.06782925128936768,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 87.0,
+      "rider_floor_root_lift_m": 0.07182972812652588,
+      "initial_low_z_m": -0.06782972812652588,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 88.0,
+      "rider_floor_root_lift_m": 0.07182972812652588,
+      "initial_low_z_m": -0.06782972812652588,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 89.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 90.0,
+      "rider_floor_root_lift_m": 0.07182960891723633,
+      "initial_low_z_m": -0.06782960891723633,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 91.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 92.0,
+      "rider_floor_root_lift_m": 0.07182960891723633,
+      "initial_low_z_m": -0.06782960891723633,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 93.0,
+      "rider_floor_root_lift_m": 0.07182925128936768,
+      "initial_low_z_m": -0.06782925128936768,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 94.0,
+      "rider_floor_root_lift_m": 0.07182984733581543,
+      "initial_low_z_m": -0.06782984733581543,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 95.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 96.0,
+      "rider_floor_root_lift_m": 0.07182960891723633,
+      "initial_low_z_m": -0.06782960891723633,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 97.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 98.0,
+      "rider_floor_root_lift_m": 0.07182960891723633,
+      "initial_low_z_m": -0.06782960891723633,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 99.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 100.0,
+      "rider_floor_root_lift_m": 0.07182972812652588,
+      "initial_low_z_m": -0.06782972812652588,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 101.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 102.0,
+      "rider_floor_root_lift_m": 0.07182937049865723,
+      "initial_low_z_m": -0.06782937049865723,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 103.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 104.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 105.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 106.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 107.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 108.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 109.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 110.0,
+      "rider_floor_root_lift_m": 0.07182925128936768,
+      "initial_low_z_m": -0.06782925128936768,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 111.0,
+      "rider_floor_root_lift_m": 0.07182948970794678,
+      "initial_low_z_m": -0.06782948970794678,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 112.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 113.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 114.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 115.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 116.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 117.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 118.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 119.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 120.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 121.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 122.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 123.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 124.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 125.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 126.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 127.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 128.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 129.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 130.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 131.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 132.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 133.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 134.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 135.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 136.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 137.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 138.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 139.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 140.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 141.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 142.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 143.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 144.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 145.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 146.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 147.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 148.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 149.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 150.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 151.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 152.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 153.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 154.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 155.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 156.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 157.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 158.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 159.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 160.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 161.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 162.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 163.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 164.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 165.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 166.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 167.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 168.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 169.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 170.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 171.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 172.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 173.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 174.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 175.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 176.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 177.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 178.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 179.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 180.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 181.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 182.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 183.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 184.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 185.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 186.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 187.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 188.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 189.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 190.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 191.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 192.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    },
+    {
+      "frame": 193.0,
+      "rider_floor_root_lift_m": 0.07182913208007813,
+      "initial_low_z_m": -0.06782913208007812,
+      "fist_basis_error": 5.960464477539063e-08
+    }
+  ],
+  "sabre_fixed_hand_mount": [
+    [
+      -0.051215291023254395,
+      -0.9522636532783508,
+      -0.11031848192214966,
+      -0.03517315164208412
+    ],
+    [
+      0.30196285247802734,
+      0.08882644027471542,
+      -0.9069330096244812,
+      0.10708621144294739
+    ],
+    [
+      0.9098327159881592,
+      -0.08308491110801697,
+      0.2947901487350464,
+      0.05776922404766083
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "underlap": {
+    "original_mesh_unchanged": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+    "derived_falling_mesh": "Mameluke_R70_Falling_Saddle_Underlap",
+    "binding": "Rigid actual torso frame with unchanged evaluated initial control surface/UV/materials; original idle shape keys retained hidden",
+    "original_material_bindings_retained": true
+  },
+  "datablock_lifetime_change": "Material fake users enabled for save/reopen retention; shader values unchanged",
+  "status": "DRAFT body/garment probe; own shield/weapon drop not solved",
+  "installed": false,
+  "material_bindings": {
+    "Male_Peasant_Arms": [
+      {
+        "link": "DATA",
+        "material": "MI_Peasant"
+      },
+      {
+        "link": "DATA",
+        "material": "MI_Regular_Male"
+      }
+    ],
+    "Male_Peasant_Body": [
+      {
+        "link": "DATA",
+        "material": "MI_Peasant"
+      },
+      {
+        "link": "DATA",
+        "material": "Byzantine_Brown_Padded_Linen"
+      }
+    ],
+    "Male_Peasant_Feet": [
+      {
+        "link": "DATA",
+        "material": "MI_Peasant"
+      }
+    ],
+    "Male_Peasant_Legs": [
+      {
+        "link": "DATA",
+        "material": "MI_Peasant"
+      }
+    ],
+    "Shared_Humanoid_Rectangular_Buckle": [
+      {
+        "link": "DATA",
+        "material": "Plain pewter buckle"
+      }
+    ],
+    "CC0_Eyebrows": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Black_Eyebrows_R11"
+      }
+    ],
+    "CC0_Eyes": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Quaternius_Brown_Eyes_R11"
+      }
+    ],
+    "CC0_Head_Only": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Deeper_Brown_Skin_R14"
+      }
+    ],
+    "Ground": [
+      {
+        "link": "DATA",
+        "material": "Ground"
+      }
+    ],
+    "Byzantine_Padded_Sleeve_L": [
+      {
+        "link": "DATA",
+        "material": "Byzantine dark quilted padding"
+      },
+      {
+        "link": "DATA",
+        "material": "Sol_Cataphract_Shoulder_L"
+      }
+    ],
+    "Byzantine_Padded_Sleeve_R": [
+      {
+        "link": "DATA",
+        "material": "Byzantine dark quilted padding"
+      },
+      {
+        "link": "DATA",
+        "material": "Sol_Cataphract_Shoulder_R"
+      }
+    ],
+    "Byzantine_Quilted_Cuirass": [
+      {
+        "link": "DATA",
+        "material": "armor_leather"
+      },
+      {
+        "link": "DATA",
+        "material": "armor_edge"
+      }
+    ],
+    "Byzantine_Mail_Gorget": [
+      {
+        "link": "DATA",
+        "material": "mail"
+      }
+    ],
+    "Byzantine_Mail_Front_Slit_Liner": [
+      {
+        "link": "DATA",
+        "material": "mail"
+      }
+    ],
+    "Byzantine_Right_Hand_Spear": [
+      {
+        "link": "DATA",
+        "material": "spear_iron"
+      },
+      {
+        "link": "DATA",
+        "material": "spear_wood"
+      }
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+      {
+        "link": "DATA",
+        "material": "team_colour"
+      },
+      {
+        "link": "DATA",
+        "material": "shield_rim"
+      },
+      {
+        "link": "DATA",
+        "material": "shield_boss_iron"
+      },
+      {
+        "link": "DATA",
+        "material": "shield_back_wood"
+      },
+      {
+        "link": "DATA",
+        "material": "belt_leather"
+      }
+    ],
+    "Byzantine_Fitted_Helmet": [
+      {
+        "link": "DATA",
+        "material": "Sol_Cataphract_Helmet"
+      },
+      {
+        "link": "DATA",
+        "material": "mail.001"
+      }
+    ],
+    "Shield_Leather_Forearm_Band": [
+      {
+        "link": "DATA",
+        "material": "belt_leather"
+      }
+    ],
+    "Shield_Band_lower_Rivet": [
+      {
+        "link": "DATA",
+        "material": "shield_boss_iron"
+      }
+    ],
+    "Shield_Band_upper_Rivet": [
+      {
+        "link": "DATA",
+        "material": "shield_boss_iron"
+      }
+    ],
+    "Sol_Lamellar_Coat": [
+      {
+        "link": "DATA",
+        "material": "Sol_Lamellar_Undercoat"
+      }
+    ],
+    "Sol_Lamellar_Plates": [
+      {
+        "link": "DATA",
+        "material": "Sol_Lamellar_Light"
+      },
+      {
+        "link": "DATA",
+        "material": "Sol_Lamellar_Dark"
+      }
+    ],
+    "Kenchoo_Body_CC0_Gaits_PROOF": [
+      {
+        "link": "DATA",
+        "material": "defaultMat"
+      }
+    ],
+    "Kenchoo_Sphere": [
+      {
+        "link": "DATA",
+        "material": "Material"
+      }
+    ],
+    "Kenchoo_Sphere.001": [
+      {
+        "link": "DATA",
+        "material": "Material.001"
+      }
+    ],
+    "BR_Tack": [
+      {
+        "link": "DATA",
+        "material": "br_leather"
+      },
+      {
+        "link": "DATA",
+        "material": "br_felt"
+      },
+      {
+        "link": "DATA",
+        "material": "br_iron"
+      }
+    ],
+    "Cataphract_Barding": [
+      {
+        "link": "DATA",
+        "material": "cat_barding_0"
+      },
+      {
+        "link": "DATA",
+        "material": "cat_barding_1"
+      },
+      {
+        "link": "DATA",
+        "material": "cat_barding_2"
+      }
+    ],
+    "Kenchoo_Barding_Collider": [
+      {
+        "link": "DATA",
+        "material": "defaultMat"
+      }
+    ],
+    "Cataphract_Skirt": [
+      {
+        "link": "DATA",
+        "material": "cat_barding_0"
+      },
+      {
+        "link": "DATA",
+        "material": "cat_barding_1"
+      },
+      {
+        "link": "DATA",
+        "material": "cat_barding_2"
+      }
+    ],
+    "Cataphract_Mace": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Ornate_Mace_Dark_Steel_R2"
+      }
+    ],
+    "Cataphract_Lance": [
+      {
+        "link": "DATA",
+        "material": "br_wood"
+      },
+      {
+        "link": "DATA",
+        "material": "br_iron"
+      }
+    ],
+    "Cataphract_Pennant": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Pennant_Team"
+      }
+    ],
+    "Cataphract_Reins": [
+      {
+        "link": "DATA",
+        "material": "br_strap"
+      }
+    ],
+    "Cataphract_Helmet": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Helmet_Steel"
+      },
+      {
+        "link": "DATA",
+        "material": "Cataphract_Helmet_Scales"
+      }
+    ],
+    "Cataphract_Plume": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Plume_Team"
+      }
+    ],
+    "Cataphract_Shield": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Shield_Team"
+      },
+      {
+        "link": "DATA",
+        "material": "Cataphract_Shield_Steel"
+      },
+      {
+        "link": "DATA",
+        "material": "Cataphract_Shield_Leather"
+      }
+    ],
+    "Cataphract_Cloak": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Cloak_Team"
+      }
+    ],
+    "Cataphract_Cloak_Brooch": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Cloak_Brooch_Gold"
+      }
+    ],
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+      }
+    ],
+    "Cataphract_R3_Full_Neck_Scale_Hood": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_neck"
+      }
+    ],
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_head"
+      }
+    ],
+    "Cataphract_Varangian_Torso_R1": [
+      {
+        "link": "DATA",
+        "material": "varangian_armour_torso_gold_trim"
+      },
+      {
+        "link": "DATA",
+        "material": "Varangian_Padded_Team"
+      }
+    ],
+    "Cataphract_Native_Cloth_Cloak_R1": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Cloak_Team"
+      }
+    ],
+    "Cataphract_Cloak_Flat_Pattern_Reference": [],
+    "Native_cloak_collider_Rider_torso_helmet_limbs": [],
+    "Native_cloak_collider_Horse_barding_saddle": [],
+    "Native_cloak_collider_Shield": [],
+    "Native_cloak_collider_Weapon_reins": [],
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_Gold_Armor_Bindings_R15_limb"
+      }
+    ],
+    "Cataphract_Varangian_Gloved_Hands_R2": [
+      {
+        "link": "OBJECT",
+        "material": "Varangian_Armour_Glove"
+      },
+      {
+        "link": "OBJECT",
+        "material": "Varangian_Armour_Glove"
+      }
+    ],
+    "Cataphract_R5_Front_Quarter_Armor": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+      }
+    ],
+    "Cataphract_R5_Hind_Quarter_Armor": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+      }
+    ],
+    "Cataphract_R6_Front_Quarter_Armor": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+      }
+    ],
+    "Cataphract_R6_Hind_Quarter_Armor": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+      }
+    ],
+    "Cataphract_R6_Original_Straps_Stirrups": [
+      {
+        "link": "DATA",
+        "material": "br_leather"
+      },
+      {
+        "link": "DATA",
+        "material": "br_felt"
+      },
+      {
+        "link": "DATA",
+        "material": "br_iron"
+      }
+    ],
+    "Cataphract_R6_Team_Saddle_Blanket": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R6_Team_Blanket_Cloth"
+      }
+    ],
+    "Cataphract_R6_Curved_Saddle_Seat": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R6_Saddle_Leather"
+      }
+    ],
+    "Cataphract_R6_Curved_Pommel": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R6_Saddle_Leather"
+      }
+    ],
+    "Cataphract_R6_Curved_Cantle": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R6_Saddle_Leather"
+      }
+    ],
+    "Cataphract_R6_Curved_Leather_Flap_R": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R6_Saddle_Leather"
+      }
+    ],
+    "Cataphract_R6_Curved_Leather_Flap_L": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R6_Saddle_Leather"
+      }
+    ],
+    "Cataphract_R7_Hind_Quarter_Armor": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+      }
+    ],
+    "Cataphract_R8_Poll_Cheek_Face_Armor": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_head"
+      }
+    ],
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S"
+      }
+    ],
+    "Cataphract_R9_Joined_Poll_Face_Armor": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.001"
+      }
+    ],
+    "Cataphract_R9_Eye_Blinder_L": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_head"
+      }
+    ],
+    "Cataphract_R9_Eye_Blinder_R": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_head"
+      }
+    ],
+    "Cataphract_R10_Eye_Blinder_L": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R10_Worn_Brown_Leather"
+      }
+    ],
+    "Cataphract_R10_Eye_Blinder_R": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R10_Worn_Brown_Leather"
+      }
+    ],
+    "Cataphract_R10_Team_Leather_Bridle": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R10_Team_Leather_Bridle"
+      }
+    ],
+    "Cataphract_R10_Leather_Reins": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R10_Worn_Brown_Leather"
+      }
+    ],
+    "Cataphract_R10_Front_Leather_Hem": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R10_Rider_Matching_Hem_Leather"
+      }
+    ],
+    "Cataphract_R10_Hind_Leather_Hem": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Horse_Armor_Gold_Edging_R15"
+      }
+    ],
+    "Cataphract_R12_Paired_Front_Leather_Seam": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_R10_Rider_Matching_Hem_Leather"
+      }
+    ],
+    "Cataphract_R12_Leather_Tail_Parting_Edges": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Horse_Armor_Gold_Edging_R15"
+      }
+    ],
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+      }
+    ],
+    "Cataphract_R13_Arched_Tail_Opening_Leather": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Horse_Armor_Gold_Edging_R15"
+      }
+    ],
+    "Cataphract_White_Chevrons_R14": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Chevron_Painted_White_R14"
+      }
+    ],
+    "Cataphract_R15_Unthickened_Front_Driver": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+      }
+    ],
+    "Cataphract_R15_Split_Front_Leather_Hem": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Horse_Armor_Gold_Edging_R15"
+      }
+    ],
+    "Cataphract_R15_Open_Front_Seam_Leather": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Horse_Armor_Gold_Edging_R15"
+      }
+    ],
+    "Cataphract_Hoplite_chi_rho_R19": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Hoplite_Chi_Rho_Paint_R19"
+      }
+    ],
+    "Cataphract_Hoplite_cross_bs_R19": [
+      {
+        "link": "OBJECT",
+        "material": "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+      }
+    ],
+    "Cataphract_No_Boss_Shield_R20": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Shield_Team.001_No_Boss_R20"
+      },
+      {
+        "link": "DATA",
+        "material": "Cataphract_Shield_Steel"
+      },
+      {
+        "link": "DATA",
+        "material": "Cataphract_Shield_Leather"
+      }
+    ],
+    "Cataphract_long_kite_Cross_Bs_R22": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+      }
+    ],
+    "Cataphract_long_kite_Cross_Bs_R23": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+      }
+    ],
+    "Cataphract_long_kite_Four_Discs_R24": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+      }
+    ],
+    "Cataphract_long_kite_Four_Discs_R25": [
+      {
+        "link": "DATA",
+        "material": "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20"
+      }
+    ],
+    "Cataphract_Sentinel_Round_crescent_star_board_R26": [
+      {
+        "link": "DATA",
+        "material": "Sentinel_Alt_Round_R8_Source_Material"
+      },
+      {
+        "link": "DATA",
+        "material": "Sentinel_Shield_Team_Paint_R9"
+      },
+      {
+        "link": "DATA",
+        "material": "Mameluke_Plain_Team_Shield"
+      }
+    ],
+    "Cataphract_Sentinel_Round_crescent_star_rim_R26": [
+      {
+        "link": "DATA",
+        "material": "Sentinel_Alt_Round_R8_Source_Material"
+      }
+    ],
+    "Cataphract_Sentinel_Round_crescent_star_grip_R26": [
+      {
+        "link": "DATA",
+        "material": "Sentinel_Alt_Round_R8_Source_Material"
+      }
+    ],
+    "Mameluke_Scale_Armor_Backing": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_Leather_Laminated_Scale"
+      },
+      {
+        "link": "DATA",
+        "material": "Varangian_Padded_Team"
+      }
+    ],
+    "Mameluke_Overlapping_Scale_Plates": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_Overlapping_Steel_Scales"
+      }
+    ],
+    "Mameluke_Cloth_Waist_Wrap": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_Sash_Team_Cloth"
+      }
+    ],
+    "Mameluke_Seljuk_Eagle_Helmet": [
+      {
+        "link": "DATA",
+        "material": "all-baked-mat"
+      }
+    ],
+    "Mameluke_Broad_Folded_Cloth_Wrap_R2": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_Textured_Folded_Sash_Team"
+      }
+    ],
+    "Mameluke_Sabre": [
+      {
+        "link": "DATA",
+        "material": "Sword"
+      }
+    ],
+    "Mameluke_Original_Lamellar_Leather_R3": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_Dark_Glossy_Leather_Original_Lamellar_R3"
+      },
+      {
+        "link": "DATA",
+        "material": "Varangian_Padded_Team"
+      }
+    ],
+    "Mameluke_Fitted_Tapered_Sash_R4": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_AI_Deep_Woven_Team_Cloth_R27"
+      }
+    ],
+    "Mameluke_Lamellar_Without_Diagonal_Belt_R5": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_Dark_Glossy_Leather_Original_Lamellar_R3"
+      },
+      {
+        "link": "DATA",
+        "material": "Varangian_Padded_Team"
+      }
+    ],
+    "Mameluke_Seljuk_Helmet_Uniform_Head_Fit_R7": [
+      {
+        "link": "DATA",
+        "material": "all-baked-mat"
+      }
+    ],
+    "Mameluke_Centered_Uniform_Helmet_R8": [
+      {
+        "link": "DATA",
+        "material": "all-baked-mat"
+      }
+    ],
+    "Mameluke_Dark_Metal_Lamellar_R8": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_Darker_Ivory_Woven_Trousers_R31"
+      },
+      {
+        "link": "DATA",
+        "material": "Varangian_Padded_Team"
+      }
+    ],
+    "Mameluke_Sabre_Facing_Corrected_R9": [
+      {
+        "link": "DATA",
+        "material": "Sword"
+      }
+    ],
+    "Mameluke_Sabre_Roll_Corrected_R10": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_R41_gold_hilt"
+      }
+    ],
+    "Mameluke_CC0_Black_Beard_R11": [
+      {
+        "link": "DATA",
+        "material": "Hoplite_Black_Beard_0"
+      }
+    ],
+    "Mameluke_Helmet_Nasal_Clearance_R12": [
+      {
+        "link": "DATA",
+        "material": "all-baked-mat"
+      }
+    ],
+    "Mameluke_Complete_Nasal_Outward_Bend_R13": [
+      {
+        "link": "DATA",
+        "material": "all-baked-mat"
+      }
+    ],
+    "Mameluke_Lower_Helmet_R14": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33"
+      }
+    ],
+    "Mameluke_Original_Round_VikingShieldHandle_R16": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Original_Round_PBR_R16"
+      }
+    ],
+    "Mameluke_Original_Round_VikingShieldMiddle_R16": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Original_Round_PBR_R16"
+      }
+    ],
+    "Mameluke_Original_Round_VikingShieldWood_R16": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Original_Round_PBR_R16"
+      }
+    ],
+    "Mameluke_Original_Round_VikingShielRIm_R16": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_Original_Round_PBR_R16"
+      }
+    ],
+    "Mameluke_Folded_Helmet_Rim_Wrap_R24": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_AI_Deep_Woven_Team_Cloth_R27"
+      }
+    ],
+    "Mameluke_Seljuk_Eagle_Shield_R28": [
+      {
+        "link": "OBJECT",
+        "material": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33"
+      }
+    ],
+    "Mameluke_R38_BR_Braced_Bowstring": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_R38_Bow_String"
+      }
+    ],
+    "Mameluke_R38_BR_Cavalry_Bow": [
+      {
+        "link": "DATA",
+        "material": "br_bow"
+      },
+      {
+        "link": "DATA",
+        "material": "br_string"
+      }
+    ],
+    "Mameluke_R38_BR_Riding_Quiver": [
+      {
+        "link": "DATA",
+        "material": "BR_R12_QuiverLeather"
+      },
+      {
+        "link": "DATA",
+        "material": "br_feather"
+      },
+      {
+        "link": "DATA",
+        "material": "br_wood.001"
+      },
+      {
+        "link": "DATA",
+        "material": "BR_R12_QuiverLining"
+      }
+    ],
+    "Mameluke_R38_Bow_Case_Rolled_Lip": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_R41_gold_bow_case_lip"
+      }
+    ],
+    "Mameluke_R38_Curved_Leather_Bow_Case": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_R38_Grained_Dark_Leather"
+      }
+    ],
+    "Mameluke_R38_Kit_Suspension_1": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_R38_Suspension_Leather"
+      }
+    ],
+    "Mameluke_R38_Kit_Suspension_2": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_R38_Suspension_Leather"
+      }
+    ],
+    "Mameluke_R38_Kit_Suspension_3": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_R38_Suspension_Leather"
+      }
+    ],
+    "Mameluke_R38_Kit_Suspension_4": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_R38_Suspension_Leather"
+      }
+    ],
+    "Mameluke_R38_Kit_Suspension_5": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_R38_Suspension_Leather"
+      }
+    ],
+    "Mameluke_R38_Matching_Sabre_Scabbard": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_R41_gold_scabbard"
+      }
+    ],
+    "Mameluke_R38_Scabbard_Suspension_Ring_1": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_R41_gold_ring1"
+      }
+    ],
+    "Mameluke_R38_Scabbard_Suspension_Ring_2": [
+      {
+        "link": "OBJECT",
+        "material": "Mameluke_R41_gold_ring2"
+      }
+    ],
+    "Mameluke_Arabic_Lance_R42": [
+      {
+        "link": "DATA",
+        "material": "Mameluke_R42_Grained_Ash"
+      },
+      {
+        "link": "DATA",
+        "material": "Mameluke_R42_Lance_Dark_Steel"
+      },
+      {
+        "link": "DATA",
+        "material": "Mameluke_R42_gold_Lance_Fittings"
+      },
+      {
+        "link": "DATA",
+        "material": "Mameluke_R42_Lance_Grip_Leather"
+      }
+    ],
+    "Mameluke_R56_Saddle_Rear_Coverage_Underlap": [
+      {
+        "link": "DATA",
+        "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.002"
+      }
+    ]
+  }
+}

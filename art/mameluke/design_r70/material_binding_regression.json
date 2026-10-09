@@ -1,0 +1,68 @@
+{
+  "failed_source_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r70\\Mameluke_R70_Ordinary_Death_Body_DRAFT.blend",
+  "red_binding_mismatches": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "expected": [
+        {
+          "link": "OBJECT",
+          "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+        }
+      ],
+      "actual": [
+        {
+          "link": "DATA",
+          "material": "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+        }
+      ]
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "expected": [
+        {
+          "link": "OBJECT",
+          "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+        }
+      ],
+      "actual": [
+        {
+          "link": "DATA",
+          "material": "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+        }
+      ]
+    },
+    "Cataphract_R10_Hind_Leather_Hem": {
+      "expected": [
+        {
+          "link": "OBJECT",
+          "material": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        }
+      ],
+      "actual": [
+        {
+          "link": "DATA",
+          "material": "Cataphract_R10_Rider_Matching_Hem_Leather"
+        }
+      ]
+    },
+    "Cataphract_R15_Split_Front_Leather_Hem": {
+      "expected": [
+        {
+          "link": "OBJECT",
+          "material": "Mameluke_Horse_Armor_Gold_Edging_R15"
+        }
+      ],
+      "actual": [
+        {
+          "link": "DATA",
+          "material": "Cataphract_R10_Rider_Matching_Hem_Leather"
+        }
+      ]
+    }
+  },
+  "corrected_scene_sha256": "e4330ccb89e3494bac3272d8e1a31d1b7a901dbe1a5b47d870aef2a7eaef04a1",
+  "green_original_bindings_equal": true,
+  "actual_saved_reopened_motion_curves_unchanged": true,
+  "all_meshes_unchanged_from_geometry_checked_body": true,
+  "shader_values_unchanged": true,
+  "scope": "Restore actual object-level material link/assignment; no shader, geometry, pose, timing or team-color changes",
+  "installed": false
+}

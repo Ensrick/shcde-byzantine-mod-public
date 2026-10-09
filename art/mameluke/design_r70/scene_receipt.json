@@ -1,0 +1,5276 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r70\\Mameluke_R70_Ordinary_Death_Sabre_Complete_Kit_Floor_Review.blend",
+  "sha256": "c786bd90c9008f12b4794107a059b8d8e91e55947e3a2fcbab6076c1822de88a",
+  "body_scene_sha256": "6c8644a6bbd39c58426b43d004f68c8e32d048323c0e4db8e5ce32436047a0da",
+  "props_raw_sha256": "ce2025f590b152e02ed5125f58890deaedb0dfc42930ee3e9b846394cee871c8",
+  "source_approval": {
+    "date": "2026-10-08",
+    "status": "3D-APPROVED shown R72 previews",
+    "author_quote": "Excellent. I think we have almost everything. What's next?",
+    "candidate_commit": "248138ce0de90b698d721909d9c515aacffae5b6",
+    "scene_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+    "shown": {
+      "shared_drop_video_sha256": "0a3fe5e318d3f1048bd54f9c8a019a35d941efa54d76bfe9a9a4d030341d169e",
+      "sixteen_design_gallery_sha256": "83ab3f0b7ec42189b71135034baf01de27ad1a23dc2a8ab7493a3249ed1c5f3d"
+    },
+    "scope": "Shown complete round/white-chevron teardrop shared fall, including inherited horse arrow, rider blood and spear drop, plus all16 mounted shield appearances. One shared carrier and common round-family ground fit. Steel/lance/darkerBlack assembly; approval does not certify a full rendered fall for each other design or other equipment combinations.",
+    "preserved": "R69 ordinary death and R71 shown approvals remain intact. R70 evidence is historical; its inherited arrow/blood components appear in the now-approved R72 shown action.",
+    "remaining": "Current-kit cheer, full action/loadout compatibility, source freeze, all required facing/team-mask export, native routing and in-game acceptance. No export or installation."
+  },
+  "frames": [
+    1,
+    233
+  ],
+  "fps": 40,
+  "loadout": "sabre and Seljuk shield; lance hidden",
+  "release": 15,
+  "physics_pose_held_from": 193,
+  "final_corpse_hold_seconds": 1,
+  "blood_source": "Original approved Cataphract R72 rider pool, appended unchanged",
+  "status": "PROPOSED; actual saved complete action contact/geometry/visual checks required",
+  "installed": false,
+  "floor_fit": {
+    "input_sha256": "333be46ac6f68759d8cab0170ea97a36aebc5691be7a2da2e0e5bff86f633a1d",
+    "scope": "Only rigid shield/saber Z at465 actual half phases; no geometry, body, orientation, XY or shader edit",
+    "maximum_lift_m": 0.011322547436276,
+    "cache_actual_native_proof": [
+      {
+        "frame": 1,
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "max_actual_cache_difference_m": 1.8583720096110312e-07
+      },
+      {
+        "frame": 1,
+        "object": "Mameluke_Original_Round_VikingShieldHandle_R16",
+        "max_actual_cache_difference_m": 5.712120088041672e-08
+      },
+      {
+        "frame": 1,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "max_actual_cache_difference_m": 3.08710082830288e-07
+      },
+      {
+        "frame": 14,
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "max_actual_cache_difference_m": 3.021887264864631e-07
+      },
+      {
+        "frame": 14,
+        "object": "Mameluke_Original_Round_VikingShieldHandle_R16",
+        "max_actual_cache_difference_m": 1.0741623790444521e-07
+      },
+      {
+        "frame": 14,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "max_actual_cache_difference_m": 5.257945807635167e-07
+      },
+      {
+        "frame": 15,
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "max_actual_cache_difference_m": 2.783163111086395e-07
+      },
+      {
+        "frame": 15,
+        "object": "Mameluke_Original_Round_VikingShieldHandle_R16",
+        "max_actual_cache_difference_m": 1.2839592078428552e-07
+      },
+      {
+        "frame": 15,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "max_actual_cache_difference_m": 5.293095193259489e-07
+      },
+      {
+        "frame": 32.5,
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "max_actual_cache_difference_m": 3.085466859786834e-07
+      },
+      {
+        "frame": 32.5,
+        "object": "Mameluke_Original_Round_VikingShieldHandle_R16",
+        "max_actual_cache_difference_m": 1.5604166270222208e-07
+      },
+      {
+        "frame": 32.5,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "max_actual_cache_difference_m": 4.4329096060558015e-07
+      },
+      {
+        "frame": 40.5,
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "max_actual_cache_difference_m": 3.1775770725772645e-07
+      },
+      {
+        "frame": 40.5,
+        "object": "Mameluke_Original_Round_VikingShieldHandle_R16",
+        "max_actual_cache_difference_m": 1.5567019673312643e-07
+      },
+      {
+        "frame": 40.5,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "max_actual_cache_difference_m": 3.936101022894434e-07
+      },
+      {
+        "frame": 73,
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "max_actual_cache_difference_m": 3.3850701086635127e-07
+      },
+      {
+        "frame": 73,
+        "object": "Mameluke_Original_Round_VikingShieldHandle_R16",
+        "max_actual_cache_difference_m": 1.7622835368769074e-07
+      },
+      {
+        "frame": 73,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "max_actual_cache_difference_m": 3.891204480507837e-07
+      },
+      {
+        "frame": 193,
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "max_actual_cache_difference_m": 3.7391398111097374e-07
+      },
+      {
+        "frame": 193,
+        "object": "Mameluke_Original_Round_VikingShieldHandle_R16",
+        "max_actual_cache_difference_m": 1.9586986566011433e-07
+      },
+      {
+        "frame": 193,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "max_actual_cache_difference_m": 4.411862142283951e-07
+      },
+      {
+        "frame": 233,
+        "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+        "max_actual_cache_difference_m": 3.7391398111097374e-07
+      },
+      {
+        "frame": 233,
+        "object": "Mameluke_Original_Round_VikingShieldHandle_R16",
+        "max_actual_cache_difference_m": 1.9586986566011433e-07
+      },
+      {
+        "frame": 233,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "max_actual_cache_difference_m": 4.411862142283951e-07
+      }
+    ],
+    "samples": [
+      {
+        "frame": 1.0,
+        "minimum_before_m": {
+          "shield": 1.4268745680433232,
+          "sabre": 2.191208062064703
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 1.5,
+        "minimum_before_m": {
+          "shield": 1.4268253875817047,
+          "sabre": 2.191152461241957
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 2.0,
+        "minimum_before_m": {
+          "shield": 1.426776252127084,
+          "sabre": 2.1910969861336715
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 2.5,
+        "minimum_before_m": {
+          "shield": 1.4256960399029368,
+          "sabre": 2.1898562712431384
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 3.0,
+        "minimum_before_m": {
+          "shield": 1.4246155928075304,
+          "sabre": 2.1886155110870016
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 3.5,
+        "minimum_before_m": {
+          "shield": 1.419669275615461,
+          "sabre": 2.1829177644878808
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 4.0,
+        "minimum_before_m": {
+          "shield": 1.4147152454499081,
+          "sabre": 2.1772124237131765
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 4.5,
+        "minimum_before_m": {
+          "shield": 1.403813707766494,
+          "sabre": 2.164482517588445
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 5.0,
+        "minimum_before_m": {
+          "shield": 1.3928670535440388,
+          "sabre": 2.1517171908650417
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 5.5,
+        "minimum_before_m": {
+          "shield": 1.378626377376713,
+          "sabre": 2.13455914616616
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 6.0,
+        "minimum_before_m": {
+          "shield": 1.3642822612309016,
+          "sabre": 2.11733705682782
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 6.5,
+        "minimum_before_m": {
+          "shield": 1.3506882504849538,
+          "sabre": 2.1004472872079463
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 7.0,
+        "minimum_before_m": {
+          "shield": 1.3369685059587864,
+          "sabre": 2.0835036834580083
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 7.5,
+        "minimum_before_m": {
+          "shield": 1.3238380649351025,
+          "sabre": 2.0666630706679716
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 8.0,
+        "minimum_before_m": {
+          "shield": 1.3105495174266717,
+          "sabre": 2.049777757312504
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 8.5,
+        "minimum_before_m": {
+          "shield": 1.2974648771943653,
+          "sabre": 2.0325125174470666
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 9.0,
+        "minimum_before_m": {
+          "shield": 1.2839784017152691,
+          "sabre": 2.0152127867766847
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 9.5,
+        "minimum_before_m": {
+          "shield": 1.271510840253947,
+          "sabre": 1.998421127070604
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 10.0,
+        "minimum_before_m": {
+          "shield": 1.2587903094155508,
+          "sabre": 1.9816129307420687
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 10.5,
+        "minimum_before_m": {
+          "shield": 1.247630214592437,
+          "sabre": 1.9660343701213534
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 11.0,
+        "minimum_before_m": {
+          "shield": 1.2361865608708718,
+          "sabre": 1.9504617452177309
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 11.5,
+        "minimum_before_m": {
+          "shield": 1.2266170491984771,
+          "sabre": 1.9366169120058832
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 12.0,
+        "minimum_before_m": {
+          "shield": 1.2167443827561075,
+          "sabre": 1.9228028452763986
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 12.5,
+        "minimum_before_m": {
+          "shield": 1.2088661212123668,
+          "sabre": 1.911001383654316
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 13.0,
+        "minimum_before_m": {
+          "shield": 1.2006752299507288,
+          "sabre": 1.8992549819598366
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 13.5,
+        "minimum_before_m": {
+          "shield": 1.193208178801762,
+          "sabre": 1.8878775649252566
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 14.0,
+        "minimum_before_m": {
+          "shield": 1.1854177880633627,
+          "sabre": 1.8765719172155046
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 14.5,
+        "minimum_before_m": {
+          "shield": 1.185964700786352,
+          "sabre": 1.8615817353769633
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 15.0,
+        "minimum_before_m": {
+          "shield": 1.1772409073451302,
+          "sabre": 1.8468485020492185
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 15.5,
+        "minimum_before_m": {
+          "shield": 1.1731058343864234,
+          "sabre": 1.829510017852118
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 16.0,
+        "minimum_before_m": {
+          "shield": 1.1661725744981006,
+          "sabre": 1.8124419513609225
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 16.5,
+        "minimum_before_m": {
+          "shield": 1.1577592804138308,
+          "sabre": 1.7927971285375146
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 17.0,
+        "minimum_before_m": {
+          "shield": 1.1513376838232852,
+          "sabre": 1.7734361664027225
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 17.5,
+        "minimum_before_m": {
+          "shield": 1.1327735501013816,
+          "sabre": 1.7515347752152803
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 18.0,
+        "minimum_before_m": {
+          "shield": 1.1203950048443634,
+          "sabre": 1.7299275386958644
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 18.5,
+        "minimum_before_m": {
+          "shield": 1.0864736179212189,
+          "sabre": 1.7058087119617138
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 19.0,
+        "minimum_before_m": {
+          "shield": 1.0652652233425344,
+          "sabre": 1.6819923779186716
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 19.5,
+        "minimum_before_m": {
+          "shield": 1.0162099508541542,
+          "sabre": 1.6556915549190394
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 20.0,
+        "minimum_before_m": {
+          "shield": 0.9873990315868879,
+          "sabre": 1.629699904990565
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 20.5,
+        "minimum_before_m": {
+          "shield": 0.9294560971060626,
+          "sabre": 1.6012481229575088
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 21.0,
+        "minimum_before_m": {
+          "shield": 0.8964648315301671,
+          "sabre": 1.57311075621709
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 21.5,
+        "minimum_before_m": {
+          "shield": 0.8356170800556767,
+          "sabre": 1.5425363645300951
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 22.0,
+        "minimum_before_m": {
+          "shield": 0.801954938654796,
+          "sabre": 1.5122798337601397
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 22.5,
+        "minimum_before_m": {
+          "shield": 0.7418539457600499,
+          "sabre": 1.4796083176555292
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 23.0,
+        "minimum_before_m": {
+          "shield": 0.7092574319711127,
+          "sabre": 1.4472557615792905
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 23.5,
+        "minimum_before_m": {
+          "shield": 0.6537808911364216,
+          "sabre": 1.4125085006350244
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 24.0,
+        "minimum_before_m": {
+          "shield": 0.6203544649326178,
+          "sabre": 1.3780814396092456
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 24.5,
+        "minimum_before_m": {
+          "shield": 0.5691719513401376,
+          "sabre": 1.3412781630163055
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 25.0,
+        "minimum_before_m": {
+          "shield": 0.5331507598357366,
+          "sabre": 1.3047947708843637
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 25.5,
+        "minimum_before_m": {
+          "shield": 0.48630482038733086,
+          "sabre": 1.2659526232867133
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 26.0,
+        "minimum_before_m": {
+          "shield": 0.4462041449560276,
+          "sabre": 1.227428710836179
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 26.5,
+        "minimum_before_m": {
+          "shield": 0.40100211895311544,
+          "sabre": 1.1865626302311298
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 27.0,
+        "minimum_before_m": {
+          "shield": 0.35429369100675784,
+          "sabre": 1.1460125341317475
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 27.5,
+        "minimum_before_m": {
+          "shield": 0.3091171640956276,
+          "sabre": 1.1031321701801158
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 28.0,
+        "minimum_before_m": {
+          "shield": 0.25471560116265934,
+          "sabre": 1.0605641942139776
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 28.5,
+        "minimum_before_m": {
+          "shield": 0.2087445350611591,
+          "sabre": 1.0156841004091488
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 29.0,
+        "minimum_before_m": {
+          "shield": 0.14783434355762143,
+          "sabre": 0.971112385462291
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 29.5,
+        "minimum_before_m": {
+          "shield": 0.10105021716963514,
+          "sabre": 0.9244201899146207
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 30.0,
+        "minimum_before_m": {
+          "shield": 0.03667309801069446,
+          "sabre": 0.878067429020885
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 30.5,
+        "minimum_before_m": {
+          "shield": 0.036540656475947175,
+          "sabre": 0.831763018025833
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 31.0,
+        "minimum_before_m": {
+          "shield": 0.005535324820969578,
+          "sabre": 0.7862828153344465
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 31.5,
+        "minimum_before_m": {
+          "shield": 0.028409454851770932,
+          "sabre": 0.7390634145983355
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 32.0,
+        "minimum_before_m": {
+          "shield": 0.01380018368871927,
+          "sabre": 0.6926504271361069
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 32.5,
+        "minimum_before_m": {
+          "shield": 0.039335836134874735,
+          "sabre": 0.6444582755460451
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 33.0,
+        "minimum_before_m": {
+          "shield": 0.032229610265527814,
+          "sabre": 0.5970486534683365
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 33.5,
+        "minimum_before_m": {
+          "shield": 0.06053483142425506,
+          "sabre": 0.5478169974454297
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 34.0,
+        "minimum_before_m": {
+          "shield": 0.06227875141341141,
+          "sabre": 0.49933895597797506
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 34.5,
+        "minimum_before_m": {
+          "shield": 0.08897736857681976,
+          "sabre": 0.4489933954260652
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 35.0,
+        "minimum_before_m": {
+          "shield": 0.0975802664769373,
+          "sabre": 0.3993688828502321
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 35.5,
+        "minimum_before_m": {
+          "shield": 0.1155096328316631,
+          "sabre": 0.3478298776078522
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 36.0,
+        "minimum_before_m": {
+          "shield": 0.11603061769477249,
+          "sabre": 0.2969732218380987
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 36.5,
+        "minimum_before_m": {
+          "shield": 0.10467426816900005,
+          "sabre": 0.2441512768130094
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 37.0,
+        "minimum_before_m": {
+          "shield": 0.08807146868925683,
+          "sabre": 0.19197690406699786
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 37.5,
+        "minimum_before_m": {
+          "shield": 0.06274458665402541,
+          "sabre": 0.13895544248208658
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 38.0,
+        "minimum_before_m": {
+          "shield": 0.03135747435894669,
+          "sabre": 0.08672242785122619
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 38.5,
+        "minimum_before_m": {
+          "shield": 0.01403933185685624,
+          "sabre": 0.06951407785436003
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 39.0,
+        "minimum_before_m": {
+          "shield": 0.003951520533461872,
+          "sabre": 0.06656883274344749
+        },
+        "rigid_z_fit_m": {
+          "shield": 4.847946653812815e-05,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 39.5,
+        "minimum_before_m": {
+          "shield": -0.004324196954625686,
+          "sabre": 0.07969932296565785
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.008324196954625687,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 40.0,
+        "minimum_before_m": {
+          "shield": 0.003956169585618466,
+          "sabre": 0.10769532540851334
+        },
+        "rigid_z_fit_m": {
+          "shield": 4.3830414381534205e-05,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 40.5,
+        "minimum_before_m": {
+          "shield": -0.005157381701806685,
+          "sabre": 0.17790401931654487
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.009157381701806685,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 41.0,
+        "minimum_before_m": {
+          "shield": 0.003924967553032344,
+          "sabre": 0.26000379082623015
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.503244696765651e-05,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 41.5,
+        "minimum_before_m": {
+          "shield": -0.007322547436276,
+          "sabre": 0.3411676102450129
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.011322547436276,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 42.0,
+        "minimum_before_m": {
+          "shield": 0.0039514879443066225,
+          "sabre": 0.31137387822967044
+        },
+        "rigid_z_fit_m": {
+          "shield": 4.851205569337755e-05,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 42.5,
+        "minimum_before_m": {
+          "shield": -0.003337151501384583,
+          "sabre": 0.25640201625800674
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.007337151501384583,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 43.0,
+        "minimum_before_m": {
+          "shield": 0.0038924128183221024,
+          "sabre": 0.18248452603515886
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010758718167789769,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 43.5,
+        "minimum_before_m": {
+          "shield": -0.0008539317193675677,
+          "sabre": 0.1115602044367782
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.004853931719367568,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 44.0,
+        "minimum_before_m": {
+          "shield": 0.0038945362296742836,
+          "sabre": 0.04387110999143755
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001054637703257165,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 44.5,
+        "minimum_before_m": {
+          "shield": 0.0021483377198388,
+          "sabre": 0.023176266837172513
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0018516622801612002,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 45.0,
+        "minimum_before_m": {
+          "shield": 0.0039044167667490193,
+          "sabre": 0.004115670013423917
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.558323325098081e-05,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 45.5,
+        "minimum_before_m": {
+          "shield": 0.003076379898884929,
+          "sabre": 0.0034843071301519923
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0009236201011150712,
+          "sabre": 0.0005156928698480077
+        }
+      },
+      {
+        "frame": 46.0,
+        "minimum_before_m": {
+          "shield": 0.0038868205693325386,
+          "sabre": 0.004018427452003551
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011317943066746147,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 46.5,
+        "minimum_before_m": {
+          "shield": 0.004680467955616219,
+          "sabre": 0.003844731692734929
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0.0001552683072650711
+        }
+      },
+      {
+        "frame": 47.0,
+        "minimum_before_m": {
+          "shield": 0.003875076247806697,
+          "sabre": 0.003938476510123204
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012492375219330318,
+          "sabre": 6.15234898767962e-05
+        }
+      },
+      {
+        "frame": 47.5,
+        "minimum_before_m": {
+          "shield": 0.00533917415190957,
+          "sabre": 0.0037439696758373164
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0.00025603032416268365
+        }
+      },
+      {
+        "frame": 48.0,
+        "minimum_before_m": {
+          "shield": 0.00386577171401295,
+          "sabre": 0.003939386488735333
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013422828598705014,
+          "sabre": 6.061351126466705e-05
+        }
+      },
+      {
+        "frame": 48.5,
+        "minimum_before_m": {
+          "shield": 0.005711462943928686,
+          "sabre": 0.0037471506777815022
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0.00025284932221849785
+        }
+      },
+      {
+        "frame": 49.0,
+        "minimum_before_m": {
+          "shield": 0.0038626264338069427,
+          "sabre": 0.003975290056562733
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013737356619305738,
+          "sabre": 2.470994343726704e-05
+        }
+      },
+      {
+        "frame": 49.5,
+        "minimum_before_m": {
+          "shield": 0.005996555594134867,
+          "sabre": 0.003949905790422023
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 5.009420957797703e-05
+        }
+      },
+      {
+        "frame": 50.0,
+        "minimum_before_m": {
+          "shield": 0.0038536928902838663,
+          "sabre": 0.003969350181539877
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014630710971613378,
+          "sabre": 3.064981846012324e-05
+        }
+      },
+      {
+        "frame": 50.5,
+        "minimum_before_m": {
+          "shield": 0.005733651537524753,
+          "sabre": 0.0039031251070839046
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 9.68748929160955e-05
+        }
+      },
+      {
+        "frame": 51.0,
+        "minimum_before_m": {
+          "shield": 0.003852525248330352,
+          "sabre": 0.003970867017896687
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014747475166964827,
+          "sabre": 2.9132982103313027e-05
+        }
+      },
+      {
+        "frame": 51.5,
+        "minimum_before_m": {
+          "shield": 0.005355035169335526,
+          "sabre": 0.004174019370790691
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 52.0,
+        "minimum_before_m": {
+          "shield": 0.0038294355151630155,
+          "sabre": 0.003974792907152344
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00017056448483698458,
+          "sabre": 2.520709284765596e-05
+        }
+      },
+      {
+        "frame": 52.5,
+        "minimum_before_m": {
+          "shield": 0.0049961634414405764,
+          "sabre": 0.003984856378717649
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 1.5143621282350667e-05
+        }
+      },
+      {
+        "frame": 53.0,
+        "minimum_before_m": {
+          "shield": 0.0038461870732459935,
+          "sabre": 0.003980809237578833
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00015381292675400657,
+          "sabre": 1.9190762421166657e-05
+        }
+      },
+      {
+        "frame": 53.5,
+        "minimum_before_m": {
+          "shield": 0.005166413723554086,
+          "sabre": 0.004052874539169166
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 54.0,
+        "minimum_before_m": {
+          "shield": 0.0038681234780411355,
+          "sabre": 0.0039627815126761085
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013187652195886454,
+          "sabre": 3.721848732389163e-05
+        }
+      },
+      {
+        "frame": 54.5,
+        "minimum_before_m": {
+          "shield": 0.0049260922196936174,
+          "sabre": 0.003979398983951103
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 2.0601016048896886e-05
+        }
+      },
+      {
+        "frame": 55.0,
+        "minimum_before_m": {
+          "shield": 0.0038281183743794633,
+          "sabre": 0.003964164616860957
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00017188162562053674,
+          "sabre": 3.583538313904275e-05
+        }
+      },
+      {
+        "frame": 55.5,
+        "minimum_before_m": {
+          "shield": 0.006834423871291295,
+          "sabre": 0.00418232503759966
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 56.0,
+        "minimum_before_m": {
+          "shield": 0.0038730045817710335,
+          "sabre": 0.003958919850705622
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012699541822896662,
+          "sabre": 4.108014929437784e-05
+        }
+      },
+      {
+        "frame": 56.5,
+        "minimum_before_m": {
+          "shield": 0.003509751820094567,
+          "sabre": 0.004037129652793833
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.000490248179905433,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 57.0,
+        "minimum_before_m": {
+          "shield": 0.0038596012365557653,
+          "sabre": 0.003990706583944431
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014039876344423483,
+          "sabre": 9.293416055568965e-06
+        }
+      },
+      {
+        "frame": 57.5,
+        "minimum_before_m": {
+          "shield": 0.002827596951193695,
+          "sabre": 0.004098583981682703
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0011724030488063052,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 58.0,
+        "minimum_before_m": {
+          "shield": 0.003888001034403732,
+          "sabre": 0.003991610350764244
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011199896559626818,
+          "sabre": 8.389649235756441e-06
+        }
+      },
+      {
+        "frame": 58.5,
+        "minimum_before_m": {
+          "shield": 0.002826019834725982,
+          "sabre": 0.004309400304510394
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0011739801652740182,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 59.0,
+        "minimum_before_m": {
+          "shield": 0.0038575339919319634,
+          "sabre": 0.003953688829054655
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014246600806803664,
+          "sabre": 4.6311170945344954e-05
+        }
+      },
+      {
+        "frame": 59.5,
+        "minimum_before_m": {
+          "shield": 0.0029355597114626014,
+          "sabre": 0.0039573339752010175
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0010644402885373987,
+          "sabre": 4.2666024798982544e-05
+        }
+      },
+      {
+        "frame": 60.0,
+        "minimum_before_m": {
+          "shield": 0.003921197484477862,
+          "sabre": 0.003984006347202335
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.880251552213821e-05,
+          "sabre": 1.5993652797665486e-05
+        }
+      },
+      {
+        "frame": 60.5,
+        "minimum_before_m": {
+          "shield": 0.0043386358788136264,
+          "sabre": 0.0038679572785874985
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 0.00013204272141250153
+        }
+      },
+      {
+        "frame": 61.0,
+        "minimum_before_m": {
+          "shield": 0.003940284273034778,
+          "sabre": 0.003988561779908459
+        },
+        "rigid_z_fit_m": {
+          "shield": 5.971572696522251e-05,
+          "sabre": 1.1438220091541246e-05
+        }
+      },
+      {
+        "frame": 61.5,
+        "minimum_before_m": {
+          "shield": 0.0035274037710683465,
+          "sabre": 0.003928533005542925
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0004725962289316536,
+          "sabre": 7.146699445707491e-05
+        }
+      },
+      {
+        "frame": 62.0,
+        "minimum_before_m": {
+          "shield": 0.0039325848538364905,
+          "sabre": 0.003997995512334665
+        },
+        "rigid_z_fit_m": {
+          "shield": 6.74151461635096e-05,
+          "sabre": 2.004487665335092e-06
+        }
+      },
+      {
+        "frame": 62.5,
+        "minimum_before_m": {
+          "shield": 0.0035199218479548544,
+          "sabre": 0.003851600429809282
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0004800781520451457,
+          "sabre": 0.000148399570190718
+        }
+      },
+      {
+        "frame": 63.0,
+        "minimum_before_m": {
+          "shield": 0.003927178358342748,
+          "sabre": 0.003998435968157965
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.282164165725233e-05,
+          "sabre": 1.5640318420349908e-06
+        }
+      },
+      {
+        "frame": 63.5,
+        "minimum_before_m": {
+          "shield": 0.0033895271253888137,
+          "sabre": 0.004700572953541413
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0006104728746111864,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 64.0,
+        "minimum_before_m": {
+          "shield": 0.003955864248523608,
+          "sabre": 0.0039477346147942655
+        },
+        "rigid_z_fit_m": {
+          "shield": 4.413575147639223e-05,
+          "sabre": 5.226538520573462e-05
+        }
+      },
+      {
+        "frame": 64.5,
+        "minimum_before_m": {
+          "shield": 0.003925657053089546,
+          "sabre": 0.0038137010761600323
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.434294691045437e-05,
+          "sabre": 0.00018629892383996774
+        }
+      },
+      {
+        "frame": 65.0,
+        "minimum_before_m": {
+          "shield": 0.0039173629644816965,
+          "sabre": 0.0039973919823518556
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.263703551830356e-05,
+          "sabre": 2.6080176481445283e-06
+        }
+      },
+      {
+        "frame": 65.5,
+        "minimum_before_m": {
+          "shield": 0.003202685843215425,
+          "sabre": 0.0038733289577183097
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0007973141567845753,
+          "sabre": 0.00012667104228169038
+        }
+      },
+      {
+        "frame": 66.0,
+        "minimum_before_m": {
+          "shield": 0.003944685872462661,
+          "sabre": 0.003994606250720331
+        },
+        "rigid_z_fit_m": {
+          "shield": 5.531412753733908e-05,
+          "sabre": 5.39374927966893e-06
+        }
+      },
+      {
+        "frame": 66.5,
+        "minimum_before_m": {
+          "shield": 0.0030535987648893648,
+          "sabre": 0.003819668595280365
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0009464012351106353,
+          "sabre": 0.00018033140471963513
+        }
+      },
+      {
+        "frame": 67.0,
+        "minimum_before_m": {
+          "shield": 0.003943682826562531,
+          "sabre": 0.003995292699836839
+        },
+        "rigid_z_fit_m": {
+          "shield": 5.631717343746942e-05,
+          "sabre": 4.707300163161315e-06
+        }
+      },
+      {
+        "frame": 67.5,
+        "minimum_before_m": {
+          "shield": 0.0033227997084958605,
+          "sabre": 0.004310273235615475
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0006772002915041396,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 68.0,
+        "minimum_before_m": {
+          "shield": 0.003924888878227714,
+          "sabre": 0.003985623056755427
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.511112177228593e-05,
+          "sabre": 1.4376943244572699e-05
+        }
+      },
+      {
+        "frame": 68.5,
+        "minimum_before_m": {
+          "shield": 0.003171895931512833,
+          "sabre": 0.0038897215784063077
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.000828104068487167,
+          "sabre": 0.00011027842159369236
+        }
+      },
+      {
+        "frame": 69.0,
+        "minimum_before_m": {
+          "shield": 0.003942969697832144,
+          "sabre": 0.003987052078258807
+        },
+        "rigid_z_fit_m": {
+          "shield": 5.703030216785629e-05,
+          "sabre": 1.2947921741193053e-05
+        }
+      },
+      {
+        "frame": 69.5,
+        "minimum_before_m": {
+          "shield": 0.0032191589702445927,
+          "sabre": 0.003872458527604719
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0007808410297554073,
+          "sabre": 0.000127541472395281
+        }
+      },
+      {
+        "frame": 70.0,
+        "minimum_before_m": {
+          "shield": 0.003930638708519535,
+          "sabre": 0.0039887987839872935
+        },
+        "rigid_z_fit_m": {
+          "shield": 6.936129148046519e-05,
+          "sabre": 1.12012160127066e-05
+        }
+      },
+      {
+        "frame": 70.5,
+        "minimum_before_m": {
+          "shield": 0.0033515845708844277,
+          "sabre": 0.0038954757677423374
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0006484154291155723,
+          "sabre": 0.00010452423225766269
+        }
+      },
+      {
+        "frame": 71.0,
+        "minimum_before_m": {
+          "shield": 0.003923983035350104,
+          "sabre": 0.003990796304471633
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.601696464989635e-05,
+          "sabre": 9.203695528366834e-06
+        }
+      },
+      {
+        "frame": 71.5,
+        "minimum_before_m": {
+          "shield": 0.0033333117033281373,
+          "sabre": 0.0038481129756031685
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0006666882966718628,
+          "sabre": 0.00015188702439683163
+        }
+      },
+      {
+        "frame": 72.0,
+        "minimum_before_m": {
+          "shield": 0.003919735981411571,
+          "sabre": 0.003992438233407239
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.026401858842944e-05,
+          "sabre": 7.561766592761171e-06
+        }
+      },
+      {
+        "frame": 72.5,
+        "minimum_before_m": {
+          "shield": 0.003567278431009596,
+          "sabre": 0.0038920857625342822
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0004327215689904039,
+          "sabre": 0.00010791423746571785
+        }
+      },
+      {
+        "frame": 73.0,
+        "minimum_before_m": {
+          "shield": 0.0038911442498254234,
+          "sabre": 0.00399450939688549
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010885575017457669,
+          "sabre": 5.490603114510079e-06
+        }
+      },
+      {
+        "frame": 73.5,
+        "minimum_before_m": {
+          "shield": 0.00359400836192289,
+          "sabre": 0.0038628032762517348
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0004059916380771099,
+          "sabre": 0.00013719672374826533
+        }
+      },
+      {
+        "frame": 74.0,
+        "minimum_before_m": {
+          "shield": 0.0038853082595524113,
+          "sabre": 0.003996646505223508
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011469174044758876,
+          "sabre": 3.353494776491689e-06
+        }
+      },
+      {
+        "frame": 74.5,
+        "minimum_before_m": {
+          "shield": 0.0039128033946286694,
+          "sabre": 0.003871056096717264
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.719660537133064e-05,
+          "sabre": 0.00012894390328273622
+        }
+      },
+      {
+        "frame": 75.0,
+        "minimum_before_m": {
+          "shield": 0.003888770286357826,
+          "sabre": 0.0039981409885754965
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011122971364217402,
+          "sabre": 1.8590114245035927e-06
+        }
+      },
+      {
+        "frame": 75.5,
+        "minimum_before_m": {
+          "shield": 0.0036770614579744315,
+          "sabre": 0.003918308353750281
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00032293854202556857,
+          "sabre": 8.169164624971872e-05
+        }
+      },
+      {
+        "frame": 76.0,
+        "minimum_before_m": {
+          "shield": 0.0038715934134472274,
+          "sabre": 0.0039805660466040935
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012840658655277268,
+          "sabre": 1.9433953395906617e-05
+        }
+      },
+      {
+        "frame": 76.5,
+        "minimum_before_m": {
+          "shield": 0.003731087059332533,
+          "sabre": 0.0039025812427269588
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00026891294066746715,
+          "sabre": 9.74187572730413e-05
+        }
+      },
+      {
+        "frame": 77.0,
+        "minimum_before_m": {
+          "shield": 0.0038851294306201933,
+          "sabre": 0.003981596776358995
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011487056937980675,
+          "sabre": 1.840322364100519e-05
+        }
+      },
+      {
+        "frame": 77.5,
+        "minimum_before_m": {
+          "shield": 0.0037566465570862545,
+          "sabre": 0.0039040832925794113
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00024335344291374558,
+          "sabre": 9.591670742058883e-05
+        }
+      },
+      {
+        "frame": 78.0,
+        "minimum_before_m": {
+          "shield": 0.003882192504106735,
+          "sabre": 0.003992037463449845
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011780749589326497,
+          "sabre": 7.962536550155247e-06
+        }
+      },
+      {
+        "frame": 78.5,
+        "minimum_before_m": {
+          "shield": 0.003837480183842959,
+          "sabre": 0.003945496159326406
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00016251981615704111,
+          "sabre": 5.450384067359412e-05
+        }
+      },
+      {
+        "frame": 79.0,
+        "minimum_before_m": {
+          "shield": 0.0038908417522306726,
+          "sabre": 0.004005186313613032
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010915824776932745,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 79.5,
+        "minimum_before_m": {
+          "shield": 0.00383380896680989,
+          "sabre": 0.004564395314027504
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00016619103319010994,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 80.0,
+        "minimum_before_m": {
+          "shield": 0.0038739169435933196,
+          "sabre": 0.0039023282109922394
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012608305640668047,
+          "sabre": 9.767178900776073e-05
+        }
+      },
+      {
+        "frame": 80.5,
+        "minimum_before_m": {
+          "shield": 0.0038028936545554393,
+          "sabre": 0.003921675812630584
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00019710634544456082,
+          "sabre": 7.832418736941626e-05
+        }
+      },
+      {
+        "frame": 81.0,
+        "minimum_before_m": {
+          "shield": 0.003885313911190902,
+          "sabre": 0.003997679856603164
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011468608880909822,
+          "sabre": 2.3201433968361718e-06
+        }
+      },
+      {
+        "frame": 81.5,
+        "minimum_before_m": {
+          "shield": 0.004006207988723642,
+          "sabre": 0.0039471165743796
+        },
+        "rigid_z_fit_m": {
+          "shield": 0,
+          "sabre": 5.288342562040013e-05
+        }
+      },
+      {
+        "frame": 82.0,
+        "minimum_before_m": {
+          "shield": 0.0038820608257388034,
+          "sabre": 0.003995686456630888
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011793917426119668,
+          "sabre": 4.313543369112438e-06
+        }
+      },
+      {
+        "frame": 82.5,
+        "minimum_before_m": {
+          "shield": 0.003771401095685273,
+          "sabre": 0.003941188939511696
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00022859890431472726,
+          "sabre": 5.881106048830423e-05
+        }
+      },
+      {
+        "frame": 83.0,
+        "minimum_before_m": {
+          "shield": 0.003869602004513431,
+          "sabre": 0.003994051865036624
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013039799548656902,
+          "sabre": 5.948134963375956e-06
+        }
+      },
+      {
+        "frame": 83.5,
+        "minimum_before_m": {
+          "shield": 0.003769330514736574,
+          "sabre": 0.003939975008203929
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00023066948526342598,
+          "sabre": 6.002499179607115e-05
+        }
+      },
+      {
+        "frame": 84.0,
+        "minimum_before_m": {
+          "shield": 0.003873019899918978,
+          "sabre": 0.003992876254740409
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001269801000810221,
+          "sabre": 7.123745259591391e-06
+        }
+      },
+      {
+        "frame": 84.5,
+        "minimum_before_m": {
+          "shield": 0.0038095788197570896,
+          "sabre": 0.003964864924721208
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00019042118024291052,
+          "sabre": 3.5135075278792255e-05
+        }
+      },
+      {
+        "frame": 85.0,
+        "minimum_before_m": {
+          "shield": 0.0038753899856735635,
+          "sabre": 0.0039943659874603354
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012461001432643656,
+          "sabre": 5.63401253966464e-06
+        }
+      },
+      {
+        "frame": 85.5,
+        "minimum_before_m": {
+          "shield": 0.0037911303867711466,
+          "sabre": 0.003946756858601956
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00020886961322885353,
+          "sabre": 5.324314139804401e-05
+        }
+      },
+      {
+        "frame": 86.0,
+        "minimum_before_m": {
+          "shield": 0.0038706631147163856,
+          "sabre": 0.003992513826192479
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001293368852836145,
+          "sabre": 7.486173807521451e-06
+        }
+      },
+      {
+        "frame": 86.5,
+        "minimum_before_m": {
+          "shield": 0.003769230073135038,
+          "sabre": 0.003949434653410848
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00023076992686496198,
+          "sabre": 5.0565346589152155e-05
+        }
+      },
+      {
+        "frame": 87.0,
+        "minimum_before_m": {
+          "shield": 0.0038825806593752316,
+          "sabre": 0.003990800070339598
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011741934062476853,
+          "sabre": 9.199929660402145e-06
+        }
+      },
+      {
+        "frame": 87.5,
+        "minimum_before_m": {
+          "shield": 0.0038591428232730846,
+          "sabre": 0.003954384349674808
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014085717672691553,
+          "sabre": 4.561565032519185e-05
+        }
+      },
+      {
+        "frame": 88.0,
+        "minimum_before_m": {
+          "shield": 0.0038826486266342886,
+          "sabre": 0.003987325165115144
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011735137336571153,
+          "sabre": 1.2674834884856406e-05
+        }
+      },
+      {
+        "frame": 88.5,
+        "minimum_before_m": {
+          "shield": 0.0037114865126684216,
+          "sabre": 0.003831333938045481
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00028851348733157853,
+          "sabre": 0.00016866606195451925
+        }
+      },
+      {
+        "frame": 89.0,
+        "minimum_before_m": {
+          "shield": 0.00388638697139794,
+          "sabre": 0.00398809833355579
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011361302860206021,
+          "sabre": 1.1901666444210507e-05
+        }
+      },
+      {
+        "frame": 89.5,
+        "minimum_before_m": {
+          "shield": 0.0037012935755738885,
+          "sabre": 0.0038515528539339178
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0002987064244261116,
+          "sabre": 0.0001484471460660823
+        }
+      },
+      {
+        "frame": 90.0,
+        "minimum_before_m": {
+          "shield": 0.003893429996485606,
+          "sabre": 0.003986904442843206
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010657000351439391,
+          "sabre": 1.3095557156794085e-05
+        }
+      },
+      {
+        "frame": 90.5,
+        "minimum_before_m": {
+          "shield": 0.0037631895116189695,
+          "sabre": 0.0038703092851773424
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00023681048838103055,
+          "sabre": 0.00012969071482265768
+        }
+      },
+      {
+        "frame": 91.0,
+        "minimum_before_m": {
+          "shield": 0.0038982149876364003,
+          "sabre": 0.003985627538658658
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001017850123635998,
+          "sabre": 1.4372461341342208e-05
+        }
+      },
+      {
+        "frame": 91.5,
+        "minimum_before_m": {
+          "shield": 0.0036962157665201417,
+          "sabre": 0.0038876495581191134
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00030378423347985836,
+          "sabre": 0.00011235044188088669
+        }
+      },
+      {
+        "frame": 92.0,
+        "minimum_before_m": {
+          "shield": 0.003891087280164615,
+          "sabre": 0.00397451297739887
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010891271983538495,
+          "sabre": 2.548702260113042e-05
+        }
+      },
+      {
+        "frame": 92.5,
+        "minimum_before_m": {
+          "shield": 0.003778872033095307,
+          "sabre": 0.0039032094031873216
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00022112796690469325,
+          "sabre": 9.679059681267851e-05
+        }
+      },
+      {
+        "frame": 93.0,
+        "minimum_before_m": {
+          "shield": 0.003890076690254901,
+          "sabre": 0.003974999941484092
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010992330974509898,
+          "sabre": 2.5000058515908113e-05
+        }
+      },
+      {
+        "frame": 93.5,
+        "minimum_before_m": {
+          "shield": 0.0037511140237737745,
+          "sabre": 0.003917104831927781
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00024888597622622563,
+          "sabre": 8.289516807221883e-05
+        }
+      },
+      {
+        "frame": 94.0,
+        "minimum_before_m": {
+          "shield": 0.0038956468183105886,
+          "sabre": 0.003975172186888407
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010435318168941152,
+          "sabre": 2.4827813111593516e-05
+        }
+      },
+      {
+        "frame": 94.5,
+        "minimum_before_m": {
+          "shield": 0.003763858126304656,
+          "sabre": 0.003929228185300143
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00023614187369534398,
+          "sabre": 7.077181469985691e-05
+        }
+      },
+      {
+        "frame": 95.0,
+        "minimum_before_m": {
+          "shield": 0.003918294503108544,
+          "sabre": 0.003975314426316143
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.170549689145643e-05,
+          "sabre": 2.4685573683857348e-05
+        }
+      },
+      {
+        "frame": 95.5,
+        "minimum_before_m": {
+          "shield": 0.0037381023321562262,
+          "sabre": 0.003939770657360148
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00026189766784377386,
+          "sabre": 6.022934263985244e-05
+        }
+      },
+      {
+        "frame": 96.0,
+        "minimum_before_m": {
+          "shield": 0.0039050466044494303,
+          "sabre": 0.003975348583089261
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.495339555056978e-05,
+          "sabre": 2.4651416910739105e-05
+        }
+      },
+      {
+        "frame": 96.5,
+        "minimum_before_m": {
+          "shield": 0.0037190191663140637,
+          "sabre": 0.003948775968555557
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0002809808336859364,
+          "sabre": 5.122403144444329e-05
+        }
+      },
+      {
+        "frame": 97.0,
+        "minimum_before_m": {
+          "shield": 0.003926146539072889,
+          "sabre": 0.003975452147099365
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.385346092711118e-05,
+          "sabre": 2.4547852900635297e-05
+        }
+      },
+      {
+        "frame": 97.5,
+        "minimum_before_m": {
+          "shield": 0.003717078135448401,
+          "sabre": 0.0039567217515651815
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00028292186455159893,
+          "sabre": 4.327824843481862e-05
+        }
+      },
+      {
+        "frame": 98.0,
+        "minimum_before_m": {
+          "shield": 0.003928279433907472,
+          "sabre": 0.003975739723893673
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.172056609252783e-05,
+          "sabre": 2.4260276106326945e-05
+        }
+      },
+      {
+        "frame": 98.5,
+        "minimum_before_m": {
+          "shield": 0.0037041762176598103,
+          "sabre": 0.003963581013163298
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00029582378234018977,
+          "sabre": 3.64189868367025e-05
+        }
+      },
+      {
+        "frame": 99.0,
+        "minimum_before_m": {
+          "shield": 0.0039010618710091788,
+          "sabre": 0.003975986011560989
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.89381289908213e-05,
+          "sabre": 2.4013988439011008e-05
+        }
+      },
+      {
+        "frame": 99.5,
+        "minimum_before_m": {
+          "shield": 0.003770171961112942,
+          "sabre": 0.003969312248856299
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00022982803888705813,
+          "sabre": 3.0687751143700787e-05
+        }
+      },
+      {
+        "frame": 100.0,
+        "minimum_before_m": {
+          "shield": 0.003930960880454706,
+          "sabre": 0.003976104425337371
+        },
+        "rigid_z_fit_m": {
+          "shield": 6.903911954529371e-05,
+          "sabre": 2.3895574662629454e-05
+        }
+      },
+      {
+        "frame": 100.5,
+        "minimum_before_m": {
+          "shield": 0.003643029909265766,
+          "sabre": 0.00397246007076292
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0003569700907342342,
+          "sabre": 2.753992923707968e-05
+        }
+      },
+      {
+        "frame": 101.0,
+        "minimum_before_m": {
+          "shield": 0.003910416474386821,
+          "sabre": 0.0039762563874220225
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.95835256131787e-05,
+          "sabre": 2.3743612577977607e-05
+        }
+      },
+      {
+        "frame": 101.5,
+        "minimum_before_m": {
+          "shield": 0.0036611048777718813,
+          "sabre": 0.003973335576021739
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00033889512222811877,
+          "sabre": 2.666442397826138e-05
+        }
+      },
+      {
+        "frame": 102.0,
+        "minimum_before_m": {
+          "shield": 0.00392731421574094,
+          "sabre": 0.003976742187995985
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.268578425905989e-05,
+          "sabre": 2.325781200401486e-05
+        }
+      },
+      {
+        "frame": 102.5,
+        "minimum_before_m": {
+          "shield": 0.003640749110964389,
+          "sabre": 0.003974069287208767
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00035925088903561095,
+          "sabre": 2.5930712791232685e-05
+        }
+      },
+      {
+        "frame": 103.0,
+        "minimum_before_m": {
+          "shield": 0.00392892683131571,
+          "sabre": 0.003976855058546044
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.107316868429012e-05,
+          "sabre": 2.314494145395571e-05
+        }
+      },
+      {
+        "frame": 103.5,
+        "minimum_before_m": {
+          "shield": 0.003641856731509241,
+          "sabre": 0.003974592794905613
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00035814326849075914,
+          "sabre": 2.5407205094387514e-05
+        }
+      },
+      {
+        "frame": 104.0,
+        "minimum_before_m": {
+          "shield": 0.003932904434242046,
+          "sabre": 0.0039770745953860015
+        },
+        "rigid_z_fit_m": {
+          "shield": 6.709556575795403e-05,
+          "sabre": 2.2925404613998585e-05
+        }
+      },
+      {
+        "frame": 104.5,
+        "minimum_before_m": {
+          "shield": 0.0037160851351434737,
+          "sabre": 0.003986101388338881
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00028391486485652637,
+          "sabre": 1.3898611661119359e-05
+        }
+      },
+      {
+        "frame": 105.0,
+        "minimum_before_m": {
+          "shield": 0.003922659172488782,
+          "sabre": 0.003980694958653441
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.734082751121793e-05,
+          "sabre": 1.9305041346558832e-05
+        }
+      },
+      {
+        "frame": 105.5,
+        "minimum_before_m": {
+          "shield": 0.0036758346336055597,
+          "sabre": 0.003979213587793115
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00032416536639444035,
+          "sabre": 2.0786412206885013e-05
+        }
+      },
+      {
+        "frame": 106.0,
+        "minimum_before_m": {
+          "shield": 0.003916840676437022,
+          "sabre": 0.003981139353293486
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.315932356297781e-05,
+          "sabre": 1.8860646706513745e-05
+        }
+      },
+      {
+        "frame": 106.5,
+        "minimum_before_m": {
+          "shield": 0.003668764719889972,
+          "sabre": 0.003979817876530178
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0003312352801100281,
+          "sabre": 2.0182123469821706e-05
+        }
+      },
+      {
+        "frame": 107.0,
+        "minimum_before_m": {
+          "shield": 0.003927710328151562,
+          "sabre": 0.0039814010973688585
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.228967184843768e-05,
+          "sabre": 1.8598902631141584e-05
+        }
+      },
+      {
+        "frame": 107.5,
+        "minimum_before_m": {
+          "shield": 0.003674213511058899,
+          "sabre": 0.003980307553633322
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00032578648894110093,
+          "sabre": 1.9692446366677968e-05
+        }
+      },
+      {
+        "frame": 108.0,
+        "minimum_before_m": {
+          "shield": 0.0039033550412888723,
+          "sabre": 0.0039817792661538814
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.664495871112774e-05,
+          "sabre": 1.8220733846118636e-05
+        }
+      },
+      {
+        "frame": 108.5,
+        "minimum_before_m": {
+          "shield": 0.0036392920631285325,
+          "sabre": 0.0039807572476106
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0003607079368714676,
+          "sabre": 1.924275238939996e-05
+        }
+      },
+      {
+        "frame": 109.0,
+        "minimum_before_m": {
+          "shield": 0.003919438569225789,
+          "sabre": 0.003981979578178849
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.056143077421127e-05,
+          "sabre": 1.802042182115146e-05
+        }
+      },
+      {
+        "frame": 109.5,
+        "minimum_before_m": {
+          "shield": 0.003663767925901812,
+          "sabre": 0.003981057295452728
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0003362320740981882,
+          "sabre": 1.8942704547272177e-05
+        }
+      },
+      {
+        "frame": 110.0,
+        "minimum_before_m": {
+          "shield": 0.0038884841599195336,
+          "sabre": 0.003982094252954635
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011151584008046653,
+          "sabre": 1.7905747045365156e-05
+        }
+      },
+      {
+        "frame": 110.5,
+        "minimum_before_m": {
+          "shield": 0.003657336770106115,
+          "sabre": 0.003981342612193156
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0003426632298938852,
+          "sabre": 1.8657387806843978e-05
+        }
+      },
+      {
+        "frame": 111.0,
+        "minimum_before_m": {
+          "shield": 0.003912457752769355,
+          "sabre": 0.003982395573089326
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.754224723064516e-05,
+          "sabre": 1.7604426910674403e-05
+        }
+      },
+      {
+        "frame": 111.5,
+        "minimum_before_m": {
+          "shield": 0.0037376993489677823,
+          "sabre": 0.003981536928217511
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00026230065103221775,
+          "sabre": 1.8463071782489487e-05
+        }
+      },
+      {
+        "frame": 112.0,
+        "minimum_before_m": {
+          "shield": 0.0038982825362457174,
+          "sabre": 0.0039823407846942965
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010171746375428267,
+          "sabre": 1.765921530570355e-05
+        }
+      },
+      {
+        "frame": 112.5,
+        "minimum_before_m": {
+          "shield": 0.003751485002613311,
+          "sabre": 0.003981737324318849
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0002485149973866889,
+          "sabre": 1.8262675681151447e-05
+        }
+      },
+      {
+        "frame": 113.0,
+        "minimum_before_m": {
+          "shield": 0.003885270777048158,
+          "sabre": 0.003982650993821224
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011472922295184193,
+          "sabre": 1.7349006178776077e-05
+        }
+      },
+      {
+        "frame": 113.5,
+        "minimum_before_m": {
+          "shield": 0.0037703373603337614,
+          "sabre": 0.003982077758310845
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00022966263966623865,
+          "sabre": 1.7922241689154877e-05
+        }
+      },
+      {
+        "frame": 114.0,
+        "minimum_before_m": {
+          "shield": 0.0038782787366352794,
+          "sabre": 0.003982934793102716
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012172126336472064,
+          "sabre": 1.7065206897284163e-05
+        }
+      },
+      {
+        "frame": 114.5,
+        "minimum_before_m": {
+          "shield": 0.0038010043115958847,
+          "sabre": 0.003982356897850842
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00019899568840411538,
+          "sabre": 1.76431021491584e-05
+        }
+      },
+      {
+        "frame": 115.0,
+        "minimum_before_m": {
+          "shield": 0.0038927578463602702,
+          "sabre": 0.003983195826382305
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010724215363972986,
+          "sabre": 1.6804173617695345e-05
+        }
+      },
+      {
+        "frame": 115.5,
+        "minimum_before_m": {
+          "shield": 0.0038293247631530497,
+          "sabre": 0.00398254549074141
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00017067523684695038,
+          "sabre": 1.745450925859024e-05
+        }
+      },
+      {
+        "frame": 116.0,
+        "minimum_before_m": {
+          "shield": 0.003875146873275531,
+          "sabre": 0.00398331615831167
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012485312672446888,
+          "sabre": 1.668384168833012e-05
+        }
+      },
+      {
+        "frame": 116.5,
+        "minimum_before_m": {
+          "shield": 0.003831290236295151,
+          "sabre": 0.0039828781347676645
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00016870976370484889,
+          "sabre": 1.712186523233558e-05
+        }
+      },
+      {
+        "frame": 117.0,
+        "minimum_before_m": {
+          "shield": 0.003876803298803577,
+          "sabre": 0.003983836946176003
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012319670119642287,
+          "sabre": 1.6163053823996937e-05
+        }
+      },
+      {
+        "frame": 117.5,
+        "minimum_before_m": {
+          "shield": 0.0038960248884301885,
+          "sabre": 0.003983172550045766
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010397511156981162,
+          "sabre": 1.6827449954234103e-05
+        }
+      },
+      {
+        "frame": 118.0,
+        "minimum_before_m": {
+          "shield": 0.003881513760772698,
+          "sabre": 0.003983982581355086
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011848623922730214,
+          "sabre": 1.601741864491399e-05
+        }
+      },
+      {
+        "frame": 118.5,
+        "minimum_before_m": {
+          "shield": 0.0038955397922258578,
+          "sabre": 0.00398328951397578
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001044602077741423,
+          "sabre": 1.671048602422051e-05
+        }
+      },
+      {
+        "frame": 119.0,
+        "minimum_before_m": {
+          "shield": 0.003885448014484691,
+          "sabre": 0.003984172088415228
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011455198551530918,
+          "sabre": 1.5827911584772453e-05
+        }
+      },
+      {
+        "frame": 119.5,
+        "minimum_before_m": {
+          "shield": 0.0038966964801386006,
+          "sabre": 0.003983423980228357
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010330351986139949,
+          "sabre": 1.657601977164344e-05
+        }
+      },
+      {
+        "frame": 120.0,
+        "minimum_before_m": {
+          "shield": 0.0038820456961300154,
+          "sabre": 0.003984381075927329
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001179543038699847,
+          "sabre": 1.5618924072671042e-05
+        }
+      },
+      {
+        "frame": 120.5,
+        "minimum_before_m": {
+          "shield": 0.0038716455161323104,
+          "sabre": 0.003983546824462669
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012835448386768963,
+          "sabre": 1.6453175537330805e-05
+        }
+      },
+      {
+        "frame": 121.0,
+        "minimum_before_m": {
+          "shield": 0.0038827950918055992,
+          "sabre": 0.003984530621269064
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011720490819440085,
+          "sabre": 1.5469378730936095e-05
+        }
+      },
+      {
+        "frame": 121.5,
+        "minimum_before_m": {
+          "shield": 0.003915882616736713,
+          "sabre": 0.00398367779807518
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.41173832632873e-05,
+          "sabre": 1.6322201924819785e-05
+        }
+      },
+      {
+        "frame": 122.0,
+        "minimum_before_m": {
+          "shield": 0.0038829041062018177,
+          "sabre": 0.003984843635386551
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011709589379818239,
+          "sabre": 1.5156364613449352e-05
+        }
+      },
+      {
+        "frame": 122.5,
+        "minimum_before_m": {
+          "shield": 0.0038582106019500323,
+          "sabre": 0.003983830819641737
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001417893980499678,
+          "sabre": 1.6169180358262952e-05
+        }
+      },
+      {
+        "frame": 123.0,
+        "minimum_before_m": {
+          "shield": 0.0038829961877305114,
+          "sabre": 0.003985099967958747
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011700381226948872,
+          "sabre": 1.4900032041253314e-05
+        }
+      },
+      {
+        "frame": 123.5,
+        "minimum_before_m": {
+          "shield": 0.0038481441580107273,
+          "sabre": 0.003983987443727632
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001518558419892728,
+          "sabre": 1.6012556272367723e-05
+        }
+      },
+      {
+        "frame": 124.0,
+        "minimum_before_m": {
+          "shield": 0.0038751895519981705,
+          "sabre": 0.003985499596125583
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012481044800182958,
+          "sabre": 1.4500403874417173e-05
+        }
+      },
+      {
+        "frame": 124.5,
+        "minimum_before_m": {
+          "shield": 0.0038222948642175347,
+          "sabre": 0.003985661329966195
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00017770513578246536,
+          "sabre": 1.4338670033805373e-05
+        }
+      },
+      {
+        "frame": 125.0,
+        "minimum_before_m": {
+          "shield": 0.0038826253824770646,
+          "sabre": 0.003979652965902414
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011737461752293551,
+          "sabre": 2.0347034097586286e-05
+        }
+      },
+      {
+        "frame": 125.5,
+        "minimum_before_m": {
+          "shield": 0.003786358255591482,
+          "sabre": 0.003978038121424041
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.000213641744408518,
+          "sabre": 2.196187857595941e-05
+        }
+      },
+      {
+        "frame": 126.0,
+        "minimum_before_m": {
+          "shield": 0.0038885196500840907,
+          "sabre": 0.003979639934056908
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011148034991590935,
+          "sabre": 2.0360065943091782e-05
+        }
+      },
+      {
+        "frame": 126.5,
+        "minimum_before_m": {
+          "shield": 0.0037857986847155134,
+          "sabre": 0.003977726909725657
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0002142013152844867,
+          "sabre": 2.2273090274343293e-05
+        }
+      },
+      {
+        "frame": 127.0,
+        "minimum_before_m": {
+          "shield": 0.003897334065347202,
+          "sabre": 0.003979288775734446
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010266593465279791,
+          "sabre": 2.071122426555369e-05
+        }
+      },
+      {
+        "frame": 127.5,
+        "minimum_before_m": {
+          "shield": 0.003731781848140811,
+          "sabre": 0.003977325301586246
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00026821815185918904,
+          "sabre": 2.267469841375422e-05
+        }
+      },
+      {
+        "frame": 128.0,
+        "minimum_before_m": {
+          "shield": 0.003887043647755134,
+          "sabre": 0.003979192064303597
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011295635224486608,
+          "sabre": 2.0807935696403462e-05
+        }
+      },
+      {
+        "frame": 128.5,
+        "minimum_before_m": {
+          "shield": 0.0037879444224843684,
+          "sabre": 0.003976967392950448
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00021205557751563173,
+          "sabre": 2.3032607049552206e-05
+        }
+      },
+      {
+        "frame": 129.0,
+        "minimum_before_m": {
+          "shield": 0.003886796208876414,
+          "sabre": 0.003979009049453641
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.000113203791123586,
+          "sabre": 2.0990950546358883e-05
+        }
+      },
+      {
+        "frame": 129.5,
+        "minimum_before_m": {
+          "shield": 0.0036414388137314263,
+          "sabre": 0.003976424729719624
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0003585611862685738,
+          "sabre": 2.3575270280375843e-05
+        }
+      },
+      {
+        "frame": 130.0,
+        "minimum_before_m": {
+          "shield": 0.0038853750433912593,
+          "sabre": 0.003978723942397372
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011462495660874081,
+          "sabre": 2.1276057602628157e-05
+        }
+      },
+      {
+        "frame": 130.5,
+        "minimum_before_m": {
+          "shield": 0.0036667426582986384,
+          "sabre": 0.0039758773904188804
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00033325734170136165,
+          "sabre": 2.4122609581119642e-05
+        }
+      },
+      {
+        "frame": 131.0,
+        "minimum_before_m": {
+          "shield": 0.003899587243130012,
+          "sabre": 0.003978583987309728
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010041275686998793,
+          "sabre": 2.141601269027224e-05
+        }
+      },
+      {
+        "frame": 131.5,
+        "minimum_before_m": {
+          "shield": 0.0036537982027398247,
+          "sabre": 0.003975396015665142
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0003462017972601754,
+          "sabre": 2.4603984334858192e-05
+        }
+      },
+      {
+        "frame": 132.0,
+        "minimum_before_m": {
+          "shield": 0.0039087301384194,
+          "sabre": 0.00397856793778148
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.126986158059999e-05,
+          "sabre": 2.1432062218520315e-05
+        }
+      },
+      {
+        "frame": 132.5,
+        "minimum_before_m": {
+          "shield": 0.0037131238539211825,
+          "sabre": 0.003974822212976584
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0002868761460788176,
+          "sabre": 2.5177787023416415e-05
+        }
+      },
+      {
+        "frame": 133.0,
+        "minimum_before_m": {
+          "shield": 0.003896785996539101,
+          "sabre": 0.0039784570110022455
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010321400346089901,
+          "sabre": 2.1542988997754614e-05
+        }
+      },
+      {
+        "frame": 133.5,
+        "minimum_before_m": {
+          "shield": 0.003731114959682133,
+          "sabre": 0.0039739969891537524
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00026888504031786706,
+          "sabre": 2.600301084624765e-05
+        }
+      },
+      {
+        "frame": 134.0,
+        "minimum_before_m": {
+          "shield": 0.0039052894947366884,
+          "sabre": 0.003978180377076909
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.471050526331168e-05,
+          "sabre": 2.1819622923090892e-05
+        }
+      },
+      {
+        "frame": 134.5,
+        "minimum_before_m": {
+          "shield": 0.003780073435580289,
+          "sabre": 0.003973154460729961
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00021992656441971112,
+          "sabre": 2.684553927003938e-05
+        }
+      },
+      {
+        "frame": 135.0,
+        "minimum_before_m": {
+          "shield": 0.003921592191772474,
+          "sabre": 0.003978213655906823
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.840780822752566e-05,
+          "sabre": 2.1786344093176896e-05
+        }
+      },
+      {
+        "frame": 135.5,
+        "minimum_before_m": {
+          "shield": 0.0038210616385125906,
+          "sabre": 0.003972176973609451
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00017893836148740946,
+          "sabre": 2.7823026390549205e-05
+        }
+      },
+      {
+        "frame": 136.0,
+        "minimum_before_m": {
+          "shield": 0.00390698066015796,
+          "sabre": 0.003977963414062258
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.301933984203967e-05,
+          "sabre": 2.2036585937742353e-05
+        }
+      },
+      {
+        "frame": 136.5,
+        "minimum_before_m": {
+          "shield": 0.003850763208841132,
+          "sabre": 0.00397097099641204
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001492367911588681,
+          "sabre": 2.902900358795965e-05
+        }
+      },
+      {
+        "frame": 137.0,
+        "minimum_before_m": {
+          "shield": 0.003910741880176094,
+          "sabre": 0.003977929356090051
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.925811982390605e-05,
+          "sabre": 2.20706439099487e-05
+        }
+      },
+      {
+        "frame": 137.5,
+        "minimum_before_m": {
+          "shield": 0.0038836092346121037,
+          "sabre": 0.003969547400508769
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011639076538789636,
+          "sabre": 3.045259949123122e-05
+        }
+      },
+      {
+        "frame": 138.0,
+        "minimum_before_m": {
+          "shield": 0.003911722845485438,
+          "sabre": 0.003977614201081045
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.827715451456206e-05,
+          "sabre": 2.2385798918955063e-05
+        }
+      },
+      {
+        "frame": 138.5,
+        "minimum_before_m": {
+          "shield": 0.003903680423772149,
+          "sabre": 0.003967851286569651
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.631957622785112e-05,
+          "sabre": 3.2148713430348724e-05
+        }
+      },
+      {
+        "frame": 139.0,
+        "minimum_before_m": {
+          "shield": 0.0039123259183528325,
+          "sabre": 0.0039774908599105735
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.767408164716758e-05,
+          "sabre": 2.2509140089426588e-05
+        }
+      },
+      {
+        "frame": 139.5,
+        "minimum_before_m": {
+          "shield": 0.003912238376011137,
+          "sabre": 0.003966035729653018
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.776162398886275e-05,
+          "sabre": 3.396427034698182e-05
+        }
+      },
+      {
+        "frame": 140.0,
+        "minimum_before_m": {
+          "shield": 0.003912494086375978,
+          "sabre": 0.003977398950229451
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.75059136240218e-05,
+          "sabre": 2.260104977054936e-05
+        }
+      },
+      {
+        "frame": 140.5,
+        "minimum_before_m": {
+          "shield": 0.003909926722940854,
+          "sabre": 0.003971934460789729
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.0073277059146e-05,
+          "sabre": 2.8065539210270912e-05
+        }
+      },
+      {
+        "frame": 141.0,
+        "minimum_before_m": {
+          "shield": 0.003912018086282998,
+          "sabre": 0.003979861510023663
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.798191371700223e-05,
+          "sabre": 2.0138489976336688e-05
+        }
+      },
+      {
+        "frame": 141.5,
+        "minimum_before_m": {
+          "shield": 0.0038982735035321125,
+          "sabre": 0.003964471003358401
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010172649646788753,
+          "sabre": 3.552899664159906e-05
+        }
+      },
+      {
+        "frame": 142.0,
+        "minimum_before_m": {
+          "shield": 0.0039112932815759255,
+          "sabre": 0.00398036358857691
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.87067184240746e-05,
+          "sabre": 1.963641142309e-05
+        }
+      },
+      {
+        "frame": 142.5,
+        "minimum_before_m": {
+          "shield": 0.0038763205615682944,
+          "sabre": 0.003962216227468222
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012367943843170567,
+          "sabre": 3.77837725317777e-05
+        }
+      },
+      {
+        "frame": 143.0,
+        "minimum_before_m": {
+          "shield": 0.003909619043687751,
+          "sabre": 0.00398012644008168
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.038095631224916e-05,
+          "sabre": 1.9873559918320155e-05
+        }
+      },
+      {
+        "frame": 143.5,
+        "minimum_before_m": {
+          "shield": 0.003851369121352019,
+          "sabre": 0.003959340643921359
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014863087864798105,
+          "sabre": 4.065935607864071e-05
+        }
+      },
+      {
+        "frame": 144.0,
+        "minimum_before_m": {
+          "shield": 0.003917559754399058,
+          "sabre": 0.003979992305416263
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.244024560094196e-05,
+          "sabre": 2.0007694583736718e-05
+        }
+      },
+      {
+        "frame": 144.5,
+        "minimum_before_m": {
+          "shield": 0.0038226863173725506,
+          "sabre": 0.003956228892471783
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00017731368262744948,
+          "sabre": 4.3771107528216974e-05
+        }
+      },
+      {
+        "frame": 145.0,
+        "minimum_before_m": {
+          "shield": 0.003927362438512619,
+          "sabre": 0.003979837844585145
+        },
+        "rigid_z_fit_m": {
+          "shield": 7.263756148738129e-05,
+          "sabre": 2.016215541485525e-05
+        }
+      },
+      {
+        "frame": 145.5,
+        "minimum_before_m": {
+          "shield": 0.0037918401041885375,
+          "sabre": 0.00395287882659634
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00020815989581146263,
+          "sabre": 4.712117340366015e-05
+        }
+      },
+      {
+        "frame": 146.0,
+        "minimum_before_m": {
+          "shield": 0.003909592336866982,
+          "sabre": 0.003979766379889435
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.040766313301793e-05,
+          "sabre": 2.0233620110565037e-05
+        }
+      },
+      {
+        "frame": 146.5,
+        "minimum_before_m": {
+          "shield": 0.003750813782047155,
+          "sabre": 0.003949488440424108
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0002491862179528452,
+          "sabre": 5.051155957589218e-05
+        }
+      },
+      {
+        "frame": 147.0,
+        "minimum_before_m": {
+          "shield": 0.0038982956926625484,
+          "sabre": 0.003979875424501553
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001017043073374517,
+          "sabre": 2.0124575498447345e-05
+        }
+      },
+      {
+        "frame": 147.5,
+        "minimum_before_m": {
+          "shield": 0.0037396149409077983,
+          "sabre": 0.003946141966077253
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00026038505909220175,
+          "sabre": 5.3858033922746934e-05
+        }
+      },
+      {
+        "frame": 148.0,
+        "minimum_before_m": {
+          "shield": 0.0039043213128888143,
+          "sabre": 0.003979947292388389
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.567868711118574e-05,
+          "sabre": 2.0052707611611237e-05
+        }
+      },
+      {
+        "frame": 148.5,
+        "minimum_before_m": {
+          "shield": 0.003686215521590444,
+          "sabre": 0.00393699125860307
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.000313784478409556,
+          "sabre": 6.300874139692977e-05
+        }
+      },
+      {
+        "frame": 149.0,
+        "minimum_before_m": {
+          "shield": 0.0039021104849625565,
+          "sabre": 0.0039860571098042225
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.788951503744356e-05,
+          "sabre": 1.394289019577763e-05
+        }
+      },
+      {
+        "frame": 149.5,
+        "minimum_before_m": {
+          "shield": 0.003685751191073755,
+          "sabre": 0.00392110090021687
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00031424880892624504,
+          "sabre": 7.889909978313e-05
+        }
+      },
+      {
+        "frame": 150.0,
+        "minimum_before_m": {
+          "shield": 0.00388232650019385,
+          "sabre": 0.003987084119632736
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011767349980615002,
+          "sabre": 1.291588036726396e-05
+        }
+      },
+      {
+        "frame": 150.5,
+        "minimum_before_m": {
+          "shield": 0.0037059494491426814,
+          "sabre": 0.0039016578778333227
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00029405055085731865,
+          "sabre": 9.834212216667734e-05
+        }
+      },
+      {
+        "frame": 151.0,
+        "minimum_before_m": {
+          "shield": 0.0038911439661842434,
+          "sabre": 0.003988261222273269
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010885603381575668,
+          "sabre": 1.1738777726730959e-05
+        }
+      },
+      {
+        "frame": 151.5,
+        "minimum_before_m": {
+          "shield": 0.0037492092125075427,
+          "sabre": 0.003912786719496561
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0002507907874924574,
+          "sabre": 8.72132805034391e-05
+        }
+      },
+      {
+        "frame": 152.0,
+        "minimum_before_m": {
+          "shield": 0.0038852930829457455,
+          "sabre": 0.003989781409484965
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011470691705425459,
+          "sabre": 1.0218590515035514e-05
+        }
+      },
+      {
+        "frame": 152.5,
+        "minimum_before_m": {
+          "shield": 0.0038119737929161596,
+          "sabre": 0.003969298142405368
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00018802620708384052,
+          "sabre": 3.070185759463176e-05
+        }
+      },
+      {
+        "frame": 153.0,
+        "minimum_before_m": {
+          "shield": 0.003886975772685375,
+          "sabre": 0.004018148086354922
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011302422731462522,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 153.5,
+        "minimum_before_m": {
+          "shield": 0.0037898654160491013,
+          "sabre": 0.00431834049269351
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00021013458395089876,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 154.0,
+        "minimum_before_m": {
+          "shield": 0.003898978734845862,
+          "sabre": 0.003978738749991986
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010102126515413798,
+          "sabre": 2.126125000801414e-05
+        }
+      },
+      {
+        "frame": 154.5,
+        "minimum_before_m": {
+          "shield": 0.0038430939171760076,
+          "sabre": 0.004247730508552023
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00015690608282399252,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 155.0,
+        "minimum_before_m": {
+          "shield": 0.003891218212547523,
+          "sabre": 0.0039052222296359525
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010878178745247699,
+          "sabre": 9.477777036404761e-05
+        }
+      },
+      {
+        "frame": 155.5,
+        "minimum_before_m": {
+          "shield": 0.0038440987807662336,
+          "sabre": 0.003927219921785796
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00015590121923376651,
+          "sabre": 7.278007821420393e-05
+        }
+      },
+      {
+        "frame": 156.0,
+        "minimum_before_m": {
+          "shield": 0.0038894668901886392,
+          "sabre": 0.003970567428020759
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011053310981136086,
+          "sabre": 2.9432571979241123e-05
+        }
+      },
+      {
+        "frame": 156.5,
+        "minimum_before_m": {
+          "shield": 0.0038574750593282914,
+          "sabre": 0.003969076227574926
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001425249406717087,
+          "sabre": 3.0923772425073964e-05
+        }
+      },
+      {
+        "frame": 157.0,
+        "minimum_before_m": {
+          "shield": 0.0038915075586615083,
+          "sabre": 0.003994727944190465
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010849244133849176,
+          "sabre": 5.272055809534687e-06
+        }
+      },
+      {
+        "frame": 157.5,
+        "minimum_before_m": {
+          "shield": 0.0038665524141463653,
+          "sabre": 0.003970437218378708
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013344758585363478,
+          "sabre": 2.9562781621292333e-05
+        }
+      },
+      {
+        "frame": 158.0,
+        "minimum_before_m": {
+          "shield": 0.0038911385193260845,
+          "sabre": 0.003996536157283612
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010886148067391563,
+          "sabre": 3.4638427163884156e-06
+        }
+      },
+      {
+        "frame": 158.5,
+        "minimum_before_m": {
+          "shield": 0.003900162020785955,
+          "sabre": 0.0039735729074281065
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.983797921404511e-05,
+          "sabre": 2.64270925718936e-05
+        }
+      },
+      {
+        "frame": 159.0,
+        "minimum_before_m": {
+          "shield": 0.003890238007726421,
+          "sabre": 0.003997747165820714
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010976199227357916,
+          "sabre": 2.252834179285873e-06
+        }
+      },
+      {
+        "frame": 159.5,
+        "minimum_before_m": {
+          "shield": 0.003873788533841016,
+          "sabre": 0.0039773353908644435
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012621146615898401,
+          "sabre": 2.2664609135556596e-05
+        }
+      },
+      {
+        "frame": 160.0,
+        "minimum_before_m": {
+          "shield": 0.0038916455496768865,
+          "sabre": 0.0039988980003929295
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010835445032311361,
+          "sabre": 1.1019996070706084e-06
+        }
+      },
+      {
+        "frame": 160.5,
+        "minimum_before_m": {
+          "shield": 0.0038749151994133674,
+          "sabre": 0.003981471474578294
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001250848005866327,
+          "sabre": 1.8528525421706438e-05
+        }
+      },
+      {
+        "frame": 161.0,
+        "minimum_before_m": {
+          "shield": 0.0038928834291987596,
+          "sabre": 0.00399991002762265
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010711657080124046,
+          "sabre": 8.997237735050567e-08
+        }
+      },
+      {
+        "frame": 161.5,
+        "minimum_before_m": {
+          "shield": 0.003878276966702593,
+          "sabre": 0.0039856035044968305
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012172303329740716,
+          "sabre": 1.4396495503169598e-05
+        }
+      },
+      {
+        "frame": 162.0,
+        "minimum_before_m": {
+          "shield": 0.003900455210829004,
+          "sabre": 0.004000820927169024
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.954478917099593e-05,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 162.5,
+        "minimum_before_m": {
+          "shield": 0.0038689053777510585,
+          "sabre": 0.0039817969749892795
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001310946222489416,
+          "sabre": 1.8203025010720547e-05
+        }
+      },
+      {
+        "frame": 163.0,
+        "minimum_before_m": {
+          "shield": 0.003899287342149532,
+          "sabre": 0.003983042847915209
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010071265785046787,
+          "sabre": 1.6957152084790678e-05
+        }
+      },
+      {
+        "frame": 163.5,
+        "minimum_before_m": {
+          "shield": 0.0038555354405177544,
+          "sabre": 0.003974189245729051
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014446455948224565,
+          "sabre": 2.5810754270948894e-05
+        }
+      },
+      {
+        "frame": 164.0,
+        "minimum_before_m": {
+          "shield": 0.0038900893002168646,
+          "sabre": 0.003982859422567167
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010991069978313547,
+          "sabre": 1.714057743283301e-05
+        }
+      },
+      {
+        "frame": 164.5,
+        "minimum_before_m": {
+          "shield": 0.003842218113298171,
+          "sabre": 0.003976592352485785
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00015778188670182922,
+          "sabre": 2.340764751421545e-05
+        }
+      },
+      {
+        "frame": 165.0,
+        "minimum_before_m": {
+          "shield": 0.0038901926184215507,
+          "sabre": 0.003982797263317933
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010980738157844935,
+          "sabre": 1.7202736682066927e-05
+        }
+      },
+      {
+        "frame": 165.5,
+        "minimum_before_m": {
+          "shield": 0.003834442634744764,
+          "sabre": 0.003978585530336448
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00016555736525523598,
+          "sabre": 2.1414469663551955e-05
+        }
+      },
+      {
+        "frame": 166.0,
+        "minimum_before_m": {
+          "shield": 0.003894225127159409,
+          "sabre": 0.003982674339163564
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010577487284059092,
+          "sabre": 1.7325660836436246e-05
+        }
+      },
+      {
+        "frame": 166.5,
+        "minimum_before_m": {
+          "shield": 0.003810994796160219,
+          "sabre": 0.0039802061229920055
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001890052038397809,
+          "sabre": 1.9793877007994592e-05
+        }
+      },
+      {
+        "frame": 167.0,
+        "minimum_before_m": {
+          "shield": 0.0039008961023253297,
+          "sabre": 0.003982759303647991
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.91038976746704e-05,
+          "sabre": 1.7240696352009005e-05
+        }
+      },
+      {
+        "frame": 167.5,
+        "minimum_before_m": {
+          "shield": 0.0038261069298394512,
+          "sabre": 0.0039813885223748124
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00017389307016054886,
+          "sabre": 1.861147762518764e-05
+        }
+      },
+      {
+        "frame": 168.0,
+        "minimum_before_m": {
+          "shield": 0.003898176742693285,
+          "sabre": 0.003982571548539378
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010182325730671501,
+          "sabre": 1.7428451460622246e-05
+        }
+      },
+      {
+        "frame": 168.5,
+        "minimum_before_m": {
+          "shield": 0.003786771672889197,
+          "sabre": 0.003982170174210785
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00021322832711080306,
+          "sabre": 1.7829825789215242e-05
+        }
+      },
+      {
+        "frame": 169.0,
+        "minimum_before_m": {
+          "shield": 0.003903620037298161,
+          "sabre": 0.00398275558561903
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.637996270183899e-05,
+          "sabre": 1.7244414380970102e-05
+        }
+      },
+      {
+        "frame": 169.5,
+        "minimum_before_m": {
+          "shield": 0.0037902518201338165,
+          "sabre": 0.003982651468738732
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00020974817986618363,
+          "sabre": 1.734853126126798e-05
+        }
+      },
+      {
+        "frame": 170.0,
+        "minimum_before_m": {
+          "shield": 0.0038970575753640713,
+          "sabre": 0.003982695636563428
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010294242463592881,
+          "sabre": 1.730436343657174e-05
+        }
+      },
+      {
+        "frame": 170.5,
+        "minimum_before_m": {
+          "shield": 0.003794663596260739,
+          "sabre": 0.0039826446258303255
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00020533640373926118,
+          "sabre": 1.735537416967456e-05
+        }
+      },
+      {
+        "frame": 171.0,
+        "minimum_before_m": {
+          "shield": 0.0038991678302702365,
+          "sabre": 0.003982647511170577
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010083216972976358,
+          "sabre": 1.7352488829423113e-05
+        }
+      },
+      {
+        "frame": 171.5,
+        "minimum_before_m": {
+          "shield": 0.0038618415504750314,
+          "sabre": 0.003982285799322166
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013815844952496867,
+          "sabre": 1.7714200677833997e-05
+        }
+      },
+      {
+        "frame": 172.0,
+        "minimum_before_m": {
+          "shield": 0.0039055753890583356,
+          "sabre": 0.003982632123198146
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.442461094166452e-05,
+          "sabre": 1.7367876801854115e-05
+        }
+      },
+      {
+        "frame": 172.5,
+        "minimum_before_m": {
+          "shield": 0.0038311646839142566,
+          "sabre": 0.003981646145775709
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001688353160857435,
+          "sabre": 1.8353854224290728e-05
+        }
+      },
+      {
+        "frame": 173.0,
+        "minimum_before_m": {
+          "shield": 0.003917318034151199,
+          "sabre": 0.0039827730946474516
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.268196584880136e-05,
+          "sabre": 1.7226905352548533e-05
+        }
+      },
+      {
+        "frame": 173.5,
+        "minimum_before_m": {
+          "shield": 0.0038539461800329855,
+          "sabre": 0.003980718509113468
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014605381996701458,
+          "sabre": 1.9281490886532276e-05
+        }
+      },
+      {
+        "frame": 174.0,
+        "minimum_before_m": {
+          "shield": 0.003908918471178691,
+          "sabre": 0.003982792341835309
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.108152882130946e-05,
+          "sabre": 1.7207658164691136e-05
+        }
+      },
+      {
+        "frame": 174.5,
+        "minimum_before_m": {
+          "shield": 0.003861832154060052,
+          "sabre": 0.0039793603172680395
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001381678459399481,
+          "sabre": 2.0639682731960624e-05
+        }
+      },
+      {
+        "frame": 175.0,
+        "minimum_before_m": {
+          "shield": 0.003911165181051751,
+          "sabre": 0.0039827576696741945
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.883481894824893e-05,
+          "sabre": 1.724233032580555e-05
+        }
+      },
+      {
+        "frame": 175.5,
+        "minimum_before_m": {
+          "shield": 0.0038646306478669623,
+          "sabre": 0.00397783317919384
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013536935213303777,
+          "sabre": 2.2166820806159698e-05
+        }
+      },
+      {
+        "frame": 176.0,
+        "minimum_before_m": {
+          "shield": 0.0039094142765706275,
+          "sabre": 0.003982929287712114
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.058572342937263e-05,
+          "sabre": 1.7070712287885897e-05
+        }
+      },
+      {
+        "frame": 176.5,
+        "minimum_before_m": {
+          "shield": 0.003896631182130114,
+          "sabre": 0.003976018887379543
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010336881786988592,
+          "sabre": 2.3981112620457407e-05
+        }
+      },
+      {
+        "frame": 177.0,
+        "minimum_before_m": {
+          "shield": 0.0039134098403574985,
+          "sabre": 0.003982926091182157
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.659015964250158e-05,
+          "sabre": 1.7073908817843292e-05
+        }
+      },
+      {
+        "frame": 177.5,
+        "minimum_before_m": {
+          "shield": 0.0038803536569128466,
+          "sabre": 0.003976169550365949
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011964634308715347,
+          "sabre": 2.3830449634051204e-05
+        }
+      },
+      {
+        "frame": 178.0,
+        "minimum_before_m": {
+          "shield": 0.0039148024346941646,
+          "sabre": 0.003987491001509594
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.519756530583553e-05,
+          "sabre": 1.2508998490406292e-05
+        }
+      },
+      {
+        "frame": 178.5,
+        "minimum_before_m": {
+          "shield": 0.0038690933925191184,
+          "sabre": 0.003993470365064117
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013090660748088165,
+          "sabre": 6.529634935883294e-06
+        }
+      },
+      {
+        "frame": 179.0,
+        "minimum_before_m": {
+          "shield": 0.0038991334485727475,
+          "sabre": 0.004000375444841463
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010086655142725262,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 179.5,
+        "minimum_before_m": {
+          "shield": 0.003909659441153998,
+          "sabre": 0.003986294781653507
+        },
+        "rigid_z_fit_m": {
+          "shield": 9.034055884600198e-05,
+          "sabre": 1.3705218346492937e-05
+        }
+      },
+      {
+        "frame": 180.0,
+        "minimum_before_m": {
+          "shield": 0.0039196465439044065,
+          "sabre": 0.003999486291690807
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.03534560955936e-05,
+          "sabre": 5.137083091931449e-07
+        }
+      },
+      {
+        "frame": 180.5,
+        "minimum_before_m": {
+          "shield": 0.0038711385251281455,
+          "sabre": 0.003983176867344652
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001288614748718546,
+          "sabre": 1.6823132655347656e-05
+        }
+      },
+      {
+        "frame": 181.0,
+        "minimum_before_m": {
+          "shield": 0.003911549772587231,
+          "sabre": 0.003998591072029614
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.84502274127695e-05,
+          "sabre": 1.4089279703859148e-06
+        }
+      },
+      {
+        "frame": 181.5,
+        "minimum_before_m": {
+          "shield": 0.0038780545101076147,
+          "sabre": 0.003980187676638922
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00012194548989238538,
+          "sabre": 1.9812323361078493e-05
+        }
+      },
+      {
+        "frame": 182.0,
+        "minimum_before_m": {
+          "shield": 0.00391394684610602,
+          "sabre": 0.003997483043203319
+        },
+        "rigid_z_fit_m": {
+          "shield": 8.605315389398002e-05,
+          "sabre": 2.516956796681097e-06
+        }
+      },
+      {
+        "frame": 182.5,
+        "minimum_before_m": {
+          "shield": 0.0038582099222172067,
+          "sabre": 0.003977519443867837
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00014179007778279337,
+          "sabre": 2.248055613216296e-05
+        }
+      },
+      {
+        "frame": 183.0,
+        "minimum_before_m": {
+          "shield": 0.0038978920732365835,
+          "sabre": 0.003996256324620879
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001021079267634166,
+          "sabre": 3.7436753791211808e-06
+        }
+      },
+      {
+        "frame": 183.5,
+        "minimum_before_m": {
+          "shield": 0.0038350019749345127,
+          "sabre": 0.003975611731808406
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00016499802506548741,
+          "sabre": 2.438826819159412e-05
+        }
+      },
+      {
+        "frame": 184.0,
+        "minimum_before_m": {
+          "shield": 0.0038875129393602104,
+          "sabre": 0.003995167330319113
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011248706063978972,
+          "sabre": 4.832669680886886e-06
+        }
+      },
+      {
+        "frame": 184.5,
+        "minimum_before_m": {
+          "shield": 0.003821541835448139,
+          "sabre": 0.003974771921719231
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00017845816455186111,
+          "sabre": 2.5228078280769423e-05
+        }
+      },
+      {
+        "frame": 185.0,
+        "minimum_before_m": {
+          "shield": 0.0038934557757931976,
+          "sabre": 0.003990144038963674
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010654422420680251,
+          "sabre": 9.855961036326494e-06
+        }
+      },
+      {
+        "frame": 185.5,
+        "minimum_before_m": {
+          "shield": 0.0038681194584977707,
+          "sabre": 0.003975329283790265
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00013188054150222936,
+          "sabre": 2.4670716209734822e-05
+        }
+      },
+      {
+        "frame": 186.0,
+        "minimum_before_m": {
+          "shield": 0.003896229051779776,
+          "sabre": 0.003988768064443173
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010377094822022412,
+          "sabre": 1.1231935556826889e-05
+        }
+      },
+      {
+        "frame": 186.5,
+        "minimum_before_m": {
+          "shield": 0.0038348756234698883,
+          "sabre": 0.0044159625213223835
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00016512437653011178,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 187.0,
+        "minimum_before_m": {
+          "shield": 0.0038890600179838503,
+          "sabre": 0.004012876622238197
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011093998201614982,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 187.5,
+        "minimum_before_m": {
+          "shield": 0.0038438397306575778,
+          "sabre": 0.004807571936286231
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001561602693424223,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 188.0,
+        "minimum_before_m": {
+          "shield": 0.0038968952494302517,
+          "sabre": 0.004020755112652655
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010310475056974841,
+          "sabre": 0
+        }
+      },
+      {
+        "frame": 188.5,
+        "minimum_before_m": {
+          "shield": 0.003845307429529307,
+          "sabre": 0.003998327602712416
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00015469257047069293,
+          "sabre": 1.6723972875842125e-06
+        }
+      },
+      {
+        "frame": 189.0,
+        "minimum_before_m": {
+          "shield": 0.0038860398066192098,
+          "sabre": 0.00399073724195257
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001139601933807903,
+          "sabre": 9.262758047429848e-06
+        }
+      },
+      {
+        "frame": 189.5,
+        "minimum_before_m": {
+          "shield": 0.00384225305369211,
+          "sabre": 0.003980035448157324
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00015774694630788996,
+          "sabre": 1.996455184267651e-05
+        }
+      },
+      {
+        "frame": 190.0,
+        "minimum_before_m": {
+          "shield": 0.00388780360104575,
+          "sabre": 0.003989718044865372
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011219639895425002,
+          "sabre": 1.0281955134628512e-05
+        }
+      },
+      {
+        "frame": 190.5,
+        "minimum_before_m": {
+          "shield": 0.003842806478613542,
+          "sabre": 0.003980891784792308
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00015719352138645823,
+          "sabre": 1.9108215207692264e-05
+        }
+      },
+      {
+        "frame": 191.0,
+        "minimum_before_m": {
+          "shield": 0.0038956425787158716,
+          "sabre": 0.0039888345682339565
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010435742128412848,
+          "sabre": 1.1165431766043538e-05
+        }
+      },
+      {
+        "frame": 191.5,
+        "minimum_before_m": {
+          "shield": 0.0038842376933793665,
+          "sabre": 0.003982410378259048
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011576230662063355,
+          "sabre": 1.758962174095227e-05
+        }
+      },
+      {
+        "frame": 192.0,
+        "minimum_before_m": {
+          "shield": 0.0038873361057841505,
+          "sabre": 0.003988410226131459
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00011266389421584963,
+          "sabre": 1.1589773868541514e-05
+        }
+      },
+      {
+        "frame": 192.5,
+        "minimum_before_m": {
+          "shield": 0.00386500401660593,
+          "sabre": 0.003984062246511835
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.0001349959833940699,
+          "sabre": 1.5937753488164813e-05
+        }
+      },
+      {
+        "frame": 193.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 193.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 194.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 194.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 195.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 195.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 196.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 196.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 197.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 197.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 198.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 198.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 199.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 199.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 200.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 200.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 201.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 201.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 202.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 202.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 203.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 203.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 204.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 204.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 205.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 205.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 206.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 206.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 207.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 207.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 208.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 208.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 209.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 209.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 210.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 210.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 211.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 211.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 212.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 212.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 213.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 213.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 214.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 214.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 215.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 215.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 216.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 216.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 217.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 217.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 218.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 218.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 219.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 219.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 220.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 220.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 221.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 221.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 222.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 222.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 223.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 223.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 224.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 224.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 225.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 225.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 226.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 226.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 227.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 227.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 228.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 228.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 229.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 229.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 230.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 230.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 231.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 231.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 232.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 232.5,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      },
+      {
+        "frame": 233.0,
+        "minimum_before_m": {
+          "shield": 0.0038918213598036766,
+          "sabre": 0.003988289641429527
+        },
+        "rigid_z_fit_m": {
+          "shield": 0.00010817864019632348,
+          "sabre": 1.1710358570473506e-05
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,5448 @@
+{
+  "production_setup": {
+    "collection": "RigidBodyWorld",
+    "collection_hide_viewport": false,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.8100004196167
+    ],
+    "fps": 40,
+    "bodies": [
+      {
+        "name": "MAM_R70_Shield_Physics",
+        "type": "ACTIVE",
+        "shape": "COMPOUND",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.18359793722629547,
+          0.5105091333389282,
+          0.5063425302505493
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Shield_Board_Hull",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.18359793722629547,
+          0.5105091333389282,
+          0.5063425302505493
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_0",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.021501576527953148,
+          0.04252023249864578,
+          0.05770277976989746
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_1",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.015185265801846981,
+          0.02742815762758255,
+          0.050090789794921875
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_2",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.01010123547166586,
+          0.016036510467529297,
+          0.014172911643981934
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_3",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.014590113423764706,
+          0.014440186321735382,
+          0.017250657081604004
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_4",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.019559120759367943,
+          0.04954469949007034,
+          0.04546034708619118
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_5",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.015963492915034294,
+          0.07664430141448975,
+          0.08947956562042236
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_6",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.0034695265349000692,
+          0.024645507335662842,
+          0.025682449340820312
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_7",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.01259706076234579,
+          0.026575982570648193,
+          0.049759626388549805
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_8",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.01578652672469616,
+          0.024701058864593506,
+          0.03477120399475098
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_9",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.0163880567997694,
+          0.06852561235427856,
+          0.09599733352661133
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_10",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.014095968566834927,
+          0.06856310367584229,
+          0.1093682050704956
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_11",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.01444364245980978,
+          0.03646284341812134,
+          0.048496369272470474
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_12",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.021728670224547386,
+          0.029589354991912842,
+          0.032561540603637695
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_13",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.008679925464093685,
+          0.010561289265751839,
+          0.013827323913574219
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_14",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.017849205061793327,
+          0.04236114025115967,
+          0.04279911518096924
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_15",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.02144930325448513,
+          0.050092220306396484,
+          0.05485987663269043
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_16",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.017607806250452995,
+          0.09190908074378967,
+          0.10908293724060059
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_17",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.006024717818945646,
+          0.06825825572013855,
+          0.11229005455970764
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_18",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.013327515684068203,
+          0.013335168361663818,
+          0.01718127727508545
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_19",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.019860772415995598,
+          0.023842453956604004,
+          0.03296470642089844
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_20",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.014836310409009457,
+          0.034897685050964355,
+          0.02330958843231201
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_21",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.005675613414496183,
+          0.029589354991912842,
+          0.021609336137771606
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_22",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.009495972655713558,
+          0.016011061146855354,
+          0.014230728149414062
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_23",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.012378632090985775,
+          0.07630789279937744,
+          0.09021902084350586
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_24",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.012259072624146938,
+          0.0764736533164978,
+          0.09147956222295761
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_25",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.013490802608430386,
+          0.0764736533164978,
+          0.10973944514989853
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_26",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.008680104278028011,
+          0.06839969754219055,
+          0.09846273064613342
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_27",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.014402366243302822,
+          0.007949292659759521,
+          0.014295369386672974
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_28",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.005910396110266447,
+          0.027676105499267578,
+          0.019509226083755493
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_29",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.008680193684995174,
+          0.07630789279937744,
+          0.09194472432136536
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Handle_Cell_30",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.005838870536535978,
+          0.05810868740081787,
+          0.11229005455970764
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            0.9999999403953552,
+            2.7939675018018306e-09,
+            3.958121830294203e-09,
+            0.3985620141029358
+          ],
+          [
+            -2.7939672797572257e-09,
+            1.0,
+            3.3527612686157227e-08,
+            -0.5272939801216125
+          ],
+          [
+            -3.9581213862049935e-09,
+            -3.3527612686157227e-08,
+            1.0,
+            1.6928743124008179
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Sabre_Physics",
+        "type": "ACTIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.3348381221294403,
+          0.8136253356933594,
+          0.41154465079307556
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.9999999403953552,
+            3.725290742551124e-09,
+            -5.551116446614763e-17,
+            -0.36965394020080566
+          ],
+          [
+            -3.725290742551124e-09,
+            0.9999999403953552,
+            -2.9802322387695312e-08,
+            -0.45122939348220825
+          ],
+          [
+            -5.551116446614763e-17,
+            2.9802322387695312e-08,
+            0.9999999403953552,
+            1.6449477672576904
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Props_Floor",
+        "type": "PASSIVE",
+        "shape": "MESH",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          24.0,
+          24.0,
+          0.0
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "type": "PASSIVE",
+        "shape": "MESH",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.5340695381164551,
+          2.0970354080200195,
+          1.9090601205825806
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.010160430334508419
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Cataphract_R6_Front_Quarter_Armor",
+        "type": "PASSIVE",
+        "shape": "MESH",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.539515495300293,
+          1.0409510135650635,
+          1.2290420532226562
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Cataphract_R7_Hind_Quarter_Armor",
+        "type": "PASSIVE",
+        "shape": "MESH",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.6000939607620239,
+          0.845054030418396,
+          0.8400493860244751
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "Mameluke_R70_Falling_Saddle_Underlap",
+        "type": "PASSIVE",
+        "shape": "MESH",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.5485048294067383,
+          0.524254322052002,
+          0.24176430702209473
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            1.0,
+            -2.6756374893466273e-13,
+            1.8207106829148945e-12,
+            -9.874517870045452e-12
+          ],
+          [
+            2.6756374893466273e-13,
+            1.0,
+            1.1641532182693481e-08,
+            -8.362922798710315e-09
+          ],
+          [
+            -1.8207106829148945e-12,
+            -1.1641532182693481e-08,
+            1.0,
+            0.010160454548895359
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_clavicle_r_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.29045137763023376,
+          0.3129744827747345,
+          0.2078646868467331
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.5644950866699219,
+            -0.8229755759239197,
+            -0.0636896938085556,
+            -0.03157994523644447
+          ],
+          [
+            0.8142548203468323,
+            0.5678454637527466,
+            -0.12058316916227341,
+            -0.3737851083278656
+          ],
+          [
+            0.13540291786193848,
+            0.016208970919251442,
+            0.9906577467918396,
+            1.9994287490844727
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_clavicle_l_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.2988241910934448,
+          0.32530418038368225,
+          0.228389710187912
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.3836984932422638,
+            0.920756459236145,
+            0.07058632373809814,
+            0.031219903379678726
+          ],
+          [
+            -0.9116474390029907,
+            0.3898688852787018,
+            -0.13000059127807617,
+            -0.373729944229126
+          ],
+          [
+            -0.14721833169460297,
+            -0.014468812383711338,
+            0.9889976382255554,
+            1.9994829893112183
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_spine_03_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.3880579471588135,
+          0.43657970428466797,
+          0.3855817914009094
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.999998927116394,
+            -0.0010894987499341369,
+            0.0008284470532089472,
+            -6.525681965285912e-05
+          ],
+          [
+            0.0008887764997780323,
+            0.05659140273928642,
+            -0.9983965754508972,
+            -0.3154260218143463
+          ],
+          [
+            0.0010408696252852678,
+            0.9983963370323181,
+            0.056592315435409546,
+            1.8410389423370361
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_spine_02_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.33768633008003235,
+          0.20031225681304932,
+          0.3782166838645935
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.9999997615814209,
+            -0.0005442912806756794,
+            0.0002578181738499552,
+            2.751729399896874e-10
+          ],
+          [
+            0.00018221615755464882,
+            -0.13459043204784393,
+            -0.9909014701843262,
+            -0.2992894947528839
+          ],
+          [
+            0.0005740387132391334,
+            0.9909013509750366,
+            -0.13459031283855438,
+            1.7222356796264648
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_spine_01_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.3468947410583496,
+          0.11542737483978271,
+          0.36311691999435425
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            1.0,
+            2.579052971185547e-09,
+            1.5658172003440995e-07,
+            -1.3061249130863484e-11
+          ],
+          [
+            1.5544648590548604e-07,
+            -0.13763345777988434,
+            -0.9904835820198059,
+            -0.28609997034072876
+          ],
+          [
+            1.899635115876208e-08,
+            0.9904835820198059,
+            -0.13763345777988434,
+            1.6273170709609985
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_pelvis_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.37907785177230835,
+          0.41525381803512573,
+          0.34016484022140503
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            1.0,
+            -1.7186225316143111e-12,
+            1.5922077523100597e-07,
+            -1.2855494446739613e-11
+          ],
+          [
+            1.51362684164269e-07,
+            -0.31026530265808105,
+            -0.9506500959396362,
+            -0.2500000298023224
+          ],
+          [
+            4.9402316903979226e-08,
+            0.9506500959396362,
+            -0.31026530265808105,
+            1.516707181930542
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_thigh_l_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.2865893840789795,
+          0.4938996136188507,
+          0.35286855697631836
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.734741747379303,
+            0.6100440621376038,
+            -0.2966492772102356,
+            0.09059998393058777
+          ],
+          [
+            0.58779376745224,
+            -0.3542661666870117,
+            0.7273198366165161,
+            -0.25699999928474426
+          ],
+          [
+            0.3386044502258301,
+            -0.7087612152099609,
+            -0.6188740730285645,
+            1.5365972518920898
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_thigh_r_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.2766723036766052,
+          0.4994828701019287,
+          0.38547807931900024
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.7347419857978821,
+            -0.6100437045097351,
+            0.2966495454311371,
+            -0.09060002863407135
+          ],
+          [
+            -0.5877933502197266,
+            -0.354265421628952,
+            0.7273204922676086,
+            -0.25700002908706665
+          ],
+          [
+            -0.33860450983047485,
+            -0.7087615728378296,
+            -0.6188733577728271,
+            1.5365970134735107
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_neck_01_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.21357855200767517,
+          0.11641412228345871,
+          0.21823501586914062
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.9999997019767761,
+            -0.00020438616047613323,
+            0.0006174995214678347,
+            -0.00027655941084958613
+          ],
+          [
+            0.0005283837672322989,
+            -0.2983859181404114,
+            -0.9544446468353271,
+            -0.30445021390914917
+          ],
+          [
+            0.0003793287614826113,
+            0.9544448256492615,
+            -0.29838573932647705,
+            2.034672498703003
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_upperarm_r_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.2327103316783905,
+          0.28373241424560547,
+          0.2867383062839508
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.882366418838501,
+            -0.39072659611701965,
+            -0.26222530007362366,
+            -0.17829085886478424
+          ],
+          [
+            -0.009787344373762608,
+            0.57237708568573,
+            -0.8199319839477539,
+            -0.2544074058532715
+          ],
+          [
+            0.4704611003398895,
+            -0.7209140062332153,
+            -0.5088704824447632,
+            1.9684630632400513
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_upperarm_l_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.2699703872203827,
+          0.31549665331840515,
+          0.2620689570903778
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.5876362919807434,
+            0.3400295674800873,
+            0.734208881855011,
+            0.19775855541229248
+          ],
+          [
+            -0.7988970875740051,
+            -0.10000883787870407,
+            -0.5930942296981812,
+            -0.28651994466781616
+          ],
+          [
+            -0.12824222445487976,
+            -0.9350813627243042,
+            0.3304177224636078,
+            1.9629281759262085
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_lowerarm_l_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.24887067079544067,
+          0.21167686581611633,
+          0.18943007290363312
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.9145404100418091,
+            0.08004461228847504,
+            0.39649540185928345,
+            0.27989688515663147
+          ],
+          [
+            -0.20105405151844025,
+            -0.9405164122581482,
+            -0.2738710939884186,
+            -0.3106779456138611
+          ],
+          [
+            0.35098880529403687,
+            -0.3301831781864166,
+            0.8762335181236267,
+            1.737048625946045
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_lowerarm_r_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.2224128544330597,
+          0.20880411565303802,
+          0.18525414168834686
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.7441394329071045,
+            -0.44667109847068787,
+            0.4967308044433594,
+            -0.26695334911346436
+          ],
+          [
+            -0.03698369488120079,
+            -0.7148948907852173,
+            -0.6982532739639282,
+            -0.12452582269906998
+          ],
+          [
+            0.6669997572898865,
+            -0.5379686951637268,
+            0.5154618620872498,
+            1.8048759698867798
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_CAT_R1_ARM_R_Twist_Mameluke_Dark_Metal_Lamellar_",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.10945377498865128,
+          0.17260335385799408,
+          0.11652705073356628
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.8650885820388794,
+            -0.44667062163352966,
+            0.22826972603797913,
+            -0.2669532597064972
+          ],
+          [
+            0.1916840523481369,
+            -0.7148948311805725,
+            -0.6724451184272766,
+            -0.12452589720487595
+          ],
+          [
+            0.4635504186153412,
+            -0.5379689335823059,
+            0.7040669918060303,
+            1.8048760890960693
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_MAM_R19_ARM_L_Twist_Mameluke_Dark_Metal_Lamellar",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.12139448523521423,
+          0.17190231382846832,
+          0.10944973677396774
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.706652820110321,
+            0.08004334568977356,
+            -0.7030186653137207,
+            0.2798968255519867
+          ],
+          [
+            0.18008027970790863,
+            -0.9405168294906616,
+            -0.2880954146385193,
+            -0.31067782640457153
+          ],
+          [
+            -0.684260904788971,
+            -0.3301829993724823,
+            0.6502045392990112,
+            1.7370485067367554
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_calf_l_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.2638169229030609,
+          0.5058192610740662,
+          0.28687649965286255
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.735048234462738,
+            0.10118434578180313,
+            -0.6704217791557312,
+            0.3260364830493927
+          ],
+          [
+            0.5874718427658081,
+            0.398610919713974,
+            0.7042624950408936,
+            -0.39372313022613525
+          ],
+          [
+            0.33849799633026123,
+            -0.9115211367607117,
+            0.23355519771575928,
+            1.2630623579025269
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_calf_r_Mameluke_Dark_Metal_Lamellar_R8",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.2690911293029785,
+          0.47007545828819275,
+          0.2556092441082001
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.735048234462738,
+            -0.10118471086025238,
+            0.670421838760376,
+            -0.32603660225868225
+          ],
+          [
+            -0.5874717235565186,
+            0.3986104130744934,
+            0.7042632102966309,
+            -0.39372313022613525
+          ],
+          [
+            -0.3384976387023926,
+            -0.911521852016449,
+            0.2335546761751175,
+            1.2630620002746582
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_calf_l_Cataphract_Varangian_Bracers_Greaves_Boot",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.20903490483760834,
+          0.41222500801086426,
+          0.24335727095603943
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.735048234462738,
+            0.10118434578180313,
+            -0.6704217791557312,
+            0.3260364830493927
+          ],
+          [
+            0.5874718427658081,
+            0.398610919713974,
+            0.7042624950408936,
+            -0.39372313022613525
+          ],
+          [
+            0.33849799633026123,
+            -0.9115211367607117,
+            0.23355519771575928,
+            1.2630623579025269
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_foot_l_Cataphract_Varangian_Bracers_Greaves_Boot",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.14112834632396698,
+          0.3148740530014038,
+          0.18980127573013306
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.9775899648666382,
+            0.20588791370391846,
+            0.04390693083405495,
+            0.3678794801235199
+          ],
+          [
+            0.19720891118049622,
+            -0.9686274528503418,
+            0.15122054517269135,
+            -0.22888487577438354
+          ],
+          [
+            0.07366403192281723,
+            -0.1391727328300476,
+            -0.9875242710113525,
+            0.8861193060874939
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_ball_l_Cataphract_Varangian_Bracers_Greaves_Boot",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.13290739059448242,
+          0.1497357040643692,
+          0.10491464287042618
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.9779009222984314,
+            0.16825318336486816,
+            -0.12409931421279907,
+            0.3999998867511749
+          ],
+          [
+            -0.19574102759361267,
+            -0.94536292552948,
+            0.26071712374687195,
+            -0.3799995481967926
+          ],
+          [
+            -0.07345245778560638,
+            0.2792467772960663,
+            0.9574052691459656,
+            0.8644071817398071
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_calf_r_Cataphract_Varangian_Bracers_Greaves_Boot",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.20927946269512177,
+          0.4122321307659149,
+          0.24255405366420746
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.735048234462738,
+            -0.10118471086025238,
+            0.670421838760376,
+            -0.32603660225868225
+          ],
+          [
+            -0.5874717235565186,
+            0.3986104130744934,
+            0.7042632102966309,
+            -0.39372313022613525
+          ],
+          [
+            -0.3384976387023926,
+            -0.911521852016449,
+            0.2335546761751175,
+            1.2630620002746582
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_foot_r_Cataphract_Varangian_Bracers_Greaves_Boot",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.14112840592861176,
+          0.3148746192455292,
+          0.18980129063129425
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.9775897264480591,
+            -0.20588813722133636,
+            -0.04390599578619003,
+            -0.3678794801235199
+          ],
+          [
+            -0.19720901548862457,
+            -0.9686283469200134,
+            0.1512203961610794,
+            -0.22888515889644623
+          ],
+          [
+            -0.07366304844617844,
+            -0.13917286694049835,
+            -0.987524688243866,
+            0.8861188888549805
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_ball_r_Cataphract_Varangian_Bracers_Greaves_Boot",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.1329074203968048,
+          0.1497361809015274,
+          0.10491430759429932
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.9779008030891418,
+            -0.16825321316719055,
+            0.1240992397069931,
+            -0.40000006556510925
+          ],
+          [
+            0.19574092328548431,
+            -0.9453633427619934,
+            0.26071739196777344,
+            -0.3800000846385956
+          ],
+          [
+            0.07345230877399445,
+            0.2792470455169678,
+            0.9574058055877686,
+            0.8644067049026489
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_MAM_R19_ARM_L_Twist_Cataphract_Varangian_Bracers",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.16522273421287537,
+          0.1836782991886139,
+          0.15368181467056274
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.706652820110321,
+            0.08004334568977356,
+            -0.7030186653137207,
+            0.2798968255519867
+          ],
+          [
+            0.18008027970790863,
+            -0.9405168294906616,
+            -0.2880954146385193,
+            -0.31067782640457153
+          ],
+          [
+            -0.684260904788971,
+            -0.3301829993724823,
+            0.6502045392990112,
+            1.7370485067367554
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_lowerarm_l_Cataphract_Varangian_Bracers_Greaves_",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.19797827303409576,
+          0.11990612000226974,
+          0.21571142971515656
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.9145404100418091,
+            0.08004461228847504,
+            0.39649540185928345,
+            0.27989688515663147
+          ],
+          [
+            -0.20105405151844025,
+            -0.9405164122581482,
+            -0.2738710939884186,
+            -0.3106779456138611
+          ],
+          [
+            0.35098880529403687,
+            -0.3301831781864166,
+            0.8762335181236267,
+            1.737048625946045
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_CAT_R1_ARM_R_Twist_Cataphract_Varangian_Bracers_",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.16559335589408875,
+          0.18206916749477386,
+          0.16067032516002655
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.8650885820388794,
+            -0.44667062163352966,
+            0.22826972603797913,
+            -0.2669532597064972
+          ],
+          [
+            0.1916840523481369,
+            -0.7148948311805725,
+            -0.6724451184272766,
+            -0.12452589720487595
+          ],
+          [
+            0.4635504186153412,
+            -0.5379689335823059,
+            0.7040669918060303,
+            1.8048760890960693
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_lowerarm_r_Cataphract_Varangian_Bracers_Greaves_",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.19503101706504822,
+          0.11609737575054169,
+          0.21106944978237152
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.7441394329071045,
+            -0.44667109847068787,
+            0.4967308044433594,
+            -0.26695334911346436
+          ],
+          [
+            -0.03698369488120079,
+            -0.7148948907852173,
+            -0.6982532739639282,
+            -0.12452582269906998
+          ],
+          [
+            0.6669997572898865,
+            -0.5379686951637268,
+            0.5154618620872498,
+            1.8048759698867798
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_lowerarm_l_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.15704722702503204,
+          0.1923055201768875,
+          0.13876935839653015
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.9145404100418091,
+            0.08004461228847504,
+            0.39649540185928345,
+            0.27989688515663147
+          ],
+          [
+            -0.20105405151844025,
+            -0.9405164122581482,
+            -0.2738710939884186,
+            -0.3106779456138611
+          ],
+          [
+            0.35098880529403687,
+            -0.3301831781864166,
+            0.8762335181236267,
+            1.737048625946045
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_upperarm_l_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.12329372018575668,
+          0.09403925389051437,
+          0.14894726872444153
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.5876362919807434,
+            0.3400295674800873,
+            0.734208881855011,
+            0.19775855541229248
+          ],
+          [
+            -0.7988970875740051,
+            -0.10000883787870407,
+            -0.5930942296981812,
+            -0.28651994466781616
+          ],
+          [
+            -0.12824222445487976,
+            -0.9350813627243042,
+            0.3304177224636078,
+            1.9629281759262085
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_MAM_R19_ARM_L_Twist_Cataphract_Varangian_Gloved_",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.10001911222934723,
+          0.10790722817182541,
+          0.08571044355630875
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.706652820110321,
+            0.08004334568977356,
+            -0.7030186653137207,
+            0.2798968255519867
+          ],
+          [
+            0.18008027970790863,
+            -0.9405168294906616,
+            -0.2880954146385193,
+            -0.31067782640457153
+          ],
+          [
+            -0.684260904788971,
+            -0.3301829993724823,
+            0.6502045392990112,
+            1.7370485067367554
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_hand_l_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.12676632404327393,
+          0.16886337101459503,
+          0.13510547578334808
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.9964212775230408,
+            0.0808628648519516,
+            -0.02460845746099949,
+            0.29912710189819336
+          ],
+          [
+            -0.066474549472332,
+            -0.9295139908790588,
+            -0.36274465918540955,
+            -0.536634624004364
+          ],
+          [
+            -0.05220651999115944,
+            -0.35981056094169617,
+            0.9315631985664368,
+            1.6577229499816895
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_CAT_R1_ARM_R_Twist_Cataphract_Varangian_Gloved_H",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.07508584856987,
+          0.06088430434465408,
+          0.07629422098398209
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.8650885820388794,
+            -0.44667062163352966,
+            0.22826972603797913,
+            -0.2669532597064972
+          ],
+          [
+            0.1916840523481369,
+            -0.7148948311805725,
+            -0.6724451184272766,
+            -0.12452589720487595
+          ],
+          [
+            0.4635504186153412,
+            -0.5379689335823059,
+            0.7040669918060303,
+            1.8048760890960693
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_hand_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.07242517918348312,
+          0.15520012378692627,
+          0.11510580778121948
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            -0.7672598958015442,
+            -0.5193547010421753,
+            0.37627488374710083,
+            -0.37281492352485657
+          ],
+          [
+            0.09206574410200119,
+            -0.6698211431503296,
+            -0.7367927432060242,
+            -0.29395708441734314
+          ],
+          [
+            0.6346936225891113,
+            -0.5306693911552429,
+            0.561741828918457,
+            1.677376627922058
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_thumb_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.062276195734739304,
+          0.08675315976142883,
+          0.066856250166893
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.8943207859992981,
+            0.19172857701778412,
+            -0.4042648673057556,
+            -0.36090660095214844
+          ],
+          [
+            0.41138216853141785,
+            -0.7076500654220581,
+            0.5744534730911255,
+            -0.33341115713119507
+          ],
+          [
+            -0.1759386956691742,
+            -0.6800532341003418,
+            -0.7117401361465454,
+            1.6620031595230103
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_index_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.048400167375802994,
+          0.06674546003341675,
+          0.05211116373538971
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.3941589295864105,
+            0.17212001979351044,
+            0.9027810096740723,
+            -0.41344720125198364
+          ],
+          [
+            -0.8155497908592224,
+            -0.38735491037368774,
+            0.4299246072769165,
+            -0.3941937983036041
+          ],
+          [
+            0.4236953556537628,
+            -0.9057209491729736,
+            -0.01230708323419094,
+            1.6257281303405762
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_index_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.0428934246301651,
+          0.05884790048003197,
+          0.043436430394649506
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.4323989450931549,
+            0.51204913854599,
+            -0.7421833276748657,
+            -0.38353708386421204
+          ],
+          [
+            -0.8110657334327698,
+            0.5805034041404724,
+            -0.07202737778425217,
+            -0.39844995737075806
+          ],
+          [
+            0.3939587473869324,
+            0.6331042051315308,
+            0.666314423084259,
+            1.5856499671936035
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_thumb_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.04783375933766365,
+          0.06064422428607941,
+          0.04790021851658821
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.8747221231460571,
+            0.08459186553955078,
+            -0.47718462347984314,
+            -0.3533271551132202
+          ],
+          [
+            0.4341459572315216,
+            -0.5743350982666016,
+            0.6940149068832397,
+            -0.36138591170310974
+          ],
+          [
+            -0.2153557389974594,
+            -0.8142379522323608,
+            -0.5391090512275696,
+            1.6351191997528076
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_pinky_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.04874761030077934,
+          0.08683168888092041,
+          0.05661088600754738
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.1908523142337799,
+            -0.01314947847276926,
+            0.9815305471420288,
+            -0.43029850721359253
+          ],
+          [
+            -0.7304927110671997,
+            -0.6698309183120728,
+            0.133065864443779,
+            -0.32843342423439026
+          ],
+          [
+            0.6557101011276245,
+            -0.7423967719078064,
+            -0.13744430243968964,
+            1.6018667221069336
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_middle_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.05159563943743706,
+          0.07594909518957138,
+          0.054258573800325394
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.35468482971191406,
+            0.5222457051277161,
+            0.7755367755889893,
+            -0.42317306995391846
+          ],
+          [
+            -0.7904640436172485,
+            -0.2755162715911865,
+            0.5470438003540039,
+            -0.3745556175708771
+          ],
+          [
+            0.49936482310295105,
+            -0.8070619106292725,
+            0.31509509682655334,
+            1.6167241334915161
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_pinky_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.043459996581077576,
+          0.05810007452964783,
+          0.044734809547662735
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.11021777242422104,
+            0.6406790018081665,
+            -0.7598567605018616,
+            -0.40411436557769775
+          ],
+          [
+            -0.7672764658927917,
+            0.5408081412315369,
+            0.3446924090385437,
+            -0.34974291920661926
+          ],
+          [
+            0.631773829460144,
+            0.5450291633605957,
+            0.5511847734451294,
+            1.5719341039657593
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_thumb_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.04851658642292023,
+          0.062223151326179504,
+          0.04749923571944237
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.7942351698875427,
+            -0.41552063822746277,
+            -0.443319708108902,
+            -0.3500905930995941
+          ],
+          [
+            0.5202820897102356,
+            0.0882270559668541,
+            0.8494248390197754,
+            -0.38336092233657837
+          ],
+          [
+            -0.3138405382633209,
+            -0.9052945971488953,
+            0.2862612009048462,
+            1.603965401649475
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_ring_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.04955161735415459,
+          0.08515655249357224,
+          0.059887878596782684
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.37657639384269714,
+            0.5151126980781555,
+            0.7699669003486633,
+            -0.42943665385246277
+          ],
+          [
+            -0.772885262966156,
+            -0.2835237681865692,
+            0.5676824450492859,
+            -0.3511497378349304
+          ],
+          [
+            0.5107245445251465,
+            -0.8088715076446533,
+            0.29135435819625854,
+            1.6072678565979004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_ring_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.04405457153916359,
+          0.06388335675001144,
+          0.04405044764280319
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.4260624051094055,
+            0.18267807364463806,
+            -0.8860583305358887,
+            -0.38599297404289246
+          ],
+          [
+            -0.7581034302711487,
+            0.6065719723701477,
+            -0.23947830498218536,
+            -0.3483371436595917
+          ],
+          [
+            0.493710994720459,
+            0.7737563848495483,
+            0.39692625403404236,
+            1.5761922597885132
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_middle_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.044973988085985184,
+          0.0625278428196907,
+          0.04458025470376015
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.3989419639110565,
+            0.166028693318367,
+            -0.9018194079399109,
+            -0.37687087059020996
+          ],
+          [
+            -0.7744932174682617,
+            0.5875315070152283,
+            -0.23444849252700806,
+            -0.37137240171432495
+          ],
+          [
+            0.49092310667037964,
+            0.7919842004776001,
+            0.36297914385795593,
+            1.5851978063583374
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_index_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.03922085464000702,
+          0.06277360767126083,
+          0.04153306409716606
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.4388648271560669,
+            0.8731141090393066,
+            0.21229510009288788,
+            -0.4078805148601532
+          ],
+          [
+            -0.8238549828529358,
+            0.29667559266090393,
+            0.48295584321022034,
+            -0.40672174096107483
+          ],
+          [
+            0.3586929142475128,
+            -0.386852890253067,
+            0.8495194911956787,
+            1.5964359045028687
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_middle_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.04064132273197174,
+          0.0661020427942276,
+          0.039587389677762985
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.4178360104560852,
+            0.8933054804801941,
+            -0.16558071970939636,
+            -0.40373989939689636
+          ],
+          [
+            -0.784622848033905,
+            0.44668957591056824,
+            0.4299241304397583,
+            -0.3848079442977905
+          ],
+          [
+            0.4580175280570984,
+            -0.04971938952803612,
+            0.887550950050354,
+            1.5866931676864624
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_ring_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.04010968655347824,
+          0.06439124047756195,
+          0.03777496889233589
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.43730559945106506,
+            0.885820746421814,
+            -0.15519386529922485,
+            -0.41104206442832947
+          ],
+          [
+            -0.7672503590583801,
+            0.4575134217739105,
+            0.4494536519050598,
+            -0.3612745702266693
+          ],
+          [
+            0.46913909912109375,
+            -0.07747603207826614,
+            0.879719078540802,
+            1.578382968902588
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_pinky_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.043062467128038406,
+          0.06088456138968468,
+          0.04147601127624512
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            0.1488681435585022,
+            0.97125244140625,
+            0.18576055765151978,
+            -0.43071305751800537
+          ],
+          [
+            -0.7630415558815002,
+            -0.006658612284809351,
+            0.6463148593902588,
+            -0.34956052899360657
+          ],
+          [
+            0.6289716958999634,
+            -0.23795883357524872,
+            0.7401148080825806,
+            1.5784509181976318
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Closed_pelvis_Mameluke_Fitted_Tapered_Sash_R4",
+        "type": "PASSIVE",
+        "shape": "CONVEX_HULL",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.5172476768493652,
+          0.28059694170951843,
+          0.4370136260986328
+        ],
+        "kinematic": true,
+        "world": [
+          [
+            1.0,
+            -1.7186225316143111e-12,
+            1.5922077523100597e-07,
+            -1.2855494446739613e-11
+          ],
+          [
+            1.51362684164269e-07,
+            -0.31026530265808105,
+            -0.9506500959396362,
+            -0.2500000298023224
+          ],
+          [
+            4.9402316903979226e-08,
+            0.9506500959396362,
+            -0.31026530265808105,
+            1.516707181930542
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "name": "MAM_R70_Control_Cube",
+        "type": "ACTIVE",
+        "shape": "BOX",
+        "hide_viewport": false,
+        "group": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "dimensions": [
+          0.20000000298023224,
+          0.20000000298023224,
+          0.20000000298023224
+        ],
+        "kinematic": false,
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ]
+  },
+  "control_cube_samples": [
+    {
+      "frame": 1,
+      "cube_z": 2.0,
+      "ground_z": 0.0,
+      "shield_z": 1.6928743124008179,
+      "sabre_z": 1.6449477672576904
+    },
+    {
+      "frame": 11,
+      "cube_z": 1.693711280822754,
+      "ground_z": 0.0,
+      "shield_z": 1.500672459602356,
+      "sabre_z": 1.581845760345459
+    },
+    {
+      "frame": 21,
+      "cube_z": 0.7805177569389343,
+      "ground_z": 0.0,
+      "shield_z": 0.1485656201839447,
+      "sabre_z": 0.43905019760131836
+    },
+    {
+      "frame": 31,
+      "cube_z": 0.2007858008146286,
+      "ground_z": 0.0,
+      "shield_z": 0.8421248197555542,
+      "sabre_z": 0.6516398191452026
+    },
+    {
+      "frame": 41,
+      "cube_z": 0.1019987091422081,
+      "ground_z": 0.0,
+      "shield_z": 0.9302083849906921,
+      "sabre_z": 0.2611824572086334
+    },
+    {
+      "frame": 51,
+      "cube_z": 0.10199999809265137,
+      "ground_z": 0.0,
+      "shield_z": 0.4364509582519531,
+      "sabre_z": -0.6707512736320496
+    },
+    {
+      "frame": 61,
+      "cube_z": 0.10199999809265137,
+      "ground_z": 0.0,
+      "shield_z": -0.5583725571632385,
+      "sabre_z": -2.088876962661743
+    },
+    {
+      "frame": 71,
+      "cube_z": 0.10199999809265137,
+      "ground_z": 0.0,
+      "shield_z": -1.9847009181976318,
+      "sabre_z": -3.9435551166534424
+    },
+    {
+      "frame": 81,
+      "cube_z": 0.10199999809265137,
+      "ground_z": 0.0,
+      "shield_z": -3.7826297283172607,
+      "sabre_z": -6.190213680267334
+    },
+    {
+      "frame": 91,
+      "cube_z": 0.10199999809265137,
+      "ground_z": 0.0,
+      "shield_z": -5.900571346282959,
+      "sabre_z": -8.78883171081543
+    },
+    {
+      "frame": 101,
+      "cube_z": 0.10199999809265137,
+      "ground_z": 0.0,
+      "shield_z": -8.294098854064941,
+      "sabre_z": -11.703474998474121
+    },
+    {
+      "frame": 111,
+      "cube_z": 0.10199999809265137,
+      "ground_z": 0.0,
+      "shield_z": -10.924954414367676,
+      "sabre_z": -14.901876449584961
+    },
+    {
+      "frame": 121,
+      "cube_z": 0.10199999809265137,
+      "ground_z": 0.0,
+      "shield_z": -13.7601900100708,
+      "sabre_z": -18.355066299438477
+    }
+  ],
+  "scope": "Actual production physics setup plus independent cube outside actor; no candidate repair or certification"
+}

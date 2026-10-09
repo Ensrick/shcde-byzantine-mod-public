@@ -1,0 +1,329 @@
+{
+  "source_body_sha256": "6c8644a6bbd39c58426b43d004f68c8e32d048323c0e4db8e5ce32436047a0da",
+  "raw": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r70\\props_native_raw_helmet_fit.npz",
+  "raw_sha256": "1d5ee871b0a01f255843066ce0982a5c95f52a7d9884f53d8eaec9aab6a8ff02",
+  "release": 15,
+  "kinematic_frames": [
+    1,
+    14
+  ],
+  "solver": "Blender 4.4 native Bullet; gravity only, no wind/noise",
+  "substeps": 40,
+  "iterations": 100,
+  "raw_frames": 233,
+  "shield_mass_kg": 4.0,
+  "sabre_mass_kg": 1.3,
+  "centered_actual_geometry": true,
+  "hollow_handle_compound_cells": 31,
+  "closed_visible_body_colliders": [
+    {
+      "name": "MAM_R70_Closed_clavicle_r_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "clavicle_r",
+      "vertices": 170,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_clavicle_l_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "clavicle_l",
+      "vertices": 200,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_spine_03_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "spine_03",
+      "vertices": 304,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_spine_02_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "spine_02",
+      "vertices": 67,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_spine_01_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "spine_01",
+      "vertices": 72,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_pelvis_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "pelvis",
+      "vertices": 257,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_thigh_l_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "thigh_l",
+      "vertices": 259,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_thigh_r_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "thigh_r",
+      "vertices": 266,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_neck_01_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "neck_01",
+      "vertices": 120,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_upperarm_r_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "upperarm_r",
+      "vertices": 185,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_upperarm_l_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "upperarm_l",
+      "vertices": 174,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_lowerarm_l_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "lowerarm_l",
+      "vertices": 230,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_lowerarm_r_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "lowerarm_r",
+      "vertices": 217,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_CAT_R1_ARM_R_Twist_Mameluke_Dark_Metal_Lamellar_",
+      "bone": "CAT_R1_ARM_R_Twist",
+      "vertices": 188,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_MAM_R19_ARM_L_Twist_Mameluke_Dark_Metal_Lamellar",
+      "bone": "MAM_R19_ARM_L_Twist",
+      "vertices": 189,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_calf_l_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "calf_l",
+      "vertices": 279,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_calf_r_Mameluke_Dark_Metal_Lamellar_R8",
+      "bone": "calf_r",
+      "vertices": 204,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_calf_l_Cataphract_Varangian_Bracers_Greaves_Boot",
+      "bone": "calf_l",
+      "vertices": 1157,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_foot_l_Cataphract_Varangian_Bracers_Greaves_Boot",
+      "bone": "foot_l",
+      "vertices": 222,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_ball_l_Cataphract_Varangian_Bracers_Greaves_Boot",
+      "bone": "ball_l",
+      "vertices": 59,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_calf_r_Cataphract_Varangian_Bracers_Greaves_Boot",
+      "bone": "calf_r",
+      "vertices": 1157,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_foot_r_Cataphract_Varangian_Bracers_Greaves_Boot",
+      "bone": "foot_r",
+      "vertices": 222,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_ball_r_Cataphract_Varangian_Bracers_Greaves_Boot",
+      "bone": "ball_r",
+      "vertices": 59,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_MAM_R19_ARM_L_Twist_Cataphract_Varangian_Bracers",
+      "bone": "MAM_R19_ARM_L_Twist",
+      "vertices": 610,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_lowerarm_l_Cataphract_Varangian_Bracers_Greaves_",
+      "bone": "lowerarm_l",
+      "vertices": 678,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_CAT_R1_ARM_R_Twist_Cataphract_Varangian_Bracers_",
+      "bone": "CAT_R1_ARM_R_Twist",
+      "vertices": 620,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_lowerarm_r_Cataphract_Varangian_Bracers_Greaves_",
+      "bone": "lowerarm_r",
+      "vertices": 671,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_lowerarm_l_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "lowerarm_l",
+      "vertices": 228,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_upperarm_l_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "upperarm_l",
+      "vertices": 63,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_MAM_R19_ARM_L_Twist_Cataphract_Varangian_Gloved_",
+      "bone": "MAM_R19_ARM_L_Twist",
+      "vertices": 52,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_hand_l_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "hand_l",
+      "vertices": 1117,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_CAT_R1_ARM_R_Twist_Cataphract_Varangian_Gloved_H",
+      "bone": "CAT_R1_ARM_R_Twist",
+      "vertices": 17,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_hand_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "hand_r",
+      "vertices": 148,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_thumb_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "thumb_01_r",
+      "vertices": 45,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_index_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "index_01_r",
+      "vertices": 52,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_index_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "index_03_r",
+      "vertices": 78,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_thumb_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "thumb_02_r",
+      "vertices": 51,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_pinky_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "pinky_01_r",
+      "vertices": 78,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_middle_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "middle_01_r",
+      "vertices": 52,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_pinky_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "pinky_03_r",
+      "vertices": 82,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_thumb_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "thumb_03_r",
+      "vertices": 98,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_ring_01_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "ring_01_r",
+      "vertices": 58,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_ring_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "ring_03_r",
+      "vertices": 79,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_middle_03_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "middle_03_r",
+      "vertices": 78,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_index_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "index_02_r",
+      "vertices": 40,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_middle_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "middle_02_r",
+      "vertices": 40,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_ring_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "ring_02_r",
+      "vertices": 41,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_pinky_02_r_Cataphract_Varangian_Gloved_Hands_R2",
+      "bone": "pinky_02_r",
+      "vertices": 34,
+      "envelope_m": 0.015
+    },
+    {
+      "name": "MAM_R70_Closed_pelvis_Mameluke_Fitted_Tapered_Sash_R4",
+      "bone": "pelvis",
+      "vertices": 9504,
+      "envelope_m": 0.015
+    }
+  ],
+  "mesh_colliders": [
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Mameluke_R70_Falling_Saddle_Underlap",
+    "Mameluke_Lower_Helmet_R14",
+    "Mameluke_Folded_Helmet_Rim_Wrap_R24",
+    "CC0_Head_Only",
+    "Mameluke_R38_BR_Riding_Quiver",
+    "Mameluke_R38_Curved_Leather_Bow_Case",
+    "Mameluke_R38_Matching_Sabre_Scabbard"
+  ],
+  "hand_envelope_collision_enabled_from": 20,
+  "status": "PROTOTYPE; actual surface/floor and complete saved motion review required",
+  "installed": false
+}

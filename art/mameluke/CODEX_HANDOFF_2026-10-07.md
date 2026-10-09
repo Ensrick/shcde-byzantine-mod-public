@@ -1,5 +1,40 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## R70 ordinary saber/shield death ready for native review — 2026-10-09
+
+Current candidate: design_r70/scene_receipt.json, native C: scene SHA
+c786bd90c9008f12b4794107a059b8d8e91e55947e3a2fcbab6076c1822de88a.
+Complete fall, release/settle of own Seljuk shield and saber, and1s corpse hold.
+Original fists, guarded joints, appearance and prior attacks are protected.
+Body385 reopened phases, equipped465 phases and actual local render-bow465
+phases pass. All291 native frames/three views inspected; full117-frame GIF is
+design_r70/mameluke_ordinary_death_r70.gif (5.85s). Sources, causal failures,
+checks and reproduction in design_r70/README.md, INCIDENT.md, REPRODUCE.md,
+SELF_AUDIT.md and visual_review.json. Numeric passes are not author acceptance.
+
+Next: author reviews this complete ordinary saber death, particularly the
+midfall rider trajectory. Own-kit floor fit adds up to348mm at40; source fall
+and guarded arm transition are a candidate, not physically validated motion.
+Shield rocks while settling and is fixed at the final hold. If corrected,
+retain this native scene/receipt and rerun actual equipped/material review.
+Then adapt ordinary lance using the corrected R67 grip/wrap and current kit;
+do not unhide the old R42 lance and assume it matches the approved R67 sleeve.
+Arrow death is separate next coverage. Preserve R69 timing approval. No sprites,
+runtime, installation or game launch; full Mameluke remains open.
+
+## Current direction: resume ordinary death — 2026-10-08
+
+Author: "Ok, the cataphract death animation is in place". Prior donor hold is
+released. R70 uses the actual approved Cataphract R72 shared shield-drop master,
+scene hash f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c,
+with current R69 Mameluke saber appearance. Seventy common rest bones match;
+five extra native Mameluke left-arm controls remain protected. See design_r70/
+intake.json, README.md and INCIDENT.md. Ordinary saber/shield death is being
+developed; dense reopened/equipped/visual acceptance is pending. No Mameluke
+death is review-ready yet. Lance and arrow versions remain separate coverage.
+D: is full; only new R70 outputs move to the owned C: art directory listed in
+README. Original sources/captures and approved saber scenes are unchanged.
+
 ## Current direction: wait on death donor — 2026-10-08
 
 Author: "Ok, the Cataphract death is undergoing some work. due to the shield,

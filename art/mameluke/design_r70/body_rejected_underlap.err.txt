@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r70\build_body.py", line 114, in <module>
+    assert set(changed)<=set(cloth_names),changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Cataphract_R6_Front_Quarter_Armor', 'Cataphract_R7_Hind_Quarter_Armor', 'Cataphract_R10_Hind_Leather_Hem', 'Cataphract_R15_Split_Front_Leather_Hem', 'Mameluke_R56_Saddle_Rear_Coverage_Underlap']
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r70/build_body.py', exiting.

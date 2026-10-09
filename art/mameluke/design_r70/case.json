@@ -1,0 +1,54 @@
+{
+  "author_request": "Resume Mameluke mounted deaths now that corrected Cataphract death is in place",
+  "starting_private_commit": "42861a45",
+  "donor": {
+    "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\Cataphract_Shared_Shield_Drop_R72_Review.blend",
+    "sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+    "frames": [
+      1,
+      193
+    ],
+    "fps": 40
+  },
+  "recipient": {
+    "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r69\\upward\\Mameluke_R69_Sabre_retimed_upward_Playable.blend",
+    "sha256": "c3d49fb80bbfbca79f3ac877c5564904116a08f9247113a83f3f181cc8535896",
+    "frames": [
+      1,
+      40
+    ],
+    "fps": 40
+  },
+  "source_approval": {
+    "date": "2026-10-08",
+    "status": "3D-APPROVED shown R72 previews",
+    "author_quote": "Excellent. I think we have almost everything. What's next?",
+    "candidate_commit": "248138ce0de90b698d721909d9c515aacffae5b6",
+    "scene_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+    "shown": {
+      "shared_drop_video_sha256": "0a3fe5e318d3f1048bd54f9c8a019a35d941efa54d76bfe9a9a4d030341d169e",
+      "sixteen_design_gallery_sha256": "83ab3f0b7ec42189b71135034baf01de27ad1a23dc2a8ab7493a3249ed1c5f3d"
+    },
+    "scope": "Shown complete round/white-chevron teardrop shared fall, including inherited horse arrow, rider blood and spear drop, plus all16 mounted shield appearances. One shared carrier and common round-family ground fit. Steel/lance/darkerBlack assembly; approval does not certify a full rendered fall for each other design or other equipment combinations.",
+    "preserved": "R69 ordinary death and R71 shown approvals remain intact. R70 evidence is historical; its inherited arrow/blood components appear in the now-approved R72 shown action.",
+    "remaining": "Current-kit cheer, full action/loadout compatibility, source freeze, all required facing/team-mask export, native routing and in-game acceptance. No export or installation."
+  },
+  "reference_scope": "Human-authored Quaternius CC0 horse Death plus existing local donor rider/gear physics adaptation; no human mounted-death mocap claim",
+  "allowed": "Separate ordinary saber/Seljuk-shield complete fall, source-relative whole body, guarded recipient arm transition, own prop release and bounded whole-rider/rigid-prop floor fitting; original proportions/fists/geometry/shaders preserved except explicit four matched horse control derivatives and separately derived underlap",
+  "action": {
+    "start": 1,
+    "end": 233,
+    "fps": 40,
+    "corpse_hold_from": 193,
+    "loadout": "saber and Seljuk shield; lance hidden"
+  },
+  "candidate": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r70\\Mameluke_R70_Ordinary_Death_Sabre_Complete_Kit_Floor_Review.blend",
+  "candidate_sha256": "c786bd90c9008f12b4794107a059b8d8e91e55947e3a2fcbab6076c1822de88a",
+  "review": "Native complete action reviewed by authoring agent; ready for author review, not approved or installed",
+  "lance_and_arrow_deaths": "separate pending coverage",
+  "sprite_export": false,
+  "installed": false,
+  "game_acceptance": false,
+  "intake_receipt": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r70\\intake.json",
+  "intake_receipt_sha256": "3900399dd68e67aa717f690d6367e2c3ae81a20ffebc308538807283ad579d71"
+}
