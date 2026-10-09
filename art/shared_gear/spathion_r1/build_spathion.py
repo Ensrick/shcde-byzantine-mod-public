@@ -23,7 +23,7 @@ REVIEW.mkdir(exist_ok=True)
 BLADE_BASE = 0.095
 BLADE_TIP = 0.875
 BLADE_WIDTH = 0.060
-BLADE_CURVE_START = 0.780
+BLADE_CURVE_START = 0.760
 BLADE_CURVE_HALF_WIDTH = 0.0235
 GUARD_Z = 0.075
 GRIP_BOTTOM = -0.082
@@ -305,7 +305,7 @@ def blade(root_ob, prefix):
     # with no broad planar strip down the middle of either face.
     sections = []
     # A gentle triangular taper retains width through most of the blade.
-    # Only the final 95 mm curves inward more strongly to a sharp fighting tip;
+    # Only the final 115 mm curves inward more strongly to a sharp fighting tip;
     # the photographed replica's slightly blunt point is not copied.
     for k in range(9):
         t = k/8
