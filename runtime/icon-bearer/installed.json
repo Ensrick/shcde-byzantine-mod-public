@@ -1,16 +1,28 @@
 {
   "schema": "byzantine-icon-bearer-controller/1",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "state": "INSTALLED",
-  "sourceCommit": "46b4c94de5d320868689b807c8cc9169d581cef4",
-  "installed": "2026-10-08T08:12:08.4462539-05:00",
+  "sourceCommit": "59c3fba82d0ecc5812716be9563df0fb370bed0f",
+  "installed": "2026-10-08T22:35:12.7441132-05:00",
   "target": "BepInEx/plugins/ByzantineIconBearerController",
-  "backup": "runtime/icon-bearer/backups/20261008-081207-controller",
+  "backup": "runtime/icon-bearer/backups/20261008-223509-controller",
   "hadPrevious": true,
-  "ownerDllSha256": "7EA3C9C9AA62C02CD830318E9F28D48BB74D046546716FB7697F77990860A929",
+  "ownerDllSha256": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
   "approvedSceneSha256": {
     "thrust": "8cfbf0e32351778d72e4ae1a85a76e1b3f7ec502fbba7d2f924d071d66bda560",
-    "cut": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53"
+    "cut": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218"
+  },
+  "cut": {
+    "sceneSha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+    "rate": 0.8,
+    "intendedSeconds": 1.53125,
+    "nativeSeconds": 1.525,
+    "updates": 61,
+    "phases": 64,
+    "facings": 8,
+    "authorWords": "Install, the the cloak rest issue is fixed",
+    "clockRegression": "committed0.1.5 Rule RED; candidate real Paint full clock GREEN in desktop and installed game Mono, controlled Unity/native snapshots",
+    "historicalClothDiagnostics": "retained; visible rest resolved by author"
   },
   "victory": {
     "sceneSha256": "f0713e4e77c94c485644f65ebf6ce98bcd6c45297eaaaa86796813246970c067",
@@ -24,21 +36,21 @@
   },
   "dependencyStack": {
     "schema": "icon-bearer-dependency-stack/1",
-    "checkedAtUtc": "2026-10-08T13:12:06.9073614Z",
+    "checkedAtUtc": "2026-10-09T03:35:07.236656Z",
     "passed": true,
     "scriptExtender": {
       "schema": 1,
-      "checkedAtUtc": "2026-10-08T08:12:04.9689482-05:00",
+      "checkedAtUtc": "2026-10-08T22:35:05.7960817-05:00",
       "policy": "exact latest official published stable assembly version; fail closed when unknown",
       "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
-      "latestTag": "v2.14.0",
-      "latestVersion": "2.14.0.0",
-      "latestReleasedAtUtc": "2026-10-08T05:18:20.232-05:00",
-      "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.0",
-      "officialCommit": "5049b5d051d0face848cc2eb098db1fedf5451a7",
+      "latestTag": "v2.14.1",
+      "latestVersion": "2.14.1.0",
+      "latestReleasedAtUtc": "2026-10-08T09:31:34.262-05:00",
+      "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+      "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
       "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
-      "installedVersion": "2.14.0.0",
-      "installedSha256": "EF943914B24CF1EEC313FF427E9F34F7CBE8711D1437BC106AB853E4638DEA9B",
+      "installedVersion": "2.14.1.0",
+      "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
       "state": "CURRENT",
       "passed": true,
       "current": true,
@@ -50,7 +62,7 @@
       "officialRelease": "https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5",
       "archiveSha256": "82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4"
     },
-    "seArchiveSha256": "9566e10b865f7a23d8fa8dfb572be7f1f729cb18b10fd2d820714c5ba420b34a",
+    "seArchiveSha256": "9c3edd3b9dc101b080b4467ed4bb44a373ed0639f6a5717a3593b418c39895c6",
     "members": [
       {
         "kind": "SE",
@@ -75,12 +87,12 @@
       {
         "kind": "SE",
         "path": "BepInEx/patchers/SHCDESE.KillSwitch/SHCDESE.KillSwitch.Preloader.dll",
-        "sha256": "79F99DB95F25687810E7A93588E4F51DE4707FB560D4D33232E408873A622BEF"
+        "sha256": "1757162EC629D86AD58A311C32FC022B92770EEEC5D2E8962B246FAD81B3E453"
       },
       {
         "kind": "SE",
         "path": "BepInEx/patchers/SHCDESE.KillSwitch/SHCDESE.KillSwitch.Preloader.pdb",
-        "sha256": "069763EB15B4BD5FAB4DF04B85E1E7F5E22578246FF8EBB598D38819F5D4BF72"
+        "sha256": "FD40845497BA0A81FAA3570E3803C22042F950A01491565149D1B31B7417DC02"
       },
       {
         "kind": "SE",
@@ -170,7 +182,7 @@
       {
         "kind": "SE",
         "path": "BepInEx/plugins/000shcdese/info.json",
-        "sha256": "827C1F09FFB703185E33C9F2E2FA05096FAF38864442FBAD82CE392FF7C6F028"
+        "sha256": "88F1540A9F97321C483EC29178DFCDCB235690ECE748D6192AD3F89F902CCE05"
       },
       {
         "kind": "SE",
@@ -340,32 +352,32 @@
       {
         "kind": "SE",
         "path": "BepInEx/plugins/000shcdese/SHCDESE.dll",
-        "sha256": "EF943914B24CF1EEC313FF427E9F34F7CBE8711D1437BC106AB853E4638DEA9B"
+        "sha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780"
       },
       {
         "kind": "SE",
         "path": "BepInEx/plugins/000shcdese/shcdese.manifest.json",
-        "sha256": "531C353B12362421EE7A602CAA8295DEFD011C323F9AB2CC865137068E261437"
+        "sha256": "75F08AA47BCC8BA4E3E90232306D7372B346E6F1289974F5B41B66AE1845F566"
       },
       {
         "kind": "SE",
         "path": "BepInEx/plugins/000shcdese/shcdese.manifest.sig",
-        "sha256": "0373C2F94DD231FC97F4F0597E2AE7A058A8D4FD5774BF6570350069EE7CA4DA"
+        "sha256": "C5A68BD0A87B0BB5A9AC83AB46CB79FB1C409DB77E06F117B18369D964286760"
       },
       {
         "kind": "SE",
         "path": "BepInEx/plugins/000shcdese/SHCDESE.NativeCrashHandler.dll",
-        "sha256": "D605F9ADCD77E926C0B6A539390DA4B6AC80795915A6368543CD7334DC5224D6"
+        "sha256": "7872BB8F22E4B34FCF412C564130330CC716CB0033588A9E3DE0BFEDADA643DE"
       },
       {
         "kind": "SE",
         "path": "BepInEx/plugins/000shcdese/SHCDESE.pdb",
-        "sha256": "4EB28A7DB694DA1C4A52FEB49E41CE94CB21207FE848E2CE25D0EAAA30744A12"
+        "sha256": "4534117BEA7144AE78AD51CDA4C564024AA11C4C8A4682194B7896636EF35BBD"
       },
       {
         "kind": "SE",
         "path": "BepInEx/plugins/000shcdese/SHCDESE.xml",
-        "sha256": "1EE1E9813E0E9C9BC4D1FD85A210BB796140EA31C886DC853315A3661A491454"
+        "sha256": "E8B31AFE73A51F88ADE4053E8543A39E1397B126EC5F520C748C90DFB5FC5FC2"
       },
       {
         "kind": "SE",
@@ -1436,42 +1448,44 @@
     "configPreserved": true,
     "limits": "Fresh currency and complete executable bundle authenticity; feature activation and live acceptance require separate evidence."
   },
+  "abiSummary": {
+    "Targets": 24,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
   "nativeMenuConfig": {
-    "changed": true,
-    "baselineSha256": "C923545D570976E5E5A835D30B9985C79F957D2A33FBC3C7F7A74F7B10DCA970",
-    "setting": "Editor/BroadCheer=true",
-    "reason": "Native menu auxiliary button must start the shared developer audition; no DLL/UI edit.",
-    "sha256": "B3636EEB5BA83ACF235E70CA527E9EE3A1EBA0816A018AAEE9E9A9D61B9AE6AB",
-    "backup": "runtime/icon-bearer/backups/20261008-081207-controller/native-cheer-config-before.cfg"
+    "sha256": "CE0115E24B7B4AD006DF2D2C9FACBFAE0D339EF7BFCF952561B6DC4E35C73BB5",
+    "changed": false
   },
   "files": [
     {
       "name": "ByzantineIconBearerController.dll",
-      "sha256": "505CAE507D775D5DC22A999E47D457CCCBB8886B3F2680EAB0929EC3C86E1E4B"
+      "sha256": "523C5787F8A04A7E666079921C9B06842CF0C181EA10B1DA67D074DA56ACD96F"
     },
     {
       "name": "info.json",
-      "sha256": "4AA40A180071CC737B58319184BC77C47FC5654F27732C3C20097BAADF973CF1"
+      "sha256": "FF3062B700BEF9A2BD1BC5362BA9208E0E1EA76402166F01F2C27B700978CAC4"
     },
     {
       "name": "attacks/sources.json",
-      "sha256": "D5C5ADD4C2D3289E25BC1BA04822587949F95FA5C3A659B9C61DDEC8EC1D151C"
+      "sha256": "674062A2DF34328F359125391525C4B8EC7A5230986EE2B75B0D5738E2C04CAD"
     },
     {
       "name": "attacks/manifest.json",
-      "sha256": "ECF5C5067068459A1F6A808FFB2B022AE6C1DF757B179D84EFBEC4012FB83447"
+      "sha256": "DF787D1206124083E988F8DBD622E39C3E312CC5578405E645A12ABB1B2AE668"
     },
     {
       "name": "attacks/frames.tsv",
-      "sha256": "2E9CDC05058CA704829E745E2ECF8111AA1A117DEDA79F296BFDD0671BC01827"
+      "sha256": "805CB7CB2DA80EEBBCE04C73F549B038E796D6C30AAFDB1F8BC1A269F5709289"
     },
     {
       "name": "attacks/page0.png",
-      "sha256": "0A0F43128691BEB1910CF849BF024EDCD077E83AFC168858FED3E5C9674FD65E"
+      "sha256": "7CE0B9F9EFE5DDA33184E793BB329ED1B2F9A80E9C067F23E14B8057E1BEE466"
     },
     {
       "name": "attacks/page0_m.png",
-      "sha256": "58F9080C052B17CFD7E79558F16F022C43BE2D70D9690E24C22601A84F4C57EB"
+      "sha256": "3EF1B4A90BA3C35154744B8A063C22A2C273429D16A5CACF1CE74C5627738967"
     },
     {
       "name": "victory/sources.json",
@@ -1501,22 +1515,23 @@
   "installedMonoChecks": "passed; complete production managed startup and art loader run in isolated process using game embedded Mono and installed managed profile; Unity hosting and native hook are controlled doubles",
   "baselineRegression": "failed commit actual adapter RED (exit17); same fixture candidate GREEN; forced clean builds",
   "serializationRegression": "failed 0.1.1 actual loader RED (exact FileNotFoundException/exit17) in installed Mono; candidate same atlas GREEN",
-  "presentationRegression": "previous 0.1.2 production Paint/full-size sprite and 195/98 attack clocks RED; candidate 95% geometry and 108/64 active-cycle clocks GREEN (accepted playback rate retained)",
+  "presentationRegression": "previous 0.1.2 production Paint/full-size sprite and 195/98 attack clocks RED; candidate95% geometry and61/64 active-cycle clocks GREEN (approved R19 cut, original thrust retained)",
   "presentation": {
     "worldScale": 0.95,
-    "attackPlaybackRate": 1.35,
-    "cutUpdates": 108,
+    "cutPlaybackRate": 0.8,
+    "thrustPlaybackRate": 1.35,
+    "cutUpdates": 61,
     "thrustUpdates": 64,
-    "cutPlayablePhases": 48,
+    "cutPlayablePhases": 64,
     "thrustPlayablePhases": 56,
     "meleeAudio": "OPEN I-09; no audio implementation changed"
   },
   "auditChecks": "passed; 10 session/file/config regressions; loaded versus activated, walk versus run, overwrite and stale-version evidence",
-  "review": "runtime/icon-bearer/CHAINING_REVIEW_2026-10-07.md; formal self-audit; prior attack speed accepted, current size/chaining/orders require author review",
+  "review": "runtime/icon-bearer/CUT_INSTALL_REVIEW_2026-10-08.md; formal self-audit; R19 cut/source timing author approved, new installed action/continuous chaining await author live verdict",
   "diagnostics": "IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true",
   "atlasChecks": "1024 frames; all facings, hashes, page bounds, pivots and mask strength verified",
   "others": {
-    "count": 4206,
+    "count": 4240,
     "unchanged": true
   },
   "liveAcceptance": "pending"

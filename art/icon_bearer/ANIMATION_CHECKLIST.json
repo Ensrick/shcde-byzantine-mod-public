@@ -65,14 +65,18 @@
    "review": "review/varangian_cut_timing_r19",
    "author_words": "Good, that's good! Use that",
    "pending_revision": {
-    "state": "rendered_pending_native_install",
+    "state": "installed_pending_author_live_acceptance",
     "timing_approved": true,
     "case": "art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json",
     "rate": 0.8,
     "cloth_return": "AUTHOR_RESOLVED: Install, the the cloak rest issue is fixed",
     "exported": true,
-    "installed": false,
-    "delivery_record": "art/icon_bearer/review/varangian_cut_install_r20/INSTALL_CURRENT.json"
+    "installed": true,
+    "delivery_record": "art/icon_bearer/review/varangian_cut_install_r20/INSTALL_CURRENT.json",
+    "controller_version": "0.1.6",
+    "source_commit": "59c3fba82d0ecc5812716be9563df0fb370bed0f",
+    "native_updates": 61,
+    "live_acceptance": "pending"
    },
    "approval_scope": "Author-approved R17/R19 at80%; author confirms visible cloak rest fixed. Historical measured diagnostics retained.",
    "playback_profile": "art/icon_bearer/cut_playback.json",
@@ -84,7 +88,7 @@
     "review": "review/free_cape_r85",
     "author_words": "That'll do (R82); Excellent! Next (R84D); this actually looks good. Some clipping is unavoidable. (R85W)"
    },
-   "delivery_state": "RENDERED"
+   "delivery_state": "INSTALLED"
   },
   {
    "id": "death_arrow",

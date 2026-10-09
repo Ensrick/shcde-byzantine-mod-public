@@ -1,5 +1,5 @@
 {
-  "state": "RENDERED",
+  "state": "INSTALLED",
   "version_candidate": "0.1.6",
   "final_commit": "1cb4229fbd743903876fe23f42886b49afa9831d",
   "source_clock_approval_commit": "36ae6a8451063802c73fcf646bc3458a79e216a5",
@@ -11,7 +11,13 @@
   "render_checks": "art/icon_bearer/review/varangian_cut_install_r20/RENDER_CHECKS.json",
   "prior_thrust_preserved_exactly": true,
   "agent_visual_review": "All512 actual cut atlas crops viewed in8 sequential64-crop sheets at native pixel dimensions, including all8facings and full recovery. Body/equipment/shadows/folded banner/cape consistent with approved R17/R19 source; no canvas clipping. Static sheet inspection, not continuous playback or live game.",
-  "game_installed": false,
+  "game_installed": true,
   "live_acceptance": "pending",
-  "authoritative_game_receipt": "runtime/icon-bearer/installed.json"
+  "authoritative_game_receipt": "runtime/icon-bearer/installed.json",
+  "version": "0.1.6",
+  "source_commit": "59c3fba82d0ecc5812716be9563df0fb370bed0f",
+  "installed_at": "2026-10-08T22:35:12.7441132-05:00",
+  "owned_hashes_verified": 12,
+  "rollback": "runtime/icon-bearer/backups/20261008-223509-controller",
+  "verification": "art/icon_bearer/review/varangian_cut_install_r20/INSTALL_VERIFY.json"
 }
