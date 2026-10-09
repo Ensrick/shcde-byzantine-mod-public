@@ -52,6 +52,18 @@ Downloads/Byzantine Animal Actions R2. Nothing here replaces a live verdict.
    ledgers explicitly on Windows; a metadata-only staging probe stopped at
    cp1252 decoding before any registry removal, then succeeded with UTF-8.
 
+Metadata follow-up: main committed/index C-LAND-03 had exactly one item, but
+the generic row replacement appended it again to an already-edited working
+JSON. Validator correctly failed on the duplicate. Exactly one owned working
+duplicate was removed; no other item changed. An isolated Git fixture using
+the **actual unchanged rowcommit tool** reproduces RED (two working/one committed)
+and GREEN (one/one when the working append is unapplied), with tool hash/results
+in private work/animals_native_actions_main_r2/rowcommit_regression/results.json.
+Build the row spec first, then remove only your preapplied replacement before
+committing. Additive rows must start with a unique nonblank heading: a leading
+blank causes the tool's first-line presence check to skip the row. Scoped DESIGN
+entries were corrected with nonblank anchors. Art/recipes/game were unaffected.
+
 Recipes, commands, actual failure audit and outputs:
 [companion round guide](../../../shcde-landscape-themes/art/animals/native_actions_r2/README.md).
 Committed gate passed at3cfd544f39; it checks frozen Git recipe bytes, registry,
