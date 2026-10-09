@@ -5,7 +5,18 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
-**Latest state:** `unified_helmet_normal_v1` is REJECTED and stopped,
+**Latest state:** `shoulder_v1` is an unapproved native experiment. Four
+unchanged source mantle points367/375/1098/1102 follow actual animated shoulder
+skin triangles, preserving their original surface offsets. The read-only
+649-time preflight finds85 safe candidates; selected supports have minimum
+15.252163mm body/equipment clearance and17.934330mm floor height. Before any
+native solve, all120 actual generated targets, including half-key interpolation,
+must pass649 body/gear/guard/z0-floor samples and original surface binding error.
+The existing116 supports, original action/body/gear, physics settings and
+collision responses remain. Complete native garment, preservation, visual and
+transport gates remain required. No full review candidate yet.
+
+Historical: `unified_helmet_normal_v1` is REJECTED and stopped,
 not a complete candidate. It changed normal response on only the actual
 helmet collider, preserving the anatomical116-support recipe, rendered body,
 all other collision settings,2mm padding/shell and full saved acceptance gates.
@@ -33,13 +44,23 @@ Subsequent read-only diagnostics supersede earlier interpretations:
 - Both original upper-mantle versions also intersect body/helmet during death;
   switching to the other archived mantle does not establish a clear garment.
 
-Next bounded test: retain the116-target setup and original collision response,
+The single-helmet test retained the116-target setup and original collision response,
 but deactivate the redundant2mm helmet-wall collision modifier. The original
 helmet already encloses material volume; the second shell adds opposing nearby
 collision surfaces. Whether that causes the snag remains a hypothesis. Keep
 the private guard mesh archived for geometric comparisons, and compare actual
-active collision ownership before simulation. Preserve every visible original
-asset and all complete-action acceptance gates. No review candidate yet.
+active collision ownership before simulation. It is REJECTED at standing120:
+chest clasp56/inset4 contacts. Ownership audit confirms prior two responses
+versus one response, with actual original-helmet geometry error0 at nine poses;
+removing the second response is not a correction.
+
+The shoulder-surface attachment preflight preceded the new trial. The116
+current supports have no explicit shoulder-skin anchors. Bind unchanged source
+fabric points to actual animated donor-body triangles with preserved local
+offsets; require all649 body/gear/floor samples before selecting four shoulder
+supports. The first probe includes an empty polygon surface in its BVH set and
+fails before a receipt; V2 excludes only actual empty triangle surfaces. No new
+complete review candidate exists for this route yet.
 
 Historical: `unified_guard_v1` is REJECTED on body/helmet/torso contacts
 at200/210, after passing the earlier170-190 contact phases. No full candidate

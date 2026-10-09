@@ -407,9 +407,30 @@ not be described as physical openings. The actual2580-vertex fitted cloth rest
 has no approximate1micrometre coincident groups, zero-length edges or negligible
 faces, so old collar-alias degeneracy is not reproduced.
 
-The next controlled trial deactivates only the added guard collision modifier.
+The controlled trial deactivated only the added guard collision modifier.
 The original helmet collider remains, with original response settings and116
 targets. The added wall stays archived for geometry comparisons. This tests
 redundant nearby collision surfaces; root cause is still unproven. AdapterV1
 failed compilation before setup/physics; V2 injects into the edit list outside
-string literals. Separate fresh outputs/logs preserve both results.
+string literals. Separate fresh outputs/logs preserve both results. Same-entry
+ownership audits confirm two active responses before versus one afterward and
+actual helmet/collider geometry error0 at nine poses. Native V2 nevertheless
+fails standing120 at the chest clasp56/inset4; it is stopped and rejected.
+
+A read-only shoulder preflight now compares unchanged source points under
+actual donor-body triangle barycentrics and original local offsets through649
+times. Current116 supports include neck, back seam and clasp but no explicit
+shoulder-skin anchors. The first probe fails on an empty polygon BVH; V2 excludes
+only surfaces with no actual triangles. No physics improvement is claimed.
+
+The corrected shoulder preflight finishes649 times and finds85 safe candidates.
+The four selected original points367/375/1098/1102 remain at their exact fitted
+source positions, with minimum15.252163mm body/gear clearance and17.934330mm z0
+floor height. Their targets follow actual animated skin-triangle barycentrics
+and preserved local offsets, rather than a guessed bone rotation. The new
+120-support trial first audits actual generated shape-key targets at all649
+sample times, including linear interpolation, against original rendered body,
+gear, retained helmet guard and floor. Native physics may start only after that
+gate. Full cloth/preservation/visual review is still required; safe targets alone
+are not a working garment. The failed original probe and normal/single-helmet
+trials remain reproducible and explicitly rejected.
