@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.6")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.7")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin
@@ -34,7 +34,7 @@ namespace ByzantineIconBearer
             string folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
             bool tracing = Config.Bind("Diagnostics", "TraceMovement", true, "Bounded exact-unit startup/movement/final-camera observations; no game input. Restart to change.").Value;
             diagnostics = new Diagnostics(log, tracing, Path.Combine(folder, "diagnostics"));
-            diagnostics.Event("awake", "version=0.1.6 movementTracing=" + tracing);
+            diagnostics.Event("awake", "version=0.1.7 movementTracing=" + tracing);
             if (!Config.Bind("General", "Enabled", true, "Exact Icon Bearer fighter behavior and approved sword animations; restart to change.").Value)
             { diagnostics.Event("disabled", "reason=config"); return; }
             diagnostics.Event("library-subscribed");

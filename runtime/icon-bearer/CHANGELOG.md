@@ -1,5 +1,15 @@
 # Byzantine Icon Bearer controller
 
+## 0.1.7 (2026-10-09)
+
+- Replace only the Icon Bearer sword and sheath with the approved R3 Byzantine
+  spathion, including the original animated death drops and all existing banks.
+- Preserve all gameplay, movement, attacks, Cheer, timing, scale, sound and team
+  color rules. Assembly version and startup version label advance for the art
+  release; compiled behavior is compared against installed 0.1.6.
+- Install the three complete sprite banks together with hashes and rollback.
+  Author in-game acceptance of this installation remains pending.
+
 ## 0.1.6 (2026-10-08)
 
 - Deliver the author's approved R17 Varangian sword cut with R19 playback at80% speed.
