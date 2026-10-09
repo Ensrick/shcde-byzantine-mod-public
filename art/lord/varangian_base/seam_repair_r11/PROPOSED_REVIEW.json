@@ -1,0 +1,147 @@
+{
+  "recorded_at_utc": "2026-10-09T02:54:52.490604+00:00",
+  "status": "PROPOSED",
+  "author_approved": false,
+  "exported": false,
+  "installed": false,
+  "source": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\Lord_Right_Diagonal_R7_CUIRASS_PROBE_CLOTH_REVIEW.blend",
+  "source_sha256": "f6420041b06fcb0e221ae0dedd7a33a2b93a2f1666f62f3c52a324bc0a295670",
+  "candidate": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r11\\sewn_v3\\Lord_Right_Diagonal_Seam_R11.blend",
+  "candidate_sha256": "45cdd4437288d5b2bf4f7d46d889dadbc04450a1780f5f587a7b7d5cc5468fca",
+  "sample_archive_sha256": "d9d1d7a8fca46e7ad79a675d72f48052ef10bb75b5c842c1e2c7d1402b3389e5",
+  "recipe_sha256": "bc8cbcf506d9add14dae987126f240d7ea90b4b8ca4708d89aa82618172cdcc7",
+  "original_assets_and_actions_changed": {
+    "meshes": [],
+    "materials": [],
+    "images": [],
+    "original_actions": [],
+    "rest_rig": []
+  },
+  "maximum_body_weapon_error_m": 0,
+  "maximum_declared_replay_error_m": 1.804109130519419e-07,
+  "samples": 361,
+  "topology": {
+    "bridge_faces": 65,
+    "unsewn_shared_edges": [],
+    "nonmanifold_edges": [],
+    "inconsistent_orientation_edges": [],
+    "outer_boundary_edges": 277
+  },
+  "minimum_bridge_area_m2": 4.709692449687715e-06,
+  "aperture_rays": [
+    {
+      "frame": 660.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 704.0,
+      "baseline_aperture_rays": 15,
+      "sewn_hits": 15,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 719.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 760.0,
+      "baseline_aperture_rays": 28,
+      "sewn_hits": 28,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 840.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    }
+  ],
+  "base_bridge_crossings": [],
+  "thick_bridge": {
+    "samples": 361,
+    "shell_faces": 130,
+    "crossings": [],
+    "clear": true,
+    "scope": "Actual evaluated front/back faces of the 65 new seam triangles after Solidify against listed protected body/equipment surfaces at half frames. Does not certify the unchanged fitted mantle, garment self-contact, two short outer seam sidewalls or continuous-time collision."
+  },
+  "proof_images": {
+    "proof_original_v1": {
+      "close_rear_660.png": "bff49f436a1e48feabd0df69a3022272780623eda34a66f0dbca196a1d87531c",
+      "close_rear_704.png": "892660a24137e5d6b6e2973480677b92bf58a64905e85cb8cf7cba099a558db1",
+      "close_rear_719.png": "5f2fe2999cd9f60b4b64ef664eec9dfb48b7d06f74b2858ec51153c090322c5d",
+      "close_rear_760.png": "b518fc3593f8aba29be88eecfae80ac7fbde30c7da12383bf18990f87a9a91ec",
+      "close_rear_840.png": "20f83d083a7625d4795958d163055e879dd066de4c4f92c38d3eb094f5db3fd7",
+      "game_rear_660.png": "30e864f0a9a8a41dd3f4165283a553bf1754352281669d5d7e2a39d0facab884",
+      "game_rear_704.png": "b61bc362f7ebcb34acf88416410c9490801f87830d7905b3a55f3662c23f4f6f",
+      "game_rear_719.png": "995f4faff154aaa8e02746696ecf1b98ac8f2f64f0cca8a2fc6d264eb0f55e52",
+      "game_rear_760.png": "e11eedd4f6f1ae1d3c3b1bbcb46fa33986a16c2f6e7ecfd3190124fb5f943ba8",
+      "game_rear_840.png": "833d1289b2b4aa5bd9f422dcc535e88449a70a6911453cf9f85718d7ef28be3a"
+    },
+    "proof_sewn_v3": {
+      "close_rear_660.png": "110f06225250c7e1567d6d7f4bd9f7c1de4997e3ff1564d40a74af0154ab0396",
+      "close_rear_704.png": "9143aed84da53b2860427da9dee2c2e67f0d73262ecfa7a7bce66b20a883f44e",
+      "close_rear_719.png": "9219bf6be88bfe2a563e2788b4892d8a838536e1536f5a38d5c8094743443905",
+      "close_rear_760.png": "19e7d0027d8b821d03951dc11f37fdc9e7b7e81cc6d887e7461c3c9350ee1c28",
+      "close_rear_840.png": "7ebcf1fdf8510d3afaa807a0b8324e025088a4cffb6ef557ea66cae9b4ff66cb",
+      "game_rear_660.png": "864f8db7eb12f0ccfc7418ce3722121a4901f4ac65e206ad82d9a5b858df862b",
+      "game_rear_704.png": "96e89a65098b00645a5bd4d15e666d512ee8c2600250e9a4b2de65d49975ec2c",
+      "game_rear_719.png": "5ac90951114a988e753e488a53c2896b07bbfa7b8f79bc15b36a583ee4d0ac73",
+      "game_rear_760.png": "108edcc498b67de8c730d0eb31f0515cedcd2c82d7e0efc805ded82ccd64d976",
+      "game_rear_840.png": "5639306ccb4e1ef0fab65a5303b2916028baad221d0be43c3ddf4662ee8cad7f"
+    }
+  },
+  "comparison": {
+    "path": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r11\\Lord_R11_Seam_Before_After.png",
+    "sha256": "c9e251ec2d7c9fe8bd5ed2be949bd98b46aa1b033524e74470cca28d1eb95792"
+  },
+  "video": {
+    "filename": "Lord_Right_R11_Closed_Cloak.mp4",
+    "sha256": "a369896b9cd97252863ef9c2db2d091fa5ef1a00cc6088a10ac871034d9c3b45",
+    "fps": 60,
+    "frames": 181,
+    "duration_seconds": 3.0166666666666666,
+    "transport": [
+      {
+        "video_frame": 1,
+        "mean_absolute_rgb_error_255": 1.0994691890166028
+      },
+      {
+        "video_frame": 91,
+        "mean_absolute_rgb_error_255": 1.0420897190293743
+      },
+      {
+        "video_frame": 181,
+        "mean_absolute_rgb_error_255": 1.3132722701149426
+      }
+    ]
+  },
+  "coverage": {
+    "frames": 181,
+    "angles": 2,
+    "tile_pages": 10,
+    "page_hashes": [
+      "d5cba22c24358f8944fb4f7fddf5cf30069a629b52ef909eb2c0d7cf930fda9e",
+      "caaaaa64ad63224fab1c4750be12f1c41362010c10f9dcb6e77820986bc19aec",
+      "90aee34c517f1775cd418a632baae8bacedcce30d933f901ada411de049ad3e7",
+      "1c99298c19e22938f0c6d96a2832960a373a32f34fdc44aeddfbe412b3a9d945",
+      "c488a185afb10397381368f63eb7caf5d59a24895fdced01d1d36edc08c7c5c6",
+      "837dc984b74e7d057eaa25b982b01c8ffaf19c8581abe96926b2764ed12f4370",
+      "54e31608d06d469acbb77f0cc61d3c97d061b3c59037e38c24717fa02806ad81",
+      "ade3f2033864a8f069502b78373c7898054b3f221f0e0ea2c4c7b8ca35243ee5",
+      "f80592681ead04ddff2b769e299befdc76efcb1749128db0444dcceb01931222",
+      "a592fe483c813a892daa407f8b9f6f087a8e72aed186cc85dbd61a6f7ba2217d"
+    ],
+    "inspection": "Single-agent still-sequence inspection; not realtime playback or author acceptance."
+  },
+  "scope": "Third/right-diagonal attack only. Original 181 integer-frame mantle/cape positions preserved; declared linear display between them, including unchanged R10 derived recovery. Actual connected seam; no new physics solve, body/action/material-graph edits, sprites or install.",
+  "limitations": [
+    "Other actions require separate cloak setup and author review.",
+    "No continuous-time collision or universal garment self-contact certification.",
+    "Thickness normal changes around the join are expected; matching base positions does not imply pixel-identical materials.",
+    "Thick bridge audit excludes two short outer sidewalls and the unchanged fitted mantle."
+  ]
+}
