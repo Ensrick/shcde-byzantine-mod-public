@@ -1,11 +1,12 @@
 {
-  "state": "PROPOSED",
+  "state": "3D-APPROVED",
   "author_report": "Pretty good, a little wonky; Let's try again, maybe apply a force to the body before death",
   "baseline_r4_sha256": "9a8af64c3083e11ccb790bcad027be01be4750153e2a06f6e433456d6f562bb4",
-  "scope": "Fresh impulse-seeded native body solve, same appearance/rig/masses/passive shield. Self-reviewed source preview; no author acceptance or game integration.",
+  "scope": "Force-pulse/guided-settle source motion approved by the author; appearance, rig and frozen proposal evidence retained. No game integration or acceptance.",
   "reference": "Original human-authored UAL1 Death01 already inspected in preceding R4; R4 preserves appearance only, not a human motion benchmark.",
   "candidate_sha256": "611922f1e821886692a96fcc20a4dc283f08288e875ea06d8ea19331eebaf69a",
   "method": "Actual native forward horizontal acceleration4m/s2 over2..6, ordinary gravity restored7. Force-driven onset0..18; artist-guided body finish18..48 toward the preserved unapproved R4 low-rest path. 80kg body with declared segment fractions/selected limb COM,14.5kg worn equipment,5kg shield distributed to left arm and1.3kg released sword. Native body-first Bullet with .25/.8 damping, followed by explicit guided finish; raw raised-hip trajectory retained separately. Native-length left-arm guide5..18 with later settling48..72; passive shield follows a shared forearm anchor with75deg local play and less than9cm slide2..20. No shield body/contact/strap joint feeds into body. Fresh native Cloth.",
-  "author_review": "pending",
-  "coverage": "325 half-frame rig/finger/length/strap/mount observations;163 integer equipped surface/floor samples;163 actual arm/body floor samples;15 final cloth-scene equipment probes; complete preserved original assets/decoded textures; all489 render frames inspected in21 banks; three163-sample30fps MP4 timing tables."
+  "author_review": "3D-APPROVED 2026-10-08: \"Ok, good!\"",
+  "coverage": "325 half-frame rig/finger/length/strap/mount observations;163 integer equipped surface/floor samples;163 actual arm/body floor samples;15 final cloth-scene equipment probes; complete preserved original assets/decoded textures; all489 render frames inspected in21 banks; three163-sample30fps MP4 timing tables.",
+  "author_verdict": "author_verdict.json"
 }
