@@ -1,0 +1,74 @@
+{
+  "author_report": "Stripes and chevrons fine as-is; originals without skew/stretch, boss only on striped shields. Gold-only Chi-Rho; pass diamonds/eight-point. Moon/star fine. Bottom crosses duplicate top originals but skewed. Few at a time.",
+  "approved_unchanged_paint": [
+    "chevrons_white",
+    "chevrons_gold",
+    "diagonal_white",
+    "diagonal_gold",
+    "crescent_star"
+  ],
+  "excluded": [
+    "chi_rho",
+    "diamond_ring",
+    "scalloped_star",
+    "tetragrammatic_cross duplicate",
+    "four_discs_cross duplicate"
+  ],
+  "first_proposed_batch": [
+    "cross_bs_gold",
+    "four_discs_gold",
+    "chi_rho_gold"
+  ],
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\appearance_r125\\review\\all_painted_shields.png",
+      "sha256": "96466665fcb873f2eb24f7d45fd23941685fef2e53ca96a3fa92ff2af23468ee",
+      "bytes": 210451
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\appearance_r125\\artwork_manifest.json",
+      "sha256": "eaa992f95f63ef777543f6dfa5e023c96a049d451cae50c0c901ca9ab2eaebe1",
+      "bytes": 7539
+    },
+    {
+      "path": "C:\\CodexArtReviews\\vanguard-r126\\diagnostic\\boss_geometry_removed_albedo_mark_visible.png",
+      "sha256": "886d21982b5c0e4b0d81735dd15a6bb50f8127846df8416e46a658756a1f8749",
+      "bytes": 239660
+    },
+    {
+      "path": "C:\\CodexArtReviews\\vanguard-r126\\diagnostic\\material_ids.png",
+      "sha256": "23d1a27308f0faee2651811f4aa962d4271e8ab525a126a6c80f8c46b63fdfee",
+      "bytes": 174639
+    },
+    {
+      "path": "C:\\CodexArtReviews\\vanguard-r126\\diagnostic\\clean_leather_before_direction_fix.png",
+      "sha256": "ea7a919841ec6ec7940462a802a879c980f37871693334797c856f7b5cce7860",
+      "bytes": 238099
+    },
+    {
+      "path": "C:\\CodexArtReviews\\vanguard-r126\\diagnostic\\chi_direction_correct_before_fit.png",
+      "sha256": "7e3788414252797109f292fd7c078106cb2a3854a859fa740d9c236e9a197c68",
+      "bytes": 238358
+    },
+    {
+      "path": "C:\\CodexArtReviews\\vanguard-r126\\render_direction.log",
+      "sha256": "2b8cec0f26edb62baf2cd9c64d7355fb83077558f6cc099e1ac825871bf3ac65",
+      "bytes": 877
+    },
+    {
+      "path": "C:\\CodexArtReviews\\vanguard-r126\\render_fit.log",
+      "sha256": "8aad952689e065b230ca30c707b8216c7562ce8e685508be2f1edfd0fa40c884",
+      "bytes": 846
+    }
+  ],
+  "self_review_findings": [
+    "Round UV artwork maps glyphs/discs with2.23x axis stretch; rebuilt from originals in local metres",
+    "Boss removal leaves pale albedo island; material-ID proof localizes leather, 3D source-leather sample corrects it",
+    "Outside face reverses localX; directional glyphs corrected against original PNG",
+    "Suspected original Chi-Rho clipping disproved: actual face-boundary check reports28mm clearance, original size/position retained",
+    "Unsupported bpy_prop_array.x setter failed; preserved log, corrected indexed assignment; actual Blender rerun passed",
+    "An assumed old-placement RED assertion failed because original fit was already good; retain logs, reject unnecessary smaller-size trial, require actual boundary clearance instead"
+  ],
+  "author_review": "pending for new batch/boss correction",
+  "installation": "none; no source body edits or live game writes"
+}

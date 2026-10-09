@@ -1,0 +1,107 @@
+{
+  "units": "shield-local metres; bitmap pixels per metre equal within rounding",
+  "rejected_round_texture_axis_stretch": 2.233594911076744,
+  "x_pixels_per_metre": 2946.146318546998,
+  "z_pixels_per_metre": 2947.3766648430023,
+  "cross_center_z": 0.045,
+  "sources": {
+    "art\\vanguard\\appearance_r126\\references\\images4.jpg": "d6cc0169f059fdc7504ab03e1baf563f2a897d8b43724dd2ae40e1585469bd38",
+    "art\\vanguard\\appearance_r126\\references\\four_discs_cross.svg": "fd7a13a38f559649b3ea8b80e2f6c66d0f685e962bdbee61b8c7467851506d2d"
+  },
+  "glyphs": [
+    {
+      "source_box": [
+        125,
+        115,
+        190,
+        198
+      ],
+      "source_ink_bbox": [
+        135,
+        124,
+        180,
+        190
+      ],
+      "metres_per_source_pixel_x": 0.0015,
+      "metres_per_source_pixel_z": 0.0015,
+      "center": [
+        -0.118,
+        0.16299999999999998
+      ]
+    },
+    {
+      "source_box": [
+        258,
+        115,
+        322,
+        198
+      ],
+      "source_ink_bbox": [
+        267,
+        124,
+        313,
+        190
+      ],
+      "metres_per_source_pixel_x": 0.0015,
+      "metres_per_source_pixel_z": 0.0015,
+      "center": [
+        0.118,
+        0.16299999999999998
+      ]
+    },
+    {
+      "source_box": [
+        125,
+        249,
+        190,
+        330
+      ],
+      "source_ink_bbox": [
+        135,
+        257,
+        180,
+        322
+      ],
+      "metres_per_source_pixel_x": 0.0015,
+      "metres_per_source_pixel_z": 0.0015,
+      "center": [
+        -0.118,
+        -0.073
+      ]
+    },
+    {
+      "source_box": [
+        258,
+        249,
+        322,
+        330
+      ],
+      "source_ink_bbox": [
+        267,
+        257,
+        313,
+        322
+      ],
+      "metres_per_source_pixel_x": 0.0015,
+      "metres_per_source_pixel_z": 0.0015,
+      "center": [
+        0.118,
+        -0.073
+      ]
+    }
+  ],
+  "discs": {
+    "radius_x": 0.03528,
+    "radius_z": 0.03528,
+    "source_svg_radius": 102.3,
+    "centres_x_offsets": [
+      -0.118,
+      0.118
+    ],
+    "centres_z_offsets": [
+      -0.118,
+      0.118
+    ],
+    "bar_width": 0.05
+  }
+}
