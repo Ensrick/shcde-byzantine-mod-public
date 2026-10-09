@@ -5,7 +5,22 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
-**Latest state:** `seam_self_v1` is an unapproved native experiment. Only13
+**Latest state:** `single_outward_v2` is an unapproved native experiment. The
+actual helmet alone uses outward normal response; the added wall is archived
+inactive. All27 actual body/gear colliders retain correct ownership, only1 has
+normal response, and its geometry matches the original at nine poses. Actual
+settings are checked before and throughout physics, not merely asserted after
+the solve. No self-contact or object-contact exclusions.120 target/rest/controller
+coordinates equal the previously649-time audited fixture. Standing120 is clear;
+full fall/garment/preservation/visual/transport gates remain pending.
+
+`single_outward_v1` is REJECTED on startup-contract mismatch: a multiline edit
+dedented the normal flag and collider-list append from the creation loop. Actual
+saved flags were0/27, not intended1/27. Its140/150 helmet contacts are not a test
+of the intended outward-response setup. V2 leaves that loop verbatim and sets
+the named private helmet globally after creation, with actual pre-solve checks.
+
+`seam_self_v1` is REJECTED on130/140 helmet contacts. Only13
 triangles at a12-vertex sewn back-collar junction receive an internal cloth
 self-contact exception. All body/equipment/floor collision remains enabled,
 and the object-collision exclusion group remains empty. Rest geometry/controller

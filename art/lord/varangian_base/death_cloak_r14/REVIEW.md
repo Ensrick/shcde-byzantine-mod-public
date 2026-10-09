@@ -463,3 +463,27 @@ pre-solve gate uses exact target equivalence, explicitly recording zero repeated
 distance samples; it does not claim to rerun649 distances. Fresh saved target
 and full native garment/preservation/visual review remain required before a
 proposal. No original body, hands, materials, action or visible gear changes.
+
+The seam-self test still crosses the helmet at130/140 and is rejected/stopped.
+Eligible close seam pairs are therefore not established as the cause or fix.
+
+Single-outward V1 was intended to retain120 shoulder supports, remove the added
+wall response and enable only actual helmet normals. Its saved-scene audit
+instead finds0/27 normals. The multiline loop edit dedented the flag/list append
+to global scope; code compiled, but only the final collider was appended/set.
+Actual collision collection still contained27 body/gear objects. This is a
+reproduced startup-contract defect, caught before any proposal. Its140/150
+helmet contacts do not establish the intended setting's performance.
+
+V2 leaves the original collider loop unchanged, sets the canonical private
+helmet after creation, and checks full list ownership, actual1/27 normal flags,
+inactive extra wall and empty collision-exclusion groups before and throughout
+physics. Saved independent read-only flags verify1/27; geometry ownership
+inspection verifies one active helmet response and zero original/collider error
+at nine poses. Standing120 is clear. Complete fall/body/cloak and all subsequent
+saved/visual/transport gates remain required. No new complete candidate yet.
+
+Process lesson: compiling generated text does not verify its scope. Multiline
+replacements inside an indented loop must retain indentation on every inserted
+line, or use a single helper call. Check actual scene settings before simulation
+and on reopen; a post-solve declaration cannot catch incorrect startup cheaply.
