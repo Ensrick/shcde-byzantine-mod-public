@@ -24,5 +24,5 @@ for o in sc.objects:
 sc.camera.location=(0,-6,3);focus=Vector((0,-.5,1.3));sc.camera.rotation_euler=(focus-sc.camera.location).to_track_quat('-Z','Y').to_euler();sc.camera.data.ortho_scale=3.8
 bpy.data.objects['Ground'].hide_render=True
 for f in (0,30,72,144):
- sc.frame_set(f);comp.shot(OUT/f'diagnose_{f:03}.png')
+ sc.frame_set(f);comp.shot(OUT/f'diagnose_verified_{f:03}.png')
 print('DIAGNOSIS_READY',flush=True)

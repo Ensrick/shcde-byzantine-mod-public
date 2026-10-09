@@ -14,8 +14,10 @@ def bind_signature(o):
 assert sha(r['source'])==r['source_sha256']
 bpy.ops.wm.open_mainfile(filepath=r['source'],load_ui=False)
 bpy.context.scene.frame_set(25 if ACTION=='climb' else 0)
-source_body=bpy.data.objects['Male_Peasant_Body'];source_signature=bind_signature(source_body)
-ev=source_body.evaluated_get(bpy.context.evaluated_depsgraph_get());me=ev.to_mesh();source_empty=not me.vertices and not me.polygons;ev.to_mesh_clear()
+source_signatures={};source_empties={}
+for name in ('Male_Peasant_Body','Male_Peasant_Legs'):
+    source_body=bpy.data.objects[name];source_signatures[name]=bind_signature(source_body)
+    ev=source_body.evaluated_get(bpy.context.evaluated_depsgraph_get());me=ev.to_mesh();source_empties[name]=not me.vertices and not me.polygons;ev.to_mesh_clear()
 bpy.ops.wm.open_mainfile(filepath=str(OUT/r['candidate']),load_ui=False)
 sc=bpy.context.scene;rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];bones=list(rig.pose.bones)
 assert len(bones)==65
@@ -23,14 +25,13 @@ fingers=[b for b in bones if b.name.startswith(('index','middle','pinky','ring',
 lengths={b.name:b.bone.length for b in bones};base={b.name:tuple(b.matrix_basis) for b in fingers}
 props=[bpy.data.objects[n] for n in ('Varangian_Core_sword_shield_Weapon','Varangian_Core_sword_shield_Shield')]
 if ACTION=='arrow':props += [bpy.data.objects['Overnight arrow shaft'],bpy.data.objects['Overnight arrow fletching']]
-candidate_signature=bind_signature(bpy.data.objects['Male_Peasant_Body'])
-assert candidate_signature==source_signature,'Underlying body bind/masks changed'
+for name,signature in source_signatures.items():assert bind_signature(bpy.data.objects[name])==signature,('Underlying body bind/masks changed',name)
 body=[o for o in sc.objects if o.type=='MESH' and not o.hide_render and o not in props and ('Armour' in o.name or 'Helmet' in o.name or o.name in ('CC0_Head_Only','Male_Peasant_Arms','Male_Peasant_Body','Male_Peasant_Legs'))]
 assert body
 issues=[];mins={o.name:100 for o in props};maxfinger=0
 def mesh(o,dg):
     e=o.evaluated_get(dg);me=e.to_mesh();me.calc_loop_triangles();v=[e.matrix_world@p.co for p in me.vertices];tri=[tuple(t.vertices) for t in me.loop_triangles];e.to_mesh_clear()
-    if not v and not tri and o.name=='Male_Peasant_Body' and source_empty:return None
+    if not v and not tri and source_empties.get(o.name,False):return None
     assert v and tri and all(math.isfinite(x) for p in v for x in p),o.name
     bounds=([min(p[i] for p in v) for i in range(3)],[max(p[i] for p in v) for i in range(3)])
     return v,tri,bounds
@@ -55,5 +56,5 @@ for f in range(r['frames'][1]+1):
                 issues.append(dict(frame=f,prop=prop.name,type='surface_intersection',body=name))
     if f%30==0:print('NATIVE_CHECK',ACTION,f,flush=True)
 assert maxfinger<1e-5,'Climb original finger basis changed'
-record('native_checks.json',dict(candidate_sha256=r['candidate_sha256'],frames=r['frames'],frame_count=r['frames'][1]+1,original_bone_count=65,original_finger_count=40,bone_lengths_unchanged=True,max_finger_basis_error=maxfinger if ACTION=='climb' else None,equipment_actual_surface_test=True,body_meshes=list(surfaces),approved_hidden_body_empty=source_empty,approved_hidden_body_bind_masks_identical=True,minimum_prop_z=mins,issues=issues,geometry_clear=not issues,author_review='pending',limits='Per-frame evaluated prop triangles/body surfaces plus finite bones. Intentional arm/grasp and arrow-torso embedding excluded. Does not certify anatomy, cloth intersections, source intent or loop continuity. Original death body/cloth inherited only by complete curve preservation receipt.'))
+record('native_checks.json',dict(candidate_sha256=r['candidate_sha256'],frames=r['frames'],frame_count=r['frames'][1]+1,original_bone_count=65,original_finger_count=40,bone_lengths_unchanged=True,max_finger_basis_error=maxfinger if ACTION=='climb' else None,equipment_actual_surface_test=True,body_meshes=list(surfaces),approved_hidden_body_empties=source_empties,approved_hidden_body_bind_masks_identical=True,minimum_prop_z=mins,issues=issues,geometry_clear=not issues,author_review='pending',limits='Per-frame evaluated prop triangles/body surfaces plus finite bones. Actual clothed torso and legs are in Armour BG/Torso surfaces. Intentional arm/grasp and arrow-torso embedding excluded. Does not certify anatomy, cloth intersections, source intent or loop continuity. Original death body/cloth inherited only by complete curve preservation receipt.'))
 print('CHECKS_RECORDED',len(issues),flush=True)
