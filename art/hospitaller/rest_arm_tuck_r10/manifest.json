@@ -1,0 +1,108 @@
+{
+  "issue": "X-ORDERS-03",
+  "status": "proposed static rest; author review pending",
+  "source": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-cloth-shields-r9-20261009\\shields_c\\rest_cloth_shields_r9.blend",
+    "sha256": "135071a46c500bf2b5a948c5ff523604f9f12322bd0b8e413cc4734f1e32f3a9"
+  },
+  "candidate": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-arm-tuck-r10-20261009\\candidate_e\\rest_arm_tuck_r10.blend",
+    "sha256": "216ebbbc0e2fd75e4328ce02d84280b28004f4f810f7c430e4acb915494b196c"
+  },
+  "tuck_degrees": 10,
+  "positions": {
+    "before": {
+      "shoulder": [
+        -0.5082622170448303,
+        0.3710618019104004,
+        3.7125449180603027
+      ],
+      "elbow": [
+        -0.9032537937164307,
+        0.40144649147987366,
+        3.240577459335327
+      ],
+      "wrist": [
+        -1.333577275276184,
+        0.3291327953338623,
+        2.608213186264038
+      ]
+    },
+    "after": {
+      "shoulder": [
+        -0.5082622170448303,
+        0.3710618019104004,
+        3.7125449180603027
+      ],
+      "elbow": [
+        -0.8285222053527832,
+        0.43899229168891907,
+        3.190516233444214
+      ],
+      "wrist": [
+        -1.1719952821731567,
+        0.40729767084121704,
+        2.503993272781372
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-arm-tuck-r10-20261009\\candidate_e\\fit.json",
+      "sha256": "a6e114dd5b96c7f3def3d0525877b7fb77671e8c98d1c44b116c628d90bb75eb"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-arm-tuck-r10-20261009\\views_e\\render.json",
+      "sha256": "3c0b63eaa3d7ada0c54e18e0f217c78cdeed41b3db06d48523b48e3f4939918f"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-arm-tuck-r10-20261009\\publish_e\\checks.json",
+      "sha256": "ec4f4eee84c57624da22734482523481c55da03de6c11c1bef2a5f2909e0d2af"
+    }
+  ],
+  "protected_counts": {
+    "meshes": 126,
+    "materials": 41,
+    "images": 82,
+    "rig": 78
+  },
+  "original_actions_preserved": 105,
+  "checks": "Five reopened static phases; four shields each; unchanged native limits; nonempty actual contacts; two rollback negatives; native-palette pixel checks.",
+  "downloads": [
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_Right_Arm_Tuck_All_Angles_R10.png",
+      "sha256": "c7a24258515a9bf3e28a521d1abf09073bfea63e338f7fc90ec19ea53d9484bd",
+      "dimensions": [
+        1590,
+        1370
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_Right_Arm_Tuck_Arms_R10.png",
+      "sha256": "a8e71d39205c72efae4039ab6642ed1f8109574b14f3261519a92dd25e272e8e",
+      "dimensions": [
+        1590,
+        720
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_Right_Arm_Tuck_Before_After_R10.png",
+      "sha256": "68182e5782d6ff11007546b5808ed0f4f6196e6e428c2501b837c58c41e93249",
+      "dimensions": [
+        1060,
+        1370
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_Right_Arm_Tuck_R10.png",
+      "sha256": "dcde7681a4f2d09ffe5ff5b44ec0488ba32e26e52927a4a49b9e9e849307ab20",
+      "dimensions": [
+        1590,
+        720
+      ]
+    }
+  ],
+  "open_debt": "Inherited back-cloak/body contacts and full garment motion remain separate pending work.",
+  "full_motion_checked": false,
+  "deployment": "No sprite, runtime, install, game or desktop changes."
+}
