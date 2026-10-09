@@ -255,3 +255,72 @@ paths and all11 close observations are retained in front_socket_preflight_v1.
 The revised preflight audits all16 at649 half-native times and can choose only
 fixed indices which retain that margin, with at least3 sockets per clasp side.
 It never changes positions, ignores the helmet or lowers the distance gate.
+
+The full649-time preflight retains exactly6 front supports:288,337,387 on one
+side and1172,1221,1318 on the other. Their minimum nearest-surface margin is
+0.006571925m. `unified_clasp_v1` adds them to the33 rear collar pins; the saved
+actual mass-group audit verifies39 positive weights, all1.0, exactly that map.
+Its early120 raw snapshot is independently rendered from the unchanged body
+source in quarter and game/rear views. Self-review finds the large raised front
+corners gone and the mantle beside the clasp with a connected hanging cape.
+This is a standing diagnostic only: full death physics, saved full-shell gates,
+complete325-frame movie and author review are still required. Do not infer a
+full action pass from this snapshot or the preliminary contact progress.
+
+Supported trial1 fails actual helmet contact at180 (12 pairs),240 (90),250
+(12) and260 (8). Progress/setup/early snapshot are retained; the bounded run
+continues to preserve raw failed frames for diagnosis, not for promotion.
+Audit hypothesis: original front socket minima6.57-10.02mm are inside the
+saved body10mm plus cloth5mm collision padding. Point clearance from the
+actual surface alone did not establish compatible pinned constraints.
+Blender4.4 collision.cc adds cloth and collider BVH epsilons in its contact
+test, with an8/9 factor in response distance. See the primary implementation:
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/collision.cc
+`audit_pin_envelope.py` measures the saved settings against retained socket
+minima plus the1mm display half-shell; its limited scope is explicit. A smaller
+physical padding must pass the unchanged full actual-shell/body/floor gates
+and visual review; this is not permission to relax collision acceptance.
+
+Actual first supported setup reproduces envelope conflict:16mm conservative
+body gap versus6.57-10.02mm retained source front distances; actual front target
+keys reach z0.005050831m, inside the original floor9mm padding before shell.
+Source Ground and the explicit z0 floor are distinct; nearest source-Ground
+distance must not be treated as z0 clearance. `native_clasp_margin.py` changes
+only private body/cloth/floor padding to2mm each. The2mm visible shell, same
+fixed39 supports, full native body/action, fabric rest, solver quality and
+strict actual geometry tests remain. The physical spacing is a new hypothesis
+pending same-entry saved envelope regression, full native contacts and visuals.
+Raw phase snapshots every10 review clocks are now retained without projection
+or simulation changes, so later failures can be examined before the full bake.
+
+Supported V1 reaches its30-minute safety bound at380. It does not save a full
+candidate/raw fall; only setup/effective code/progress and the120 snapshot are
+available. This evidence gap is explicit, not a claimed archived full failure.
+V2's same-entry saved envelope and39-pin checks pass, but actual native helmet
+contacts worsen:14 pairs at170,324 at180 and79 at190. Thus compatible padding
+is not sufficient to fix this collision; do not present it as a proven root
+cause. V2 is stopped by verified owned child/launcher identities after preserving
+raw checkpoint geometry and logs. `inspect_failed_helmet.py` now examines the
+captured phase, exact collider placement and helmet topology before another fix.
+
+Captured V2 frame180 shows638 actual2mm shell/helmet triangle pairs involving
+39 mantle vertices and no lower-cape vertices. The actual collider clone's
+world geometry exactly matches the original (0m maximum error), ruling out
+that placement hypothesis. The helmet part has990 vertices,1616 triangles,
+356 boundary edges and a rigid `Head` bone parent. A closed convex guard is
+tested without simulation but fails all-target preflight near the clasp; it
+would cover the donor's hollow neck space. Keep that failed guard receipt.
+The next preflight tests welded2mm thin walls following the actual donor
+surface, with outward collision normals and its neck opening retained. It
+cannot alter the rendered helmet or bypass the same39-target clearance gate.
+
+The thin-wall preflight passes649 half-native samples for all39 animated
+supports, minimum5.880884mm versus the unchanged5mm requirement. It welds
+duplicate donor vertices within1 micrometre and bakes closed2mm surface walls
+with outward normals; each edge has exactly2 faces, positive signed volume,
+and the neck opening remains. The proxy has1620 vertices/3232 faces, rigidly
+parented to Head; rendered source helmet is unchanged. This establishes only
+target clearance and wall topology, not successful native cloth or a universal
+containment certificate. `native_thin_guard.py` is a separate trial with all
+existing body/cape/floor gates unchanged, checkpoint geometry retained every10
+review clocks, and the original actual helmet collider still active.

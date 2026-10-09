@@ -5,7 +5,17 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
-**Latest state:** unified_v4 is REJECTED by visual self-review, despite clear
+**Latest state:** `unified_guard_v1` is a native cloth experiment, not a review
+candidate. The two supported-clasp trials fail helmet contacts; fixing collision
+padding was insufficient. A closed convex head proxy also fails attachment
+clearance. A welded, closed2mm helmet-wall proxy retains the neck opening and
+passes649 sample times for all39 attachment targets, minimum5.880884mm versus
+the5mm gate. `native_thin_guard.py` now tests it on the full cloth simulation,
+using `run_native_guard.ps1` and a fresh output directory. Original visible
+helmet and its actual collider remain. Do not equate that preflight with a
+complete cloth pass. Raw checkpoints every10 clocks preserve failed phases.
+
+The historical route below is retained for provenance. unified_v4 is REJECTED by visual self-review, despite clear
 numerical receipts. The front mantle slides away from the actual chest clasp,
 rises into points and crumples. Its finalizer is explicitly blocked. Steps
 below retain that route for reproduction, not promotion. A new clasp-support
