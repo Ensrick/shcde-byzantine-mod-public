@@ -8,6 +8,7 @@ r=json.loads((OUT/'manifest.json').read_text());assert sha(r['source'])==r['sour
 def snapshot(path):
  bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=False)
  data,unsupported=p.snapshot('Shared_Humanoid_CC0_Rig')
+ data['native_actions']={a.name:[(f.data_path,f.array_index,[(list(k.co),list(k.handle_left),list(k.handle_right),k.interpolation) for k in f.keyframe_points]) for f in a.fcurves] for a in bpy.data.actions} if ACTION!='climb' else {}
  decoded={}
  for n,im in bpy.data.images.items():
   if im.source!='FILE':continue
@@ -22,6 +23,8 @@ for section in ('meshes','materials'):
   diff,count=p.field_differences(v,b[section][n]);assert not count,(section,n,diff[:5])
 assert ai==bi,('Decoded source texture pixels changed',ai,bi)
 diff,count=p.field_differences(a['rig'],b['rig']);assert not count,('Original rig rest/modes changed',diff[:5])
+for n,curves in a['native_actions'].items():assert b['native_actions'].get(n)==curves,('Original approved action curves changed',n)
+report['original_complete_action_curves_preserved']=len(a['native_actions']) if ACTION!='climb' else None
 report['original_native_bone_count']=len(a['rig']['bones'])
 report['passed']=True;report['source_snapshot_unsupported']=au;report['candidate_snapshot_unsupported']=bu
 record('asset_checks.json',report);print('ORIGINAL_ASSETS_PRESERVED',len(a['meshes']),len(a['materials']),len(ai),flush=True)
