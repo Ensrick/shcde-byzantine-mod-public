@@ -5,6 +5,15 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
+**Latest state:** unified_v4 is REJECTED by visual self-review, despite clear
+numerical receipts. The front mantle slides away from the actual chest clasp,
+rises into points and crumples. Its finalizer is explicitly blocked. Steps
+below retain that route for reproduction, not promotion. A new clasp-support
+trial requires `preflight_clasp_safe.py` on the retained first socket probe,
+then `run_unified_native.ps1 -Adapter clasp` in a fresh output directory. Its
+early120 raw snapshot can be checked with `render_clasp_checkpoint.py` before
+waiting for the complete solve. No new trial is approved by this document.
+
 1. Preserve the original approved death scene/hash in REVIEW.md, R13 idle and
    prior approved attacks. Start the lower-sheet recipe from that exact source:
    `native_fitted_margin.py` produces `native_v11`. Its saved649-sample asset,
@@ -32,8 +41,12 @@ No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
    command checks. That helper retires only the waiting parent; the original
    Blender child/inputs continue. Its separate receipt records actual exit.
    Fresh reproduction uses the proper30-minute launcher and needs no transfer.
-5. On the saved replay, run `audit_unified.py`, `audit_unified_floor.py` and
-   `audit_unified_structure.py`; on the saved editable setup run
+5. On the saved replay, run `audit_unified_saved.py`, `audit_unified_floor.py`
+   and `audit_unified_structure.py`. The saved wrapper supplies the body/
+   preservation gate. The retained first wrapper `audit_unified.py` failed its
+   helper-relative import before inspection; the saved wrapper supplies the
+   original helper's execution path and freezes its bytes, keeping every check.
+   On the saved editable setup run
    `audit_rear_pin_weights.py`, mode `expect-cleared`. Refuse any failed receipt.
    All649 half-native/quarter-original sample times remain required. Full new
    garment including actual2mm Solidify shell is checked against body/equipment

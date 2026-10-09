@@ -220,3 +220,38 @@ trajectories are already clear in the complete native V11 saved body/equipment
 audit. The front mantle stays physically free to respond to the moving head.
 Verify actual mass weights again, then require all full-garment contacts/floor
 and connected topology checks. A height threshold alone is not a socket map.
+
+Unified V4 completed all444 native clocks with exit0. Its first saved-body audit
+wrapper failed before checking any geometry: `__file__` still pointed into this
+round folder, so the original helper looked in `art/lord/tools` and could not
+import `gear_kit`. Failed wrapper and `lord_death_r14_audit_unified_v4` logs are
+retained; this is an audit routing failure, not a passed or failed cloak result.
+`audit_unified_saved.py` executes the exact frozen original helper with its own
+file context, changing only the display-object name. It preserves every asset,
+body/replay and649-sample actual-shell contact gate. Candidate unchanged.
+
+V4 remains rejected despite successful native completion, floor and structure
+checks. The five quarter-view Cycles diagnostic poses show free front mantle
+corners raised into spikes at120/160, then strongly crumpled cloth during the
+fall and corpse hold. These are observed appearance defects, not body damage
+or evidence that every contact check failed. Preserve candidate/raw/setup,
+receipts and `phases_unified_v4`; do not make a PROPOSED movie from this cloth.
+Investigate the actual existing chest clasp supports rather than another
+height-selected pin set. Additional supports are a hypothesis until tested.
+
+Read-only `inspect_clasp_support.py` establishes one connected2580-vertex
+component. Existing chest clasp centre is near(-.0185,-.0993,1.335)m. Free front
+mantle vertices originally beside it move toward/above the rear shoulder by
+about0.58m at the standing120 clock. V4's full649 saved shell/body gate also
+passes; this does not erase the observed loss of front-clasp attachment.
+`preflight_clasp_sockets.py` selects original fabric on either side of that
+actual clasp, outside its32mm centre region, and refuses sampled paths with
+less than5mm surface margin. It does not move source vertices or project raw
+cloth. Pinning these front supports remains an unvalidated new trial.
+
+First clasp-support preflight refuses16 candidates:9 encounter the helmet at
+less than the unchanged5mm margin during its approved fall. Original vertices,
+paths and all11 close observations are retained in front_socket_preflight_v1.
+The revised preflight audits all16 at649 half-native times and can choose only
+fixed indices which retain that margin, with at least3 sockets per clasp side.
+It never changes positions, ignores the helmet or lowers the distance gate.

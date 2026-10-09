@@ -3,8 +3,12 @@ import json,sys,hashlib
 from pathlib import Path
 from datetime import datetime,timezone
 here=Path(__file__).parent;root=Path(sys.argv[-2]);video=Path(sys.argv[-1]);sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();load=lambda p:json.loads(Path(p).read_text())
+assert not (here/'REJECTED_UNIFIED_V4.json').exists(),'V4 is visually rejected; numeric checks cannot promote it'
 r=load(root/'unified_v4/report.json');candidate=Path(r['candidate']);assert sha(candidate)==r['candidate_sha256']
 assert sha(r['source'])==r['source_sha256'] and sha(root/'unified_v4/raw_cloth.npz')==r['raw_sha256']
+native_exit=load(root/'unified_v4/process_waiter.json');assert native_exit['state']=='Complete' and native_exit['exitCode']==0
+effective=root/'unified_v4/effective_recipe.py'
+assert hashlib.sha256(effective.read_text().encode()).hexdigest()==r['effective_recipe_sha256']
 parent=load(Path(r['source']).parent/'report.json');native=load(Path(parent['source']).parent/'report.json')
 assert sha(parent['source'])==parent['source_sha256']==native['candidate_sha256']
 assert sha(native['source'])==native['source_sha256']==r['original_death_source_sha256']=='f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9'
@@ -27,6 +31,7 @@ assert transport['frames']==325 and transport['fps']==60 and transport['candidat
 record=dict(recorded_at_utc=datetime.now(timezone.utc).isoformat(),status='PROPOSED',author_approved=False,exported=False,installed=False,
  original_approved_death_source=native['source'],original_death_source_sha256=native['source_sha256'],construction_source=r['source'],construction_source_sha256=r['source_sha256'],
  candidate=str(candidate),candidate_sha256=r['candidate_sha256'],native_raw_sha256=r['raw_sha256'],selected_native_directory='unified_v4',source_frames=[0,162],review_frames=[120,444],fps=60,
+ native_process_completion=native_exit,effective_recipe_file_sha256=sha(effective),effective_recipe_normalized_code_sha256=r['effective_recipe_sha256'],
  construction='One connected native-simulated mantle/seam/cape with fixed fitted3D rest,33 actual chest-driven previously audited rear collar pins, gravity-only, actual body/equipment/floor collisions. Front mantle physically free. Source cloak layers archived; body/assets/actions unchanged.',
  original_approval_preservation_chain=dict(original_body_error_m=old_original['maximum_body_weapon_error_m'],construction_body_error_m=old_body['body_error_m'],current_body_error_m=a['maximum_body_weapon_error_m'],old_cloak_failures_remain_rejected=True),
  native_reopened_audit=a,floor_audit=floor,structure_audit=topo,pin_weight_audit=pins,review_video_filename=video.name,review_video_sha256=sha(video),transport=transport,pixel_check=pixels,
