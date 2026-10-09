@@ -1,0 +1,900 @@
+{
+  "scene_sha256": "9147d5cb94a118035eb24155982fb0b22e029b830af29268c613656ae258c28e",
+  "renderer_sha256": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+  "sprite_config_sha256": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+  "framing": {
+    "kite": {
+      "game": {
+        "target": [
+          -0.05430466047158189,
+          -0.10097649322790087,
+          1.0124646554362404
+        ],
+        "direction": [
+          -0.65,
+          1,
+          -0.5773502691896257
+        ],
+        "ortho": 2.967801673392061
+      },
+      "right": {
+        "target": [
+          0.067753022517406,
+          -0.24011440285944552,
+          1.1637698572720254
+        ],
+        "direction": [
+          1,
+          0,
+          -0.38
+        ],
+        "ortho": 2.7233116774141752
+      },
+      "opposite": {
+        "target": [
+          -0.11052281070397327,
+          -0.29705514155260754,
+          1.030002991815904
+        ],
+        "direction": [
+          -0.7,
+          -0.7,
+          -0.38
+        ],
+        "ortho": 3.0407001353754133
+      }
+    },
+    "round": {
+      "game": {
+        "target": [
+          -0.05430466047158189,
+          -0.10097649322790087,
+          1.0124646554362404
+        ],
+        "direction": [
+          -0.65,
+          1,
+          -0.5773502691896257
+        ],
+        "ortho": 2.967801673392061
+      },
+      "right": {
+        "target": [
+          0.004120197451072116,
+          -0.24011440196310313,
+          1.1879503248733958
+        ],
+        "direction": [
+          1,
+          0,
+          -0.38
+        ],
+        "ortho": 2.7233116774141752
+      },
+      "opposite": {
+        "target": [
+          -0.11052281070397327,
+          -0.29705514155260754,
+          1.030002991815904
+        ],
+        "direction": [
+          -0.7,
+          -0.7,
+          -0.38
+        ],
+        "ortho": 3.0407001353754133
+      }
+    }
+  },
+  "frames": [
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p000.png",
+      "sha256": "38816d42c13cdb723803f2af16b1cf07ed5d31e42e6e33cf7186fb8ab2013f7d"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p002.png",
+      "sha256": "d551def6a5b4e3778ffdc64a87fd074bf46a9e1a0a7aca6faf160559ae8c8216"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p004.png",
+      "sha256": "9ee8a80c04649edea2273d37a34767e20e5dde7512d18b6659d591123e698798"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p006.png",
+      "sha256": "04f8cf46fce27d463e59ad4b115a350ade6d97c8752cbe3d12a03de74b8cdcd5"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p008.png",
+      "sha256": "30e5d8c3e6a014bfebec13ee00977debf8f04190a21dc12e4950a9e8783c56e9"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p010.png",
+      "sha256": "324866439b823133c0032d7c72868af22bf28b1e171b7ef51fe2dbed80a43909"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p012.png",
+      "sha256": "401715bce5f6f7d022b9da2530b1a01f313fa21a052c182cbfe9debf349d1af8"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p014.png",
+      "sha256": "f95b13dcb9fc9fbde9c510453144800cc2e3663d75cfae8ee3a7f8ec6a65bf2e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p016.png",
+      "sha256": "e3d01380e963bdaa32211bf2c9c66df7c6d7bb3045b7ca94c1008402de863b16"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p018.png",
+      "sha256": "fafe7d9f497cdf29be6b412a647118509acbd62f5e4043da39ae0faebb8f084c"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p020.png",
+      "sha256": "83963ccc600d5b51ca1c6dc5d917d771b682731c12f7df1bd35b9643f617b5d2"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p022.png",
+      "sha256": "b75936ceada262e6a77200c09ddc5a7335e666760e75e29dacba0b07b0a87c20"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p024.png",
+      "sha256": "bffc9f3c0b60f4d4e3f2aad18ffea3f2d64ce85fd743e08673e72b7c124f1950"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p026.png",
+      "sha256": "cea417189f042646f89cc5f0a7dd08d0d2505e5350d1e22c04adb966546dff3e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p028.png",
+      "sha256": "45440cd90a0b1890b6df7be12e9b08a44559a253d79394732f32acac93d06fbb"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p030.png",
+      "sha256": "642aebc818efc896da7c21a36ec8ca808654eb81921086cd631d77a31086d96f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p032.png",
+      "sha256": "6ce19c4877d278fe21de62052b954d7be7b2d89780ca06f5f5cc5e24754360bb"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p034.png",
+      "sha256": "f384b96a626333a4a347c5b3b35bbbecfdc33de9dc9a084f2cde25b0744d797c"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p036.png",
+      "sha256": "fb3f7136d67474440586ca64ff7607353a6afd86f6c17754e05baa7349420a4e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p038.png",
+      "sha256": "f28b88072da77a84f1a82fad5b2ffefdb80e4ad05695a04be8dc586391da18c9"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p040.png",
+      "sha256": "dcd1d8fc3f0dc40e5816fbff6491569f1938a3102318397df47d54fa343100d9"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p042.png",
+      "sha256": "edf0f83c7e0adac84f747da6b7fbbdbf8c8269466a3e9f4b3c8d0c07274a826f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p044.png",
+      "sha256": "ed307d0ce02d86c322244a69973649aec76fc088f5f2e7886a8825ee12c1602d"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p046.png",
+      "sha256": "a026b41ef53201ea622cfbaa6f617c47b98a8b24f70b5a94a0cbdff3bc16e4a8"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p048.png",
+      "sha256": "c22f22d72e04909f93f73f6b098d8804a9cd2f51544c85011fc7f0a713294dad"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p050.png",
+      "sha256": "c722593e747b73258b38e726b3be72c9c9bf4af0866f385a87288a3cd03fa2da"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p052.png",
+      "sha256": "6731904903ec4b11d84d6d479b4fea593008ea02a89949ab51f2dec5eabbee73"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p054.png",
+      "sha256": "e8319fde742a14130942452c2f778f28a4880d7457a6c55e307a43f7eb568ad3"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p056.png",
+      "sha256": "0f3379828217ee82110fadde5089131d5a1bb2bba4ff747cf9cbf92b5bad4836"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p058.png",
+      "sha256": "608cee48dc19fa3d58d5ab1c241156779cb39de4600a80c5ad4387db8d67fed5"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p060.png",
+      "sha256": "57c2bb97de21a828dfe154a7182e5be090ed05e93084fbc6bc1c60f45018a4e2"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p062.png",
+      "sha256": "375e962e69fce4b752d1e67909521c7fd9eb212d9478e732c0bd7da390417302"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p064.png",
+      "sha256": "b111adb5cdcfb16c01e102b3848b5d94da5fc07e918ea5e97c94fef562c8eed0"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p066.png",
+      "sha256": "89aa8fa83c69bf6863a20fb9f5893ea4620433e297773aec77bd5577cfdedab7"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p068.png",
+      "sha256": "b2c231957bd79c035a7f5868c9fe9745ea5134c2b9cd32c81d91355b98dddf14"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p070.png",
+      "sha256": "ab23b66cf3b5483466c8e793b3f3e4f507379aac7b9c9b84c9c29c4bb00616ae"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p072.png",
+      "sha256": "a05c957bfa5a4631c6eab10e92a451a6aa149718e9589eb63c593d89e8d212c6"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p074.png",
+      "sha256": "8d83ab552e59e95288f6a7f05ded6f7377a164b2fdac6e981d25272df7d5afa8"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p076.png",
+      "sha256": "6f40d98fcaaf5edc57c38b967916c66307b5f13df630be634628d61958deffea"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p078.png",
+      "sha256": "ab3e826b1648dffbc81e4a971c062c402b95318ef5d51a8c7e7cfb8eb55a1df2"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p080.png",
+      "sha256": "9896e09b3c442f6adbce6582450c188906849bdc9277a8e80fde2df71a2ab7ba"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p082.png",
+      "sha256": "6328ec98353ab907dbe707c4e6b9b62d49d76abd35a65eacb3755b9de4ae5a93"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p084.png",
+      "sha256": "63a40e47e816ff7cfb53826934fecb7a198609816ffb3aa4cc02f9cdc33e5ea6"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p086.png",
+      "sha256": "91345915a364a9e03fc9a381e0cb5d1a80b3c90c3cd984f0839d0c42d9936363"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p088.png",
+      "sha256": "f4ce8f9a6a9898d93954f8a8177a03b29ea2d26bd5fd5e39979d8774de827426"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p090.png",
+      "sha256": "47b7197122a8ae953ebc69609d59b275ef57b2a23d5dc4a438fd38915e33c86b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p092.png",
+      "sha256": "20c11d440a6d1e2d680fe4f83aff01c8b9bd29e226ec88faf14bc01fe6626e22"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p094.png",
+      "sha256": "b445bb10539368538444387b2896bf731cec3ed3d6785eb42a185b2f243ee004"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p096.png",
+      "sha256": "b02fc5949b28f29fafb38b4474fed1ad6e87033a5373deda5c8a91f0f5aa2bac"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p098.png",
+      "sha256": "7efaec8fa228e04359d2ae31f1bae4266a9199d1e7637cc20a74e29f3b8dacde"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p100.png",
+      "sha256": "a47fd7961ef224f6f120e477ffa396e3238425ea39d871f38d8d3ec3ad919896"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p102.png",
+      "sha256": "64c828278581164f4f2dcd4f28f8df6d632e01fd000a8e998a96192ada82828e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p104.png",
+      "sha256": "10f8f4dee7a57943ebfc927341a6bc0498f39f1549d115d9385de4769e16a4fd"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p106.png",
+      "sha256": "f84eced9e3170d6d1988dd33a7628bccc4caab63ebbed8a71cfafd8688d42f2c"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p108.png",
+      "sha256": "685dd0f6a63cb6f225ea5cfa1d8edca90b4c236131cc6e876bd2fdba1c6833ec"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p110.png",
+      "sha256": "2f78b7ebd459132416785912f5872d4fda140adef2f8d287b4da0a214cedfc80"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p112.png",
+      "sha256": "8c7a2aa611a0b0330d438e07abaff4e478764a986d2c6b7b50c0707c7574a13b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p114.png",
+      "sha256": "369dbde275be53b7263b4732f6fa4fec0acc77b4b893d19ef29a5abeef24233e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p116.png",
+      "sha256": "f115a54fa7c800dd28d443a3d7de7511d188b21a6363fde264f53716deb6901e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p118.png",
+      "sha256": "667de9d90adb4628386c58fff68607738710b9c235a25395f8ca555a33591ea1"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p120.png",
+      "sha256": "3c4dcf334ba73a09d7a59b020749fb30baf766f5158daa9d415a7a0c33d2e9fd"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p122.png",
+      "sha256": "debdc1792c03e04efd55bd237201cee1d13227bff4735f5401be3f0e2b55f4d7"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p124.png",
+      "sha256": "c9ca9d2bf5186cd8b0c80774a76f37d2c467cfe9fb67fb0be2e7085b06647732"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_game/p126.png",
+      "sha256": "bf3c9215b63e3645fd947ab49765efda3e5c03b322cf940a443aee1735840470"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p000.png",
+      "sha256": "4da2c565f635b95f488e36050c14a7b554aa9a7ab4d464e00881704ece9b39b1"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p002.png",
+      "sha256": "fb34f8faf0b86eda2074f7e1504f4ffae2d602a52df4e1b7aca2c2252010fdb6"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p004.png",
+      "sha256": "2c95c8cc5c3f16ecf950d28bdcaa73ca321aeae801430b24edee1fc7ade29070"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p006.png",
+      "sha256": "c46c53cbacb66870441d9170ee37f24ee53b3b820650a2bcb9413287bcefb387"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p008.png",
+      "sha256": "1289601cc6745b94e7b58155d5628bca38d4fe6214e511759fabc1dece35dbf9"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p010.png",
+      "sha256": "f38043efdcea3f4f3a934a2b015dca68831c08cb9ae9eddbd34e1d69b4978bfd"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p012.png",
+      "sha256": "73ba386a287aeb9bf50bf68e389884155cf6cc51cfee749dc40f4cfc93dfb647"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p014.png",
+      "sha256": "8f53424228e888de3bfdba69dd8b1d7f9504801f9dbc32a32170c74319c1bb50"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p016.png",
+      "sha256": "5a637e4094914858b1b712309ad18168cf547a7471587b7f1ac2e629245905d1"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p018.png",
+      "sha256": "1ed5af4dfe01bd3753c257bda8361bed54f7594d9312cd0fad56c3940659d3fb"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p020.png",
+      "sha256": "56251bfc1c58a6ef35a29437015b1aac0086221b30c3187ce5b8f29faad4c19a"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p022.png",
+      "sha256": "cf9ac5bc36d378888d7e68c6eef4aa14937d9e8ddf658050ab9f8394443aaae1"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p024.png",
+      "sha256": "6399261e36843a9ba406b405a817ca9d77d0fde2c5cbc25151579f98c5b4eb67"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p026.png",
+      "sha256": "116826c86a1e6e75982b9014d9179481e25f16d123ca55e606b4a11a91b95b35"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p028.png",
+      "sha256": "7bcb55dc90c896d8212c5e9d76b99c7892ea74f7bf34e1314c22dcbbf5a5cfc1"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p030.png",
+      "sha256": "31e8a4de411ee6c3bae5a496b61a117dea476c3916d2b91b6083749c6920ca52"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p032.png",
+      "sha256": "c11fd8578b76df7b01a29f889a4226b0a656ac16553a8844fdd8ea2ad8e99400"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p034.png",
+      "sha256": "2945b0b74f5c38b43b4c15b8652edbd723ece21f5cc28c8ce965fc96d3d3404e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p036.png",
+      "sha256": "81a764c084dd7563d62b5cbc292828979bf2035cfc3a232751c22f81f2ccbccd"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p038.png",
+      "sha256": "6b25dcfe05e3e42b09159616947b2bb72ec4ec7076ef07d92368faf5bbad3a78"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p040.png",
+      "sha256": "caa34e86c5ff91266e10fc63e3598f80633389b47a3ce179ee3c1e4a21f3627b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p042.png",
+      "sha256": "4491bc5f28a030224765cd0e52c543a22b2eebd2f010e1f94021d2362ce95e3c"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p044.png",
+      "sha256": "356be29597dd4675486a4382aac75bd1eaf9cc098be27135eff820482d6f3542"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p046.png",
+      "sha256": "bcfe67464c99e1fd7ed6720c7311dd0cc85b96e646902aa0e30bcaa0f438e853"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p048.png",
+      "sha256": "9cd7d4448933a8b802023a9872c19c8df24b13ccddc37584a57576dc330853db"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p050.png",
+      "sha256": "a70093a753a1d15270076b2542f4ff34c8666f94cccfa0f94fb1f37725cd9a41"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p052.png",
+      "sha256": "89c615dc852db15852f24f8dd7b291e887dc8cc26bee68c55b82961f437594e9"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p054.png",
+      "sha256": "69fdf931d8982c3f7b94bce325b49de34b845247b0c2f1b66abf666a07c73507"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p056.png",
+      "sha256": "c4a643b970997ddb099ef936062eac221a850a1be02d70fe7e2f4a462c11dd43"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p058.png",
+      "sha256": "1e45587eb298fec2e516201482cab82c617f7ff842475c72956a95965f1b2757"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p060.png",
+      "sha256": "d0966aaa49f1ad7a56d258e2b17a14e61fced4fdf801c5d132620c6c078027c0"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p062.png",
+      "sha256": "b1d2d1403287ea74533b174a7ec3af615901427450cbba910ede2a31d23895a5"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p064.png",
+      "sha256": "ae49d007cf5027b19f4c12cc764c7fc28fc70a2e8287b44490d62c9e3ecb565c"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p066.png",
+      "sha256": "eb8366a33bf1e767242cbe65abdd4ca8c46dd95c2e91f51135632d6ab2c558c2"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p068.png",
+      "sha256": "eda89f437697762f79cff3cc667e93b5c79794def826579f160f76ff068873f1"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p070.png",
+      "sha256": "7100c86821bc58654ec93a6c046bb0d77e14cdc640d5ae87e311b2ed64f522d5"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p072.png",
+      "sha256": "3862ea59b5e2d59c76ca14705198376e3e0710f594ed4017b5c0bc58d681f9c2"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p074.png",
+      "sha256": "07ed30517e98292e6c7c44a327935140a842cfccde0135e1d396c3ab18a81365"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p076.png",
+      "sha256": "21d322607d43596e339d21de2b5dbd2a82dbe983acdda4b309bdb7a54a51ba04"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p078.png",
+      "sha256": "bfc0d4f14dc71949cf549e76e336b4dd49e06a2bfb338ce8dd54d34772ba6809"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p080.png",
+      "sha256": "1b36536d66e063dffb9559e496e10353f4d7e47dcc2bd48eefaf1de9a64c3690"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p082.png",
+      "sha256": "633900bbceaf869c0c222c19dcde09c7d34e4fc4445db3127222c88f2b1f4b0f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p084.png",
+      "sha256": "e97d12308390723315635e8f168bff3fc966936ad58dc0eccf1dcd7961121172"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p086.png",
+      "sha256": "1a39a4699b525aad45f07b55bb7e157de27e42cd26921ea057f076822f85866d"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p088.png",
+      "sha256": "7c813c9aad23a39bb52ced12cc5b15a002b43eea17c05fb2d8dd837f086dd909"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p090.png",
+      "sha256": "b9135a2878dd3ae3a22d2c63deba28c7490e71ce46826de8055a671bea9af2a6"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p092.png",
+      "sha256": "4636e7e7d8f44b38f316262b628ad3c6209694b0fb81d7506c4c0cb71917dac4"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p094.png",
+      "sha256": "79b747c7c294016a8be4fcfd98ba9ee68abfdc5a3522f4f9e222b8c8e3b604ee"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p096.png",
+      "sha256": "bc5d593a979a65363b2ccd48908cf4fd47a1dd07c802de985e808661b38ed262"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p098.png",
+      "sha256": "f936ec53785b979aebb33a999965972babf57f7425f40a4550bdaa09f3c8c829"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p100.png",
+      "sha256": "41186c2e548895a2060e49b5e3714919524dd45046dddda84329c8a18438503f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p102.png",
+      "sha256": "3746c9e88391a424c761795eb694c7bd7a88f6cc0800c92b419dadd35888e313"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p104.png",
+      "sha256": "4d4c20ef6b2f9c9cd1fded8017c0a36249e1442f52c39560a373ae16e4634425"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p106.png",
+      "sha256": "0b974aff259f7fc368381ea55d98820a324b177f3778ae26bfcddcf4d85d5c89"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p108.png",
+      "sha256": "5c944323bc333a562ec76c4817948ce045a812adee59f732f6356740a319af7b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p110.png",
+      "sha256": "7b450103ca586a00538744eb584775d8dba0a80b9ba313f56f1f01b6d09e4532"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p112.png",
+      "sha256": "e01d1565c51b9e23d90380d71bc6129c630439e2ba5820f56776f4400f1bbe5b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p114.png",
+      "sha256": "b506d8b883b967db1ee40e7692b49542eaa0d09b8e07eae41d1713e64086d1ab"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p116.png",
+      "sha256": "1ce0ac7641cbca0254858caff623f0fac56303bd1d70ff699abcd9750c89f64f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p118.png",
+      "sha256": "c541238f8b3bf1c4afa78fba8b4dbc4cdf272e617990e77858b80cad47a00da0"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p120.png",
+      "sha256": "1401de0a4bb5954da24fc77acc9d7a1ac900ceffc573b8943d1ba0f468846f3f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p122.png",
+      "sha256": "8bcffb1f73ae04855e833840c814248a9eebf7d7f58c09d4286f114e1842a80f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p124.png",
+      "sha256": "aa5944c3474f56319dbcfa972669dd8ea86bedf3819d726e685dbc170909d6b9"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_right/p126.png",
+      "sha256": "3c0bc8b03667d2da44a3cc53703ea7355a30e127c92c24bbfa6c945c4350af80"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p000.png",
+      "sha256": "46e9759638ec18af14b6578f8c3562ca1bbe5f7c250b205a2a61dfa47607e10f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p002.png",
+      "sha256": "fb8f9c15905ddd58e7de896cef746f288020843b6dee9c143996d5ee8dd14820"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p004.png",
+      "sha256": "d6101d5c43324817d8774790514ee2b0bee5343d096ecc834fb8666bea6703b4"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p006.png",
+      "sha256": "1d3077ef762d820acfce30177dc217e9bd551f245045fcfdbbabb22b0616c157"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p008.png",
+      "sha256": "b5b73ccdbcc1c79725b2cb934114b61bc1c1b9d65a7737e630766f247c57b9eb"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p010.png",
+      "sha256": "12a4ae2efba79aa59164bbc85631372dcc28514af1d262dffb9c6f3af32c3fda"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p012.png",
+      "sha256": "8dd6cc70f26dce7ffae404250d6b0f79d54b96451501365a794eecfad22bd9b9"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p014.png",
+      "sha256": "341b10490690ec9b88333d9113ad3cfb59d6a3d1f3d09d082e01ed1f70e89274"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p016.png",
+      "sha256": "0568007c028c01a1b40a20d4155b8af02397825f04d7a08040890d2ef332b9d9"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p018.png",
+      "sha256": "4cd4acbe9d396e0cd0ed205ba2f6e1b8ad49b00aad42d74ceb148d25daa0427b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p020.png",
+      "sha256": "a4fdb66d74673135fb02b9a214ea93dbb5ac96f27441c3df520855e7ca01501c"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p022.png",
+      "sha256": "e805a2f35f41c259f3b197eedc4c8bbf4c9e78e37c842ebe9cd05e997237cad6"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p024.png",
+      "sha256": "73c02ae037efa1b1e39452f0917df2f42653cabec390f86712cd456da95ecd54"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p026.png",
+      "sha256": "b2935affdfd171c8243ae5bf74c07e6b9670fc4abaac403c4c833dd2604c3acb"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p028.png",
+      "sha256": "36f076f9b54dbccc8df86edb8e3a910898547e4ec97c27a8d173e599967e5d34"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p030.png",
+      "sha256": "55b5f94847fb529978fe58821f2d8135eb68670b1cb991492b97acb52f9ac3d6"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p032.png",
+      "sha256": "abafb7ed60b31e025105a057b3874f5418a66b8f2a153501b1a0dcca8da76e71"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p034.png",
+      "sha256": "d72910ea24ab628c74b918ad209422811501277f2b9a8859534dbf592f2e891b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p036.png",
+      "sha256": "e8d4586756c81aa480e8ebff529c056f06476df2eaae561091242bd7ae3009d0"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p038.png",
+      "sha256": "729c8559e4dc4c715f9c09a96fafccc6f815dd843ed339ac60f9e8e1b7e8d85e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p040.png",
+      "sha256": "c4b96de725f510c950f04fb9a4c903bfbc67d914db8d780aed53f7826de91e64"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p042.png",
+      "sha256": "df44f489d0c73abda394808ef2e1c733e36e4cdeb2a46b32e382c24f9a269c56"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p044.png",
+      "sha256": "88c9cd61e13e2e791291e7bb704cc75bcc4cbf21e77f2aca877ecb0a14302225"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p046.png",
+      "sha256": "5b319f2d8fe67ebdaa95fa57004731b923ab991f2f5a303a9ac27f98296d0aec"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p048.png",
+      "sha256": "df84b5f214bc2a265754bc1932f1b09205b908a4dedef780400f68bfc0c25272"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p050.png",
+      "sha256": "080480e8f6616612cd87baaf7a7b81bd6344d3c3c7c9d889b8cd808844d5e027"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p052.png",
+      "sha256": "c4d83dd60f52074fd16e349f9e3e103adc1c7a6f6781979034b39e5c12047d32"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p054.png",
+      "sha256": "3219bbde6e8164b397721f28c833dbc9c9a8348136e07236177840be00f8763a"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p056.png",
+      "sha256": "24fc78e869369b435c6812187c931c191611158534fea8fabef8f226192932c5"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p058.png",
+      "sha256": "93e3ecf35a6e55eae94593dd7802a118db10bf3854d63dc4419f6461b3597cbe"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p060.png",
+      "sha256": "3efd4f60749d45c65e4a59160dd2c5e740719a51c28131220c274cbe2c384720"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p062.png",
+      "sha256": "ad986619078ddbc6e62a6092cf4654983e5bd17af104db61fa2c41f84d0f58dd"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p064.png",
+      "sha256": "702df26f603ab612a0515b0b2b3c067cd061c4a211166ce15f5a8f5778176ac8"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p066.png",
+      "sha256": "d7b28c06a5c5789f7b17f34641dd89d045ce0eb5d7a0b81759165fb6986cbceb"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p068.png",
+      "sha256": "63e765c55b405c10800ca3c9002cd5c2e4e3684f50e40fc5d78e36993134feb6"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p070.png",
+      "sha256": "1a22b0f00f28be87c3d976b6deb87f77cefc5552ad31cb5c64f72af90870f03b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p072.png",
+      "sha256": "dda0ed95565962567c730ce013d42b82b3b7e772614f54d5a65390448d96a05d"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p074.png",
+      "sha256": "c33c419def60fc0e1375f82244b5c968b37c0e14f5883aa75b8ac61708557b20"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p076.png",
+      "sha256": "0f1cfbc18849c38ec0da819bc7cbfbd093a1359f955606b9023149584448fa33"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p078.png",
+      "sha256": "100fedb47cea793ed9597d1c51e1e9974712fef46afc974e4f6ece05c182e81a"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p080.png",
+      "sha256": "e7c4544ecf0022a9a84e07bd1264b5e527278c9992f8cd5d263411cce7584503"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p082.png",
+      "sha256": "7e5e71f13372848c63ea00ae58955f133da735c9ded3112fd46d712d69b04fa0"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p084.png",
+      "sha256": "7b390035dce6060efbf60a42f27114f9fa4d5c99ce75fecc2edabf17f82deddd"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p086.png",
+      "sha256": "6164b43b2e701d4910682ceed61641174c90a63073de475d68f8f4d77bb27719"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p088.png",
+      "sha256": "2fbbc60769243877850804ca41859ed1145de57a3abdc5aa3e3bc0363626a6ba"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p090.png",
+      "sha256": "94265f134827bd59227b6c078ae33305d0a89721652a65316d01932fce18b266"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p092.png",
+      "sha256": "661a5e284e2fbcd24d96e4539f5d0ae0c93413c352f2790d7d4d5e3a7f08d47d"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p094.png",
+      "sha256": "d43441d3ad57f937b6517b82fd5a2d62ed6b89a00be2dbb49ace28d45a1c0ba6"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p096.png",
+      "sha256": "38e7800acbf58e097a4045835dab57c8ae27ba6b3ddedecc47af8f31ac751aab"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p098.png",
+      "sha256": "1924a7f4b83cb224ef99c92a458f807d5a6778938f0e105f4f5e9b084bb94432"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p100.png",
+      "sha256": "65b043727a87e56bcd7ffbff9038dd365ad03f242e7324bf9597e0e30077335e"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p102.png",
+      "sha256": "a82327a98811728d48c1339b016c57b177cb62e10ef9778b9dd2948d953b6915"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p104.png",
+      "sha256": "8cbb54c5df1bf1780a76c8704e0031145bc32944f734263ebfcba31d1efa4606"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p106.png",
+      "sha256": "65bc32457ec0fba65abaf644a5d51d35a60dd52b8332105311bf69c992853d5b"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p108.png",
+      "sha256": "4a296d7812372e747ecc470bdceeb1a54c5510a3bbed347164f964ebe94ac2f1"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p110.png",
+      "sha256": "612a2afb7bdeba340c4b1c430c894adc44a5382a8e2bc82f8a4ba351c8e91433"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p112.png",
+      "sha256": "3e43b99c5adaf683a5706d3968b55f49dfbe88391027be5892b1b7058cc14895"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p114.png",
+      "sha256": "7c422ca50720aacd74a3257b39adc813b354e45f0fefc75348babbd5af3ca494"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p116.png",
+      "sha256": "6b08e2cb24a478a77775fc029c7d8585f04ce959caa899800dd1b4ea6ece3efe"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p118.png",
+      "sha256": "b82e4d684a8bea2dbc576f863893cea140a13eac4ffb51f7342853fa727ff774"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p120.png",
+      "sha256": "2f1020a5a1563a47f12fafa04e29b7e7b7503650cd2b6f65ff911fffd756fb4f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p122.png",
+      "sha256": "26721520d9e0e15f5311d4a2cfa0917b904f88302689c076ce679d93574e09f2"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p124.png",
+      "sha256": "58d8ff271d8997c799f15dbb3182d1acf1cd3ec5a880b0aa3507be1d01b615cd"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/kite_opposite/p126.png",
+      "sha256": "e0434d4f8a0218c2f222ebc0f958d269c4920af6e4a1469f69fa3778b756d5de"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/round_game/p000.png",
+      "sha256": "fbbf4007f0e8556b37e5295ea160a09f3060f4136942e02db6d421fc1737e542"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/round_game/p016.png",
+      "sha256": "69867cf94ebbfad8e12a042a13097cc989138c3e06cabf866798e633dac6c25f"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/round_game/p032.png",
+      "sha256": "dc733df3fc7519b337c321a45fe1f592e56433b6effbd58386fcb61ac012e561"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/round_game/p048.png",
+      "sha256": "b4d116d9b2bacdc894a54bfe1838b00dd72b52041e559b2fe425ab7fb55b4a95"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/round_game/p064.png",
+      "sha256": "f9b3e2c31a364f247bd52701ffab63a0d87e816bdd0cacb711d0080b69e334ea"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/round_game/p096.png",
+      "sha256": "6887502266a40be4839ed6d0bf2477bfbd8adff14a81ea4b2437f4596beab9fd"
+    },
+    {
+      "path": "art/cataphract/review/movement_shields_r77/_work/renders/round_game/p126.png",
+      "sha256": "2e42724075b3e3ca00e4c28c994f412b4c1d7f2d4cd3ccd30c8da35f842926da"
+    }
+  ],
+  "preview_pruning": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "original_evaluated_meshes_exact_at_frame0_after_unused_shield_pruning": true
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "original_evaluated_meshes_exact_at_frame0_after_unused_shield_pruning": true
+    }
+  ],
+  "samples": 6,
+  "threads": 2,
+  "status": "Native walk review only; no source overwrite/export/install"
+}

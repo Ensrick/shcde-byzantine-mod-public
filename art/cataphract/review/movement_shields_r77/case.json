@@ -1,0 +1,29 @@
+{
+  "status": "PROPOSED complete native multi-angle walk self-reviewed; author verdict pending",
+  "source_receipt": "art/cataphract/review/rear_attachment_rollback_r63/author_approval.json",
+  "source_sha256": "3b6fc55db8a498fcd0744fab39b66537d8b68722fcf63a1fbed7152c2bc640c3",
+  "shield_master_receipt": "art/cataphract/review/shared_shield_drop_r72/scene_receipt.json",
+  "shield_master_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "allowed_changes": [
+    "Append retained shield geometry/patterns to original native carrier",
+    "Hide source round shield render parts",
+    "Review cameras/visibility only"
+  ],
+  "protected": [
+    "All original meshes/material values/native limits/fists",
+    "Complete rider/horse/walk/armor/cape/plume animation"
+  ],
+  "reference": "Original approved R63 walk preserves native CC0 horse Walk and approved mounted rider. This is shape compatibility, no new motion.",
+  "period_frames": 128,
+  "fps": 40,
+  "adapter_dependencies": {
+    "art/cataphract/candidates/rear_trim_r7/common.py": "0e9e74a9d9c88f528b5cfa66e87d9833d853faac79312dd0e2bb9b784b022ae1",
+    "art/cataphract/candidates/right_arm_guard_r1/controls.py": "71b6a505d685777c09663d352be7ea033575d8481d5d8d358f30f8448405e82f",
+    "art/cataphract/candidates/right_arm_guard_r1/guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba",
+    "art/cataphract/review/shield_collision_r71/contact_geometry.py": "8d7d91deda5fbea0691e514cf239fc788b52704794ca7338edcd98d68c1b3d47",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087"
+  },
+  "source_reason": "Current per-action R63 author approval overrides unresolved dated root route. R63 approved walk is preserved, not replaced by advertised library clips."
+}

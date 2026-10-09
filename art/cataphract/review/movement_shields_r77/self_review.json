@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-09",
+  "status": "PROPOSED complete native self-review; author verdict pending",
+  "scene_sha256": "9147d5cb94a118035eb24155982fb0b22e029b830af29268c613656ae258c28e",
+  "source_receipt": "art/cataphract/review/rear_attachment_rollback_r63/author_approval.json",
+  "shield_master_receipt": "art/cataphract/review/shared_shield_drop_r72/scene_receipt.json",
+  "coverage": {
+    "complete_native_views": 3,
+    "frames_per_view": 64,
+    "period_seconds": 3.2,
+    "decoded_frames_inspected": 192,
+    "complete_decoded_sheets_inspected": 9,
+    "additional_round_comparison_phases_inspected": 7,
+    "full_size_native_stills_inspected": [
+      "kite_game/0",
+      "kite_right/0",
+      "kite_right/32",
+      "kite_opposite/64"
+    ]
+  },
+  "observations": [
+    "Large white-chevron kite follows the approved native carrier through the entire gait.",
+    "Rider/horse motion and cape/plume style retained in front, side and rear temporal image sequences.",
+    "No obvious shield/horse penetration or disappearing geometry in inspected frames.",
+    "Round and kite comparison uses seven matched phases on the unchanged approved walk."
+  ],
+  "numeric": {
+    "integer_half_phases": 257,
+    "shield_pose_samples": 4112,
+    "sampled_forbidden_crossings": 0,
+    "protected_rider_horse_weapon_cloth_max_error": 0.0,
+    "native_guard_failures": [],
+    "original_base_mesh_uv_weight_shape_keys_material_values_preserved": true
+  },
+  "limits": [
+    "Temporal decoded-sheet inspection, not interactive real-time playback by the agent.",
+    "Surface tests are finite and do not establish containment/continuous clearance.",
+    "Inherited R63 fitting heuristic remains recorded; not a new physics correction.",
+    "Only the displayed steel/mace/Black walk is visually reviewed with the larger kite; other actions/lance/coats/gold, sprites/export/install/game remain open."
+  ],
+  "media": {
+    "kite_game.gif": "3625605540a7619008c6afb6802a5ef0c9b3fcf860e3db09a22d129cc91718c8",
+    "kite_game.mp4": "8d63b320fdc51dcafb9bf0b7c071b012a87e015b7f6a472315799ea5ed57de88",
+    "kite_right.mp4": "dcfc345e02e649d81c503075d5efa536d5e43fa5e40ae73df738ab12092199b1",
+    "kite_opposite.mp4": "c10005864027468c2d941e6391fc21d99ee0571933a545fd33f64c217343835d",
+    "shield_comparison.jpg": "8ddbe69f48eb56289718af31e10c1b64ff3e51d110911c909b318588ec5f0a22"
+  }
+}

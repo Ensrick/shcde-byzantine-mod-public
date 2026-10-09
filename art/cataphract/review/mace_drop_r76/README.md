@@ -16,7 +16,7 @@ Complete ordinary/round and horse-arrow/kite fixed-view clips, a complete side v
 
 Run `reproduce.ps1` from the repository root. It executes one hidden headless Blender job at a time, then ordinary Python composition/decode. Blender4.4, the hash-matched R72 receipt/scene and existing gear/render helpers are required. Preserve all approved frozen scenes. Local caches live in ignored `_work`; do not erase another chat's scratch data.
 
-Status: PROPOSED. Complete native multi-angle media self-reviewed; author verdict pending. Not exported or installed.
+Status: 3D-APPROVED shown ordinary/arrow mace deaths, 2026-10-09. Complete native multi-angle media self-reviewed; author: "Great! Next?". Other loadouts/export/game remain open. Not exported or installed.
 
 The initially captured400-frame native cache is preserved in `inputs/native_drop.npz` with its original simulation receipt/hash. Default reproduction uses that exact cache; `-FreshPhysics` explicitly creates a new unapproved bake which must pass the complete gates. Independent Bullet runs are not claimed to be numerically identical. Failed FINAL/clearance-shell probes are not selected.
 
@@ -31,3 +31,7 @@ The initially captured400-frame native cache is preserved in `inputs/native_drop
 All three97-frame movies were decoded and inspected in12 complete sheets: round ordinary death, kite arrow death and kite side view. Both opposite contact sequences (14frames total) and three native640px landing close-ups were also inspected. The mace is dark and partly hidden at whole-action scale; unchanged-scene close views confirm it lies beside the rider on the ground. Original fall, shared shield drop, arrow and late blood pool retained. See `self_review.json` and `landing_diagnostic.json`; this is a proposed3D review, not author approval or game acceptance.
 
 Preview: `mace_deaths.gif`; full side movie: `kite_arrow_right.mp4`; additional phases: `contact_angles.jpg`. Diagnostic cameras can be reproduced separately with `diagnose_landing.py` after the saved checks/render stage.
+
+## Author verdict, 2026-10-09
+
+3D-APPROVED shown ordinary/arrow mace deaths: "Great! Next?". `author_approval.json` pins the exact candidate and shown media. Other action/loadout combinations and native sprite/game integration remain open.
