@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup><Compile Include="..\SupplyLedger.cs" Link="SupplyLedger.cs"/><Compile Include="..\ByzantineSupplyApi.cs" Link="ByzantineSupplyApi.cs"/></ItemGroup>
+</Project>

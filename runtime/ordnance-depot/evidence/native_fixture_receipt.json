@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "failure": null,
+  "scenarios": [
+    {
+      "name": "actual_cooldown_field_type_offset_and_native_body_contract",
+      "passed": true
+    },
+    {
+      "name": "changed_native_cooldown_body_refused",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_tag_contract_exact_siphoner",
+      "passed": true
+    },
+    {
+      "name": "stock_carrier_is_not_supply_unit",
+      "passed": true
+    },
+    {
+      "name": "wrong_native_carrier_refused",
+      "passed": true
+    },
+    {
+      "name": "dead_exact_tag_refused",
+      "passed": true
+    },
+    {
+      "name": "recycled_slot_global_refused",
+      "passed": true
+    },
+    {
+      "name": "actual_vanguard_catalog_variant_exists",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_tag_contract_exact_vanguard",
+      "passed": true
+    },
+    {
+      "name": "actual_field_block_when_empty",
+      "passed": true
+    },
+    {
+      "name": "actual_field_preserves_active_cooldown",
+      "passed": true
+    },
+    {
+      "name": "actual_constructor_advertises_fire_backend",
+      "passed": true
+    },
+    {
+      "name": "empty_fuel_actual_SE_release_denied_without_grenade_or_visual",
+      "passed": true
+    },
+    {
+      "name": "empty_fuel_primary_acquisition_denied",
+      "passed": true
+    },
+    {
+      "name": "empty_fuel_primary_readiness_denied",
+      "passed": true
+    },
+    {
+      "name": "ordinary_firethrower_native_once_preserved",
+      "passed": true
+    },
+    {
+      "name": "core_paid_tank_fixture",
+      "passed": true
+    },
+    {
+      "name": "actual_stream_acceptance_spends_once",
+      "passed": true
+    },
+    {
+      "name": "duplicate_active_release_does_not_spend_again",
+      "passed": true
+    },
+    {
+      "name": "held_fuel_preserved_no_stream",
+      "passed": true
+    },
+    {
+      "name": "fuel_burst_2",
+      "passed": true
+    },
+    {
+      "name": "fuel_burst_3",
+      "passed": true
+    },
+    {
+      "name": "fuel_burst_4",
+      "passed": true
+    },
+    {
+      "name": "fuel_burst_5",
+      "passed": true
+    },
+    {
+      "name": "fuel_burst_6",
+      "passed": true
+    },
+    {
+      "name": "six_bursts_then_empty_without_unpaid_grenade",
+      "passed": true
+    },
+    {
+      "name": "failed_visual_capture_refunds_and_suppresses_unpaid_grenade",
+      "passed": true
+    },
+    {
+      "name": "dispose_withdraws_fire_backend_capability",
+      "passed": true
+    }
+  ],
+  "candidateSha256": "ACDA9119C781B7DA8DC03B03AFDB290FD4192AA698FFD0E3F8A394D1D52701F3",
+  "boundaries": "Actual production FireCombat/Range constructors, actual registered SE projectile wrapper and SupplyApi, private mapped native image with explicitly stubbed leaf callees. Core supply adapter callbacks substitute for OrdnanceRuntime identity/refill/payment/UI. Cadence completion is cleared by harness. No game process, paid native refill, live UI or whole depot lifecycle acceptance."
+}
