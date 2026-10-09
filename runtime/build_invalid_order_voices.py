@@ -75,7 +75,10 @@ def main():
         output=run(['dotnet',str(dll),'--voices-only',str(args.game),
                     str(source/'runtime'/folder),str(source/'runtime/preview/out'),'source'],
                    out/(name+'-source.log'),source)
-        if 'ALL CHECKS PASSED' not in output or 'INFO ' in output:
+        informational=[line for line in output.splitlines() if line.startswith('INFO ')]
+        skipped=[line for line in informational if not (
+            line.startswith('INFO Varangian WAV masters: ') and 'not found' not in line)]
+        if 'ALL CHECKS PASSED' not in output or skipped:
             raise ValueError('Voice checks skipped a required boundary: '+name)
         checks.append({'project':project,'passLines':sum(line.startswith('PASS') for line in output.splitlines()),
                        'result':'ALL CHECKS PASSED'})
