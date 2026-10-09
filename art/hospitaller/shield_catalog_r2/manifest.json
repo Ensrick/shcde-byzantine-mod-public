@@ -1,0 +1,1422 @@
+{
+  "schema": "hospitaller-shield-catalog/2",
+  "date": "2026-10-08",
+  "status": "SOURCE_REVIEW_ONLY_AUTHOR_SELECTION_PENDING",
+  "sources": [
+    {
+      "id": "H1",
+      "source_name": "Medieval+shields.blend",
+      "source_sha256": "3293eb7e863c812300dc3600fd0f9550913c86a96236f08072ca9acda1ce972b",
+      "review_sha256": "b51d418a3da43909814b4964a52e18340d142c3026735456ada8c627871ecd28",
+      "objects": [
+        "Heater shield"
+      ],
+      "source_bounds": [
+        [
+          0.46627873182296753,
+          -0.0596068874001503,
+          -0.32499998807907104
+        ],
+        [
+          0.9162787795066833,
+          -0.001498121884651482,
+          0.4015527367591858
+        ]
+      ],
+      "vertices": 688,
+      "geometry_sha256": {
+        "Heater shield": "dde39baa615b23047f2d70c6eb56951c27d4d26275ea63e2c8ad9315ece85692"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Relinked original Shields1_BaseColor.png",
+        "Relinked original Shields_Metallic.png",
+        "Relinked original Shields_Roughness.png",
+        "Relinked original Shields_Normal.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "H1_front.png",
+          "sha256": "1d2006a41f23ae74c8dad9cffddf9c35fe6d28a8fe6ed376cc134c31998e6998",
+          "alpha_bounds": [
+            99,
+            83,
+            331,
+            456
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "H1_back.png",
+          "sha256": "05fdeb969dfaaedcc88285c46b0bd8405af805a401205acccd4f134cf2b3f34e",
+          "alpha_bounds": [
+            99,
+            83,
+            331,
+            456
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "H1_profile.png",
+          "sha256": "3f26fcfc819d21bdb4c3e14863e3e264963f4bce6944aef76c6c706e5d2a4fb0",
+          "alpha_bounds": [
+            199,
+            83,
+            230,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "H1_oblique.png",
+          "sha256": "342417922f162cc6d31ea967babbeb0abb0c3ef180ea9769cc0b8b4323f02186",
+          "alpha_bounds": [
+            129,
+            83,
+            312,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "3. Older heater",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "C",
+      "source_name": "Templar-A-Pose.blend",
+      "source_sha256": "3e2860b8a651e703336d8d1d59445ea3f0b744e3f4356425a829e1baf87dce95",
+      "review_sha256": "411f73673106a10b6037348c3764007695ce7fde45ab8646f33853fd6ece2866",
+      "objects": [
+        "Shield"
+      ],
+      "source_bounds": [
+        [
+          0.7522991299629211,
+          -1.2508496046066284,
+          1.4207309484481812
+        ],
+        [
+          1.6094375848770142,
+          1.5344469547271729,
+          3.9221346378326416
+        ]
+      ],
+      "vertices": 92,
+      "geometry_sha256": {
+        "Shield": "65a7656ead867ad683701ff1ddd18fc3e6b3bff3b84a168304ccadae9dfc0db8"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Relinked original Sword_and_Shield_Base_color.png",
+        "Relinked original Sword_and_Shield_Normal_OpenGL.png",
+        "Relinked original Sword_and_Shield_Metallic.png",
+        "Relinked original Sword_and_Shield_Roughness.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "C_front.png",
+          "sha256": "98a3c8568b4eebad437ee8108135999eec16ed5d910611c6de569bfc0db397b2",
+          "alpha_bounds": [
+            125,
+            83,
+            305,
+            456
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "C_back.png",
+          "sha256": "9ba1f99fa11776f5bb60aa08d41135f16548a2229d6d99f4de321c8c0178d1b3",
+          "alpha_bounds": [
+            125,
+            83,
+            305,
+            456
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "C_profile.png",
+          "sha256": "7c8e655fd895b106529bdc2fadf1df67de8591f125ea68983473544e78e905d8",
+          "alpha_bounds": [
+            187,
+            83,
+            243,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "C_oblique.png",
+          "sha256": "f9b84a97f6fcc314e56103b11dda06ac1f52c995aa511500ee6ca587fa4109f4",
+          "alpha_bounds": [
+            140,
+            83,
+            281,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "4. Original Crusader kite",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "P",
+      "source_name": "Kite_Shield_FBX.fbx",
+      "source_sha256": "f1928c4d557e063f5d4c99ea0dc8edddafeb38c22ba8c446ee951105ba69af30",
+      "review_sha256": "fd97b15d6e1e3344b1601cfd4903a47c5c4858f206b9c0177c63d409dddb6601",
+      "objects": [
+        "Kite_shield_low"
+      ],
+      "source_bounds": [
+        [
+          -2.0897397994995117,
+          -2.981937885284424,
+          -4.871494770050049
+        ],
+        [
+          2.0897397994995117,
+          -2.2052688598632812,
+          5.621259689331055
+        ]
+      ],
+      "vertices": 767,
+      "geometry_sha256": {
+        "Kite_shield_low": "52f84eae865956d1039cb54aabe48830f528fa998c7e8650a1a5e4bb23a79d59"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Relinked original Kite_shield_low_Kite_Shield_BaseColor.tga",
+        "Relinked original Kite_shield_low_Kite_Shield_Normal.tga",
+        "Relinked original Kite_shield_low_Kite_Shield_Roughness.tga",
+        "Relinked original Kite_shield_low_Kite_Shield_Metallic.tga"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "P_front.png",
+          "sha256": "48cf1fe28684c3610339937d98228992daa928ba49e32c4977b50e9a66c55007",
+          "alpha_bounds": [
+            140,
+            83,
+            290,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "P_back.png",
+          "sha256": "8f7d24abd174f226a8bcd5040d362ccd88d83f3896427cc2a6c00593b3c53826",
+          "alpha_bounds": [
+            140,
+            83,
+            290,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "P_profile.png",
+          "sha256": "b2af80baf03267e2989f2e71b51c70fa5207300e9b3c32cfd726d905c53ee4f2",
+          "alpha_bounds": [
+            200,
+            83,
+            229,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "P_oblique.png",
+          "sha256": "65ae8db28e2a29630ff9997ec4e7dd482d4330f5a5a902ffce2c18ed0b4632b8",
+          "alpha_bounds": [
+            149,
+            83,
+            268,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "5. Narrow kite",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "K",
+      "source_name": "untitled.fbx",
+      "source_sha256": "63138a8e44ab8dac349c998cba4667ab955549a8da92408fded2fa916cb99177",
+      "review_sha256": "b3658fd0193b23770ed75e01cc63f30975898949d45ad82723975ccb5e818474",
+      "objects": [
+        "Circle"
+      ],
+      "source_bounds": [
+        [
+          -0.14213135838508606,
+          -1.0881645679473877,
+          -2.425987720489502
+        ],
+        [
+          0.5069103240966797,
+          1.0881645679473877,
+          2.397714376449585
+        ]
+      ],
+      "vertices": 5918,
+      "geometry_sha256": {
+        "Circle": "635e7c91d598579676a49da3c80a78c313628575bd2b713801caa70a4cb6c771"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Supplied maps reconstructed in Principled shader; original board geometry and UV unchanged.",
+        "Relinked original lether_2_albedo.jpg",
+        "Relinked original lether_2_normal.png",
+        "Relinked original lether_2_roughness.jpg",
+        "Relinked original lether_2_metallic.jpg",
+        "Relinked original metal_1_albedo.jpg",
+        "Relinked original metal_1_normal.png",
+        "Relinked original metal_1_roughness.jpg",
+        "Relinked original metal_1_metallic.jpg",
+        "Relinked original lether_1_albedo.jpg",
+        "Relinked original lether_1_normal.png",
+        "Relinked original lether_1_roughness.jpg",
+        "Relinked original lether_1_metallic.jpg",
+        "Relinked original wood_albedo.jpg",
+        "Relinked original wood_normal.png",
+        "Relinked original wood_roughness.jpg",
+        "Relinked original wood_metallic.jpg",
+        "Relinked original letner_4_albedo.jpg",
+        "Relinked original letner_4_normal.png",
+        "Relinked original letner_4_roughness.jpg",
+        "Relinked original letner_4_metallic.jpg",
+        "Relinked original lether_3_albedo.jpg",
+        "Relinked original lether_3_normal.png",
+        "Relinked original lether_3_roughness.jpg",
+        "Relinked original lether_3_metallic.jpg"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "disconnected_component_extraction": null,
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "K_front.png",
+          "sha256": "ad7e8e73153d32083302ae61857cf5c389402486a7c54afac963187b606d3b13",
+          "alpha_bounds": [
+            130,
+            83,
+            300,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "K_back.png",
+          "sha256": "63795eb23889e264373cfc3cc8fde97352dd0425fa34f2348d318b75ac99943e",
+          "alpha_bounds": [
+            130,
+            83,
+            300,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "K_profile.png",
+          "sha256": "631b537f88b08b708d6720275875d95d02d95c24e2c12fa39ab21b059e2ca4b8",
+          "alpha_bounds": [
+            189,
+            83,
+            241,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "K_oblique.png",
+          "sha256": "3a8b247c7f6d8dcd788981daee60f29e2c070132d651c62fe32d51674d0a4ef0",
+          "alpha_bounds": [
+            155,
+            83,
+            288,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "6. Rounded kite",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "T",
+      "source_name": "Homework15_01.fbx",
+      "source_sha256": "057518d9b33c790e1d668bc60b8feed757e4d3cc7d598b6588770cb82a26d133",
+      "review_sha256": "5b2c3418e8096ed28bfb503fc9a69be9255d814b2d9accdf5fb6bec2cfa64102",
+      "objects": [
+        "Main_Low",
+        "Diff_Low",
+        "Belts_Low",
+        "Rivets_Low.001"
+      ],
+      "source_bounds": [
+        [
+          0.2430526316165924,
+          -0.07204171270132065,
+          -0.5023440718650818
+        ],
+        [
+          0.7376682162284851,
+          0.07053996622562408,
+          0.5023440718650818
+        ]
+      ],
+      "vertices": 2597,
+      "geometry_sha256": {
+        "Main_Low": "02ca0b56def96a230985d719a44fec7a349ec7aec5aa15eefd0db146b6e20b87",
+        "Diff_Low": "0d2a3a09ded5257c99679d6c3accdbb507ce7aa16d37e6da730b19713f8eec7c",
+        "Belts_Low": "dc15f06c0a2790fbc3cecb4fb3a86a6158f57a3cb6800d2caed43ba92343263c",
+        "Rivets_Low.001": "014ba3353d28a4035bada5bff0f2608b15a4e971f21a611296a3df0e66874760"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Supplied maps reconstructed in Principled shader; original board geometry and UV unchanged.",
+        "Relinked original ShieldAO.png",
+        "Relinked original ShieldNormal.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "disconnected_component_extraction": null,
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "T_front.png",
+          "sha256": "23b8777b4917b8ef87e46cc59c47e2d02a064245f9172664e612ab1f7bab31fd",
+          "alpha_bounds": [
+            123,
+            83,
+            307,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "T_back.png",
+          "sha256": "fd2d4af1110ecc08b6fb8a2d5523e15b8eac4fd371d8ad63ea4c247ed64ad28f",
+          "alpha_bounds": [
+            123,
+            83,
+            307,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "T_profile.png",
+          "sha256": "e58b846c6ff8a7779a6e38c7212ca43321d03a0473a8989a05f1904b84825920",
+          "alpha_bounds": [
+            188,
+            83,
+            242,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "T_oblique.png",
+          "sha256": "146411a0e334d8fe941ec75e4c7845f792b43769304b848e282acb361d0b7c7a",
+          "alpha_bounds": [
+            149,
+            83,
+            293,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "7. Angular kite",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "W",
+      "source_name": "Weapon.obj",
+      "source_sha256": "3c9f187d07ed2159a3bb0fec9d09c50be68b974fbdf9c3c99c8512063e8045e7",
+      "review_sha256": "48bc8a2209ca585d5811234c74298fd146168c2fe1170e77b3761d0a0c4b860e",
+      "objects": [
+        "Weapon"
+      ],
+      "source_bounds": [
+        [
+          4.012581825256348,
+          -2.8405895233154297,
+          -15.902305603027344
+        ],
+        [
+          9.936273574829102,
+          -0.7021765112876892,
+          -2.377072811126709
+        ]
+      ],
+      "vertices": 741,
+      "geometry_sha256": {
+        "Weapon": "de95c5016454812053b5c1a3106e7e7cc8ea84711e6f54c9fdcdde1e801cf707"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Neutral geometry-only inspection; not an authored color preview."
+      ],
+      "original_front": "Front boss faces -Y; rear grip visible on back. Entire shield components kept, detached spear excluded.",
+      "disconnected_component_extraction": {
+        "original_vertices": 848,
+        "kept_vertices": 741,
+        "method": "Entire disconnected source components, not a geometric cut"
+      },
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "W_front.png",
+          "sha256": "572a22870d4772c30f4538bbe1ce7a680995dbc03b5a7add3fa794196a28f7fd",
+          "alpha_bounds": [
+            133,
+            83,
+            297,
+            456
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "W_back.png",
+          "sha256": "202c96bde94694b3c4636c47a9ccb7e6ae8548aae532fdeca29c299bbf00a703",
+          "alpha_bounds": [
+            133,
+            83,
+            297,
+            456
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "W_profile.png",
+          "sha256": "2a30c28f55e136e7756481b4422e990b2873ae5d111f9c68e4331ad7271c9418",
+          "alpha_bounds": [
+            185,
+            83,
+            245,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "W_oblique.png",
+          "sha256": "0ea18f2f5992e1004705635bfdb3084bb54575ccbeaa18558948bb9bf955d436",
+          "alpha_bounds": [
+            145,
+            83,
+            275,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "8. Warrior kite",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "H2",
+      "source_name": "Medieval+shields.blend",
+      "source_sha256": "3293eb7e863c812300dc3600fd0f9550913c86a96236f08072ca9acda1ce972b",
+      "review_sha256": "ae8767f7bd7d8440b257cced5adf1523bd9a23ab039b1e5b8cdcf7caad30503d",
+      "objects": [
+        "Round shield"
+      ],
+      "source_bounds": [
+        [
+          -0.24881723523139954,
+          -0.1049971878528595,
+          -0.24881727993488312
+        ],
+        [
+          0.24881722033023834,
+          -0.022333115339279175,
+          0.24881716072559357
+        ]
+      ],
+      "vertices": 1736,
+      "geometry_sha256": {
+        "Round shield": "2b8079ce40fd745d22710943c78d852605c8e6e00c78ba60035de98777301988"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Relinked original Shields1_BaseColor.png",
+        "Relinked original Shields_Metallic.png",
+        "Relinked original Shields_Roughness.png",
+        "Relinked original Shields_Normal.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "H2_front.png",
+          "sha256": "bb0a45542b9aa745f3cc56aa2f995f9734c94f092d23dd5107cadeca191f1e38",
+          "alpha_bounds": [
+            28,
+            83,
+            402,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "H2_back.png",
+          "sha256": "b2aef9d7a89c7f5d0b3707d6f38d0cd6f5201f97ac868258c57e76343d130abe",
+          "alpha_bounds": [
+            28,
+            83,
+            402,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "H2_profile.png",
+          "sha256": "c751f55d7a3857f65f7060a1258635e19404eaf2505ca414d0c50d56df161e58",
+          "alpha_bounds": [
+            183,
+            83,
+            246,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "H2_oblique.png",
+          "sha256": "efb33ef876588c8bc558de42849b844e771663917ad5c311203f86cd21f3ba1f",
+          "alpha_bounds": [
+            81,
+            83,
+            373,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "9. Round companion",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "B",
+      "source_name": "Shield.blend",
+      "source_sha256": "8fd7597c00014808b0e85ad27ff8326769235c81c87bbf515600d7fdc7919a6d",
+      "review_sha256": "b956ad386f6d1d3b1af92dc41a31cfe6b47add92b85442663e7bc091d6a0fb9b",
+      "objects": [
+        "handle_mount_01_low",
+        "handle_mount_02_low",
+        "handle_winding_low",
+        "shield_center_base_low",
+        "shield_center_low",
+        "shield_rim_low",
+        "shield_wooden_base_low",
+        "wooden_handle_low"
+      ],
+      "source_bounds": [
+        [
+          -0.5602496266365051,
+          -0.10211966931819916,
+          -0.560279905796051
+        ],
+        [
+          0.5603116750717163,
+          0.0766674280166626,
+          0.5602797269821167
+        ]
+      ],
+      "vertices": 1073,
+      "geometry_sha256": {
+        "handle_mount_01_low": "0d47bac4b1fdd536c3674917de36ffa1ae7f8246d663f6ef9053ae6235772ef0",
+        "handle_mount_02_low": "5743b2bf01bd8b421e95db948ff9e8f2891bfa5e161bd9a6d64884dcca418422",
+        "handle_winding_low": "1e07182e80cc4d18f0a01d7dc9a4a3dd68bb80d21b0aafe63111ab298048001c",
+        "shield_center_base_low": "6aed2b3d8a5943262f0f94c057a91e64a01529513b9ee912538ae0d9ad9ffdc4",
+        "shield_center_low": "44c3be9d8b80eca866f9264cdc20b02ecea3b4c5039f74300a660cc8e60dde0b",
+        "shield_rim_low": "f0f0a97be5750f8e956480a3f28224ac93965b40cc874c972bf002a9f1fd6866",
+        "shield_wooden_base_low": "93a006a19140c12b9d3bdd5d01b533480e60af600d411531d62d82ce708b24ea",
+        "wooden_handle_low": "e04d2d2e2e10156a26fc29d1e981e9cfa33ce9d441fc3f03629cd9bc7cb8fa92"
+      },
+      "geometry_changed": false,
+      "notes": [],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "B_front.png",
+          "sha256": "98157f516f63e80392cfba12e9c60840474350b5743143dbbc49da4360cd9738",
+          "alpha_bounds": [
+            28,
+            83,
+            402,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "B_back.png",
+          "sha256": "e6918f35062a2085b99cf754c60f4fb9dea2cac5d8912e5a8d88d3c5f628a774",
+          "alpha_bounds": [
+            28,
+            83,
+            402,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "B_profile.png",
+          "sha256": "0545ca96e09f52dc5c84d3b2df354686e374b7faaaf1d8a38de6e41d00c2a9e9",
+          "alpha_bounds": [
+            185,
+            83,
+            245,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "B_oblique.png",
+          "sha256": "4ca90236aaf5230332604eb25f05364ab4a7d4e9bcc1f903bb088f5698e5eb45",
+          "alpha_bounds": [
+            71,
+            83,
+            365,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "10. Round fleur-de-lis",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "V1",
+      "source_name": "VikingShield.fbx",
+      "source_sha256": "93b59772020bec87f67f25e33119318b600f2a44f03a79b5eca94c4ce1b8bbc5",
+      "review_sha256": "c96fe0e138f4fd95c816a32745fc7a4afc33d0b2cfbc9a204e37f782766d93b1",
+      "objects": [
+        "VikingShieldHandle",
+        "VikingShieldMiddle",
+        "VikingShieldWood",
+        "VikingShielRIm"
+      ],
+      "source_bounds": [
+        [
+          -0.42926540970802307,
+          -0.12620815634727478,
+          -0.43746671080589294
+        ],
+        [
+          0.4292632043361664,
+          0.017451904714107513,
+          0.42274120450019836
+        ]
+      ],
+      "vertices": 669,
+      "geometry_sha256": {
+        "VikingShieldHandle": "3f653a7b0fd6b68b201a53fc14cc9a01d6c088d05242d461d676f037844edd84",
+        "VikingShieldMiddle": "e7d733ed9f1d15f3fbbded02b90602958b3f16f473fa25b988f4942b9fd666f9",
+        "VikingShieldWood": "a092314443972fb993c35a3960431dc2eafedee9b2024b567bc565ab3a205e19",
+        "VikingShielRIm": "35cfa2ecf3887e73a1fbfcedf34a9886d08ed141e1420e0146dc622e8c770511"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Supplied maps reconstructed in Principled shader; original board geometry and UV unchanged.",
+        "Relinked original Viking_Shield_1_BaseColor.png",
+        "Relinked original Viking_Shield_1_NormalOpenGL.png",
+        "Relinked original Viking_Shield_1_Metallic.png",
+        "Relinked original Viking_Shield_1_Roughness.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "V1_front.png",
+          "sha256": "143a8a13d0f9eec4aa4d50c8400a32893e2022e09157c0f463f5635991036a1f",
+          "alpha_bounds": [
+            29,
+            83,
+            401,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V1_back.png",
+          "sha256": "a688986208a4b39f7661b5f161b6dcb630293039f084b00c5a3be371c2701e01",
+          "alpha_bounds": [
+            29,
+            83,
+            401,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V1_profile.png",
+          "sha256": "6ad896face9085da1915df0e9355b234185312a3b0d1e7f82de880850603ef2a",
+          "alpha_bounds": [
+            183,
+            83,
+            247,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V1_oblique.png",
+          "sha256": "a32e759b4a62bb6d3255d31c40ccc7537fd7427d7667d58106396469d337417b",
+          "alpha_bounds": [
+            84,
+            83,
+            378,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "11. Viking round (FBX)",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "V2",
+      "source_name": "Shield_Low.obj",
+      "source_sha256": "b837238c8ecb162051095f6c61f6edebd0dd357e91da8a69e63df3b86f0f5c0f",
+      "review_sha256": "cbc1900605c2ea010793c0741d535aeaa8d00846356d5f04d1f03bff5238603a",
+      "objects": [
+        "Shield_Low"
+      ],
+      "source_bounds": [
+        [
+          -3.809623956680298,
+          -0.7443540096282959,
+          -3.8784821033477783
+        ],
+        [
+          3.809623956680298,
+          0.859377920627594,
+          3.8784821033477783
+        ]
+      ],
+      "vertices": 3343,
+      "geometry_sha256": {
+        "Shield_Low": "7dd735000d31919fc7fe8d998cbdb40754caedca8827fc95161b2e2b98cf4c04"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Supplied maps reconstructed in Principled shader; original board geometry and UV unchanged.",
+        "Relinked original Shield_Low_initialShadingGroup_BaseColor.png",
+        "Relinked original Shield_Low_initialShadingGroup_Normal.png",
+        "Relinked original Shield_Low_initialShadingGroup_Metallic.png",
+        "Relinked original Shield_Low_initialShadingGroup_Roughness.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "V2_front.png",
+          "sha256": "94e34b986a55bc240b6eeb621dfa6e07e2ebf64559e8d8056190a2afac9280df",
+          "alpha_bounds": [
+            31,
+            83,
+            398,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V2_back.png",
+          "sha256": "5b2e89e7dad36e7881831cdcb724674b6062f76c7d7a2e3c5e7e427025628a68",
+          "alpha_bounds": [
+            31,
+            83,
+            398,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V2_profile.png",
+          "sha256": "49836030a8bff9ae1c8478f230e341ee6d8fa22e3ce5e685b59b0d2e2dcee41b",
+          "alpha_bounds": [
+            176,
+            83,
+            254,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V2_oblique.png",
+          "sha256": "4dec1d8e7b1d7495b903a5a4299e08dbb9097c4b6465431049d6fe69ca80b9ce",
+          "alpha_bounds": [
+            84,
+            83,
+            375,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "12. Viking round (OBJ)",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "V3",
+      "source_name": "Shield.fbx",
+      "source_sha256": "c9da45b4c4c290f7688bf47dcbf8f7e7028bff233d256367ae66db1ffee00219",
+      "review_sha256": "ea8ac5d270576332c5c27a8c3169e86b47b67bc0f7a01a6dc8e981f1c11aebc7",
+      "objects": [
+        "Shield"
+      ],
+      "source_bounds": [
+        [
+          -0.423537015914917,
+          -0.12713518738746643,
+          0.0026995574589818716
+        ],
+        [
+          0.423537015914917,
+          0.0002278164029121399,
+          0.849789559841156
+        ]
+      ],
+      "vertices": 3424,
+      "geometry_sha256": {
+        "Shield": "34b2fa7b69983e8bae274ae74b5304ed6598877214a6273688848d4001b77c45"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Relinked original Shield_Base_color_1001.png",
+        "Relinked original Shield_Normal_OpenGL_1001.png",
+        "Relinked original Shield_Roughness_1001.png",
+        "Relinked original Shield_Metallic_1001.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "V3_front.png",
+          "sha256": "f1c4a0fbddaf9e4f204e0116ac23de108a117d34a557e816e9722f17971a243f",
+          "alpha_bounds": [
+            28,
+            83,
+            402,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V3_back.png",
+          "sha256": "3e99273a8ecf4790e307b6a8ed8234e4df8701c2db7a371f0a29922fd1093ce8",
+          "alpha_bounds": [
+            28,
+            83,
+            402,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V3_profile.png",
+          "sha256": "8de6fd8c065d763518a167f23a08b416f075572990c04bf2db44163cc5ddfbfe",
+          "alpha_bounds": [
+            187,
+            83,
+            243,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "V3_oblique.png",
+          "sha256": "1739b3c8d6d507d2a7a317ec0c0df174ee1c020c4258cd560d3f8f8c7da81aed",
+          "alpha_bounds": [
+            70,
+            83,
+            363,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "13. Viking warrior shield",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "S",
+      "source_name": "seljuk-sheild-eagle.fbx",
+      "source_sha256": "88147733ed289ba354ef5c8e82391db9188886c0d5e702249688a8b1c4dc256b",
+      "review_sha256": "eea4a6a7cef37c10218c503932961f2deb44d666d2c9d36fa32681dcf42cb4d2",
+      "objects": [
+        "sheild.002"
+      ],
+      "source_bounds": [
+        [
+          -1.3706258535385132,
+          -0.49990054965019226,
+          -1.3706257343292236
+        ],
+        [
+          1.3706258535385132,
+          0.05311451479792595,
+          1.3706258535385132
+        ]
+      ],
+      "vertices": 77068,
+      "geometry_sha256": {
+        "sheild.002": "623c9b097f0a6728897a5aeb75091d2e8da97cbe9eb80be5e788386566656c80"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Supplied maps reconstructed in Principled shader; original board geometry and UV unchanged.",
+        "Relinked original sheild-diffuse.png",
+        "Relinked original sheild-mat Normal.png",
+        "Relinked original sheild-mat Roughness.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "S_front.png",
+          "sha256": "6ae9b541f309318c854b993cbd7d69139bc9644b24ddc7e93e0ad0b85f4ea95b",
+          "alpha_bounds": [
+            28,
+            83,
+            402,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "S_back.png",
+          "sha256": "2c865f9500ef64b224e6744d53cf2fd87df781989e762c02873cd3d33bbbb998",
+          "alpha_bounds": [
+            28,
+            83,
+            402,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "S_profile.png",
+          "sha256": "b3a4a581d33ae41bacc4bfe0c0fcae5649fd25c6f192e2a10cc272727d75b7ec",
+          "alpha_bounds": [
+            177,
+            83,
+            253,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "S_oblique.png",
+          "sha256": "c2c834a6a4be04f046d5574cabfcf8c998f8a49a218135ceaf0299f3606014e5",
+          "alpha_bounds": [
+            93,
+            83,
+            382,
+            457
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "14. Seljuk eagle shield",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "N1",
+      "source_name": "Shield_001.blend",
+      "source_sha256": "ec30e7c5b74117a610fed15ec5f687b462510892e4522ae0d210360813628db2",
+      "review_sha256": "7f2b49815e9c0778d3dd67e327d7921dfa82ecd975d1a0db9dc7906e24113afa",
+      "objects": [
+        "Handle",
+        "Shield_Main",
+        "Strap",
+        "Studs",
+        "Studs_Middle",
+        "Templar_Cross"
+      ],
+      "source_bounds": [
+        [
+          0.020043781027197838,
+          -0.10157991200685501,
+          -0.1986324042081833
+        ],
+        [
+          0.05173785239458084,
+          0.10157991200685501,
+          0.1000782921910286
+        ]
+      ],
+      "vertices": 4029,
+      "geometry_sha256": {
+        "Handle": "dea6b8c4752d7c08ed72614cbaf475310cbecbf333ec65186c78a6bc6edb46ec",
+        "Shield_Main": "03d76c04d258b75cafdbac023450e81a06261f5270cd0d729208a51f24f9d68a",
+        "Strap": "9fffd3384b73f1005d55a16647449871e83c9ec54dfeea704a5d4e6695cca372",
+        "Studs": "b2d6a5afa43b0a6367188e77933cf480f79e0daf4cad8c5ad1d0c111d2b30e7b",
+        "Studs_Middle": "22a8e1d1477f03bdfcb6800cc2b27c9b38fb45e7753deda811995099ccd933f0",
+        "Templar_Cross": "b14e94ba8ea39a80aa536c6aa140eca82d56fd95fa3f28ae6549adc00eca70e0"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Relinked original Shield_001_Metal_Rim_Diffuse.png",
+        "Relinked original Shield_001_Metal_Rim_Specular.png",
+        "Relinked original Shield_001_Metal_Rim_Glossiness.png",
+        "Relinked original Shield_001_Metal_Rim_Normal.png",
+        "Relinked original Wood006_2K_Displacement.jpg",
+        "Relinked original Wood006_2K_Color.jpg",
+        "Relinked original Wood006_2K_Roughness.jpg",
+        "Relinked original Wood006_2K_NormalDX.jpg",
+        "Relinked original brown_leather_disp_2k.png",
+        "Relinked original brown_leather_albedo_2k.jpg",
+        "Relinked original brown_leather_rough_2k.jpg",
+        "Relinked original brown_leather_nor_gl_2k.exr",
+        "Relinked original WoodFineDark004_DISP16_3K.tif",
+        "Relinked original WoodFineDark004_COL_3K.jpg",
+        "Relinked original WoodFineDark004_GLOSS_3K.jpg",
+        "Relinked original WoodFineDark004_NRM_3K.jpg"
+      ],
+      "original_front": "Original modeled Templar cross +X; original handle and leather strap -X",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "N1_front.png",
+          "sha256": "28537e70ecc88c2a9203f6a4cb14f9666aa41a2fd6bb9bc366e5ba2cad948078",
+          "alpha_bounds": [
+            57,
+            38,
+            373,
+            501
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "N1_back.png",
+          "sha256": "60a96f8bf08b288b218d6bfbcf1faa58df07f89857927be15a82f36b2e3ce5d6",
+          "alpha_bounds": [
+            57,
+            38,
+            373,
+            501
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "N1_profile.png",
+          "sha256": "ad87914065164b73f7a5e946ebe3cdaed91c7aaa8950885342948567b7ee820d",
+          "alpha_bounds": [
+            190,
+            39,
+            240,
+            501
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "N1_oblique.png",
+          "sha256": "06cfeabfe1c3e82ce2fac7ebef39c41aabf1efe8b588c416992bd2bd79b00005",
+          "alpha_bounds": [
+            95,
+            39,
+            342,
+            501
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "1. Templar Shield - templar-shield.zip",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    },
+    {
+      "id": "N2",
+      "source_name": "Sheild.fbx",
+      "source_sha256": "1dbc95d6a802b97bb754b16c189e42c11b99025aecb3957bfc5aeeef9ea82e0d",
+      "review_sha256": "204ea8b9eda9e27f937fe48a14b0e1628d0c86cc1c720060a0256a9bd093ddb4",
+      "objects": [
+        "polySurface17.001"
+      ],
+      "source_bounds": [
+        [
+          0.09598810970783234,
+          -0.4403255581855774,
+          -0.09482128173112869
+        ],
+        [
+          0.23193040490150452,
+          0.4403257369995117,
+          1.4171465635299683
+        ]
+      ],
+      "vertices": 1078,
+      "geometry_sha256": {
+        "polySurface17.001": "337d1f19b976361e84ec1b189192022fa2b6699aa8b411f733533eb87bacf8a1"
+      },
+      "geometry_changed": false,
+      "notes": [
+        "Supplied maps reconstructed in Principled shader; original board geometry and UV unchanged.",
+        "Relinked original Shield_Albedo.tga.png",
+        "Relinked original Shield_Normal.tga.png",
+        "Relinked original Shield_Gloss.tga.png",
+        "Relinked original Sheild_Spec.tga.png"
+      ],
+      "original_front": "Awaiting visual orientation review",
+      "frame": 1,
+      "samples": 32,
+      "renderer": "CYCLES",
+      "lighting": "Native hoplite-b directions and energies, camera-relative for source catalogue only",
+      "views": [
+        {
+          "file": "N2_front.png",
+          "sha256": "87c814ab317e519a350a2b4300c8c7605f5ce946f7cfdcef3c0daea9fe60a2a5",
+          "alpha_bounds": [
+            80,
+            39,
+            350,
+            501
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "N2_back.png",
+          "sha256": "bac6b43f2359d2f55b1c102d71a32362709919ee7a72b9bcfb84871eca9dd889",
+          "alpha_bounds": [
+            80,
+            39,
+            350,
+            501
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "N2_profile.png",
+          "sha256": "7b0fc1166497ef5c7a356a930df53861696c81f386af333c1599a86a512159e1",
+          "alpha_bounds": [
+            194,
+            39,
+            236,
+            501
+          ],
+          "blank": false,
+          "clipped": false
+        },
+        {
+          "file": "N2_oblique.png",
+          "sha256": "9a673879f701c77fd6a08177ee8f14b1dbbae942c27c96700add3c59408f0f86",
+          "alpha_bounds": [
+            122,
+            39,
+            330,
+            501
+          ],
+          "blank": false,
+          "clipped": false
+        }
+      ],
+      "label": "2. Medieval Shield - medieval-shield.zip",
+      "orientation_review": "Final front/back labels visually reviewed from paint/boss and rear grips"
+    }
+  ],
+  "source_count": 14,
+  "views_checked": 56,
+  "outputs": [
+    {
+      "file": "Crusader_New_Heater_Shields_R2_Review.png",
+      "sha256": "c5531607c054c6cb63f2268d2cc5c4cd8e19c3bd166a8b53667fc7c01cb70170",
+      "size": [
+        1440,
+        1206
+      ]
+    },
+    {
+      "file": "Crusader_All_Other_Shields_R2.png",
+      "sha256": "bbf4c77544ff23c3967a91d2ae1ababf39501102c7d71e5b2c67a2db3adec634",
+      "size": [
+        1460,
+        1114
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "id": "N1",
+      "source": "templar-shield.zip",
+      "sha256": "78af8cb5b959d32d86f7ff3bec7a735872110d8359d07da194512c9ff82c9655"
+    },
+    {
+      "id": "N2",
+      "source": "medieval-shield.zip",
+      "sha256": "c15515ee11a3deacf70463dcf5f8d132611bd916a045892d41ea7684ef6049f5"
+    },
+    {
+      "id": "B",
+      "source": "Blend.zip",
+      "sha256": "567cc9cacd46ad4289c199a94cbe33b53ed46332337729becbfa383a3ac355c2"
+    },
+    {
+      "id": "V2",
+      "source": "Archives/_3D Asset Packs/viking-shield.zip",
+      "sha256": "0e25d14f8c93b8f0d87eaa1bf85bed7d462292b64940b8bf7fec7bf4e24b9ec8"
+    },
+    {
+      "id": "S",
+      "source": "seljuk-shield-eagle-re-export.zip",
+      "sha256": "2e46b17b4016e5d62857108f43f0d26c10d4d033f5a2fbcc5271a643bc7a1683"
+    },
+    {
+      "id": "C",
+      "source": "crussader-knights.zip",
+      "sha256": "43eeed6f5992be27c6f7bfa8ea0dd7c5ad6b60f354025d7973def3f66a8eb40e"
+    },
+    {
+      "id": "V1",
+      "source": "VikingShield_Textures_1k.rar",
+      "sha256": "b3786e64ba0000b1eb2e8c125b05b1e1808ede8f49d33e97026c02f62ade4367"
+    },
+    {
+      "id": "V3",
+      "source": "Viking.rar",
+      "sha256": "dbb653487c112b817de997f706c2cef37269b91518a1274c798652705dfa7baf"
+    },
+    {
+      "id": "P",
+      "source": "PBR_Textures_kite.zip",
+      "sha256": "0ec34b1f3c8932f958497f27757ea16191bd941cb8908bb63d4934a0d9822109"
+    },
+    {
+      "id": "H",
+      "source": "textures.rar",
+      "sha256": "c7917fd4da9e26f7631ca792a00c56664d5bc0a8f196fae78f527a579889641d"
+    },
+    {
+      "id": "G",
+      "source": "medieval-guard.zip",
+      "sha256": "8bb80c79e0149620e590d1c2d1335e4c53d2c169318fd4c966a5f766578aba01"
+    },
+    {
+      "id": "A",
+      "source": "196488-armor-for-man-and-horse.zip",
+      "sha256": "1773c2719d13cc6ecca43030d366d73759536d7df72a1f1414783688fcc4fd07"
+    }
+  ],
+  "original_direct_files_unchanged": [
+    "Kite_Shield_FBX.fbx",
+    "Medieval+shields.blend",
+    "VikingShield.fbx",
+    "Weapon.obj"
+  ],
+  "coverage": "Standalone and source-pack interchange models found by recursive Downloads inventory; duplicate formats omitted. Legacy game-format mod archives identified but not converted or previewed.",
+  "exclusions": [
+    "Neverwinter Nights HAK/MDL source archives need conversion; not part of this standard-format source catalog.",
+    "Generated review/backup archives repeat project equipment and are not counted as new downloaded sources.",
+    "Rigged Knight in Armor and Viking+Axe had no named shield mesh. Warrior and medieval guard neutral inspections found no carried shield.",
+    "Horse Armor combined mounted model was inspected but no separately identifiable shield was isolated."
+  ],
+  "license_status": "Local evaluation only. Existing kite provenance retained; new source licenses have not been independently verified. No source binaries or texture pixels committed or published.",
+  "protected": "No unit fit, animation, sprite export, runtime, installed game, dependency or desktop changes.",
+  "author_approval": false,
+  "visual_review": "Primary-agent self-review of both final sheets; not independent review or unit/game acceptance."
+}
