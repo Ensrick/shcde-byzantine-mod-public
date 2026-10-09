@@ -5,8 +5,8 @@ H=Path(__file__).absolute().parent
 ACTION=os.environ.get('VARANGIAN_OVERNIGHT_ACTION','melee')
 assert ACTION in ('melee','arrow','climb')
 ROUND=os.environ.get('VARANGIAN_OVERNIGHT_ROUND','r1')
-assert ROUND in ('r1','r2')
-OUT=ROOT/'art/varangian/review/sword_remaining_overnight_r1'/(ACTION if ROUND=='r1' else ACTION+'_r2')
+assert ROUND in ('r1','r2','r3','loop_audition')
+OUT=ROOT/'art/varangian/review/sword_remaining_overnight_r1'/(ACTION if ROUND=='r1' else ACTION+'_'+ROUND)
 OUT.mkdir(parents=True,exist_ok=True)
 DEATH=ROOT/'art/varangian/review/sword_disease_r5/Varangian_Sword_Disease_R5.blend'
 DEATH_SHA='611922f1e821886692a96fcc20a4dc283f08288e875ea06d8ea19331eebaf69a'

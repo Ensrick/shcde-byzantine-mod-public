@@ -142,3 +142,33 @@ preserved failed scene, not permission to waive R2 results. Inspect final R2 rep
 correct actionable loop/contact defects in a preserved revision before morning delivery.
 The active R2 worker still completes the entire candidate for review; never change its
 native input in place while it is solving. Preparation remains active for the next heartbeat.
+
+## 02:00 preparation: native cloth and isolated closure trial
+
+R2 fresh cloth completed at07:03:49UTC. All145 prop/body/ladder checks pass;
+cloth surface audit records815 garment/body contact rows and normalized position
+seams45mm (wrap) /398mm (mantle). These contact rows are not penetration depths
+or permission to declare the cloth clear. R2 remains a preserved review candidate;
+the owned runner50484 renders its entire action while arrow runner44004 waits.
+
+Frozen cloth removed its vertex groups, so the first contact report's pin labels
+were empty. The corrected helper recovers exact authored indices from climb_setup,
+with a checked original/duplicated-shell vertex count. Corrected R1 audit has1105
+contact rows; head/mail/coif pairs are fully pinned, torso/shield include unpinned
+pairs. No contacts are silently waived. pin_anchor_checks compares those exact
+pins against original chest-transported guard points at five phases; R1/R2 errors
+are below1micrometre. There is no demonstrated pin detachment at those phases.
+
+The first long Hermite closure trial overshot the half-metre correction cap; the
+next endpoint assertion exposed a5mm/frame velocity residual in unchanged authored
+pins. Both failed helpers/logs are retained under failures/cloth_loop_overshoot and
+failures/cloth_loop_pinned_velocity. A bounded trial fits position over the last48
+frames and unpinned velocity over the last12, preserving every authored pin.
+The R1-derived climb_loop_audition is a cloth-recipe trial only, retaining R1's known
+prop failures. New climb_r3 derives fresh R2 cloth, with maximum fitted changes51mm
+(wrap) /397mm (mantle), sub-micrometre position/free-velocity seam, and explicitly
+unresolved5mm/frame pinned velocity residual. This is an artist-fitted frozen display
+layer, not a new physical solve or full smooth-loop pass. Its own native contact audit,
+tail stills and complete game/quarter/side banks remain required before selection.
+common routes each revision to its own output folder; new receipts cannot be mixed
+with R2. No approved source, author verdict, game or installed sprites changed.

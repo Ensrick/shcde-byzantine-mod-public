@@ -62,3 +62,4 @@ print('CHECKS_RECORDED',len(issues),flush=True)
 if ACTION=='climb' and r.get('cloth')!='pending':
     import runpy
     runpy.run_path(str(H/'cloth_checks.py'),run_name='__main__')
+    runpy.run_path(str(H/'pin_anchor_checks.py'),run_name='__main__')
