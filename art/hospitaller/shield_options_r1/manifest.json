@@ -1,0 +1,228 @@
+{
+  "status": "LOCAL SOURCE REVIEW ONLY; author shield choice pending",
+  "private_review": "hospitaller-shield-options-r1/review_d",
+  "inventory": [
+    {
+      "id": "K",
+      "file": "kite-shield.zip",
+      "sha256": "281e10783946c4dc3c73e4155033ef9a6eee4e94eb4e65164a5f072361617729",
+      "files": [
+        "source/untitled.fbx",
+        "textures/internal_ground_ao_texture.jpeg",
+        "textures/lether_1_albedo.jpg",
+        "textures/lether_1_AO.jpg",
+        "textures/lether_1_metallic.jpg",
+        "textures/lether_1_normal.png",
+        "textures/lether_1_roughness.jpg",
+        "textures/lether_2_albedo.jpg",
+        "textures/lether_2_AO.jpg",
+        "textures/lether_2_metallic.jpg",
+        "textures/lether_2_normal.png",
+        "textures/lether_2_roughness.jpg",
+        "textures/lether_3_albedo.jpg",
+        "textures/lether_3_AO.jpg",
+        "textures/lether_3_metallic.jpg",
+        "textures/lether_3_normal.png",
+        "textures/lether_3_roughness.jpg",
+        "textures/letner_4_albedo.jpg",
+        "textures/letner_4_AO.jpg",
+        "textures/letner_4_metallic.jpg",
+        "textures/letner_4_normal.png",
+        "textures/letner_4_roughness.jpg",
+        "textures/metal_1_albedo.jpg",
+        "textures/metal_1_AO.jpg",
+        "textures/metal_1_metallic.jpg",
+        "textures/metal_1_normal.png",
+        "textures/metal_1_roughness.jpg",
+        "textures/wood_albedo.jpg",
+        "textures/wood_AO.jpg",
+        "textures/wood_metallic.jpg",
+        "textures/wood_normal.png",
+        "textures/wood_roughness.jpg"
+      ]
+    },
+    {
+      "id": "T",
+      "file": "medieval-mace-shield-and-helmet.zip",
+      "sha256": "af633931ecca954655af34610c2f88be82acfdf851d6cc9b1e01c93b8bfafd9e",
+      "files": [
+        "source/Homework15_01.fbx",
+        "textures/HelmetAO.png",
+        "textures/HelmetNormal.png",
+        "textures/MaceAO.png",
+        "textures/MaceNormal.png",
+        "textures/ShieldAO.png",
+        "textures/ShieldNormal.png"
+      ]
+    },
+    {
+      "id": "H",
+      "file": "Medieval+shields.blend",
+      "sha256": "3293eb7e863c812300dc3600fd0f9550913c86a96236f08072ca9acda1ce972b",
+      "textures": "textures.rar",
+      "texture_sha256": "c7917fd4da9e26f7631ca792a00c56664d5bc0a8f196fae78f527a579889641d",
+      "provenance": "User Downloads; source page/creator/license not yet confirmed. Local review only.",
+      "files": [
+        "Medieval+shields.blend",
+        "textures/textures/Shields1_BaseColor.png",
+        "textures/textures/Shields2_BaseColor.png",
+        "textures/textures/Shields3_BaseColor.png",
+        "textures/textures/Shields4_BaseColor.png",
+        "textures/textures/Shields5_BaseColor.png",
+        "textures/textures/Shields6_BaseColor.png",
+        "textures/textures/Shields_Metallic.png",
+        "textures/textures/Shields_Normal.png",
+        "textures/textures/Shields_Roughness.png"
+      ]
+    }
+  ],
+  "published": {
+    "file": "Crusader_Downloaded_Shield_Options_R1_Review.png",
+    "sha256": "b5bff893e5dae35121bd38ac9a7bf8d70be39f86f8395158831a5bdc8a9150b6",
+    "dimensions": [
+      1100,
+      1330
+    ],
+    "records": [
+      {
+        "id": "H",
+        "source_file": "Medieval+shields.blend",
+        "source_sha256": "3293eb7e863c812300dc3600fd0f9550913c86a96236f08072ca9acda1ce972b",
+        "candidate_sha256": "6ce8ba64e0ffe090b5d2f871f8448cf0aa1494348bd92a36da17199d1e11c77b",
+        "objects": [
+          "Heater shield"
+        ],
+        "vertices": 688,
+        "source_bounds": [
+          [
+            0.46627873182296753,
+            -0.0596068874001503,
+            -0.32499998807907104
+          ],
+          [
+            0.9162787795066833,
+            -0.001498121884651482,
+            0.4015527367591858
+          ]
+        ],
+        "display_height": 1,
+        "source_front": "-Y",
+        "front_proof": "Source front boss/face versus actual rear pad and straps",
+        "geometry_changes": 0,
+        "notes": [
+          "Original Blender shader and supplied Shields1 textures; missing external paths restored."
+        ],
+        "views": [
+          "front",
+          "back",
+          "side",
+          "oblique"
+        ],
+        "renderer": "CYCLES",
+        "samples": 32,
+        "purpose": "Local source review only; no shield selected/fitted/repainted or distributed"
+      },
+      {
+        "id": "K",
+        "source_file": "untitled.fbx",
+        "source_sha256": "63138a8e44ab8dac349c998cba4667ab955549a8da92408fded2fa916cb99177",
+        "candidate_sha256": "25c2032fdabdadd5b340070dcbb222ae270ab107b8f7a71b97b74b8290018f54",
+        "objects": [
+          "Circle"
+        ],
+        "vertices": 5918,
+        "source_bounds": [
+          [
+            -0.14213132858276367,
+            -1.0881645679473877,
+            -2.425987720489502
+          ],
+          [
+            0.5069103240966797,
+            1.0881645679473877,
+            2.397714376449585
+          ]
+        ],
+        "display_height": 1,
+        "source_front": "+X",
+        "front_proof": "Source front boss/face versus actual rear pad and straps",
+        "geometry_changes": 0,
+        "notes": [
+          "Original named albedo/metallic/roughness/normal maps relinked; no repaint or geometry changes."
+        ],
+        "views": [
+          "front",
+          "back",
+          "side",
+          "oblique"
+        ],
+        "renderer": "CYCLES",
+        "samples": 32,
+        "purpose": "Local source review only; no shield selected/fitted/repainted or distributed"
+      },
+      {
+        "id": "T",
+        "source_file": "Homework15_01.fbx",
+        "source_sha256": "057518d9b33c790e1d668bc60b8feed757e4d3cc7d598b6588770cb82a26d133",
+        "candidate_sha256": "527692c10a92520d78e60f1eb1b107e379b1d8a869e1171154306d03160f6700",
+        "objects": [
+          "Main_Low",
+          "Diff_Low",
+          "Belts_Low",
+          "Rivets_Low.001"
+        ],
+        "vertices": 2597,
+        "source_bounds": [
+          [
+            0.2430526316165924,
+            -0.07204171270132065,
+            -0.5023440718650818
+          ],
+          [
+            0.7376682162284851,
+            0.07053996622562408,
+            0.5023440718650818
+          ]
+        ],
+        "display_height": 1,
+        "source_front": "-Y",
+        "front_proof": "Source front boss/face versus actual rear pad and straps",
+        "geometry_changes": 0,
+        "notes": [
+          "Source supplied AO/normal only; neutral AO geometry proof, not authored color or finished repaint."
+        ],
+        "views": [
+          "front",
+          "back",
+          "side",
+          "oblique"
+        ],
+        "renderer": "CYCLES",
+        "samples": 32,
+        "purpose": "Local source review only; no shield selected/fitted/repainted or distributed"
+      }
+    ],
+    "author_choice": "PENDING; no shield replaced or fitted"
+  },
+  "provenance": {
+    "H": {
+      "creator": null,
+      "license": "UNVERIFIED; no public promotion"
+    },
+    "K": {
+      "creator": "mypPi",
+      "license": "CC BY 4.0",
+      "source": "https://sketchfab.com/3d-models/kite-shield-bbf1b93fed3549c99ec673cf07578f77"
+    },
+    "T": {
+      "creator": "sheffrator",
+      "license": "CC BY 4.0",
+      "source": "https://sketchfab.com/3d-models/medieval-mace-shield-and-helmet-c7edeed324fa46c6b9997bbec36e2b03"
+    }
+  },
+  "primary_api_checked": "2026-10-08; exact archive UID association, public Sketchfab model API",
+  "inspected": "All twelve original-source geometry views and final comparison page opened; source front/back features verified.",
+  "recommendation": "B has substantial pad/crossed enarmes; inference for fitting, not tested body/strap clearance.",
+  "author_choice": "PENDING",
+  "no_model_or_texture_binaries_committed": true
+}

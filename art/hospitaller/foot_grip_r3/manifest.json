@@ -1,0 +1,1166 @@
+{
+  "status": "PROPOSED hand/guard correction; source author verdict and complete action remain OPEN",
+  "private_trial": "hospitaller-foot-grip-r3/b",
+  "failed_source_commit": "d40c34c8eb",
+  "fit": {
+    "status": "PROPOSED sword fit only; existing shield/cloth unresolved",
+    "baseline_sha256": "a53628e87c4a8087726e0638833edc05fc14c8978f600893e6dab39bf2d9eb66",
+    "candidate_sha256": "a35af77d931d99ab4f94b78b760b5be8aaf71bac54fe3b8b683ecc6cd0490cb2",
+    "blade_and_guard_axial_offset": 0.11765804638151822,
+    "handle_longitudinal_scale": 1.4192185564690079,
+    "proposed_guard_clearance": 0.012,
+    "original_grip_axis_in_hand": [
+      0.9870160222053528,
+      0.13996697962284088,
+      0.07879533618688583
+    ],
+    "blade_geometry_changes": 0,
+    "guard_geometry_changes": 0,
+    "palm_and_finger_changes": 0,
+    "original_rig_or_body_changes": 0,
+    "grip_vertices_edited": 6786,
+    "pommel_seat_moved": false,
+    "brown_material_changed": false,
+    "gear": [
+      {
+        "object": "Foot R3 | Type XIV | blade015",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.8720443248748779
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.3796236515045166
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.07829351723194122
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R3 | Type XIV | Box056",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.8720443248748779
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.3796236515045166
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.07829351723194122
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R3 | Type XIV | leather grip",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.7559139728546143
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.36315539479255676
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.06902261078357697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R3 | Type XIV | Cylinder018",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.7559139728546143
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.36315539479255676
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.06902261078357697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R3 | Type XIV | Cylinder019",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.7559139728546143
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.36315539479255676
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.06902261078357697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "frames": [
+      270,
+      345
+    ],
+    "samples": 151,
+    "limitations": [
+      "Source handle length change is a proposed equipment fitting, not author-approved proportions.",
+      "The inherited shield and frozen garments are not accepted.",
+      "No new combat actions, sprites or game installation."
+    ]
+  },
+  "audit": {
+    "status": "PROPOSED partial equipment fitting, author review pending",
+    "candidate_sha256": "a35af77d931d99ab4f94b78b760b5be8aaf71bac54fe3b8b683ecc6cd0490cb2",
+    "half_frame_pose_and_guard_samples": 151,
+    "actual_contact_phases": 16,
+    "baseline": [
+      {
+        "frame": 270.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 275.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 280.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 285.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 290.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 295.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 300.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 305.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 310.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 315.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 320.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 325.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 330.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 335.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 340.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      },
+      {
+        "frame": 345.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "crossings": {
+          "blade015": 204,
+          "Box056": 763,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "frame": 270.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.01199993072077632
+      },
+      {
+        "frame": 275.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.011999948881566525
+      },
+      {
+        "frame": 280.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.011999830603599548
+      },
+      {
+        "frame": 285.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.011999979615211487
+      },
+      {
+        "frame": 290.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.012000149115920067
+      },
+      {
+        "frame": 295.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.012000057380646467
+      },
+      {
+        "frame": 300.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.01199989253655076
+      },
+      {
+        "frame": 305.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.012000279501080513
+      },
+      {
+        "frame": 310.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.012000019196420908
+      },
+      {
+        "frame": 315.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.011999876238405704
+      },
+      {
+        "frame": 320.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.01200012257322669
+      },
+      {
+        "frame": 325.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.01199997030198574
+      },
+      {
+        "frame": 330.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.012000123038887978
+      },
+      {
+        "frame": 335.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.012000090442597866
+      },
+      {
+        "frame": 340.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 510,
+        "guard_separating_plane_gap": 0.012000048533082008
+      },
+      {
+        "frame": 345.0,
+        "right_hand_vertices": 131,
+        "right_hand_faces": 249,
+        "metal_hand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0
+        },
+        "sword_nonhand_crossings": {
+          "blade015": 0,
+          "Box056": 0,
+          "Cylinder018": 0,
+          "Cylinder019": 0,
+          "leather grip": 0
+        },
+        "grip_skin_surface_pairs": 511,
+        "guard_separating_plane_gap": 0.011999999638646841
+      }
+    ],
+    "baseline_max_guard_hand_crossings": 763,
+    "baseline_max_blade_hand_crossings": 204,
+    "candidate_max_metal_hand_crossings": 0,
+    "candidate_max_nonhand_crossings": 0,
+    "minimum_guard_plane_gap": 0.011999804526567459,
+    "actual_rig_basis_error": 0,
+    "actual_hand_mount_error": 1.3969838619232178e-09,
+    "original_mesh_changes": [],
+    "actions_lost": [],
+    "unchanged_rig_action": "Foot R2 | ready idle | coupled forearm roll",
+    "limits": [
+      "Skin/leather contacts are reported separately; grasp compression/anatomical fit still requires rendered review.",
+      "Positive metal/hand separating plane checks containment of guard against actual selected hand, not every garment.",
+      "Existing shield and frozen cloth remain unresolved; no complete action approval."
+    ],
+    "bounded_hand_metal_gate": "PASS"
+  },
+  "probe": {
+    "source_sha256": "a53628e87c4a8087726e0638833edc05fc14c8978f600893e6dab39bf2d9eb66",
+    "frame": 270,
+    "right_hand_vertices": 131,
+    "right_hand_faces": 249,
+    "grip_axis_in_hand": [
+      0.9870160222053528,
+      0.13996697962284088,
+      0.07879533618688583
+    ],
+    "hand_axis_range": [
+      0.10143008928277292,
+      0.14497068371220517,
+      0.10885190956888074,
+      -0.09450259616250528,
+      0.1764281189889929,
+      0.18979066486067664,
+      -0.10249552292501385,
+      -0.14335407020445512,
+      0.20878821575437567,
+      0.1545425125490224,
+      -0.12021908855089514,
+      -0.12989046362298062,
+      0.1956118696236191,
+      -0.12109441445776092,
+      -0.11754414693575876,
+      0.17989484068125317,
+      0.09745110533722723,
+      -0.0479974080866884,
+      -0.06043433443805024,
+      -0.0009198874182403394,
+      0.06876105208659888,
+      -0.04367631042065079,
+      0.03792157740050994,
+      0.11296878109012443,
+      0.10776454057335416,
+      -0.04485869639086115,
+      0.1206201249477814,
+      0.18504505757573375,
+      0.2025373160480337,
+      0.13822968653571466,
+      0.13312687731264472,
+      0.18205180402724497,
+      0.17437650620619594,
+      0.1259729027987111,
+      0.1255710557118065,
+      0.16078245482511677,
+      0.15362974923937756,
+      0.11830056733368488,
+      0.10599598118037523,
+      0.11429500055127828,
+      0.10726982380903483,
+      0.13105070633453597,
+      0.11763872204541859,
+      0.12389017833998917,
+      0.03146779675362854,
+      0.04259924236639123,
+      0.029323589303509978,
+      0.03025736555259817,
+      -0.0497275863747173,
+      -0.03944213923922424,
+      -0.04855357409423522,
+      -0.04924712075716564,
+      -0.060508975457864156,
+      -0.05362456890429512,
+      0.11595314683021773,
+      0.1338773066711636,
+      0.06767525855267664,
+      0.05049805823029663,
+      0.11108346547713921,
+      0.1267229842205092,
+      0.07182525689851071,
+      0.055318633427527186,
+      0.0956660832163354,
+      0.10136146049803052,
+      0.04864954790400222,
+      0.04296095840592895,
+      0.034210671338508636,
+      0.05009555929758025,
+      -0.0022493452206472364,
+      -0.01797612297996176,
+      0.041974077432095136,
+      0.06580679105450671,
+      0.024294158245157238,
+      0.0027504177598440815,
+      0.029233325625794393,
+      0.04365650033737534,
+      0.011232984002027102,
+      -0.0028466926466885756,
+      -0.07446203737002655,
+      -0.0662291996899087,
+      -0.03239044136858393,
+      -0.03992193844824732,
+      -0.03699130915018478,
+      -0.043712572075066514,
+      -0.01100742976102409,
+      -0.004653958260358304,
+      -0.02733550069149071,
+      -0.03761040634243362,
+      -0.003186459575542866,
+      0.006755965289843124,
+      0.17965876412039417,
+      -0.11387630874775267,
+      -0.11824498791056393,
+      0.20253870376881744,
+      0.23496703342038594,
+      0.252477808883395,
+      0.2015950139987418,
+      0.18620336903498869,
+      0.19931929351280597,
+      0.2169219321942737,
+      0.17816401360114464,
+      0.16039907862504188,
+      0.24139309358306715,
+      0.25226010715794567,
+      0.1802410849667454,
+      0.17089424757243854,
+      0.20788380331950296,
+      0.22530432480582474,
+      0.12757014837605718,
+      0.10587547347816018,
+      0.229693123670054,
+      0.2107817387760984,
+      0.19755941785670117,
+      0.17987135319171788,
+      0.22904194600019767,
+      0.2064436137547664,
+      0.21315600015221403,
+      0.16059424618217044,
+      0.20498742831986383,
+      0.20944720294115993,
+      0.15845202965797506,
+      0.026962545606808275,
+      -0.028705069738728828,
+      0.03236514531030554,
+      0.0008586909652825714,
+      0.06009927353259181,
+      -0.008003783311612889,
+      0.04299530375935179,
+      0.04600352768187721,
+      -0.004915554875967176,
+      0.019964479292903126
+    ],
+    "parts": [
+      {
+        "name": "Foot R2 | Type XIV | blade015",
+        "vertices": 5389,
+        "faces": 10528,
+        "guard_hand_crossings": 204,
+        "long_min": 0.15463333020448533,
+        "long_max": 2.3875861210125477,
+        "hand_space_min": [
+          0.10115021467208862,
+          0.17789624631404877,
+          0.04795537889003754
+        ],
+        "hand_space_max": [
+          2.317389726638794,
+          0.5998554825782776,
+          0.2329220175743103
+        ]
+      },
+      {
+        "name": "Foot R2 | Type XIV | Box056",
+        "vertices": 6065,
+        "faces": 12126,
+        "guard_hand_crossings": 763,
+        "long_min": 0.14681976250187678,
+        "long_max": 0.23393778857792402,
+        "hand_space_min": [
+          0.09146025776863098,
+          -0.0117243193089962,
+          0.026834800839424133
+        ],
+        "hand_space_max": [
+          0.23135295510292053,
+          0.5751904845237732,
+          0.09079283475875854
+        ]
+      },
+      {
+        "name": "Foot R2 | Type XIV | Cylinder018",
+        "vertices": 962,
+        "faces": 1920,
+        "guard_hand_crossings": 0,
+        "long_min": -0.3049120031126452,
+        "long_max": -0.29761285965842277,
+        "hand_space_min": [
+          -0.3409746289253235,
+          0.19378428161144257,
+          0.0048674046993255615
+        ],
+        "hand_space_max": [
+          -0.33046090602874756,
+          0.22621598839759827,
+          0.03741723299026489
+        ]
+      },
+      {
+        "name": "Foot R2 | Type XIV | Cylinder019",
+        "vertices": 3202,
+        "faces": 6400,
+        "guard_hand_crossings": 0,
+        "long_min": -0.29797165163725103,
+        "long_max": -0.13190149842995902,
+        "hand_space_min": [
+          -0.33836829662323,
+          0.1353360116481781,
+          -0.013248652219772339
+        ],
+        "hand_space_max": [
+          -0.16447511315345764,
+          0.308115154504776,
+          0.06874528527259827
+        ]
+      },
+      {
+        "name": "Foot R2 | Type XIV | leather grip",
+        "vertices": 6786,
+        "faces": 13568,
+        "guard_hand_crossings": 518,
+        "long_min": -0.13225039212268863,
+        "long_max": 0.14841000462245524,
+        "hand_space_min": [
+          -0.17462018132209778,
+          0.19389347732067108,
+          0.009791657328605652
+        ],
+        "hand_space_max": [
+          0.11400485038757324,
+          0.3210355043411255,
+          0.08748805522918701
+        ]
+      }
+    ],
+    "hand_bounds": [
+      [
+        -0.1575901210308075,
+        -0.0363580547273159,
+        -0.10439333319664001
+      ],
+      [
+        0.21314674615859985,
+        0.43122488260269165,
+        0.20152953267097473
+      ]
+    ],
+    "original_80_vertex_grip_basis_bounds": [
+      [
+        0.17929100371287263,
+        0.013726722651800305,
+        -0.20603453060115676
+      ],
+      [
+        0.31244741132224796,
+        0.08829534541711281,
+        0.21769839936157803
+      ]
+    ],
+    "new_grip_basis_bounds": [
+      [
+        0.20098503782066607,
+        0.021044426717821807,
+        -0.13225039212268863
+      ],
+      [
+        0.3051181927859471,
+        0.08688692409100529,
+        0.14841000462245524
+      ]
+    ],
+    "basis_in_hand": [
+      [
+        -0.13750506937503815,
+        0.9898511171340942,
+        -0.03587519749999046
+      ],
+      [
+        -0.08301699161529541,
+        0.024574637413024902,
+        0.9962450861930847
+      ],
+      [
+        0.9870160222053528,
+        0.13996697962284088,
+        0.07879533618688583
+      ]
+    ],
+    "status": "Baseline reproduction; hand excluded from R2 audit, not a passing fitting check"
+  },
+  "media": {
+    "candidate_sha256": "a35af77d931d99ab4f94b78b760b5be8aaf71bac54fe3b8b683ecc6cd0490cb2",
+    "complete_action_visual_review": false,
+    "preview_phase": 270,
+    "views": [
+      "right",
+      "front",
+      "oblique"
+    ],
+    "native_team_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "native_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "body_checks": [
+      {
+        "view": "front_left",
+        "alpha_pixels": 54903,
+        "mask_alpha_exact": true
+      },
+      {
+        "view": "right",
+        "alpha_pixels": 49497,
+        "mask_alpha_exact": true
+      },
+      {
+        "view": "back_left",
+        "alpha_pixels": 49674,
+        "mask_alpha_exact": true
+      },
+      {
+        "view": "left",
+        "alpha_pixels": 50753,
+        "mask_alpha_exact": true
+      }
+    ],
+    "files": {
+      "Crusader_Type_XIV_Grip_R3_Before_After.png": {
+        "sha256": "1826b9609a2c39a2d3e2cf8d184a7f86aec4ef53b0951f258e8844fe3d5b8088",
+        "bytes": 799550
+      },
+      "Crusader_Type_XIV_Grip_R3_All_Angles.png": {
+        "sha256": "466b752403ac29e68b05545d63da50333e983017c4edb6e150094cfd9d0e6864",
+        "bytes": 237613
+      }
+    },
+    "author_status": "PENDING; shield choice/cloth/complete action review unresolved"
+  },
+  "self_review": [
+    "Four full-body native-team views and four close-up production views opened.",
+    "All three before and three after unobstructed diagnostic views opened.",
+    "Both final Downloads composite pages opened; exact phase270 only."
+  ],
+  "author_review": "PENDING",
+  "install_state": "NOT EXPORTED OR INSTALLED",
+  "semantic_preservation": {
+    "tool_all_passed": false,
+    "summary": {
+      "difference_count": 10,
+      "reported_differences": 10,
+      "differences_truncated": false,
+      "coverage_complete": true,
+      "source_mesh_count": 60,
+      "candidate_mesh_count": 65,
+      "source_bone_count": 78,
+      "candidate_bone_count": 78
+    },
+    "category_hashes": {
+      "meshes": {
+        "source": "fbbcee8b9e18b6c0b73b9922a8313f7119c510334d055f0b064434e03e4de427",
+        "candidate": "7c5203f4365a668ead7157303a4774335f9a8e095dd972db478d4eb1e5bd7120"
+      },
+      "materials": {
+        "source": "937b1435e012bac3123aa919e7d571aa0e91a0b159c5ad4c9939d8ba76429b11",
+        "candidate": "937b1435e012bac3123aa919e7d571aa0e91a0b159c5ad4c9939d8ba76429b11"
+      },
+      "images": {
+        "source": "ba13afe5a9079479aaf4b3dde6b4ffb151e86f0c12e5808280c09f9fc8315f5e",
+        "candidate": "ba13afe5a9079479aaf4b3dde6b4ffb151e86f0c12e5808280c09f9fc8315f5e"
+      },
+      "object_hierarchy": {
+        "source": "e95e90808ed6e8167cb40eb2a915173c825d781458e26c41dc1dfa32d231d879",
+        "candidate": "315c7c478ac078b2bc13abe4acbad0ef688f4b5d43222bf5a43ae5a64df55947"
+      },
+      "rig": {
+        "source": "fd2848a0c4558ec3649ca7babeeb3ec3a6119674baf1a3d5851a9ea11ca5aea2",
+        "candidate": "fd2848a0c4558ec3649ca7babeeb3ec3a6119674baf1a3d5851a9ea11ca5aea2"
+      }
+    },
+    "exact_differences": [
+      "/meshes/Foot R3 | Type XIV | Box056",
+      "/meshes/Foot R3 | Type XIV | Cylinder018",
+      "/meshes/Foot R3 | Type XIV | Cylinder019",
+      "/meshes/Foot R3 | Type XIV | blade015",
+      "/meshes/Foot R3 | Type XIV | leather grip",
+      "/object_hierarchy/Foot R3 | Type XIV | Box056",
+      "/object_hierarchy/Foot R3 | Type XIV | Cylinder018",
+      "/object_hierarchy/Foot R3 | Type XIV | Cylinder019",
+      "/object_hierarchy/Foot R3 | Type XIV | blade015",
+      "/object_hierarchy/Foot R3 | Type XIV | leather grip"
+    ],
+    "allowed_new_equipment_objects": 5,
+    "original_asset_field_differences": 0,
+    "input_files_unchanged": true,
+    "excluded_checks": {
+      "RNA_bookkeeping": [
+        "asset_data",
+        "id_data",
+        "is_editable",
+        "is_evaluated",
+        "is_library_indirect",
+        "is_missing",
+        "is_runtime_data",
+        "is_updated",
+        "is_updated_data",
+        "is_updated_shading",
+        "original",
+        "override_library",
+        "preview",
+        "rna_type",
+        "session_uid",
+        "tag",
+        "use_fake_user",
+        "users"
+      ],
+      "node_editor_UI": [
+        "dimensions",
+        "height",
+        "hide",
+        "location",
+        "parent",
+        "select",
+        "show_options",
+        "show_preview",
+        "show_texture",
+        "width"
+      ],
+      "animation": [
+        "Action assignment, keyframes, drivers, NLA and scene timing",
+        "Pose-bone transforms and transform channels with action/driver/NLA curves",
+        "Current shape-key values"
+      ],
+      "intent": "Allow intended action/time changes while comparing authored asset data"
+    },
+    "limitations": [
+      "Compares all saved mesh objects/materials/images and the named rig; it does not evaluate deformation or render pixels.",
+      "Mesh corner normals, arbitrary mesh attributes/color layers, simulation caches, modifier settings and constraint settings are not covered.",
+      "Nested non-ID shader RNA is bounded to eight levels. Unhandled payloads and unpacked/generated image pixels block coverage_complete.",
+      "Referenced shader IDs use names/library paths; non-image external resources and arbitrary referenced datablock contents are not hashed.",
+      "Animated shader values are compared as saved. An animation that changes those saved values may require a phase-aligned comparator.",
+      "Static object transform vectors are compared only when no component is animated in any scanned action slot; unkeyed components of partly animated vectors and constrained object transforms are excluded. Mapped evaluated pose checks remain required.",
+      "Linked libraries block coverage_complete; this comparator does not resolve duplicate linked datablock names or external library contents.",
+      "ID custom properties, asset metadata and UI layout are excluded; no contact, anatomical, visual-quality or author-approval claim is made.",
+      "Differences are counted in full and the first 200 are reported; large added/removed values receive a hash and preview."
+    ],
+    "note": "Generic comparator rejects the ten intended additions; no existing asset field differs."
+  },
+  "recipe_sha256": {
+    "audit.py": "05796a29b2acde93373f234f899a19057418ed69a28fcdc66042454ebc639afe",
+    "compose.py": "36cd7d8eb11960651e7df9c800968d23978e487ebd0ebd6969ad0ec9f9fe1eb2",
+    "detail.py": "b32511d83465eebf00b6352b0fefc16ff96709f0ecda100c58b5700fb584197b",
+    "fit.py": "03c499cf56307eac1910e129f6e0a678888df008f03a8244c2cd92ba719e2a86",
+    "prepare_commit.py": "cf6d26cd35fd8b00069de84ccaf5a8095d64469de508a09df41332de819a2317",
+    "probe.py": "bc74e0e8ec786cb408dc2e0c103f9ea80138716b0d9a93248fe0f5ae5d625d1a",
+    "record.py": "cd091345c7666b4fa5f816363a55d45065ebbab44c7fcaea2120892b29a7e13c"
+  }
+}

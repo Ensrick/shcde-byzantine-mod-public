@@ -1,5 +1,9 @@
 # Foot equipment R2
 
+AUTHOR REJECTED hand/guard fitting,2026-10-08. The bounded PASS below was not a
+grasp-clearance check. Failed scene/receipt/media are preserved. Current incident
+and proposed correction: ../foot_grip_r3/INCIDENT_2026-10-08.md and README.md.
+
 PROPOSED equipment fit, author review pending. Not completed source animation,
 cloth approval, sprite export or an installed replacement.
 
