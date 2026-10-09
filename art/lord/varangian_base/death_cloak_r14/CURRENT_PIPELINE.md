@@ -5,8 +5,8 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
-**Latest state:** `unified_helmet_normal_v1` is a new native experiment,
-not a complete candidate. It changes normal response on only the actual
+**Latest state:** `unified_helmet_normal_v1` is REJECTED and stopped,
+not a complete candidate. It changed normal response on only the actual
 helmet collider, preserving the anatomical116-support recipe, rendered body,
 all other collision settings,2mm padding/shell and full saved acceptance gates.
 `unified_collar_v1` passes actual649-time116-target and closed-wall checks but
@@ -17,6 +17,29 @@ regresses the chest clasp at standing120; rejected. The first normal trial
 and first settings audit fail before simulation on originals with no collision
 settings; corrected adapters preserve those None settings instead of creating
 them. Actual baseline collider audit verifies0/27 normal flags; broad test27/27.
+
+Subsequent read-only diagnostics supersede earlier interpretations:
+- The helmet's raw boundary edges are duplicated UV-seam vertices. Joining
+  coordinates within1micrometre produces a closed geometric surface, at all
+  nine sampled poses. None of the39/116 attachment targets is inside that
+  actual helmet at those poses. This is sampled evidence, not a649-time proof.
+- A head convex-envelope probe accidentally included orphan vertices retained
+  from the donor body. Its containment interpretation is INVALID; actual head
+  triangles put the reported witnesses outside the head skin. Do not reuse
+  that envelope as a collider or anatomical reference.
+- The actual2580-point fitted cloth rest has no coincident groups at approximate
+  1micrometre bins, zero-length edges, or negligible-area faces. The proposed
+  old collar-alias degeneracy was not reproduced; no fabric welding is justified.
+- Both original upper-mantle versions also intersect body/helmet during death;
+  switching to the other archived mantle does not establish a clear garment.
+
+Next bounded test: retain the116-target setup and original collision response,
+but deactivate the redundant2mm helmet-wall collision modifier. The original
+helmet already encloses material volume; the second shell adds opposing nearby
+collision surfaces. Whether that causes the snag remains a hypothesis. Keep
+the private guard mesh archived for geometric comparisons, and compare actual
+active collision ownership before simulation. Preserve every visible original
+asset and all complete-action acceptance gates. No review candidate yet.
 
 Historical: `unified_guard_v1` is REJECTED on body/helmet/torso contacts
 at200/210, after passing the earlier170-190 contact phases. No full candidate

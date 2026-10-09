@@ -391,3 +391,25 @@ rejected; it is not an improvement or evidence of a universal normals fix.
 `native_helmet_normal.py` narrows the test to the actual failing helmet collider
 only, retaining disabled normal flags elsewhere, unchanged culling, fabric,
 timing, margins,116 goals and all actual displayed source data/actions.
+# Subsequent helmet and topology diagnostics
+
+The helmet-only normal-response trial is rejected: actual cloth contacts at
+150/170 and body/armour190. No full replay or review movie was produced. Both
+rendered helmet and approved body/action remain unchanged.
+
+Read-only probes narrow the evidence, without establishing a correction:
+original mantle variants both intersect the death body; the convex head probe
+used orphan donor-body vertices and its containment interpretation is invalid;
+actual head triangles put those witnesses outside. The actual helmet becomes a
+closed geometric surface when its UV-seam duplicate coordinates are joined,
+with no39/116 target inside at nine sampled poses. Raw UV boundary counts must
+not be described as physical openings. The actual2580-vertex fitted cloth rest
+has no approximate1micrometre coincident groups, zero-length edges or negligible
+faces, so old collar-alias degeneracy is not reproduced.
+
+The next controlled trial deactivates only the added guard collision modifier.
+The original helmet collider remains, with original response settings and116
+targets. The added wall stays archived for geometry comparisons. This tests
+redundant nearby collision surfaces; root cause is still unproven. AdapterV1
+failed compilation before setup/physics; V2 injects into the edit list outside
+string literals. Separate fresh outputs/logs preserve both results.
