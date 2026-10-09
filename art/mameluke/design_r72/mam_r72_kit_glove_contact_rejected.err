@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r72\check_kit_fit.py", line 41, in <module>
+    assert not faults,faults[:3]
+           ^^^^^^^^^^
+AssertionError: [{'frame': 53, 'rigid_whole_kit_error_m': 4.312852512899923e-07, 'minimum_z_m': 0.004000023007392883, 'introduced_body_surface_contact_categories': {'Mameluke_Sabre_Roll_Corrected_R10 vs Cataphract_Varangian_Gloved_Hands_R2': 106}, 'inherited_contact_counts': {}}, {'frame': 67, 'rigid_whole_kit_error_m': 2.384185791015625e-07, 'minimum_z_m': 0.004000045359134674, 'introduced_body_surface_contact_categories': {'Mameluke_Sabre_Roll_Corrected_R10 vs Cataphract_Varangian_Gloved_Hands_R2': 214}, 'inherited_contact_counts': {}}, {'frame': 69, 'rigid_whole_kit_error_m': 4.76837158203125e-07, 'minimum_z_m': 0.00400003045797348, 'introduced_body_surface_contact_categories': {'Mameluke_Sabre_Roll_Corrected_R10 vs Cataphract_Varangian_Gloved_Hands_R2': 194}, 'inherited_contact_counts': {}}]
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r72/check_kit_fit.py', exiting.

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r72\check_kit_fit.py", line 43, in <module>
+    assert not faults,faults[:3]
+           ^^^^^^^^^^
+AssertionError: [{'frame': 39, 'rigid_whole_kit_error_m': 2.384185791015625e-07, 'minimum_z_m': 0.07235977053642273, 'introduced_body_surface_contact_categories': {'Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case': 15}, 'inherited_contact_counts': {}}, {'frame': 41, 'rigid_whole_kit_error_m': 3.5762786865234375e-07, 'minimum_z_m': 0.11922389268875122, 'introduced_body_surface_contact_categories': {'Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case': 190}, 'inherited_contact_counts': {}}, {'frame': 43, 'rigid_whole_kit_error_m': 2.384185791015625e-07, 'minimum_z_m': 0.2141285538673401, 'introduced_body_surface_contact_categories': {'Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case': 320}, 'inherited_contact_counts': {}}]
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r72/check_kit_fit.py', exiting.

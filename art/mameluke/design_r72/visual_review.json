@@ -1,0 +1,38 @@
+{
+  "reviewer": "Sol, authoring agent self-review; not independent review",
+  "date": "2026-10-09",
+  "scene_sha256": "c941a0566bb689b9860165a829a209420d8bfb0c4bc85f7c7852fe9035e6cdbd",
+  "gif_sha256": "3ac51e06e130830e1f61972fe7d00935d03cd78ce3251576579b22d8f2c3fa74",
+  "self_review_status": "ready for author native review",
+  "inspection_sheets": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_game_1.jpg": "44eb6e50736382c567ba222d04786a0eaba80f8044c63a3cd856dad1d16462a9",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_game_2.jpg": "a6c71dc08b51902ef8463c522fcb0c38564117315de35b31df16ad5c93315776",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_game_3.jpg": "a760e8c6fee12ada5c05f966c21cce160ef786e3b2548b90050abb80c2b01904",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_game_4.jpg": "9593f7712d53ca2967e8b03cdb818162fc0680fb2e800a410968e01d9423f387",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_game_5.jpg": "3f9365f03aa821a5c5e559946a459856fe217308f9ef932ed6798840b16343fa",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_right_1.jpg": "a88b29477c3383fb128284ad9dc98c7f941f5b7d78eb5d7bfc799cab88211898",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_right_2.jpg": "d43beaf05120174b9f24e594448e070e5925a02de08bf7db9f9d97875ea45669",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_right_3.jpg": "4305ad3dfaa029af58a42c701ea0663ae3e0e605dac29c749390277812528d3f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_right_4.jpg": "3e12b1cd0dd3280c6c58c4b5ae05b0879fdd886808f5603ec8f4e452b3e4e67c",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_right_5.jpg": "a5695c3fb368b0694ca85c4f6ef494a4ce82eeff989b8d245f0627cf2e16f8ef",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_opposite_1.jpg": "d8c46efae75f4ee28097ba111215c77f0201ed9a920a318c5f204959b354954e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_opposite_2.jpg": "c5b13380a6021043a2efa77182865d11b4c083b74e042e9bef325fda851c6344",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_opposite_3.jpg": "29b5d11d4de0854eeffb730db58db575e97ca641dafb65ad8adc327fb5d0e2da",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_opposite_4.jpg": "8fd2cc59875a399b9f0241199f44113c058be83021b3d50fc263ce8774ffb04a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r72\\inspect_opposite_5.jpg": "c591c828dfd9fe38adc320b86974c9e25b0720334c00e282a832ca366b6ea87e"
+  },
+  "method": "Inspected all15 replacement phase sheets (97 fall phases in each of3 fixed views), plus selected full-size native PNGs. All351 PNG inputs pass boundary-alpha gate. GIF decoded frame inspected separately; full real-time playback was not observed by agent.",
+  "observations": [
+    "Original rider/horse fall and source shield release are preserved; lance is equipped at start, then separates and lies on the floor; saber remains stowed.",
+    "Standing hand/fist and protected armor/trim/cloth details preserved; bounded rigid hip-kit correction shows no obvious independent detachment in phase review.",
+    "Full weapon retained in replacement views; initial clipped previews are negative evidence only.",
+    "Side projection makes the fallen rider look more upright; opposite/game views show the approved lying fall. Do not reauthor an approved body based on one projection alone."
+  ],
+  "limits": [
+    "Native plain-lance ruddy/gold loadout only; source shield still has its approved settling roll.",
+    "Numerical geometry/guard checks do not establish continuous clearance, general self-collision or natural motion.",
+    "No author verdict on R72 yet, no other loadout/palette review, no sprite export, runtime changes or game acceptance."
+  ],
+  "author_review": "pending",
+  "installed": false
+}

@@ -1,0 +1,40 @@
+{
+  "actual_native_red_green": [
+    {
+      "label": "initial_red",
+      "scene_sha256": "51d99f05c2db678501ec5dcbdd18640d24689c33f9896ceb2b9ba9bdf2f41edc",
+      "evaluated_stowed_dimensions_m": [
+        0.9474770426750183,
+        0.024645982310175896,
+        0.18191684782505035
+      ],
+      "blade_stowed_gate": false,
+      "nodes": [
+        {
+          "name": "Mameluke_Stowed_Blade_R42",
+          "viewport": false,
+          "render": false
+        }
+      ]
+    },
+    {
+      "label": "corrected_green",
+      "scene_sha256": "f063a491a108de5cab04ea42feda02833b224763f5db28e0deee6c1ad67bb2be",
+      "evaluated_stowed_dimensions_m": [
+        0.16241391003131866,
+        0.024645982310175896,
+        0.13462784886360168
+      ],
+      "blade_stowed_gate": true,
+      "nodes": [
+        {
+          "name": "Mameluke_Stowed_Blade_R42",
+          "viewport": true,
+          "render": true
+        }
+      ]
+    }
+  ],
+  "threshold_m": 0.25,
+  "scope": "Only stowed blade visibility; not complete action or game acceptance"
+}

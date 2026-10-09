@@ -1,0 +1,7778 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r72\\Mameluke_R72_Ordinary_Lance_Death_Dense_Grip_Floor_Review.blend",
+  "sha256": "a5cb71ad3a25343ef1127c240cbc6247d819bfe54fc3bfe818bf3193d7b4648d",
+  "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r70\\Mameluke_R70_Ordinary_Death_Sabre_Complete_Kit_Floor_Review.blend",
+  "source_sha256": "c786bd90c9008f12b4794107a059b8d8e91e55947e3a2fcbab6076c1822de88a",
+  "source_kit_sha256": "906c5aa88916b5576f6ac016d45a37687a3ab1a06ea5a97ddcc79d1a0c2e4a5e",
+  "frames": [
+    1,
+    233
+  ],
+  "fps": 40,
+  "hold_from": 193,
+  "lance": "Mameluke_Arabic_Lance_R42",
+  "station": 1.3333333333333335,
+  "palm_local": [
+    -0.031453829258680344,
+    0.09138843417167664,
+    -0.0016388893127441406
+  ],
+  "hand_mount": [
+    [
+      0.23127871751785278,
+      0.9714235663414001,
+      -0.05334646627306938,
+      0.0396747924387455
+    ],
+    [
+      -0.9193955659866333,
+      0.23616494238376617,
+      0.3145439624786377,
+      -0.32800352573394775
+    ],
+    [
+      0.31815436482429504,
+      -0.023700639605522156,
+      0.9477422833442688,
+      -1.2652952671051025
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "changed_lance_vertices": [
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159
+  ],
+  "stowed_sabre_mask": [],
+  "stowed_sabre_modifier_visibility": {
+    "Mameluke_Stowed_Blade_R42": [
+      true,
+      true
+    ]
+  },
+  "allowed_changes": "Corrected sleeve geometry only if needed; lance visible/fixed original palm before release; saber original native stowed MASK/pelvis mount. Original body/horse/cloth/shield/blood/materials/rig keys unchanged. Bounded rigid whole-scabbard/saber/strap ground support after fall, declared in floor_fit; release8 before rapid arm fall at14. Dense quarter-key actual palm attachment1..7;7..8 is release interpolation.",
+  "status": "PROPOSED; saved native checks and visual review pending",
+  "installed": false,
+  "loadout_scene_sha256": "f063a491a108de5cab04ea42feda02833b224763f5db28e0deee6c1ad67bb2be",
+  "physics_raw_sha256": "588314b51e31b8152afa3a8dcd3fd31b0532e3028f66a925831095ad072d17ff",
+  "release": 8,
+  "attached_native_key_step": 0.25,
+  "attached_key_end": 7,
+  "maximum_attached_reseat_m": 0.0039902579023251795,
+  "loadout": "Plain Arabic lance, Seljuk shield, saber stowed; original approved shield drop preserved",
+  "floor_fit": {
+    "objects": [
+      "Mameluke_Sabre_Roll_Corrected_R10",
+      "Mameluke_R38_Matching_Sabre_Scabbard",
+      "Mameluke_R38_Scabbard_Suspension_Ring_1",
+      "Mameluke_R38_Scabbard_Suspension_Ring_2",
+      "Mameluke_R38_Kit_Suspension_1"
+    ],
+    "maximum_lift_m": 0.029944113845132396,
+    "maximum_rotation_deg": 3.0,
+    "scope": "Uniform rigid whole-assembly support: at most6degrees around original case floor support and30mm Z, original relative kit mount/raw meshes/materials unchanged. Native parents replaced by465 half-phase rigid world keys. Original body/horse/shield/blood unchanged.",
+    "native_cache_proof": [
+      {
+        "phase": 1,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 2.6814574116684753e-08
+      },
+      {
+        "phase": 1,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 4.998566566216667e-08
+      },
+      {
+        "phase": 1,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.114089280274122e-07
+      },
+      {
+        "phase": 1,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.114089280274122e-07
+      },
+      {
+        "phase": 1,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 2.3092638912203256e-14
+      },
+      {
+        "phase": 7,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 1.4180708296507305e-07
+      },
+      {
+        "phase": 7,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 1.8155225411931042e-07
+      },
+      {
+        "phase": 7,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.4388388719366318e-07
+      },
+      {
+        "phase": 7,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.4388388719366318e-07
+      },
+      {
+        "phase": 7,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 1.5235486605646997e-07
+      },
+      {
+        "phase": 8,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 1.4203745002383528e-07
+      },
+      {
+        "phase": 8,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 1.4954172022907386e-07
+      },
+      {
+        "phase": 8,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.4433890566101226e-07
+      },
+      {
+        "phase": 8,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.4433890566101226e-07
+      },
+      {
+        "phase": 8,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 1.4505424594801752e-07
+      },
+      {
+        "phase": 14,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 1.4216195420857503e-07
+      },
+      {
+        "phase": 14,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 1.8358171327559347e-07
+      },
+      {
+        "phase": 14,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.4412747117997782e-07
+      },
+      {
+        "phase": 14,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.4412747117997782e-07
+      },
+      {
+        "phase": 14,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 1.5481230231095822e-07
+      },
+      {
+        "phase": 32.5,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 1.1192150217720354e-07
+      },
+      {
+        "phase": 32.5,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 1.6647010303572074e-07
+      },
+      {
+        "phase": 32.5,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.4479754384399968e-07
+      },
+      {
+        "phase": 32.5,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.4479754384399968e-07
+      },
+      {
+        "phase": 32.5,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 1.2493107126587688e-07
+      },
+      {
+        "phase": 40.5,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 1.6315559525637013e-07
+      },
+      {
+        "phase": 40.5,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 1.6248536782725864e-07
+      },
+      {
+        "phase": 40.5,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.8129804368882674e-07
+      },
+      {
+        "phase": 40.5,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.8129804368882674e-07
+      },
+      {
+        "phase": 40.5,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 1.4509178436483694e-07
+      },
+      {
+        "phase": 73,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 1.9996325351101518e-07
+      },
+      {
+        "phase": 73,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 1.9967342268500943e-07
+      },
+      {
+        "phase": 73,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.7045561850892454e-07
+      },
+      {
+        "phase": 73,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.7045561850892454e-07
+      },
+      {
+        "phase": 73,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 2.4233866557921147e-07
+      },
+      {
+        "phase": 193,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 1.9996325351101518e-07
+      },
+      {
+        "phase": 193,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 1.9967342268500943e-07
+      },
+      {
+        "phase": 193,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.7045561850892454e-07
+      },
+      {
+        "phase": 193,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.7045561850892454e-07
+      },
+      {
+        "phase": 193,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 2.4233866557921147e-07
+      },
+      {
+        "phase": 233,
+        "object": "Mameluke_Sabre_Roll_Corrected_R10",
+        "actual_native_cache_error_m": 1.9996325351101518e-07
+      },
+      {
+        "phase": 233,
+        "object": "Mameluke_R38_Matching_Sabre_Scabbard",
+        "actual_native_cache_error_m": 1.9967342268500943e-07
+      },
+      {
+        "phase": 233,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+        "actual_native_cache_error_m": 1.7045561850892454e-07
+      },
+      {
+        "phase": 233,
+        "object": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+        "actual_native_cache_error_m": 1.7045561850892454e-07
+      },
+      {
+        "phase": 233,
+        "object": "Mameluke_R38_Kit_Suspension_1",
+        "actual_native_cache_error_m": 2.4233866557921147e-07
+      }
+    ],
+    "samples": [
+      {
+        "frame": 1.0,
+        "minimum_before_m": 0.9666815129882842,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.3736420417606692,
+          0.25173156053086865,
+          0.9666815129882842
+        ],
+        "axis": [
+          -0.9999976421866923,
+          -0.0021715480782736646,
+          0.0
+        ]
+      },
+      {
+        "frame": 1.5,
+        "minimum_before_m": 0.9666232897457384,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.3764312077401274,
+          0.2517188941361489,
+          0.9666232897457384
+        ],
+        "axis": [
+          -0.9999975993588017,
+          0.0021911815610036038,
+          0.0
+        ]
+      },
+      {
+        "frame": 2.0,
+        "minimum_before_m": 0.9665650665041302,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.37650511310570817,
+          0.2517061233528364,
+          0.9665650665041302
+        ],
+        "axis": [
+          -0.999997554619745,
+          0.0022115050372617704,
+          0.0
+        ]
+      },
+      {
+        "frame": 2.5,
+        "minimum_before_m": 0.9652704850560379,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.37820400688477723,
+          0.25141855096997456,
+          0.9652704850560379
+        ],
+        "axis": [
+          -0.9999964950687851,
+          0.002647612159169547,
+          0.0
+        ]
+      },
+      {
+        "frame": 3.0,
+        "minimum_before_m": 0.9639760434118028,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.37990188432981015,
+          0.25113049046148395,
+          0.9639760434118028
+        ],
+        "axis": [
+          -0.9999952462638458,
+          0.003083415267221892,
+          0.0
+        ]
+      },
+      {
+        "frame": 3.5,
+        "minimum_before_m": 0.9580382796075302,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.3876825236225236,
+          0.24981725383990538,
+          0.9580382796075302
+        ],
+        "axis": [
+          -0.9999880865920442,
+          0.004881257418164933,
+          0.0
+        ]
+      },
+      {
+        "frame": 4.0,
+        "minimum_before_m": 0.9521018725830798,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.39544113043031964,
+          0.2484975660035056,
+          0.9521018725830798
+        ],
+        "axis": [
+          -0.9999777449431464,
+          0.00667155292414278,
+          0.0
+        ]
+      },
+      {
+        "frame": 4.5,
+        "minimum_before_m": 0.9389460865693517,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.4125401802381255,
+          0.2455383419972249,
+          0.9389460865693517
+        ],
+        "axis": [
+          -0.9999498547014345,
+          0.010014393769969206,
+          0.0
+        ]
+      },
+      {
+        "frame": 5.0,
+        "minimum_before_m": 0.9258005707103754,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.4295310418807343,
+          0.24255315016712042,
+          0.9258005707103754
+        ],
+        "axis": [
+          -0.9999113446670599,
+          0.013315509983183206,
+          0.0
+        ]
+      },
+      {
+        "frame": 5.5,
+        "minimum_before_m": 0.9083606592386146,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.45261095500605014,
+          0.2383510315150632,
+          0.9083606592386146
+        ],
+        "axis": [
+          -0.9998621404374364,
+          0.01660421994157504,
+          0.0
+        ]
+      },
+      {
+        "frame": 6.0,
+        "minimum_before_m": 0.8909508413852921,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.4754873708359244,
+          0.2341147780401922,
+          0.8909508413852921
+        ],
+        "axis": [
+          -0.9998039424604952,
+          0.01980092524228882,
+          0.0
+        ]
+      },
+      {
+        "frame": 6.5,
+        "minimum_before_m": 0.8741947078549646,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.4972609368014133,
+          0.22997483755153947,
+          0.8741947078549646
+        ],
+        "axis": [
+          -0.9997786135321408,
+          0.021041005768510024,
+          0.0
+        ]
+      },
+      {
+        "frame": 7.0,
+        "minimum_before_m": 0.8574807859561422,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.5188449646411316,
+          0.22582112994532855,
+          0.8574807859561422
+        ],
+        "axis": [
+          -0.9997540625400078,
+          0.02217688965455883,
+          0.0
+        ]
+      },
+      {
+        "frame": 7.5,
+        "minimum_before_m": 0.8412306306823173,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.5395417075258471,
+          0.22177856934022133,
+          0.8412306306823173
+        ],
+        "axis": [
+          -0.999777379244997,
+          0.02109957227067564,
+          0.0
+        ]
+      },
+      {
+        "frame": 8.0,
+        "minimum_before_m": 0.8250386202422338,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.5600578086058059,
+          0.21774023548382937,
+          0.8250386202422338
+        ],
+        "axis": [
+          -0.9998019096894512,
+          0.019903300764608833,
+          0.0
+        ]
+      },
+      {
+        "frame": 8.5,
+        "minimum_before_m": 0.8089325482021874,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.5800784944495742,
+          0.21377530022023927,
+          0.8089325482021874
+        ],
+        "axis": [
+          -0.9998689802543684,
+          0.016187103665864823,
+          0.0
+        ]
+      },
+      {
+        "frame": 9.0,
+        "minimum_before_m": 0.7929084376037767,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.599918388383435,
+          0.20983096460597128,
+          0.7929084376037767
+        ],
+        "axis": [
+          -0.9999239351282412,
+          0.012333854128076653,
+          0.0
+        ]
+      },
+      {
+        "frame": 9.5,
+        "minimum_before_m": 0.7778906760532991,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.6180608753949858,
+          0.20629831016196964,
+          0.7778906760532991
+        ],
+        "axis": [
+          -0.9999842964338992,
+          0.005604184650734934,
+          0.0
+        ]
+      },
+      {
+        "frame": 10.0,
+        "minimum_before_m": 0.7629775601161518,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.6360399847405619,
+          0.20279850150059409,
+          0.7629775601161518
+        ],
+        "axis": [
+          -0.9999992051702644,
+          -0.0012608167350627488,
+          0.0
+        ]
+      },
+      {
+        "frame": 10.5,
+        "minimum_before_m": 0.7497667903456283,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.6514595799466079,
+          0.20001233051481693,
+          0.7497667903456283
+        ],
+        "axis": [
+          -0.999938572036902,
+          -0.011083869035745044,
+          0.0
+        ]
+      },
+      {
+        "frame": 11.0,
+        "minimum_before_m": 0.7366799631834413,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.6667425801054512,
+          0.19726221100170538,
+          0.7366799631834413
+        ],
+        "axis": [
+          -0.9997791526299096,
+          -0.02101537452961456,
+          0.0
+        ]
+      },
+      {
+        "frame": 11.5,
+        "minimum_before_m": 0.7257283495644418,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.6789669097091886,
+          0.1954571828689926,
+          0.7257283495644418
+        ],
+        "axis": [
+          -0.999429930412627,
+          -0.03376113439166091,
+          0.0
+        ]
+      },
+      {
+        "frame": 12.0,
+        "minimum_before_m": 0.7149164625751551,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.6910824691834889,
+          0.19368132526971016,
+          0.7149164625751551
+        ],
+        "axis": [
+          -0.998915355690069,
+          -0.04656299138353182,
+          0.0
+        ]
+      },
+      {
+        "frame": 12.5,
+        "minimum_before_m": 0.7064407876451544,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.6999392177102347,
+          0.1930048740715289,
+          0.7064407876451544
+        ],
+        "axis": [
+          -0.9980830226405573,
+          -0.0618892552604168,
+          0.0
+        ]
+      },
+      {
+        "frame": 13.0,
+        "minimum_before_m": 0.6981176332488956,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.7087102847939667,
+          0.19234198207427577,
+          0.6981176332488956
+        ],
+        "axis": [
+          -0.9970157070336275,
+          -0.07719896325881585,
+          0.0
+        ]
+      },
+      {
+        "frame": 13.5,
+        "minimum_before_m": 0.6906146818559991,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.7157668473895574,
+          0.19222121324551145,
+          0.6906146818559991
+        ],
+        "axis": [
+          -0.9955811289436314,
+          -0.09390535496618128,
+          0.0
+        ]
+      },
+      {
+        "frame": 14.0,
+        "minimum_before_m": 0.6832768721193254,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.7227464613297699,
+          0.1921041981236279,
+          0.6832768721193254
+        ],
+        "axis": [
+          -0.9930474782310296,
+          -0.1177145104861456,
+          0.0
+        ]
+      },
+      {
+        "frame": 14.5,
+        "minimum_before_m": 0.6832766913826961,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.7285181013897228,
+          0.1921041160430058,
+          0.6832766913826961
+        ],
+        "axis": [
+          -0.9930474780563849,
+          -0.11771451195945899,
+          0.0
+        ]
+      },
+      {
+        "frame": 15.0,
+        "minimum_before_m": 0.6832765808005591,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.7342897123399039,
+          0.19210406382792633,
+          0.6832765808005591
+        ],
+        "axis": [
+          -0.9930474716611203,
+          -0.11771456591032665,
+          0.0
+        ]
+      },
+      {
+        "frame": 15.5,
+        "minimum_before_m": 0.6820509231013283,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.7718976954163439,
+          0.19208470432178149,
+          0.6820509231013283
+        ],
+        "axis": [
+          -0.9930584036811024,
+          -0.11762230604073512,
+          0.0
+        ]
+      },
+      {
+        "frame": 16.0,
+        "minimum_before_m": 0.6808247575549221,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.809505609596952,
+          0.19206543315360358,
+          0.6808247575549221
+        ],
+        "axis": [
+          -0.9930693029121911,
+          -0.11753024978061975,
+          0.0
+        ]
+      },
+      {
+        "frame": 16.5,
+        "minimum_before_m": 0.6759364631098381,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.8481672834088111,
+          0.19202243968974186,
+          0.6759364631098381
+        ],
+        "axis": [
+          -0.9930933645283504,
+          -0.11732676305839618,
+          0.0
+        ]
+      },
+      {
+        "frame": 17.0,
+        "minimum_before_m": 0.6710478384571459,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.886829088837906,
+          0.19197961783990958,
+          0.6710478384571459
+        ],
+        "axis": [
+          -0.9931173998599497,
+          -0.11712314073407076,
+          0.0
+        ]
+      },
+      {
+        "frame": 17.5,
+        "minimum_before_m": 0.6634844279707279,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.9136772930752141,
+          0.19194163689174126,
+          0.6634844279707279
+        ],
+        "axis": [
+          -0.9931382610405686,
+          -0.11694611775221715,
+          0.0
+        ]
+      },
+      {
+        "frame": 18.0,
+        "minimum_before_m": 0.6559214484901736,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.9405255531795493,
+          0.1919037865353317,
+          0.6559214484901736
+        ],
+        "axis": [
+          -0.9931591263373588,
+          -0.11676878766525815,
+          0.0
+        ]
+      },
+      {
+        "frame": 18.5,
+        "minimum_before_m": 0.6453791403884305,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.967072388331894,
+          0.19187193722939844,
+          0.6453791403884305
+        ],
+        "axis": [
+          -0.9931764167948085,
+          -0.11662163230989678,
+          0.0
+        ]
+      },
+      {
+        "frame": 19.0,
+        "minimum_before_m": 0.6348370036478365,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          0.9936192005685913,
+          0.19184017624035854,
+          0.6348370036478365
+        ],
+        "axis": [
+          -0.9931936825853223,
+          -0.11647449880813487,
+          0.0
+        ]
+      },
+      {
+        "frame": 19.5,
+        "minimum_before_m": 0.6213530879390812,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.0198748780781315,
+          0.19181178884329886,
+          0.6213530879390812
+        ],
+        "axis": [
+          -0.9932091560923056,
+          -0.11634247828892896,
+          0.0
+        ]
+      },
+      {
+        "frame": 20.0,
+        "minimum_before_m": 0.6078692883004064,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.0461304464984083,
+          0.19178354919919038,
+          0.6078692883004064
+        ],
+        "axis": [
+          -0.9932245700998319,
+          -0.11621081425583439,
+          0.0
+        ]
+      },
+      {
+        "frame": 20.5,
+        "minimum_before_m": 0.5914766870429309,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.0721002732176117,
+          0.19175766903774516,
+          0.5914766870429309
+        ],
+        "axis": [
+          -0.9932387826969695,
+          -0.11608927834491144,
+          0.0
+        ]
+      },
+      {
+        "frame": 21.0,
+        "minimum_before_m": 0.5750838652852159,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.0980699905946711,
+          0.19173185467506937,
+          0.5750838652852159
+        ],
+        "axis": [
+          -0.9932529380692757,
+          -0.11596810344552277,
+          0.0
+        ]
+      },
+      {
+        "frame": 21.5,
+        "minimum_before_m": 0.5558132497846684,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.1237567116298681,
+          0.1917087925162062,
+          0.5558132497846684
+        ],
+        "axis": [
+          -0.9932658335421862,
+          -0.1158576018988225,
+          0.0
+        ]
+      },
+      {
+        "frame": 22.0,
+        "minimum_before_m": 0.5365427012151107,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.1494432804201022,
+          0.19168576260770065,
+          0.5365427012151107
+        ],
+        "axis": [
+          -0.9932787111198598,
+          -0.11574714698890126,
+          0.0
+        ]
+      },
+      {
+        "frame": 22.5,
+        "minimum_before_m": 0.5144290122492489,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.1748549583678205,
+          0.19166306010626244,
+          0.5144290122492489
+        ],
+        "axis": [
+          -0.9932914859055318,
+          -0.11563746809568522,
+          0.0
+        ]
+      },
+      {
+        "frame": 23.0,
+        "minimum_before_m": 0.4923153840202522,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.200266619341136,
+          0.191640414776441,
+          0.4923153840202522
+        ],
+        "axis": [
+          -0.9933042941324634,
+          -0.11552739613619273,
+          0.0
+        ]
+      },
+      {
+        "frame": 23.5,
+        "minimum_before_m": 0.4673888720424395,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.2254058800179057,
+          0.1916179696974234,
+          0.4673888720424395
+        ],
+        "axis": [
+          -0.9933169718495974,
+          -0.11541834098420418,
+          0.0
+        ]
+      },
+      {
+        "frame": 24.0,
+        "minimum_before_m": 0.44246234503261583,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.2505454323354908,
+          0.19159551712347356,
+          0.44246234503261583
+        ],
+        "axis": [
+          -0.993329649670357,
+          -0.11530918040540278,
+          0.0
+        ]
+      },
+      {
+        "frame": 24.5,
+        "minimum_before_m": 0.41475323808358056,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.2754156384584292,
+          0.19157350616113034,
+          0.41475323808358056
+        ],
+        "axis": [
+          -0.9933422407789756,
+          -0.11520066268995048,
+          0.0
+        ]
+      },
+      {
+        "frame": 25.0,
+        "minimum_before_m": 0.3870442565379594,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.3002857521293334,
+          0.19155160088760692,
+          0.3870442565379594
+        ],
+        "axis": [
+          -0.9933548022569514,
+          -0.1150922970187525,
+          0.0
+        ]
+      },
+      {
+        "frame": 25.5,
+        "minimum_before_m": 0.3565823483550833,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.3248896400625212,
+          0.19153003920038958,
+          0.3565823483550833
+        ],
+        "axis": [
+          -0.993367277232672,
+          -0.11498457515400894,
+          0.0
+        ]
+      },
+      {
+        "frame": 26.0,
+        "minimum_before_m": 0.32612044661921225,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.3494933131530291,
+          0.1915085881796026,
+          0.32612044661921225
+        ],
+        "axis": [
+          -0.9933797456618877,
+          -0.1148768075319093,
+          0.0
+        ]
+      },
+      {
+        "frame": 26.5,
+        "minimum_before_m": 0.2929351930414884,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.373833695486506,
+          0.19148747408738287,
+          0.2929351930414884
+        ],
+        "axis": [
+          -0.9933921019846996,
+          -0.11476990770415502,
+          0.0
+        ]
+      },
+      {
+        "frame": 27.0,
+        "minimum_before_m": 0.25974972018003895,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.398173790135873,
+          0.1914662778934677,
+          0.25974972018003895
+        ],
+        "axis": [
+          -0.9934044585890964,
+          -0.114662904442998,
+          0.0
+        ]
+      },
+      {
+        "frame": 27.5,
+        "minimum_before_m": 0.22387015247271635,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.4222534699118294,
+          0.19144577702688403,
+          0.22387015247271635
+        ],
+        "axis": [
+          -0.9934167282955025,
+          -0.11455655346884223,
+          0.0
+        ]
+      },
+      {
+        "frame": 28.0,
+        "minimum_before_m": 0.18799051884018414,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.4463328683663874,
+          0.19142508219673393,
+          0.18799051884018414
+        ],
+        "axis": [
+          -0.9934289996140672,
+          -0.11445008836079566,
+          0.0
+        ]
+      },
+      {
+        "frame": 28.5,
+        "minimum_before_m": 0.16642587706015977,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.4701544733999872,
+          0.1914050687730514,
+          0.16642587706015977
+        ],
+        "axis": [
+          -0.9934411422245994,
+          -0.11434464104400818,
+          0.0
+        ]
+      },
+      {
+        "frame": 29.0,
+        "minimum_before_m": 0.14486105956326356,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.4939759561272352,
+          0.19138498950845273,
+          0.14486105956326356
+        ],
+        "axis": [
+          -0.9934532502152262,
+          -0.1142393961678864,
+          0.0
+        ]
+      },
+      {
+        "frame": 29.5,
+        "minimum_before_m": 0.13367200159097892,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.5172607118302368,
+          0.19566611292200864,
+          0.13367200159097892
+        ],
+        "axis": [
+          -0.9940721259990404,
+          -0.10872262097534167,
+          0.0
+        ]
+      },
+      {
+        "frame": 30.0,
+        "minimum_before_m": 0.12249503251906746,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.5405225345362175,
+          0.19993890080221444,
+          0.12249503251906746
+        ],
+        "axis": [
+          -0.9938853897874239,
+          -0.11041662903340387,
+          0.0
+        ]
+      },
+      {
+        "frame": 30.5,
+        "minimum_before_m": 0.08496357229608098,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.563705071181238,
+          0.2079330813985103,
+          0.08496357229608098
+        ],
+        "axis": [
+          -0.9935618326587146,
+          -0.11329115006855668,
+          0.0
+        ]
+      },
+      {
+        "frame": 31.0,
+        "minimum_before_m": 0.04747448204450344,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.586803902054118,
+          0.2158985544433467,
+          0.04747448204450344
+        ],
+        "axis": [
+          -0.9932237462232432,
+          -0.11621785550536877,
+          0.0
+        ]
+      },
+      {
+        "frame": 31.5,
+        "minimum_before_m": 0.025711460880468273,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.614373011561241,
+          0.22307389136535805,
+          0.025711460880468273
+        ],
+        "axis": [
+          -0.9940450310204323,
+          -0.10897007067808828,
+          0.0
+        ]
+      },
+      {
+        "frame": 32.0,
+        "minimum_before_m": 0.003999998673943517,
+        "lift_m": 1.3260564833694755e-09,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.641950276907327,
+          0.2301967495807924,
+          0.003999998673943517
+        ],
+        "axis": [
+          -0.9948006049133065,
+          -0.10184182080127682,
+          0.0
+        ]
+      },
+      {
+        "frame": 32.5,
+        "minimum_before_m": 0.003980338285191731,
+        "lift_m": 1.966171480826881e-05,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.6714423159753518,
+          0.23442434177140625,
+          0.003980338285191731
+        ],
+        "axis": [
+          -0.9958025667831675,
+          -0.09152730733532509,
+          0.0
+        ]
+      },
+      {
+        "frame": 33.0,
+        "minimum_before_m": 0.0040000692338098,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.7009293918218322,
+          0.23859980623350407,
+          0.0040000692338098
+        ],
+        "axis": [
+          -0.9966877708807791,
+          -0.08132335074690222,
+          0.0
+        ]
+      },
+      {
+        "frame": 33.5,
+        "minimum_before_m": 0.0011691116099754595,
+        "lift_m": 0.0028308883900245406,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8105786755136246,
+          0.29490759361676133,
+          0.0011691116099754595
+        ],
+        "axis": [
+          -0.999879265338616,
+          0.015538814173205214,
+          0.0
+        ]
+      },
+      {
+        "frame": 34.0,
+        "minimum_before_m": 0.011284881709623162,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8995350563628126,
+          0.35228703702704145,
+          0.011284881709623162
+        ],
+        "axis": [
+          -0.995880884890231,
+          0.0906711812554062,
+          0.0
+        ]
+      },
+      {
+        "frame": 34.5,
+        "minimum_before_m": 0.043556125006634194,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8837626085388506,
+          0.41366675642951645,
+          0.043556125006634194
+        ],
+        "axis": [
+          -0.9999270912078173,
+          0.012075275097217989,
+          0.0
+        ]
+      },
+      {
+        "frame": 35.0,
+        "minimum_before_m": 0.07931910858070967,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8649254548798995,
+          0.47045688250816753,
+          0.07931910858070967
+        ],
+        "axis": [
+          -0.9980637080158083,
+          -0.062199957730975426,
+          0.0
+        ]
+      },
+      {
+        "frame": 35.5,
+        "minimum_before_m": 0.05745609075380431,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8683310612466173,
+          0.46889884204858856,
+          0.05745609075380431
+        ],
+        "axis": [
+          -0.9959625195644228,
+          -0.08977003744505743,
+          0.0
+        ]
+      },
+      {
+        "frame": 36.0,
+        "minimum_before_m": 0.037291560937577906,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8666762434364514,
+          0.4674544598878041,
+          0.037291560937577906
+        ],
+        "axis": [
+          -0.9927166777895765,
+          -0.12047239367766512,
+          0.0
+        ]
+      },
+      {
+        "frame": 36.5,
+        "minimum_before_m": 0.04241368590857719,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8471496438307213,
+          0.47022884544045074,
+          0.04241368590857719
+        ],
+        "axis": [
+          -0.9868514427529472,
+          -0.16162991658856518,
+          0.0
+        ]
+      },
+      {
+        "frame": 37.0,
+        "minimum_before_m": 0.05109737442348333,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.825077970618107,
+          0.4737059493159139,
+          0.05109737442348333
+        ],
+        "axis": [
+          -0.9787308269233076,
+          -0.20514864959345552,
+          0.0
+        ]
+      },
+      {
+        "frame": 37.5,
+        "minimum_before_m": 0.04969791958477693,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.7743966208795774,
+          0.477720723834022,
+          0.04969791958477693
+        ],
+        "axis": [
+          -0.9591294185343148,
+          -0.2829677693696353,
+          0.0
+        ]
+      },
+      {
+        "frame": 38.0,
+        "minimum_before_m": 0.05256108268623516,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.722557750832797,
+          0.4792113344238069,
+          0.05256108268623516
+        ],
+        "axis": [
+          -0.9339993277896652,
+          -0.35727476217674986,
+          0.0
+        ]
+      },
+      {
+        "frame": 38.5,
+        "minimum_before_m": 0.06002419838917383,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.6656285220615672,
+          0.47974556881670116,
+          0.06002419838917383
+        ],
+        "axis": [
+          -0.9029034860861921,
+          -0.42984333752356974,
+          0.0
+        ]
+      },
+      {
+        "frame": 39.0,
+        "minimum_before_m": 0.07235984860404587,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.6084831102462267,
+          0.47745006194421624,
+          0.07235984860404587
+        ],
+        "axis": [
+          -0.8681286793703625,
+          -0.49633919455818754,
+          0.0
+        ]
+      },
+      {
+        "frame": 39.5,
+        "minimum_before_m": 0.07979389246903656,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.5538326701011909,
+          0.46940907157888256,
+          0.07979389246903656
+        ],
+        "axis": [
+          -0.8323428561798285,
+          -0.5542611025197467,
+          0.0
+        ]
+      },
+      {
+        "frame": 40.0,
+        "minimum_before_m": 0.09200874894116368,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.4997511251030875,
+          0.45897651206559675,
+          0.09200874894116368
+        ],
+        "axis": [
+          -0.7941310672782399,
+          -0.6077465326791454,
+          0.0
+        ]
+      },
+      {
+        "frame": 40.5,
+        "minimum_before_m": 0.10325633122249123,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.4496314458358932,
+          0.4488339998822066,
+          0.10325633122249123
+        ],
+        "axis": [
+          -0.760298467429075,
+          -0.649573891428065,
+          0.0
+        ]
+      },
+      {
+        "frame": 41.0,
+        "minimum_before_m": 0.11922386856547013,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.4009292726947682,
+          0.4371897081673677,
+          0.11922386856547013
+        ],
+        "axis": [
+          -0.7292413595968238,
+          -0.6842565596714262,
+          0.0
+        ]
+      },
+      {
+        "frame": 41.5,
+        "minimum_before_m": 0.13950823282376218,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.3573416038376507,
+          0.42951471463246194,
+          0.13950823282376218
+        ],
+        "axis": [
+          -0.7048726545778929,
+          -0.7093338711976995,
+          0.0
+        ]
+      },
+      {
+        "frame": 42.0,
+        "minimum_before_m": 0.16411937137505547,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.3152205904815368,
+          0.4234799449970047,
+          0.16411937137505547
+        ],
+        "axis": [
+          -0.6835503516845045,
+          -0.7299033612143393,
+          0.0
+        ]
+      },
+      {
+        "frame": 42.5,
+        "minimum_before_m": 0.1892014724784876,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.2832830177196914,
+          0.4211026907679859,
+          0.1892014724784876
+        ],
+        "axis": [
+          -0.6676314117044589,
+          -0.7444919731639229,
+          0.0
+        ]
+      },
+      {
+        "frame": 43.0,
+        "minimum_before_m": 0.21412844789357816,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.3283504868563094,
+          0.33537511830883604,
+          0.21412844789357816
+        ],
+        "axis": [
+          -0.639751969385528,
+          -0.7685814320339377,
+          0.0
+        ]
+      },
+      {
+        "frame": 43.5,
+        "minimum_before_m": 0.21468779941874086,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.5106637741248015,
+          0.15888811891352816,
+          0.2210738538616762
+        ],
+        "axis": [
+          -0.6133676347580092,
+          -0.7897975339486477,
+          0.0
+        ]
+      },
+      {
+        "frame": 44.0,
+        "minimum_before_m": 0.18977115086635235,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8286362133165648,
+          -0.05809317525748624,
+          0.20996083648889274
+        ],
+        "axis": [
+          -0.7723764122159209,
+          -0.6351650792136341,
+          0.0
+        ]
+      },
+      {
+        "frame": 44.5,
+        "minimum_before_m": 0.1658184496760381,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.884021293648523,
+          -0.08953380598646173,
+          0.1890091389882369
+        ],
+        "axis": [
+          -0.589063476737037,
+          -0.8080867653751511,
+          0.0
+        ]
+      },
+      {
+        "frame": 45.0,
+        "minimum_before_m": 0.13851457476958817,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8790705606558182,
+          -0.08682356194207887,
+          0.16843608022912449
+        ],
+        "axis": [
+          -0.5766530358567845,
+          -0.8169891530719082,
+          0.0
+        ]
+      },
+      {
+        "frame": 45.5,
+        "minimum_before_m": 0.10804371113470872,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8744945807357811,
+          -0.08518942254364166,
+          0.14504169056456462
+        ],
+        "axis": [
+          -0.5808431293956339,
+          -0.8140155152292164,
+          0.0
+        ]
+      },
+      {
+        "frame": 46.0,
+        "minimum_before_m": 0.0786458223093003,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8697325375042502,
+          -0.08351126418547286,
+          0.12265393561045934
+        ],
+        "axis": [
+          -0.5718154871464664,
+          -0.8203822576454524,
+          0.0
+        ]
+      },
+      {
+        "frame": 46.5,
+        "minimum_before_m": 0.05130757405703931,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8660336541812512,
+          -0.08165181397365763,
+          0.10250490064450753
+        ],
+        "axis": [
+          -0.5843767161770864,
+          -0.811482503563746,
+          0.0
+        ]
+      },
+      {
+        "frame": 47.0,
+        "minimum_before_m": 0.025131721368121772,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8622906176194176,
+          -0.0796084922465823,
+          0.08335045898275618
+        ],
+        "axis": [
+          -0.5979066074095089,
+          -0.8015657732313997,
+          0.0
+        ]
+      },
+      {
+        "frame": 47.5,
+        "minimum_before_m": 0.013360489721388834,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.86903276654735,
+          -0.0797619929947341,
+          0.07459333316954855
+        ],
+        "axis": [
+          -0.6181741480157794,
+          -0.7860411711386149,
+          0.0
+        ]
+      },
+      {
+        "frame": 48.0,
+        "minimum_before_m": 0.0018137869825693709,
+        "lift_m": 0.002186213017430629,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8757966401747168,
+          -0.07977234259985563,
+          0.06599508017879116
+        ],
+        "axis": [
+          -0.6384152314696713,
+          -0.7696921412016144,
+          0.0
+        ]
+      },
+      {
+        "frame": 48.5,
+        "minimum_before_m": -0.003019945455954312,
+        "lift_m": 0.007019945455954312,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8874079883536483,
+          -0.08299156661019919,
+          0.06180620774970366
+        ],
+        "axis": [
+          -0.6594261882469756,
+          -0.7517693145201286,
+          0.0
+        ]
+      },
+      {
+        "frame": 49.0,
+        "minimum_before_m": -0.00778491981863727,
+        "lift_m": 0.01178491981863727,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.8989624931257716,
+          -0.08617457855280228,
+          0.057644745705502556
+        ],
+        "axis": [
+          -0.6800149031597131,
+          -0.7331982893328965,
+          0.0
+        ]
+      },
+      {
+        "frame": 49.5,
+        "minimum_before_m": -0.014719555611065041,
+        "lift_m": 0.01871955561106504,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9061377993419213,
+          -0.08862091296341297,
+          0.051370915536772525
+        ],
+        "axis": [
+          -0.6811454758669052,
+          -0.7321481002543456,
+          0.0
+        ]
+      },
+      {
+        "frame": 50.0,
+        "minimum_before_m": -0.021557984091560914,
+        "lift_m": 0.025557984091560914,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9120296114952597,
+          -0.09286299220929611,
+          0.045171974932531264
+        ],
+        "axis": [
+          -0.689225836662528,
+          -0.7245465796460834,
+          0.0
+        ]
+      },
+      {
+        "frame": 50.5,
+        "minimum_before_m": -0.025409303644444554,
+        "lift_m": 0.029409303644444554,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9164108656539998,
+          -0.09677938018421743,
+          0.04133686719435321
+        ],
+        "axis": [
+          -0.6789783549123283,
+          -0.7341582891724019,
+          0.0
+        ]
+      },
+      {
+        "frame": 51.0,
+        "minimum_before_m": -0.029220117995589358,
+        "lift_m": 0.029451740047824936,
+        "rotation_deg": 1.5,
+        "pivot": [
+          1.9208482115021754,
+          -0.10079196308733919,
+          0.037565462717917726
+        ],
+        "axis": [
+          -0.6685975245312404,
+          -0.7436244685260814,
+          0.0
+        ]
+      },
+      {
+        "frame": 51.5,
+        "minimum_before_m": -0.029723965602417836,
+        "lift_m": 0.029944113845132396,
+        "rotation_deg": 1.5,
+        "pivot": [
+          1.9265725956777158,
+          -0.10581828915699906,
+          0.03608673410390874
+        ],
+        "axis": [
+          -0.6575880643026618,
+          -0.7533776859495364,
+          0.0
+        ]
+      },
+      {
+        "frame": 52.0,
+        "minimum_before_m": -0.030195435187634477,
+        "lift_m": 0.02913142786165748,
+        "rotation_deg": 2.0,
+        "pivot": [
+          1.9323763346723568,
+          -0.11088315982426457,
+          0.03465549673426821
+        ],
+        "axis": [
+          -0.6464179296706211,
+          -0.7629835255104452,
+          0.0
+        ]
+      },
+      {
+        "frame": 52.5,
+        "minimum_before_m": -0.031614117738003,
+        "lift_m": 0.02926949152922342,
+        "rotation_deg": 2.5,
+        "pivot": [
+          1.9362194860139106,
+          -0.11421247606286995,
+          0.03307660593856101
+        ],
+        "axis": [
+          -0.6332859993087068,
+          -0.773917852927281,
+          0.0
+        ]
+      },
+      {
+        "frame": 53.0,
+        "minimum_before_m": -0.03302692946555644,
+        "lift_m": 0.029396469439006676,
+        "rotation_deg": 3.0,
+        "pivot": [
+          1.940107743660164,
+          -0.11759529502813132,
+          0.03151904461537688
+        ],
+        "axis": [
+          -0.6199701255751715,
+          -0.784625415975232,
+          0.0
+        ]
+      },
+      {
+        "frame": 53.5,
+        "minimum_before_m": -0.02641364240304926,
+        "lift_m": 0.02915163014893089,
+        "rotation_deg": 0.5,
+        "pivot": [
+          1.9446267591513349,
+          -0.12069126513687281,
+          0.0376131680810167
+        ],
+        "axis": [
+          -0.6083644020966946,
+          -0.7936578319789525,
+          0.0
+        ]
+      },
+      {
+        "frame": 54.0,
+        "minimum_before_m": -0.01979725778925688,
+        "lift_m": 0.02379725778925688,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9491782401148663,
+          -0.12379942521505913,
+          0.043716161690666486
+        ],
+        "axis": [
+          -0.5966354759674608,
+          -0.802512372999371,
+          0.0
+        ]
+      },
+      {
+        "frame": 54.5,
+        "minimum_before_m": -0.013294133926708411,
+        "lift_m": 0.01729413392670841,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9526465909107709,
+          -0.1261918335850965,
+          0.049922379392353805
+        ],
+        "axis": [
+          -0.5869828690835767,
+          -0.8095993523974762,
+          0.0
+        ]
+      },
+      {
+        "frame": 55.0,
+        "minimum_before_m": -0.006790793331174549,
+        "lift_m": 0.01079079333117455,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9561302257458286,
+          -0.1285913542743901,
+          0.056131471373849384
+        ],
+        "axis": [
+          -0.577252297963166,
+          -0.8165658482304072,
+          0.0
+        ]
+      },
+      {
+        "frame": 55.5,
+        "minimum_before_m": -0.0012364744376101786,
+        "lift_m": 0.005236474437610179,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9592818010767856,
+          -0.1304668833498716,
+          0.061091071281167045
+        ],
+        "axis": [
+          -0.5689022008802933,
+          -0.8224051834914214,
+          0.0
+        ]
+      },
+      {
+        "frame": 56.0,
+        "minimum_before_m": 0.004323778176599256,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9624450430434888,
+          -0.13233591242569487,
+          0.06605570285376053
+        ],
+        "axis": [
+          -0.5605069913062769,
+          -0.8281496922035202,
+          0.0
+        ]
+      },
+      {
+        "frame": 56.5,
+        "minimum_before_m": 0.012269115870387981,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9646117504845066,
+          -0.1330360070805295,
+          0.07364776685573053
+        ],
+        "axis": [
+          -0.5538925597260179,
+          -0.8325881528583984,
+          0.0
+        ]
+      },
+      {
+        "frame": 57.0,
+        "minimum_before_m": 0.020219066917756073,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9667790618925478,
+          -0.1337306075827994,
+          0.08124198842008629
+        ],
+        "axis": [
+          -0.5472560669839466,
+          -0.8369652305497894,
+          0.0
+        ]
+      },
+      {
+        "frame": 57.5,
+        "minimum_before_m": 0.0219335207768624,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9681803162509046,
+          -0.13314107595623959,
+          0.08293852698259147
+        ],
+        "axis": [
+          -0.5438764597642574,
+          -0.839165297491679,
+          0.0
+        ]
+      },
+      {
+        "frame": 58.0,
+        "minimum_before_m": 0.023655894901411033,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.969577836029847,
+          -0.13255037860077235,
+          0.0846406939975986
+        ],
+        "axis": [
+          -0.5404882141228823,
+          -0.8413515854827026,
+          0.0
+        ]
+      },
+      {
+        "frame": 58.5,
+        "minimum_before_m": 0.022893931229412315,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9698993543718513,
+          -0.13084241879685707,
+          0.08423952758114263
+        ],
+        "axis": [
+          -0.539883670310785,
+          -0.8417396405847569,
+          0.0
+        ]
+      },
+      {
+        "frame": 59.0,
+        "minimum_before_m": 0.022145968745288173,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.970223495426968,
+          -0.1291369997052639,
+          0.08385142745573028
+        ],
+        "axis": [
+          -0.5392643174182734,
+          -0.842136566098043,
+          0.0
+        ]
+      },
+      {
+        "frame": 59.5,
+        "minimum_before_m": 0.02068517530625206,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.970552114084923,
+          -0.1270162053738865,
+          0.08291139574671595
+        ],
+        "axis": [
+          -0.5405791658727925,
+          -0.8412931507056716,
+          0.0
+        ]
+      },
+      {
+        "frame": 60.0,
+        "minimum_before_m": 0.019244070266161893,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9708921495784861,
+          -0.12490054079370827,
+          0.08199164076695137
+        ],
+        "axis": [
+          -0.541872426381222,
+          -0.8404607507360038,
+          0.0
+        ]
+      },
+      {
+        "frame": 60.5,
+        "minimum_before_m": 0.016555467083317253,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9707689753676518,
+          -0.12474968013097566,
+          0.07966946998318784
+        ],
+        "axis": [
+          -0.5500487937098384,
+          -0.8351325191479203,
+          0.0
+        ]
+      },
+      {
+        "frame": 61.0,
+        "minimum_before_m": 0.013869566521434541,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9706493605225301,
+          -0.12459587129796545,
+          0.07734851995943864
+        ],
+        "axis": [
+          -0.5581833307274188,
+          -0.8297176443212745,
+          0.0
+        ]
+      },
+      {
+        "frame": 61.5,
+        "minimum_before_m": 0.01141624590339213,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9701733292327512,
+          -0.12408794390668998,
+          0.07549312641401876
+        ],
+        "axis": [
+          -0.5688640858436512,
+          -0.822431548420455,
+          0.0
+        ]
+      },
+      {
+        "frame": 62.0,
+        "minimum_before_m": 0.008969777739032757,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9697067770519345,
+          -0.1235720542820708,
+          0.07364148628525803
+        ],
+        "axis": [
+          -0.5794746624848928,
+          -0.8149902548730381,
+          0.0
+        ]
+      },
+      {
+        "frame": 62.5,
+        "minimum_before_m": 0.005950811128834964,
+        "lift_m": 0,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.969572966381261,
+          -0.12294104055034401,
+          0.07123704814014716
+        ],
+        "axis": [
+          -0.5927269292461959,
+          -0.8054034935027131,
+          0.0
+        ]
+      },
+      {
+        "frame": 63.0,
+        "minimum_before_m": 0.0029380592719202986,
+        "lift_m": 0.0010619407280797015,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.969454288481094,
+          -0.12230480301895474,
+          0.06883571128780679
+        ],
+        "axis": [
+          -0.6058496407350857,
+          -0.7955791681669196,
+          0.0
+        ]
+      },
+      {
+        "frame": 63.5,
+        "minimum_before_m": -8.750084346316467e-06,
+        "lift_m": 0.0040087500843463166,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9702040562513479,
+          -0.12187742522534177,
+          0.0661329597331536
+        ],
+        "axis": [
+          -0.6170861014676458,
+          -0.7868956369020368,
+          0.0
+        ]
+      },
+      {
+        "frame": 64.0,
+        "minimum_before_m": -0.0029556971377889887,
+        "lift_m": 0.006955697137788989,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9709629451796853,
+          -0.12145906446218843,
+          0.06343046870425156
+        ],
+        "axis": [
+          -0.6282059700588792,
+          -0.7780470803122279,
+          0.0
+        ]
+      },
+      {
+        "frame": 64.5,
+        "minimum_before_m": -0.00620052945033768,
+        "lift_m": 0.01020052945033768,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9717605506866456,
+          -0.12134992747567216,
+          0.060201689914609474
+        ],
+        "axis": [
+          -0.6345251635828685,
+          -0.772902203891368,
+          0.0
+        ]
+      },
+      {
+        "frame": 65.0,
+        "minimum_before_m": -0.009445741504069023,
+        "lift_m": 0.013445741504069023,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.972560430691285,
+          -0.1212467483643254,
+          0.05697311225006161
+        ],
+        "axis": [
+          -0.6408030656205014,
+          -0.7677053022425776,
+          0.0
+        ]
+      },
+      {
+        "frame": 65.5,
+        "minimum_before_m": -0.012809985086513487,
+        "lift_m": 0.016809985086513487,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9730141494287403,
+          -0.12124786581457844,
+          0.05361479318470728
+        ],
+        "axis": [
+          -0.6435669865409369,
+          -0.7653897920893754,
+          0.0
+        ]
+      },
+      {
+        "frame": 66.0,
+        "minimum_before_m": -0.01617411177319706,
+        "lift_m": 0.02017411177319706,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9734681068157032,
+          -0.12125023554337208,
+          0.05025660030042829
+        ],
+        "axis": [
+          -0.646321691890372,
+          -0.7630650500396194,
+          0.0
+        ]
+      },
+      {
+        "frame": 66.5,
+        "minimum_before_m": -0.01734277243195978,
+        "lift_m": 0.02134277243195978,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9738158758533255,
+          -0.12132681520133083,
+          0.04897288086959599
+        ],
+        "axis": [
+          -0.6470852934625189,
+          -0.762417617178752,
+          0.0
+        ]
+      },
+      {
+        "frame": 67.0,
+        "minimum_before_m": -0.018511120126707296,
+        "lift_m": 0.022511120126707296,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9741634362223044,
+          -0.12140392863544146,
+          0.04768951010004732
+        ],
+        "axis": [
+          -0.6478480639968588,
+          -0.7617695753805883,
+          0.0
+        ]
+      },
+      {
+        "frame": 67.5,
+        "minimum_before_m": -0.019716736523995852,
+        "lift_m": 0.023716736523995852,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9743333909647127,
+          -0.12124207866796745,
+          0.04649588652289219
+        ],
+        "axis": [
+          -0.6506476853325113,
+          -0.7593797400322487,
+          0.0
+        ]
+      },
+      {
+        "frame": 68.0,
+        "minimum_before_m": -0.02092235030046817,
+        "lift_m": 0.02492235030046817,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9745034773673862,
+          -0.12108156214614951,
+          0.04530242364738359
+        ],
+        "axis": [
+          -0.6534371803885509,
+          -0.7569807469717182,
+          0.0
+        ]
+      },
+      {
+        "frame": 68.5,
+        "minimum_before_m": -0.021779041686712144,
+        "lift_m": 0.025779041686712145,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9746279313848853,
+          -0.12082939791527127,
+          0.04457024627061148
+        ],
+        "axis": [
+          -0.6570121284849489,
+          -0.7538800057195287,
+          0.0
+        ]
+      },
+      {
+        "frame": 69.0,
+        "minimum_before_m": -0.022635560086929546,
+        "lift_m": 0.026635560086929546,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974753629049551,
+          -0.12057808599618125,
+          0.04383826462370801
+        ],
+        "axis": [
+          -0.6605725246346228,
+          -0.7507622391262367,
+          0.0
+        ]
+      },
+      {
+        "frame": 69.5,
+        "minimum_before_m": -0.022771653176311815,
+        "lift_m": 0.026771653176311815,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9748227402051264,
+          -0.12051929653041338,
+          0.043704524045228586
+        ],
+        "axis": [
+          -0.6613525202078667,
+          -0.7500752255705446,
+          0.0
+        ]
+      },
+      {
+        "frame": 70.0,
+        "minimum_before_m": -0.02290777386134398,
+        "lift_m": 0.02690777386134398,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9748922266539832,
+          -0.12046057143976949,
+          0.043570723854320564
+        ],
+        "axis": [
+          -0.6621328778547124,
+          -0.7493864504138277,
+          0.0
+        ]
+      },
+      {
+        "frame": 70.5,
+        "minimum_before_m": -0.02274674894340569,
+        "lift_m": 0.02674674894340569,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9748919009547155,
+          -0.120454775365546,
+          0.043731798962274505
+        ],
+        "axis": [
+          -0.6621565683096011,
+          -0.7493655176510676,
+          0.0
+        ]
+      },
+      {
+        "frame": 71.0,
+        "minimum_before_m": -0.022585732213479343,
+        "lift_m": 0.026585732213479343,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9748916924822504,
+          -0.12044897832962403,
+          0.04389284622667669
+        ],
+        "axis": [
+          -0.6621806396475463,
+          -0.7493442469759587,
+          0.0
+        ]
+      },
+      {
+        "frame": 71.5,
+        "minimum_before_m": -0.022199282932134044,
+        "lift_m": 0.026199282932134044,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9749000727481816,
+          -0.12044797979870263,
+          0.044279462022842865
+        ],
+        "axis": [
+          -0.6622177231281788,
+          -0.7493114754058761,
+          0.0
+        ]
+      },
+      {
+        "frame": 72.0,
+        "minimum_before_m": -0.02181280117447499,
+        "lift_m": 0.02581280117447499,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.9749083332910706,
+          -0.12044699787862045,
+          0.044666107376130734
+        ],
+        "axis": [
+          -0.6622542806679985,
+          -0.7492791654229497,
+          0.0
+        ]
+      },
+      {
+        "frame": 72.5,
+        "minimum_before_m": -0.021235067932389294,
+        "lift_m": 0.025235067932389294,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974906926479957,
+          -0.12044759393937825,
+          0.045243760599604825
+        ],
+        "axis": [
+          -0.6622374647217185,
+          -0.7492940279482752,
+          0.0
+        ]
+      },
+      {
+        "frame": 73.0,
+        "minimum_before_m": -0.020657403034628444,
+        "lift_m": 0.024657403034628444,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821355426035056
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 73.5,
+        "minimum_before_m": -0.020657403034628444,
+        "lift_m": 0.024657403034628444,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582138522835744
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 74.0,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 74.5,
+        "minimum_before_m": -0.020657224220694118,
+        "lift_m": 0.024657224220694118,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582153423996938
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 75.0,
+        "minimum_before_m": -0.020657105011404567,
+        "lift_m": 0.024657105011404567,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582165344925893
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 75.5,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044823347655913,
+          0.045821623646936545
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 76.0,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 76.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 77.0,
+        "minimum_before_m": -0.020657522243917995,
+        "lift_m": 0.024657522243917995,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821236216745505
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 77.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 78.0,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 78.5,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.045821474635324606
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 79.0,
+        "minimum_before_m": -0.020657403034628444,
+        "lift_m": 0.024657403034628444,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582138522835744
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 79.5,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.045821474635324606
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 80.0,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 80.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 81.0,
+        "minimum_before_m": -0.020657522243917995,
+        "lift_m": 0.024657522243917995,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821236216745505
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 81.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 82.0,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 82.5,
+        "minimum_before_m": -0.020657105011404567,
+        "lift_m": 0.024657105011404567,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582165344925893
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 83.0,
+        "minimum_before_m": -0.02065704540675979,
+        "lift_m": 0.02465704540675979,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582171305390371
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 83.5,
+        "minimum_before_m": -0.020656985802115016,
+        "lift_m": 0.024656985802115016,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582177265854848
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 84.0,
+        "minimum_before_m": -0.02065692619747024,
+        "lift_m": 0.02465692619747024,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821862065515646
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 84.5,
+        "minimum_before_m": -0.020657105011404567,
+        "lift_m": 0.024657105011404567,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582165344925893
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 85.0,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821474635324606
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 85.5,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821474635324606
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 86.0,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821474635324606
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 86.5,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 87.0,
+        "minimum_before_m": -0.02065704540675979,
+        "lift_m": 0.02465704540675979,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582171305390371
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 87.5,
+        "minimum_before_m": -0.02065704540675979,
+        "lift_m": 0.02465704540675979,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582171305390371
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 88.0,
+        "minimum_before_m": -0.02065704540675979,
+        "lift_m": 0.02465704540675979,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.045821742856226096
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 88.5,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821474635324606
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 89.0,
+        "minimum_before_m": -0.020657522243917995,
+        "lift_m": 0.024657522243917995,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821236216745505
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 89.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 90.0,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 90.5,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044823347655913,
+          0.045821623646936545
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 91.0,
+        "minimum_before_m": -0.020657105011404567,
+        "lift_m": 0.024657105011404567,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582165344925893
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 91.5,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044823347655913,
+          0.045821623646936545
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 92.0,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 92.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582144483300222
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 93.0,
+        "minimum_before_m": -0.02065746263927322,
+        "lift_m": 0.02465746263927322,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582129582139028
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 93.5,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044818877307555,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 94.0,
+        "minimum_before_m": -0.02065692619747024,
+        "lift_m": 0.02465692619747024,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582183226319326
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 94.5,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 95.0,
+        "minimum_before_m": -0.020657403034628444,
+        "lift_m": 0.024657403034628444,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582138522835744
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 95.5,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.045821474635324606
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 96.0,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 96.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 97.0,
+        "minimum_before_m": -0.020657522243917995,
+        "lift_m": 0.024657522243917995,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821236216745505
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 97.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 98.0,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582159384461416
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 98.5,
+        "minimum_before_m": -0.020657164616049342,
+        "lift_m": 0.024657164616049342,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044823347655913,
+          0.045821623646936545
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 99.0,
+        "minimum_before_m": -0.020657105011404567,
+        "lift_m": 0.024657105011404567,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582165344925893
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 99.5,
+        "minimum_before_m": -0.020656985802115016,
+        "lift_m": 0.024656985802115016,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582177265854848
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 100.0,
+        "minimum_before_m": -0.02065692619747024,
+        "lift_m": 0.02465692619747024,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821862065515646
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 100.5,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.045821504437646994
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 101.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 101.5,
+        "minimum_before_m": -0.020657283825338893,
+        "lift_m": 0.024657283825338893,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.045821474635324606
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 102.0,
+        "minimum_before_m": -0.020656985802115016,
+        "lift_m": 0.024656985802115016,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582177265854848
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 102.5,
+        "minimum_before_m": -0.020657105011404567,
+        "lift_m": 0.024657105011404567,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582165344925893
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 103.0,
+        "minimum_before_m": -0.020657224220694118,
+        "lift_m": 0.024657224220694118,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582153423996938
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 103.5,
+        "minimum_before_m": -0.02065746263927322,
+        "lift_m": 0.02465746263927322,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044823347655913,
+          0.04582132562371267
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 104.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821117007455954
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 104.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821117007455954
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 105.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 105.5,
+        "minimum_before_m": -0.02065758184856277,
+        "lift_m": 0.02465758184856277,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582117661210073
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 106.0,
+        "minimum_before_m": -0.020657522243917995,
+        "lift_m": 0.024657522243917995,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821236216745505
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 106.5,
+        "minimum_before_m": -0.020657403034628444,
+        "lift_m": 0.024657403034628444,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044823347655913,
+          0.04582138522835744
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 107.0,
+        "minimum_before_m": -0.020657224220694118,
+        "lift_m": 0.024657224220694118,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582153423996938
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 107.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 108.0,
+        "minimum_before_m": -0.020657522243917995,
+        "lift_m": 0.024657522243917995,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.04582126601906789
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 108.5,
+        "minimum_before_m": -0.02065758184856277,
+        "lift_m": 0.02465758184856277,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582120641442312
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 109.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 109.5,
+        "minimum_before_m": -0.020657522243917995,
+        "lift_m": 0.024657522243917995,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.045821236216745505
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 110.0,
+        "minimum_before_m": -0.02065746263927322,
+        "lift_m": 0.02465746263927322,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582129582139028
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 110.5,
+        "minimum_before_m": -0.02065734342998367,
+        "lift_m": 0.02465734342998367,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582141503067983
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 111.0,
+        "minimum_before_m": -0.020657224220694118,
+        "lift_m": 0.024657224220694118,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582153423996938
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 111.5,
+        "minimum_before_m": -0.02065746263927322,
+        "lift_m": 0.02465746263927322,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044823347655913,
+          0.04582132562371267
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 112.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821117007455954
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 112.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044821857539793,
+          0.045821117007455954
+        ],
+        "axis": [
+          -0.6622223745560435,
+          -0.7493073645957012,
+          0.0
+        ]
+      },
+      {
+        "frame": 113.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 113.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 114.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 114.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 115.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 115.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 116.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 116.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 117.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 117.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 118.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 118.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 119.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 119.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 120.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 120.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 121.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 121.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 122.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 122.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 123.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 123.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 124.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 124.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 125.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 125.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 126.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 126.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 127.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 127.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 128.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 128.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 129.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 129.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 130.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 130.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 131.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 131.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 132.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 132.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 133.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 133.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 134.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 134.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 135.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 135.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 136.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 136.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 137.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 137.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 138.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 138.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 139.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 139.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 140.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 140.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 141.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 141.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 142.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 142.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 143.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 143.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 144.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 144.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 145.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 145.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 146.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 146.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 147.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 147.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 148.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 148.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 149.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 149.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 150.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 150.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 151.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 151.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 152.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 152.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 153.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 153.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 154.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 154.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 155.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 155.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 156.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 156.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 157.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 157.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 158.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 158.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 159.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 159.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 160.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 160.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 161.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 161.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 162.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 162.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 163.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 163.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 164.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 164.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 165.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 165.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 166.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 166.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 167.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 167.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 168.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 168.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 169.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 169.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 170.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 170.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 171.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 171.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 172.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 172.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 173.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 173.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 174.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 174.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 175.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 175.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 176.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 176.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 177.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 177.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 178.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 178.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 179.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 179.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 180.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 180.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 181.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 181.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 182.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 182.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 183.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 183.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 184.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 184.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 185.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 185.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 186.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 186.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 187.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 187.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 188.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 188.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 189.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 189.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 190.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 190.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 191.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 191.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 192.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 192.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 193.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 193.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 194.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 194.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 195.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 195.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 196.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 196.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 197.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 197.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 198.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 198.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 199.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 199.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 200.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 200.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 201.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 201.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 202.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 202.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 203.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 203.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 204.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 204.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 205.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 205.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 206.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 206.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 207.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 207.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 208.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 208.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 209.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 209.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 210.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 210.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 211.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 211.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 212.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 212.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 213.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 213.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 214.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 214.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 215.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 215.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 216.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 216.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 217.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 217.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 218.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 218.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 219.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 219.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 220.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 220.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 221.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 221.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 222.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 222.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 223.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 223.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 224.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 224.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 225.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 225.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 226.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 226.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 227.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 227.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 228.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 228.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 229.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 229.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 230.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 230.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 231.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 231.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 232.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 232.5,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      },
+      {
+        "frame": 233.0,
+        "minimum_before_m": -0.020657641453207545,
+        "lift_m": 0.024657641453207545,
+        "rotation_deg": 0.0,
+        "pivot": [
+          1.974905636836556,
+          -0.12044820367423674,
+          0.04582114680977834
+        ],
+        "axis": [
+          -0.6622224329702006,
+          -0.7493073129704717,
+          0.0
+        ]
+      }
+    ]
+  }
+}

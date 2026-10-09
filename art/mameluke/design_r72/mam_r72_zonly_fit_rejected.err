@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r72\fit_stowed_kit_floor.py", line 30, in <module>
+    maximum=max(r['lift_m'] for r in rows);assert maximum<.035,('Larger kit-floor error requires re-fitting',maximum)
+                                                  ^^^^^^^^^^^^
+AssertionError: ('Larger kit-floor error requires re-fitting', 0.03702692946555644)
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r72/fit_stowed_kit_floor.py', exiting.

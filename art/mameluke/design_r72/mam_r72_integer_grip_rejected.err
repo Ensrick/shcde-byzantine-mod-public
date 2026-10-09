@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r72\check_equipped.py", line 86, in <module>
+    if grip_error is not None:assert grip_error<.00001,(f,'original palm drift',grip_error)
+                                     ^^^^^^^^^^^^^^^^^
+AssertionError: (3.5, 'original palm drift', 2.8730416460585697e-05)
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r72/check_equipped.py', exiting.

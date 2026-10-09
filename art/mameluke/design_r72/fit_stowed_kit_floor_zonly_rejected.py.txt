@@ -1,0 +1,47 @@
+"""Bounded additive rigid Z support for the whole matching scabbard assembly."""
+from pathlib import Path
+import sys,json,hashlib
+import bpy,numpy as np
+H=Path(__file__).resolve().parent;S=json.loads((H/'scene_receipt.json').read_text());O=Path(S['scene']).parent
+sys.path.insert(0,str(H.parent/'design_r67'));import bulk_surface
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+assert sha(S['scene'])==S['sha256'];bpy.ops.wm.open_mainfile(filepath=S['scene']);s=bpy.context.scene
+names=['Mameluke_Sabre_Roll_Corrected_R10','Mameluke_R38_Matching_Sabre_Scabbard','Mameluke_R38_Scabbard_Suspension_Ring_1','Mameluke_R38_Scabbard_Suspension_Ring_2','Mameluke_R38_Kit_Suspension_1']
+parts=[bpy.data.objects[n] for n in names];s.frame_set(1);bpy.context.view_layer.update();local={};proof=[]
+for o in parts:
+ v,t=bulk_surface.surface(o);v=v[np.unique(t)];m=np.array(o.matrix_world.inverted());local[o.name]=(np.column_stack([v,np.ones(len(v))])@m.T)[:,:3]
+def cached(o):
+ m=np.array(o.matrix_world);return local[o.name]@m[:3,:3].T+m[:3,3]
+for f in [1,7,8,14,32.5,40.5,73,193,233]:
+ s.frame_set(int(f),subframe=f%1);bpy.context.view_layer.update()
+ for o in parts:
+  v,t=bulk_surface.surface(o);error=float(np.abs(v[np.unique(t)]-cached(o)).max());assert error<3e-6,(f,o.name,error)
+  proof.append({'phase':f,'object':o.name,'actual_native_cache_error_m':error})
+# Modifier suppression is calculation-only after native local geometry proof;
+# original armature pose must remain identical and all flags restored before save.
+rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];pose=np.array([rig.matrix_world@b.matrix for b in rig.pose.bones])
+flags=[(m,m.show_viewport) for o in s.objects if o.type=='MESH' for m in o.modifiers]
+for m,flag in flags:m.show_viewport=False
+bpy.context.view_layer.update();assert np.abs(pose-np.array([rig.matrix_world@b.matrix for b in rig.pose.bones])).max()<2e-6
+rows=[]
+for k in range(465):
+ f=1+k/2;s.frame_set(int(f),subframe=f%1);bpy.context.view_layer.update();z=min(float(cached(o)[:,2].min()) for o in parts)
+ rows.append({'frame':f,'minimum_before_m':z,'lift_m':max(0,.004-z)})
+maximum=max(r['lift_m'] for r in rows);assert maximum<.035,('Larger kit-floor error requires re-fitting',maximum)
+for m,flag in flags:m.show_viewport=flag
+offset=bpy.data.objects.new('Mameluke_R72_Stowed_Kit_Ground_Support',None);s.collection.objects.link(offset)
+for row in rows:
+ offset.location.z=row['lift_m'];offset.keyframe_insert('location',index=2,frame=row['frame'])
+for fc in offset.animation_data.action.fcurves:
+ for k in fc.keyframe_points:k.interpolation='LINEAR'
+for o in parts:
+ con=o.constraints.new('COPY_LOCATION');con.name='R72 bounded whole scabbard floor support';con.target=offset
+ con.use_x=con.use_y=False;con.use_z=True;con.use_offset=True;con.owner_space='WORLD';con.target_space='WORLD'
+s.frame_set(1);bpy.context.view_layer.update();out=O/'Mameluke_R72_Ordinary_Lance_Death_Floor_Review.blend'
+bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True)
+(H/'scene_receipt_before_floor_fit.json').write_text(json.dumps(S,indent=2),encoding='utf-8')
+S.update(scene=str(out),sha256=sha(out),floor_fit={'objects':names,'empty':offset.name,'maximum_lift_m':maximum,
+ 'scope':'Uniform additive world-Z on intact stowed sword/scabbard/rings/scabbard strap, no shape/relative mount/material/bone/key edit. Original body/horse/shield/blood unchanged.',
+ 'native_cache_proof':proof,'samples':rows})
+S['allowed_changes']+=' Bounded rigid whole-scabbard/saber/strap Z support after fall, declared in floor_fit; release8 before rapid arm fall at14.'
+(H/'scene_receipt.json').write_text(json.dumps(S,indent=2),encoding='utf-8');print('## whole stowed kit rigid floor support',maximum,flush=True)

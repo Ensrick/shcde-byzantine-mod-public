@@ -1,0 +1,848 @@
+{
+  "scene_sha256": "f21e5de7ee57ddd8218bee5dce8fdc99b00bc85ba554bd4a64920cb07e9ef688",
+  "input_sha256": "49f97738d2263b5e2a26ebc47e248b78ad20a78dd6dbb025c9fdbeb7cb9d80e6",
+  "samples_per_scene": 99,
+  "original_rigid_relative_mount_verified": true,
+  "checks": [
+    {
+      "frame": 1,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.9666815996170044,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 3,
+      "rigid_whole_kit_error_m": 1.1920928955078125e-07,
+      "minimum_z_m": 0.9639759063720703,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 5,
+      "rigid_whole_kit_error_m": 1.7881393432617188e-07,
+      "minimum_z_m": 0.9258005619049072,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 7,
+      "rigid_whole_kit_error_m": 1.1920928955078125e-07,
+      "minimum_z_m": 0.8574807643890381,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 9,
+      "rigid_whole_kit_error_m": 2.980232238769531e-07,
+      "minimum_z_m": 0.7929081916809082,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 11,
+      "rigid_whole_kit_error_m": 1.1920928955078125e-07,
+      "minimum_z_m": 0.7366799712181091,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 13,
+      "rigid_whole_kit_error_m": 1.1920928955078125e-07,
+      "minimum_z_m": 0.6981176733970642,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 15,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.6832766532897949,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 17,
+      "rigid_whole_kit_error_m": 1.7881393432617188e-07,
+      "minimum_z_m": 0.6710477471351624,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 19,
+      "rigid_whole_kit_error_m": 1.1920928955078125e-07,
+      "minimum_z_m": 0.6348370313644409,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 21,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.5750839114189148,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 23,
+      "rigid_whole_kit_error_m": 1.7881393432617188e-07,
+      "minimum_z_m": 0.492315411567688,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 25,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.38704419136047363,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 27,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.25974977016448975,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 29,
+      "rigid_whole_kit_error_m": 3.5762786865234375e-07,
+      "minimum_z_m": 0.14486098289489746,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 31,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.04747450351715088,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 33,
+      "rigid_whole_kit_error_m": 1.1920928955078125e-07,
+      "minimum_z_m": 0.0040000081062316895,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 35,
+      "rigid_whole_kit_error_m": 1.468122087233681e-07,
+      "minimum_z_m": 0.0793190598487854,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 37,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.05109745264053345,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 39,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.07235977053642273,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 15
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 41,
+      "rigid_whole_kit_error_m": 3.5762786865234375e-07,
+      "minimum_z_m": 0.11922389268875122,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 190
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 43,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.2141285538673401,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 320
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 45,
+      "rigid_whole_kit_error_m": 4.470348358154297e-07,
+      "minimum_z_m": 0.13851460814476013,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 347
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 47,
+      "rigid_whole_kit_error_m": 6.556510925292969e-07,
+      "minimum_z_m": 0.025131747126579285,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 266
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 49,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000026732683182,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 316
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 51,
+      "rigid_whole_kit_error_m": 6.448893251909116e-07,
+      "minimum_z_m": 0.0040000081062316895,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 53,
+      "rigid_whole_kit_error_m": 4.312852512899923e-07,
+      "minimum_z_m": 0.004000023007392883,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 66
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 55,
+      "rigid_whole_kit_error_m": 4.76837158203125e-07,
+      "minimum_z_m": 0.004000015556812286,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 158
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 57,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.020219072699546814,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 335
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 59,
+      "rigid_whole_kit_error_m": 4.76837158203125e-07,
+      "minimum_z_m": 0.022145986557006836,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 347
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 61,
+      "rigid_whole_kit_error_m": 7.152557373046875e-07,
+      "minimum_z_m": 0.01386958360671997,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 345
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 63,
+      "rigid_whole_kit_error_m": 6.800278538748872e-07,
+      "minimum_z_m": 0.004000019282102585,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 344
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 65,
+      "rigid_whole_kit_error_m": 4.76837158203125e-07,
+      "minimum_z_m": 0.004000026732683182,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 178
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 67,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000045359134674,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 69,
+      "rigid_whole_kit_error_m": 4.76837158203125e-07,
+      "minimum_z_m": 0.00400003045797348,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 71,
+      "rigid_whole_kit_error_m": 4.76837158203125e-07,
+      "minimum_z_m": 0.004000019282102585,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 73,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.00400003045797348,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 75,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 77,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 79,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 81,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 83,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 85,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 87,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 89,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 91,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 93,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 95,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 97,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 99,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 101,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 103,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 105,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 107,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 109,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 111,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 113,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 115,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 117,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 119,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 121,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 123,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 125,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 127,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 129,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 131,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 133,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 135,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 137,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 139,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 141,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 143,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 145,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 147,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 149,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 151,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 153,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 155,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 157,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 159,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 161,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 163,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 165,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 167,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 169,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 171,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 173,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 175,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 177,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 179,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 181,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 183,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 185,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 187,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 189,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 191,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 193,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 213,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 233,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000034183263779,
+      "introduced_body_surface_contact_categories": {},
+      "inherited_contact_counts": {}
+    }
+  ],
+  "failed_samples": [
+    {
+      "frame": 39,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.07235977053642273,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 15
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 41,
+      "rigid_whole_kit_error_m": 3.5762786865234375e-07,
+      "minimum_z_m": 0.11922389268875122,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 190
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 43,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.2141285538673401,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 320
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 45,
+      "rigid_whole_kit_error_m": 4.470348358154297e-07,
+      "minimum_z_m": 0.13851460814476013,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 347
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 47,
+      "rigid_whole_kit_error_m": 6.556510925292969e-07,
+      "minimum_z_m": 0.025131747126579285,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 266
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 49,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.004000026732683182,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 316
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 53,
+      "rigid_whole_kit_error_m": 4.312852512899923e-07,
+      "minimum_z_m": 0.004000023007392883,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 66
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 55,
+      "rigid_whole_kit_error_m": 4.76837158203125e-07,
+      "minimum_z_m": 0.004000015556812286,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 158
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 57,
+      "rigid_whole_kit_error_m": 2.384185791015625e-07,
+      "minimum_z_m": 0.020219072699546814,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 335
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 59,
+      "rigid_whole_kit_error_m": 4.76837158203125e-07,
+      "minimum_z_m": 0.022145986557006836,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 347
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 61,
+      "rigid_whole_kit_error_m": 7.152557373046875e-07,
+      "minimum_z_m": 0.01386958360671997,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 345
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 63,
+      "rigid_whole_kit_error_m": 6.800278538748872e-07,
+      "minimum_z_m": 0.004000019282102585,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 344
+      },
+      "inherited_contact_counts": {}
+    },
+    {
+      "frame": 65,
+      "rigid_whole_kit_error_m": 4.76837158203125e-07,
+      "minimum_z_m": 0.004000026732683182,
+      "introduced_body_surface_contact_categories": {
+        "Mameluke_R38_Matching_Sabre_Scabbard vs Mameluke_R38_Curved_Leather_Bow_Case": 178
+      },
+      "inherited_contact_counts": {}
+    }
+  ],
+  "limitations": "99 integer phases; measured whole-kit rigidity/floor and newly introduced crossing categories versus selected native body/kit surfaces. Existing original wearable intersections reported, not certified as natural or continuous clearance. Scabbard strap original anchoring not a new collision exemption.",
+  "installed": false
+}

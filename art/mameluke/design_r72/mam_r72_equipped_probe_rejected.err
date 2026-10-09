@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r72\check_equipped.py", line 101, in <module>
+    assert not faults,[(r['frame'],r['floor_failures'],r['post_release_prop_crossings']) for r in faults[:5]]
+           ^^^^^^^^^^
+AssertionError: [(15.5, {}, {'Mameluke_Arabic_Lance_R42 vs Cataphract_Varangian_Gloved_Hands_R2': 607}), (49, {'Mameluke_Sabre_Roll_Corrected_R10': -0.007784891873598099}, {}), (49.5, {'Mameluke_Sabre_Roll_Corrected_R10': -0.014719545841217041}, {}), (73, {'Mameluke_Sabre_Roll_Corrected_R10': -0.02065739408135414}, {}), (113, {'Mameluke_Sabre_Roll_Corrected_R10': -0.020657632499933243}, {})]
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r72/check_equipped.py', exiting.
