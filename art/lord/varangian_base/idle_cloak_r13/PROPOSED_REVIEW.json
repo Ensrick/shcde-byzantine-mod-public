@@ -1,0 +1,225 @@
+{
+  "recorded_at_utc": "2026-10-09T04:35:21.870595+00:00",
+  "status": "PROPOSED",
+  "author_approved": false,
+  "exported": false,
+  "installed": false,
+  "original_idle_source_sha256": "2fd94bb2515b67b03f05ad78de2809ab3c440d466a1c8ee527f8394b4c0fb3c7",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r13\\loop_v1\\Lord_Alert_Idle_CLOTH_REVIEW.blend",
+  "source_sha256": "bd283788f5bac20db343352d3b163d906de414a3f0c5276d948d3d5d7d2c2e52",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r13\\sewn_v2\\Lord_Rest_Idle_Soft_R13.blend",
+  "candidate_sha256": "68d0168cf961e3589bb89bfb4911657a09ef0040ee08aa9165a61ab851e9bbd4",
+  "sample_archive_sha256": "d29b5d115e34adf6b9af276ba0f0501c73cfe9e473d909078ec864de1276d2e8",
+  "recipes": {
+    "close_position_loop.py": "bcec977a176ff7f70b322823b46eaee93cc8e9c4a9d0d153f9cb5efa631e3917",
+    "compare_native.py": "8ff2dbb16ff8f93fb15ea99683924a43f95602b21aace57a3807bdb938418787",
+    "finalize_review.py": "b7bad6c6c0f65ddc081d0abbd1dcc586c196550f89fe7d07dd9cc67b08811b8b",
+    "measure_native.py": "cb2d990e6deb57b1aaf3b1671b83f187bdcfcad0ab4fde5dc4b726af9d0a05ec",
+    "native_softness.py": "fb3ba3f22286007b8c0eaa71a344c67112b2c60c0dad8d82f8609293de050e4e",
+    "preflight_space.py": "fdfd9fae88af08ac7cc5afa1cd90ae5bdacc52cc88285af12ed9490837ee69d7",
+    "render_fabric_proof.py": "d6dbfabca6e655a0752f9fffe38afe91cb64300b98d140031af47f3f4d7983af",
+    "render_sewn_proof.py": "c682b578c5bcdbf4a9563bd9478fa2316b56cc98acdedd0d356010e9f496a242",
+    "sew_idle.py": "df99b0fdce49120f3227feca7725703d44e82cdd966dc68cc72e7b0838dad6f8"
+  },
+  "approved_seam_recipe_sha256": "bc8cbcf506d9add14dae987126f240d7ea90b4b8ca4708d89aa82618172cdcc7",
+  "protected_assets_and_original_actions_changed": {
+    "meshes": [],
+    "materials": [],
+    "images": [],
+    "original_actions": [],
+    "rest_rig": []
+  },
+  "maximum_body_weapon_error_vs_original_m": 1.377370358501833e-06,
+  "maximum_body_weapon_error_sewing_vs_parent_m": 0,
+  "maximum_declared_replay_error_m": 1.8006059062385404e-07,
+  "contact_samples": 361,
+  "topology": {
+    "bridge_faces": 65,
+    "unsewn_shared_edges": [],
+    "nonmanifold_edges": [],
+    "inconsistent_orientation_edges": [],
+    "outer_boundary_edges": 277
+  },
+  "aperture_rays": [
+    {
+      "frame": 660.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 704.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 719.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 760.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 840.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    }
+  ],
+  "thick_bridge": {
+    "samples": 361,
+    "shell_faces": 130,
+    "crossings": [],
+    "clear": true,
+    "scope": "Actual evaluated front/back faces of the 65 new seam triangles after Solidify against listed protected body/equipment surfaces at half frames. Does not certify the unchanged fitted mantle, garment self-contact, two short outer seam sidewalls or continuous-time collision."
+  },
+  "native_fabric": {
+    "maximum_edge_stretch": 1.1942723618909672,
+    "worst_frame": 679,
+    "worst_edge": [
+      6,
+      39
+    ],
+    "maximum_native_step_m": 0.0019403433399918036,
+    "large_single_frame_reversals": 0,
+    "first_last_maximum_vertex_difference_m": 0.00045219497837913915,
+    "rest_key": "Fixed flat fabric rest",
+    "cloth_settings": {
+      "quality": 12,
+      "mass": 0.05000000074505806,
+      "air_damping": 1.0,
+      "tension_stiffness": 15.0,
+      "compression_stiffness": 15.0,
+      "shear_stiffness": 15.0,
+      "bending_stiffness": 0.012500000186264515,
+      "tension_damping": 3.0,
+      "shear_damping": 3.0,
+      "compression_damping": 3.0,
+      "bending_damping": 0.07999999821186066,
+      "use_dynamic_mesh": false
+    },
+    "scope": "Exact native samples against actual flat material rest edges over5mm; world-space temporal diagnostics include approved body motion. First-last delta is not a loop approval. No smoothing or force attribution.",
+    "blender_version": "4.4.0",
+    "runtime_property_descriptions": {
+      "air_damping": "Air has normally some thickness which slows falling things down",
+      "bending_stiffness": "How much the material resists bending",
+      "bending_damping": "Amount of damping in bending behavior"
+    },
+    "measurement_recipe_sha256": "cb2d990e6deb57b1aaf3b1671b83f187bdcfcad0ab4fde5dc4b726af9d0a05ec",
+    "source_measurement_recipe_sha256": "b8cfcf8a027cfa65a698171c852c9b3e4de2a3780af6ce6c1c9f34b4860d88c2"
+  },
+  "loop_closure": {
+    "method": "Position-only quintic correction during final0.6s; source pins/body unchanged. NOT exact global finite-velocity or C1 closure.",
+    "frames": 36,
+    "duration_seconds": 0.6,
+    "maximum_correction_m": 0.00045219497837913915,
+    "endpoint_max_m": 0.0,
+    "endpoint_velocity_difference_m_per_frame": 0.0013788976384188976,
+    "native_endpoint_velocity_difference_m_per_frame": 0.0013789040757297669,
+    "native_pin_endpoint_velocity_difference_m_per_frame": 0.0011374375100721037,
+    "native_maximum_internal_velocity_change_m_per_frame": 0.0036364248073907477,
+    "maximum_display_step_m": 0.0019403433399918036,
+    "unchanged_native_prefix_through": 804
+  },
+  "comparison": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r13\\Lord_Rest_R13_Softer_Cape.png",
+    "sha256": "2f5c9c8b065f31a94d0c51b2446cbd41e17671154ba6f0803529484a652cb19b"
+  },
+  "video": {
+    "filename": "Lord_Rest_R13_Softer_Cape.mp4",
+    "sha256": "af6c1265ec158cb8a701c401f2e9e714f8ac283163a5cbe0c532dd115d15b5cb",
+    "fps": 60,
+    "frames": 181,
+    "duration_seconds": 3.0166666666666666,
+    "transport": [
+      {
+        "video_frame": 1,
+        "mean_absolute_rgb_error_255": 1.1064435664112389
+      },
+      {
+        "video_frame": 91,
+        "mean_absolute_rgb_error_255": 1.0056273946360152
+      },
+      {
+        "video_frame": 181,
+        "mean_absolute_rgb_error_255": 1.311809546615581
+      }
+    ]
+  },
+  "coverage": {
+    "frames": 181,
+    "angles": 2,
+    "tile_pages": 10,
+    "page_hashes": [
+      "e73171c54177e4500a646fe8503c6f2a4849572fe1feac5e5f7a06f3f07f8ca4",
+      "52f387b945d946dbb9f7a849be1f05eb34ba64f996368ec8a4bb5f988635d8cc",
+      "f4ebbc83552aacf6375dcd5a3193fb4fd85e3217a050327c1d02dee0e50332d5",
+      "3a003775d1c7da5beb42d53c3e4033a49e4f0b1ebcebf97ddad64d5f3368b490",
+      "6a31a30f784af9e8bf12da949ab1665bf88f9216c90997c65a504aaf4497683b",
+      "1005e627a5bba5aa8834ddc2ace428bbb71792812773e489752791751c650c45",
+      "b4db297afa019430e9982b79abc29b4eeda6978548da53b0ce54da12fb1735e3",
+      "2bfd2116f6a0057af0ba48111042c38ef55ab8d6f2005f8b0e0a4ac6cdfbf25f",
+      "c137d3e91d1f06aeb7e1b929dec3f0614dfa45ee7a569a01f33ec1d52b7322f4",
+      "3e629c831af02a5a52384558f968007640aac451f891a903c0e937332da14477"
+    ],
+    "inspection": "Single-agent still-sequence inspection of all ten pages and close-ups; not realtime playback or author acceptance."
+  },
+  "scope": "Standing idle cloak softness only. Lower air damping and bending stiffness/damping; same native rest/pins/colliders/body motion, explicit small position closure and connected seam. Original assets/actions/materials/fists/mace and approved attack preserved. No wind/noise, sprites or installation.",
+  "limitations": [
+    "Position-closed loop is not exact finite-velocity or C1 closure; approved pin/body motion is preserved.",
+    "Reopened checks sample half frames; no continuous-time or universal self-contact guarantee.",
+    "Thick seam audit excludes unchanged fitted mantle and two short outer sidewalls.",
+    "Reduced-resolution Cycles reviews use the actual atlas lighting and tint; full sprite export remains separate.",
+    "Death cloak and other Lord actions remain separate open tasks.",
+    "Exact external source files and recorded preservation helper are required; this is not a standalone fresh-clone asset package."
+  ],
+  "baseline": {
+    "candidate": "D:\\CodexArtBackups\\lord-varangian\\idle_cloak_r12\\sewn_v1\\Lord_Rest_Idle_Seam_R12.blend",
+    "sha256": "04a66d6d487596d05015993d2e3436c017db86efe3b4dbb6ccdad78c86d44a10",
+    "author_quote": "Cape's a bit stiff",
+    "status": "CHANGES-REQUESTED: softness"
+  },
+  "variant": "soft",
+  "softness_parameters": {
+    "air_damping": 1.0,
+    "bending_stiffness": 0.0125,
+    "bending_damping": 0.08
+  },
+  "native_comparison": {
+    "trials": {
+      "R12": {
+        "raw_sha256": "c6e9cc0f58d227541fbbfdfd8ae308ce3b97beb341d48aa51868e23c25a92494",
+        "pin_difference_vs_R12_m": 0.0,
+        "chest_relative_hem_rms_m": 0.005462615034609523,
+        "chest_relative_hem_excursion_m": 0.03681373773070955,
+        "world_maximum_step_m": 0.002393229022225558,
+        "raw_loop_position_gap_m": 0.0007400073814537866
+      },
+      "drag": {
+        "raw_sha256": "a8d5d5aea7976311cf96f6cbe6b749750a583d20dcc8a0c985084cec6743e5fb",
+        "pin_difference_vs_R12_m": 0.0,
+        "chest_relative_hem_rms_m": 0.0050473570630691555,
+        "chest_relative_hem_excursion_m": 0.04115244607808767,
+        "world_maximum_step_m": 0.0020275083298200002,
+        "raw_loop_position_gap_m": 0.0008696596761178736
+      },
+      "soft": {
+        "raw_sha256": "e9d86a8ccaf9afe8456a9fb70ff502447020234045b4c06a0820c9990c39832b",
+        "pin_difference_vs_R12_m": 0.0,
+        "chest_relative_hem_rms_m": 0.005407620182015066,
+        "chest_relative_hem_excursion_m": 0.042485269301451675,
+        "world_maximum_step_m": 0.0019403433399918036,
+        "raw_loop_position_gap_m": 0.00045219497837913915
+      }
+    },
+    "recipe_sha256": "8ff2dbb16ff8f93fb15ea99683924a43f95602b21aace57a3807bdb938418787",
+    "scope": "Original native data, rigid chest-relative hem diagnostics; no art edits, movement threshold or naturalness acceptance claim."
+  },
+  "frozen_review_gate_sha256": "200905e56805e58e68622e364abd8b9c913a6acfbe58b810f1e6c89f454aa8e7"
+}
