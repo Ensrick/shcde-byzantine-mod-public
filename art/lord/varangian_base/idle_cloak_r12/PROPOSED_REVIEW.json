@@ -1,0 +1,170 @@
+{
+  "recorded_at_utc": "2026-10-09T03:35:02.387992+00:00",
+  "status": "PROPOSED",
+  "author_approved": false,
+  "exported": false,
+  "installed": false,
+  "original_idle_source_sha256": "2fd94bb2515b67b03f05ad78de2809ab3c440d466a1c8ee527f8394b4c0fb3c7",
+  "source": "D:\\CodexArtBackups\\lord-varangian\\idle_cloak_r12\\loop_v2\\Lord_Alert_Idle_CLOTH_REVIEW.blend",
+  "source_sha256": "e6e76900dcc84c12d5d9069fc4341762c2fc446fb78bf003ecd29bd911a848f6",
+  "candidate": "D:\\CodexArtBackups\\lord-varangian\\idle_cloak_r12\\sewn_v1\\Lord_Rest_Idle_Seam_R12.blend",
+  "candidate_sha256": "04a66d6d487596d05015993d2e3436c017db86efe3b4dbb6ccdad78c86d44a10",
+  "sample_archive_sha256": "25b67f94bcb10457442a484cac893c5ea26aea757892ae208f443ff55ab1ed6f",
+  "recipes": {
+    "close_position_loop.py": "4cb3bf3095e74fd4ff22c54beebd8521b6f321c23a22d29e3a897330dddac842",
+    "finalize_review.py": "200905e56805e58e68622e364abd8b9c913a6acfbe58b810f1e6c89f454aa8e7",
+    "inspect_idle.py": "593304f313a46b7aafda4da95c75ce271be245b5f974fbd7a595284327886970",
+    "native_idle.py": "04a1495ae373e1f5ab8801418df1e271e46907ae011b8394443eec23af345943",
+    "sew_idle.py": "3fd1d0e4e8e8732be2777dfa561ae9c68ed711a24efca6c3f06c7c11f66886f9"
+  },
+  "approved_seam_recipe_sha256": "bc8cbcf506d9add14dae987126f240d7ea90b4b8ca4708d89aa82618172cdcc7",
+  "protected_assets_and_original_actions_changed": {
+    "meshes": [],
+    "materials": [],
+    "images": [],
+    "original_actions": [],
+    "rest_rig": []
+  },
+  "maximum_body_weapon_error_vs_original_m": 1.377370358501833e-06,
+  "maximum_body_weapon_error_sewing_vs_parent_m": 0,
+  "maximum_declared_replay_error_m": 1.8006059062385404e-07,
+  "contact_samples": 361,
+  "topology": {
+    "bridge_faces": 65,
+    "unsewn_shared_edges": [],
+    "nonmanifold_edges": [],
+    "inconsistent_orientation_edges": [],
+    "outer_boundary_edges": 277
+  },
+  "aperture_rays": [
+    {
+      "frame": 660.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 704.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 719.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 760.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    },
+    {
+      "frame": 840.0,
+      "baseline_aperture_rays": 13,
+      "sewn_hits": 13,
+      "unfilled_rays": []
+    }
+  ],
+  "thick_bridge": {
+    "samples": 361,
+    "shell_faces": 130,
+    "crossings": [],
+    "clear": true,
+    "scope": "Actual evaluated front/back faces of the 65 new seam triangles after Solidify against listed protected body/equipment surfaces at half frames. Does not certify the unchanged fitted mantle, garment self-contact, two short outer seam sidewalls or continuous-time collision."
+  },
+  "native_fabric": {
+    "maximum_edge_stretch": 1.1944692027419141,
+    "worst_frame": 676,
+    "worst_edge": [
+      6,
+      39
+    ],
+    "maximum_native_step_m": 0.002393229022225558,
+    "large_single_frame_reversals": 0,
+    "first_last_maximum_vertex_difference_m": 0.0007400073814537866,
+    "rest_key": "Fixed flat fabric rest",
+    "cloth_settings": {
+      "quality": 12,
+      "mass": 0.05000000074505806,
+      "air_damping": 3.0,
+      "tension_stiffness": 15.0,
+      "compression_stiffness": 15.0,
+      "shear_stiffness": 15.0,
+      "bending_stiffness": 0.05000000074505806,
+      "tension_damping": 3.0,
+      "shear_damping": 3.0,
+      "compression_damping": 3.0,
+      "bending_damping": 0.20000000298023224,
+      "use_dynamic_mesh": false
+    },
+    "scope": "Exact native samples against actual flat material rest edges over5mm; world-space temporal diagnostics include approved body motion. First-last delta is not a loop approval. No smoothing or force attribution."
+  },
+  "loop_closure": {
+    "method": "Position-only quintic correction during final0.6s; source pins/body unchanged. NOT exact global finite-velocity or C1 closure.",
+    "frames": 36,
+    "duration_seconds": 0.6,
+    "maximum_correction_m": 0.0007400073814537866,
+    "endpoint_max_m": 0.0,
+    "endpoint_velocity_difference_m_per_frame": 0.0011662393454124804,
+    "native_endpoint_velocity_difference_m_per_frame": 0.0011661598769616578,
+    "native_pin_endpoint_velocity_difference_m_per_frame": 0.0011374375100721037,
+    "native_maximum_internal_velocity_change_m_per_frame": 0.003306465874655087,
+    "maximum_display_step_m": 0.002393229022225558,
+    "unchanged_native_prefix_through": 804
+  },
+  "comparison": {
+    "path": "D:\\CodexArtBackups\\lord-varangian\\idle_cloak_r12\\Lord_Rest_R12_Connected_Shoulders.png",
+    "sha256": "9845c3b57f556f20dfcf7e1185e6137e7612105e71817ec70c691627ef58cdff"
+  },
+  "video": {
+    "filename": "Lord_Rest_R12_Cloak_Review.mp4",
+    "sha256": "8ea11c8b86fd9d5048a00955861fe5d79a4a977556e26fe9ffe148808470cff8",
+    "fps": 60,
+    "frames": 181,
+    "duration_seconds": 3.0166666666666666,
+    "transport": [
+      {
+        "video_frame": 1,
+        "mean_absolute_rgb_error_255": 1.092011893358876
+      },
+      {
+        "video_frame": 91,
+        "mean_absolute_rgb_error_255": 1.0048291826309068
+      },
+      {
+        "video_frame": 181,
+        "mean_absolute_rgb_error_255": 1.3101293103448275
+      }
+    ]
+  },
+  "coverage": {
+    "frames": 181,
+    "angles": 2,
+    "tile_pages": 10,
+    "page_hashes": [
+      "d95109f5a7bfdb07ab68068f6d5bb2ccde70dcec940477178558990ffab35c27",
+      "f1003aaa3385d8b20f41d06cba6635c7fd3a4fa342eecb2037a6ede2a8412e5e",
+      "87006f85541e4001d15aaef54cb1ab7358a3edb063a458509e90d9e201c433b3",
+      "b37e6427e8be284811829ffb26dfcc8314a50c7c880726d6082bff6e2dccf62a",
+      "85eb5d829a8035035ba1bbfe596bca723b2f549e13349a653e1846b5759a16bf",
+      "9a491aebd5d5c098421c8a5bf0c3ab4b2bda7c7a146360b09d00d6d38b048219",
+      "e0e888b140a328e08c81879c9764b63ad619c9a1c5f8d8a250e6188ad1dbca5d",
+      "2557d075143f275f607e02381e535266f02d936a68d711f35e16d69944fe0b6d",
+      "09896328b041c8053a8c94d1b18aeea03d0237ddcb80ec348b258a1c3e018f3e",
+      "38986c6f8e3607cb8579f9277e6b2f799b6fea02bf554abaedebd420c8044924"
+    ],
+    "inspection": "Single-agent still-sequence inspection of all ten pages and close-ups; not realtime playback or author acceptance."
+  },
+  "scope": "Approved standing idle, cloak only. Gravity-only native solve, three warmup cycles, explicit small position-only loop correction, connected shoulder seam. Body, fists, mace, original assets/actions/materials preserved. No sprites or installation.",
+  "limitations": [
+    "Position-closed loop is not exact finite-velocity or C1 closure; approved pin/body motion is preserved.",
+    "Reopened checks sample half frames; no continuous-time or universal self-contact guarantee.",
+    "Thick seam audit excludes unchanged fitted mantle and two short outer sidewalls.",
+    "Reduced-resolution Cycles reviews use the actual atlas lighting and tint; full sprite export remains separate.",
+    "Death cloak and other Lord actions remain separate open tasks.",
+    "Exact external source files and recorded preservation helper are required; this is not a standalone fresh-clone asset package."
+  ]
+}
