@@ -1,0 +1,93 @@
+{
+  "status": "PROPOSED; self-review complete; author verdict pending",
+  "reviewer": "Sol (ChatGPT Codex, Cataphract chat)",
+  "scene_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "method": "Inspected all seven decoded GIF audit sheets (97 full-action phases each for round and teardrop), all28 contact views and all16 mounted appearance tiles. Four decoded video phases inspected; codec pixels checked across all97 native compositions.",
+  "observations": [
+    "Both shield shapes follow the same complete release, tumble and landing. No obvious body/floor clipping in the inspected views.",
+    "The round shield uses one common vertical ground fit; its rotation, horizontal motion and release timing follow the exact original teardrop carrier.",
+    "Both shields settle beside the body; the original fallen rider/horse, spear, horse arrow and final blood pool remain unchanged.",
+    "All16 appearance previews preserve the accepted shape/motif and existing material values. Metal bosses remain absent on the source designs that omit them.",
+    "Late original shield motion is retained rather than hidden by an early hold."
+  ],
+  "numerical_evidence": "saved_checks.json:6160 sampled actual-surface poses at documented2mm floor tolerance, zero failures; original body/rig385phases and mesh/material values preserved",
+  "inspected_decoded_audit_sheets": [
+    {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\decoded_audit\\comparison_00.jpg",
+      "sha256": "b909928e61eff4d3880b5c595eb1f8a9aff93198d426e701dcd28c48bb756da7"
+    },
+    {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\decoded_audit\\comparison_01.jpg",
+      "sha256": "48d620e63b5e880b630ff94a321d9eae8591b0137f664c5aa3e81685f124526e"
+    },
+    {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\decoded_audit\\comparison_02.jpg",
+      "sha256": "b31eab28a77d0ecbbe3023feb428621af4a4f40761e57f94c0aed709021dcc22"
+    },
+    {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\decoded_audit\\comparison_03.jpg",
+      "sha256": "0216dd4ab5424c34d138c740e508b33ba6442b5b5e5ade0e11c693dfc6c353d0"
+    },
+    {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\decoded_audit\\comparison_04.jpg",
+      "sha256": "274c8bbc14897a5f1ac2f492b8e136315456054c6621650d3238b0c3d6a03026"
+    },
+    {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\decoded_audit\\comparison_05.jpg",
+      "sha256": "659101c5f584249343512fd542f54e6366d3efc3982de761e19d06d30d427ba7"
+    },
+    {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\decoded_audit\\comparison_06.jpg",
+      "sha256": "25cbcff2948a6770127f14111503a1b0da266633565af307d3640f195f879a85"
+    }
+  ],
+  "inspected_gallery": {
+    "path": "cataphract_shields_on_shared_drop_r72.jpg",
+    "sha256": "83ab3f0b7ec42189b71135034baf01de27ad1a23dc2a8ab7493a3249ed1c5f3d",
+    "appearances": 16
+  },
+  "inspected_contact_sheet": {
+    "path": "shared_drop_contact_angles_r72.jpg",
+    "sha256": "1fe3610dfb56b072921f1ac9be8c21f6b5c742ff43aa39b45d881c256af3b776",
+    "phases": 7,
+    "views_per_shape": 2
+  },
+  "media": {
+    "scene_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+    "animation": {
+      "path": "cataphract_shared_shield_drop_r72.gif",
+      "sha256": "77fe82624d7e147f975fb21498ac6ad21ce331b44890156a5b8d198f25eb0bfc",
+      "frames": 97,
+      "duration_ms": 4850,
+      "size": [
+        960,
+        510
+      ]
+    },
+    "gallery": {
+      "path": "cataphract_shields_on_shared_drop_r72.jpg",
+      "sha256": "83ab3f0b7ec42189b71135034baf01de27ad1a23dc2a8ab7493a3249ed1c5f3d",
+      "appearances": 16
+    },
+    "contact_sheet": {
+      "path": "shared_drop_contact_angles_r72.jpg",
+      "sha256": "1fe3610dfb56b072921f1ac9be8c21f6b5c742ff43aa39b45d881c256af3b776",
+      "phases": 7,
+      "views_per_shape": 2
+    },
+    "status": "PROPOSED; native decoded sequence, contact views and appearance gallery self-reviewed. Author verdict pending.",
+    "video": {
+      "path": "cataphract_shared_shield_drop_r72.mp4",
+      "sha256": "0a3fe5e318d3f1048bd54f9c8a019a35d941efa54d76bfe9a9a4d030341d169e",
+      "frames": 97,
+      "fps": 20,
+      "duration_ms": 4850,
+      "size": [
+        960,
+        510
+      ],
+      "bytes": 408698
+    }
+  },
+  "scope": "Steel/lance/darkerBlack assembly. Complete native action for two representative shapes; mounted appearance and sampled master contact checks for all16 designs. Other weapon, coat, gilded and team combinations not certified. Released shield, not an attached/strapped fall. No continuous collision/containment, native export, game installation or author acceptance."
+}

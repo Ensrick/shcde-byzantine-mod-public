@@ -47,3 +47,5 @@ actions, variant combinations or deployment.
 
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).
+
+| Shared shield death | PROPOSED R72, 2026-10-08 | review/shared_shield_drop_r72/README.md; saved_checks.json; visual_review.json | All16 retained designs share R71 teardrop motion, one round-family ground fit; 6160 sampled contacts clear; full two-shape native previews | Author verdict, other equipment/export/game pending; R71 shown approvals unchanged |

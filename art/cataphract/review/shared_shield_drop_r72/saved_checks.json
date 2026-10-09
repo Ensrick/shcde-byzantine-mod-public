@@ -1,0 +1,122 @@
+{
+  "source_sha256": "27b8c57d02423cb7eacf0c7ff4c99252464ed11696b7dc7addfd8dee620c9cf3",
+  "scene_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "same_original_carrier_action": true,
+  "original_meshes_materials_and_body_385_phases_preserved": true,
+  "variants": {
+    "almond_kite/chevrons_white": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "almond_kite/chevrons_gold": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "almond_kite/diagonal_white": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "almond_kite/diagonal_gold": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "almond_kite/chi_rho_gold": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "almond_kite/cross_bs_gold": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "almond_kite/four_discs_gold": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "almond_kite/crescent_star": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "almond_kite/flower_border": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": -0.0005573768258471112,
+      "final_z_m": 0.003976607120722786,
+      "max_local_deviation_m": 6.762710518248838e-07
+    },
+    "sentinel_round/chi_rho": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": 0.0009999043434030241,
+      "final_z_m": 0.0010000803598289587,
+      "max_local_deviation_m": 9.076980725941652e-07
+    },
+    "sentinel_round/flower_border": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": 0.0009999043434030241,
+      "final_z_m": 0.0010000803598289587,
+      "max_local_deviation_m": 9.076980725941652e-07
+    },
+    "sentinel_round/crescent_star": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": 0.0009999043434030241,
+      "final_z_m": 0.0010000803598289587,
+      "max_local_deviation_m": 9.076980725941652e-07
+    },
+    "sentinel_round/tetragrammatic_cross": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": 0.0009999043434030241,
+      "final_z_m": 0.0010000803598289587,
+      "max_local_deviation_m": 9.076980725941652e-07
+    },
+    "sentinel_round/four_discs_cross": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": 0.0009999043434030241,
+      "final_z_m": 0.0010000803598289587,
+      "max_local_deviation_m": 9.076980725941652e-07
+    },
+    "sentinel_round/scalloped_star": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": 0.0009999043434030241,
+      "final_z_m": 0.0010000803598289587,
+      "max_local_deviation_m": 9.076980725941652e-07
+    },
+    "sentinel_round/diamond_ring": {
+      "samples": 385,
+      "failures": [],
+      "minimum_z_m": 0.0009999043434030241,
+      "final_z_m": 0.0010000803598289587,
+      "max_local_deviation_m": 9.076980725941652e-07
+    }
+  },
+  "status": "NUMERICAL PASS ONLY",
+  "limitations": "385 integer/half phases, actual segment-triangle/floor tests, 2mm floor tolerance. Not continuous collision/containment, appearance review or game acceptance."
+}
