@@ -26,4 +26,10 @@ subprocess.run([sys.executable,str(ROOT/'tools/project_work_items.py')],check=Tr
 old_issues=next(l for l in git('show','HEAD:ISSUES.md').splitlines() if l.startswith('| U-VAR-01 -'))
 new_issues=next(l for l in (ROOT/'ISSUES.md').read_text().splitlines() if l.startswith('| U-VAR-01 -'))
 record('issues_commit_spec.json',dict(whole=[],rows=[dict(path='ISSUES.md',after=None,text='',replace=[[old_issues,new_issues]])]))
+# --render already applied OUR line in the working tree. Restore only that line
+# to its HEAD baseline so rowcommit can apply the same edit to all three versions.
+# Every other rendered/foreign row and outside-section byte stays untouched.
+issue_path=ROOT/'ISSUES.md';raw=issue_path.read_bytes();newline=b'\r\n' if b'\r\n' in raw else b'\n'
+current=new_issues.encode();baseline=old_issues.encode();assert raw.count(current)==1
+issue_path.write_bytes(raw.replace(current,baseline,1))
 subprocess.run([sys.executable,str(ROOT/'tools/git/rowcommit.py'),str(ROOT),str(OUT/'issues_commit_spec.json'),str(msg)],check=True)
