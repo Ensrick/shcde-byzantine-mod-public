@@ -21,7 +21,8 @@ def main():
         banks[unit]=dict(frames=man['frames'],files={n:sha(root/n) for n in names},sourcesSha256=sha(root.parent/'sources.json'))
     names=['FINAL.json','asset.json','approved_r3_prop_meshes.blend','prepare_asset.py','export_all.py','review_exports.py',
            'make_final.py','install_bundle.py','assert_closed.ps1','commit_receipts.py','verify_compiled_identity.ps1',
-           'test_receipt_commit.py','receipt_commit_checks.json','compiled_identity.json','RENDER_CHECKS.json','INSTALL_REVIEW.md']
+           'test_receipt_commit.py','receipt_commit_checks.json','compiled_identity.json','RENDER_CHECKS.json','INSTALL_REVIEW.md',
+           'inspect_death_cache.py','death_cache_audit.json']
     inputs=[(HERE/n).relative_to(REPO).as_posix() for n in names]
     inputs+=['runtime/preview/tools/icon_bearer_spathion.py','runtime/preview/tools/unit_icon_bearer_final.py',
              'runtime/preview/tools/unit_icon_bearer_attacks.py','runtime/preview/tools/unit_icon_bearer_victory.py',

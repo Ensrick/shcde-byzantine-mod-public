@@ -25,3 +25,14 @@ directory; the assertion stopped before a manifest or game write. The failed
 log is retained as `smoke.log`. Repeat with an absolute output directory (the
 runner resolves it before spawning Blender). This changes only the invocation,
 not geometry or the shared renderer. `smoke_absolute.log` is the paired result.
+
+## Death display and baked simulation
+
+`IB_Spathion` is the visible keyed sword in both death scenes. The `_RB_Sword`
+objects remain hidden, with an active baked rigid-body cache; their mesh swap
+does not restart simulation. `death_cache_audit.json` verifies all 24 sampled
+phases in each scene: every visible object matrix, all rig bone matrices and
+all visible non-gear evaluated vertex buffers remain byte-identical before and
+after the substitution. Baked state and hidden-helper visibility are retained.
+Native cloth collision helper meshes and modifier settings remain unchanged.
+No action scene or cache is saved or rebaked.

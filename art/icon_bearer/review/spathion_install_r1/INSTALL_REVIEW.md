@@ -38,3 +38,8 @@ shape remains the original one; the gear swap follows its approved motion.
 Author checks after install: hand fit during idle/walk/cut/thrust/Cheer, sheath
 at the belt and sword drop in both death types. Existing attack cadence, pace,
 size, aura and voices should remain as before. Melee audio remains open I-09.
+
+Death-cache audit: both keyed visible drops have no rigid body; hidden `_RB_Sword`
+helpers retain active baked simulation. All48 sampled death phases preserve
+every visible object matrix, every rig bone matrix and every visible non-gear
+evaluated vertex buffer exactly. See `death_cache_audit.json`; no rebake/save.

@@ -1,0 +1,140 @@
+{
+  "arrow": {
+    "props": [
+      {
+        "name": "IB_Spathion",
+        "rigidBody": null,
+        "hidden": false,
+        "collisionSource": false,
+        "constraints": [],
+        "hideKeys": []
+      },
+      {
+        "name": "IB_Scabbard",
+        "rigidBody": null,
+        "hidden": false,
+        "collisionSource": false,
+        "constraints": [],
+        "hideKeys": []
+      },
+      {
+        "name": "IB_R90_Death_Arrow_RB_Sword",
+        "rigidBody": "ACTIVE",
+        "hidden": true,
+        "collisionSource": false,
+        "constraints": [],
+        "hideKeys": []
+      }
+    ],
+    "rigidWorld": true,
+    "baked": true,
+    "phaseChecks": 24,
+    "visibleMotionAndNonGearEvaluatedMeshesExact": true,
+    "phaseHashes": [
+      "6c8828f7a3ad81cbfeafb66884ba03de3812a48264e609b522a950c16b0addf5",
+      "09407b1c3ce7ff09428191698aad4399ed119bb3bccb501f4498c775386959ec",
+      "2f6a1104ec3bae881d3ec5305143721ccb4a324101b2a6ffd1c57fc6fecf8e37",
+      "b4f61529109152842a96665386b3198b53a2afa450aff7cb8e979c3f22f73aa8",
+      "539622685b4c76700a46a11a71faf01d8075baa9525c5e454d892051b3704240",
+      "8a2fdf154eca85134f06ebefe110fd94a1fe41fbc5616cb2121b7f55817b027b",
+      "aa735649ed6b193ed801cc7fc74d46149b62cb7b3fb4076b7082781edfa8744a",
+      "253e476c3ce5c5d28c6f11acc2d104adaa9f304d719a53e4182f6f0ef78784b8",
+      "04076772a22ab40ef258c4f7f1e6517c51ebca9ed5c2b86fcfc634328498f0d8",
+      "196c459a965726eed25a86c548386399b2c85364aeb359836566238b45848e0e",
+      "d8cb91a89e703bf21457ad264af56a66b8c7feeea18f57d7523640da7b05690f",
+      "084829751e5b66147fc14e8280f5874e23f3ec68134cada6f8229abffe090be2",
+      "db7b467275c0604d863764bbde7852ed30bf852685f26c47f4bd28d060f7802d",
+      "61705954eea8c83a2e68aad81906a8b27f1a78d1e0e1e5e94ccb85bdbe93e6a8",
+      "425dc8dd2618f32fcac32f31e05ee118b754272893b7e3a7e38529b1bfc01371",
+      "95bd39ed81b85472216847a156808aea6841ebee99515fc83d9470244e225062",
+      "72fa219b09d11f1b69fff0041b6032c7795bb6dc7171d2e0b421466c0e890de2",
+      "182f0a199f16dba3c3888db86b5bcb5fc86b772d45192b1f855a7eb418233469",
+      "397c8fe4cbcca0479f1a642b3892fc77c1a4d55727ac8ade58a791cff464b706",
+      "8b666e9dbd1b2a0a90a5762cee448386d60d205c5e08b61822e3e9dbd2a32d0b",
+      "d0ef3e029858039e450126219b96affd276c5e7d6773cd63d17c07be7baa5900",
+      "0263c2ea45d50fb0a0495d7bb9f4fd3b52c0fb96c41a8446253a0ab4fbbd561b",
+      "e50fcd85a9501ad68daabd3e01b1ad7b097825d05bb79475cf0a0aad9cea2237",
+      "2682d2f0a626fefd5f91a545fa01e3a4c66615a7ab63d25bf4553c09a886cc4a"
+    ],
+    "replacement": {
+      "asset_sha256": "69b180fdb1dd9393ecd64e52d2f10cace6e62da9c1e5dd73f20527ccde8d23c1",
+      "replaced": [
+        "IB_R90_Death_Arrow_RB_Sword",
+        "IB_Scabbard",
+        "IB_Spathion"
+      ],
+      "protected_objects": 210,
+      "behavior": "Original objects, parents, matrices, actions, modifiers and visibility preserved"
+    },
+    "explanation": "IB_Spathion is the keyed visible drop; RB_Sword stays hidden with baked simulation. No rebake/save."
+  },
+  "melee": {
+    "props": [
+      {
+        "name": "IB_Spathion",
+        "rigidBody": null,
+        "hidden": false,
+        "collisionSource": false,
+        "constraints": [],
+        "hideKeys": []
+      },
+      {
+        "name": "IB_Scabbard",
+        "rigidBody": null,
+        "hidden": false,
+        "collisionSource": false,
+        "constraints": [],
+        "hideKeys": []
+      },
+      {
+        "name": "IB_R90_Death_Melee_RB_Sword",
+        "rigidBody": "ACTIVE",
+        "hidden": true,
+        "collisionSource": false,
+        "constraints": [],
+        "hideKeys": []
+      }
+    ],
+    "rigidWorld": true,
+    "baked": true,
+    "phaseChecks": 24,
+    "visibleMotionAndNonGearEvaluatedMeshesExact": true,
+    "phaseHashes": [
+      "c3eb1f478eb18f81b44a55a17724f4f67206cb8e56507ceebf07e70437cc4c8a",
+      "38c5f92b0ab6800323c9c55af15ea939cd313ae302a8b5c693edac0e2d050523",
+      "159bdbd245d0e005ac23178e2f844eb22c5a1544babbf5b5204886de843da973",
+      "ae784cbf7869b68e5992d10980c75e3a6350ade31993458fc262d9215919ed18",
+      "bb958108b3fc8fe74e5f35b811b077cd6d62b107d73073ca1dc10debf31f5443",
+      "c862d27dd561c3900382f0ffee6efe51cfde9317a1b430910fbbe2aaa1016c45",
+      "c26eb0b8beb05b16bd12a6a83636916b0bd17d8258568d4c58f030fa15b7cf58",
+      "78bca94d5d3e748f92152f4727b286f24cb95c9bd782801c7ed14653da4d4081",
+      "82de87caad5dd21e003c6bb6ff3e3626fb9a2fd66bd7310d66fe4325ced0cf39",
+      "ddbafcd7d5e394f46936d96fdaa8ead3fe766bc89db50ef35cd626a472e9e821",
+      "df5dcdf8cddb1c1229651bf4e6c99854cec1c70ce06ef1b308eee9ff3de5b8d8",
+      "a8c36640b72733dc594c566e2f79c9da2489c1748922005a8423a0c74a744eeb",
+      "8d095d2ea331f7d2d9ff6890590a9c45d24491fae7652954eb0a5b269867f9cb",
+      "4a8599dd9d5ae73b6b6bd29194af2f832d9cf0ecfd38e3f75db6b4e3695f6a86",
+      "9f56686bb05d4c8fd707d751096b29cdcb33dc9f6c831ab5271384bc46595f74",
+      "eb51707c096befa37722badba996159f5b3d85a859a76de5eef944dd573fa6c7",
+      "f6fbcbf6d2ce03839f891c149ec14a334feb9323558e9ef69685fa06628df207",
+      "c032edea3ba4c413384fc02f303c47f7a04ab8a2c39d5033800eb323244c7768",
+      "3fd5e5b399972abdcce480d8ecafa51c07f815c7924a9da387d8a83dbd4f9633",
+      "ddf3e2e5fb5ccced58cec1f6db932c9e47c6e0eaf3a20a9917d8f7503d2748aa",
+      "4375081628957f331701074b2f28d397b02f382cb8a99f870f496742b9b4ee4a",
+      "eec863a0a2f2cfdecb3db6755d40aa2fbe8915021794584586023d4bd26fb9f4",
+      "51c23d4ffb3dc32eb93f649a9c4678d5427a5b3b674031148513232b93f5395b",
+      "48e9504b9554cf87365cd09251282fac4017a3df4388629fac5a1a306a6d5bb6"
+    ],
+    "replacement": {
+      "asset_sha256": "69b180fdb1dd9393ecd64e52d2f10cace6e62da9c1e5dd73f20527ccde8d23c1",
+      "replaced": [
+        "IB_R90_Death_Melee_RB_Sword",
+        "IB_Scabbard",
+        "IB_Spathion"
+      ],
+      "protected_objects": 209,
+      "behavior": "Original objects, parents, matrices, actions, modifiers and visibility preserved"
+    },
+    "explanation": "IB_Spathion is the keyed visible drop; RB_Sword stays hidden with baked simulation. No rebake/save."
+  }
+}
