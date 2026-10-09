@@ -1,0 +1,44 @@
+{
+  "status": "REJECTED",
+  "author_approved": false,
+  "installed": false,
+  "full_candidate_saved": false,
+  "source_commit": "96574897",
+  "source_sha256": "8cea75634fee72e62c3dadd13c5fb3168cc9a1b3f52195f994e608f8f38c41d9",
+  "setup_sha256": "4f08b3f4c594097bb78af67f7e13eaeeea42458e83627bef7c8392b8cf4e3c3a",
+  "recipe_sha256": "3df45d1d2c723d2fa6b48a7a8b2e372370d3a594b57f51c6f9cd875d733528ce",
+  "failed_native_checkpoints": [
+    {
+      "frame": 200,
+      "crossings": {
+        "Male_Peasant_Body": 80,
+        "Lord_Helmet_Cylinder.001": 146,
+        "Lord_R14_Lamellar_Torso": 64
+      },
+      "minimum_z": 0.06381195038557053
+    },
+    {
+      "frame": 210,
+      "crossings": {
+        "Male_Peasant_Body": 88,
+        "Lord_Helmet_Cylinder.001": 382,
+        "Lord_R14_Lamellar_Torso": 75
+      },
+      "minimum_z": 0.03803936019539833
+    }
+  ],
+  "retained_raw_checkpoint_sha256": {
+    "preview_120.npz": "b8b42d417297e729023155f2b00291f150979450900ac09fb4eac6aaf98ced91",
+    "preview_130.npz": "5f5c68f283a5ac421029c8cfb11f16bddc57eb2fc9d04fb1adfe50cb58423464",
+    "preview_140.npz": "5d988be52feb6772ecf8e2de511fb37ecb8539a69fee22fa40df0629c9f6a344",
+    "preview_150.npz": "85c91d89f860f0e6bffff1a5c5e8aa236d2a5307bf94c4715a85d262f24486dc",
+    "preview_160.npz": "d07b6242931dbec618672eba5ac08a975b9934f639d8c7ab3dfb46cadec12880",
+    "preview_170.npz": "c2ec6ed01b87f4902687e4425e4eacb6524043dae4d87739e33940611e1701e0",
+    "preview_180.npz": "b35225d66153b71b89336c5ba2c0b092ab7a0248e7189ef7a74966d351e936f5",
+    "preview_190.npz": "be6d8b9ea124bc22d21ef7cbbb9938e6870b81dad0c5b29ed03af0e22e26aedb",
+    "preview_200.npz": "3001bb8698ae71b85857613a2d1f48b7855e1c117309e56b834e96724b440770",
+    "preview_210.npz": "2bb754d2a1b3e9689f43d3e4b98981dde5a55e3e5d44163072057ec1d73b9c8e"
+  },
+  "reason": "Earlier neck phases170-190 clear; upper mantle crosses body helmet and torso at200 and210. Exact owned child stopped. Lower cape intact in captured200 view. Saved helper and target clearances are insufficient to prove full cloth.",
+  "scope": "Only native cloth trial. Original approved body action/source files preserved; no complete new death movie or sprites/install/game."
+}

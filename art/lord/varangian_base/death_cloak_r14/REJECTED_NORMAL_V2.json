@@ -1,0 +1,52 @@
+{
+  "status": "REJECTED",
+  "author_approved": false,
+  "installed": false,
+  "full_candidate_saved": false,
+  "source_sha256": "8cea75634fee72e62c3dadd13c5fb3168cc9a1b3f52195f994e608f8f38c41d9",
+  "setup_sha256": "5357eceb4f22abd9a83283b9e659657d43d1d066bcb053162350953464133e9a",
+  "recipe_sha256": "80bb4d7205ec54c6f55da63c714adc339479413520d9b3ac68176acef7126b48",
+  "failed_checkpoints": [
+    {
+      "frame": 120,
+      "crossings": {
+        "Chest clasp disk": 63,
+        "Chest clasp inset": 12
+      },
+      "minimum_z": 0.2551518678665161
+    },
+    {
+      "frame": 130,
+      "crossings": {
+        "Chest clasp disk": 97,
+        "Chest clasp inset": 27
+      },
+      "minimum_z": 0.1755746603012085
+    },
+    {
+      "frame": 140,
+      "crossings": {
+        "Chest clasp disk": 81,
+        "Chest clasp inset": 38,
+        "Lord_Helmet_Cylinder.001": 24
+      },
+      "minimum_z": 0.21753230690956116
+    },
+    {
+      "frame": 150,
+      "crossings": {
+        "Chest clasp disk": 81,
+        "Lord_Helmet_Cylinder.001": 8
+      },
+      "minimum_z": 0.2440156489610672
+    }
+  ],
+  "retained_raw_sha256": {
+    "preview_120.npz": "b819ca27592de48af8c841be8a3c6ef99c54c6a385daaec6dff8f5b12367a5db",
+    "preview_130.npz": "b5109fdff4dd2571b6234dfa39ad5eb7bdaa8f968e737756c42579c652c5bf03",
+    "preview_140.npz": "4250c9da39446d9549a46907f3d76a399babd091af2bee81b6422a4c86a59a64",
+    "preview_150.npz": "36a4f2058aba11157e4587c077cc643e87a3d322b747b29e57913ad1596cadae"
+  },
+  "reason": "Enabling normal response on every collider causes standing120 clasp-disk/inset contacts; rejected.",
+  "scope": "Owned native test only; no full new candidate/movie, sprites/export/install/game."
+}

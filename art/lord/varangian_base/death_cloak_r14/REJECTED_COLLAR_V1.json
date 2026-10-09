@@ -1,0 +1,87 @@
+{
+  "status": "REJECTED",
+  "author_approved": false,
+  "installed": false,
+  "full_candidate_saved": false,
+  "source_sha256": "8cea75634fee72e62c3dadd13c5fb3168cc9a1b3f52195f994e608f8f38c41d9",
+  "setup_sha256": "04fd70f3fd7b987815c83ac7a70cf8ca532109ec86f2f0f57643eda0764fc841",
+  "recipe_sha256": "0876667af0c473b61ce654101c33a5e6a49577d381aa847d761383854e0d77e7",
+  "failed_checkpoints": [
+    {
+      "frame": 160,
+      "crossings": {
+        "Lord_Helmet_Cylinder.001": 10
+      },
+      "minimum_z": 0.2750053107738495
+    },
+    {
+      "frame": 170,
+      "crossings": {
+        "Lord_Helmet_Cylinder.001": 16
+      },
+      "minimum_z": 0.05123862251639366
+    },
+    {
+      "frame": 180,
+      "crossings": {
+        "Lord_Helmet_Cylinder.001": 50
+      },
+      "minimum_z": 0.003999877255409956
+    },
+    {
+      "frame": 190,
+      "crossings": {
+        "Male_Peasant_Body": 14,
+        "Varangian_Armour_Torso": 5,
+        "Lord_Helmet_Cylinder.001": 36
+      },
+      "minimum_z": 0.08433957397937775
+    },
+    {
+      "frame": 200,
+      "crossings": {
+        "Male_Peasant_Body": 215,
+        "Varangian_Armour_Torso": 7,
+        "Lord_Helmet_Cylinder.001": 338,
+        "Lord_R14_Lamellar_Torso": 122
+      },
+      "minimum_z": 0.05841188132762909
+    },
+    {
+      "frame": 210,
+      "crossings": {
+        "Male_Peasant_Body": 157,
+        "CC0_Head_Only": 20,
+        "Lord_Helmet_Cylinder.001": 404,
+        "Lord_R14_Lamellar_Torso": 328
+      },
+      "minimum_z": 0.009978696703910828
+    },
+    {
+      "frame": 220,
+      "crossings": {
+        "Male_Peasant_Body": 119,
+        "CC0_Head_Only": 47,
+        "Varangian_Armour_Throat": 8,
+        "Lord_Helmet_Cylinder.001": 329,
+        "Lord_R14_Lamellar_Torso": 128
+      },
+      "minimum_z": 0.004000083077698946
+    }
+  ],
+  "retained_raw_sha256": {
+    "preview_120.npz": "2eb9eedec4f2349700decfa25a5505a7dd3e6eee1ac10337c4fff6a2cc4d3748",
+    "preview_130.npz": "8cd57cb39f49a2080b597304e79ec2d59588901642775b0c85557bcccc7127d1",
+    "preview_140.npz": "64ede1b5cbaa12894a3d9002811093864ba395da02361561fd4764bb286bbe3e",
+    "preview_150.npz": "52bc92638008fb9e31a953106beddbb376d117617ace2edec0891ab66e125ee3",
+    "preview_160.npz": "36c63619dec786a2730aed3b78a885d1a3c43b7a1243f2c051e821556f645afd",
+    "preview_170.npz": "8c41d532a1eb29c8a98a22a0ad220f3870169916b7097ef2d33a715052f0b05f",
+    "preview_180.npz": "6fe09fb70b25f5fe31a09a605cf5b798f69d213797cb5ee2b27a8f6e224f84d9",
+    "preview_190.npz": "a07c2f17520e6c75c638040a964625117e426db22c6dcaf9f19884a20b5d8bd4",
+    "preview_200.npz": "e0907d3006e16b142c36bcda4e07e0fe4dde220fa074785461d48c3e3b57a50e",
+    "preview_210.npz": "a57c12e201333a805b7bcba0aa110658ba8040afdff7c08eb5b2aad275308f7c",
+    "preview_220.npz": "45856cff5c0f2b78b4d42f0eda52046d8c611e5ace70239b5e285bdfa054b46f"
+  },
+  "reason": "Actual neck/chest targets and wall clear, but native cloak crosses helmet from160 and body/armour from190.",
+  "scope": "Owned native test only; no full new candidate/movie, sprites/export/install/game."
+}

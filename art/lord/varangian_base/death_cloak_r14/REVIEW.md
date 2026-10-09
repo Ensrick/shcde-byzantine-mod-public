@@ -324,3 +324,70 @@ target clearance and wall topology, not successful native cloth or a universal
 containment certificate. `native_thin_guard.py` is a separate trial with all
 existing body/cape/floor gates unchanged, checkpoint geometry retained every10
 review clocks, and the original actual helmet collider still active.
+
+`unified_guard_v1` passes actual saved wall topology/649-target clearance,
+selected39 pins and conservative padding checks. Native checkpoints170/180/190
+have no displayed-body crossings, unlike supported V2. At200, however, there
+are80 body,146 helmet and64 torso crossings;210 also fails. The owned job is
+stopped after retaining raw failed phases. The actual2mm shell diagnostic at200
+finds278 helmet pairs,35 mantle vertices and no lower-cape vertices; the actual
+helmet collider clone still matches source geometry exactly. Both front targets
+and raw pinned vertices match within0.124 micrometres. Quarter-view200 shows the
+upper mantle rolling over the helmet while the lower cape remains intact.
+The thin wall improves earlier phases but is insufficient for a complete fall.
+No full candidate/raw action or proposed movie is saved; this trial is rejected.
+
+Further source inspection identifies the real inner neckline topology: two
+15-by49 radial shoulder panels, with inner rows0-48 and735-783, plus21 central
+collar-bridge vertices1470-1490. It is not a21-by71 grid. The current39-support
+trial fixes rear lower-panel sockets and low front-clasp fabric, but not that
+actual inner neckline. A read-only anatomical-neckline preflight is needed
+before another simulation: compare fixed source points driven by neck_01, Head
+and spine_03 against unchanged body/helmet/gear/floor through the full fall.
+No finger, joint, body or displayed equipment edits are justified by this finding.
+
+The first anatomical probe includes its own native cloth in the visible-body
+collection, making nearest-body distances meaningless; that script-side defect
+is found before any simulation and the exact owned probe is stopped. Its code
+and partial logs remain, with no valid completed receipt. V2 removes only the
+tested cloth from that collection and asserts no cloak/cloth object remains,
+keeping every119 source point,3 bindings,649 times and5mm body/floor margin.
+
+Corrected anatomical preflight retains77 original inner-neckline points under
+the uniform neck_01 trajectory (Head23, chest41); no per-vertex mixed-bone
+selection or source point movement. Unsafe candidates remain free fabric.
+`native_anatomical_collar.py` adds those77 to the original33 rear sockets and6
+clasp supports,116 total. The former39 retain their chest trajectories. Native
+upper/lower fabric, fixed rest,2mm padding/shell, actual body/equipment and
+thin-wall guard remain otherwise identical. Both reference transform families
+come from the unchanged full body action. Full actual saved116-target clearance
+and whole-cloth acceptance remain mandatory; numerical preflight is not a
+complete cloth or naturalness pass. Fresh45-minute bounded launcher preserves
+the complete solve without the earlier30-minute truncation.
+
+`unified_collar_v1` actual saved116-target audit passes649 times (minimum body
+distance5.691031mm, target z5.050778mm, integer binding error0.137 micrometres),
+as does the saved wall audit. Native cloth nonetheless crosses the helmet at160
+(10 pairs),170 (16),180 (50), and body/armour at190;200/210 worsen. Exact owned
+job stopped after retaining raw phases. This remains rejected. A same-entry
+pinned-geometry probe shows148 fixed-endpoint edges/39 fully pinned polygons
+with no body/equipment crossing at failed160. The previous39-support setup has
+34 fixed edges/0 fully pinned polygons and no crossing at failed200. Therefore
+the suspected pinned-edge/face incompatibility is not reproduced at those
+phases; those probes do not certify the full action or margin clearance.
+
+Blender4.4 collision.cc uses a collider normal for intersecting faces when
+normal response is enabled; default vector response can have a different
+direction. This motivates a controlled physics test, not a confirmed cause:
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/collision.cc
+First normal-response builder and audit assume every displayed original already
+has CollisionSettings, but some have none. They fail before native simulation;
+originals remain unchanged, no setup/full candidate is saved. Versioned adapters
+accept None originals as separately owned and preserve them without adding a
+modifier. Actual saved audits verify baseline0/27 normal flags versus27/27 in
+`unified_normal_v2`, with hidden, separately owned collision settings. Broad
+normal response introduces standing120 clasp-disk/inset contacts63/12 and is
+rejected; it is not an improvement or evidence of a universal normals fix.
+`native_helmet_normal.py` narrows the test to the actual failing helmet collider
+only, retaining disabled normal flags elsewhere, unchanged culling, fabric,
+timing, margins,116 goals and all actual displayed source data/actions.

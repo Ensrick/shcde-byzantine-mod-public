@@ -5,8 +5,27 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
-**Latest state:** `unified_guard_v1` is a native cloth experiment, not a review
-candidate. The two supported-clasp trials fail helmet contacts; fixing collision
+**Latest state:** `unified_helmet_normal_v1` is a new native experiment,
+not a complete candidate. It changes normal response on only the actual
+helmet collider, preserving the anatomical116-support recipe, rendered body,
+all other collision settings,2mm padding/shell and full saved acceptance gates.
+`unified_collar_v1` passes actual649-time116-target and closed-wall checks but
+fails real cloth/helmet contacts160-180 and body/armour later. Pinned-edge/face
+probes at the failed160/200 poses find no constraint crossings, so that hypothesis
+is not reproduced. Normal response on all27 colliders (`unified_normal_v2`)
+regresses the chest clasp at standing120; rejected. The first normal trial
+and first settings audit fail before simulation on originals with no collision
+settings; corrected adapters preserve those None settings instead of creating
+them. Actual baseline collider audit verifies0/27 normal flags; broad test27/27.
+
+Historical: `unified_guard_v1` is REJECTED on body/helmet/torso contacts
+at200/210, after passing the earlier170-190 contact phases. No full candidate
+or movie exists. Captured raw200 diagnostics show upper mantle rolling over
+the neck; lower cape is intact. `preflight_anatomical_collar_v2.py` tests the
+original actual119 inner-neckline source vertices under neck/head/chest bindings
+at649 sample times. The first preflight accidentally included its own cloth
+in the body collection and was stopped; its evidence is invalid and retained.
+The two supported-clasp trials fail helmet contacts; fixing collision
 padding was insufficient. A closed convex head proxy also fails attachment
 clearance. A welded, closed2mm helmet-wall proxy retains the neck opening and
 passes649 sample times for all39 attachment targets, minimum5.880884mm versus
