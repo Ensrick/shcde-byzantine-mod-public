@@ -15,8 +15,8 @@ spec.json: {"whole": ["path", ...],                     # files entirely mine: c
 For each row file the same edit is applied to three versions: HEAD's blob (-> the commit), the shared
 index's staged blob (so another session's staged work keeps my row and is otherwise unchanged) and the
 working tree (keeping its own line endings). The commit is built in a temporary index from HEAD and
-HEAD moves only if it still points at the commit the edit was computed from. Whole files are stored
-with LF line endings (git hash-object does not apply core.autocrlf here). Exits non-zero, before
+HEAD moves only if it still points at the commit the edit was computed from. Whole text files are
+stored with LF endings; binary files retain exact bytes. Exits non-zero, before
 moving HEAD, when an anchor or replacement is not found exactly once.
 """
 import json, os, subprocess, sys, tempfile
@@ -38,7 +38,7 @@ def edit(data: bytes, row: dict) -> bytes:
     nl = b'\r\n' if b'\r\n' in data else b'\n'
     text = row['text'].encode('utf-8').replace(b'\n', nl)
     for old, new in row.get('replace', []):
-        o, n = old.encode('utf-8'), new.encode('utf-8')
+        o, n = [s.encode('utf-8').replace(CRLF, LF).replace(LF, nl) for s in (old, new)]
         if data.count(o) != 1:
             raise SystemExit(f"{row['path']}: replacement anchor found {data.count(o)} times: {old[:60]}")
         data = data.replace(o, n)
@@ -65,7 +65,13 @@ git('read-tree', head, env=env)
 staged_updates, worktree_updates = [], []
 
 for path in spec.get('whole', []):
-    data = open(os.path.join(repo, path), 'rb').read().replace(CRLF, LF)  # hash-object does not apply autocrlf here
+    data = open(os.path.join(repo, path), 'rb').read()
+    # Match Git's binary heuristic and honor an explicit -text attribute. PCM
+    # samples can contain CRLF bytes; converting them corrupts the recording.
+    attr = git('check-attr', 'text', '--', path).decode('utf-8').rsplit(': ', 1)[-1].strip()
+    binary = attr == 'unset' or (attr != 'set' and b'\0' in data[:8000])
+    if not binary:
+        data = data.replace(CRLF, LF)
     blob = git('hash-object', '-w', '--stdin', '--path=' + path, inp=data).decode().strip()
     git('update-index', '--add', '--cacheinfo', f'100644,{blob},{path}', env=env)
     staged_updates.append((path, blob))

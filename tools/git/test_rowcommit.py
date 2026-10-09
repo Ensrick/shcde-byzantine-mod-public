@@ -2,13 +2,12 @@
 
     py -3 tools/git/test_rowcommit.py      -> prints PASS lines; exit 0 only if every check passes
 
-Scenario: another session has STAGED a change to a ledger and to another file and has further
-UNSTAGED edits in the ledger; we commit one whole file of our own (written with CRLF) and one row
-in the ledger. Checks: the commit contains only our file and our row; our whole file is stored with
-LF; the other session's staged changes are still staged, now including our row; its unstaged edits
-are still in the working tree, now including our row; a missing anchor fails without moving HEAD.
+Scenario: another session has STAGED a ledger/other-file change and further UNSTAGED ledger edits.
+We commit owned text, binary PCM and explicitly opaque data plus one row. Text stores LF; binary
+bytes survive exactly. Other owners' staged/unstaged work is retained. LF multiline replacements
+work in CRLF ledgers, and a missing anchor fails without moving HEAD.
 """
-import json, os, subprocess, sys, tempfile
+import io, json, os, subprocess, sys, tempfile, wave
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().parent / 'rowcommit.py'
@@ -37,6 +36,8 @@ with tempfile.TemporaryDirectory(prefix='rowcommit-test-') as tmp:
     git(repo, 'config', 'core.autocrlf', 'false')
     (repo / 'LEDGER.md').write_bytes(b'# Ledger' + LF + b'| A |' + LF + b'| B |' + LF)
     (repo / 'OTHER.md').write_bytes(b'x' + LF)
+    (repo / '.gitattributes').write_bytes(b'*.opaque -text\n')
+    (repo / 'CRLF.md').write_bytes(b'first' + CR + LF + b'second' + CR + LF)
     git(repo, 'add', '.'); git(repo, 'commit', '-q', '-m', 'base')
     base = git(repo, 'rev-parse', 'HEAD').decode().strip()
 
@@ -48,8 +49,16 @@ with tempfile.TemporaryDirectory(prefix='rowcommit-test-') as tmp:
 
     # Our work: a whole new file written with CRLF, and one row after "| A |".
     (repo / 'MINE.md').write_bytes(b'mine' + CR + LF + b'two' + CR + LF)
+    audio = io.BytesIO()
+    with wave.open(audio, 'wb') as wav:
+        wav.setnchannels(1); wav.setsampwidth(2); wav.setframerate(44100)
+        wav.writeframes((CR + LF + bytes([0, 0])) * 8)
+    audio_bytes = audio.getvalue()
+    (repo / 'MINE.wav').write_bytes(audio_bytes)
+    opaque_bytes = b'non-NUL opaque payload' + CR + LF + b'keep exact bytes' + CR + LF
+    (repo / 'MINE.opaque').write_bytes(opaque_bytes)
     spec = Path(tmp) / 'spec.json'
-    spec.write_text(json.dumps({'whole': ['MINE.md'], 'rows': [{'path': 'LEDGER.md', 'after': '| A |', 'text': '| MY-ROW |'}]}), encoding='utf-8')
+    spec.write_text(json.dumps({'whole': ['MINE.md', 'MINE.wav', 'MINE.opaque'], 'rows': [{'path': 'LEDGER.md', 'after': '| A |', 'text': '| MY-ROW |'}]}), encoding='utf-8')
     msg = Path(tmp) / 'msg.txt'; msg.write_text('test commit\n', encoding='utf-8')
     r = subprocess.run([sys.executable, str(TOOL), str(repo), str(spec), str(msg)], capture_output=True, text=True)
     check(r.returncode == 0, 'rowcommit exits 0: ' + (r.stdout + r.stderr).strip()[:200])
@@ -57,10 +66,15 @@ with tempfile.TemporaryDirectory(prefix='rowcommit-test-') as tmp:
     head = git(repo, 'rev-parse', 'HEAD').decode().strip()
     check(git(repo, 'rev-parse', 'HEAD~1').decode().strip() == base, 'exactly one new commit on top of the base')
     files = sorted(git(repo, 'diff', '--name-only', base, head).decode().split())
-    check(files == ['LEDGER.md', 'MINE.md'], 'commit touches only our two paths: ' + str(files))
+    check(files == ['LEDGER.md', 'MINE.md', 'MINE.opaque', 'MINE.wav'], 'commit touches only our owned paths: ' + str(files))
     check(git(repo, 'show', f'{head}:LEDGER.md') == b'# Ledger' + LF + b'| A |' + LF + b'| MY-ROW |' + LF + b'| B |' + LF,
           'committed ledger = base + our row only (no staged or unstaged rows of the other session)')
     check(git(repo, 'show', f'{head}:MINE.md') == b'mine' + LF + b'two' + LF, 'whole file stored with LF line endings')
+    check(git(repo, 'show', f'{head}:MINE.wav') == audio_bytes, 'binary WAV PCM/header bytes survive embedded CRLF exactly')
+    check(git(repo, 'show', ':MINE.wav') == audio_bytes and (repo/'MINE.wav').read_bytes() == audio_bytes,
+          'shared index and working WAV retain the exact committed audio')
+    check(git(repo, 'show', f'{head}:MINE.opaque') == opaque_bytes,
+          'explicit -text attribute preserves opaque CRLF even without a NUL byte')
     check(git(repo, 'show', f'{head}:OTHER.md') == b'x' + LF, "other session's staged OTHER.md was not committed")
     check(git(repo, 'show', ':OTHER.md') == b'y' + LF, "other session's staged OTHER.md is still staged")
     check(git(repo, 'show', ':LEDGER.md') == b'# Ledger' + LF + b'| A |' + LF + b'| MY-ROW |' + LF + b'| B |' + LF + b'| staged-row |' + LF,
@@ -69,6 +83,16 @@ with tempfile.TemporaryDirectory(prefix='rowcommit-test-') as tmp:
           "working-tree ledger keeps the other session's unstaged row and gains ours")
     staged = sorted(git(repo, 'diff', '--cached', '--name-only').decode().split())
     check(staged == ['LEDGER.md', 'OTHER.md'], 'only the other session\'s changes remain staged relative to the new HEAD: ' + str(staged))
+
+    # LF replacement strings must match a CRLF ledger without changing its endings.
+    spec.write_text(json.dumps({'rows': [{'path': 'CRLF.md', 'text': '',
+                                        'replace': [['first\nsecond', 'changed\nsecond']]}]}), encoding='utf-8')
+    r = subprocess.run([sys.executable, str(TOOL), str(repo), str(spec), str(msg)], capture_output=True, text=True)
+    check(r.returncode == 0, 'multiline LF replacement matches a CRLF ledger')
+    if r.returncode == 0:
+        head = git(repo, 'rev-parse', 'HEAD').decode().strip()
+    check(git(repo, 'show', f'{head}:CRLF.md') == b'changed' + CR + LF + b'second' + CR + LF,
+          'multiline replacement preserves ledger CRLF bytes')
 
     # A missing anchor must fail before HEAD moves.
     spec.write_text(json.dumps({'rows': [{'path': 'LEDGER.md', 'after': '| NO-SUCH-ROW |', 'text': '| X |'}]}), encoding='utf-8')
