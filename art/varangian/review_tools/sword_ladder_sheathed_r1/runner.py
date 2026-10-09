@@ -9,6 +9,7 @@ state['runner_pid']=os.getpid();state['started_utc']=datetime.datetime.now(datet
 def save():record('progress.json',state)
 save()
 steps=[('asset_checks','blender'),('checks','blender'),('cloth_checks','blender'),('pin_anchor_checks','blender'),('fit_camera','blender'),('render','blender'),('package','python'),('encode_video','blender'),('check_video','python')]
+if REVISION=='r2':steps=[('fit_camera','blender'),('quickproof','blender')]+[x for x in steps if x[0]!='fit_camera']
 for stage,engine in steps:
     if state['stages'].get(stage,{}).get('status')=='complete':continue
     assert not state['stages'].get(stage,{}).get('status')=='failed','Archive failed stage before resuming'

@@ -1,6 +1,6 @@
 # Varangian sword climb: sheathed sword and four limbs
 
-Author, October 9: “The sword can be in a sheath at his side. Does he not have a sheath? He can use all 4 limbs to climb”. This supersedes the prior held-sword/right-arm carry.
+Author, October 9: “The sword can be in a sheath at his side. Does he not have a sheath? He can use all 4 limbs to climb”. This supersedes the prior held-sword/right-arm carry. R1 is a preserved failed torso fitting; latest candidate is isolated R2 under output `sword_ladder_sheathed_r1/r2`. See FAILURE_REVIEW.md. Set `VARANGIAN_SHEATH_REVISION=r2` for that review worker.
 
 The complete current R3 scene contains no sheath, including hidden objects (inventory.json). This isolated candidate imports the Vanguard R94 belt scabbard and suspension, fitting only these new meshes to the unchanged Varangian sword. The sword blade is wide along its local Y axis, so its mount rotates 90 degrees about the blade axis relative to the scabbard. Both are rigidly attached to the pelvis at the left hip. The sword, original outfit, round shield, skeleton/rest, original 40 finger bases, and non-right-arm motion are protected.
 
