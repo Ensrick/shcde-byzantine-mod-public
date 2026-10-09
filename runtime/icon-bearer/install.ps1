@@ -68,6 +68,11 @@ $monoCheck=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks\run_game_
 [IO.File]::WriteAllText((Join-Path $run 'installed-mono-checks.log'),$monoCheck.Output,$Utf8NoBom)
 if ($monoCheck.ExitCode -ne 0 -or $monoCheck.Output -notmatch 'ALL INSTALLED MONO CHECKS PASSED') {throw $monoCheck.Output}
 Write-Host $monoCheck.Output
+$cutMono=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks/run_game_mono.py'),'--game',$paths.Game,
+ '--assembly',(Join-Path $project 'startup-checks/bin/Release/net481/StartupChecks.exe'),'--atlas',$atlas,'--cut-clock-regression')
+[IO.File]::WriteAllText((Join-Path $run 'cut-clock-mono.log'),$cutMono.Output,$Utf8NoBom)
+if($cutMono.ExitCode -ne 0 -or $cutMono.Output -notmatch 'CUT_CLOCK_PASS'){throw $cutMono.Output}
+Write-Host $cutMono.Output
 $env:ICON_BEARER_TEST_VICTORY_ATLAS=$victoryAtlas
 try {
  $victoryCheck=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks/run_game_mono.py'),'--game',$paths.Game,
@@ -200,7 +205,7 @@ try {
   sourceCommit=$commit;installed=(Get-Date -Format o);target='BepInEx/plugins/ByzantineIconBearerController';
   backup=$backup.Substring($repo.Length+1).Replace('\','/');hadPrevious=$hadPrevious;
   ownerDllSha256=$ownerSha;approvedSceneSha256=$sceneHashes;
-  cut=[ordered]@{sceneSha256=$cutProfile.scene_sha256;rate=0.8;intendedSeconds=1.53125;nativeSeconds=1.525;updates=61;phases=64;facings=8;authorWords=$cutProfile.installation_authorization.author_words;clockRegression='committed0.1.5 Rule RED; candidate real Paint full clock GREEN, controlled Unity/native snapshots';historicalClothDiagnostics='retained; visible rest resolved by author'};
+  cut=[ordered]@{sceneSha256=$cutProfile.scene_sha256;rate=0.8;intendedSeconds=1.53125;nativeSeconds=1.525;updates=61;phases=64;facings=8;authorWords=$cutProfile.installation_authorization.author_words;clockRegression='committed0.1.5 Rule RED; candidate real Paint full clock GREEN in desktop and installed game Mono, controlled Unity/native snapshots';historicalClothDiagnostics='retained; visible rest resolved by author'};
   victory=[ordered]@{sceneSha256=$approval.candidate_sha256;action=$approval.action;authorWords=$approval.author_words;frames=136;facings=8;fps=30;nativeHealingStateWritten=$false;
    regression='0.1.4 real Paint RED; production candidate full loader/paint GREEN in desktop and installed game Mono. Unity hosting/native controller are doubles in managed tests.'};
   dependencyStack=$freshDependencies;
@@ -217,7 +222,7 @@ try {
   presentationRegression='previous 0.1.2 production Paint/full-size sprite and 195/98 attack clocks RED; candidate95% geometry and61/64 active-cycle clocks GREEN (approved R19 cut, original thrust retained)';
   presentation=[ordered]@{worldScale=0.95;cutPlaybackRate=0.8;thrustPlaybackRate=1.35;cutUpdates=61;thrustUpdates=64;cutPlayablePhases=64;thrustPlayablePhases=56;meleeAudio='OPEN I-09; no audio implementation changed'};
   auditChecks='passed; 10 session/file/config regressions; loaded versus activated, walk versus run, overwrite and stale-version evidence';
-  review='runtime/icon-bearer/CHAINING_REVIEW_2026-10-07.md; formal self-audit; prior attack speed accepted, current size/chaining/orders require author review';
+  review='runtime/icon-bearer/CUT_INSTALL_REVIEW_2026-10-08.md; formal self-audit; R19 cut/source timing author approved, new installed action/continuous chaining await author live verdict';
   diagnostics='IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true';
   atlasChecks='1024 frames; all facings, hashes, page bounds, pivots and mask strength verified';
   others=[ordered]@{count=$before.Count;unchanged=$true};liveAcceptance='pending'}
@@ -231,6 +236,12 @@ try {
  if ($hadPrevious) { Move-Item -LiteralPath (Join-Path $backup 'previous') -Destination $paths.Target }
  if (Test-Path -LiteralPath (Join-Path $backup 'installed.json')) {Copy-Item -LiteralPath (Join-Path $backup 'installed.json') -Destination $RecordPath -Force}
  elseif (Test-Path -LiteralPath $RecordPath) {Move-Item -LiteralPath $RecordPath -Destination (Join-Path $backup 'failed-receipt.json')}
+ & (Join-Path $project 'checks/check_installed_abi.ps1') -GamePath $paths.Game -RepoPath $repo -OutputPath (Join-Path $run 'abi-after-rollback.json')
+ $rolled=Get-Content -LiteralPath (Join-Path $run 'abi-after-rollback.json') -Raw | ConvertFrom-Json
+ $rollbackJournal=Invoke-Native py @('-3.13','-B',$lockTool,'record','--game',$paths.Game,'--session','Sol Icon Bearer installer',
+ '--summary','Failed0.1.6 transaction restored prior companion; ABI checked after rollback.','--receipt','runtime/icon-bearer/installed.json',
+ '--abicheck',('PASS: '+$rolled.Summary.Targets+' assemblies; '+$rolled.Summary.Warnings+' warnings.'))
+ if($rollbackJournal.ExitCode -ne 0){Write-Warning $rollbackJournal.Output}
  throw
 }
 } finally {

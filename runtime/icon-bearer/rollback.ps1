@@ -13,6 +13,12 @@ $backup=[IO.Path]::GetFullPath((Join-Path $repo $record.backup))
 $allowed=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'backups')).TrimEnd('\')+'\'
 if (-not $backup.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)) {throw 'Rollback backup escapes this add-on.'}
 Assert-GameClosed
+$lockTool=Join-Path $repo 'tools/game_install/install_lock.py'
+$locked=Invoke-Native py @('-3.13','-B',$lockTool,'acquire','--game',$paths.Game,'--session','Sol Icon Bearer rollback','--purpose','Restore exact previous companion with whole-install ABI')
+if($locked.ExitCode -ne 0){throw $locked.Output};$token=$locked.Output.Trim()
+try {
+Assert-GameClosed
+& (Join-Path $PSScriptRoot 'checks/check_installed_abi.ps1') -GamePath $paths.Game -RepoPath $repo -OutputPath (Join-Path $backup 'abi-before-rollback.json')
 $before=Get-OthersFingerprint $paths
 if ($record.hadPrevious -and -not (Test-Path -LiteralPath (Join-Path $backup 'previous'))) {throw 'Previous version is missing; do not move the live folder.'}
 foreach ($file in $record.files) {
@@ -30,3 +36,14 @@ if (Test-Path -LiteralPath (Join-Path $backup 'installed.json')) {
  $record.state='ROLLED_BACK';Write-Json $recordFile $record
 }
 Write-Host 'Icon Bearer controller rolled back. No other plugin or game asset was changed.'
+
+& (Join-Path $PSScriptRoot 'checks/check_installed_abi.ps1') -GamePath $paths.Game -RepoPath $repo -OutputPath (Join-Path $backup 'abi-after-rollback.json')
+$abi=Get-Content -LiteralPath (Join-Path $backup 'abi-after-rollback.json') -Raw | ConvertFrom-Json
+$journal=Invoke-Native py @('-3.13','-B',$lockTool,'record','--game',$paths.Game,'--session','Sol Icon Bearer rollback',
+ '--summary','Restored exact previous companion; protected files unchanged and whole-install ABI passes.','--receipt','runtime/icon-bearer/installed.json',
+ '--abicheck',('PASS: '+$abi.Summary.Targets+' assemblies; '+$abi.Summary.Warnings+' warnings.'))
+if($journal.ExitCode -ne 0){throw $journal.Output}
+} finally {
+ $released=Invoke-Native py @('-3.13','-B',$lockTool,'release','--game',$paths.Game,'--token',$token)
+ if($released.ExitCode -ne 0){Write-Warning $released.Output}
+}

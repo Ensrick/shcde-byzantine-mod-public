@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--assembly", required=True, type=Path)
     parser.add_argument("--atlas", required=True, type=Path)
     parser.add_argument("--victory-regression", action="store_true")
+    parser.add_argument("--cut-clock-regression", action="store_true")
     args = parser.parse_args()
     game, assembly, atlas = args.game.resolve(), args.assembly.resolve(), args.atlas.resolve()
     runtime = game / "MonoBleedingEdge/EmbedRuntime"
@@ -44,6 +45,10 @@ def main():
     arguments = [str(assembly).encode(), str(atlas).encode()]
     if args.victory_regression:
         arguments.append(b"--victory-regression")
+    if args.cut_clock_regression:
+        if args.victory_regression:
+            raise ValueError("Use one regression mode per isolated process")
+        arguments.append(b"--cut-clock-regression")
     argv = (ctypes.c_char_p * len(arguments))(*arguments)
     result = mono.mono_jit_exec(domain, image, len(arguments), argv)
     if result == 0:
