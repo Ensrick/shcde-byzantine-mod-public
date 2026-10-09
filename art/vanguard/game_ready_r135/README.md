@@ -24,3 +24,10 @@ source inputs, retains current exact baseline hashes, and installs under the
 shared lock with process guards, fresh dependency currency, before/after ABI
 checks, protected-file hashes, receipt/journal and rollback. The author launches
 the game; installation never establishes live acceptance.
+
+The first two walking jobs use the original full-geometry exporter. Later jobs
+reuse a shadow calculation only within the same action, source pose, facing and
+boss state. Every later pattern independently recomputes all eight facings at
+the first, middle and last source sample and compares projected points,
+triangles and bounds exactly. Beauty and 3D-mask pixels are always rendered
+separately for every pattern. A discrepancy aborts the export.

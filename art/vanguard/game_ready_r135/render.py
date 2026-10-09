@@ -1,5 +1,5 @@
 """Current production geometry/shadow path, safe mask slots, approved appearance."""
-import argparse,ast,hashlib,json,math,sys,importlib.util
+import argparse,ast,hashlib,json,math,sys,importlib.util,shutil
 from pathlib import Path
 import bpy,numpy as np
 H=Path(__file__).resolve().parent;R=H.parents[2]
@@ -34,7 +34,7 @@ class ActiveGeometry(Geometry):
  def meshes(self):
   obs=[o for o in scene.objects if o.type=='MESH' and not o.hide_render and (any(c in self.collections for c in o.users_collection) or any(c.name.startswith('Vanguard_R129_Spathion') for c in o.users_collection))]
   return obs,[o for o in obs if not o.name.startswith(('Vanguard_Javelin','Vanguard_Death_Javelin','Vanguard_Death_Spare','Vanguard_Death_Blood'))]
-samples=g['samples'][:1] if a.smoke else g['samples'];receipts=[]
+samples=g['samples'][:1] if a.smoke else g['samples'];receipts=[];geometry_cache={};cache_checks=[]
 for pattern in patterns:
  paint.set_pattern(pattern);paint.set_team(None)
  geo=ActiveGeometry(cfg,cam,());visible,_=geo.meshes();out=O/'raw'/pattern['key']/g['name'];out.mkdir(parents=True,exist_ok=True)
@@ -43,7 +43,29 @@ for pattern in patterns:
   scene.frame_set(math.floor(frame),subframe=frame%1)
   for facing in range(8):
    table.rotation_euler.z=math.radians((3-facing)*45);bpy.context.view_layer.update();key=f'p{phase:03d}_d{facing}'
-   rec=geo.frame(key,out);assert rec['rendered_objects']>10 and rec['shadow_triangles']>0
+   # Pattern shaders change paint only. The sole geometric switch is the boss
+   # modifier. Reuse identical posed shadow data across that same switch state;
+   # independently recompute all facings at start/middle/end for each pattern.
+   # Never cache images, masks, poses or a different action/source scene.
+   token=(bool(pattern['keep_boss']),phase,facing,tuple(o.name for o in visible))
+   prior=geometry_cache.get(token)
+   if prior is None or phase in {0,len(samples)//2,len(samples)-1}:
+    rec=geo.frame(key,out)
+    if prior is not None:
+     assert rec==prior[0],('geometry cache bounds differ',pattern['key'],key)
+     with np.load(out/(key+'.shadow.npz')) as fresh,np.load(prior[1]) as old:
+      assert np.array_equal(fresh['pts32'],old['pts32']),('geometry cache points differ',key)
+      ft=out/str(fresh['topology']);ot=prior[1].parent/str(old['topology'])
+      assert np.array_equal(np.load(ft),np.load(ot)),('geometry cache triangles differ',key)
+     cache_checks.append((pattern['key'],phase,facing))
+    else:geometry_cache[token]=(dict(rec),out/(key+'.shadow.npz'))
+   else:
+    rec=dict(prior[0]);src=prior[1]
+    with np.load(src) as data:topology=str(data['topology'])
+    dest=out/topology
+    if not dest.exists():shutil.copy2(src.parent/topology,dest)
+    shutil.copy2(src,out/(key+'.shadow.npz'))
+   assert rec['rendered_objects']>10 and rec['shadow_triangles']>0
    lo,bo,hi,to=rec['bounds_px'];assert min(lo,bo)>2 and max(hi,to)<382,(key,rec)
    image=out/(key+'.png')
    if not image.exists():scene.render.filepath=str(image);bpy.ops.render.render(write_still=True)
@@ -54,6 +76,6 @@ for pattern in patterns:
   scene.frame_set(math.floor(rec['source_frame']),subframe=rec['source_frame']%1);table.rotation_euler.z=math.radians((3-rec['facing'])*45);bpy.context.view_layer.update();dest=out/rec['raw_mask']
   if not dest.exists():scene.render.filepath=str(dest);bpy.ops.render.render(write_still=True)
  paint.restore_mask(saved);rs.set_view(scene,'Standard','None');assert all(tuple(f.material_index for f in d.polygons)==v for d,v in indices.items())
- record={'schema':'preview_unit_raw/1','unit':'Vanguard','file':'body_skirmisher','block':g['name'],'camera':cam.info(),'lighting':lighting,'shadow':cfg['shadow'],'mask':cfg['mask'],'atlas_pixels_per_unit':64,'frames':rows,'source':g,'config_sha256':sha(R/'art/hoplite/sprites/sprite_config.json'),'samples':16,'device':'CUDA','limits':'Approved current motion retained; no retarget or scene writes. Material/equipment appearance export.'}
+ record={'schema':'preview_unit_raw/1','unit':'Vanguard','file':'body_skirmisher','block':g['name'],'camera':cam.info(),'lighting':lighting,'shadow':cfg['shadow'],'mask':cfg['mask'],'atlas_pixels_per_unit':64,'frames':rows,'source':g,'config_sha256':sha(R/'art/hoplite/sprites/sprite_config.json'),'samples':16,'device':'CUDA','geometry_cache_checks':[x for x in cache_checks if x[0]==pattern['key']],'limits':'Approved current motion retained; no retarget or scene writes. Material/equipment appearance export. Same-boss shadow cache checked independently on every facing at start/middle/end.'}
  (out/'frames.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8');receipts.append({'pattern':pattern['key'],'frames':len(rows)})
 assert sha(g['scene'])==g['sha256'].lower();print('R135 GROUP COMPLETE',g['name'],receipts,flush=True)
