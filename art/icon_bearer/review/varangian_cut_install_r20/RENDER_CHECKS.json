@@ -1,0 +1,28 @@
+{
+  "state": "PASS_RENDER_AND_THRUST_PRESERVATION",
+  "final_commit": "1cb4229fbd743903876fe23f42886b49afa9831d",
+  "frozen_inputs_unchanged": true,
+  "rendered_blocks": {
+    "cut": 512,
+    "thrust": 512
+  },
+  "cut_source_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+  "thrust_decoded_raw_pngs_checked": 1024,
+  "fresh_thrust_rounding_differences": {
+    "pngs": 9,
+    "pixels": 9,
+    "max_channel_difference": 1
+  },
+  "previous_atlas_manifest_sha256": "ecf5c5067068459a1f6a808ffb2b022ae6c1df757b179d84efbec4012fb83447",
+  "thrust_installed_atlas_crops_and_masks_identical": 512,
+  "thrust_pivots_dimensions_ppu_identical": true,
+  "atlas_manifest_sha256": "df787d1206124083e988f8dbd622e39c3e312cc5578405e645a12abb1b2ae668",
+  "raw_manifests_sha256": {
+    "thrust": "9d6593a548d3935b51d40e9f042c0ab755c166ecdc88b283099df9077eac5f08",
+    "cut": "054962879779b7b71c13d5ed5636fba5116eb5bc5a00fb0a977c8662f79253f2"
+  },
+  "source_scene_modified": false,
+  "physics_rebaked": false,
+  "installed": false,
+  "live_acceptance": "pending"
+}

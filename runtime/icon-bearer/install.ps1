@@ -15,7 +15,7 @@ if (-not $DryRun) { Assert-GameClosed }
 $owned=@('runtime/icon-bearer/src','runtime/icon-bearer/checks','runtime/icon-bearer/startup-checks','runtime/icon-bearer/IconBearerController.csproj',
  'runtime/icon-bearer/info.json','runtime/icon-bearer/install.ps1','runtime/icon-bearer/rollback.ps1',
  'runtime/preview/tools/unit_icon_bearer_attacks.py','runtime/preview/tools/unit_icon_bearer_final.py','runtime/preview/tools/unit_icon_bearer_victory.py',
- 'runtime/preview/tools/icon_bearer_cut_timing.py','art/icon_bearer/cut_playback.json','art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json','art/icon_bearer/review/varangian_cut_install_r20/FINAL.json',
+ 'runtime/preview/tools/icon_bearer_cut_timing.py','art/icon_bearer/cut_playback.json','art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json','art/icon_bearer/review/varangian_cut_install_r20/FINAL.json','art/icon_bearer/review/varangian_cut_install_r20/RENDER_CHECKS.json','art/icon_bearer/review/varangian_cut_install_r20/PROTECTED_THRUST.json',
  'art/icon_bearer/review/victory_r8/CURRENT.json','tools/dependencies/check_script_extender.ps1','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1')
 $dirty=Invoke-Native git (@('-C',$repo,'status','--porcelain','--')+$owned)
 if ($dirty.ExitCode -ne 0 -or $dirty.Output.Trim()) { throw "Commit install inputs first: $($dirty.Output)" }
@@ -26,7 +26,7 @@ $source=Join-Path $run 'src';New-Item -ItemType Directory -Path $source | Out-Nu
 $export=Invoke-Native git @('-C',$repo,'archive','--format=tar','-o',(Join-Path $run 'source.tar'),$commit,'--',
  'runtime/icon-bearer','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1','runtime/preview/tools/unit_icon_bearer_attacks.py',
  'runtime/preview/tools/unit_icon_bearer_final.py','runtime/preview/tools/unit_icon_bearer_victory.py',
- 'runtime/preview/tools/icon_bearer_cut_timing.py','art/icon_bearer/cut_playback.json','art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json','art/icon_bearer/review/varangian_cut_install_r20/FINAL.json',
+ 'runtime/preview/tools/icon_bearer_cut_timing.py','art/icon_bearer/cut_playback.json','art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json','art/icon_bearer/review/varangian_cut_install_r20/FINAL.json','art/icon_bearer/review/varangian_cut_install_r20/RENDER_CHECKS.json','art/icon_bearer/review/varangian_cut_install_r20/PROTECTED_THRUST.json',
  'art/icon_bearer/review/victory_r8/CURRENT.json','tools/dependencies/check_script_extender.ps1')
 if ($export.ExitCode -ne 0) { throw $export.Output }
 $unpack=Invoke-Native tar.exe @('-xf',(Join-Path $run 'source.tar'),'-C',$source)
@@ -139,6 +139,16 @@ foreach ($block in @('thrust','cut')) {
  }
  if($block -eq 'cut' -and $first.sha256 -ine $cutProfile.scene_sha256){throw 'Cut raw bank does not use the selected R17 source.'}
  $sceneHashes[$block]=$raw.frames[0].source.sha256
+}
+$renderReport=Get-Content -LiteralPath (Join-Path $source 'art/icon_bearer/review/varangian_cut_install_r20/RENDER_CHECKS.json') -Raw | ConvertFrom-Json
+$protectedThrust=Get-Content -LiteralPath (Join-Path $source 'art/icon_bearer/review/varangian_cut_install_r20/PROTECTED_THRUST.json') -Raw | ConvertFrom-Json
+if($renderReport.state -cne 'PASS_RENDER_AND_THRUST_PRESERVATION' -or
+ (Get-Sha (Join-Path $atlas 'manifest.json')) -ine $renderReport.atlas_manifest_sha256 -or
+ (Get-Sha (Join-Path $paths.Target 'attacks/manifest.json')) -ine $renderReport.previous_atlas_manifest_sha256 -or
+ $renderReport.thrust_installed_atlas_crops_and_masks_identical -ne 512 -or
+ $protectedThrust.state -cne 'PRESERVED_ORIGINAL_FINISHED_THRUST'){throw 'Exact prior thrust preservation/new cut atlas evidence changed.'}
+foreach($block in @('thrust','cut')){
+ if((Get-Sha (Join-Path $repo ("runtime/preview/out/icon_bearer_attacks/raw/"+$block+"/frames.json"))) -ine $renderReport.raw_manifests_sha256.$block){throw 'Verified raw manifest changed after rendering.'}
 }
 $provenance=Join-Path (Split-Path $atlas -Parent) 'sources.json'
 if (-not (Test-Path -LiteralPath $provenance)) { throw 'Private attack provenance sources.json is missing.' }

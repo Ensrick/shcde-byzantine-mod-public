@@ -26,3 +26,7 @@ The initial headless wrapper command was rejected by PowerShell argument parsing
 The global personal-path checker reports15979 pre-existing lines; owned additions contain no personal paths. The global delivery mirror currently has an unrelated Hoplite-owned mismatch; our U-ICO-04 row is identical to the canonical rendering and dependency/status validation passes. Do not regenerate shared ledgers or alter other owners' rows.
 
 RENDERED and INSTALLED receipts remain separate from ACCEPTED. Inspect the new sword swing, recovery/continuous chaining and retained thrust/Cheer in-game after installation.
+
+## Exact thrust preservation
+
+Fresh current-module rendering produced nine one-level beauty-pixel differences across1024 decoded beauty/mask PNGs; all512 projected shadow arrays are exact. This is an observed rounding difference, not a claimed scene change. Preserve the previous finished thrust including its genuine b18cb0bc source metadata; repack it with the new cut. R20 PROTECTED_THRUST.json pins the original finished inputs, while RENDER_CHECKS.json requires exact512 installed thrust crops/masks/pivots and the new cut manifest. Fresh raw provenance remains genuine; never relabel the old module hash. New cut/source/runtime timing is unaffected.

@@ -12,7 +12,7 @@ team sleeves, the R85W cape and the R84D banners. [Machine-readable](ANIMATION_C
 | Walk: raised standard, drawn sword | 0-127 + x | Author-approved in 3D | R86 [walk_r86](review/walk_r86/README.md) | "Excellent, next!" |
 | Run: sprint, forward lean, standard tipped forward | 1472-1599 + x | Author-approved in 3D | R88 [run_r87](review/run_r87/README.md) | "Excellent! Next?" |
 | Attack 1: stepping thrust | none on the healer (runtime route) | Author-approved in 3D | R94 [thrust_r92](review/thrust_r92/README.md) (R61 motion, R61 grip, wrist tilted so the blade lines up with the arm) | R61: "That's good, now a horizontal swing."; R94: "Excellent! Much better." |
-| Attack 2: horizontal cut | private cut512-1023 | Author-approved R19 timing; cloth-return gate open | R17 source / R19 at80%; [selected clock](cut_playback.json), [verdict](review/varangian_cut_timing_r19/CURRENT.json) | "Good, that's good! Use that"; next export/native cadence/install pending |
+| Attack 2: horizontal cut | private cut512-1023 | RENDERED; author confirms cloak rest fixed | R17/R19 at80%,64 phases/eightfacings; [delivery](review/varangian_cut_install_r20/INSTALL_CURRENT.json) | Exact previous thrust preserved; native clock/install pending |
 | Arrow death | 896-1087 (111) | Author-approved in 3D | R90 [deaths_r90](review/deaths_r90/README.md) | "The ranged death is fine" |
 | Melee death | 1088-1279 (114-116) | Author-approved in 3D | R91 [deaths_r90](review/deaths_r90/README.md) | "Excellent!" |
 | Disease death (doubled-over slot 113) | 1280-1471 (113) | Same approved R91 motion, rendered without the blood (DESIGN.md "Death and ladder requirements") | R91 | rule: "exact same animation as melee death but without the blood splatter" |

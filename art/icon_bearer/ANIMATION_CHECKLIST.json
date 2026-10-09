@@ -57,7 +57,7 @@
   {
    "id": "attack_cut",
    "label": "Attack 2: horizontal cut",
-   "slots": "none on the healer carrier (runtime route needed)",
+   "slots": "private cut512-1023; exact Icon Bearer combat states106/107",
    "status": "author_approved_3d",
    "action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
    "candidate_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
@@ -65,15 +65,16 @@
    "review": "review/varangian_cut_timing_r19",
    "author_words": "Good, that's good! Use that",
    "pending_revision": {
-    "state": "pending_export_and_native_integration",
+    "state": "rendered_pending_native_install",
     "timing_approved": true,
     "case": "art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json",
     "rate": 0.8,
-    "cloth_return": "RED/open; no waiver inferred",
-    "exported": false,
-    "installed": false
+    "cloth_return": "AUTHOR_RESOLVED: Install, the the cloak rest issue is fixed",
+    "exported": true,
+    "installed": false,
+    "delivery_record": "art/icon_bearer/review/varangian_cut_install_r20/INSTALL_CURRENT.json"
    },
-   "approval_scope": "Displayed R19 cut motion/timing selected at80%; native cloak-return guard remains RED/open",
+   "approval_scope": "Author-approved R17/R19 at80%; author confirms visible cloak rest fixed. Historical measured diagnostics retained.",
    "playback_profile": "art/icon_bearer/cut_playback.json",
    "historical_approval": {
     "status": "author_approved_3d",
@@ -82,7 +83,8 @@
     "scene": "D:/CodexArtReviews/icon_bearer_cape_r85w/icon_bearer_cape_r85w_LOCAL.blend",
     "review": "review/free_cape_r85",
     "author_words": "That'll do (R82); Excellent! Next (R84D); this actually looks good. Some clipping is unavoidable. (R85W)"
-   }
+   },
+   "delivery_state": "RENDERED"
   },
   {
    "id": "death_arrow",
