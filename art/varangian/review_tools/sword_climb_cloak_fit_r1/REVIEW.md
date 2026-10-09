@@ -49,3 +49,34 @@ independent realism reference. The guard is an immutable appearance checkpoint,
 not evidence that previous AI cloth work succeeded. No independent review or
 author approval is inferred. Final actual coverage belongs in the batch's
 `visual_review.json` and final-result paragraph here.
+
+## Selected fitting candidate, full review in progress
+
+R25: `review/sword_climb_cloak_fit_r1/r25/Varangian_Sword_Climb_Fitted_Cloak_R25.blend`,
+SHA256 `8052b68d13b91d7fc0a7ea13d27dfcc733c557531d4cbf01d036d8f6681ca8a8`.
+The garment uses resting guard frame0 rather than the crumpled swing seed.
+A connected side-hem opening removes29 of720 back-panel quads around the
+sheath, preserving the neckline, UVs and original point order. Local fitting
+uses actual rendered mail/armor/shield triangles, avoiding convex empty-space
+filling. This remains **fitted display deformation**, not untouched cloth physics.
+
+R21's full-action regression found18 intersections reintroduced by post-fit loop
+smoothing: mail/wrap and torso/mantle contacts at frames1..5 and139..143. Its
+native scene, logs, contact reports and helper snapshots are preserved. R22's
+fixed endpoint pose exceeded8.9cm and was stopped; R23 joint displacement crossed
+the3cm trial bound; R24's smoothed neighbor required4.94cm and was stopped.
+R25 restores pre-blend neighbor samples from R17 and fits them individually.
+The four endpoint samples retain relative motion and share only correction
+displacement, preserving closure algebraically. No smoothing follows fitting.
+The4cm seam trial bound does not relax actual-contact or2mm loop acceptance.
+
+Reopened targeted R25 regression covers all14 changed seam samples with the
+same actual rendered-thickness/body/layer/floor checks: zero intersections.
+Base-point loop position and velocity residuals are under0.25micrometre.
+All20 native outfit/hilt stills inspected at0/72: hilt and guard exposed above
+full leather sheath, left-hip suspension preserved, collar/clasp seated, shield
+present except labeled rear-cloak diagnostic. Angular shoulder folds and the
+irregular hem remain visible for author appearance judgment. Original asset
+and complete native motion preservation gates pass. Full-action contact checks,
+complete moving banks and their visual inspection remain required; targeted
+regression is not a replacement. Author review remains pending.

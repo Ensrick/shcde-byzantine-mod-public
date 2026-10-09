@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[4]
 H=Path(__file__).resolve().parent
 OUT=ROOT/'art/varangian/review/sword_climb_cloak_fit_r1'
 REVISION=os.environ.get('VARANGIAN_CLOAK_REVISION','r10')
-assert REVISION in tuple(f'r{i}' for i in range(1,21))
+assert REVISION in tuple(f'r{i}' for i in range(1,31))
 if REVISION!='r1':OUT=OUT/REVISION
 OUT.mkdir(parents=True,exist_ok=True)
 SOURCE=ROOT/'art/varangian/review/sword_ladder_sheathed_r1/r2/Varangian_Sword_Four_Limb_Climb_R2.blend'
