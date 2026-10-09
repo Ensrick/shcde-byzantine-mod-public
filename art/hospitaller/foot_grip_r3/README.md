@@ -62,3 +62,8 @@ than assuming a late sys.path change replaces an already imported module.
 
 Self-review only. Author acceptance of this equipment and full one-handed action
 coverage remain pending. Mounted approvals and installed assets are untouched.
+
+Post-commit ledger check: structured work-item validation passes and this owned
+X-ORDERS-03 evidence matches ISSUES exactly. The full generated-section check
+fails on a concurrent U-HOP-02 projection difference, not this row; that other
+owner's JSON/ledger text was left untouched. No whole-board PASS is claimed.
