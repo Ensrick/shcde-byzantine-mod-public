@@ -1,0 +1,101 @@
+{
+  "native_cache_sha256": "9240d4441c60efe82eda41ceaf9cf0aac0df0f36278c3be51b90199cf8169bbd",
+  "fitted_cache_sha256": "b51086f01905b18d07135c1f2396bc0944a8344bc4db1b7610411e2d16d03026",
+  "correction": "Explicit collision-fit display translation on raw native dynamics. No rotation/scale edits, original track exact outside support; no body or mesh edits. Not raw Bullet-only motion.",
+  "support_frames": [
+    36.25,
+    48.25
+  ],
+  "peak_frame": 42.25,
+  "peak_offset_m": [
+    0.004635830968884407,
+    -0.0011349487685585102,
+    0.008787545875879101
+  ],
+  "peak_offset_length_m": 0.01,
+  "bound_m": 0.08,
+  "shape": "Cosine-squared, zero value and slope at both support endpoints.",
+  "actual_quarter_phase_samples": 49,
+  "raw_contact_failures": [
+    {
+      "frame": 40.75,
+      "crossings": 46
+    },
+    {
+      "frame": 41.0,
+      "crossings": 80
+    },
+    {
+      "frame": 41.25,
+      "crossings": 82
+    },
+    {
+      "frame": 41.5,
+      "crossings": 80
+    },
+    {
+      "frame": 41.75,
+      "crossings": 68
+    },
+    {
+      "frame": 42.0,
+      "crossings": 63
+    },
+    {
+      "frame": 42.25,
+      "crossings": 55
+    },
+    {
+      "frame": 42.5,
+      "crossings": 49
+    },
+    {
+      "frame": 42.75,
+      "crossings": 39
+    },
+    {
+      "frame": 43.0,
+      "crossings": 31
+    },
+    {
+      "frame": 43.25,
+      "crossings": 27
+    },
+    {
+      "frame": 43.5,
+      "crossings": 26
+    },
+    {
+      "frame": 43.75,
+      "crossings": 24
+    }
+  ],
+  "fitted_contact_failures": [],
+  "trials": [
+    {
+      "offset_m": [
+        0.0023179154844422036,
+        -0.0005674743842792551,
+        0.0043937729379395505
+      ],
+      "first_failed_phase": 41.0
+    },
+    {
+      "offset_m": [
+        0.005,
+        0.0,
+        0.0
+      ],
+      "first_failed_phase": 40.75
+    },
+    {
+      "offset_m": [
+        0.004635830968884407,
+        -0.0011349487685585102,
+        0.008787545875879101
+      ],
+      "first_failed_phase": null
+    }
+  ],
+  "status": "Rear-armor fitting check only; all body/shields/saved action and visual review pending."
+}

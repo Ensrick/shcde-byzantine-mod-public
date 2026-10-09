@@ -28,3 +28,7 @@ Finite surface-crossing checks do not certify containment, continuous collision,
 - `raised_shields.jpg`: sixteen retained appearances, intentionally cropped to show shield fit.
 
 **PROPOSED, author verdict pending.** Original frozen sources unchanged. Next: mace death/drop on the approved shared fall. No sprites or game installation performed.
+
+## Author verdict
+
+Shown complete kite cheers approved2026-10-09: "Excellent, next?" Exact candidate eb0e1a15; see `author_approval.json`. Earlier proposed/check receipts are retained. Remaining action/loadout and export/game work remains open.

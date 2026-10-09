@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-09",
+  "status": "PROPOSED: native complete-action self-review finished; author verdict pending",
+  "scene_sha256": "c85d586d7dd7e5f82bd241b82768fe7c5622aac43bccd90f9fec8c166177437a",
+  "source": "Exact approved R72 shared fall; no original body/horse/cloth/shield/blood/arrow changes",
+  "visual_coverage": {
+    "native_complete_frames": 291,
+    "additional_opposite_contact_frames": 14,
+    "decoded_complete_movies": 3,
+    "decoded_frames_inspected": 291,
+    "decoded_sheets_inspected": 12,
+    "landing_close_views_inspected": 3,
+    "contact_gallery_inspected": true
+  },
+  "observations": [
+    "Original full fall and shield flight/landing preserved in round ordinary, kite arrow and side complete clips.",
+    "Brief original shaft exit from original closed fist; hand/finger shape unchanged.",
+    "Mace is dark and partly occluded at whole-action scale. Three unchanged-scene close cameras confirm rendered mace lying on ground beside rider, without a butt-axis pivot or ongoing final rotation.",
+    "Arrow visible in horse flank in arrow views; existing late rider blood preserved.",
+    "No obvious new body/shield penetration seen in inspected native/movie frames."
+  ],
+  "numerical_coverage": "385 integer/half source/candidate phases; all16 actual shield surfaces; native controls/base geometry/materials retained; no forbidden sampled crossings. Intentional shaft exit14.5..16.5 bounded separately. Floor minimum1.845mm. Real settled raw native hold from153 plus80 further frames.",
+  "fitting": "Selected initial native DEFORM-stage cache plus explicit10mm peak smooth rear-armor translation36.25..48.25; rotation/scale/settled track unchanged. Not raw Bullet-only clearance.",
+  "limits": [
+    "Finite surface-crossing checks do not establish continuous clearance or containment.",
+    "Diagnostic close cameras are review evidence, not production sprite views.",
+    "Other coats/gold/action/loadout compatibility, directional sprite export, installation and game acceptance remain open."
+  ],
+  "media": {
+    "mace_deaths.gif": "21647109c63288bffc8270f236a969539a191ec20e47fbb84bc1001fd48d9715",
+    "round_ordinary_game.mp4": "8be0fb49e8ad15d504c05425e310d965ca408ddc9fb8f7f712d8d0c618b9f8b2",
+    "kite_arrow_game.mp4": "d615f4dd3879c19819d46697748ba6254b65bf010e74a70d958021537b1db7fd",
+    "kite_arrow_right.mp4": "87609900beb5f552a9b542e593e10b895eec7b0dfa86e6811414c9c446da082b",
+    "contact_angles.jpg": "d0f12e5c7192e2f43a302c726608e5a76ff779f581ec9b343311814568427ed8",
+    "top_landing_diagnostic.png": "d46093f778b77d3c040d83d8dfc8fb439e2d8b030fce1fd8d046a461796aec0b",
+    "opposite_landing_diagnostic.png": "aa12ed1077536c835031837757f721dd78e283a22cd06c104ae310e18c986fad",
+    "side_landing_diagnostic.png": "0c2eaa1ab7282b5dff19175d53d604fd7764b81f43ec25112fd7fb23dfdbc479"
+  }
+}

@@ -1,0 +1,742 @@
+{
+  "scene": "art/cataphract/review/mace_drop_r76/_work/Cataphract_Mace_Death_R76_Review.blend",
+  "scene_sha256": "c85d586d7dd7e5f82bd241b82768fe7c5622aac43bccd90f9fec8c166177437a",
+  "source_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "original_meshes": {
+    "Male_Peasant_Arms": "c5fb80e033989fbb8e15e4aa9ce637d65c506f6420fac1baccc891a117973022",
+    "Male_Peasant_Body": "132830abcb7243372ea7d44dbfb3c0108ca73cd74e926f2a63bdfbc9e4ec11bd",
+    "Male_Peasant_Feet": "a593265232f2d52c11b24ff9973517b042705a35e2a5e67ea3ad7a48e06028ea",
+    "Male_Peasant_Legs": "6aa28ea9392bad46322644194467f5a57d1d397bc354e5154615bcd1dc89197c",
+    "Shared_Humanoid_Rectangular_Buckle": "d06ec267a6afffbaaedc0224c7668c27b1ecf8280607c69b048ab5d9ec324513",
+    "CC0_Eyebrows": "df62eaa94ac0d1f0a1bf17c95262229e30896d894c9c122971504871569685a3",
+    "CC0_Eyes": "4cf67fb0841d61a531e7f3b6e12334c639ba7487d49f56646dfd45f8b5bbe6c8",
+    "CC0_Head_Only": "37ebfb748cb32912451c89949e3600f3670c86b403a4db6ac957118af612c20c",
+    "Ground": "b013b981e135c5152db9428c3ed1801ce0811454b06e99174075689d812fefb6",
+    "Byzantine_Padded_Sleeve_L": "6dc559d09213a93d045fb027c162be587147f7ef83c3f858a3b8466540b0b13d",
+    "Byzantine_Padded_Sleeve_R": "65cd66563c776aeadbd712d453b48f355b0400f4080685df2a3f3bac8f1a454d",
+    "Byzantine_Quilted_Cuirass": "d49f9878c3ed742e72c241e270c450054cd75e59677c8633f95c4dd45b6ec0d5",
+    "Byzantine_Mail_Gorget": "702bfbab4d1896bfbe304fc5522604c671c05815fee745aeb6c1c0eaa5a28f06",
+    "Byzantine_Mail_Front_Slit_Liner": "00b8008c8da206bae8801426224b45d79e0f992f438ea6097d1d8142ecac9404",
+    "Byzantine_Right_Hand_Spear": "36f0325f15c4a7f1000a31aab620e7207524a1e5825af14137130bfe4f0718a7",
+    "Byzantine_Left_Forearm_Shield": "a465cedefd37afb2c9a2388e121d8a3942ac4d3516f316da82ff42b47d8fc21b",
+    "Byzantine_Fitted_Helmet": "4b2280845100351ffee2e8f4dbf336c1015208e7e0443f00ede2539a89d5f7e5",
+    "Shield_Leather_Forearm_Band": "bf75c3c1a9913f21b6765717f94cd6cf2b70da37d4f22a304b1a33e8dfb7e5f8",
+    "Shield_Band_lower_Rivet": "9f2c9ba3bafceed9607a44790a7931b3d251796e8df61d14a2f3c9bb92de6173",
+    "Shield_Band_upper_Rivet": "f9b3514eb8dbbada25b8b222fe7c57716f9c6f15d5215fab1538e554625f1a07",
+    "Sol_Lamellar_Coat": "a0074242ebc053b25715abdad1acbba5c5895d73198da3c0b586c9afd554e293",
+    "Sol_Lamellar_Plates": "a09fac68f4767844b030ff30bd08c6aadbd15b123954ec3219c03d3567283f91",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "303157c20cf34ebca436704c939566efbab0b7d7709f2a71c938cddbd65d311f",
+    "Kenchoo_Sphere": "a0016c3c222fb93c18f7a4b72ba9f5ba3853ded2038d8bc74f398484f7dbc86d",
+    "Kenchoo_Sphere.001": "7d94a157a5fa840892d0e1386c9f1a1b3d4c066f013d29cd2643b6a0f5a53886",
+    "BR_Tack": "62933b6189cf2cca590f46c70391b54fb0aa5ad03d46e68b81be7048a5fb21ac",
+    "Cataphract_Barding": "e23998ba44059705405de2c6ca0f4897215431aad049cf2490ea0eb94b90669d",
+    "Kenchoo_Barding_Collider": "135d203324d93267c2a53f82763def00a3f2dacc1fa3e40d1281057644a279cb",
+    "Cataphract_Skirt": "0a2e4938ca244a5a16c618ef2de6a65964f74d0c52a3e7b22751cb6dde2862bd",
+    "Cataphract_Mace": "19b95541258c49ea162027f770c9e5d000afc77c842d2b2e078b5053607302d0",
+    "Cataphract_Lance": "04a3c08551b23a19da890cdcb3379282c167392354513133f63ce7a7df105596",
+    "Cataphract_Pennant": "9590b8fe4e17df16ece31742a8cfa5384bfb1b4a603e86a82287b0d9da69b396",
+    "Cataphract_Reins": "630f3ac26ae0da51a5445f851d7b61dcba1e6de499a0db813110a332af2d32a6",
+    "Cataphract_Helmet": "2d7836faaf27b1464a180fb9f4a0c743fd6dc39eddb57bab757ffad1652a6ef7",
+    "Cataphract_Plume": "734ef497c027a975aa14b71f110917c8603eb857b4b91a837feabe32184b37ce",
+    "Cataphract_Shield": "ab4f76177a545f313d16be3f5f14073e634027ebab4ca9ddc717b844b926e168",
+    "Cataphract_Cloak": "78fd047f0c23e344986b927d2539d18e0e92851007a63b08bccce6be4731199d",
+    "Cataphract_Cloak_Brooch": "dfde20c822e3cc9d7cf600be037d4c590a2bfb4fd0b6254980d5692588cd3151",
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": "dc2f8415c6adcbca3f6f397c0a8f1d04db307bb7d979533590441e256194e206",
+    "Cataphract_R3_Full_Neck_Scale_Hood": "88b4201424cbb0ae297751888b39ec4f5385beb846efd6b1a0f499ad35bda6d2",
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": "5126b7c0b6493869a5f32b1679f79d42a2a08820f9b105ae5321dbbeb8ea3a4b",
+    "Cataphract_Varangian_Torso_R1": "76139a1c3e71449287033f6eec95324b69d92737dc4c949958fcd2595efceeb1",
+    "Cataphract_Native_Cloth_Cloak_R1": "c5b9c51f78fb16cf67972352132ba8d7faa7dfbaa60a16de0e68b86c71efc5e9",
+    "Cataphract_Cloak_Flat_Pattern_Reference": "fc32bb104a39a7a01c738e084dcf57c8bce85e976321ba6b3eb421112d15018a",
+    "Native_cloak_collider_Rider_torso_helmet_limbs": "1c1350dcb80c3cc1b0d5b29aead49dafee86a004f9ec13d7723a00d1fd769cf1",
+    "Native_cloak_collider_Horse_barding_saddle": "24b19fddc4be744cb3d6a713800dcc0fecc2f2da085b238dfa31a87c34dcb8f0",
+    "Native_cloak_collider_Shield": "2c3d85f7c76e4f257862913a12265e077f2230271bf912a18fbad75e392c948a",
+    "Native_cloak_collider_Weapon_reins": "7c70874d1c5be3dd4f0f5bc7f0c55e0818dacc5dee05a6ec3af0be792d378f70",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": "78c7c15e30c43ac7c926b83f6f4232b4ec9733704c73674efd3f984cbce1fe92",
+    "Cataphract_Varangian_Gloved_Hands_R2": "61bcdc261d2e2dc018a2d1d746530ec11f2c1dfb37eab2b36a31130bf1bc0701",
+    "Cataphract_R5_Front_Quarter_Armor": "30051174d1ed365926c7a32526ac2c9113490c4c8d240c7cfe8ad9da31ddcd7b",
+    "Cataphract_R5_Hind_Quarter_Armor": "d8b121844fb72796796f5008bde42b1ffe36c1085daaf13a4a7ddd3b043cf21c",
+    "Cataphract_R6_Front_Quarter_Armor": "3a1bbff79f5575b1faa20890293db24b8bb6b417ef2293d4992dee554444e9d0",
+    "Cataphract_R6_Hind_Quarter_Armor": "552b41172ac408b04daa74e767a50dae3773501dafc7a64a4023e117b1f97e6f",
+    "Cataphract_R6_Original_Straps_Stirrups": "08b88838fe1c486270f26cadd650c5d910d1e12d10b95e9d78ed0d0461af12f7",
+    "Cataphract_R6_Team_Saddle_Blanket": "3616d3af034a85689ed204a23d26a607214f57a04362cad42a6b2f33e74249ea",
+    "Cataphract_R6_Curved_Saddle_Seat": "a9205f9e0c72726a89b710cb221bafb9a63197c8238266de0de038d20095b02e",
+    "Cataphract_R6_Curved_Pommel": "9f44c833f424f75b26f027cabbd65d18b51575dbe59e27d3a4c1bea3065093fc",
+    "Cataphract_R6_Curved_Cantle": "382c1373967bef171e0bfda5593794ff188a7c3aeed7dfaf00bc44a1e73f5e4f",
+    "Cataphract_R6_Curved_Leather_Flap_R": "5fd013e37d4c5235377d032035044088607f4cf01f449147c68a035ba19f842b",
+    "Cataphract_R6_Curved_Leather_Flap_L": "7be5012ed1206d482da98709ae434fc3fb1b078a314cb7a7107bfd54f3d30267",
+    "Cataphract_R7_Hind_Quarter_Armor": "551c4b2b3006e7ab33e0db0cf5bed537ffdd6bd3befb413553877e79ccab87b8",
+    "Cataphract_R8_Poll_Cheek_Face_Armor": "cad50a743a2ea8f9bd07d26980866b55d726c64c1d37af9e7ad3f2fa11bdedc3",
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": "ab46910dc6bff224d3f82cabe5200c6a65554354696e8c40ec5a4dcee9efa7f0",
+    "Cataphract_R9_Joined_Poll_Face_Armor": "52138dc7ef21cf6eb6601a1cd0b70e0f4ee42cd439ab8039d1d31e86da939028",
+    "Cataphract_R9_Eye_Blinder_L": "59845c45832d28d0a02f575a793c645134fef8c5ad028be57b96ba47e14744d5",
+    "Cataphract_R9_Eye_Blinder_R": "112ce677a2cd271729964509ce7eb5b4e3bb1b1802642b57d319ad46878e1b20",
+    "Cataphract_R10_Eye_Blinder_L": "59845c45832d28d0a02f575a793c645134fef8c5ad028be57b96ba47e14744d5",
+    "Cataphract_R10_Eye_Blinder_R": "112ce677a2cd271729964509ce7eb5b4e3bb1b1802642b57d319ad46878e1b20",
+    "Cataphract_R10_Team_Leather_Bridle": "5963420379914abb368ae52ec9208638da785f81bc16bab52e4f28d807a8ae45",
+    "Cataphract_R10_Leather_Reins": "2b9dbd035e7e191e2f106a63f1d2bdfad20bed52ddc7d18baefd15198a6cf521",
+    "Cataphract_R10_Front_Leather_Hem": "b899023edf4b8d68133d8bf6a9a9ee81381ae1126e78c1696adc25298d10bd2f",
+    "Cataphract_R10_Hind_Leather_Hem": "91ae6895561ad76655f3d4a36015ff903c95b96c1fa47f77a46c9f9934e31ecd",
+    "Cataphract_R12_Paired_Front_Leather_Seam": "d03f5b0efcce66ee932290393363283f9173d2b5f4eeed6afa8a58a39a4f0625",
+    "Cataphract_R12_Leather_Tail_Parting_Edges": "3170abc0a6972ed7de2a02466dfd7b8d5efb301b36afcacb6ee71f44ee8f4f4b",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": "99e3d3f5de3f9eb0f88af9066e638debac8dd8f6e3e4dd1b33fbb70ad1fbac77",
+    "Cataphract_R13_Arched_Tail_Opening_Leather": "b80890ec4545a1ffa1f6b8b512cd4896b32a8ceaabd5ffb19918b46d22f25277",
+    "Cataphract_White_Chevrons_R14": "6f617199aa96d571bc253d59205ae7bc05f368d1b6eca3d446693815aa508c18",
+    "Cataphract_R15_Unthickened_Front_Driver": "01a2b4bde641ea59491853114a683e2e47d96d7608b9aa4c2026d1a17331071f",
+    "Cataphract_R15_Split_Front_Leather_Hem": "a5b456bd82644edec6f7fa2c4b5ba4bda21a4aa453f0d884b263a1f0fa5d98b9",
+    "Cataphract_R15_Open_Front_Seam_Leather": "9924f0a2be3a6305f2a16e9427f4582c54ecb33f54c4228fc1163cf32c6ac892",
+    "Cataphract_Hoplite_chi_rho_R19": "acf0d37caa8ad6405052ec2a95ad38c1fc14e475c17c744a9ef4b740a7c25bb6",
+    "Cataphract_Hoplite_cross_bs_R19": "93dd6a78434a8b0ac1734d5dbf651a1343c3b1ecccc2b8dd59ef205d4eb5f55b",
+    "Cataphract_No_Boss_Shield_R20": "69b080d69e5e9a1c33aa95b565c49e7b9db10fcb9622625134e751a26d98b717",
+    "Cataphract_long_kite_Cross_Bs_R22": "2fbe63d268cd5ca95da6fbf690471859eb40109103a97a5a7840a56005b84745",
+    "Cataphract_long_kite_Cross_Bs_R23": "b3d823b93cd68ce57986d9d799658924e7dd3ab0090ca1c8c02bc81ee77e1e34",
+    "Cataphract_long_kite_Four_Discs_R24": "286d133d145e92eee1962fc9bb4cc065acef3c1fcdaf4e78ddf721bdec0991f8",
+    "Cataphract_long_kite_Four_Discs_R25": "3d07f9c7ae4efd54501eb99b08aba45c7955e5b6e7d3aa6234fcd5f0a04070f6",
+    "Cataphract_Variant_Board": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "Cataphract_Variant_Paint": "dca2cccabb13ab0a8dc7c5037f16006be17cbb9fd4eb52f38150aadced740c69",
+    "Cataphract_Round_flower_border_board_R40": "1d269c77d3397e3f748601a5df14fa0e6c57a1e4471f370496430be5801398c1",
+    "Cataphract_Round_flower_border_rim_R40": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "Cataphract_Round_flower_border_grip_R40": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "R68_Donor_Ground_Blood": "544557ce8bd7e8d74b5599cb300aa5dff4dd85effa2adb9b4d964a0d15f88888",
+    "Cataphract_R70_Arrow_Horse_Front_Flank": "4e6d2e4bc9625c94aed751d11446ab6e6d6101f2c009807bbc55370d10019033",
+    "R71_Teardrop_board": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R71_Teardrop_paint": "c6fb6fafbfd4b767017d864c1094208953f4ce5b21e0e7206fc9157d57c16fdb",
+    "R72_00_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_00_02": "c6fb6fafbfd4b767017d864c1094208953f4ce5b21e0e7206fc9157d57c16fdb",
+    "R72_01_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_01_02": "c6fb6fafbfd4b767017d864c1094208953f4ce5b21e0e7206fc9157d57c16fdb",
+    "R72_02_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_02_02": "0ca66479fc9c2655ec122ac0c02d02f447e61ca25e51e02b4a6987817597ef0b",
+    "R72_03_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_03_02": "0ca66479fc9c2655ec122ac0c02d02f447e61ca25e51e02b4a6987817597ef0b",
+    "R72_04_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_04_02": "dca2cccabb13ab0a8dc7c5037f16006be17cbb9fd4eb52f38150aadced740c69",
+    "R72_05_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_05_02": "d8ea0ab9b98ecac1a6b93eb9dfb4bb94a2ef09d83d281c70780a2266bbad0c4e",
+    "R72_06_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_06_02": "48bbdaa22dcfb9b414e898b353a4be6ce784bdc63e09135f7f4bf8c17341dfca",
+    "R72_07_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_07_02": "a195beec82b7813746743c9f88411a1e44ad7080711b017086180631f52ae31f",
+    "R72_08_01": "c19041cfabcbb53800d9b90f00c1285af3a86d0c1426bdbb94a7278683683eae",
+    "R72_08_02": "a195beec82b7813746743c9f88411a1e44ad7080711b017086180631f52ae31f",
+    "R72_09_00": "1d269c77d3397e3f748601a5df14fa0e6c57a1e4471f370496430be5801398c1",
+    "R72_09_01": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "R72_09_02": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "R72_10_00": "1d269c77d3397e3f748601a5df14fa0e6c57a1e4471f370496430be5801398c1",
+    "R72_10_01": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "R72_10_02": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "R72_11_00": "3763083c1b6280e914968305f6bae4a59c2844a39d930b8ddf118e0e091bef47",
+    "R72_11_01": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "R72_11_02": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "R72_12_00": "3763083c1b6280e914968305f6bae4a59c2844a39d930b8ddf118e0e091bef47",
+    "R72_12_01": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "R72_12_02": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "R72_13_00": "3763083c1b6280e914968305f6bae4a59c2844a39d930b8ddf118e0e091bef47",
+    "R72_13_01": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "R72_13_02": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "R72_14_00": "1d269c77d3397e3f748601a5df14fa0e6c57a1e4471f370496430be5801398c1",
+    "R72_14_01": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "R72_14_02": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "R72_15_00": "be42be6cc0127ed2da27c0a459150203677b4a621a5c648f3d614fe7945320a2",
+    "R72_15_01": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "R72_15_02": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3"
+  },
+  "original_materials": {
+    "armor_edge": "8d6642dd627e3c99bcff90f33f42c875b03eaefeffe843c2b2ae19dab6290b48",
+    "armor_leather": "3082c02806687ff92742b052cd0de4e1b74f3dad08e571efb22a77ace6b23098",
+    "belt_leather": "0193c8ef91ab4a0f27440cee58137a1d5bd32ecc6628b12d6186dcd0755d5240",
+    "br_felt": "933d568e05853c5599430ecfbab387918ffe1824eba3d454a75c9af8306cae14",
+    "br_iron": "e5766bf772e6227eb50e1e6df044baac7f396a515e03c2b63e245e2e42203867",
+    "br_leather": "74461513d8968d6375ff19aaf307a6776b890c3427e6c8f6b4bac788812a6175",
+    "BR_R54_Blood": "c0bf8796bb54a793a1e811accf9bb6464619ce585e418eb8acffa10376edc981",
+    "BR_R55_Arrow_Feathers": "44c7d854b193934659ac3362cc60a926a43ea68a4da4ed7f517851a5003f23d9",
+    "BR_R55_Arrow_Steel": "ecbdae55ead3f06fe133b6fba6cfe56b37b81bacc1c90794d2156627758ecee8",
+    "BR_R55_Arrow_Wood": "b9f85272bec3a79ab3818da32eb12881c1e92655439712c8ddc8c0949b9707e6",
+    "br_strap": "0111a6cb92e7be5123d438d3aa8c06d2837f7fccbc199d1482f2549ec6267089",
+    "br_wood": "14251e86f82aa066dbfd4aef88ea0ba2523e16a3231d903fdac58ae57c4f64ac",
+    "Byzantine dark quilted padding": "72b71febfc631066d0f836f86b0c6cfd5d1be00306a685d7fa2201860e500c73",
+    "Byzantine_Brown_Padded_Linen": "f4f79aa00e70d06d581190049820d72e432cbcb19badf3e582a0860d83f73327",
+    "cat_barding_0": "43d770dc7bbd92c49f266432fb9ac66149d1a9b0276d23f128876dee33f8e392",
+    "cat_barding_1": "9a820890093909a494360b8875d81cca46cfaf9e345577941868f9d5051401fb",
+    "cat_barding_2": "80710f070f325963f99579124f00dd2cd501bd4d95b754b3983b19c3db5382f9",
+    "Cataphract_Chevron_Painted_White_R14": "c54295f00ab8c79f2493cd491dc0a1c5d9afdf393a3c83f514710dc83de7c5d5",
+    "Cataphract_Cloak_Brooch_Gold": "8d19f3da04250eca835f3dfebb1f0ad2b5c19e1515d4ed4cf20716af7458046b",
+    "Cataphract_Cloak_Team": "a94c467085150f5ee0a19e4e7c1a56c1cb84025bc691d6579e0d43b0a9faf6d2",
+    "Cataphract_Coif": "769b974840323c860b0b7e03a6d6f8f9dab2c497db06b9eaa24f9de39d735566",
+    "Cataphract_Helmet_Scales_Worn_Steel_R33": "6c907975ba7fe6daf351fdc7a28255ffc8bce0fa20bb45460023fbfae085d73d",
+    "Cataphract_Helmet_Steel_Worn_Steel_R33": "c16915a1285036ff4a969d255ae0356aef8963ff4bba751c8ec450681689eda7",
+    "Cataphract_Hoplite_Chi_Rho_Paint_R19": "2ba78af930d403f4f7a29dd7c9cbdcc2498f7d52d70d767ceaa2d12564d5c99a",
+    "Cataphract_Hoplite_Cross_Gold_Paint_R19": "20d050125f2c5250c0f613c4058219ae50628af4d79fd255382961e718094cfa",
+    "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20": "58e991fc0facee6bb14aff58922ba68668a727b9357e8fdd90b7e815773a3b6b",
+    "cataphract_ornate_mace": "151d4a327d0a06bd0459574ef440ca89591eb868a1ff67ad6b6eccce530ee46e",
+    "Cataphract_Ornate_Mace_Dark_Steel_R2": "c34c4ae2353231ac98d3d676cb24561c8093918bb4cf11ad25d1800a4d647024",
+    "Cataphract_Pennant_Team": "ba636732673e8546e812e34ce5bfc11fc5634ec2f9fe3bf5702070df34276ec9",
+    "Cataphract_Plume_Team": "87272550b247569d69da285297b34f5ce6b8027417f941be667998ab67122ae8",
+    "Cataphract_R10_Rider_Matching_Hem_Leather": "7c655b7a7802a2702066827201670129f35db40d0f2fde7bb5eb83101fbadad4",
+    "Cataphract_R10_Team_Leather_Bridle": "87c0df9b474816a5498583dee447e532ce3bc8b5b61179874453343d45f6d2a2",
+    "Cataphract_R10_Worn_Brown_Leather": "8adb71425b8aa157e8f8ccea384babca1f636f21b012e08e829a8877c5ff4ad5",
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R3_Full_Neck_Scale_Hood_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R6_Saddle_Leather": "911c89463863edfd16943a4783090c9f855389747464d747ca3e2127b227d142",
+    "Cataphract_R6_Team_Blanket_Cloth": "72e2dfcc5aba726303fbbde7114a3d9e61fe5c008069cfca013ac287b7260838",
+    "Cataphract_Shield_Leather": "cc93a4a28ccf0c05f76f52fbce8d773cb744cdeb4639e60c8fed361abddedcb4",
+    "Cataphract_Shield_Leather.001": "5951d9ee2d56df4072b58f5f80b336f2a512c49cea2e76753d891fd484425830",
+    "Cataphract_Shield_Leather.002": "3123468158981f591599ced05794449644d56053aec0e80c99dc4f9cbf4cb56a",
+    "Cataphract_Shield_Leather.003": "d70db21801ad3429ab565d81b1b09b7169b0bf5aaad35eadc71456af1e966300",
+    "Cataphract_Shield_Leather.004": "845e099dde119320fa54b92cfb0b4a7eaac6a7149a0a0024d2fe9993f1acc101",
+    "Cataphract_Shield_Leather.005": "c2b4271d19958f7bba870b98e93e6d545453447819f7bf5024fd131e53b393fa",
+    "Cataphract_Shield_Leather.006": "41b9e719c347e5c21cbf9781cca668753a8c03bfac1bac9d3b358815a6f0974c",
+    "Cataphract_Shield_Leather.007": "a699c60a6d2b69a5e4e1a264ebfe21a19fae31e37cc53743542cf423036a4dd1",
+    "Cataphract_Shield_Leather.008": "351ae1219896bbda9c7c1bfa9bf2b227f2256cfe6158bff27aa92372f5ae1fd8",
+    "Cataphract_Shield_Leather.009": "41be679eac7af510af61357b5ce5b63afee077c421bbbbea3e9fc509e408b8e5",
+    "Cataphract_Shield_Leather.010": "fd907b16cb70d2c65da87f8f243f4f6a4db3a37db5893ca265584e1c5b756c2d",
+    "Cataphract_Shield_Leather.011": "c0566ec95e82f779aa4c7cd324e47e9e4aadda4f5ef479a0bfa2172968ce413d",
+    "Cataphract_Shield_Leather.012": "f9838c4399e22eb72837fc42aa5e2ad473ece0bc3ec6be9574dfa16e1e1c8400",
+    "Cataphract_Shield_Leather.013": "5c9ae3e9a2ea5779a9a1bb5774c8c965c95c8295067fe7869e09843fc6f18ed6",
+    "Cataphract_Shield_Leather.014": "d243262546782017d7ee8cb5999135e73ceaed4c64ca76cba7023e2daa836c0f",
+    "Cataphract_Shield_Leather.015": "2312ae4f88d9a1ef14843444d2ee1c3eea735ce932716c1faaa312e06b7e9de4",
+    "Cataphract_Shield_Leather.016": "eb27862a8519f34b8c6956212124b035a5b716d3c95c3a418fa286658bf36bf6",
+    "Cataphract_Shield_Leather.017": "d1406d9f631e984d2522c9d912fa2cfa3fdd2fa84a683fd11231f812bb32b45a",
+    "Cataphract_Shield_Steel": "24e619cb5a7593301b18b7422e52020161238df692fe30b9ee18c16e0223846d",
+    "Cataphract_Shield_Steel.001": "ec332f29fa6c4cd770785baefd83ebf72a80164f93f739edc00d8faf62231a3b",
+    "Cataphract_Shield_Steel.002": "525b59a4cb0c6a039b1559f23c95e16f3183f13fb697bf0a4741f6831210d299",
+    "Cataphract_Shield_Steel.003": "108050f5b47be73ba38504547422e22f752c029025655e98f85ed4aaa562a92c",
+    "Cataphract_Shield_Steel.004": "a5529507fa0d3ea116970a097e2afd7ee5be68152cb7f9aac4049ab6a4ffa9d1",
+    "Cataphract_Shield_Steel.005": "856543a134c8751e83e4a65ecadeef2064911ee82adbdeacc4689e7e7f2e8a5c",
+    "Cataphract_Shield_Steel.006": "d07aef191c0a9706f0f91034a3cf3516b66eada8dddee91810326677d0dfcdf3",
+    "Cataphract_Shield_Steel.007": "1cebadf9acabffeb60765e9a42d78a69de4471b1bb1a7bbfae0097d06fcb31f9",
+    "Cataphract_Shield_Steel.008": "9267b47bbaef0d88a818be65b38400e3b49c4ac715a66364367ce0e986d87850",
+    "Cataphract_Shield_Steel.009": "1a9857c3002895cbbbf23cbe99082dc3c2c02ec2fff4818be8e44220a7f4dbbc",
+    "Cataphract_Shield_Steel.010": "385b38bb571f16d4d28db563be1e1c408131be6a84d4a24b2a3e7a824aba6d79",
+    "Cataphract_Shield_Steel.011": "2f596853df313fd04f7ec21ea3260fce6517ca545fcdff1c8942dc7fe49e855a",
+    "Cataphract_Shield_Steel.012": "c2981a3a58a934d39ff4ece23acc8cef581f9d465f41464d86c14a3e107406ba",
+    "Cataphract_Shield_Steel.013": "64bea7c1e8950041af537ca21645a352d19ec838469de94634cd5e83de5828ff",
+    "Cataphract_Shield_Steel.014": "82593ec74deaf8852c217db3caf1d6f5fcf3c02e8315c8fe7deaa955d2ce8106",
+    "Cataphract_Shield_Steel.015": "8af4c8c6553789d05985449ff3a09def6a5b6d44dfa6e5d3ce15e96b1dac17a2",
+    "Cataphract_Shield_Steel.016": "930ea6fdb2261262b10bbbc1e56ce2bdb8a4de798002513b04c2d90d705f93d3",
+    "Cataphract_Shield_Steel.017": "4067119d68fcf382391c5dd4cc17b121a515888ccaab7ebf76b8f00c2152db55",
+    "Cataphract_Shield_Team": "4aa5c798db2b345f8de69b8176a7fac598a919a44284c5415ab5f8058beb351a",
+    "Cataphract_Shield_Team.001": "18bb49c6f078511cebad4d00cd205f455c81f77e2328502d0ccf91a0cc207e39",
+    "Cataphract_Shield_Team.001_No_Boss_R20": "22da597cc5c1bb3f1f4104ddc654f629694c973858c58885d798abd95e37832f",
+    "Cataphract_Shield_Team.002": "aedda8636de796fdd2511cdc742fe442930e7dbc785c315d4de7fa58fefbd45f",
+    "Cataphract_Shield_Team.003": "30e3d8d202f5d13b9ce71bce23e5473c070aa5a7ef5598bcaaf811613caa6dab",
+    "Cataphract_Shield_Team.004": "b5d81799bfc9d3727e51268ff93e7fc0c8bd3e872d8419d90b71a32da5a1ca42",
+    "Cataphract_Shield_Team.005": "9409e19669bb98531fd49bba238c26cf73c214aa92aaf8f70ba1445613845993",
+    "Cataphract_Shield_Team.006": "c891778b41e6b83ae30fb7029cc51c01bc928af77c708c8ea0ee898c731d3461",
+    "Cataphract_Shield_Team.007": "9a0ab8864bd421b7527cdfa1588c9cee87cd6ab6e3d0a6439f995dcfddb3c247",
+    "Cataphract_Shield_Team.008": "36239e7fc8c84c8f1f638107393c4ca87520a20f4e6d479a493c0760861e3755",
+    "Cataphract_Shield_Team.009": "c9170586b8332ca36b841e0a8b002bf810a6ede5c2bec16f646f518a7b0041f4",
+    "Cataphract_Shield_Team.010": "b369ade551a09488b69fbad3ecc7b4e21d617b8bb7c845d256099dfbbffb59be",
+    "Cataphract_Shield_Team.011": "40e886ce29b4de772f43cf6a6ef83cd9c283b6ad264b6514b7d7fd52dc2a4bbe",
+    "Cataphract_Shield_Team.012": "0209439c7ff0338387f6ba6031298c85b3ccd2b30a15cd2f377222891c1812f3",
+    "Cataphract_Shield_Team.013": "646abc93208114b2fec3b22d763c5529639ef4f8a43956355f67c05afd9ec6d6",
+    "Cataphract_Shield_Team.014": "2fb3f084bb234a468200a34aec684172be653687b1c9c2e51526776018c50d07",
+    "Cataphract_Shield_Team.015": "8621f6105d4efd46bc5d6cb4427d72a0d60c8f0696864d6eecb0f92e4c04da87",
+    "Cataphract_Shield_Team.016": "93c1132022d11211d59ed4155dac2942f2276d680f5977e924666677dcb7fba4",
+    "Cataphract_Shield_Team.017": "f2f7ac5474779c5029c1215a3362a7798dd20924cb3446a7b83fc934006c2f1f",
+    "Cataphract_Teardrop_Hoplite_crescent_star_Paint_R38": "02ad0124910dfdf181d3450cf135a4cf9f017ac82d286ed39178b9d8525d6d41",
+    "Cataphract_Teardrop_White_Flower_Paint_R39": "70b81ecb2e571c9891b4edede7d61a63c4b1dd035f8ae58df5c8db6361b20a79",
+    "Cataphract_Varangian_Steel_Lamellae_R4_body": "85b334d485bac7cb2e27034001bc5dba301d294fecf77c01c43e5697474d65c6",
+    "Cataphract_Varangian_Steel_Lamellae_R4_head": "b81118a3eae275f97ba2f5325bcde4c50e7bec441f5393b14fb5bfb2d4d9ccb2",
+    "Cataphract_Varangian_Steel_Lamellae_R4_neck": "0e1f53d2c6c33bc0af9d4b163c9ccc421e7d46535736bfc373e1719e4b07254a",
+    "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Ma": "52158d5a905f368ba172313205aad907be173b91f1af72d0d8dc18bf2a65fb88",
+    "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Ma.001": "0377c53921247a051671733ae97e9bb6f47cc46d4d05ffe1d71593812bcf4244",
+    "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Ma.002": "eb108c2cc904ed595e89d5a72d74a5d4120d6eb65b30b6f6b11e4e3e5e135116",
+    "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Mark": "0f9f226043a4492692a9a2bdd7631f2ee0b65547ca6f546c544f9b77af3e7675",
+    "CatShield_Cataphract_Almond_Gold_Paint_R21": "cdd98d0737004e8d3ac168dbb761eef8c7100d381fabe2382a5fb7b7acc2ddd9",
+    "CatShield_Cataphract_Almond_Gold_Paint_R21.001": "bb318f66df0b74904a667c8ba54562a10d96da2886593df62f52de942366c79d",
+    "CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_Mark": "1109d32fd4de59f486468f8bd5816d08d7dc477f24756ba4633781d677f0fec2",
+    "CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_Mark.001": "f7c7e437383b4f218b819a79043c04c2e8bb4f7efec97e40488aee9005ef290b",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21": "ebb8f28ef122e47f730e22559cf4248c839aedd9d389a80c6b4d623e2fc223a8",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.001": "8301ae2c4d476e0a30563bb70812ca4b9434597d61b05061fb4c96341c0027de",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.002": "c694f13f18907ee3ce86372e37e4529e708dd6cb569b9b796b398871e33f9556",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.003": "530e4f3f4b70deb2e94736f3e53b99bd63e82388c7ce300bff24ad0348856176",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.004": "293a7e3bffb07445cc3361a1f8ba5ebbee17f6b71b093eef89f3b4f2c4112bd6",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.005": "91f85464b36f9a05908ec9b0cc2c8fe36e1d8ba035fa14d25997113e70b1bb53",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.006": "ae33ab261b917d20930e0e65b6b82b39419fd85584354177bd02fc346f9ab7de",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.007": "c485a92ee40d5bdb7082a1c17c2259def64f4a138c2f9d10d2bf9e2771eb31ea",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.008": "ff0bb8fa2b773722bf20d27a27ca9bba40b6aad5c8d281c6b189bd59e7809daa",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.009": "2214662e4858e4a44a69ac0098934c6300beaf5d3eafe48a6559b9a530148c20",
+    "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.010": "cf39fe65b2bba1ddc01965e68fc4c0bfaf1a01f165c041cef8e42cc85328ccd4",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21": "416f6450c527c17e79934be180824d20085b81411f788bb9405434dbcd66faca",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.001": "bdc7334f57842e9a9c00f063e832c43876faf3461f4654e5eb3ba9b60513e193",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.002": "db216c89f4b3d3c7b814c0839d2e91d7b3496f7369c130f298c8b1ed584450c2",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.003": "f55c23071018097b0ad2dc63cefa6a88113e30cf038c78deb23eeb7143f27411",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.004": "32536a6e790a40e830a984d1cd97fa3dac6a642fa1e17ab6337916f9615cadea",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.005": "f6b38c60e29a345ad3b65e2b55430aaded1f07db27690b6f4bf95f733178c701",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.006": "083c402c97d914cb124312481b6278a35c57409056d6b46b86475008bace3511",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.007": "6bd175720ca2170f5dd2ab532540f855f73177f03b61fca8eef7cc4f9cd374b3",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.008": "1d9385b4a0fe3cef674424046ad22bce05de7c050ca8f330e9371afe4f234516",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.009": "fb693d92b2ada90fed0db320796748b0dc545f242deeddc13534c0ca11432350",
+    "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.010": "556ddf9d3b04c00a57f0d53dcf308558cac2855b52b650242eadfc97c7718d9b",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21": "139b23c398b24c58e585b37fa7230b2e683ba7e0c5df25b84495cbe4a837ffe6",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.001": "ef296f7a583a4e145dcfa86317977fcbdf2a675bbe8c0204a0b1d61efe4039f6",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.002": "5f2bb4b473306237820295a80e8e28a0c6ba5e62eea5aa071619098edb7d0589",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.003": "d2ecf74fd3f6a178ff845c75b714f6d40b997589a685a488686fce71b97aa554",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.004": "6b75279fda34677e657d4723e9b3544d4a3eafcdcd1eadf4c2b0525f39e9b199",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B": "6a73717388994b4f78959a4420a69720de44272f3753901494b1699d2d07fb0b",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B.001": "f6aa441a1d868024e2b8a4949a21ae3948da21757a3df0d7d64c5fffccc67b73",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B.002": "f4289e3e2085c8a77efadf3e8a11b8711f0013972461efe56f8c6838131482fe",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B.003": "a9fc31dc859ac46bd40598e8e713a2fe3a34331d90f657089985b8e56ba04da8",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B.004": "5aba252bfb2ebb138b17f57cc7d38ad2b0345d2a86a711b891dc8e5562799791",
+    "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_Boss_": "9b8f86cb84367516a7f2436365fcacb3cdf678a0e8d6127a58fb914239fb7b2e",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21": "48442edf95383671f4de6c7abbc746ab9c1d70a569fc275c5643ab8154ac478f",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.001": "60e3743336ed4ff3096d8b1e35e5a98e545ad42a7d1eb89bf0ba930b4a0feb9f",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.002": "708f941cee9c2910460bf7811c55f37dea793dfe102d1e323e2ab785790c49e9",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.003": "2b9f9dabc46841bd7cf485d020fd470e5e1759ba6c648e1b33fc9b3d319a3c15",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.004": "437d8cd0cda2d8a7fad464bbadc12951564c52587465407fcc8c2680e6a50ae0",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.005": "d437a7d2f801fc9223a0c3ba55194a1f1c027417cf761b8530456e5403532b22",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.006": "97134b4160c3c173c9772577237b8bafda3c0a68f8037ab7d836c66d27fe14c2",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.007": "ee7d931bdfdd7e3b1d4f750f47d6b8940a01106f1a64a802fdaa0f1c93dd9ec9",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.008": "2974241795afacdb5b4f9eac3d32850cdc4eb78903dee418e97f56c4f06f7c4c",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.009": "83b8fafe8ca3905fbeaf6e0188ac49e8e50dbefb4b829f7e06df0ca2e1493182",
+    "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.010": "7fc30f9f54313a403af60cbb5af0d725466e3d7360b2fd2e50db11d35f5b7c2c",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21": "7a8fb87b04a6dd6f3aeb2835faf843ee720a486c7d035a885681c5a8789d6fda",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.001": "16d27bcf3884d8a7a485cf71d0708b440d09387ab205d9fdc27ee9a83388d64d",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.002": "dc83c604bbcdbd9877dc4916f23e60fa796e87638de64bdbbeb79667f4e91407",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.003": "e3d3549ac9b80da8434b2e69a294fdb8ae6e4551d136e29e5ec054500c702c13",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.004": "02745546e80aa407a3c78e60aa17e5c589b94408f01158cd06303fe45b613543",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.005": "19508b3dbce94ed4d2962d0571f2905e1a9d3d0f93b501070a4845b9bd9dbc0a",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.006": "3564cba0df5c4c9178efb9fd4cd04b1a220eaf981c79f00e3ce132ffe3be1a34",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.007": "283cdebc937cde5752d3883ff71447d930fbb0df132e2a8f6cf3e453a5f21b41",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.008": "bc7d4e4e289ad3396851ea609a6abfe73fe4df69b8e14d27344b27220498d32e",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.009": "8eabca9bc9abbd8c6ebba5efa120569d37dfe9b62297a0d235e364ba34cc63df",
+    "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.010": "c259573cd7f7e14db6a3e86b0764c6e19da97e2576945c0a760af416a0296010",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21": "e38a594cf91b4d7ce24b789243948ee670c6a4a234d5b8c9158124c31a29b58f",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.001": "64d5f125b6b5fb7a22523b13f1a0f0b80c2fd4b7a770d9052ce8c5b110957229",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.002": "44dfeeb942a8997516492ffc3ec5973be5ba8473595724958e059bae5d552aae",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.003": "a9ad7ab07127fc3aaa1a9e3045714b1ac18b361b3aae67267542d7b73133b028",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.004": "44198ffe7fc1f6ccb089af095f845db3e0e7dfa25a8a3b4fe59b242007cd93e3",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.005": "18c78c90048feef5b72763842aa59573389f2d2984a6537fe1b935f09b86efc6",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.006": "cb6466fb1899749ee0616ed4ab23a3c89cd12bf4ecdedef49c1bca13f69c9428",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.007": "0fccd100348131db21ec7836e4f518c24b87c4d93967c9f86b2a3c22c9bd8f09",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.008": "02ccc86c87cdca148a2a1490369537b7e6aec110ccf1b90fed509c045eedaca9",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.009": "e539174bb333a9e3e06c9bfb80372f1a6d800adc24cca5622ece21d14908ca20",
+    "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.010": "0b7ef17025d3a218f2dd8991f3a0f3956ca2b7cc0d0a2012883efdb8c26467e0",
+    "CatShield_Cataphract_Almond_White_Paint_R21": "10fe7b286ca75084c0c63e10c5d19f1a9cf1451688400ef320cabc9b1d5d4a7f",
+    "CatShield_Cataphract_Almond_White_Paint_R21.001": "68ef3a44030af70c29736c2329a0449d7651eba8d331f18e1e8bff84358ee163",
+    "CatShield_Cataphract_Almond_White_Paint_R21.002": "07d6459da587d30c38b1b3ddfd50e73c83efcc8331aa163cc46c5110850ac12b",
+    "CC0 brown eyes": "b3cc82189b3cd90c8d4dec859cdf4e35f385f992f9fb50331d5619e2e597dbad",
+    "CC0 Superhero Male skin": "5552b33edb22ef3adde41144957cb01a9af053d89fc6cbf44705d735edf80eeb",
+    "Dark eyebrows": "f447f374a27a3f31e05911d14f8f521553a1bfb0caa9eca974d133386df67b83",
+    "defaultMat": "724a61c39ca5050e6ee6010d72edb9e5804f9c09c5a84650d73938f2c175d6db",
+    "Ground": "d9fea541b613e8f3256bd7c46b72165d6cd5c357ac68100404ebbb449e4a7236",
+    "KenchooCoat_Black": "6bc5a6b12ab3a7a9931e6a45f2d10e81717f98204790bffba23f462ce4219e82",
+    "mail": "775401790dffcebf86d4f17e4f451b8f5bbefb649d266576a83d9c4767771f53",
+    "mail.001": "7f3701bcc0cfacdf27e00eaa50c46fe9889376e73c5cab01fe068cd9263a6581",
+    "Material": "00dc0d60f197ef95c225c2645ffa47b7f7aa9ce115bbf57df0f47c5d3c977483",
+    "Material.001": "00dc0d60f197ef95c225c2645ffa47b7f7aa9ce115bbf57df0f47c5d3c977483",
+    "MI_Peasant": "4aa5b015d180c8373989f7ad722cadcc18b50dd63c645b2ac0856870f3e259a8",
+    "MI_Peasant.001": "ecb220645e6961c811f32c343764f58a6ae8d0979f0aa3076d26b5612a86c774",
+    "MI_Regular_Male": "c174978124f26aa67f8cda1e57ff73c60e9af8e163cd6157cb0158430b37e838",
+    "MI_Regular_Male.001": "aa89d903500c820e46934b533ee5a51dbc01a4ffc448e8f42323a044558161ab",
+    "Plain pewter buckle": "adadd6f3eeab0dcf58890196d5183218b9b87ac352977c1453627bccccbd191f",
+    "Sentinel_Alt_Round_R8_Source_Material": "11cfa276c3d7e5d8732fc884737e28053be553fbbebf889fc1d87e17ee2d789f",
+    "Sentinel_Alt_Round_R8_Source_Material.001": "8df98c3b811f8f5d69943c1010e0dc5a5645d29c672e2c751bad4fe65bfcb76c",
+    "Sentinel_Alt_Round_R8_Source_Material.002": "1147229381fc5e2148527a6c0659d59e682e605714dd8166c49228ce6c3d94cc",
+    "Sentinel_Alt_Round_R8_Source_Material.003": "0ae045894d9de89a1978c101313bd873b86d66c19073ba83487e5316f8c1935f",
+    "Sentinel_Alt_Round_R8_Source_Material.004": "574eb2837b41d58a93919721dfabe064031ea0f4737c1a09d7268a531584a5ce",
+    "Sentinel_Alt_Round_R8_Source_Material.005": "954d440c6cc05f9363fe1940d7215d17250bc003ec0560762c748e75dbf31476",
+    "Sentinel_Alt_Round_R8_Source_Material.006": "cf30656aa6c0f7d98c4590347f225cb30b72e8c04fd920b4014ff4d1578eb4d8",
+    "Sentinel_Alt_Round_R8_Source_Material.007": "d5d540134da43ba539a60a5b49aa571414adcfc59d00ecb08466492c74a8aabc",
+    "Sentinel_Shield_Pattern_R11": "e58732d6b8c9a80757a2d3f52d8ed295bf2c776a04b2eb4fb7069bd51bd6770e",
+    "Sentinel_Shield_Pattern_R11.001": "1a2566136efbed8000c1aa4d78a806ea3fc8c70081a4dfae83857a19c7f97e34",
+    "Sentinel_Shield_Pattern_R11.002": "f603bc10a62afee26ffc71b4609f9ce4e2d8124d8a78dc4df1485e552aab09e4",
+    "Sentinel_Shield_Pattern_R11.003": "a05f0b417cbed3b384e80bcbf43dc3ddbcb844ffe4504dd32cd737b56e1c2f47",
+    "Sentinel_Shield_Pattern_R12": "52fe41a2a81a098fb82ef0d006ac5cc2b21c6d46e25a521a3f68535e7d68052f",
+    "Sentinel_Shield_Pattern_R12.001": "f7812177ae0bbb6c187aecffac377ecd2b11246a56f0d0974eb80c750a561d49",
+    "Sentinel_Shield_Pattern_R12.002": "428a7fa3e83ec1a942a9be84bf1a815ed8a0251d354fc337449dd77416f0db9a",
+    "Sentinel_Shield_Pattern_R15": "16e60d393759545e95adc78c0e13f79ed1b9a2d5f47c1ce40fc10beabed36087",
+    "Sentinel_Shield_Team_Paint_R9": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+    "Sentinel_Shield_Team_Paint_R9.001": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+    "Sentinel_Shield_Team_Paint_R9.002": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+    "Sentinel_Shield_Team_Paint_R9.003": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+    "Sentinel_Shield_Team_Paint_R9.004": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+    "Sentinel_Shield_Team_Paint_R9.005": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+    "Sentinel_Shield_Team_Paint_R9.006": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+    "Sentinel_Shield_Team_Paint_R9.007": "cf17dec17f52a6e696e41874e6ab25bf9b12c212d5c2578b7d1e5cc3c5387304",
+    "shield_back_wood": "d363c2901c0f8b803278671063fc2c3cf07a9c7be3c1281be41279f58c6dc2a0",
+    "shield_boss_iron": "a73feb3f127925518a43704d3265b3260590fae5f498a4dc72578c3d02670992",
+    "shield_rim": "86f18234ff3ab9ca9565cc8ef95289605dae6969452d6591c6318370341271c2",
+    "Sol_Cataphract_Helmet": "03abf53db67f51ba7ff19c93b4043357fd3518a57ed67dfb3d043c6da3fa4e6e",
+    "Sol_Cataphract_Shoulder_L": "75bfed1a6b4dac865dab116a40def4df20292e69b9155b9e52ff418cf729f0f2",
+    "Sol_Cataphract_Shoulder_R": "75bfed1a6b4dac865dab116a40def4df20292e69b9155b9e52ff418cf729f0f2",
+    "Sol_Lamellar_Dark": "2eb04d23a4f890c4ff6b700ad79a5f3fb7fe5d7179ea191a9c9c08b3227ea68b",
+    "Sol_Lamellar_Light": "279a7964c50b5a208915e1b5019832f20c4d15c91e01289276bfe348a28a94a1",
+    "Sol_Lamellar_Undercoat": "3911796ad31801bf5e76fd9f39f577fb85eb22ebbaeb8e2fd3f62c8983963376",
+    "spear_iron": "8d351ffc78baafeeec925c20456433b567b44f74198d38c4db801a95d4c6f39e",
+    "spear_wood": "c7bb74031b142cfc1032b7a7265e99b04635c2d2975b4db4694fb9e4d15cf15f",
+    "team_colour": "778f59f4308578cb881f2de394a54139815878313b5129e4943d4b23c8edcfd7",
+    "varangian_armour_bg": "28eadd15cfff7c5658aeb695750436bd530f95cead91a57d5311b0330b1424d8",
+    "Varangian_Armour_Glove": "88933d57ae6f96089674466ea0dfb90f8ed88a9465c230fc6a7fa3f17f96fc68",
+    "varangian_armour_torso_gold_trim": "a25db9c22c19856366396adb42f103e7030eb31c9d13ab36f979042941271f8d",
+    "Varangian_Padded_Team": "a57598cc62526cd5a1060d1cf91f90ff9d3e8e845f218643c7aab00607942da0"
+  },
+  "physics_sha256": "9240d4441c60efe82eda41ceaf9cf0aac0df0f36278c3be51b90199cf8169bbd",
+  "frames": [
+    1,
+    193
+  ],
+  "fps": 40,
+  "release_frame": 15,
+  "attached_through": 14,
+  "hold_from": 153,
+  "raw_native_settled_plus80_frames_max_matrix_drift": 0.0,
+  "contact_fit": {
+    "native_cache_sha256": "9240d4441c60efe82eda41ceaf9cf0aac0df0f36278c3be51b90199cf8169bbd",
+    "fitted_cache_sha256": "b51086f01905b18d07135c1f2396bc0944a8344bc4db1b7610411e2d16d03026",
+    "correction": "Explicit collision-fit display translation on raw native dynamics. No rotation/scale edits, original track exact outside support; no body or mesh edits. Not raw Bullet-only motion.",
+    "support_frames": [
+      36.25,
+      48.25
+    ],
+    "peak_frame": 42.25,
+    "peak_offset_m": [
+      0.004635830968884407,
+      -0.0011349487685585102,
+      0.008787545875879101
+    ],
+    "peak_offset_length_m": 0.01,
+    "bound_m": 0.08,
+    "shape": "Cosine-squared, zero value and slope at both support endpoints.",
+    "actual_quarter_phase_samples": 49,
+    "raw_contact_failures": [
+      {
+        "frame": 40.75,
+        "crossings": 46
+      },
+      {
+        "frame": 41.0,
+        "crossings": 80
+      },
+      {
+        "frame": 41.25,
+        "crossings": 82
+      },
+      {
+        "frame": 41.5,
+        "crossings": 80
+      },
+      {
+        "frame": 41.75,
+        "crossings": 68
+      },
+      {
+        "frame": 42.0,
+        "crossings": 63
+      },
+      {
+        "frame": 42.25,
+        "crossings": 55
+      },
+      {
+        "frame": 42.5,
+        "crossings": 49
+      },
+      {
+        "frame": 42.75,
+        "crossings": 39
+      },
+      {
+        "frame": 43.0,
+        "crossings": 31
+      },
+      {
+        "frame": 43.25,
+        "crossings": 27
+      },
+      {
+        "frame": 43.5,
+        "crossings": 26
+      },
+      {
+        "frame": 43.75,
+        "crossings": 24
+      }
+    ],
+    "fitted_contact_failures": [],
+    "trials": [
+      {
+        "offset_m": [
+          0.0023179154844422036,
+          -0.0005674743842792551,
+          0.0043937729379395505
+        ],
+        "first_failed_phase": 41.0
+      },
+      {
+        "offset_m": [
+          0.005,
+          0.0,
+          0.0
+        ],
+        "first_failed_phase": 40.75
+      },
+      {
+        "offset_m": [
+          0.004635830968884407,
+          -0.0011349487685585102,
+          0.008787545875879101
+        ],
+        "first_failed_phase": null
+      }
+    ],
+    "status": "Rear-armor fitting check only; all body/shields/saved action and visual review pending."
+  },
+  "variants": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chevrons_white.blend",
+      "source_sha256": "f5df04de77df1b0a1219981b4533e0d78a1ce68958bc6ecaef24b9d0999977b7",
+      "parts": [
+        "R72_00_01",
+        "R72_00_02"
+      ],
+      "all_objects": [
+        "R72_00_00",
+        "R72_00_01",
+        "R72_00_02"
+      ]
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chevrons_gold.blend",
+      "source_sha256": "466cfe5c06302a6c5caddd7ac5e5ee0d9f570668b6a0637a9d40c4ab3d6511ac",
+      "parts": [
+        "R72_01_01",
+        "R72_01_02"
+      ],
+      "all_objects": [
+        "R72_01_00",
+        "R72_01_01",
+        "R72_01_02"
+      ]
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\diagonal_white.blend",
+      "source_sha256": "6eaaba850b320a5382fd41de2ca746b103ea4faad6264b381a46cf503bd314e1",
+      "parts": [
+        "R72_02_01",
+        "R72_02_02"
+      ],
+      "all_objects": [
+        "R72_02_00",
+        "R72_02_01",
+        "R72_02_02"
+      ]
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\diagonal_gold.blend",
+      "source_sha256": "7a9efca2d8d233fcb2d781574217104ec5a56c55567058059274d978c8022fb1",
+      "parts": [
+        "R72_03_01",
+        "R72_03_02"
+      ],
+      "all_objects": [
+        "R72_03_00",
+        "R72_03_01",
+        "R72_03_02"
+      ]
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chi_rho_gold.blend",
+      "source_sha256": "43f67a2bdec5e48f192d600f647da3164329ff75aa517758fd793b00bcc27927",
+      "parts": [
+        "R72_04_01",
+        "R72_04_02"
+      ],
+      "all_objects": [
+        "R72_04_00",
+        "R72_04_01",
+        "R72_04_02"
+      ]
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\cross_bs_gold.blend",
+      "source_sha256": "8b5863ad02d07f64693a8b0234eb0b2ac15c955698461c56c570b78b2a403451",
+      "parts": [
+        "R72_05_01",
+        "R72_05_02"
+      ],
+      "all_objects": [
+        "R72_05_00",
+        "R72_05_01",
+        "R72_05_02"
+      ]
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\four_discs_gold.blend",
+      "source_sha256": "35aa8ab0e64b6bcd47b56fe174a29d2029238f62e924073ec85b4633a1977c4f",
+      "parts": [
+        "R72_06_01",
+        "R72_06_02"
+      ],
+      "all_objects": [
+        "R72_06_00",
+        "R72_06_01",
+        "R72_06_02"
+      ]
+    },
+    {
+      "key": "almond_kite/crescent_star",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\hoplite_teardrop_r38\\_work\\crescent_star.blend",
+      "source_sha256": "2e02ccfae4f82c85aa0da361caa467171d88a0f6f0204c2efe7f8e0acaeaa9f3",
+      "parts": [
+        "R72_07_01",
+        "R72_07_02"
+      ],
+      "all_objects": [
+        "R72_07_00",
+        "R72_07_01",
+        "R72_07_02"
+      ]
+    },
+    {
+      "key": "almond_kite/flower_border",
+      "shape": "teardrop",
+      "source": "art\\cataphract\\review\\white_flower_r39\\_work\\flower_border_white.blend",
+      "source_sha256": "827f9338b722a085ee7b806e290dc5234dc633f747593aba4ea384dd0ac65f6e",
+      "parts": [
+        "R72_08_01",
+        "R72_08_02"
+      ],
+      "all_objects": [
+        "R72_08_00",
+        "R72_08_01",
+        "R72_08_02"
+      ]
+    },
+    {
+      "key": "sentinel_round/chi_rho",
+      "shape": "sentinel_small_round",
+      "source": "art\\cataphract\\review\\current_round_r40\\_work\\chi_rho.blend",
+      "source_sha256": "ffa177438074f299984504953a30f24afd361bf7aa553683700e72afe56af850",
+      "parts": [
+        "R72_09_00",
+        "R72_09_01",
+        "R72_09_02"
+      ],
+      "all_objects": [
+        "R72_09_00",
+        "R72_09_01",
+        "R72_09_02"
+      ]
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "shape": "sentinel_small_round",
+      "source": "art\\cataphract\\review\\current_round_r40\\_work\\flower_border.blend",
+      "source_sha256": "9c0c5319970f2b50f0cce99f2fabe18a1796552f7940d00cb591e697fe217b40",
+      "parts": [
+        "R72_10_00",
+        "R72_10_01",
+        "R72_10_02"
+      ],
+      "all_objects": [
+        "R72_10_00",
+        "R72_10_01",
+        "R72_10_02"
+      ]
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "shape": "sentinel_small_round",
+      "source": "art\\cataphract\\review\\current_round_r40\\_work\\crescent_star.blend",
+      "source_sha256": "b935c9a04cf5004f60b9d4f8220b036a6a14572260310ac1e8161ed02c848cb6",
+      "parts": [
+        "R72_11_00",
+        "R72_11_01",
+        "R72_11_02"
+      ],
+      "all_objects": [
+        "R72_11_00",
+        "R72_11_01",
+        "R72_11_02"
+      ]
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "shape": "sentinel_small_round",
+      "source": "art\\cataphract\\review\\current_round_r40\\_work\\tetragrammatic_cross.blend",
+      "source_sha256": "fe4b3e9772300de57640a5da1e0e23c7c1a4e6a09bcbc5a659160de270d53d78",
+      "parts": [
+        "R72_12_00",
+        "R72_12_01",
+        "R72_12_02"
+      ],
+      "all_objects": [
+        "R72_12_00",
+        "R72_12_01",
+        "R72_12_02"
+      ]
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "shape": "sentinel_small_round",
+      "source": "art\\cataphract\\review\\current_round_r40\\_work\\four_discs_cross.blend",
+      "source_sha256": "1a60286bfc038913985dfc075cbd04e5b878abe1971d0b3fbf363b2ea0ae02aa",
+      "parts": [
+        "R72_13_00",
+        "R72_13_01",
+        "R72_13_02"
+      ],
+      "all_objects": [
+        "R72_13_00",
+        "R72_13_01",
+        "R72_13_02"
+      ]
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "shape": "sentinel_small_round",
+      "source": "art\\cataphract\\review\\current_round_r40\\_work\\scalloped_star.blend",
+      "source_sha256": "7ba7a5564f9edd8b76d7132cc4c8dacf1c045f9c66ec2b00577db240b1cac844",
+      "parts": [
+        "R72_14_00",
+        "R72_14_01",
+        "R72_14_02"
+      ],
+      "all_objects": [
+        "R72_14_00",
+        "R72_14_01",
+        "R72_14_02"
+      ]
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "shape": "sentinel_small_round",
+      "source": "art\\cataphract\\review\\current_round_r40\\_work\\diamond_ring.blend",
+      "source_sha256": "89d9140ab654f6bc65de899bd1d6965778ad4b03c18b6227e5b12801e2a801db",
+      "parts": [
+        "R72_15_00",
+        "R72_15_01",
+        "R72_15_02"
+      ],
+      "all_objects": [
+        "R72_15_00",
+        "R72_15_01",
+        "R72_15_02"
+      ]
+    }
+  ],
+  "round_ground_contact": "R72_Round_Shared_Ground_Contact",
+  "allowed_changes": [
+    "Original mace attachment/release world track",
+    "lance/mace visibility",
+    "review cameras"
+  ],
+  "status": "PROPOSED, reopened preservation/contact/render review pending; no export/install"
+}

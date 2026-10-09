@@ -1,0 +1,81 @@
+{
+  "cache_sha256": "b50960ab234a38fc6b685de2cde3b5f54dbffb7a2a69919803b7bf57d221ceb6",
+  "phases": [
+    1.5,
+    80
+  ],
+  "actual_contact_locations": [
+    {
+      "frame": 14.5,
+      "target": "Cataphract_Varangian_Gloved_Hands_R2",
+      "crossings": 113,
+      "mace_local_z_range_of_crossing_triangles": [
+        0.07521982491016388,
+        0.15574286878108978
+      ],
+      "handle_station_to_original_hand_origin_m": 0.08822844340121498
+    },
+    {
+      "frame": 15.0,
+      "target": "Cataphract_Varangian_Gloved_Hands_R2",
+      "crossings": 172,
+      "mace_local_z_range_of_crossing_triangles": [
+        0.08242888748645782,
+        0.16268116235733032
+      ],
+      "handle_station_to_original_hand_origin_m": 0.08240454678620643
+    },
+    {
+      "frame": 15.5,
+      "target": "Cataphract_Varangian_Gloved_Hands_R2",
+      "crossings": 376,
+      "mace_local_z_range_of_crossing_triangles": [
+        0.07156692445278168,
+        0.16574566066265106
+      ],
+      "handle_station_to_original_hand_origin_m": 0.10638747700154358
+    },
+    {
+      "frame": 16.0,
+      "target": "Cataphract_Varangian_Gloved_Hands_R2",
+      "crossings": 325,
+      "mace_local_z_range_of_crossing_triangles": [
+        0.07521982491016388,
+        0.17407967150211334
+      ],
+      "handle_station_to_original_hand_origin_m": 0.13508570709923667
+    },
+    {
+      "frame": 47.0,
+      "target": "Cataphract_R7_Hind_Quarter_Armor",
+      "crossings": 54,
+      "mace_local_z_range_of_crossing_triangles": [
+        0.5608304738998413,
+        0.5901042819023132
+      ],
+      "handle_station_to_original_hand_origin_m": 1.3791677609276776
+    },
+    {
+      "frame": 47.5,
+      "target": "Cataphract_R7_Hind_Quarter_Armor",
+      "crossings": 992,
+      "mace_local_z_range_of_crossing_triangles": [
+        0.6238437294960022,
+        0.7480307817459106
+      ],
+      "handle_station_to_original_hand_origin_m": 1.395180954237555
+    },
+    {
+      "frame": 48.0,
+      "target": "Cataphract_R7_Hind_Quarter_Armor",
+      "crossings": 503,
+      "mace_local_z_range_of_crossing_triangles": [
+        0.7002764344215393,
+        0.7919777035713196
+      ],
+      "handle_station_to_original_hand_origin_m": 1.4112893977950511
+    }
+  ],
+  "scope": "Raw cache transform/actual source glove and armor triangles; no body modification or saved/render candidate.",
+  "historical_scope": "UNSELECTED short physics probe; preserved diagnosis only. Current selected cache is simulation.json/inputs/native_drop.npz; current whole-action result is saved_checks.json."
+}
