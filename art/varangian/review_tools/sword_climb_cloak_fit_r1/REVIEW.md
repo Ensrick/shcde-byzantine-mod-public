@@ -113,3 +113,7 @@ inspected; the preview ladder intentionally extends past frame, and no separate
 automated alpha-bounds claim is made. Raw R10 physics and all failed revision
 evidence remain preserved. No source approval is revoked, no sprite export,
 runtime edit, installation, game launch or desktop interaction occurred.
+
+## Author verdict, October 9
+
+3D-APPROVED: "Ok, good. What's next?" applies to the selected R25 fitted cloak, left-hip sheathed sword and four-limb ladder climb shown in the final multi-angle review. Scene SHA-256 `8052b68d13b91d7fc0a7ea13d27dfcc733c557531d4cbf01d036d8f6681ca8a8`. See `AUTHOR_APPROVAL_2026-10-09.json` for exact clip hashes. Historical pending-review receipts remain unchanged. Freeze this selected scene; sprite export, installation and in-game acceptance remain pending. No approval of other actions or loadouts is implied.
