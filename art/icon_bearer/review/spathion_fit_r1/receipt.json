@@ -1,0 +1,100 @@
+{
+  "state": "PROPOSED static 3D fit; author review pending, not installed",
+  "source": "D:\\CodexArtReviews\\icon_bearer_idle_r89\\icon_bearer_idle_r89_LOCAL.blend",
+  "source_sha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218",
+  "asset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_gear\\spathion_r1\\byzantine_spathion_r1.blend",
+  "asset_sha256": "31635275018cb9627b5ddd14f5fdb75a389012c73f503811b43d5ee43ebdb0db",
+  "candidate": "D:\\CodexArtReviews\\icon_bearer_spathion_fit_r1\\icon_bearer_spathion_fit_r1_LOCAL.blend",
+  "candidate_sha256": "0bac0c3ff608c016b2026d1d5d39bd782e930809fac320395fca610558433040",
+  "frame": 265,
+  "protected_mesh_count": 183,
+  "protected_action_count": 358,
+  "protected_bone_count": 65,
+  "calibration": {
+    "palm_world_m": [
+      -0.3131583034992218,
+      0.09573418647050858,
+      0.8033775091171265
+    ],
+    "old_weapon_anchor_m": [
+      -0.00022050179541110992,
+      -8.059293031692505e-05,
+      -0.005165550857782364
+    ],
+    "old_sheath_mouth_local_m": [
+      0.013999998569488525,
+      -0.01656000129878521,
+      0.0044999998062849045
+    ],
+    "rigid_roll_degrees": 90,
+    "new_grip_scale": [
+      1,
+      1,
+      1
+    ],
+    "source_proportions_unchanged": true,
+    "drawn_local": [
+      [
+        7.549790126404332e-08,
+        -1.0,
+        0.0,
+        -0.00022050179541110992
+      ],
+      [
+        1.0,
+        7.549790126404332e-08,
+        0.0,
+        -8.059293031692505e-05
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.005165550857782364
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "sheath_local": [
+      [
+        7.549790126404332e-08,
+        -1.0,
+        0.0,
+        0.013999998569488525
+      ],
+      [
+        1.0,
+        7.549790126404332e-08,
+        0.0,
+        -0.01656000129878521
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.09149999916553497
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "check_coverage": "Single relaxed-idle frame. Exact original mesh/shape-key/UV, action-channel, rig rest and pose preservation. Palm/mouth anchors.",
+  "pending": [
+    "Author static fit review",
+    "Complete actions and contacts",
+    "Death/drop/visibility integration",
+    "Sprite export and installation"
+  ],
+  "changed": [
+    "New R11 sword/scabbard appended at unit scale1",
+    "Old gear hidden as intact animation mounts in isolated proposal"
+  ]
+}
