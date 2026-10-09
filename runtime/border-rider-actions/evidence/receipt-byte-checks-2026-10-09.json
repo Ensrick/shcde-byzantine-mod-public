@@ -1,0 +1,56 @@
+{
+  "source_commit": "454b13355089c70b82a6899b93e012ba3525fbb0",
+  "scope": "Installation evidence byte copies only; no runtime/game changes",
+  "copies": [
+    {
+      "source": "runtime/border-rider-actions/_work/stage_20261009_r138_base/installed.json",
+      "copy": "runtime/border-rider-actions/evidence/installed-2026-10-09.json",
+      "sha256": "3990ca8a8cd4253e2b6115ec3df1803d5c3df80af8feeb2e65cec36bdd6dbea7",
+      "bytes": 21963,
+      "exact_copy": true
+    },
+    {
+      "source": "runtime/border-rider-actions/_work/stage_20261009_r138_base/currency-install.json",
+      "copy": "runtime/border-rider-actions/evidence/dependency-install-2026-10-09.json",
+      "sha256": "1b6b40b08362042cbc89894c9ce217007466336502b65cc6014e6dd3df2bf322",
+      "bytes": 1018,
+      "exact_copy": true
+    },
+    {
+      "source": "runtime/border-rider-actions/_work/stage_20261009_r138_base/whole-after.json",
+      "copy": "runtime/border-rider-actions/evidence/whole-install-abi-2026-10-09.json",
+      "sha256": "5d8177a595bcc5ccd417c4434bc45a9f9c3e66a1dd3ede790c5852d35e17231c",
+      "bytes": 74349,
+      "exact_copy": true
+    },
+    {
+      "source": "runtime/border-rider-actions/_work/stage_20261009_r138_base/checks-assets.txt",
+      "copy": "runtime/border-rider-actions/evidence/committed-assets-checks-2026-10-09.txt",
+      "sha256": "e63cab356b3d07d5e4548f9adab48c093a99fe03a41b2106c4271077eb941c36",
+      "bytes": 135,
+      "exact_copy": true
+    },
+    {
+      "source": "runtime/border-rider-actions/_work/stage_20261009_r138_base/checks-lifecycle.txt",
+      "copy": "runtime/border-rider-actions/evidence/committed-lifecycle-checks-2026-10-09.txt",
+      "sha256": "b8eccda77172f75d3cdd85c103a0e171d8197b92371402f8a6e9cb0cf38b8a95",
+      "bytes": 212,
+      "exact_copy": true
+    },
+    {
+      "source": "runtime/border-rider-actions/_work/stage_20261009_r138_base/build.txt",
+      "copy": "runtime/border-rider-actions/evidence/committed-build-2026-10-09.txt",
+      "sha256": "901c3e1b0da67f3d4e0036e8d379d874638c4a8e88220088e81af7eb611a9c8a",
+      "bytes": 84,
+      "exact_copy": true
+    },
+    {
+      "source": "runtime/border-rider-actions/_work/stage_20261009_r138_base/plugin-graph.txt",
+      "copy": "runtime/border-rider-actions/evidence/installed-plugin-graph-2026-10-09.txt",
+      "sha256": "db0725fe0b50f9e9f0c64052131b2a822880a7a32de882414dbbb0ddae230f95",
+      "bytes": 3097,
+      "exact_copy": true
+    }
+  ],
+  "whitespace_gate": "Default git diff --check rejected original CRLF and console terminal blank lines. Original failure output/private index preserved in ignored .git. Receipts remain byte-identical; code/docs retain standard whitespace gate, evidence alone permits CR at EOL and original terminal blank lines."
+}

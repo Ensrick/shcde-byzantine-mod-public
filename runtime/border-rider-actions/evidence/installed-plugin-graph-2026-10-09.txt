@@ -1,0 +1,25 @@
+PASS 21 plugins with unique GUIDs
+PASS no dependency cycle
+  uuimgui 1.6.7  D98415528BA84F0D  BepInEx\plugins\000shcdese\universal-unity-imgui-api.dll
+  000shcdese 2.14.1.0  B170F163E69F7E8F  BepInEx\plugins\000shcdese\SHCDESE.dll  <- uuimgui
+  ByzantineArmorerUI 0.2.4.1  6DA4346CB295EEDB  BepInEx\plugins\ByzantineArmorerUI\ByzantineArmorerUI.dll  <- 000shcdese
+  byzantine.sdk 1.0.0  FCFDAF1154550004  BepInEx\plugins\ByzantineSdk\ByzantineSdk.dll  <- 000shcdese
+  StrongholdStaticPreview 0.5.5  D06B1FC4CAB16C5A  BepInEx\plugins\StrongholdStaticPreview\StrongholdStaticPreview.dll  <- 000shcdese, byzantine.sdk
+  ByzantinePreview 0.1.8.1  3655B786B7E903E7  BepInEx\plugins\ByzantinePreview\ByzantinePreview.dll  <- 000shcdese, RangerPrototype (soft), StrongholdStaticPreview (soft)
+  ByzantineUnits 0.1.60  9919B7D9E0AF517E  BepInEx\plugins\ByzantineUnits\ByzantineUnits.dll  <- 000shcdese, ByzantinePreview (soft), RangerPrototype (soft)
+  ByzantineBorderRiderActions 0.1.0  11B793A30087B218  BepInEx\plugins\ByzantineBorderRiderActions\ByzantineBorderRiderActions.dll  <- 000shcdese, ByzantinePreview, ByzantineUnits (soft)
+  ByzantineCombatAudio 0.2.0  8F383BA725B3FF6D  BepInEx\plugins\ByzantineCombatAudio\ByzantineCombatAudio.dll  <- 000shcdese
+  ByzantineHopliteBalance 0.3.0  52242C82FF60E977  BepInEx\plugins\ByzantineHopliteBalance\ByzantineHopliteBalance.dll  <- 000shcdese, ByzantinePreview
+  ByzantineIconBearerController 0.1.6  523C5787F8A04A7E  BepInEx\plugins\ByzantineIconBearerController\ByzantineIconBearerController.dll  <- 000shcdese, ByzantineUnits
+  ByzantineMediumGoods 0.1.0  73C1ADF59DD079E9  BepInEx\plugins\ByzantineGoodsIntegration\ByzantineGoodsIntegration.dll  <- 000shcdese, ByzantineArmorerUI
+  ByzantineNaval 0.2.2  62C7022159F3FC8D  BepInEx\plugins\ByzantineNaval\ByzantineNaval.dll  <- 000shcdese, byzantine.sdk, ByzantinePreview (soft), ByzantineUnits (soft)
+  ByzantineRosterBalance 0.1.4  754C3A81A1CB714D  BepInEx\plugins\ByzantineRosterBalance\ByzantineRosterBalance.dll  <- 000shcdese, ByzantinePreview, ByzantineUnits, ByzantineHopliteBalance
+  ByzantineVanguardBalance 0.1.0  3FF8A29A1FE41706  BepInEx\plugins\ByzantineVanguardBalance.dll  <- 000shcdese, ByzantineUnits
+  ByzantineVanguardLiveSliceProbe 0.1.0.1  A3CABE615A5009C3  BepInEx\plugins\ByzantineVanguardLiveSliceProbe.dll  <- 000shcdese, ByzantineUnits
+  CrusaderDEHandicap 1.2.2  35CF71657903D941  BepInEx\plugins\CrusaderDEHandicap\CrusaderDEHandicap.dll  <- 000shcdese, CrusaderDETweaker (soft)
+  HospitallerTest 0.1.3.1  2505103B6A964D17  BepInEx\plugins\HospitallerTest\HospitallerTest.dll  <- 000shcdese, ByzantineUnits (soft), ByzantinePreview (soft), ByzantineRosterBalance (soft)
+  LandscapeThemes 0.4.2  A944C7C400C04D14  BepInEx\plugins\LandscapeThemes\LandscapeThemes.dll  <- 000shcdese, StrongholdStaticPreview (soft)
+  byzantine.abiguard 1.0.0  0F348BA45675D6B3  BepInEx\plugins\ByzantineAbiGuard\ByzantineAbiGuard.dll
+  mod 1.0.2  BA7F331FF4E6BAD7  BepInEx\plugins\lorrdysubject\LorrdySubject.dll  <- 000shcdese
+ALL 2 CHECKS PASSED (plugin-graph)
+

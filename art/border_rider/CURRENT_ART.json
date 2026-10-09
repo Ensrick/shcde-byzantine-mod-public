@@ -1264,15 +1264,22 @@
   "directional_export_r138": {
     "review": "art/border_rider/game_ready_r138/README.md",
     "inputs": "art/border_rider/game_ready_r138/inputs.json",
-    "state": "EXPORT RUNNING after verified disk-full recovery;17 blocks packed as of2026-10-09; full base bank incomplete",
+    "state": "BASE ART INSTALLED 0.1.0;29 actions Bay/ChiRho; variants/disease/hybrid and author QA pending",
     "proof": "art/border_rider/game_ready_r138/spear_relaxed_native_eight_facings.jpg",
     "active": true,
-    "installed": false,
-    "remaining": "Full base bank generation; six coats/all shield patterns and no-blood disease variant; independent native gait/shot timing and owner colour on both layers; installation and author game QA",
+    "installed": true,
+    "remaining": "Six horse coats/all shield patterns; disease without blood; separate automatic hybrid melee-priority controller; author in-game review of current installed base",
     "job_start_receipt": "art/border_rider/game_ready_r138/STARTED.json",
     "native_routing_contract": "art/border_rider/game_ready_r138/NATIVE_ROUTING.md",
     "performance_incident": "art/border_rider/game_ready_r138/PERFORMANCE_INCIDENT_2026-10-09.md",
     "performance_checks": "art/border_rider/game_ready_r138/PERFORMANCE_CHECKS.json",
-    "live_progress": "art/border_rider/game_ready_r138/_work/progress.json"
+    "live_progress": "art/border_rider/game_ready_r138/_work/progress.json",
+    "runtime_source_commit": "454b13355089c70b82a6899b93e012ba3525fbb0",
+    "runtime_receipt": "runtime/border-rider-actions/evidence/installed-2026-10-09.json",
+    "runtime_review": "runtime/border-rider-actions/INSTALLED.md",
+    "runtime_plugin": "ByzantineBorderRiderActions",
+    "runtime_version": "0.1.0",
+    "runtime_dll_sha256": "11b793a30087b218b85655132e94b469e24df48b6c81bffe0c123fbf4ece4b51",
+    "live_acceptance": "pending author; game not launched by agent"
   }
 }
