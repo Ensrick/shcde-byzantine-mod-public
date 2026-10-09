@@ -146,6 +146,15 @@ def rounded_oval(w, d, sides=12):
              d * math.sin(2*math.pi*i/sides)) for i in range(sides)]
 
 
+def softened_rectangle(w, d, sides=16, exponent=3.8):
+    """Rounded-rectangle ring: exponent 2 is an ellipse; 4 is softly squared."""
+    def signed_power(value):
+        return math.copysign(abs(value)**(2/exponent), value)
+    return [(w*signed_power(math.cos(2*math.pi*i/sides)),
+             d*signed_power(math.sin(2*math.pi*i/sides)))
+            for i in range(sides)]
+
+
 def cubic_hermite(a, b, da, db, distance, t):
     """C1 interpolation for a profile radius with derivatives per metre."""
     h00 = 2*t**3 - 3*t**2 + 1
@@ -195,24 +204,32 @@ def sheath_half_width_at(z):
 
 
 def continuous_hilt(parent, prefix):
-    """One rounded mesh for pommel, palm and top ferrule; material boundaries only."""
+    """One continuous mesh: softly squared tapered pommel, convex oval palm."""
     controls = [
-        # Rounded terminal cap, a narrow groove, then the riveted metal sleeve.
-        # The end has its own silhouette rather than a bullet-shaped continuation.
-        (-.159,.0185,.0115), (-.157,.0215,.0135),
-        (-.153,.0230,.0145), (-.149,.0230,.0145),
-        (-.145,.0200,.0125), (-.141,.0220,.0140),
-        (-.137,.0210,.0135), (-.123,.0200,.0130),
-        (-.104,.0196,.0127), (-.082,.0195,.0125),
-        # The wood is a softly flattened oval, only subtly narrower near guard.
-        (-.061,.0195,.0126), (-.020,.0192,.0126), (.013,.0188,.0126),
-        (.041,.0186,.0125), (.053,.0186,.0125),
-        (.062,.0183,.0120), (.069,.0176,.0108),
+        # Broad rounded-square butt and stepped lip, then a tapering riveted sleeve.
+        (-.159,.0215,.0140), (-.157,.0232,.0150),
+        (-.153,.0238,.0155), (-.149,.0236,.0153),
+        (-.145,.0216,.0140), (-.141,.0228,.0148),
+        (-.137,.0222,.0145), (-.123,.0218,.0142),
+        (-.104,.0215,.0139), (-.082,.0220,.0141),
+        # Convex wood grip: full in the palm and still substantial by the guard.
+        (-.061,.0235,.0150), (-.020,.0250,.0158), (.013,.0246,.0157),
+        (.041,.0235,.0150), (.053,.0230,.0148),
+        (.062,.0222,.0144), (.069,.0205,.0120),
         (.076,.0155,.0078)
     ]
+    assert max(w for z,w,_ in controls if -.082 <= z < .053) > \
+           max(w for z,w,_ in controls if z < -.082)
+    assert max(w for z,w,_ in controls if z <= -.149) > \
+           max(w for z,w,_ in controls if -.123 <= z <= -.082)
     profile = smooth_profile(controls)
     sides = 16
-    verts = [(x,y,z) for z,w,d in profile for x,y in rounded_oval(w,d,sides)]
+    def ring(z,w,d):
+        # Transition from the pommel's softened square to the palm's oval;
+        # one shared mesh avoids any disconnected collar or grip seam.
+        t = min(1.0,max(0.0,(z+.090)/.030))
+        return softened_rectangle(w,d,sides,3.8+(2.15-3.8)*t)
+    verts = [(x,y,z) for z,w,d in profile for x,y in ring(z,w,d)]
     faces = [tuple(range(sides-1,-1,-1))]
     material_indices = [1]
     for i in range(len(profile)-1):
