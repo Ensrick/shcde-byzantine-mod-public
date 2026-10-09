@@ -3,9 +3,9 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 namespace UnityEngine {
- public class Object{public bool Destroyed;public string name;public HideFlags hideFlags;public static readonly List<Object> DestroyedObjects=new();public static void Destroy(Object o){o.Destroyed=true;DestroyedObjects.Add(o);}public static void DontDestroyOnLoad(Object o){} }
+ public class Object{public bool Destroyed;public string name;public HideFlags hideFlags;public static readonly List<Object> DestroyedObjects=new(),PersistentObjects=new();public static void Destroy(Object o){o.Destroyed=true;DestroyedObjects.Add(o);}public static void DontDestroyOnLoad(Object o){PersistentObjects.Add(o);} }
  public class MonoBehaviour:Object{}
- public class GameObject:Object{public GameObject(string n){name=n;}public T AddComponent<T>() where T:new()=>new T();}
+ public class GameObject:Object{public static readonly List<object> Components=new();public GameObject(string n){name=n;}public T AddComponent<T>() where T:new(){var c=new T();Components.Add(c);return c;}}
  public enum HideFlags{HideAndDontSave} public enum TextureFormat{RGBA32}public enum FilterMode{Point}public enum TextureWrapMode{Clamp}public enum SpriteMeshType{FullRect}
  public struct Vector2 {public float x,y;public Vector2(float x,float y){this.x=x;this.y=y;}public static Vector2 zero=>new(0,0);public static Vector2 operator -(Vector2 a,Vector2 b)=>new(a.x-b.x,a.y-b.y);}
  public struct Color{public float r,g,b,a;public Color(float r,float g,float b,float a){this.r=r;this.g=g;this.b=b;this.a=a;}}
@@ -28,7 +28,7 @@ public static class EngineInterface{private static readonly object threadLock=ne
 public static class Enums{public enum GM{Horse=199,Rider=194}}
 public class spriteLoader{public static spriteLoader instance;public bool spritesLoaded;public UnityEngine.Material GetGMMaterial(Enums.GM gm,int owner,int chop,out UnityEngine.Color tint,int transparency){tint=new UnityEngine.Color(owner/10f,.2f,.3f,(32-transparency)/32f);return new(UnityEngine.Shader.Find("Unlit/TeamColour"));}}
 public static class SpriteMapping{
- public static int[] remapColours=Enumerable.Range(0,9).ToArray();public static int StockCalls;public static Action<UnityEngine.SpriteRenderer,int,int> PostStock;
- public static void Stock(UnityEngine.SpriteRenderer r,int file,int image,int colour,bool alt,int chop,int transparency){StockCalls++;r.sprite=new UnityEngine.Sprite{name="Stock"};r.sharedMaterial=new(UnityEngine.Shader.Find("Unlit/TeamColour"));r.color=new(.1f,.2f,.3f,1);PostStock?.Invoke(r,file,image);}
+ public static int[] remapColours=Enumerable.Range(0,9).ToArray();public static int StockCalls;public static Action<UnityEngine.SpriteRenderer,int,int> PostStock;public static readonly Dictionary<UnityEngine.SpriteRenderer,(int File,int Image)> LastRequest=new();
+ public static void Stock(UnityEngine.SpriteRenderer r,int file,int image,int colour,bool alt,int chop,int transparency){StockCalls++;LastRequest[r]=(file,image);r.sprite=new UnityEngine.Sprite{name="Stock"};r.sharedMaterial=new(UnityEngine.Shader.Find("Unlit/TeamColour"));r.color=new(.1f,.2f,.3f,1);PostStock?.Invoke(r,file,image);}
  public static void SetBodySprite(UnityEngine.SpriteRenderer r,int file,int image,int colour,bool alt,int chop,int transparency){if(MonoMod.RuntimeDetour.Hook.Current is {} h)h.DynamicInvoke(r,file,image,colour,alt,chop,transparency);else Stock(r,file,image,colour,alt,chop,transparency);}
 }

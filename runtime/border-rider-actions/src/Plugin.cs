@@ -28,9 +28,10 @@ namespace ByzantineBorderRiderActions
  {
   private delegate void Paint(SpriteRenderer renderer,int file,int image,int colour,bool alternate,int chop,int transparency);
   private static Paint original;private static Hook hook;private static ArtBank bank;private static PreviewBridge bridge;
-  private static ManualLogSource log;private static string root;private static object engineLock;private static bool failed,ready;
+  private static ManualLogSource log;private static string root;private static object engineLock;private static bool failed,ready;private static double scanned=-1;
   private static readonly HashSet<string> messages=new HashSet<string>();
-  private sealed class Clock{internal int Kind=-1,NativePhase=-1;internal double Idle,Changed;internal bool Lift;}
+  private const double LiftSeconds=76.0/30;
+  private sealed class Clock{internal int Kind=-1,NativePhase=-1;internal double Idle,Changed;internal bool Lift,SelectionSeen,Selected;}
   private sealed class Bound{internal int Id,Global,File,Image,Colour,Chop,Transparency;internal bool Alternate,Ghost;internal Chimp Chimp;internal string Action;internal Sprite Sprite;}
   private static readonly Dictionary<int,Clock> clocks=new Dictionary<int,Clock>();
   private static readonly Dictionary<SpriteRenderer,Bound> bound=new Dictionary<SpriteRenderer,Bound>();
@@ -48,19 +49,30 @@ namespace ByzantineBorderRiderActions
    {
     if(!ready)
     {
-     if(spriteLoader.instance==null || !spriteLoader.instance.spritesLoaded || Shader.Find("Unlit/TeamColour")==null)return;
+     if(spriteLoader.instance==null || !spriteLoader.instance.spritesLoaded || Shader.Find("Unlit/TeamColour")==null){if(messages.Add("waiting"))log.LogInfo("[BR_R138] driver alive; waiting for native sprites/shader");return;}
      bank=new ArtBank(root);
      MethodInfo method=typeof(SpriteMapping).GetMethod("SetBodySprite",BindingFlags.Public|BindingFlags.Static,null,new[]{typeof(SpriteRenderer),typeof(int),typeof(int),typeof(int),typeof(bool),typeof(int),typeof(int)},null);
      hook=new Hook(method,(Paint)AfterPaint);original=hook.GenerateTrampoline<Paint>();ready=true;
      log.LogInfo("[BR_R138] art-route-ready version=0.1.0 actions=29 horse-aim=64 standing+moving exact saved identity; base=Bay/ChiRho; no gameplay/state writes");
     }
+    if(Time.realtimeSinceStartup-scanned>=1 || scanned<0)
+    {
+     scanned=Time.realtimeSinceStartup;
+     foreach(var renderer in bridge.Renderers())
+     {
+      if(renderer==null || bound.ContainsKey(renderer) || renderer.sprite==null || !renderer.sprite.name.StartsWith("ByzantinePreview_body_horse_archer",StringComparison.Ordinal) ||
+       !bridge.Bound(renderer,out _,out _,out Chimp chimp))continue;
+      bool lower=ReferenceEquals(renderer,chimp.sprRenderer);int file=lower?chimp.file1:chimp.file2;
+      if(file==199 || file==194)SpriteMapping.SetBodySprite(renderer,file,lower?chimp.image1:chimp.image2,lower?chimp.colour1:chimp.colour2,lower&&chimp.altFrame1Set,chimp.chopFeet,chimp.transparency);
+     }
+    }
     foreach(var pair in bound.ToArray())
     {
      SpriteRenderer renderer=pair.Key;Bound b=pair.Value;
      if(b.Ghost)
-     {if(renderer==null || !bridge.Ghost(renderer)){bound.Remove(renderer);continue;}if(ReferenceEquals(renderer.sprite,b.Sprite))SpriteMapping.SetBodySprite(renderer,b.File,b.Image,b.Colour,b.Alternate,b.Chop,b.Transparency);continue;}
+     {if(renderer==null || !bridge.Ghost(renderer)){if(renderer!=null&&ReferenceEquals(renderer.sprite,b.Sprite))Restore(renderer,b);bound.Remove(renderer);continue;}if(ReferenceEquals(renderer.sprite,b.Sprite))SpriteMapping.SetBodySprite(renderer,b.File,b.Image,b.Colour,b.Alternate,b.Chop,b.Transparency);continue;}
      if(renderer==null || !bridge.Bound(renderer,out int id,out int global,out Chimp chimp) || id!=b.Id || global!=b.Global)
-     {if(renderer!=null && ReferenceEquals(renderer.sprite,b.Sprite))original(renderer,b.File,b.Image,b.Colour,b.Alternate,b.Chop,b.Transparency);bound.Remove(renderer);continue;}
+     {if(renderer!=null && ReferenceEquals(renderer.sprite,b.Sprite))Restore(renderer,b);bound.Remove(renderer);continue;}
      int file=ReferenceEquals(renderer,chimp.sprRenderer)?chimp.file1:chimp.file2;
      if(file!=199 && file!=194){bound.Remove(renderer);continue;}
      // Never replay an obsolete request after pooling or a third-party repaint.
@@ -96,11 +108,19 @@ namespace ByzantineBorderRiderActions
      if(!clocks.TryGetValue(global,out Clock clock))clocks.Add(global,clock=new Clock());
      int kind=horseSlot<128?1:horseSlot<272?2:horseSlot>=1200?3:4;
      double now=Time.realtimeSinceStartup;
-     if(kind!=clock.Kind){if(kind==3){clock.Idle=now;clock.Lift=clock.Kind==1||clock.Kind==2;}clock.Kind=kind;}
+     bool selectionChanged=clock.SelectionSeen&&selected!=clock.Selected;
+     if(kind==3&&(kind!=clock.Kind||selectionChanged))
+     {
+      clock.Idle=now;
+      clock.Lift=!selected&&(clock.Kind==1||clock.Kind==2||clock.Kind==3&&selectionChanged);
+     }
+     clock.Kind=kind;clock.SelectionSeen=true;clock.Selected=selected;
      int phase=horseSlot/8;if(phase!=clock.NativePhase){clock.NativePhase=phase;clock.Changed=now;}
-     if(!ActionRouter.Try(file,horseSlot,riderSlot,alt,selected,now-clock.Idle,aimBand,out draw,(now-clock.Changed)/.1)){bound.Remove(renderer);return;}
+     double phaseSeconds=horseSlot>=560&&horseSlot<=943?.075:.1;
+     double idleElapsed=Math.Max(0,now-clock.Idle-(clock.Lift&&!selected?LiftSeconds:0));
+     if(!ActionRouter.Try(file,horseSlot,riderSlot,alt,selected,idleElapsed,aimBand,out draw,(now-clock.Changed)/phaseSeconds)){bound.Remove(renderer);return;}
      if(draw.Action.StartsWith("moving_aim_",StringComparison.Ordinal))lowerPhase=ActionRouter.GaitSample(horseSlot-272,alt);
-     if(kind==3 && !selected && clock.Lift && now-clock.Idle<2.533333333)
+     if(kind==3 && !selected && clock.Lift && now-clock.Idle<LiftSeconds)
       draw=new Draw("spear_lift",Math.Min(76,(int)Math.Floor((now-clock.Idle)*30)),draw.Facing);
      if(kind==3 && bridge.Cheer(now,out double cheerSeconds))draw=new Draw("cheer",Math.Min(47,(int)Math.Floor(cheerSeconds*12)),draw.Facing);
     }
@@ -134,10 +154,23 @@ namespace ByzantineBorderRiderActions
    failed=true;log.LogError("[BR_R138] art disabled; restoring existing Preview: "+e);
    bool restored=true;
    foreach(var pair in bound.ToArray())if(pair.Key!=null && ReferenceEquals(pair.Key.sprite,pair.Value.Sprite))
-   {var b=pair.Value;try{original(pair.Key,b.File,b.Image,b.Colour,b.Alternate,b.Chop,b.Transparency);}catch(Exception restore){restored=false;log.LogError("[BR_R138] restoration refused: "+restore.Message);}}
+   {try{Restore(pair.Key,pair.Value);}catch(Exception restore){restored=false;log.LogError("[BR_R138] restoration refused: "+restore.Message);}}
    bound.Clear();clocks.Clear();
    // Retain delegates/assets if unhooking fails, so no renderer references freed textures.
    try{hook?.Dispose();hook=null;original=null;if(restored){bank?.Dispose();bank=null;}}catch(Exception dispose){log.LogError("[BR_R138] cleanup retained assets: "+dispose.Message);}
+  }
+  private static void Restore(SpriteRenderer renderer,Bound b)
+  {
+   Chimp c=bridge.CurrentChimp(renderer);
+   bool lower=c!=null&&ReferenceEquals(renderer,c.sprRenderer),upper=c!=null&&ReferenceEquals(renderer,c.sprRenderer2);
+   if(lower||upper)
+   {
+    int file=lower?c.file1:c.file2,image=lower?c.image1:c.image2;
+    // An empty pooled layer has no valid native request to replay.
+    if(file<=0||image<=0){renderer.sprite=null;renderer.sharedMaterial=null;return;}
+    original(renderer,file,image,lower?c.colour1:c.colour2,lower&&c.altFrame1Set,c.chopFeet,c.transparency);
+   }
+   else original(renderer,b.File,b.Image,b.Colour,b.Alternate,b.Chop,b.Transparency);
   }
  }
 }

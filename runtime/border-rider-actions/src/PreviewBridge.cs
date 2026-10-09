@@ -42,6 +42,8 @@ namespace ByzantineBorderRiderActions
    if(!ReferenceEquals(owner,current)){owner=current;readIdentity=current==null?null:(ReadIdentity)Delegate.CreateDelegate(typeof(ReadIdentity),current,read);}
   }
   internal bool Ghost(SpriteRenderer renderer){Sync();return owner!=null && (bool)armed.GetValue(owner) && isGhost(renderer);}
+  internal SpriteRenderer[] Renderers(){var map=(IDictionary)bindings.GetValue(null);return map==null?new SpriteRenderer[0]:map.Keys.Cast<SpriteRenderer>().ToArray();}
+  internal Chimp CurrentChimp(SpriteRenderer renderer){var map=(IDictionary)bindings.GetValue(null);object b=map?[renderer];return b==null?null:(Chimp)chimp.GetValue(b);}
   internal bool Cheer(double now,out double seconds){seconds=now-(float)cheerStarted.GetValue(null);return (bool)cheerActive.GetValue(null) && seconds>=0 && seconds<4;}
   internal bool Bound(SpriteRenderer renderer,out int id,out int global,out Chimp c)
   {

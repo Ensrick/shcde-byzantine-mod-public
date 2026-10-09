@@ -49,10 +49,30 @@ internal static class RouteChecks
   Yes(ActionRouter.ShotSample(21)<=16&&ActionRouter.ShotSample(22)>16,"nocked arrow at aim, absent at release");
   for(int n=1;n<32;n++)Yes(ActionRouter.ShotSample(n)<=ActionRouter.ShotSample(n+1),"shot clock monotone");
   foreach(int baseSlot in new[]{560,752})for(int f=0;f<8;f++){Yes(ActionRouter.Try(199,baseSlot+23*8+f,baseSlot+23*8+f,false,false,0,0,out Draw d)&&d.Phase==63,"held grounded corpse phase");}
+  foreach(int baseSlot in new[]{560,752})
+  {
+   var seen=new HashSet<int>();int previous=-1;
+   for(int phase=0;phase<24;phase++)for(int sub=0;sub<10;sub++)
+   {
+    ActionRouter.Try(199,baseSlot+phase*8,baseSlot+phase*8,false,false,0,0,out Draw d,sub/10.0);
+    Yes(d.Phase>=previous&&d.Phase-previous<=1,"complete fall has no frame skip/reversal before native corpse hold");previous=d.Phase;seen.Add(d.Phase);
+   }
+   Yes(seen.SetEquals(Enumerable.Range(0,64)),"both falls retain all64 approved frames and held ending");
+  }
   for(int f=0;f<8;f++)foreach(bool selected in new[]{false,true})Yes(ActionRouter.Try(194,1200+f,1200+f,false,selected,8,0,out Draw d)&&d.Facing==f&&d.Action==(selected?"spear_attentive":"spear_relaxed"),"all idle directions and selection");
   foreach(int file in new[]{18,40,44,195})Yes(!ActionRouter.Try(file,1200,1200,false,false,0,0,out _),"stock carrier files excluded");
   foreach(int slot in new[]{-1,400,527,528,559,1456})Yes(!ActionRouter.Try(199,slot,slot,false,false,0,0,out _),"unmapped slots excluded");
   for(int i=0;i<9;i++)for(int sub=0;sub<10;sub++)Yes(ActionRouter.Try(194,128+i*8,128+i*8,false,false,0,0,out Draw d,sub/10.0)&&d.Phase>=0&&d.Phase<40,"complete interpolated thrust");
+  foreach(int band in new[]{-1,0,1})for(int attack=0;attack<2;attack++)
+  {
+   var seen=new HashSet<int>();int previous=-1;
+   for(int i=0;i<9;i++)for(int sub=0;sub<10;sub++)
+   {
+    ActionRouter.Try(194,128+(attack*9+i)*8,128,false,false,0,band,out Draw d,sub/10.0);
+    Yes(d.Phase>=previous&&d.Phase-previous<=1,"approved thrust and recovery have no frame skip/reversal");previous=d.Phase;seen.Add(d.Phase);
+   }
+   Yes(seen.SetEquals(Enumerable.Range(0,40)),"both native attacks preserve every approved source frame including final recoil");
+  }
   if(assets!=null)
   {
    AssetContract.VerifyHashes(assets);

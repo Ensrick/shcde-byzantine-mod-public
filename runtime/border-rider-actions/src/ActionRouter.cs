@@ -44,14 +44,20 @@ namespace ByzantineBorderRiderActions
    {
     // Two native contacts per1.8s loop become two complete0.9s lance attacks.
     double phase=((horseSlot-128)/8)%9+Math.Max(0,Math.Min(.999,nativeFraction));
-    int contact=aimBand>0?17:18;
-    int sample=phase<=7?(int)Math.Round(phase*contact/7.0):(int)Math.Round(contact+(phase-7)*(39-contact)/2);
+    // Preserve the approved full action's uniform clock, including recovery.
+    // Hurt-audio counters7/16 are not collision/DPS events; forcing the tip's
+    // apex onto those counters would cram >half the recovery into0.2s.
+    int sample=Math.Min(39,(int)Math.Floor(phase*40/9));
     draw=new Draw(aimBand>0?"high":aimBand<0?"low":"medium",sample,facing);return true;
    }
    if(horseSlot>=560 && horseSlot<=943)
    {
     bool arrow=horseSlot>=752;int phase=(horseSlot-(arrow?752:560))/8;
-    draw=new Draw(arrow?"arrow_death":"death",(int)Math.Round(phase*63.0/23),facing);return true;
+    // Native fall phases advance every75ms, then hold the final corpse.
+    // The driver presents the intervening approved frames without changing
+    // native death/fade state or delaying that held grounded ending.
+    int sample=phase==23?63:(int)Math.Floor((phase+Math.Max(0,Math.Min(.999,nativeFraction)))*63/23);
+    draw=new Draw(arrow?"arrow_death":"death",sample,facing);return true;
    }
    if(horseSlot>=1200 && horseSlot<=1455)
    {
@@ -60,7 +66,7 @@ namespace ByzantineBorderRiderActions
    }
    return false;
   }
-  // Spear-contact samples17(high)/18(medium,low) were measured in saved source,
-  // see evidence/attack-contact.json. These are visual/audio alignment, not DPS.
+  // Source tip apex17(high)/18(medium,low) is measured in attack-contact.json;
+  // native swish/clash/hurt audio is forwarded unchanged, not retimed as damage.
  }
 }

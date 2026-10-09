@@ -1,5 +1,6 @@
 using Mono.Cecil;
 var game = args[0];
+if(game=="playback"){PlaybackPlan.Write(args[1]);return;}
 if(game=="lifecycle"){LifecycleChecks.Run(args[1]);return;}
 if(args.Length>1 && args[1]=="test"){RouteChecks.Run(game,args.Length>2?args[2]:null);return;}
 foreach (var (path, names) in new [] {

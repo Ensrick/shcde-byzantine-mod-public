@@ -62,3 +62,12 @@ At completion: audit the resulting action manifests, render a native-scale
 animation/variant proof, implement and check private routing, commit that
 version, then stage/install with the repository's dependency/ABI/rollback gates.
 The author launches and tests the game.
+
+October9 integration: the29-action Bay/Chi-Rho bank is fully exported and
+hash-verified in `runtime/border-rider-actions/assets`; the companion's README
+and review records define its source/installation/live-acceptance gates. R138's
+raw `target_facing` is nominal export metadata, not a native heading assignment.
+The source positive-Z relative turn corresponds to decreasing native facing:
+native target = `(horse - relativeAim + 8) & 7`. The companion uses the reverse
+lookup `(horse - target + 8) & 7`; it never reads that nominal metadata as native
+unit state. Additional variants/disease/hybrid pursuit remain open.

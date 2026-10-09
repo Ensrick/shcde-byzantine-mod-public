@@ -30,10 +30,16 @@ approved pixels. The first use of a track may produce a short loading pause.
 
 The standing source idles run at their10.67s clock, selected units use attentive
 spear idle, and returning from riding/melee uses the approved2.53s spear lift.
+Deselection from attentive idle also uses that lift; its end joins relaxed
+phase0 before starting the relaxed clock (see `LIFT_JOIN_REVIEW.md`).
 Native melee's two contact phases map to two complete0.9s lance thrusts with
 intermediate frames; attack sounds/damage cadence stay with their existing
-owners. The existing developer Cheer invokes the approved four-second cheer.
-Both approved falls end on their exact grounded source frame63 and native fade.
+owners. The full action plays uniformly; native hurt-audio counters are not
+treated as damage or a reason to truncate recovery. The existing developer Cheer
+invokes the approved four-second cheer. Both falls interpolate within the native
+75ms fall phases, end on their exact grounded source frame63 and keep native fade.
+The driver also discovers already-painted exact Border Riders once per second,
+so late sprite/shader readiness cannot leave a whole old rest loop on screen.
 
 This initial art test is **Bay/Chi-Rho only**. The six horse coats and additional
 shield-pattern atlas exports, disease-without-blood bank, and automatic hybrid
@@ -56,7 +62,8 @@ The production-source lifecycle harness exercises Begin, delayed readiness,
 private identity bridge, managed paint forwarding, driver, final sprite/material
 assignment, owner changes, selected/rest/lift/cheer/melee/death, load/reset,
 recycled IDs, incompatible carrier, changed dependency hash, missing texture,
-another mod's result, paired ghosts and active-cache protection. **Boundaries**:
+another mod's result, late-painted renderers, paired ghosts and active-cache
+protection. **Boundaries**:
 Unity/texture/shader/scene loop, MonoMod dispatch and the native unit store are
 test doubles. Actual installed metadata and the net481 build/whole-install ABI
 are checked separately. These tests do not prove live initialization, appearance,

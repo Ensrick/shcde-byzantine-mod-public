@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "utc": "2026-10-09T19:42:08.331514+00:00",
+  "observed": "Production Runtime tick skips to relaxed phase15 after spear lift instead of approved joining phase0",
+  "installed": false,
+  "source_sha256": "621b672f882836f613795c3c907f574210bc8f5513f1a463232790e3926145b7",
+  "evidence": "evidence/lift-join-baseline.txt",
+  "boundary": "Fake Unity/MonoMod dispatch/native store; actual production Runtime and ArtBank"
+}
