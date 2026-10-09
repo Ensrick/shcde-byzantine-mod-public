@@ -55,18 +55,31 @@
   "facings": 8,
   "preview_tail_frames": 0,
   "native_delivery": {
-    "status": "pending together with the new atlas",
+    "status": "FINAL: controller61 beats and full64-phase cut bank to be delivered together",
     "simulation_hz": 40,
     "nearest_cycle_updates": 61,
     "quantized_seconds": 1.525,
     "rule": "All64 active phases, including the final recovery sample; chain immediately. Do not use the installed legacy48-phase/108-update cut clock for this new bank."
   },
   "cloak_return_guard": {
-    "state": "RED/open",
+    "state": "AUTHOR_RESOLVED",
     "source_evidence": "art/icon_bearer/review/varangian_cut_response_r12/settle_audit.json",
-    "author_waiver": null
+    "author_waiver": null,
+    "historical_measured_state": "RED/open",
+    "author_verdict": {
+      "date": "2026-10-08",
+      "author_words": "Install, the the cloak rest issue is fixed",
+      "scope": "Cloak rest visually resolved by author; install the unchanged R17 source at approved R19 80% timing. Historical measured diagnostics retained, not rewritten."
+    }
   },
   "exported": false,
   "installed": false,
-  "release_ready": false
+  "release_ready": false,
+  "freeze_state": "FINAL",
+  "installation_authorization": {
+    "date": "2026-10-08",
+    "author_words": "Install, the the cloak rest issue is fixed",
+    "scope": "Cloak rest visually resolved by author; install the unchanged R17 source at approved R19 80% timing. Historical measured diagnostics retained, not rewritten."
+  },
+  "delivery_record": "art/icon_bearer/review/varangian_cut_install_r20/INSTALL_CURRENT.json"
 }
