@@ -89,6 +89,10 @@ def _prefix():
 PFX = _prefix()
 # left out of the ground shadow, as the earlier Icon Bearer atlas: the standard (a long line on the ground), the banner
 # and its fittings (their shadows would lie apart from the pole's), and the flat blood pool
+INPUTS += ('runtime/preview/tools/icon_bearer_spathion.py',
+           'art/icon_bearer/review/spathion_install_r1/approved_r3_prop_meshes.blend',
+           'art/icon_bearer/review/spathion_install_r1/asset.json',
+           'art/icon_bearer/review/spathion_fit_r1/APPROVAL.json')
 SHADOW_EXCLUDE = ("IB_Icon_Standard", "IB_Standard_Ornaments", "IB_R45_Conforming", PFX + "IB_Banner",
                   PFX + "IB_Standard_Side_Cloth", PFX + "Pendant", PFX + "Conforming", PFX + "Blood")
 FACINGS = range(8)
@@ -112,6 +116,8 @@ def frames(block):
 class Posing:
     def __init__(self):
         import anim_cookbook as ac
+        import icon_bearer_spathion
+        self.gear_receipt = icon_bearer_spathion.apply()
         digest = hashlib.sha256(BLEND.read_bytes()).hexdigest()
         if digest != SHA:
             raise SystemExit(f"{BLEND}: SHA-256 {digest} is not the approved {SHA}")

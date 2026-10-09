@@ -1,0 +1,61 @@
+{
+  "schema": "icon-bearer-approved-props/1",
+  "approval": "art/icon_bearer/review/spathion_fit_r1/APPROVAL.json",
+  "source_sha256": "fe55a37b749c3b716c58f981bceaa99165f54244251cfe3bf55419b8e4e9b425",
+  "frame": 265,
+  "asset": "art/icon_bearer/review/spathion_install_r1/approved_r3_prop_meshes.blend",
+  "sha256": "69b180fdb1dd9393ecd64e52d2f10cace6e62da9c1e5dd73f20527ccde8d23c1",
+  "meshes": {
+    "IB_Approved_R3_Sword": {
+      "parts": [
+        "Drawn_Blade_base_cuff",
+        "Drawn_Continuous_rounded_grip_and_pommel",
+        "Drawn_Left_finial_collar",
+        "Drawn_Left_quillon_finial",
+        "Drawn_Pommel_rivet_1_-1",
+        "Drawn_Pommel_rivet_1_1",
+        "Drawn_Pommel_rivet_2_-1",
+        "Drawn_Pommel_rivet_2_1",
+        "Drawn_Right_finial_collar",
+        "Drawn_Right_quillon_finial",
+        "Drawn_Short_straight_quillons",
+        "Drawn_Straight_double_edged_blade"
+      ],
+      "vertices": 1332,
+      "polygons": 1284,
+      "materials": [
+        "04_Burnished_brass",
+        "05_Dark_wood_grip",
+        "08_Blackened_iron_pins",
+        "03_Aged_gilt_brass",
+        "01_Polished_steel"
+      ],
+      "local_frame": "IB_Spathion",
+      "custom_normals": false
+    },
+    "IB_Approved_R3_Scabbard": {
+      "parts": [
+        "Sheathed_Brass_chape",
+        "Sheathed_Leather_over_wood_core",
+        "Sheathed_Lower_brass_suspension_band",
+        "Sheathed_Lower_suspension_ring",
+        "Sheathed_Upper_brass_suspension_band",
+        "Sheathed_Upper_leather_hanger",
+        "Sheathed_Upper_suspension_ring",
+        "IB_R2_Belt_Suspension_Bridge"
+      ],
+      "vertices": 544,
+      "polygons": 484,
+      "materials": [
+        "03_Aged_gilt_brass",
+        "06_Wine_brown_leather",
+        "04_Burnished_brass",
+        "07_Suspension_leather",
+        "Vanguard_Scabbard_Leather"
+      ],
+      "local_frame": "IB_Scabbard",
+      "custom_normals": true
+    }
+  },
+  "method": "Evaluated approved pieces joined in original prop local frames; no pose or action edits."
+}

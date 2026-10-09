@@ -21,6 +21,10 @@ INPUTS = ('art/icon_bearer/final_scenes/' + STEM + '/' + BLEND.name,
           'runtime/preview/tools/unit_icon_bearer_attacks.py',
           'runtime/preview/tools/unit_icon_bearer_victory.py',
           'art/icon_bearer/review/victory_r8/CURRENT.json')
+INPUTS += ('runtime/preview/tools/icon_bearer_spathion.py',
+           'art/icon_bearer/review/spathion_install_r1/approved_r3_prop_meshes.blend',
+           'art/icon_bearer/review/spathion_install_r1/asset.json',
+           'art/icon_bearer/review/spathion_fit_r1/APPROVAL.json')
 SHADOW_EXCLUDE = attacks.SHADOW_EXCLUDE + (
     'IbVictoryR11_IB_Banner', 'IbVictoryR11_IB_Standard_Side_Cloth',
     'IbVictoryR11_Pendant', 'IbVictoryR11_Conforming')
@@ -32,6 +36,8 @@ def frames(block):
 class Posing(attacks.Posing):
     def __init__(self):
         import anim_cookbook as ac
+        import icon_bearer_spathion
+        self.gear_receipt = icon_bearer_spathion.apply()
         current = json.loads((base.REPO / 'art/icon_bearer/review/victory_r8/CURRENT.json').read_text())
         assert current['export_authorized'] and current['candidate_sha256'] == SHA
         assert hashlib.sha256(BLEND.read_bytes()).hexdigest() == SHA

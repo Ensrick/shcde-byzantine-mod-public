@@ -25,6 +25,10 @@ BLEND = base.ROOT/STEM/(STEM+'_LOCAL.blend')
 BLOCKS = ['thrust','cut']
 INPUTS = tuple(str(base.ROOT/s/(s+'_LOCAL.blend')).replace(str(base.REPO)+os.sep,'').replace('\\','/') for s,h,a,b in SCENES.values()) + ('runtime/preview/tools/unit_icon_bearer_final.py','runtime/preview/tools/unit_icon_bearer_attacks.py')
 INPUTS += ('runtime/preview/tools/icon_bearer_cut_timing.py', 'art/icon_bearer/cut_playback.json', CUT_PLAYBACK['review'])
+INPUTS += ('runtime/preview/tools/icon_bearer_spathion.py',
+           'art/icon_bearer/review/spathion_install_r1/approved_r3_prop_meshes.blend',
+           'art/icon_bearer/review/spathion_install_r1/asset.json',
+           'art/icon_bearer/review/spathion_fit_r1/APPROVAL.json')
 SHADOW_EXCLUDE = base.SHADOW_EXCLUDE + ('IB_R84_Native_IB_Banner','IB_R84_Native_IB_Standard_Side_Cloth','IB_R84_Pendant','IB_R84_Conforming','IB_R94_Thrust_IB_Banner','IB_R94_Thrust_IB_Standard_Side_Cloth','IB_R94_Thrust_Pendant','IB_R94_Thrust_Conforming')
 SHADOW_EXCLUDE += ('IB_Cut_Response_R15_Banner_', 'IB_Cut_Response_R15_Pendant_', 'IB_Cut_Response_R15_Conforming_')
 def frames(block):
@@ -34,6 +38,8 @@ def frames(block):
 class Posing(base.Posing):
     def __init__(self):
         import anim_cookbook as ac
+        import icon_bearer_spathion
+        self.gear_receipt = icon_bearer_spathion.apply()
         assert hashlib.sha256(BLEND.read_bytes()).hexdigest()==SHA, 'Approved scene changed'
         self.rep=json.loads((BLEND.parent/'receipt.json').read_text())
         assert self.rep['candidate_sha256']==SHA
