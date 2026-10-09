@@ -328,3 +328,10 @@ its separately credited CC BY-NC4.0 model terms. This is local offline review,
 not installed sprites. Exact sources, licences, input hashes and adaptations:
 companion art/animals/downloads_r2/source_receipts.json and wolf_rest_r9/README.md.
 
+## Landscape boar personal review restriction2026-10-09
+
+| Asset | Creator | Licence limitation | Source |
+| --- | --- | --- | --- |
+| Animated Realistic Boar – 3D Animal Model | AnimalMesh 3D | Personal-use-only page terms; CC BY metadata conflict unresolved | https://sketchfab.com/3d-models/f672a7fd93e84997b80a54ba30956111 |
+
+Local personal preview only; not cleared for public distribution or shipped sprites. Exact primary source receipt and hashes in companion landscape art/animals/bear_boar_r1/BOAR_PERSONAL_INTAKE.json. Release model key landscape_animalmesh_boar_personal_review BLOCKED.
