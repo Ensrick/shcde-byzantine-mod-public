@@ -1,0 +1,26 @@
+{
+  "state": "REJECTED",
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "case": "single_outward_v2",
+  "reason": "Verified intended collision settings still fail actual helmet/head contacts during fall; stopped.",
+  "artifacts": {
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "51feb5ecc3e5d26a34ecdc357fecf578e5074ab2cb2e763ced0d21e96f378e59",
+    "progress.json": "11e559e91e728c0489552517072ab777b0fe500c65dab085b711521b78f53efd",
+    "rejection.json": "276dcdea780710e3ed7b2f4a7a5536dff7a03a8664c384ba181579130274e5d9",
+    "preview_140.npz": "1b970b3a387edf8a8a3830666c72973e93d8e9a4f4f312642680ddcba83c35e4",
+    "preview_210.npz": "a9162dee8bbfc102347b06c87346c88207044de46e0316f36c7a0c022370dea7",
+    "collider_response_audit.json": "040b82d5b0829ec49018e3e0f69289f6f10b54ef642f61fd13edb9d039b42f32",
+    "helmet_collision_ownership.json": "7c9bd12a5d53f344d589d4372bd223f788fe9ad6bd4e58976762253ee2176601",
+    "pinned_geometry_140.json": "6ba3d05ba963c91d3b83e5e27c9a1985fc49762ccac2558817c52f4e2163a259",
+    "effective_recipe.py": "a47ac89ff8c5f6e4ce57119fd3539c6075ac17388d8e3b5336025c5a65e5a214",
+    "true_head_core_preflight.json": "ed49c6c267ea8547c8bc85f295f859da84a7fed322b23ae214a215790bfb1fe6",
+    "true_head_core_geometry.npz": "2d56bf67ee49037d2db29bfb22765f353ec5fcb35e7b20200b6e912202d01d33"
+  },
+  "subsequentDiagnostic": "Used-head core preflight fails its own containment check and target clearance; invalid/unaccepted representation, no core inserted or simulated.",
+  "protectedSourceHashes": {
+    "approved_original_death": "f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9",
+    "approved_r13_idle": "68d0168cf961e3589bb89bfb4911657a09ef0040ee08aa9165a61ab851e9bbd4",
+    "approved_r11_diagonal": "45cdd4437288d5b2bf4f7d46d889dadbc04450a1780f5f587a7b7d5cc5468fca"
+  }
+}

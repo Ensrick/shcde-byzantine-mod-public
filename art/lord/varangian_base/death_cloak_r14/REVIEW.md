@@ -487,3 +487,26 @@ Process lesson: compiling generated text does not verify its scope. Multiline
 replacements inside an indented loop must retain indentation on every inserted
 line, or use a single helper call. Check actual scene settings before simulation
 and on reopen; a post-solve declaration cannot catch incorrect startup cheaply.
+
+## Latest checkpoint: death cloak not ready
+
+Single-outward V2 subsequently fails helmet contact at140 and head/helmet
+contact at210 despite its correct startup settings. It was stopped; no complete
+replay, full-action movie or proposal exists. A read-only140-phase probe finds
+no fully fixed edge/face crossing; that specific hypothesis is not reproduced.
+The observed failure does not identify a unique root cause.
+
+`preflight_true_head_core.py` excludes21 unused source vertices and collects
+1550 actual used head vertices over649 poses in the real Head-bone frame. The
+resulting private diagnostic hull is head-sized, but its own containment check
+fails (0.307877 local units) and it reports1407 unsafe target samples. This is
+an invalid/unaccepted proxy preflight, not evidence that a conservative physical
+head core has been constructed. No core is added to a scene or simulated.
+Its script and receipt are retained; executed script bytes are frozen.
+
+R13 softer idle remains author-approved. Original death body, hands, mace,
+armour, action, original scenes and prior approved attacks are preserved. All
+R14 death-cloak trials remain rejected or diagnostic. U-LORD-02/03 remain open.
+No game/desktop, sprites, export or installation. The next repair needs a
+validated garment/collision construction; repeating response-flag changes or
+calling safe attachment points a full cloth pass would not resolve this failure.

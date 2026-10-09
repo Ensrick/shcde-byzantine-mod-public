@@ -5,14 +5,25 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
-**Latest state:** `single_outward_v2` is an unapproved native experiment. The
+**Latest state:** no review-ready death-cloak candidate. `single_outward_v2`
+was stopped and REJECTED: helmet contacts at140 and head/helmet contacts at210
+persist despite its verified intended settings. No full replay/movie, proposal,
+sprites or installation. The following startup facts do not constitute a pass.
+The
 actual helmet alone uses outward normal response; the added wall is archived
 inactive. All27 actual body/gear colliders retain correct ownership, only1 has
 normal response, and its geometry matches the original at nine poses. Actual
 settings are checked before and throughout physics, not merely asserted after
 the solve. No self-contact or object-contact exclusions.120 target/rest/controller
 coordinates equal the previously649-time audited fixture. Standing120 is clear;
-full fall/garment/preservation/visual/transport gates remain pending.
+the subsequent fall fails. `REJECTED_SINGLE_OUTWARD_V2.json` binds the evidence.
+
+The subsequent read-only used-head convex-core preflight also cannot authorize
+a solve: it reports1407 unsafe target samples and fails its own head-containment
+check. Therefore its claimed conservative representation is not validated. No
+core was inserted and no physical correction or root cause is established.
+Do not promote this diagnostic or loosen target/whole-garment gates to pass it.
+Approved R13 idle and original approved death body/action remain preserved.
 
 `single_outward_v1` is REJECTED on startup-contract mismatch: a multiline edit
 dedented the normal flag and collider-list append from the creation loop. Actual
