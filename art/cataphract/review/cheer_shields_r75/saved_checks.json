@@ -1,0 +1,132 @@
+{
+  "scene_sha256": "469bbcbd6898ad66a973003690e400f2b6eb2173bcac2c62982a595d6e3d7d5b",
+  "source_sha256": "20c6cfe5cea59f36037c74c12b2c8a0cf0d7c5a3aab2daf3ef28e34fc5287c26",
+  "integer_and_half_phases": 361,
+  "shield_samples": 5776,
+  "variants": {
+    "almond_kite/chevrons_white": {
+      "samples": 361,
+      "max_local_deviation_m": 3.11984959866507e-07,
+      "failures": []
+    },
+    "almond_kite/chevrons_gold": {
+      "samples": 361,
+      "max_local_deviation_m": 3.11984959866507e-07,
+      "failures": []
+    },
+    "almond_kite/diagonal_white": {
+      "samples": 361,
+      "max_local_deviation_m": 3.0560748998098575e-07,
+      "failures": []
+    },
+    "almond_kite/diagonal_gold": {
+      "samples": 361,
+      "max_local_deviation_m": 3.0560748998098575e-07,
+      "failures": []
+    },
+    "almond_kite/chi_rho_gold": {
+      "samples": 361,
+      "max_local_deviation_m": 3.0560748998098575e-07,
+      "failures": []
+    },
+    "almond_kite/cross_bs_gold": {
+      "samples": 361,
+      "max_local_deviation_m": 3.0560748998098575e-07,
+      "failures": []
+    },
+    "almond_kite/four_discs_gold": {
+      "samples": 361,
+      "max_local_deviation_m": 3.0560748998098575e-07,
+      "failures": []
+    },
+    "almond_kite/crescent_star": {
+      "samples": 361,
+      "max_local_deviation_m": 3.0560748998098575e-07,
+      "failures": []
+    },
+    "almond_kite/flower_border": {
+      "samples": 361,
+      "max_local_deviation_m": 3.0560748998098575e-07,
+      "failures": []
+    },
+    "sentinel_round/chi_rho": {
+      "samples": 361,
+      "max_local_deviation_m": 2.420632694288827e-07,
+      "failures": []
+    },
+    "sentinel_round/flower_border": {
+      "samples": 361,
+      "max_local_deviation_m": 2.420632694288827e-07,
+      "failures": []
+    },
+    "sentinel_round/crescent_star": {
+      "samples": 361,
+      "max_local_deviation_m": 2.420632694288827e-07,
+      "failures": []
+    },
+    "sentinel_round/tetragrammatic_cross": {
+      "samples": 361,
+      "max_local_deviation_m": 2.420632694288827e-07,
+      "failures": []
+    },
+    "sentinel_round/four_discs_cross": {
+      "samples": 361,
+      "max_local_deviation_m": 2.420632694288827e-07,
+      "failures": []
+    },
+    "sentinel_round/scalloped_star": {
+      "samples": 361,
+      "max_local_deviation_m": 2.420632694288827e-07,
+      "failures": []
+    },
+    "sentinel_round/diamond_ring": {
+      "samples": 361,
+      "max_local_deviation_m": 2.420632694288827e-07,
+      "failures": []
+    }
+  },
+  "checked_body_and_both_weapons": [
+    "CC0_Eyebrows",
+    "CC0_Eyes",
+    "CC0_Head_Only",
+    "Byzantine_Mail_Front_Slit_Liner",
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Kenchoo_Sphere",
+    "Kenchoo_Sphere.001",
+    "Cataphract_Lance",
+    "Cataphract_Helmet",
+    "Cataphract_Plume",
+    "Cataphract_Cloak_Brooch",
+    "Cataphract_Varangian_Torso_R1",
+    "Cataphract_Native_Cloth_Cloak_R1",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+    "Cataphract_Varangian_Gloved_Hands_R2",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R6_Original_Straps_Stirrups",
+    "Cataphract_R6_Team_Saddle_Blanket",
+    "Cataphract_R6_Curved_Saddle_Seat",
+    "Cataphract_R6_Curved_Pommel",
+    "Cataphract_R6_Curved_Cantle",
+    "Cataphract_R6_Curved_Leather_Flap_R",
+    "Cataphract_R6_Curved_Leather_Flap_L",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R8_Fitted_Throat_Neck_Armor",
+    "Cataphract_R9_Joined_Poll_Face_Armor",
+    "Cataphract_R10_Eye_Blinder_L",
+    "Cataphract_R10_Eye_Blinder_R",
+    "Cataphract_R10_Team_Leather_Bridle",
+    "Cataphract_R10_Leather_Reins",
+    "Cataphract_R10_Hind_Leather_Hem",
+    "Cataphract_R12_Leather_Tail_Parting_Edges",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+    "Cataphract_R13_Arched_Tail_Opening_Leather",
+    "Cataphract_R15_Split_Front_Leather_Hem",
+    "Cataphract_R15_Open_Front_Seam_Leather",
+    "Cataphract_Mace"
+  ],
+  "protected_rider_horse_weapon_cloth_max_error": 0.0,
+  "original_meshes_materials_preserved": true,
+  "native_guard_failures": [],
+  "status": "NUMERICAL PASS ONLY",
+  "scope": "Every accepted appearance, actual static MASK surface, 361 phases and both mounted weapons. Sampled triangle crossings only, not continuous/contained contacts or other actions/loadouts/game."
+}

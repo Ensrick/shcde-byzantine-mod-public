@@ -1,0 +1,19 @@
+{
+  "status": "PROPOSED: native compatibility and complete visual self-review finished; author verdict pending, no export/install.",
+  "source": "art/cataphract/review/lance_cheer_r74/_work/Cataphract_Lance_Cheer_R74_Review.blend",
+  "source_sha256": "20c6cfe5cea59f36037c74c12b2c8a0cf0d7c5a3aab2daf3ef28e34fc5287c26",
+  "shield_master_receipt": "art/cataphract/review/shared_shield_drop_r72/scene_receipt.json",
+  "shield_master_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "allowed_changes": [
+    "append accepted shield appearances from exact R72 master",
+    "hide source round shield render parts",
+    "swap shield visibility and native held weapon visibility for reviews",
+    "review cameras only"
+  ],
+  "protected": [
+    "all original meshes/materials/animation data",
+    "finger poses and original native limits",
+    "complete rider/horse/cloth motion"
+  ],
+  "reference": "Human-authored KayKit Knight Cheer CC0 inspected/adapted in approved R73. This is an equipment compatibility check, not new motion."
+}

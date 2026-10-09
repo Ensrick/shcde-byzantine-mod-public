@@ -1,0 +1,49 @@
+{
+  "native_scene_sha256": "469bbcbd6898ad66a973003690e400f2b6eb2173bcac2c62982a595d6e3d7d5b",
+  "media": [
+    {
+      "path": "mace.gif",
+      "sha256": "b22489436df13924cba89dada35e715343f2813b6ac675beaf945f31536615b7",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "mace.mp4",
+      "sha256": "af92692238d4c5439a934e577e25354ce6dabcd24c29f274ade83bacfc2325c8",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "lance.gif",
+      "sha256": "2d1420ba9c779ab1f9d1cbfcc0132edf0bed1159f465c939ebbf59baff909134",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "lance.mp4",
+      "sha256": "789919ab0c7bdd32fe160bc60e6a5ccc2b689f367a422c266187729ffbebb4f3",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "contact_angles.jpg",
+      "sha256": "2d90d0efc0cd65bf30538fe9f76e81c8e431ebae8f0a7686e590f1b8f394a6f5",
+      "scope": "Both kite/weapon combinations, two additional cameras and seven exact phases."
+    },
+    {
+      "path": "raised_shields.jpg",
+      "sha256": "5ffc163896451a5804731ea4666117d6c337edbd39fad18e922eaed44b737fb7",
+      "scope": "All16 accepted shield appearances in the same raised-lance phase; fit/detail crops, not full lance framing."
+    },
+    {
+      "path": "kite_cheers.gif",
+      "sha256": "f7f25e451f2fc16fe157624d213e743e82f59c4be01e9fb93b853713fedd16eb",
+      "scope": "Both complete native91-frame clips side by side, same phase/time and background/title only."
+    }
+  ],
+  "processing": "Native render alpha composited over dark gray; titles, gallery resize and lossy video encoding only. No generated/postpainted model details."
+}

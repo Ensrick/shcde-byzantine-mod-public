@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "view": "mace",
+      "decoded_frames": 91,
+      "decoded_fps": 20.0,
+      "minimum_psnr_db": 39.74766696111304,
+      "mean_psnr_db": 40.76293480103269,
+      "native_start_end_pixel_max_difference": 0,
+      "native_start_end_pixel_mean_difference": 0.0,
+      "video_sha256": "af92692238d4c5439a934e577e25354ce6dabcd24c29f274ade83bacfc2325c8",
+      "scope": "Codec integrity and rendered endpoint comparison only; decoded sheets require visual inspection."
+    },
+    {
+      "view": "lance",
+      "decoded_frames": 91,
+      "decoded_fps": 20.0,
+      "minimum_psnr_db": 39.13835936167471,
+      "mean_psnr_db": 40.12242367329781,
+      "native_start_end_pixel_max_difference": 0,
+      "native_start_end_pixel_mean_difference": 0.0,
+      "video_sha256": "789919ab0c7bdd32fe160bc60e6a5ccc2b689f367a422c266187729ffbebb4f3",
+      "scope": "Codec integrity and rendered endpoint comparison only; decoded sheets require visual inspection."
+    }
+  ]
+}

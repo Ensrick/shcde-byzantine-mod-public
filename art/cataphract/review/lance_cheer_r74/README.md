@@ -27,3 +27,7 @@ These finite samples do not certify continuous collision, other loadouts, sprite
 `quarter.gif` / `quarter.mp4`, `right.gif` / `right.mp4` and `rear_quarter.gif` / `rear_quarter.mp4` show the full action and recovery. `angles.jpg` has five camera angles across eight labeled phases; `grip.jpg` has four native close-ups. All248 native renders are retained locally. All228 decoded movie frames (ten sheets), the gallery and four close-ups were inspected; see `self_review.json`. All three native start/end image comparisons are pixel-identical.
 
 State: **PROPOSED**, complete self-review, author verdict pending. Mace cheer acceptance is recorded separately in R73. Other action/equipment combinations, carrier/sprite export, installed receipts and in-game acceptance remain open.
+
+## Author verdict, 2026-10-09
+
+Shown complete lance cheer **3D-APPROVED**: “Good enough, NEXT!” Exact candidate72ecc3f8 and scope are in `author_approval.json`. Earlier proposal/check receipts are historical; approved sources stay unchanged. Shield compatibility proceeds separately in R75. No game install.
