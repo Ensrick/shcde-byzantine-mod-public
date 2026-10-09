@@ -1,0 +1,67 @@
+# Current death-cloak construction
+
+This supersedes the static join/fit route in REPRODUCE.md. All earlier recipes
+and rejected output folders remain evidence, not current review candidates.
+The author approved R13 idle with **"Good, next!"**; this pass is death only.
+No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
+
+1. Preserve the original approved death scene/hash in REVIEW.md, R13 idle and
+   prior approved attacks. Start the lower-sheet recipe from that exact source:
+   `native_fitted_margin.py` produces `native_v11`. Its saved649-sample asset,
+   body/weapon, lower-sheet contact and floor receipts are required inputs.
+2. `sew_death.py` creates `sewn_v1/Lord_Death_Cape_R14.blend`. That static cloak
+   **fails** its connector/body gate and is not approved. Here it supplies only
+   the connected2580-vertex garment domain, UVs/materials and unchanged approved
+   body/action. Its non-cloak preservation receipts remain valid, separately
+   from its failed cloak. Do not present it or partial `review_v1` frames as passed.
+3. `run_unified_native.ps1 -Scene INPUT -Directory FRESH_OUTPUT -Tag UNIQUE`
+   runs `native_unified_rear_pins.py` on that connected input. Current output
+   is `C:/CodexArtBackups/lord-varangian/death_cloak_r14/unified_v4`.
+   It preserves all source data/actions, hides the old displayed garment, and
+   simulates a copied connected mantle/seam/cape. The fixed rest is the fitted3D
+   garment, not the old flat lower-sheet rest. It uses the33 rear collar points
+   whose trajectories were already inspected in the original lower-sheet audit;
+   the front mantle remains free to respond to the head. Verify the **actual
+   selected mass-group weights**, not a group's name or height threshold.
+   Private collision copies include every nonempty displayed body/equipment part
+   and a z0 floor. Gravity only; no wind/noise, projection, smoothing or loop closure.
+4. Keep raw samples, effective recipe and editable setup separate from replay.
+   Await actual Blender exit0. This heavier solve has a30-minute hard bound.
+   The current live run was safely transferred from the original15-minute
+   waiting launcher to `finish_owned_native.ps1`, after exact child/parent
+   command checks. That helper retires only the waiting parent; the original
+   Blender child/inputs continue. Its separate receipt records actual exit.
+   Fresh reproduction uses the proper30-minute launcher and needs no transfer.
+5. On the saved replay, run `audit_unified.py`, `audit_unified_floor.py` and
+   `audit_unified_structure.py`; on the saved editable setup run
+   `audit_rear_pin_weights.py`, mode `expect-cleared`. Refuse any failed receipt.
+   All649 half-native/quarter-original sample times remain required. Full new
+   garment including actual2mm Solidify shell is checked against body/equipment
+   and floor, rather than exempting a newly altered mantle patch. All65 seam
+   triangles retain connected topology and a nonzero-area gate. Source face,
+   UV/material layout and original rig/assets/actions/body must be preserved.
+   Garment trajectories are newly simulated; they are not the old sheet samples.
+6. Render five diagnostic poses with `render_phases.py` if useful. Inspect them
+   separately from a complete action. `run_full_render.ps1` renders both
+   `game_rear` and `quarter` into `review_unified_v4/cycles_*`;325 native frames
+   each, actual atlas lights/material/tint, Cycles16 samples/OIDN,240x320 per view.
+   Copy the current report to `review_unified_v4/report.json`. No scene saves.
+7. Python `package_action.py REVIEW_DIR montage_unified_v4`, then
+   `../rear_cloth_r10/prepare_contact_pages.py montage_unified_v4/overview
+   contact_pages_unified_v4`. Inspect all325 samples on17 still pages, plus
+   diagnostic close-ups. Encode with `encode_action.py`; decode first/middle/final
+   with `verify_transport.py` into `decode_unified_v4` and run
+   `../rear_cloth_r10/check_transport_pixels.py`. Video must preserve325frames,
+   60fps, complete fall and corpse hold without invented/interpolated frames.
+8. Only after those checks and full authoring-agent still inspection, run
+   `finalize_unified_review.py ROOT VIDEO`. `finalize_review.py` belongs to the
+   rejected static-fit route and must not finalize this construction. Commit
+   only this chat's recipe/evidence paths and row-owned Lord tracking. Keep
+   PROPOSED pending author review; no whole-unit or in-game acceptance claim.
+
+Coverage is sampled, not continuous collision or universal cloth self-contact.
+Still-sequence inspection is not real-time playback or independent review.
+Mass0.05 is a Blender setting, not a calibrated garment weight. New shell is
+2mm throughout; the archived mantle originally had3mm thickness. Inputs still
+require the exact external scenes/textures, Blender/NumPy/Pillow and local
+preservation helper. This is not a self-contained fresh-clone model package.

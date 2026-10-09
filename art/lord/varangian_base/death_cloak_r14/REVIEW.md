@@ -1,0 +1,222 @@
+# Lord death cloak R14
+
+Current request: "Good, next!" approves R13 softer idle and advances to the
+remaining death cloak. R13 approval is recorded separately without rewriting
+its proposal. Required actions and earlier motion approval come from
+`../../CODEX_HANDOFF_2026-10-07.md` and `../CHECKLIST.md`.
+
+Source: `D:/CodexArtBackups/lord-varangian/cloaked_r9/Lord_Melee_Death.blend`,
+SHA256 `f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9`.
+Approved action `Varangian_Danish_Forward_Fall_R4`, frames0–162 at30fps.
+Preserve body motion, native rig, fists, mace, outfit, material graphs, images
+and original action datablocks. Only cape and its private simulation change.
+Original mantle already dips below z0 in the corpse pose; floor checks on the
+new free cape do not certify that unchanged fitted mantle or original body.
+
+Outputs: `C:/CodexArtBackups/lord-varangian/death_cloak_r14`, fresh folders and
+hidden headless Blender4.4 jobs, two threads each. No desktop, game or install.
+
+## Native candidate
+
+Use the hash-frozen R12 native sheet recipe with the approved R13 bend/damping
+settings. Same original fitted cut, fixed flat rest, neckline-only33 pins and
+private copies of actual visible body colliders. Add a hidden z0 floor to the
+private collision collection; do not alter displayed source modifiers.
+Clock2x to60Hz; two seconds preroll, full5.4-second action, no wind/noise and
+no cycle closure. Retain all raw solver samples and editable setup separately
+from display replay. Validate saved original assets/body/weapon preservation,
+actual displayed cape/body/floor contacts, then connect the mantle seam and
+inspect the complete fall/corpse from multiple cameras before author review.
+
+Numeric measurements and authoring-agent still inspection cannot certify
+natural fabric or the full Lord; current candidate status is pending.
+
+## Native v1 failure: omitted equipped collider
+
+The copied body collider list did not include `Lord_Mace`, although the broader
+contact audit includes all displayed equipment. In the settled corpse sample
+the free cloth crosses that mace (e.g.847 triangle pairs at clock370), while
+those raw checkpoints report no other visible-body crossing. This is a failed
+trial, not a passing review. Preserve its complete inputs/raw/setup/logs and
+reopened audit. Both failure guides were read before the correction.
+
+Correction `native_weapon.py`: same parameters, floor, pins, body clock and
+source; add a private copy of the actual unchanged mace to the collision list.
+Do not hide equipment from the audit or move the approved weapon. Compare the
+saved displayed contacts from both cases using identical thresholds. Final
+movement/contact/visual approval still requires complete review.
+
+V2 substantially reduces mace crossings but sparse native samples still show
+22 pairs at310 and12 at360. Both cases also show17 pairs against the original
+shoulder wrap at150. V2 remains rejected; preserve its saved samples/receipts.
+
+V3 tests actual displayed mantle-triangle attachment targets (the frozen
+recipe's opt-in12mm outward barycentric binding) instead of the chest-matrix
+attachment, plus10mm outer margin for the mace collider. These are two explicit
+fitting changes; this trial alone cannot isolate their contributions. No raw
+sample editing, body change, hidden contacts or relaxed acceptance thresholds.
+
+V3 refuses before simulation: the generic optional binding hardcodes the Broad
+mantle, but that object is hidden in the approved death source. The active death
+mantle is `R2 physical cloak | Shoulder wrap`,1491 vertices. Inventory confirms
+the difference. Retain V3 effective recipe/error; do not unhide the duplicate or
+drop the failed check. V4 binds to the actual visible R2 mantle instead. A later
+seam join must likewise use that active mantle, and its original hidden Broad
+duplicate must remain untouched. This finding is action-specific, not permission
+to change already approved R13 or attacks.
+
+V4 nearest-surface binding also fails: sampled cape/R2-wrap contacts increase
+during the fall (368 raw triangle pairs at180). A nearby face is not a defined
+attachment edge; preserve V4 as rejected. V5 replaces those ambiguous nearest
+faces with the actual34-vertex rear hem path, resampled to33 pin targets with
+12mm outward normals. Each socket references its real adjacent mantle triangle
+and edge barycentrics through the unchanged source motion. This is a physical
+attachment change before simulation, not post-solve fitting or contact removal.
+
+V5 preflight refuses its borrowed world-Y rear-edge identity assumption. Read-only
+`inspect_mantle.py` establishes the same34-vertex rear path, meanY0.215666,
+minY0.180735, versus the180-vertex front path meanY-0.002500. The attack
+template's minY>0.2 is not a universal attachment identity rule on this smaller
+original mantle. V6 identifies the exact34-vertex path and requires its meanY
+to exceed the other boundary route by0.15m (actual0.218166m). The later seam must
+match this recorded attachment path exactly. Contact, preservation and clearance
+gates are unchanged. V5 refusal/error/effective recipe are retained.
+
+V6 also fails displayed cape/shoulder/helmet contacts despite correct boundary
+identity. Do not promote an edge socket into physics success. V7 returns to the
+better-behaved original chest attachment, tests15mm extra rearward allowance
+(60mm total, within the frozen recipe's existing60mm cap) and retains V4's10mm
+mace collision margin. All altered native layers remain isolated; no masking,
+projection, smoothing or relaxed contact tests. Whole-body motion stays original.
+
+V7 clears sampled floor/mace/body contacts but a left-corner wrap contact
+persists at150 (34 raw pairs). V8 adds a35mm lateral cut allowance only on the
+left collar corner, fading over6 columns and4 rows, before rest/anchor generation.
+It remains a fixed chest-space attachment. This addresses the earlier saved
+audit's pin0–3 contact location without moving the hand, mace or original mantle.
+
+V8 textual adapter refuses before simulation because the nested wrapper tries
+to locate a marker before the underlying native recipe has been expanded. Its
+script and error are preserved. V9 uses a single direct adapter of the same
+hash-frozen native recipe with explicit replacement counts and a dry compile
+before solver operations. Same proposed V8 physical correction, no extra
+physics change. Avoid stacked mutable `code` namespaces in future adapters.
+
+## Structural source-cloak finding
+
+The V3/V4 instruction above to retain the old visible R2 mantle was a trial
+assumption. The measured source-layer diagnosis below supersedes it for this
+death-only cloak repair. Both original layers' data remain preserved.
+
+`inspect_mantle_motion.py` measures the original visible R2 mantle drifting up
+to0.475158m in chest coordinates; its own baked shape action is
+`R2 preserved Shoulder wrap midsurfaceAction`. In contrast, the original hidden
+fitted Broad mantle stays chest-relative within0.000000376m across the same
+seven diagnostic poses and has no shape action. This explains why joining a
+new chest-bound cape to the old moving mantle can tug/gather badly; a socket on
+that failed moving cloth is not a reliable body attachment.
+
+V10 retains V9's native setup/cut and replaces only that old cloak layer's
+display/collision with the original fitted Broad mantle already in this exact
+source. Original R2 asset data and actions stay intact/archived. Body, fists,
+mace and non-cloak equipment remain original. Protected visible-body tests
+exclude the replaced R2 cloak, include the original fitted mantle's source
+geometry, and retain every other displayed source part. This is an explicit
+cloak-display repair, not a claim to preserve the failed old cloth appearance.
+Source mantle profiles and their motion diagnostics remain retained.
+
+V10 has only small sampled free-cape/fitted-mantle intersections during the
+fall (2–3 raw pairs at190/200/210); standing pins are clear and the fitted mantle
+is chest-rigid within0.4µm. V11 increases native solver quality12→24, collision
+quality8→12 and that private mantle collider's outer margin4→10mm. Existing
+sampling/clearance gates remain unchanged; no rejected sample is painted,
+projected, excluded from the body audit or weakened into a pass.
+
+## Connected-seam trial failure
+
+Native V11 clears all649 reopened displayed-cape/body/equipment samples and
+the lower-cape floor check. The first straight65-face join fails its additional
+thick-shell gate: the connector intersects `Male_Peasant_Body` from265.5 during
+the fall (13 triangle pairs at270,5 at275). Original cape and mantle surfaces
+are unchanged; the new joining strip is the failed geometry. Sparse diagnosis
+localizes the left shoulder end (original mantle686–690 and cape1492–1494).
+Both failure guides were reread; input,failed receipt and logs are retained.
+Only this chat's two partial `review_v1` render processes were stopped after
+their complete command lines were checked. Their incomplete frames remain
+archived and must never be presented as a full passed review.
+
+`sew_curved_death.py` instead creates one34-vertex middle row with30mm fixed
+outward camber in original chest coordinates. This changes only the new
+connector, producing131 faces; it neither moves nor projects raw native cape,
+original mantle or body surfaces. No contact-dependent repair is applied.
+The same preservation/contact/topology/floor gates remain required; actual
+thick-shell face coverage increases from130 to262. This is a geometric joining
+strip, not a claim that its middle row has an independent cloth simulation.
+
+The first curved join (`sewn_v2`) also fails sparse diagnosis (17 pairs at270)
+and is rejected before a full render. Its new middle row does not resolve the
+left endpoint region; a fixed direction alone was not sufficient evidence of
+an outward connector. Retain its scene/samples/effective recipe and diagnosis.
+`inspect_join_frame.py` resolves the original body location and actual chest
+directions before another correction. No contact gate is removed or weakened.
+
+That localization identifies original mantle686–690 touching the original
+left upper shoulder (standing body contact vertices near x−0.285,z1.25m).
+The join cannot clear a body surface while retaining intersecting attachment
+endpoints. `sew_fitted_death.py` creates a30mm left fitting allowance on the
+copied displayed mantle, tapering to zero within60mm of vertex688 (50 vertices).
+It keeps the original65-face connector and archives the fitted samples/weights.
+Original mantle asset/action data, material/UVs and all raw lower-cape/body
+samples remain untouched. Its sparse failure-phase diagnosis now clears.
+This explicitly supersedes the earlier claim of verbatim displayed mantle
+surfaces: only the new cloak display's small shoulder patch changes.
+`audit_mantle_fit.py` must independently check the actual changed patch's
+Solidify shell against every protected part and the native cape, its floor,
+the30mm bound, and unchanged cape/unaffected mantle at all649 sample times.
+
+The static fit (`sewn_v3`) clears the connector but fails the changed-patch
+shell/body and cape gate. Its archived original fixed mantle does not deform
+with the shoulder; an isolated fixed widening is therefore inadequate. All
+receipts are retained; it must not be promoted by dropping the extra patch gate.
+The next isolated construction, `native_unified.py`, simulates the existing
+connected mantle/seam/cape as one garment with29 actual neckline pins, original
+body/equipment colliders and a floor. The rest is the fixed connected fitted
+surface; no per-frame geometry fitting or raw projection. Both original cloak
+layers, failed join data, original body/actions and prior approvals stay archived.
+The complete new garment's2mm shell/body/floor must clear all649 saved samples.
+
+The earlier measured0.475m chest-relative R2 surface movement establishes that
+it is not a rigid chest-space layer. It alone does not prove that the original
+physics pins were wrong or establish every cause of the author's bunching.
+The reproduced static-mantle shoulder intersections and join failures above
+are narrower measured defects; do not turn displacement into a universal rule.
+
+Unified trial1 was stopped before review: copying the sewn display mesh also
+copies its numeric Solidify vertex weights, even though the new object has no
+named vertex groups. Creating a mass group at index0 would silently reuse those
+weights over the whole garment. Its input/setup/log are retained. Corrected
+`native_unified_weights.py` clears that inherited weight index on the copied
+mesh only and verifies the actual positive-weight set equals the29 named
+neckline vertices before physics. This check guards actual weights, rather
+than trusting a group's label or the intended pin list. Original mesh weights
+and approved scenes are untouched. Effective code is retained before the solve.
+
+Correction of that hypothesis: saved `audit_pin_weights.py` on trial1 actually
+finds exactly29 mass weights of1.0, so its mass group was already correct.
+The clearing adapter trial2 refuses before simulation because another group
+still has weights. It is not evidence of excess physical pins; unrelated
+stored shell weights do not participate in the selected mass group.
+`native_unified_verified.py` retains the original construction and checks only
+the actual selected mass-group weight set before simulation. Trial1's early
+stop was conservative but unnecessary. Its original setup/receipt and failed
+trial2 effective code remain available; the earlier inference is superseded.
+
+Unified trial3 fails actual helmet contacts during the fall (32 at130,82 at140,
+136 at150). The29 height-selected front-clasp/upper-fold vertices are unsafe
+torso-driven attachment targets when the helmet tips down. This was not a
+source body error or excess mass weights. It is stopped/retained as rejected.
+`native_unified_rear_pins.py` uses the original33 rear collar points, whose
+trajectories are already clear in the complete native V11 saved body/equipment
+audit. The front mantle stays physically free to respond to the moving head.
+Verify actual mass weights again, then require all full-garment contacts/floor
+and connected topology checks. A height threshold alone is not a socket map.
