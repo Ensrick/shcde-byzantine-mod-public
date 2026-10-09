@@ -297,3 +297,18 @@ No boar import, public binary publication or game installation in this round.
 
 Our changes to WildMesh deer demo:
 - Preserve original mesh, skin, UVs, material maps and rest skeleton. Adapt Quaternius CC0 full-body deer/stag clips using rest-aware rotation and four hoof targets; hide antlers for deer, largest rack for stag. Coupled neck contact correction in proposed stag fall. Review only; no packaged source binaries.
+## Crusader Equipment R4 Local Review - 2026-10-08
+
+Arming Sword 241012 by leeeck, CC BY4.0, remains credited above.
+The selected D pommel and supplied steel/leather maps are transferred
+to the newest Nordling blade/guard; dark-brown dye and equipment-only
+handle fitting are reversible local modifications.
+
+Nordling Sword Low Poly and the new templar-shield/medieval-shield
+downloads have unresolved source rights; private evaluation only.
+No CC0 claim, public source publication, sprites or installation.
+The original purchased Crusader kite and credited sheffrator triangle
+retain their earlier rights records. New fronts are painted with clean
+supplied grain and independently selectable crosses/patterns.
+Source/texture/candidate and final review hashes: equipment_options_r4/manifest.json.
+

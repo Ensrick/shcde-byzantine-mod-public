@@ -1229,3 +1229,20 @@ Border Rider direction (2026-10-08, R137): relaxed spear points upright; provide
 2026-10-08 Hoplite R37 confirmed: "He needs to thrust the shovel in with his arms more. Use the arms". Ground entry must visibly extend and drive the arms, especially RH elbow down/front, rather than coming from the body. Both hands retain their exact original shovel grips; source fingers, bone lengths and joint protections remain. AO is rejected for this motion requirement; author approval remains pending.
 
 2026-10-08 Hoplite R37 confirmed: More arm contribution requested after AO review. Current D uses a fixed-chest, fixed-shoulder arm-driven contact-to-burial stroke with exact original grips, followed by complete lever/lift/short dump/recovery. Current four-angle candidate, dense unapproved skeletal source and distinct passing mechanical/refused equipment receipts are pinned in art/hoplite/actions/DIG_CURRENT.json; author acceptance and production dig/fill stay open.
+## Crusader Equipment Choices R4 - 2026-10-08
+
+Author confirms four shield shapes: two newest downloaded heaters, the
+original purchased Crusader kite and the retained triangular kite.
+Cross and pattern remain independently selectable, with no new cosmetic
+distribution probability. A better triangular alternative remains open.
+
+For the one-handed branch, replace the Type XIV proposal with the newest
+Nordling blade/guard, using D Arming Sword 241012 for the authored
+octagonal pommel and supplied steel/leather finish. D, not round-pommel C,
+was explicitly selected. Retain the dark-brown grip. The author believes
+the pommel should fit the period; dating is not asserted without evidence.
+
+Preserve existing two-handed gear, mounted lance kit, R33/R34 transfer
+approvals and original fingers/body motion. Painted-source and first-heater
+fits are local review candidates, not source approval or game changes.
+
