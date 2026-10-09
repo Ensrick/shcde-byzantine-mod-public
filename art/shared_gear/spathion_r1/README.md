@@ -1,13 +1,13 @@
-# Byzantine spathion, revised candidate R3
+# Byzantine spathion, revised candidate R4
 
 This is a **3D review candidate**, not a replacement in a unit atlas or the game. It is a shared, headless-Blender-built sword and fitted scabbard for the Vanguard and Icon Bearer. The two photographed configurations in the author's 2026-10-08 Downloads are design references, not source textures. The resulting geometry and materials are original to this mod.
 
 ## Shape and historical basis
 
-- Straight, double-edged one-hand spathion tapering gradually from a 60 mm base across nearly its full length, with a gentle convex transition at the tip. Overall length is 1.030 m including the hilt; exposed blade is 0.780 m long. Both faces have mirrored continuous bevels from edge to centre ridge.
-- The short **straight** cruciform guard is a 12th-century-informed adaptation, now thinner and more cast-looking with stepped finials. The modern replica photos show an earlier-looking long cast blade sleeve; this candidate uses only a narrow, flat 15 mm brass blade cuff rather than a large gold block.
-- The reddish wooden grip is hand-sized and gently swollen through the palm, with subtle longitudinal grain. The elongated metal pommel is a flattened riveted sleeve with a square butt, after the close-up photograph, rather than a conical end cap.
-- A flattened, wood-core-shaped, wine-brown leather scabbard follows the blade's continuous taper and has a small brass mouth cuff/locket, two suspension mounts, and a chape. The decorative S appliques were removed at the author's request.
+- Straight, double-edged one-hand spathion tapering on an exact straight line from a 60 mm base through the first 700 mm of blade, followed only near the top by a short cubic convex finish. Overall length is 1.034 m including the hilt; exposed blade is 0.780 m long. Both faces have mirrored continuous bevels from edge to centre ridge.
+- The short **straight** cruciform guard is a 12th-century-informed adaptation, now thinner and more cast-looking with stepped finials. The modern replica photos show an earlier-looking long cast blade sleeve; this candidate uses a rounded 25 mm brass cuff on the sword that fits over the sheath mouth.
+- The reddish wooden grip and riveted metal pommel are **one smoothly rounded mesh** with continuous longitudinal tangent and matching cross-sections across the material seam. The grip swells gently through the palm and tapers into a rounded pommel butt; there are no separate octagonal collars or square end cap.
+- A flattened, wood-core-shaped, wine-brown leather scabbard follows the blade's taper and has two suspension mounts and a chape. Its metal mouth cap was removed: the **sword's own rounded brass base cuff** is wider than both blade and sheath mouth, and seats over the opening like a lid. The decorative S appliques remain removed.
 - Low-poly, faceted hand-finished surfaces are intentional at 2.5D sprite scale. No full-body animation, grip contact, or hip collision is implied by this standalone review.
 
 Background: Aleksić, [*Some Typological Features of Byzantine Spatha*](https://doiserbia.nb.rs/ft.aspx?id=0584-98881047121A) describes the straight double-edged type and its long use; Oța, [*Middle Byzantine period weapons*](https://www.persee.fr/doc/mcarh_1220-5222_2020_num_16_1_2137) describes an earlier Byzantine hilt/scabbard context. The author-provided photos are of a modern Living History Market reproduction and are not dated archaeological evidence by themselves.
@@ -24,4 +24,4 @@ Outputs: `byzantine_spathion_r1.blend`, `dimensions.json`, and `review/*.png`. T
 
 The current Icon Bearer builder creates `IB_Spathion` and `IB_Scabbard` in `art/icon_bearer/ib_common.py`. The current Vanguard carries `Vanguard_Sword` and `Vanguard_Death_Sword`; its sheath assembly is in `art/vanguard/gear/scabbard.py`. These are **integration targets**, not files modified by this candidate. Preserve their current weapon grips, drawing/sheathing events, death props, and other active edits. After author approval, use an isolated adapter and render each unit's front, side, back, and three-quarter 3D views plus grip and hip close-ups before any sprite export.
 
-Review status: **R3 unapproved 3D candidate**. R1 remains in Git history at commit `a17aa062`; R2 at `6e8a8d34`. R3 revises the continuous blade and scabbard taper, grip profile/material, guard section/finials, and riveted pommel. No unit source, atlas, runtime, or game installation was changed.
+Review status: **R4 unapproved 3D candidate**. R1 remains in Git history at commit `a17aa062`; R2 at `6e8a8d34`; R3 at `188eaa61`. R4 straightens the long blade taper, rounds only the terminal tip, joins grip and pommel in one smooth mesh, and moves the scabbard-mouth cap to the sword. No unit source, atlas, runtime, or game installation was changed.

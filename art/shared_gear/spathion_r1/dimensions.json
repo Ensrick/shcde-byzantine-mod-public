@@ -5,12 +5,18 @@
     "SPATHION_DRAWN__grip_origin",
     "SPATHION_SHEATHED__mouth_grip_origin"
   ],
-  "overall_length_m": 1.03,
+  "overall_length_m": 1.034,
   "blade_exposed_length_m": 0.78,
   "blade_base_width_m": 0.06,
   "guard_span_m": 0.158,
   "scabbard_length_m": 0.802,
-  "object_count": 33,
-  "triangle_count": 2204,
+  "object_count": 30,
+  "triangle_count": 5400,
+  "measured_join_overlaps": {
+    "hilt_into_guard_m": 0.008040000000000005,
+    "lid_into_guard_m": 0.005040000000000003,
+    "lid_over_sheath_m": 0.007999999999999993,
+    "lid_overhang_each_side_m": 0.0049999999999999975
+  },
   "review_state": "CANDIDATE; author 3D review pending; not installed"
 }

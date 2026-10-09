@@ -25,7 +25,7 @@ BLADE_TIP = 0.875
 BLADE_WIDTH = 0.060
 GUARD_Z = 0.075
 GRIP_BOTTOM = -0.082
-POMMEL_BOTTOM = -0.155
+POMMEL_BOTTOM = -0.159
 SCABBARD_MOUTH = 0.096
 SCABBARD_TIP = 0.898
 
@@ -108,7 +108,7 @@ def new_mesh(name, verts, faces, mat, parent=None, bevel=0):
     return ob
 
 
-def loft(name, sections, mat, parent=None):
+def loft(name, sections, mat, parent=None, smooth=False):
     """Loft polygon rings in XY with explicit height for a smooth controlled taper."""
     count = len(sections[0][1])
     verts = [(x, y, z) for z, ring in sections for x, y in ring]
@@ -119,19 +119,97 @@ def loft(name, sections, mat, parent=None):
             faces.append((i * count + j, i * count + k,
                           (i + 1) * count + k, (i + 1) * count + j))
     faces.append(tuple((len(sections) - 1) * count + j for j in range(count)))
-    return new_mesh(name, verts, faces, mat, parent)
+    ob = new_mesh(name, verts, faces, mat, parent)
+    if smooth:
+        for polygon in ob.data.polygons:
+            polygon.use_smooth = len(polygon.vertices) == 4
+    return ob
 
 
 def flat_oval(w, d):
-    # A flattened eight-sided oval reads like a wooden-core scabbard, not a pipe.
-    return [(-w * .66, -d), (-w, -d * .5), (-w, d * .5),
-            (-w * .66, d), (w * .66, d), (w, d * .5),
-            (w, -d * .5), (w * .66, -d)]
+    # Narrow-depth ellipse: smooth outside but still flattened like a wood-core
+    # sheath rather than a round tube.
+    return [(w*math.cos(2*math.pi*i/16), d*math.sin(2*math.pi*i/16))
+            for i in range(16)]
 
 
 def rounded_oval(w, d, sides=12):
     return [(w * math.cos(2*math.pi*i/sides),
              d * math.sin(2*math.pi*i/sides)) for i in range(sides)]
+
+
+def cubic_hermite(a, b, da, db, distance, t):
+    """C1 interpolation for a profile radius with derivatives per metre."""
+    h00 = 2*t**3 - 3*t**2 + 1
+    h10 = t**3 - 2*t**2 + t
+    h01 = -2*t**3 + 3*t**2
+    h11 = t**3 - t**2
+    return h00*a + h10*distance*da + h01*b + h11*distance*db
+
+
+def smooth_profile(control, steps=3):
+    """Sample a rounded longitudinal profile without angular ring transitions."""
+    def slope(i, coordinate):
+        before = control[max(i-1, 0)]
+        after = control[min(i+1, len(control)-1)]
+        return ((after[coordinate] - before[coordinate]) /
+                (after[0] - before[0]))
+    result = []
+    for i in range(len(control)-1):
+        a, b = control[i], control[i+1]
+        distance = b[0]-a[0]
+        for k in range(steps):
+            t = k/steps
+            z = a[0] + distance*t
+            w = cubic_hermite(a[1], b[1], slope(i,1), slope(i+1,1), distance,t)
+            d = cubic_hermite(a[2], b[2], slope(i,2), slope(i+1,2), distance,t)
+            result.append((z,w,d))
+    result.append(control[-1])
+    return result
+
+
+def continuous_hilt(parent, prefix):
+    """One rounded mesh for pommel, palm and top ferrule; material boundaries only."""
+    controls = [
+        (-.159,.0120,.0080), (-.155,.0170,.0110),
+        (-.149,.0195,.0125), (-.137,.0200,.0127),
+        (-.116,.0190,.0124), (-.096,.0176,.0119),
+        (-.082,.0167,.0115), (-.061,.0173,.0120),
+        (-.020,.0180,.0127), (.013,.0178,.0126),
+        (.041,.0166,.0118), (.053,.0157,.0112),
+        (.062,.0157,.0112), (.069,.0148,.0098),
+        (.076,.0130,.0070)
+    ]
+    profile = smooth_profile(controls)
+    sides = 16
+    verts = [(x,y,z) for z,w,d in profile for x,y in rounded_oval(w,d,sides)]
+    faces = [tuple(range(sides-1,-1,-1))]
+    material_indices = [1]
+    for i in range(len(profile)-1):
+        zmid = (profile[i][0]+profile[i+1][0])/2
+        mat = 1 if zmid < -.082 or zmid >= .053 else 0
+        for j in range(sides):
+            faces.append((i*sides+j, i*sides+(j+1)%sides,
+                          (i+1)*sides+(j+1)%sides, (i+1)*sides+j))
+            material_indices.append(mat)
+    faces.append(tuple((len(profile)-1)*sides+j for j in range(sides)))
+    material_indices.append(1)
+    mesh = bpy.data.meshes.new(prefix + "_continuous_hilt_mesh")
+    mesh.from_pydata(verts,[],faces)
+    mesh.update()
+    mesh.materials.append(wood)
+    mesh.materials.append(brass_highlight)
+    for face,mat in zip(mesh.polygons,material_indices):
+        face.material_index = mat
+        face.use_smooth = len(face.vertices) == 4
+    ob = bpy.data.objects.new(prefix + "_Continuous_rounded_grip_and_pommel",mesh)
+    bpy.context.collection.objects.link(ob)
+    ob.parent = parent
+    for n,z in enumerate((-.108,-.132), start=1):
+        for face in (-1,1):
+            sphere(prefix + f"_Pommel_rivet_{n}_{face}", .0024,
+                   (0,face*.0131,z), blackened_iron, parent)
+    return ob
 
 
 def cube(name, scale, loc, mat, parent, bevel=0.0):
@@ -196,13 +274,23 @@ def blade(root_ob, prefix):
     # edge to the centre ridge. The front and back are exact mirror bevels,
     # with no broad planar strip down the middle of either face.
     sections = []
-    for z, half_width, thickness in [
-        (BLADE_BASE, .030, .0042), (.17, .028, .0040),
-        (.32, .026, .0037), (.50, .0225, .00325),
-        (.67, .0175, .00265), (.75, .0135, .00215),
-        (.82, .0085, .00155), (.858, .0045, .0009),
-        (BLADE_TIP, .0015, .0003)
-    ]:
+    straight_end = .795
+    straight_end_width = .0105
+    for k in range(9):
+        t = k/8
+        z = BLADE_BASE + (straight_end-BLADE_BASE)*t
+        half_width = .030 + (straight_end_width-.030)*t
+        thickness = .0042 + (.0017-.0042)*t
+        sections.append((z, [(-half_width, 0), (0, -thickness),
+                             (half_width, 0), (0, thickness)]))
+    tip_distance = BLADE_TIP-straight_end
+    straight_slope = (straight_end_width-.030)/(straight_end-BLADE_BASE)
+    for k in range(1,7):
+        t = k/6
+        z = straight_end + tip_distance*t
+        half_width = cubic_hermite(straight_end_width,.0025,
+                                   straight_slope,0,tip_distance,t)
+        thickness = cubic_hermite(.0017,.00025,-.0018,0,tip_distance,t)
         sections.append((z, [(-half_width, 0), (0, -thickness),
                              (half_width, 0), (0, thickness)]))
     return loft(prefix + "_Straight_double_edged_blade", sections, steel, root_ob)
@@ -233,62 +321,37 @@ def guard_and_hilt(parent, prefix):
         collar = cylinder(prefix + ("_Left" if side < 0 else "_Right") + "_finial_collar",
                           .0061, .0025, (side*.070,0,.075), brass_highlight, parent, 12)
         collar.rotation_euler[1] = math.pi/2
-    # A narrow flat blade-base cuff; the broad triangular block/yoke is gone.
+    # The blade-mounted cuff overhangs the scabbard mouth like a fitted lid.
+    # Its lower rim touches the guard; its upper rim overlaps blade and sheath.
     loft(prefix + "_Blade_base_cuff", [
-        (.085, flat_oval(.030, .006)),
-        (.100, flat_oval(.029, .006))
-    ], brass_highlight, parent)
-    # Hand-sized ovoid grip, slightly swollen through the palm; reddish-brown
-    # wood with the long grain seen in the photographic close-up.
-    loft(prefix + "_Oval_wood_grip", [
-        (GRIP_BOTTOM, rounded_oval(.0160, .0115)),
-        (-.055, rounded_oval(.0170, .0125)),
-        (.005, rounded_oval(.0180, .0130)),
-        (.041, rounded_oval(.0160, .0115)),
-        (.053, rounded_oval(.0150, .0105))
-    ], wood, parent)
-    loft(prefix + "_Grip_top_ferrule", [
-        (.051, rounded_oval(.0175, .0125)),
-        (.068, rounded_oval(.0175, .0125))
-    ], brass, parent)
-    # A slim but substantial riveted terminal sleeve, flattened rectangular in
-    # front rather than the former flared cone or spherical pommel.
-    loft(prefix + "_Riveted_metal_pommel_sleeve", [
-        (-.149, flat_oval(.0200, .012)),
-        (-.137, flat_oval(.0200, .012)),
-        (-.103, flat_oval(.0170, .011)),
-        (-.081, flat_oval(.0165, .011))
-    ], brass_highlight, parent)
-    cube(prefix + "_Flat_butt_cap", (.043,.026,.009),
-         (0,0,-.151), brass_highlight, parent, .002)
-    for n,z in enumerate((-.108,-.132), start=1):
-        sphere(prefix + f"_Pommel_rivet_{n}", .0028,
-               (0,-.0126,z), blackened_iron, parent)
+        (.077, rounded_oval(.036,.0105,20)),
+        (.085, rounded_oval(.040,.0130,20)),
+        (.098, rounded_oval(.040,.0130,20)),
+        (.102, rounded_oval(.038,.0115,20))
+    ], brass_highlight, parent, smooth=True)
+    continuous_hilt(parent,prefix)
     return guard
 
 
 def scabbard(parent, prefix):
     # Cross-sections account for the steel and thin wood/leather walls; near-tip
     # taper preserves a snug fit and an oval mouth rather than a round tube.
-    stations = [(.094,.034,.010), (.19,.032,.010), (.32,.029,.0095),
-                (.50,.025,.0085), (.67,.020,.007), (.77,.016,.006),
+    stations = [(.094,.035,.010), (.19,.0325,.010), (.32,.0285,.0095),
+                (.50,.0235,.0085), (.67,.0185,.007), (.795,.0145,.006),
                 (.86,.008,.004), (.89,.004,.0025)]
     loft(prefix + "_Leather_over_wood_core",
-         [(z, flat_oval(w,d)) for z,w,d in stations], leather, parent)
-    # A narrow, nearly flush scabbard mouth cuff and a separate end chape.
-    loft(prefix + "_Brass_mouth_cuff_locket", [
-        (.087, flat_oval(.034,.011)), (.107, flat_oval(.034,.011))
-    ], brass_highlight, parent)
+         [(z, flat_oval(w,d)) for z,w,d in stations], leather, parent, smooth=True)
+    # No metal mouth cap on the sheath: the sword's broader cuff closes it.
     loft(prefix + "_Brass_chape", [
         (.858, flat_oval(.010,.005)), (.883, flat_oval(.007,.004)),
         (.898, flat_oval(.004,.0028))
-    ], brass, parent)
+    ], brass, parent, smooth=True)
     # Two modest suspension mounts; the upper one carries the baldric loop.
     for label, z, width in [("Upper", .183, .032), ("Lower", .596, .022)]:
         loft(prefix + f"_{label}_brass_suspension_band", [
             (z-.011, flat_oval(width + .002,.012)),
             (z+.011, flat_oval(width + .002,.012))
-        ], brass, parent)
+        ], brass, parent, smooth=True)
         torus(prefix + f"_{label}_suspension_ring", .014, .003,
               (.042, 0, z), brass_highlight, parent,
               rotation=(1.57079632679,0,0))
@@ -359,8 +422,17 @@ def main():
     render("profile", (3,-.01,.34), (0,0,.34))
     render("hilt_and_cuff", (.18,-1.6,.05), (-.20,0,-.005), .43,
            resolution=(1000,1200), samples=64)
+    render("sheathed_lid", (.58,-1.6,.09), (.20,0,.045), .46,
+           resolution=(1000,1200), samples=64)
     render("sprite_readability", (1.5,-2.7,.6), (0,0,.36), 1.30,
            resolution=(180,180), samples=80)
+    joins = {
+        "hilt_into_guard_m": .076 - (.075 - .008*.88),
+        "lid_into_guard_m": (.075 + .008*.88) - .077,
+        "lid_over_sheath_m": .102 - .094,
+        "lid_overhang_each_side_m": .040 - .035,
+    }
+    assert all(value > 0 for value in joins.values()), joins
     report = {
         "units": "metres", "axis": "+Z blade/tip, +Y cutting edge",
         "root_frames": [drawn.name, sheathed.name],
@@ -371,6 +443,7 @@ def main():
         "scabbard_length_m": SCABBARD_TIP - SCABBARD_MOUTH,
         "object_count": len([o for o in bpy.data.objects if o.type == "MESH"]),
         "triangle_count": sum(len(p.vertices)-2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons),
+        "measured_join_overlaps": joins,
         "review_state": "CANDIDATE; author 3D review pending; not installed"
     }
     (OUT / "dimensions.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
