@@ -21,6 +21,9 @@ while carrier and carrier!=rig:
     carrier.animation_data_clear();carrier=carrier.parent
 fingers=[n for n in basis if n.startswith(('index','middle','pinky','ring','thumb'))];assert len(fingers)==40
 source_chest=rig.matrix_world@rig.pose.bones['spine_03'].matrix
+source_hand=rig.matrix_world@rig.pose.bones['hand_r'].matrix
+source_weapon=weapon.matrix_world.copy()
+source_clasps={n:bpy.data.objects[n].matrix_world.copy() for n in ('Chest clasp disk','Chest clasp inset','Chest clasp boss')}
 # Read the original frozen guard cloth before changing the rig.
 cloth=[];neck=rig.matrix_world@rig.pose.bones['neck_01'].head
 for o in sc.objects:
@@ -77,6 +80,13 @@ for f in range(145):
 record('transfer_checks.json',dict(rest_max_difference=max(rest_errors.values()),parents_identical=True,finite_full_cycle=True,max_position_error_m=max(position_errors),max_rotation_error_deg=max(rotation_errors),protected_bones=sorted(protected)))
 assert max(rotation_errors)<1,'Direct donor locals did not reproduce donor rotations'
 sc.frame_start=0;sc.frame_end=432;sc.render.fps=30;sc.frame_set(0);bpy.context.view_layer.update()
+def bind_guard(o,bone,world):
+    o.animation_data_clear();o.parent=rig;o.parent_type='BONE';o.parent_bone=bone;o.matrix_parent_inverse=Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    o.matrix_world=world;bpy.context.view_layer.update()
+    assert max(abs(x-y) for a,b in zip(o.matrix_world,world) for x,y in zip(a,b))<1e-5,('Bone parent world assignment',o.name)
+bind_guard(weapon,'hand_r',(rig.matrix_world@rig.pose.bones['hand_r'].matrix)@source_hand.inverted()@source_weapon)
+for n,old in source_clasps.items():bind_guard(bpy.data.objects[n],'spine_03',(rig.matrix_world@rig.pose.bones['spine_03'].matrix)@source_chest.inverted()@old)
 # Mount the same shield behind the torso. Mesh principal axes retain its exact dimensions.
 shield=bpy.data.objects['Varangian_Core_sword_shield_Shield'];shield.animation_data_clear()
 import numpy as np
@@ -88,7 +98,7 @@ bodyrot=chest.to_quaternion().to_matrix()@rig.data.bones['spine_03'].matrix_loca
 world_rot=bodyrot@rot
 world_scale=shield.matrix_world.to_scale();world=world_rot.to_4x4()@Matrix.Diagonal((*world_scale,1))
 world.translation=chest.translation+bodyrot@Vector((0,.22,.08))-world.to_3x3()@Vector(center)
-shield.parent=rig;shield.parent_type='BONE';shield.parent_bone='spine_03';shield.matrix_parent_inverse=Matrix.Identity(4);shield.matrix_world=world;bpy.context.view_layer.update()
+bind_guard(shield,'spine_03',world)
 transport=(rig.matrix_world@rig.pose.bones['spine_03'].matrix)@source_chest.inverted()
 record('climb_setup.json',dict(source_cloth=cloth,guard_transport=[list(r) for r in transport],travel_armature=list(travel),travel_world=list(rig.matrix_world.to_3x3()@travel),donor=src['source'],donor_sha256=src['source_sha256'],donor_action=src['action'],sample_json_sha256=sha(srcpath),protected_bones=sorted(protected),max_transfer_position_m=max(position_errors),max_transfer_rotation_deg=max(rotation_errors),limits='Donor is an existing climb checkpoint, not independent human proof. Right carry, shield placement and actual contacts require inspection. Original bones, scales and fingers retained.'))
 for o in sc.objects:

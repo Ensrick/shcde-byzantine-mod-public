@@ -21,7 +21,7 @@ for action in ('melee','arrow','climb'):
     ar=r['actions'].setdefault(action,{'stages':{}});ar['state']='running';ar.pop('error',None);save()
     stages=[('build','climb.py' if action=='climb' else 'death.py','blender')]
     if action=='climb':stages.append(('cloth','climb_cloth.py','blender'))
-    stages += [('checks','checks.py','blender'),('cameras','fit_camera.py','blender'),('render','render.py','blender'),('package','package.py','python'),('video','encode_video.py','blender'),('video_checks','check_video.py','python')]
+    stages += [('assets','asset_checks.py','blender'),('checks','checks.py','blender'),('cameras','fit_camera.py','blender'),('render','render.py','blender'),('package','package.py','python'),('video','encode_video.py','blender'),('video_checks','check_video.py','python')]
     for stage,script,kind in stages:
         if ar['stages'].get(stage,{}).get('exit_code')==0:continue
         log=out/f'{stage}_{datetime.datetime.now().strftime("%Y%m%d_%H%M%S")}.log'
