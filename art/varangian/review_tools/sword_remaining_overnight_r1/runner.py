@@ -18,7 +18,7 @@ try:
 except Exception:pass
 for action in ('melee','arrow','climb'):
     out=O/action;out.mkdir(exist_ok=True)
-    ar=r['actions'].setdefault(action,{'stages':{}});ar['state']='running';save()
+    ar=r['actions'].setdefault(action,{'stages':{}});ar['state']='running';ar.pop('error',None);save()
     stages=[('build','climb.py' if action=='climb' else 'death.py','blender')]
     if action=='climb':stages.append(('cloth','climb_cloth.py','blender'))
     stages += [('checks','checks.py','blender'),('cameras','fit_camera.py','blender'),('render','render.py','blender'),('package','package.py','python'),('video','encode_video.py','blender'),('video_checks','check_video.py','python')]

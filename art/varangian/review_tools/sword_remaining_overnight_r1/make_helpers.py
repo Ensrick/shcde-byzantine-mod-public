@@ -11,6 +11,8 @@ for name in ('render.py','fit_camera.py','package.py','encode_video.py','check_v
     if name=='fit_camera.py':
         s=s.replace('range(163)',"range(r['frames'][1]+1)").replace("'frame_count':163","'frame_count':r['frames'][1]+1")
         s=s.replace('All163 frames','All native frames')
+        s=s.replace("visible=[o for o in sc.objects if o.type=='MESH' and not o.hide_render]", "visible=[o for o in sc.objects if o.type=='MESH' and not o.hide_render and not o.get('preview_only',False)]")
+        s=s.replace("e=o.evaluated_get(dg);corners=np.array(e.bound_box);m=np.array(e.matrix_world)", "e=o.evaluated_get(dg)\n        if len(e.data.vertices)==0:continue\n        corners=np.array(e.bound_box);m=np.array(e.matrix_world)")
     if name=='render.py':
         s=s.replace('comp.setup_camera(400,6);', "comp.setup_camera(400,6);\n    if ACTION=='climb':\n        bpy.data.objects['Ground'].hide_render=True\n    ")
     (H/name).write_text(s,encoding='utf-8')
@@ -24,6 +26,7 @@ pin_start=loop.index('    neck=rig.matrix_world@rig.pose.bones[\'neck_01\'].head
 pin_end=loop.index('    assert 8<len(selected)',pin_start)
 loop=loop[:pin_start]+"    selected=entry['pins']\n"+loop[pin_end:]
 loop=loop.replace("'Sword Disease R5 cloak | '","'Sword Ladder Overnight R1 cloak | '")
+loop=loop.replace('s.quality=10','s.quality=20')
 preamble='''import bpy,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).absolute().parent))
@@ -41,6 +44,13 @@ cloak=[];source_cloaks=[bpy.data.objects[x['name']] for x in setup['source_cloth
 tail=s[end:]
 tail=tail.replace("cloth_samples[o.name].append([e.matrix_world@v.co for v in m.vertices])", "\n        if f>=288:cloth_samples[o.name].append([e.matrix_world@v.co-Vector(setup['travel_world'])*2 for v in m.vertices])")
 tail=tail.replace("*2 for v in m.vertices]);e.to_mesh_clear()", "*2 for v in m.vertices])\n        e.to_mesh_clear()")
+tail=tail.replace('e=o.evaluated_get(dg);m=e.to_mesh();', '''e=o.evaluated_get(dg);m=e.to_mesh()
+        center=rig.matrix_world@rig.pose.bones['spine_03'].head
+        distance=max((e.matrix_world@v.co-center).length for v in m.vertices)
+        if not __import__('math').isfinite(distance) or distance>2.5:
+            record('cloth_failure.json',dict(frame=f,garment=o.name,maximum_radius_m=distance,reason='Cloth diverged before freezing; failed attempt preserved, not quality-approved'))
+            raise RuntimeError('Native cloth diverged outside body envelope')
+        ''')
 tail=tail.replace("sc.frame_start=0;sc.frame_end=END;sc.frame_set(0);bpy.context.preferences.filepaths.save_version=0", "sc.frame_start=0;sc.frame_end=144;sc.frame_set(0);bpy.context.preferences.filepaths.save_version=0")
 tail=tail[:tail.index("candidate=OUT/'Varangian_Sword_Disease_R5.blend'")]+'''
 bodycopy=OUT/'Varangian_Sword_Climb_Body_Overnight_R1.blend'

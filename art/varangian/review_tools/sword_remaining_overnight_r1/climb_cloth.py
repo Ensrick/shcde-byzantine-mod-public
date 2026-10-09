@@ -34,7 +34,7 @@ for original in source_cloaks:
     assert 8<len(selected)<len(world)*.5
     pins=o.vertex_groups.new(name='Sewn neck');pins.add(selected,1,'REPLACE')
     c=o.modifiers.new('Native wool cloth','CLOTH');s=c.settings
-    s.quality=10;s.mass=.2;s.air_damping=3;s.tension_stiffness=30;s.compression_stiffness=30;s.shear_stiffness=20;s.bending_stiffness=.45
+    s.quality=20;s.mass=.2;s.air_damping=3;s.tension_stiffness=30;s.compression_stiffness=30;s.shear_stiffness=20;s.bending_stiffness=.45
     s.tension_damping=5;s.compression_damping=5;s.shear_damping=5;s.bending_damping=.6;s.vertex_group_mass=pins.name;s.pin_stiffness=1;s.effector_weights.wind=0
     c.collision_settings.use_collision=True;c.collision_settings.collision_quality=5;c.collision_settings.distance_min=.004
     c.collision_settings.use_self_collision=True;c.collision_settings.self_distance_min=.0015
@@ -58,7 +58,13 @@ cloth_samples={o.name:[] for o,_,_,_ in cloak}
 for f in range(0,END+1):
     sc.frame_set(f);dg=bpy.context.evaluated_depsgraph_get()
     for o,_,_,_ in cloak:
-        e=o.evaluated_get(dg);m=e.to_mesh();
+        e=o.evaluated_get(dg);m=e.to_mesh()
+        center=rig.matrix_world@rig.pose.bones['spine_03'].head
+        distance=max((e.matrix_world@v.co-center).length for v in m.vertices)
+        if not __import__('math').isfinite(distance) or distance>2.5:
+            record('cloth_failure.json',dict(frame=f,garment=o.name,maximum_radius_m=distance,reason='Cloth diverged before freezing; failed attempt preserved, not quality-approved'))
+            raise RuntimeError('Native cloth diverged outside body envelope')
+        
         if f>=288:cloth_samples[o.name].append([e.matrix_world@v.co-Vector(setup['travel_world'])*2 for v in m.vertices])
         e.to_mesh_clear()
     if f%10==0:print('CLOTH',f,flush=True)

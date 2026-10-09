@@ -3,7 +3,7 @@ import bpy,sys,math,json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).absolute().parent))
 from common import *
-from mathutils import Matrix,Vector
+from mathutils import Matrix,Vector,Quaternion
 assert ACTION=='climb' and sha(GUARD)==GUARD_SHA
 srcpath=ROOT/'art/varangian/review/danish_ladder_climb_r2/vanguard_climb.json'
 src=json.loads(srcpath.read_text(encoding='utf-8'))
@@ -13,6 +13,12 @@ sc=bpy.context.scene;rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];turn=bpy.da
 turn.animation_data_clear();turn.rotation_euler.z=0;sc.frame_set(25);bpy.context.view_layer.update()
 order=sorted(rig.pose.bones,key=lambda b:len(b.parent_recursive));assert len(order)==65
 basis={b.name:b.matrix_basis.copy() for b in order}
+weapon=bpy.data.objects['Varangian_Core_sword_shield_Weapon']
+carrier=weapon
+while carrier and carrier!=rig:
+    # R7 contains blade/socket strike-orientation curves independent of the rig.
+    # Freeze their exact guard transforms before changing the action.
+    carrier.animation_data_clear();carrier=carrier.parent
 fingers=[n for n in basis if n.startswith(('index','middle','pinky','ring','thumb'))];assert len(fingers)==40
 source_chest=rig.matrix_world@rig.pose.bones['spine_03'].matrix
 # Read the original frozen guard cloth before changing the rig.
@@ -32,6 +38,9 @@ rig.parent=lean;rig.matrix_parent_inverse=Matrix.Identity(4);rig.matrix_basis=Ma
 with bpy.data.libraries.load(src['source'],link=False) as (a,b):b.objects=['R93_Ladder_Guide']
 ladder=b.objects[0];sc.collection.objects.link(ladder);ladder.name='Overnight ladder preview only';ladder.parent=lean;ladder.matrix_parent_inverse=Matrix.Identity(4);ladder.matrix_basis=Matrix(src['guide_basis']);ladder.hide_render=False;ladder['preview_only']=True
 protected=set(fingers+['clavicle_r','upperarm_r','lowerarm_r','hand_r'])
+rest_errors={b.name:max(abs(x-y) for a,c in zip(b.bone.matrix_local,Matrix(src['rest'][b.name])) for x,y in zip(a,c)) for b in order}
+assert max(rest_errors.values())<1e-6
+assert all((b.parent.name if b.parent else None)==src['parents'][b.name] for b in order)
 keys={};prev={};position_errors=[];rotation_errors=[]
 first=Matrix(src['frames'][0]['armature']['root']).translation
 last=Matrix(src['frames'][-1]['armature']['root']).translation
@@ -39,32 +48,34 @@ travel=last-first;assert travel.z>.2, list(travel)
 def key(path,val,f):
     for i,v in enumerate(val):keys.setdefault((path,i),[]).extend([float(f),float(v)])
 for f in range(433):
-    repeat=min(f//144,2);phase=f-repeat*144;row=src['frames'][phase*2];desired={};actual={}
+    repeat=min(f//144,2);phase=f-repeat*144;row=src['frames'][phase*2]
     for bone in order:
         n=bone.name
         if n in protected:
             bone.matrix_basis=basis[n].copy()
         else:
-            target=Matrix(row['armature'][n])
-            if n=='root':target.translation+=travel*repeat
-            parent=actual.get(bone.parent.name) if bone.parent else None
-            kw=dict(parent_matrix=parent,parent_matrix_local=bone.parent.bone.matrix_local) if bone.parent else {}
-            local=bone.bone.convert_local_to_pose(target,bone.bone.matrix_local,invert=True,**kw)
-            loc,q,_=local.decompose();q.make_compatible(prev.get(n,q));prev[n]=q.copy()
-            # Original bone scales and non-root translations are invariant.
-            bone.rotation_mode='QUATERNION';bone.rotation_quaternion=q;bone.scale=(1,1,1);bone.location=loc if n in ('root','pelvis') else basis[n].to_translation()
-        parent=actual.get(bone.parent.name) if bone.parent else None
-        kw=dict(parent_matrix=parent,parent_matrix_local=bone.parent.bone.matrix_local) if bone.parent else {}
-        # RNA matrix_basis can lag component assignments until depsgraph refresh.
-        # The parent matrix must use the just-authored transform, not the previous frame.
-        authored=basis[n] if n in protected else Matrix.LocRotScale(bone.location,bone.rotation_quaternion,bone.scale)
-        actual[n]=bone.bone.convert_local_to_pose(authored,bone.bone.matrix_local,**kw)
-        q=bone.rotation_quaternion.copy();q.make_compatible(prev.get(n,q));prev[n]=q.copy()
-        key(f'pose.bones["{n}"].rotation_quaternion',q,f);key(f'pose.bones["{n}"].location',bone.location,f);key(f'pose.bones["{n}"].scale',bone.scale,f)
-        if n not in protected and repeat==0:
-            target=Matrix(row['armature'][n]);position_errors.append((actual[n].translation-target.translation).length);rotation_errors.append(math.degrees(actual[n].to_quaternion().rotation_difference(target.to_quaternion()).angle))
+            p=row['local'][n];q=Quaternion(p['q']);q.normalize()
+            if n in prev and q.dot(prev[n])<0:q.negate()
+            bone.rotation_mode='QUATERNION';bone.rotation_quaternion=q;bone.scale=(1,1,1)
+            bone.location=Vector(p['loc'])+(travel*repeat if n=='root' else Vector()) if n in ('root','pelvis') else basis[n].to_translation()
+        if n in protected:
+            loc,q,s=basis[n].decompose();q.normalize()
+        else:loc=Vector(p['loc'])+(travel*repeat if n=='root' else Vector()) if n in ('root','pelvis') else basis[n].to_translation();s=Vector((1,1,1))
+        if n in prev and q.dot(prev[n])<0:q.negate()
+        prev[n]=q.copy()
+        assert all(math.isfinite(x) for x in (*loc,*q,*s)),(f,n)
+        key(f'pose.bones["{n}"].rotation_quaternion',q,f);key(f'pose.bones["{n}"].location',loc,f);key(f'pose.bones["{n}"].scale',s,f)
 sys.path.insert(0,str(ROOT/'art/tools'));import anim_cookbook as ac
 action=ac.write_keys('Varangian Sword Ladder Overnight R1',rig,keys);ac.play(rig,action)
+for f in range(145):
+    sc.frame_set(f);bpy.context.view_layer.update()
+    for b in order:
+        assert all(math.isfinite(v) for a in b.matrix for v in a),(f,b.name)
+        if b.name in protected:continue
+        target=Matrix(src['frames'][f*2]['armature'][b.name]);position_errors.append((b.matrix.translation-target.translation).length)
+        angle=math.degrees(b.matrix.to_quaternion().rotation_difference(target.to_quaternion()).angle);rotation_errors.append(min(angle,360-angle))
+record('transfer_checks.json',dict(rest_max_difference=max(rest_errors.values()),parents_identical=True,finite_full_cycle=True,max_position_error_m=max(position_errors),max_rotation_error_deg=max(rotation_errors),protected_bones=sorted(protected)))
+assert max(rotation_errors)<1,'Direct donor locals did not reproduce donor rotations'
 sc.frame_start=0;sc.frame_end=432;sc.render.fps=30;sc.frame_set(0);bpy.context.view_layer.update()
 # Mount the same shield behind the torso. Mesh principal axes retain its exact dimensions.
 shield=bpy.data.objects['Varangian_Core_sword_shield_Shield'];shield.animation_data_clear()

@@ -11,13 +11,15 @@ spec=importlib.util.spec_from_file_location('production',R/'art/varangian/compos
 comp=importlib.util.module_from_spec(spec);spec.loader.exec_module(comp);comp.setup_camera(400,6)
 sc=bpy.context.scene;turn=bpy.data.objects['Shared_Humanoid_Height'];turn.rotation_euler.z=0
 sc.frame_set(0);bpy.context.view_layer.update();origin=np.array(turn.matrix_world.translation)
-visible=[o for o in sc.objects if o.type=='MESH' and not o.hide_render]
+visible=[o for o in sc.objects if o.type=='MESH' and not o.hide_render and not o.get('preview_only',False)]
 assert any('Shield' in o.name for o in visible) and any('Weapon' in o.name for o in visible)
 points=[]
 for f in range(r['frames'][1]+1):
     sc.frame_set(f);dg=bpy.context.evaluated_depsgraph_get()
     for o in visible:
-        e=o.evaluated_get(dg);corners=np.array(e.bound_box);m=np.array(e.matrix_world)
+        e=o.evaluated_get(dg)
+        if len(e.data.vertices)==0:continue
+        corners=np.array(e.bound_box);m=np.array(e.matrix_world)
         assert corners.shape==(8,3) and np.all(np.isfinite(corners))
         points.extend(corners@m[:3,:3].T+m[:3,3])
     if f%30==0:print('CAMERA_BOUNDS',f,flush=True)
