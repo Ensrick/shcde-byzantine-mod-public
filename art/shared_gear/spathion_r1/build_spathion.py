@@ -22,12 +22,12 @@ REVIEW.mkdir(exist_ok=True)
 # Metres. The reference photographs guide the fittings, not an exact antique replica.
 BLADE_BASE = 0.095
 BLADE_TIP = 0.875
-BLADE_WIDTH = 0.054
+BLADE_WIDTH = 0.060
 GUARD_Z = 0.075
 GRIP_BOTTOM = -0.082
-POMMEL_BOTTOM = -0.147
+POMMEL_BOTTOM = -0.155
 SCABBARD_MOUTH = 0.096
-SCABBARD_TIP = 0.894
+SCABBARD_TIP = 0.898
 
 
 def material(name, color, metallic=0.0, roughness=0.5):
@@ -44,10 +44,51 @@ def material(name, color, metallic=0.0, roughness=0.5):
 steel = material("01_Polished_steel", (0.67, 0.72, 0.75), 0.92, 0.24)
 steel_edge = material("02_Bright_edge", (0.79, 0.83, 0.84), 0.92, 0.20)
 brass = material("03_Aged_gilt_brass", (0.29, 0.18, 0.055), 0.77, 0.34)
-brass_highlight = material("04_Burnished_brass", (0.46, 0.29, 0.09), 0.77, 0.28)
-wood = material("05_Dark_wood_grip", (0.10, 0.040, 0.018), 0.0, 0.62)
+brass_highlight = material("04_Burnished_brass", (0.39, 0.25, 0.085), 0.74, 0.34)
+wood = material("05_Dark_wood_grip", (0.070, 0.022, 0.010), 0.0, 0.61)
 leather = material("06_Wine_brown_leather", (0.078, 0.020, 0.024), 0.0, 0.75)
 dark_leather = material("07_Suspension_leather", (0.125, 0.052, 0.040), 0.0, 0.72)
+blackened_iron = material("08_Blackened_iron_pins", (0.055, 0.055, 0.055), 0.70, 0.46)
+
+# Longitudinal wood figure and minute grain relief. This affects only the grip
+# shader; the main silhouette is defined by mesh cross-sections below.
+wn = wood.node_tree.nodes
+wl = wood.node_tree.links
+wc = wn.new("ShaderNodeTexCoord")
+wv = wn.new("ShaderNodeVectorMath")
+wv.operation = "MULTIPLY"
+wv.inputs[1].default_value = (17.0, 17.0, 2.6)
+wt = wn.new("ShaderNodeTexNoise")
+wt.inputs["Scale"].default_value = 1.0
+wt.inputs["Detail"].default_value = 2.0
+wr = wn.new("ShaderNodeValToRGB")
+wr.color_ramp.elements[0].position = .28
+wr.color_ramp.elements[0].color = (.052, .017, .008, 1)
+wr.color_ramp.elements[1].position = .72
+wr.color_ramp.elements[1].color = (.088, .030, .014, 1)
+wb = wn.new("ShaderNodeBump")
+wb.inputs["Strength"].default_value = .12
+wb.inputs["Distance"].default_value = .0008
+wl.new(wc.outputs["Generated"], wv.inputs[0])
+wl.new(wv.outputs["Vector"], wt.inputs["Vector"])
+wl.new(wt.outputs["Fac"], wr.inputs["Fac"])
+wl.new(wr.outputs["Color"], wn.get("Principled BSDF").inputs["Base Color"])
+wl.new(wt.outputs["Fac"], wb.inputs["Height"])
+wl.new(wb.outputs["Normal"], wn.get("Principled BSDF").inputs["Normal"])
+
+# Slight cast-metal surface variation keeps the fittings from reading as flat
+# yellow plastic at close-up. It is too fine to affect the sprite silhouette.
+for metal_mat in (brass, brass_highlight):
+    mn = metal_mat.node_tree.nodes
+    ml = metal_mat.node_tree.links
+    mt = mn.new("ShaderNodeTexNoise")
+    mt.inputs["Scale"].default_value = 72.0
+    mt.inputs["Detail"].default_value = 2.0
+    mb = mn.new("ShaderNodeBump")
+    mb.inputs["Strength"].default_value = .055
+    mb.inputs["Distance"].default_value = .00018
+    ml.new(mt.outputs["Fac"], mb.inputs["Height"])
+    ml.new(mb.outputs["Normal"], mn.get("Principled BSDF").inputs["Normal"])
 
 
 def new_mesh(name, verts, faces, mat, parent=None, bevel=0):
@@ -88,6 +129,11 @@ def flat_oval(w, d):
             (w, -d * .5), (w * .66, -d)]
 
 
+def rounded_oval(w, d, sides=12):
+    return [(w * math.cos(2*math.pi*i/sides),
+             d * math.sin(2*math.pi*i/sides)) for i in range(sides)]
+
+
 def cube(name, scale, loc, mat, parent, bevel=0.0):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
     ob = bpy.context.object
@@ -106,6 +152,16 @@ def cube(name, scale, loc, mat, parent, bevel=0.0):
 
 def cylinder(name, radius, depth, loc, mat, parent, vertices=12):
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=depth, location=loc)
+    ob = bpy.context.object
+    ob.name = name
+    ob.data.materials.append(mat)
+    ob.parent = parent
+    return ob
+
+
+def sphere(name, radius, loc, mat, parent):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6,
+                                         radius=radius, location=loc)
     ob = bpy.context.object
     ob.name = name
     ob.data.materials.append(mat)
@@ -141,10 +197,11 @@ def blade(root_ob, prefix):
     # with no broad planar strip down the middle of either face.
     sections = []
     for z, half_width, thickness in [
-        (BLADE_BASE, .027, .0042), (.17, .027, .0041),
-        (.50, .026, .0036), (.75, .023, .0028),
-        (.825, .017, .0022), (.858, .010, .0015),
-        (BLADE_TIP, .0035, .0007)
+        (BLADE_BASE, .030, .0042), (.17, .028, .0040),
+        (.32, .026, .0037), (.50, .0225, .00325),
+        (.67, .0175, .00265), (.75, .0135, .00215),
+        (.82, .0085, .00155), (.858, .0045, .0009),
+        (BLADE_TIP, .0015, .0003)
     ]:
         sections.append((z, [(-half_width, 0), (0, -thickness),
                              (half_width, 0), (0, thickness)]))
@@ -152,17 +209,17 @@ def blade(root_ob, prefix):
 
 
 def guard_and_hilt(parent, prefix):
-    # A compact straight crossbar, with a slight thickness taper but no upward
-    # sweep. The small finials sit level with the centre.
-    quillon_stations = [(-.075,.075,.005),(-.055,.075,.006),
-                        (-.030,.075,.0075),(0,.075,.009),
-                        (.030,.075,.0075),(.055,.075,.006),(.075,.075,.005)]
+    # Compact and straight in silhouette. The cast bar has an oval section,
+    # mild distal taper, and tiny stepped finials inspired by the close-up.
+    quillon_stations = [(-.075,.075,.0045),(-.058,.075,.0056),
+                        (-.032,.075,.0072),(0,.075,.008),
+                        (.032,.075,.0072),(.058,.075,.0056),(.075,.075,.0045)]
     vertices = []
     for x, zc, radius in quillon_stations:
         for k in range(8):
             a = 2 * math.pi * k / 8
-            vertices.append((x, math.cos(a)*radius*1.15,
-                             zc + math.sin(a)*radius))
+            vertices.append((x, math.cos(a)*radius*.82,
+                             zc + math.sin(a)*radius*.88))
     faces = [tuple(range(7,-1,-1))]
     for i in range(len(quillon_stations)-1):
         for k in range(8):
@@ -170,41 +227,52 @@ def guard_and_hilt(parent, prefix):
     faces.append(tuple((len(quillon_stations)-1)*8+k for k in range(8)))
     guard = new_mesh(prefix + "_Short_straight_quillons", vertices, faces, brass, parent)
     for side in (-1, 1):
-        cube(prefix + ("_Left" if side < 0 else "_Right") + "_quillon_finial",
-             (.008,.014,.013), (side*.077,0,.075),
-             brass_highlight, parent, .002)
+        finial = cylinder(prefix + ("_Left" if side < 0 else "_Right") + "_quillon_finial",
+                          .0053, .012, (side*.078,0,.075), brass_highlight, parent, 12)
+        finial.rotation_euler[1] = math.pi/2
+        collar = cylinder(prefix + ("_Left" if side < 0 else "_Right") + "_finial_collar",
+                          .0061, .0025, (side*.070,0,.075), brass_highlight, parent, 12)
+        collar.rotation_euler[1] = math.pi/2
     # A narrow flat blade-base cuff; the broad triangular block/yoke is gone.
     loft(prefix + "_Blade_base_cuff", [
-        (.085, flat_oval(.027, .006)),
-        (.100, flat_oval(.026, .006))
+        (.085, flat_oval(.030, .006)),
+        (.100, flat_oval(.029, .006))
     ], brass_highlight, parent)
-    # Rigid one-hand wooden grip, 11.5 cm, oval rather than cylindrical.
+    # Hand-sized ovoid grip, slightly swollen through the palm; reddish-brown
+    # wood with the long grain seen in the photographic close-up.
     loft(prefix + "_Oval_wood_grip", [
-        (GRIP_BOTTOM, flat_oval(.012, .010)),
-        (-.055, flat_oval(.013, .010)),
-        (.032, flat_oval(.012, .010)),
-        (.053, flat_oval(.011, .009))
+        (GRIP_BOTTOM, rounded_oval(.0160, .0115)),
+        (-.055, rounded_oval(.0170, .0125)),
+        (.005, rounded_oval(.0180, .0130)),
+        (.041, rounded_oval(.0160, .0115)),
+        (.053, rounded_oval(.0150, .0105))
     ], wood, parent)
-    cylinder(prefix + "_Grip_top_ferrule", .014, .011, (0,0,.049), brass, parent)
-    cylinder(prefix + "_Grip_lower_ferrule", .014, .011, (0,0,-.083), brass, parent)
-    # Reference has a long, slim brass end sleeve with a flattened butt cap.
-    loft(prefix + "_Three_lobed_pommel", [
-        (-.144, flat_oval(.020, .011)),
-        (-.138, flat_oval(.020, .012)),
-        (-.122, flat_oval(.018, .012)),
-        (-.091, flat_oval(.014, .010))
+    loft(prefix + "_Grip_top_ferrule", [
+        (.051, rounded_oval(.0175, .0125)),
+        (.068, rounded_oval(.0175, .0125))
+    ], brass, parent)
+    # A slim but substantial riveted terminal sleeve, flattened rectangular in
+    # front rather than the former flared cone or spherical pommel.
+    loft(prefix + "_Riveted_metal_pommel_sleeve", [
+        (-.149, flat_oval(.0200, .012)),
+        (-.137, flat_oval(.0200, .012)),
+        (-.103, flat_oval(.0170, .011)),
+        (-.081, flat_oval(.0165, .011))
     ], brass_highlight, parent)
-    cube(prefix + "_Flat_butt_cap", (.042,.025,.009),
-         (0,0,-.144), brass_highlight, parent, .002)
-    cylinder(prefix + "_Pommel_peen", .006, .004, (0,0,-.148), brass, parent)
+    cube(prefix + "_Flat_butt_cap", (.043,.026,.009),
+         (0,0,-.151), brass_highlight, parent, .002)
+    for n,z in enumerate((-.108,-.132), start=1):
+        sphere(prefix + f"_Pommel_rivet_{n}", .0028,
+               (0,-.0126,z), blackened_iron, parent)
     return guard
 
 
 def scabbard(parent, prefix):
     # Cross-sections account for the steel and thin wood/leather walls; near-tip
     # taper preserves a snug fit and an oval mouth rather than a round tube.
-    stations = [(.094,.032,.010), (.19,.032,.010), (.50,.029,.009),
-                (.77,.022,.007), (.86,.015,.005), (.89,.009,.004)]
+    stations = [(.094,.034,.010), (.19,.032,.010), (.32,.029,.0095),
+                (.50,.025,.0085), (.67,.020,.007), (.77,.016,.006),
+                (.86,.008,.004), (.89,.004,.0025)]
     loft(prefix + "_Leather_over_wood_core",
          [(z, flat_oval(w,d)) for z,w,d in stations], leather, parent)
     # A narrow, nearly flush scabbard mouth cuff and a separate end chape.
@@ -212,11 +280,11 @@ def scabbard(parent, prefix):
         (.087, flat_oval(.034,.011)), (.107, flat_oval(.034,.011))
     ], brass_highlight, parent)
     loft(prefix + "_Brass_chape", [
-        (.858, flat_oval(.017,.007)), (.883, flat_oval(.012,.005)),
-        (.898, flat_oval(.007,.004))
+        (.858, flat_oval(.010,.005)), (.883, flat_oval(.007,.004)),
+        (.898, flat_oval(.004,.0028))
     ], brass, parent)
     # Two modest suspension mounts; the upper one carries the baldric loop.
-    for label, z, width in [("Upper", .183, .033), ("Lower", .596, .027)]:
+    for label, z, width in [("Upper", .183, .032), ("Lower", .596, .022)]:
         loft(prefix + f"_{label}_brass_suspension_band", [
             (z-.011, flat_oval(width + .002,.012)),
             (z+.011, flat_oval(width + .002,.012))
@@ -289,8 +357,8 @@ def main():
     render("front", (0,-3,.34), (0,0,.34))
     render("three_quarter", (1.6,-2.8,.65), (0,0,.36))
     render("profile", (3,-.01,.34), (0,0,.34))
-    render("hilt_and_cuff", (.48,-1.6,.10), (0,0,.05), .48,
-           resolution=(1200,850), samples=64)
+    render("hilt_and_cuff", (.18,-1.6,.05), (-.20,0,-.005), .43,
+           resolution=(1000,1200), samples=64)
     render("sprite_readability", (1.5,-2.7,.6), (0,0,.36), 1.30,
            resolution=(180,180), samples=80)
     report = {
