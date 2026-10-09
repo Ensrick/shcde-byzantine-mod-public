@@ -5,6 +5,12 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
+**Resumed repair:** author **"ok, do it"**. The independent head-envelope
+diagnostic is corrected but still fails attachment clearance and is not used.
+A mass-only native trial is now in progress, with reopened actual settings
+verifying a0.05-to0.001kg-per-vertex change and no other setting/controller/rest
+change. See `RESUMED_REPAIR.md`. It is not a completed or approved candidate.
+
 **Latest state:** no review-ready death-cloak candidate. `single_outward_v2`
 was stopped and REJECTED: helmet contacts at140 and head/helmet contacts at210
 persist despite its verified intended settings. No full replay/movie, proposal,
