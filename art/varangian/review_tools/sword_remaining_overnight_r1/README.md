@@ -11,7 +11,9 @@ Workers run hidden, below normal priority, with two Blender threads.
 
 1. Melee: approved disease R5 body/release/passive shield/frozen cloth unchanged,
    with a dark ground blood pool and drops appearing at impact/settling.
-2. Arrow: same approved weighted fall, immediate frame2 arrow, dropped sword.
+2. Arrow: select the new `arrow_r2` after its checks/full inspection, using
+   `progress_arrow_r2.json`. Original `arrow` R1 is preserved but failed gear contact.
+   Same approved weighted fall, immediate frame2 arrow, dropped sword.
    Coarse entry search is followed by actual per-frame arrow/body surface tests.
    This is a derivative attempt, not a new independent physics solve.
 3. Ladder: use `climb_r2` and `progress_climb_r2.json`; the `climb` R1 folder is a
@@ -35,8 +37,10 @@ reviewable attempts at 08:00, and explicitly identify any remaining failure/inco
 attempt. Do not mark new animations approved without the author's verdict.
 
 Resume with the bundled Python and this directory's launch.py (`--climb-r2` selects
-revision_runner.py; no flag selects the death/main batch). The launcher refuses an
-active recorded runner in either batch. Verify actual PID and child command lines
+revision_runner.py; no flag selects the death/main batch).
+`--arrow-r2` selects arrow_revision_runner.py after all other active workers exit.
+The launcher refuses an
+active recorded runner in any of the three batches. Verify actual PID and child command lines
 before launch as well. Workers skip only stages
 whose own completion record has exit_code 0. To rebuild an affected action, archive
 its receipts/logs/candidate/frames first and remove only its dependent stage entries;
@@ -117,3 +121,24 @@ The current main runner was loaded before the assets stage was added, so its dea
 need explicit asset checks (melee done, arrow pending). R2 pipeline includes assets.
 Do not re-author approved R5's body/cloth to remove inherited attachment contacts.
 All three new author verdicts remain pending; no sprites, installation or game use.
+
+## Final 01:00 checkpoint: arrow and loop regressions
+
+Main batch completed at06:36UTC. Arrow's full489 native samples/21 banks were inspected;
+actual shaft/feather triangles reveal passive-shield intersections, including the final
+hold. Original R1 folder and copied exact receipts remain under `failures/arrow_rendered_r1`.
+Do not show R1 as ready. The prior search only tested a coarse exposed centerline.
+New arrow_r2 fits a refreshed bone-parent torso entry with actual triangles against
+sword/shield/arms/head/helmet and floor, then checks all visible integer native frames.
+Its serial queued runner44004 waits for actual climb runner/child exit, preserving CPU priority
+and every R5 original body/release/cloth curve. Complete original action curves are now
+also compared in death asset_checks. All new body puncture choices require full bank review.
+
+R2 climb runner50484 started fresh cloth with owned child41440 at06:36:23UTC. The new
+cloth surface helper completed all145 R1 frames: normalized endpoint errors134mm on
+shoulder wrap and276mm on mantle. Contact report contains body, shield, mail/coif and
+layer overlaps, with pinned contacts separated. This is a RED loop regression from a
+preserved failed scene, not permission to waive R2 results. Inspect final R2 report and
+correct actionable loop/contact defects in a preserved revision before morning delivery.
+The active R2 worker still completes the entire candidate for review; never change its
+native input in place while it is solving. Preparation remains active for the next heartbeat.
