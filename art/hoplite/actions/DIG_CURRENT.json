@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-09: stepwise return to starting stance; shoulder/elbow joints must push arms straight down into ground, no added body bend. Latest author clarifies LH must remain UNDERHAND and wrist angle may tilt. Keep shaft station/fingers; no palm flip. Review static poses from at least four directions before connecting motion.",
-  "dig_motion_status": "R38 X AUTHOR_REJECTED. R39 two-pose arm-push proposal ready for visual review; mechanical endpoints pass, geometry/path/elbow-extension concerns remain open. No accepted new dig/fill motion.",
+  "latest_request": "2026-10-09 author rejects R39 initial air sit; modify START only to stand more straight. Preserve LEFT underhand/RIGHT overhand; latest wrist-angle freedom remains available but selected pose keeps both exact grips.",
+  "dig_motion_status": "R40 ONE upright starting-pose proposal ready; source joint/contact checks pass, shovel height/inclination and inherited LEFT coat contacts remain open. Author initial verdict pending; no accepted full dig/fill.",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -30,75 +30,54 @@
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
   "current_review_notes": "art/hoplite/actions/dig_natural_arms_r38/out/independent_pixel_review_x.md",
   "manifest": {
-    "path": "art/hoplite/actions/dig_straight_down_r39/out/start_and_shove_4view.json",
-    "sha256": "3c82e90dcfdf922d47880312c6cc964c2c9aa116cfb6878d770133fef6117cf2",
-    "bytes": 1344
+    "path": "art/hoplite/actions/dig_upright_start_r40/out/review_c/render_manifest.json",
+    "sha256": "d570e369fe59765fda31745a6e866cba37e93f5cda9121f8580f0dd23089a62a",
+    "bytes": 11083
   },
   "current_dig_candidate": {
-    "revision": "R39 static underhand arm-push proposal",
-    "state": "STATIC_REVIEW_PENDING_ARM_PATH_AND_LEFT_COAT_CONTACTS_OPEN",
+    "revision": "R40 upright initial stance",
+    "state": "STATIC_INITIAL_REVIEW_PENDING_SHOVEL_PLACEMENT_AND_LEFT_COAT_OPEN",
     "scene": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/end_m36_proposed_left_restore.blend",
-      "sha256": "2ea141697f5c8c96736c8292a8cf2a07637e9464298f9188230e5801a2d90fe9",
-      "bytes": 18494249
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start.blend",
+      "sha256": "ab7a21d25bb9b10cf5eab78ad7c24b3d51611fde2d7cdfc0698f6254cb39c53d",
+      "bytes": 18493054
     },
-    "start": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/start_m36_reference.blend",
-      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
-      "bytes": 18491853
+    "candidate": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start.blend",
+      "sha256": "ab7a21d25bb9b10cf5eab78ad7c24b3d51611fde2d7cdfc0698f6254cb39c53d",
+      "bytes": 18493054
     },
     "recipe": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/m36_proposed_left_restore_probe.json",
-      "sha256": "fb556e0d16eb5834f483e9634ba8c34bfed1c7dbe25a9e628e5b9cfe4450658f",
-      "bytes": 39568
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/build_start_c.json",
+      "sha256": "67b0e453a09c2868bbd8f10b781047c6532d531092f0b93fd60a988d42f88cb8",
+      "bytes": 23375
     },
-    "mechanical_review": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/independent_proposed_left_restore.json",
-      "sha256": "8922ac8f78e9f681507f300e4d79ae738f1d8c2edea323649aebb874d2da83e3",
-      "bytes": 129950
+    "verification": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/saved_start_checks_r2.json",
+      "sha256": "6d7833f2ef097277f4ba2ac33255886784fa12d3eb47c3a9670257ab7d75cc36",
+      "bytes": 16493
     },
-    "summary": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/independent_proposed_left_restore_summary.json",
-      "sha256": "0ebaae60ba69fcfc82788e519a6574633d8ed6e804efff8a9a9a1a431ba935f3",
-      "bytes": 33008
+    "preview": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start_4view.png",
+      "sha256": "b00d04478fd4097ef0ee242c9d344e9c7d7f6c5fe11ad9af0a64501ef9b8f805",
+      "bytes": 283951
+    },
+    "media_manifest": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/review_c/render_manifest.json",
+      "sha256": "d570e369fe59765fda31745a6e866cba37e93f5cda9121f8580f0dd23089a62a",
+      "bytes": 11083
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
-    "media_manifest": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/start_and_shove_4view.json",
-      "sha256": "3c82e90dcfdf922d47880312c6cc964c2c9aa116cfb6878d770133fef6117cf2",
-      "bytes": 1344
-    },
-    "preview": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/start_and_shove_4view.png",
-      "sha256": "10d1f647854999594a44d5263651316e8b965df3da2401cdc72aca99836c5713",
-      "bytes": 604284
-    },
-    "grip_detail": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/left_grip_4view.png",
-      "sha256": "aa6f99eac7c12dc0e57b0d7a2b31d36adb02031d862ff6882a0fb4c17d67f16a",
-      "bytes": 1206132
-    },
-    "unobstructed_review": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/proposed_shove_unobstructed_4view.png",
-      "sha256": "4181ea6a0bbaab8384021178ecdc3b5c65d0a15b7d5292ea5648f9d1f6699271",
-      "bytes": 344017
-    },
-    "pixel_review": "Root inspected start/end front, right, left, back plus shield-hidden four-view and LH grip closeups. Native pixels only.",
-    "body_reference": "Exact corrected M36 starting body; not literal author-approved p14 body. Torso, hips, legs, head, feet, clavicles and fingers fixed between endpoints.",
-    "grip_contract": "LH remains underhand at unchanged M36 shaft station; end restores p14 orientation/radial XY using45deg shaft orbit. Exact M36 LH G deliberately changes under latest author wrist-angle clarification. RH entire source G unchanged.",
-    "arm_motion": "RH elbow down18.2344cm, wrist down17.50cm; LH elbow down6.0373cm, wrist down10.1887cm. RH elbow flex75.79to76.34deg: mainly shoulder swing, not near-lockout extension.",
-    "tool_motion": "Whole tool yaw25deg, five degrees shallower, end shaft40deg above ground; blade minZ=-0.01452735m. Not a pure vertical translation or proved straight thrust path.",
-    "remaining": [
-      "Requested straight-down/forward near-extended RH elbow remains unresolved.",
-      "Left distal arm/coat contacts remain refused:27 new identities versus p14,23 beyond M36 seed.",
-      "RH wrist near numeric ellipse boundary and LH supination near65deg limit; no intermediate guard coverage.",
-      "Original p14 body restoration trials refused; M36 body used explicitly as a diagnostic reference, without new author approval."
-    ],
     "complete_native_loop": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Two static endpoints only. No interpolation, motion approval, full dig/fill, accepted shared bank, sprite export or game install."
+    "scope": "ONE initial pose only; no shove/end/interpolation/full action/shared accepted bank/sprite export/install.",
+    "change": "Pelvis up8cm and22cm toward fixed feet; chest inclination45.64to23.64deg. Right knee41.15to24.27deg, left39.10to45.86deg. Exact original leg lengths/soles/forward knee sides retained.",
+    "preserved": "Both entire M36 hand-tool matrices/shaft stations/fingers and local arms/clavicles unchanged; LEFT underhand and RIGHT overhand. Upper body/tool rigid transport, original caps/assets and back shield mount preserved.",
+    "shovel_placement_concern": "Coupled upright movement raises blade to55.75cm and lowers shaft pitch to26.29deg; not final approved working hold.",
+    "geometry": "Actual full selected arms/sleeves vs shield and shield/cuirass clear. LEFT distal skin/coat9 new identities vs p14,0 new vs M36 seed; inherited refusal remains open.",
+    "pixel_review": "Root inspected all4 native cardinal images plus front-right. Same-agent saved verification; not independent review."
   },
   "current_shared_dig_candidate": {
     "path": "art/hoplite/actions/dig_natural_arms_r38/out/source_body_action_x.json.gz",
@@ -106,24 +85,23 @@
     "bytes": 584022
   },
   "preview": {
-    "path": "art/hoplite/actions/dig_straight_down_r39/out/start_and_shove_4view.png",
-    "sha256": "10d1f647854999594a44d5263651316e8b965df3da2401cdc72aca99836c5713",
-    "bytes": 604284
+    "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start_4view.png",
+    "sha256": "b00d04478fd4097ef0ee242c9d344e9c7d7f6c5fe11ad9af0a64501ef9b8f805",
+    "bytes": 283951
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Review actual R39 static start/shove images. Correct LEFT coat overlap and requested forward/near-extended RH elbow and straight shovel thrust; resolve body reference explicitly. Preserve underhand LH at same shaft station with natural guarded wrist tilt. No connecting keys until static stance/path is suitable; complete dig/fill/shared bank/export/game remain open.",
+  "next_work": "Review R40 upright initial stance from4 directions; resolve higher/shallower shovel and inherited LEFT coat contacts before making a compatible static shove. No connecting animation until the static setup is suitable; full dig/fill/export/sharing/game remain open.",
   "current_direction_review": {
-    "path": "art/hoplite/actions/dig_straight_down_r39/out/start_and_shove_4view.json",
-    "sha256": "3c82e90dcfdf922d47880312c6cc964c2c9aa116cfb6878d770133fef6117cf2",
-    "bytes": 1344
+    "path": "art/hoplite/actions/dig_upright_start_r40/out/review_c/render_manifest.json",
+    "sha256": "d570e369fe59765fda31745a6e866cba37e93f5cda9121f8580f0dd23089a62a",
+    "bytes": 11083
   },
   "limitations": [
-    "Requested straight-down/forward near-extended RH elbow remains unresolved.",
-    "Left distal arm/coat contacts remain refused:27 new identities versus p14,23 beyond M36 seed.",
-    "RH wrist near numeric ellipse boundary and LH supination near65deg limit; no intermediate guard coverage.",
-    "Original p14 body restoration trials refused; M36 body used explicitly as a diagnostic reference, without new author approval.",
-    "Two static endpoints only. No interpolation, motion approval, full dig/fill, accepted shared bank, sprite export or game install."
+    "ONE initial pose only; no shove/end/interpolation/full action/shared accepted bank/sprite export/install.",
+    "Coupled upright movement raises blade to55.75cm and lowers shaft pitch to26.29deg; not final approved working hold.",
+    "Actual full selected arms/sleeves vs shield and shield/cuirass clear. LEFT distal skin/coat9 new identities vs p14,0 new vs M36 seed; inherited refusal remains open.",
+    "Current pose approval pending; saved-pose checks are a same-agent second pass."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -145,11 +123,11 @@
     "on": "R33 initial hold",
     "quote": "Undo all that, and start over, this time with stronger protections to avoid bending the model's wrists, and shoulder from bending in unnatural ways and keeping the end of the shovel pointed down at a spot to the right of his left foot closer to him",
     "scope_confirmation": "We're just focusing on correcting the initial pose",
-    "active_chunk": "R39 static arm push; body held fixed during arm study",
-    "scope": "2026-10-09: stepwise return to starting stance; shoulder/elbow joints must push arms straight down into ground, no added body bend. Latest author clarifies LH must remain UNDERHAND and wrist angle may tilt. Keep shaft station/fingers; no palm flip. Review static poses from at least four directions before connecting motion."
+    "active_chunk": "R40 upright initial stance only",
+    "scope": "2026-10-09 author rejects R39 initial air sit; modify START only to stand more straight. Preserve LEFT underhand/RIGHT overhand; latest wrist-angle freedom remains available but selected pose keeps both exact grips."
   },
   "current_grip_study": {
-    "superseded_by": "LH remains underhand at unchanged M36 shaft station; end restores p14 orientation/radial XY using45deg shaft orbit. Exact M36 LH G deliberately changes under latest author wrist-angle clarification. RH entire source G unchanged.",
+    "superseded_by": "Both entire M36 hand-tool matrices/shaft stations/fingers and local arms/clavicles unchanged; LEFT underhand and RIGHT overhand. Upper body/tool rigid transport, original caps/assets and back shield mount preserved.",
     "r17_notes": "art/hoplite/actions/dig_r17/README.md"
   },
   "previous_grip_study": {
@@ -258,84 +236,7 @@
     "author_approved": false,
     "scope": "Model repair (master + installed patterns + dig branch); installed sprites unchanged until an approved export"
   },
-  "current_motion": {
-    "revision": "R38 X high-hip forward-weight dig",
-    "state": "AUTHOR_REJECTED_EXCESSIVE_TORSO_BEND_INSUFFICIENT_ARM_DRIVE",
-    "scene": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/hoplite_natural_arms_r38_x.blend",
-      "sha256": "4ac5b314608cfe0baf2ae45f33652dad5639364996a3716c0715003ae3a6e604",
-      "bytes": 19843162
-    },
-    "recipe": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/recipe_full_x.json",
-      "sha256": "9b5e42864e85dbd17a9f3bdf092350ba58f0da1fa71c4276beabe43d16869f62",
-      "bytes": 4443
-    },
-    "mechanical_review": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/independent_x_mechanical.json",
-      "sha256": "4d0f16fbd767813aab0620b323e6e17279fdef192d412cae9fe5f608241b46c6",
-      "bytes": 6317773
-    },
-    "equipped_geometry_review": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/independent_x_geometry.json",
-      "sha256": "33f2ae7e27d9a6f6b4ca2b34897ae4d09119eb99069e2d9eb968ab609b8c728f",
-      "bytes": 9688348
-    },
-    "mechanical_passed": true,
-    "equipped_geometry_passed": false,
-    "summary": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/independent_x_summary.json",
-      "sha256": "bef47edfc67fea7672ee636f3e554bbfb22a3b129e268d694b88085306096f43",
-      "bytes": 63426
-    },
-    "media_manifest": {
-      "path": "art/hoplite/review/dig_natural_arms_r38/review_x/publication_manifest.json",
-      "sha256": "e582dfc9f49cd2b61f4c6aac0c668bc9feacb2b49ae83e6c53a43ed1b76b6a2e",
-      "bytes": 100488
-    },
-    "preview": {
-      "path": "art/hoplite/review/dig_natural_arms_r38/review_x/dig_natural_arms_r38_4view.gif",
-      "sha256": "3be76a90270b4e89f68952de6c1d3aca5071d5f81c558fe3f39f59b0a76d7b0d",
-      "bytes": 13869671
-    },
-    "pixel_review": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/independent_pixel_review_x.md",
-      "sha256": "c16dbde982aaee9e20cc733e1175973aad48f0d0f6e5b712ac74620107553164",
-      "bytes": 5118
-    },
-    "complete_native_loop": true,
-    "author_approved": false,
-    "installed": false,
-    "scope": "4.9s complete high-hip forward hinge, direct ground press, right-grip pivot lever, common body/tool loaded lift, short side dump and exact empty return. Locked corrected BOTH-seed contacts and original p14 physical policy retained. Full shield surfaces clear; left elbow garment contacts and author style verdict remain open.",
-    "shield_stow": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/stow_w2.json",
-      "sha256": "6f058a316e92aaf269fd9c4596375bbe2335999c5cc228730dfb457c948aa3ef",
-      "bytes": 42871
-    },
-    "prop_only_identity": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/rebind_shield_x.json",
-      "sha256": "fecebf6a7a9b93f7b8910d4620d4d1decdec926bf4479e19c94db4b3d4ec8f1e",
-      "bytes": 6901
-    },
-    "body_source_receipt": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/source_body_action_x.json",
-      "sha256": "3218e83852ce4f70f947ea113bab3286f3fe8e4b6dab7945901510858244086f",
-      "bytes": 1848
-    },
-    "left_clothing_classification": {
-      "path": "art/hoplite/actions/dig_natural_arms_r38/out/classify_x_left_coat_summary.json",
-      "sha256": "61d542c3757f31fac99e7efd5dd6ef23209e47388a2429a9f4d06809e0d0a5df",
-      "bytes": 186559
-    },
-    "author_verdict": {
-      "date": "2026-10-09",
-      "type": "AUTHOR_REJECTED_MOTION",
-      "words": [
-        "He's bending over too much, again use the arms, let's go step by step, return to the original starting position use the joints in the shoulder and elbows to push the arms in a straight down to the ground direction",
-        "You seem incapable of understanding arm motion, use the arms!!!"
-      ]
-    }
-  },
+  "current_motion": null,
   "previous_motion": {
     "scene": {
       "path": "art/hoplite/actions/dig_r18/out/hoplite_dig_r18.blend",
@@ -571,10 +472,8 @@
     }
   },
   "current_arm_drive_study": {
-    "state": "STATIC_REVIEW_PENDING_ARM_PATH_AND_LEFT_COAT_CONTACTS_OPEN",
-    "scope": "Two static endpoints only. No interpolation, motion approval, full dig/fill, accepted shared bank, sprite export or game install.",
-    "actual_arm_motion": "RH elbow down18.2344cm, wrist down17.50cm; LH elbow down6.0373cm, wrist down10.1887cm. RH elbow flex75.79to76.34deg: mainly shoulder swing, not near-lockout extension.",
-    "unresolved_path": "Whole tool yaw25deg, five degrees shallower, end shaft40deg above ground; blade minZ=-0.01452735m. Not a pure vertical translation or proved straight thrust path."
+    "state": "DEFERRED_UNTIL_INITIAL_STANCE_REVIEW",
+    "scope": "R39 push is retained historically; no new endpoint or motion from R40 initial."
   },
   "historical_motion_r22": {
     "state": "SUPERSEDED; general direction acknowledged, stronger amplitude requested",
@@ -1601,72 +1500,7 @@
     "active_chunk": "R26 D arm-driven insertion and full empty recovery for review",
     "scope": "Develop the small arm-driven entry from approved p14 with the body held. Right entire grasp and all fingers stay fixed; the left contact can translate only axially along the shaft as previously allowed, preserving source palm orientation and radial offsets. Original limb lengths/rests and bounds remain unchanged. No full-action approval, approved bank, export or installation."
   },
-  "current_static_end_pose": {
-    "revision": "R39 static underhand arm-push proposal",
-    "state": "STATIC_REVIEW_PENDING_ARM_PATH_AND_LEFT_COAT_CONTACTS_OPEN",
-    "scene": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/end_m36_proposed_left_restore.blend",
-      "sha256": "2ea141697f5c8c96736c8292a8cf2a07637e9464298f9188230e5801a2d90fe9",
-      "bytes": 18494249
-    },
-    "start": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/start_m36_reference.blend",
-      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
-      "bytes": 18491853
-    },
-    "recipe": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/m36_proposed_left_restore_probe.json",
-      "sha256": "fb556e0d16eb5834f483e9634ba8c34bfed1c7dbe25a9e628e5b9cfe4450658f",
-      "bytes": 39568
-    },
-    "mechanical_review": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/independent_proposed_left_restore.json",
-      "sha256": "8922ac8f78e9f681507f300e4d79ae738f1d8c2edea323649aebb874d2da83e3",
-      "bytes": 129950
-    },
-    "summary": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/independent_proposed_left_restore_summary.json",
-      "sha256": "0ebaae60ba69fcfc82788e519a6574633d8ed6e804efff8a9a9a1a431ba935f3",
-      "bytes": 33008
-    },
-    "mechanical_passed": true,
-    "equipped_geometry_passed": false,
-    "media_manifest": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/start_and_shove_4view.json",
-      "sha256": "3c82e90dcfdf922d47880312c6cc964c2c9aa116cfb6878d770133fef6117cf2",
-      "bytes": 1344
-    },
-    "preview": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/start_and_shove_4view.png",
-      "sha256": "10d1f647854999594a44d5263651316e8b965df3da2401cdc72aca99836c5713",
-      "bytes": 604284
-    },
-    "grip_detail": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/left_grip_4view.png",
-      "sha256": "aa6f99eac7c12dc0e57b0d7a2b31d36adb02031d862ff6882a0fb4c17d67f16a",
-      "bytes": 1206132
-    },
-    "unobstructed_review": {
-      "path": "art/hoplite/actions/dig_straight_down_r39/out/proposed_shove_unobstructed_4view.png",
-      "sha256": "4181ea6a0bbaab8384021178ecdc3b5c65d0a15b7d5292ea5648f9d1f6699271",
-      "bytes": 344017
-    },
-    "pixel_review": "Root inspected start/end front, right, left, back plus shield-hidden four-view and LH grip closeups. Native pixels only.",
-    "body_reference": "Exact corrected M36 starting body; not literal author-approved p14 body. Torso, hips, legs, head, feet, clavicles and fingers fixed between endpoints.",
-    "grip_contract": "LH remains underhand at unchanged M36 shaft station; end restores p14 orientation/radial XY using45deg shaft orbit. Exact M36 LH G deliberately changes under latest author wrist-angle clarification. RH entire source G unchanged.",
-    "arm_motion": "RH elbow down18.2344cm, wrist down17.50cm; LH elbow down6.0373cm, wrist down10.1887cm. RH elbow flex75.79to76.34deg: mainly shoulder swing, not near-lockout extension.",
-    "tool_motion": "Whole tool yaw25deg, five degrees shallower, end shaft40deg above ground; blade minZ=-0.01452735m. Not a pure vertical translation or proved straight thrust path.",
-    "remaining": [
-      "Requested straight-down/forward near-extended RH elbow remains unresolved.",
-      "Left distal arm/coat contacts remain refused:27 new identities versus p14,23 beyond M36 seed.",
-      "RH wrist near numeric ellipse boundary and LH supination near65deg limit; no intermediate guard coverage.",
-      "Original p14 body restoration trials refused; M36 body used explicitly as a diagnostic reference, without new author approval."
-    ],
-    "complete_native_loop": false,
-    "author_approved": false,
-    "installed": false,
-    "scope": "Two static endpoints only. No interpolation, motion approval, full dig/fill, accepted shared bank, sprite export or game install."
-  },
+  "current_static_end_pose": null,
   "historical_static_r27": {
     "state": "REJECTED",
     "revision": "R27",
@@ -2536,37 +2370,49 @@
     "scope_confirmation": "We're just focusing on correcting the initial pose"
   },
   "current_static_initial_pose": {
+    "revision": "R40 upright initial stance",
+    "state": "STATIC_INITIAL_REVIEW_PENDING_SHOVEL_PLACEMENT_AND_LEFT_COAT_OPEN",
     "scene": {
-      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
-      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
-      "bytes": 18491853
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start.blend",
+      "sha256": "ab7a21d25bb9b10cf5eab78ad7c24b3d51611fde2d7cdfc0698f6254cb39c53d",
+      "bytes": 18493054
     },
     "candidate": {
-      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
-      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
-      "bytes": 18491853
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start.blend",
+      "sha256": "ab7a21d25bb9b10cf5eab78ad7c24b3d51611fde2d7cdfc0698f6254cb39c53d",
+      "bytes": 18493054
     },
     "recipe": {
-      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.json",
-      "sha256": "c71dde245e1a1a5e2d8e4f6a5e57dd348484a5c5104e5c0f109c0172c5bcfdc7",
-      "bytes": 293329
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/build_start_c.json",
+      "sha256": "67b0e453a09c2868bbd8f10b781047c6532d531092f0b93fd60a988d42f88cb8",
+      "bytes": 23375
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_mechanical.json",
-      "sha256": "ed140393eb9423de468ade3c76abc34f170713435bb8b187e485be5a3858ce38",
-      "bytes": 77717
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/saved_start_checks_r2.json",
+      "sha256": "6d7833f2ef097277f4ba2ac33255886784fa12d3eb47c3a9670257ab7d75cc36",
+      "bytes": 16493
     },
-    "equipped_geometry_review": {
-      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_geometry.json",
-      "sha256": "b91cf3707f00ce51e3848eddc58f09bb48b1c1b36531936b549afce61fd26c7b",
-      "bytes": 109349
+    "preview": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start_4view.png",
+      "sha256": "b00d04478fd4097ef0ee242c9d344e9c7d7f6c5fe11ad9af0a64501ef9b8f805",
+      "bytes": 283951
     },
-    "revision": "R36 BOTH original-bind hinge seed",
-    "state": "STATIC_PHYSICAL_PASS_KNOWN_CLOTHING_REFUSAL",
-    "action": null,
+    "media_manifest": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/review_c/render_manifest.json",
+      "sha256": "d570e369fe59765fda31745a6e866cba37e93f5cda9121f8580f0dd23089a62a",
+      "bytes": 11083
+    },
+    "mechanical_passed": true,
+    "equipped_geometry_passed": false,
+    "complete_native_loop": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Source-correct RH native basis preserves shoulder/elbow/full hand and the existing outward LH stance; no source rest, fingers or geometry changes."
+    "scope": "ONE initial pose only; no shove/end/interpolation/full action/shared accepted bank/sprite export/install.",
+    "change": "Pelvis up8cm and22cm toward fixed feet; chest inclination45.64to23.64deg. Right knee41.15to24.27deg, left39.10to45.86deg. Exact original leg lengths/soles/forward knee sides retained.",
+    "preserved": "Both entire M36 hand-tool matrices/shaft stations/fingers and local arms/clavicles unchanged; LEFT underhand and RIGHT overhand. Upper body/tool rigid transport, original caps/assets and back shield mount preserved.",
+    "shovel_placement_concern": "Coupled upright movement raises blade to55.75cm and lowers shaft pitch to26.29deg; not final approved working hold.",
+    "geometry": "Actual full selected arms/sleeves vs shield and shield/cuirass clear. LEFT distal skin/coat9 new identities vs p14,0 new vs M36 seed; inherited refusal remains open.",
+    "pixel_review": "Root inspected all4 native cardinal images plus front-right. Same-agent saved verification; not independent review."
   },
   "previous_author_feedback_r33": {
     "date": "2026-10-07",
@@ -2875,13 +2721,12 @@
   ],
   "latest_author_dig_correction": {
     "date": "2026-10-09",
-    "type": "AUTHOR_REJECTED_TORSO_BEND_STATIC_ARM_STEP_AND_UNDERHAND_CLARIFICATION",
+    "type": "AUTHOR_REJECTED_START_AIR_SIT",
     "words": [
-      "He's bending over too much, again use the arms, let's go step by step, return to the original starting position use the joints in the shoulder and elbows to push the arms in a straight down to the ground direction",
-      "You seem incapable of understanding arm motion, use the arms!!!",
-      "KEEP IT UNDERHAND YOU IDIOT. THAT'S HOW PEOPLE USE SHOVELS. Also, you can adjust the angle by tilting the wrist!"
+      "We need to modify the start position. From the side profiles, I can see he's doing an air sit",
+      "He needs to stand up more straight"
     ],
-    "scope": "Static start/end arm push before interpolation. Underhand role required; exact wrist angle may change. This is not acceptance of the R39 shown pose."
+    "scope": "ONE initial stance before push or animation."
   },
   "unapproved_reusable_body_source_motion_verdict": "R38_AUTHOR_REJECTED; R39_STATIC_ONLY_NO_NEW_BODY_BANK",
   "previous_r36_ao_author_rejected_arm_thrust": {
@@ -3431,7 +3276,91 @@
     }
   },
   "current_static_study": {
-    "revision": "R39 straight-down arm study",
+    "revision": "R40 upright initial stance",
+    "state": "STATIC_INITIAL_REVIEW_PENDING_SHOVEL_PLACEMENT_AND_LEFT_COAT_OPEN",
+    "scene": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start.blend",
+      "sha256": "ab7a21d25bb9b10cf5eab78ad7c24b3d51611fde2d7cdfc0698f6254cb39c53d",
+      "bytes": 18493054
+    },
+    "candidate": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start.blend",
+      "sha256": "ab7a21d25bb9b10cf5eab78ad7c24b3d51611fde2d7cdfc0698f6254cb39c53d",
+      "bytes": 18493054
+    },
+    "recipe": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/build_start_c.json",
+      "sha256": "67b0e453a09c2868bbd8f10b781047c6532d531092f0b93fd60a988d42f88cb8",
+      "bytes": 23375
+    },
+    "verification": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/saved_start_checks_r2.json",
+      "sha256": "6d7833f2ef097277f4ba2ac33255886784fa12d3eb47c3a9670257ab7d75cc36",
+      "bytes": 16493
+    },
+    "preview": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/upright_start_4view.png",
+      "sha256": "b00d04478fd4097ef0ee242c9d344e9c7d7f6c5fe11ad9af0a64501ef9b8f805",
+      "bytes": 283951
+    },
+    "media_manifest": {
+      "path": "art/hoplite/actions/dig_upright_start_r40/out/review_c/render_manifest.json",
+      "sha256": "d570e369fe59765fda31745a6e866cba37e93f5cda9121f8580f0dd23089a62a",
+      "bytes": 11083
+    },
+    "mechanical_passed": true,
+    "equipped_geometry_passed": false,
+    "complete_native_loop": false,
+    "author_approved": false,
+    "installed": false,
+    "scope": "ONE initial pose only; no shove/end/interpolation/full action/shared accepted bank/sprite export/install.",
+    "change": "Pelvis up8cm and22cm toward fixed feet; chest inclination45.64to23.64deg. Right knee41.15to24.27deg, left39.10to45.86deg. Exact original leg lengths/soles/forward knee sides retained.",
+    "preserved": "Both entire M36 hand-tool matrices/shaft stations/fingers and local arms/clavicles unchanged; LEFT underhand and RIGHT overhand. Upper body/tool rigid transport, original caps/assets and back shield mount preserved.",
+    "shovel_placement_concern": "Coupled upright movement raises blade to55.75cm and lowers shaft pitch to26.29deg; not final approved working hold.",
+    "geometry": "Actual full selected arms/sleeves vs shield and shield/cuirass clear. LEFT distal skin/coat9 new identities vs p14,0 new vs M36 seed; inherited refusal remains open.",
+    "pixel_review": "Root inspected all4 native cardinal images plus front-right. Same-agent saved verification; not independent review."
+  },
+  "r39_prior_current_metadata": {
+    "current_direction_review": {
+      "path": "art/hoplite/review/dig_natural_arms_r38/review_x/publication_manifest.json",
+      "sha256": "e582dfc9f49cd2b61f4c6aac0c668bc9feacb2b49ae83e6c53a43ed1b76b6a2e",
+      "bytes": 100488
+    },
+    "preview": {
+      "path": "art/hoplite/review/dig_natural_arms_r38/review_x/dig_natural_arms_r38_4view.gif",
+      "sha256": "3be76a90270b4e89f68952de6c1d3aca5071d5f81c558fe3f39f59b0a76d7b0d",
+      "bytes": 13869671
+    },
+    "manifest": {
+      "path": "art/hoplite/review/dig_natural_arms_r38/review_x/publication_manifest.json",
+      "sha256": "e582dfc9f49cd2b61f4c6aac0c668bc9feacb2b49ae83e6c53a43ed1b76b6a2e",
+      "bytes": 100488
+    },
+    "limitations": [
+      "Author has not approved this new full motion.",
+      "LEFT elbow garment contacts remain refused; two inspected lever/lift poses have cloth/padding crossings, with no exposed-skin triangle crossings. The coat is open, so convex-hull enclosure does not establish signed solid penetration.",
+      "Working shield stow is visibly offset left and leaves a lower-back air gap; exact fixed mount and full selected arm/shield/coat clearance pass.",
+      "Numeric pose validity does not prove arm-dominant force, natural timing, dynamics or game behavior. No export, fill acceptance or installation."
+    ],
+    "current_arm_drive_study": {
+      "state": "IN_DEVELOPMENT",
+      "current_static_end_pose": "current_static_end_pose",
+      "historical_study": "historical_static_r27",
+      "scope": "STATIC ONLY end-of-shove destination from approved p14: right arm nearing soft lockout, targeting 10-25 degrees elbow flexion with a down-facing elbow bend direction; shovel stays slanted at or below the source pitch (about 47 degrees). This is a pose target, not a change to original anatomy bounds. Preserve source palm orientation, all fingers, original rests/lengths/scales/assets and the prior conditional axial-only left slide authorization. No animation, interpolation, timeline or recovery."
+    },
+    "latest_author_dig_correction": {
+      "date": "2026-10-08",
+      "type": "AUTHOR_REJECTED_ROBOTIC_CHOREOGRAPHY",
+      "words": [
+        "That's really awkward looking a lot of weird movements. It's like watching a robot that doesn't realize it can move it's arms more than a few inches",
+        "Like, really have the goddamn arms shove the goddamn shovel in the dirt, use it like a lever and get the dirt",
+        "He's also doing a major squat, it's like a chair sit ... he should bend over and put his weight on the shovel and stick it in the ground."
+      ],
+      "scope": "R37 D complete review; larger coordinated arm thrust and levering, higher hips and forward waist hinge rather than chair-like squat."
+    }
+  },
+  "historical_r39_static_review": {
+    "revision": "R39 static underhand arm-push proposal",
     "state": "STATIC_REVIEW_PENDING_ARM_PATH_AND_LEFT_COAT_CONTACTS_OPEN",
     "scene": {
       "path": "art/hoplite/actions/dig_straight_down_r39/out/end_m36_proposed_left_restore.blend",
@@ -3495,56 +3424,13 @@
     "author_approved": false,
     "installed": false,
     "scope": "Two static endpoints only. No interpolation, motion approval, full dig/fill, accepted shared bank, sprite export or game install.",
-    "folder": "art/hoplite/actions/dig_straight_down_r39",
-    "body_source": {
-      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
-      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
-      "bytes": 18491853
-    },
-    "original_anatomical_reference": {
-      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
-      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
-      "bytes": 18491498
-    },
-    "frame": 1
-  },
-  "r39_prior_current_metadata": {
-    "current_direction_review": {
-      "path": "art/hoplite/review/dig_natural_arms_r38/review_x/publication_manifest.json",
-      "sha256": "e582dfc9f49cd2b61f4c6aac0c668bc9feacb2b49ae83e6c53a43ed1b76b6a2e",
-      "bytes": 100488
-    },
-    "preview": {
-      "path": "art/hoplite/review/dig_natural_arms_r38/review_x/dig_natural_arms_r38_4view.gif",
-      "sha256": "3be76a90270b4e89f68952de6c1d3aca5071d5f81c558fe3f39f59b0a76d7b0d",
-      "bytes": 13869671
-    },
-    "manifest": {
-      "path": "art/hoplite/review/dig_natural_arms_r38/review_x/publication_manifest.json",
-      "sha256": "e582dfc9f49cd2b61f4c6aac0c668bc9feacb2b49ae83e6c53a43ed1b76b6a2e",
-      "bytes": 100488
-    },
-    "limitations": [
-      "Author has not approved this new full motion.",
-      "LEFT elbow garment contacts remain refused; two inspected lever/lift poses have cloth/padding crossings, with no exposed-skin triangle crossings. The coat is open, so convex-hull enclosure does not establish signed solid penetration.",
-      "Working shield stow is visibly offset left and leaves a lower-back air gap; exact fixed mount and full selected arm/shield/coat clearance pass.",
-      "Numeric pose validity does not prove arm-dominant force, natural timing, dynamics or game behavior. No export, fill acceptance or installation."
-    ],
-    "current_arm_drive_study": {
-      "state": "IN_DEVELOPMENT",
-      "current_static_end_pose": "current_static_end_pose",
-      "historical_study": "historical_static_r27",
-      "scope": "STATIC ONLY end-of-shove destination from approved p14: right arm nearing soft lockout, targeting 10-25 degrees elbow flexion with a down-facing elbow bend direction; shovel stays slanted at or below the source pitch (about 47 degrees). This is a pose target, not a change to original anatomy bounds. Preserve source palm orientation, all fingers, original rests/lengths/scales/assets and the prior conditional axial-only left slide authorization. No animation, interpolation, timeline or recovery."
-    },
-    "latest_author_dig_correction": {
-      "date": "2026-10-08",
-      "type": "AUTHOR_REJECTED_ROBOTIC_CHOREOGRAPHY",
+    "author_start_verdict": {
+      "date": "2026-10-09",
       "words": [
-        "That's really awkward looking a lot of weird movements. It's like watching a robot that doesn't realize it can move it's arms more than a few inches",
-        "Like, really have the goddamn arms shove the goddamn shovel in the dirt, use it like a lever and get the dirt",
-        "He's also doing a major squat, it's like a chair sit ... he should bend over and put his weight on the shovel and stick it in the ground."
+        "From the side profiles, I can see he's doing an air sit",
+        "He needs to stand up more straight"
       ],
-      "scope": "R37 D complete review; larger coordinated arm thrust and levering, higher hips and forward waist hinge rather than chair-like squat."
+      "scope": "R39 initial stance rejected; shove remains unapproved and is not the new endpoint."
     }
   }
 }

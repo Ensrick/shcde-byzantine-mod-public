@@ -1,0 +1,29 @@
+{
+  "schema": "hoplite_r40_matched_side_comparison/1",
+  "sources": [
+    {
+      "manifest": "art\\hoplite\\actions\\dig_upright_start_r40\\out\\review_old_matched\\render_manifest.json",
+      "scene": "art/hoplite/actions/dig_straight_down_r39/out/start_m36_reference.blend",
+      "scene_sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+      "ground_context": {
+        "enabled": false,
+        "top_z_m": 0.0,
+        "bottom_z_m": -0.22,
+        "saved_in_candidate": false
+      }
+    },
+    {
+      "manifest": "art\\hoplite\\actions\\dig_upright_start_r40\\out\\review_c\\render_manifest.json",
+      "scene": "art/hoplite/actions/dig_upright_start_r40/out/upright_start.blend",
+      "scene_sha256": "ab7a21d25bb9b10cf5eab78ad7c24b3d51611fde2d7cdfc0698f6254cb39c53d",
+      "ground_context": {
+        "enabled": false,
+        "top_z_m": 0.0,
+        "bottom_z_m": -0.22,
+        "saved_in_candidate": false
+      }
+    }
+  ],
+  "output_sha256": "66cbccfdbb211988254f63db12d51f6772e1a19468cdef4999db103738e70d1a",
+  "scope": "Unscaled native pixels; matched camera/focus/light/model/ground recipes. No motion or author approval."
+}
