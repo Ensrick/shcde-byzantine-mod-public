@@ -1,0 +1,455 @@
+{
+  "status": "PROPOSED static rest pose; author review pending; X-ORDERS-03 OPEN",
+  "date": "2026-10-09",
+  "private_trial": "static_n",
+  "file": "rest_frozen_r6.blend",
+  "candidate_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+  "source_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+  "reference": {
+    "asset": "UAL1_Standard.glb",
+    "clip": "Idle_Loop",
+    "frame": 0,
+    "license": "CC0",
+    "transfer": "semantic rest-aware body pose; separately fitted native arms",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+  },
+  "workbench": {
+    "doctor": "PASS tool/source discovery only",
+    "unit_routes": "No registered hospitaller route",
+    "current_source": "Resolved from exact R5 receipt and latest author correction"
+  },
+  "whole_sword_factor_from_r5": 1.1,
+  "whole_sword_factor_from_r4": 1.375,
+  "copied_gear": 13,
+  "shield_pose": {
+    "yaw": 50,
+    "roll": 25,
+    "outward": 40,
+    "forward": 0,
+    "wrist_axis_angle": 30,
+    "projected_head_gaps": [
+      0.5479846387295291,
+      0.1668790001525553
+    ],
+    "top": 3.9655000470590114,
+    "extra_board_stand_off": 0.12
+  },
+  "ground_fit": [
+    {
+      "wrist_bend_reduced_degrees": 0,
+      "sword_lowest_z": -0.2142723798751831,
+      "metal_body_crossings": {
+        "Foot R6 | Blade_low": 0,
+        "Foot R6 | Guard_low": 0,
+        "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+      }
+    },
+    {
+      "wrist_bend_reduced_degrees": 5,
+      "sword_lowest_z": -0.05967676639556885,
+      "metal_body_crossings": {
+        "Foot R6 | Blade_low": 0,
+        "Foot R6 | Guard_low": 0,
+        "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+      }
+    },
+    {
+      "wrist_bend_reduced_degrees": 10,
+      "sword_lowest_z": 0.11588561534881592,
+      "metal_body_crossings": {
+        "Foot R6 | Blade_low": 0,
+        "Foot R6 | Guard_low": 0,
+        "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+      }
+    }
+  ],
+  "static_cloth": [
+    {
+      "role": "mantle",
+      "seed": "Foot R1 | mantle",
+      "vertices": 377,
+      "source_bone_frame": "mixamorig:Spine2",
+      "live_physics": false,
+      "native_solver": false,
+      "new_vertex_edits": 120,
+      "board_fit": {
+        "before": 128,
+        "after": 0,
+        "iterations": 86,
+        "step_m": 0.006,
+        "direction": [
+          -0.7660444378852844,
+          0.6427876353263855,
+          0.0
+        ]
+      },
+      "evaluated_shield_crossings": 0,
+      "final_mesh": "R6 | fitted static mantle",
+      "scope": "Frozen standing-derived seed in new static spine frame; localized fit behind held board, not motion approval"
+    },
+    {
+      "role": "cloak",
+      "seed": "Foot R1 | cloak",
+      "vertices": 1353,
+      "source_bone_frame": "mixamorig:Spine2",
+      "live_physics": false,
+      "native_solver": false,
+      "new_vertex_edits": 282,
+      "board_fit": {
+        "before": 346,
+        "after": 0,
+        "iterations": 76,
+        "step_m": 0.006,
+        "direction": [
+          -0.7660444378852844,
+          0.6427876353263855,
+          0.0
+        ]
+      },
+      "evaluated_shield_crossings": 0,
+      "final_mesh": "R6 | fitted static cloak",
+      "scope": "Frozen standing-derived seed in new static spine frame; localized fit behind held board, not motion approval"
+    }
+  ],
+  "audit": {
+    "baseline_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+    "candidate_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+    "protected_meshes": 87,
+    "protected_rest_bones": 78,
+    "preserved_finger_bones": 50,
+    "preserved_source_actions": 101,
+    "rigid_mount_max_error": 2.4139881134033203e-06,
+    "whole_sword_scale_from_r5": 1.1,
+    "right_glove_selector": {
+      "vertices": 123,
+      "triangles": 207
+    },
+    "actual_entire_sword_scale_ratios": {
+      "Foot R6 | Blade_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | Guard_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | Hild_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | R4 | Arming Sword D octagonal pommel": [
+        1.0999999622270575,
+        1.0999999695708362,
+        1.1000000629548885
+      ]
+    },
+    "baseline_helmet_coverage": {
+      "projected_gaps": [
+        -1.2353579998016357,
+        -0.7123528626409713
+      ],
+      "actual_crossings": 0
+    },
+    "contacts": {
+      "shield_helmet": 0,
+      "shield_body": 0,
+      "shield_vertex_to_helmet_min": 0.6268260478973389,
+      "shield_top_z": 3.965500593185425,
+      "helmet_bottom_z": 3.8253982067108154,
+      "front_and_game_oblique_high_shield_gaps": [
+        0.639910101890564,
+        0.17733797014661257
+      ]
+    },
+    "sword_contacts": {
+      "Foot R6 | Blade_low": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      },
+      "Foot R6 | Guard_low": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      },
+      "Foot R6 | Hild_low": {
+        "body": 96,
+        "glove": 59,
+        "grip_expected": true
+      },
+      "Foot R6 | R4 | Arming Sword D octagonal pommel": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      }
+    },
+    "sword_lowest_z": 0.11588561534881592,
+    "limbs": {
+      "Right": {
+        "socket_gap": 0.0,
+        "wrist_axis_angle": 15.000015785338661,
+        "shoulder": [
+          -0.5082622170448303,
+          0.3710618019104004,
+          3.7125449180603027
+        ],
+        "elbow": [
+          -0.7530844211578369,
+          -0.07828473299741745,
+          3.369259834289551
+        ],
+        "wrist": [
+          -0.7882624268531799,
+          0.22106175124645233,
+          2.6625447273254395
+        ]
+      },
+      "Left": {
+        "socket_gap": 0.0,
+        "wrist_axis_angle": 30.000000834826057,
+        "shoulder": [
+          0.5442411303520203,
+          0.2957598865032196,
+          3.634638547897339
+        ],
+        "elbow": [
+          0.9399880766868591,
+          0.29575976729393005,
+          3.1630055904388428
+        ],
+        "wrist": [
+          0.4961407780647278,
+          -0.18905052542686462,
+          2.7589197158813477
+        ]
+      }
+    },
+    "forearm_torso_selectors": {
+      "Right": {
+        "vertices": 55,
+        "triangles": 87,
+        "torso_triangles": 201,
+        "forearm_torso_crossings": 0
+      },
+      "Left": {
+        "vertices": 68,
+        "triangles": 113,
+        "torso_triangles": 201,
+        "forearm_torso_crossings": 0
+      }
+    },
+    "garment_surfaces": {
+      "mantle": {
+        "vertices": 2850,
+        "triangles": 5696,
+        "body_crossings": 751,
+        "helmet_crossings": 36,
+        "shield_crossings": 0,
+        "live_cloth": false
+      },
+      "cloak": {
+        "vertices": 10530,
+        "triangles": 21056,
+        "body_crossings": 1045,
+        "helmet_crossings": 0,
+        "shield_crossings": 0,
+        "live_cloth": false
+      }
+    },
+    "scope": "one static rest pose, not motion, all-shield variants, sprite export or author acceptance"
+  },
+  "production_views": {
+    "source_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+    "frame": 270,
+    "renderer": "CYCLES",
+    "samples": 32,
+    "lighting": "hoplite-b",
+    "native_mask": true,
+    "views": [
+      "front",
+      "right",
+      "front_left",
+      "left",
+      "back"
+    ],
+    "dimensions": [
+      520,
+      620
+    ],
+    "material_edits": false,
+    "diagnostic": false,
+    "complete_action": false
+  },
+  "diagnostic_views": {
+    "source_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+    "frame": 270,
+    "renderer": "CYCLES",
+    "samples": 32,
+    "lighting": "hoplite-b",
+    "native_mask": true,
+    "views": [
+      "front",
+      "right",
+      "oblique"
+    ],
+    "dimensions": [
+      520,
+      620
+    ],
+    "material_edits": false,
+    "diagnostic": true,
+    "complete_action": false
+  },
+  "publication": {
+    "native_red_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "panels": [
+      {
+        "folder": "views_n",
+        "view": "front",
+        "nonblank_pixels": 57024,
+        "unclipped_margin": 110,
+        "neutral_sha256": "29acf2bcd66a9c24140efe858025cd68e68febc31cedf9829b82c3285bca11ea",
+        "mask_sha256": "808feace3ca6fc8c307653cad16eef07b79ecfc64c1bfbcd6ea7c411f4053bac",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_n",
+        "view": "right",
+        "nonblank_pixels": 47324,
+        "unclipped_margin": 108,
+        "neutral_sha256": "ccf1f9984d54e746a2481b6fcf9191d3f52df95f170b79f94aa4b909d865dc4e",
+        "mask_sha256": "2f41d8a7f4353676efbfeb0c28029228493903d3c36930e405db05ebbeecf314",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_n",
+        "view": "front_left",
+        "nonblank_pixels": 51025,
+        "unclipped_margin": 64,
+        "neutral_sha256": "7908d95071e6c3efb64027d0a6dc0e40283fc1c8c84ff1e2186a10292ef828d4",
+        "mask_sha256": "0df22f14ff0044da6a66d5f3f9f0681101a91cebb764a240c827254229b46739",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_n",
+        "view": "front",
+        "nonblank_pixels": 57024,
+        "unclipped_margin": 110,
+        "neutral_sha256": "29acf2bcd66a9c24140efe858025cd68e68febc31cedf9829b82c3285bca11ea",
+        "mask_sha256": "808feace3ca6fc8c307653cad16eef07b79ecfc64c1bfbcd6ea7c411f4053bac",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_n",
+        "view": "right",
+        "nonblank_pixels": 47324,
+        "unclipped_margin": 108,
+        "neutral_sha256": "ccf1f9984d54e746a2481b6fcf9191d3f52df95f170b79f94aa4b909d865dc4e",
+        "mask_sha256": "2f41d8a7f4353676efbfeb0c28029228493903d3c36930e405db05ebbeecf314",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_n",
+        "view": "front_left",
+        "nonblank_pixels": 51025,
+        "unclipped_margin": 64,
+        "neutral_sha256": "7908d95071e6c3efb64027d0a6dc0e40283fc1c8c84ff1e2186a10292ef828d4",
+        "mask_sha256": "0df22f14ff0044da6a66d5f3f9f0681101a91cebb764a240c827254229b46739",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_n",
+        "view": "left",
+        "nonblank_pixels": 49066,
+        "unclipped_margin": 108,
+        "neutral_sha256": "33b96e3fef2b0441ec6dd47efdb41b4d1e995915519a476bd3ab93def7f87c9d",
+        "mask_sha256": "49258bc27556948be64d42b6aad7d5a9fa4717be88168f243547462effbb0892",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_n",
+        "view": "back",
+        "nonblank_pixels": 59920,
+        "unclipped_margin": 117,
+        "neutral_sha256": "66579c9b3dd0aaf0b4a454fa2bf90c26b4eda22e7e4d19d9f2b18a4f740f9169",
+        "mask_sha256": "ad99534850cdf87bbb0dc10a5eee363ac35f32f99e21bf1739d87164b0e29d42",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_n",
+        "view": "front",
+        "nonblank_pixels": 38025,
+        "unclipped_margin": 110,
+        "neutral_sha256": "04cc41fc09e4669f8943fd966dc1e3cb782f8fe4046e49831ee049b0bf657e8a",
+        "mask_sha256": "449013ff03c791ad2dc4ef8e155d3ff12fb5c68f7afe63d69a6c8a7cc052e521",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_n",
+        "view": "right",
+        "nonblank_pixels": 32866,
+        "unclipped_margin": 108,
+        "neutral_sha256": "f9a79c648368cf751b83396c3677375324e5c08ebcf989d40fbad9208b65da02",
+        "mask_sha256": "406b45b4303359ac86e4fe82c992090625ba2c9d560fa6c1c1c9732ddbeb5df4",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_n",
+        "view": "oblique",
+        "nonblank_pixels": 36144,
+        "unclipped_margin": 109,
+        "neutral_sha256": "2cf3c8fc60d74df683759fd4398ab2e5e9ad5f4eae5203478c858c13e7a552a0",
+        "mask_sha256": "7c26914b8b6d7e054597e50d54f1878d45d3bb07960659ff16bd18a401f98457",
+        "alpha_identical": true
+      }
+    ],
+    "published": [
+      {
+        "name": "Crusader_Relaxed_Rest_All_Angles_R6.png",
+        "sha256": "79965bca300b293b2bc5954603751b89c9ef1524a2d3744cd7049403bb18e472",
+        "dimensions": [
+          1590,
+          1390
+        ]
+      },
+      {
+        "name": "Crusader_Relaxed_Rest_Arms_R6.png",
+        "sha256": "ededcc8691b9a3ceb7eb8cc80c250af8f7af4aa4441e1cd3b7b076e1af90050b",
+        "dimensions": [
+          1590,
+          740
+        ]
+      },
+      {
+        "name": "Crusader_Relaxed_Rest_R6.png",
+        "sha256": "a4091e5c12801d71160c17d6f169a30a0172ccb84ce3ab8772a41f5c60f3f5a0",
+        "dimensions": [
+          1590,
+          740
+        ]
+      }
+    ]
+  },
+  "visual_review": "Self-inspected all equipped angles and unobstructed arm views; author pending",
+  "install_changed": false,
+  "game_launched": false,
+  "desktop_control": false,
+  "sprite_export": false,
+  "complete_animation": false,
+  "source_model_mesh_material_uv_edits": false,
+  "limits": [
+    "First heater and one static pose only.",
+    "Intentional wooden grip/glove compression is reported separately.",
+    "Cloth solver is not a proof of absent garment intersections; final surface counts are retained.",
+    "No animation transitions, full actions, other shield variants or live-game acceptance.",
+    "Downloaded sword/heater redistribution rights remain unresolved."
+  ]
+}
