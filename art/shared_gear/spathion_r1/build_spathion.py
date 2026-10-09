@@ -24,16 +24,18 @@ BLADE_BASE = 0.095
 BLADE_TIP = 0.875
 BLADE_WIDTH = 0.060
 BLADE_CURVE_START = 0.780
-BLADE_CURVE_HALF_WIDTH = 0.0185
+BLADE_CURVE_HALF_WIDTH = 0.0235
 GUARD_Z = 0.075
 GRIP_BOTTOM = -0.082
 POMMEL_BOTTOM = -0.159
 SCABBARD_MOUTH = 0.096
 SCABBARD_TIP = 0.898
-SCABBARD_STATIONS = [(.094,.035,.010), (.19,.0325,.010),
-                     (.32,.0285,.0095), (.50,.0265,.0085),
-                     (.67,.0230,.007), (.795,.0210,.006),
-                     (.86,.008,.004), (.89,.004,.0025)]
+SCABBARD_STATIONS = [(.094,.035,.010), (.19,.0335,.010),
+                     (.32,.0310,.0095), (.50,.0290,.0085),
+                     (.67,.0275,.007), (.78,.0260,.0065),
+                     (.795,.0255,.006), (.82,.0215,.0055),
+                     (.84,.016,.0048), (.86,.0085,.004),
+                     (.89,.004,.0025)]
 
 
 def material(name, color, metallic=0.0, roughness=0.5):
@@ -47,10 +49,10 @@ def material(name, color, metallic=0.0, roughness=0.5):
     return mat
 
 
-steel = material("01_Polished_steel", (0.67, 0.72, 0.75), 0.92, 0.24)
-steel_edge = material("02_Bright_edge", (0.79, 0.83, 0.84), 0.92, 0.20)
-brass = material("03_Aged_gilt_brass", (0.29, 0.18, 0.055), 0.77, 0.34)
-brass_highlight = material("04_Burnished_brass", (0.39, 0.25, 0.085), 0.74, 0.34)
+steel = material("01_Polished_steel", (0.46, 0.51, 0.56), 0.92, 0.18)
+steel_edge = material("02_Bright_edge", (0.62, 0.66, 0.69), 0.92, 0.16)
+brass = material("03_Aged_gilt_brass", (0.48, 0.37, 0.22), 0.88, 0.20)
+brass_highlight = material("04_Burnished_brass", (0.60, 0.47, 0.30), 0.88, 0.18)
 wood = material("05_Dark_wood_grip", (0.070, 0.022, 0.010), 0.0, 0.61)
 leather = material("06_Wine_brown_leather", (0.078, 0.020, 0.024), 0.0, 0.75)
 dark_leather = material("07_Suspension_leather", (0.125, 0.052, 0.040), 0.0, 0.72)
@@ -181,7 +183,7 @@ def blade_half_width_at(z):
         return BLADE_WIDTH/2 + slope*(z-BLADE_BASE)
     distance = BLADE_TIP-BLADE_CURVE_START
     t = (z-BLADE_CURVE_START)/distance
-    return cubic_hermite(BLADE_CURVE_HALF_WIDTH,.00035,slope,-.30,distance,t)
+    return cubic_hermite(BLADE_CURVE_HALF_WIDTH,.00035,slope,-.35,distance,t)
 
 
 def sheath_half_width_at(z):
@@ -195,11 +197,15 @@ def sheath_half_width_at(z):
 def continuous_hilt(parent, prefix):
     """One rounded mesh for pommel, palm and top ferrule; material boundaries only."""
     controls = [
-        (-.159,.0120,.0080), (-.155,.0170,.0110),
-        (-.149,.0195,.0125), (-.137,.0200,.0127),
-        (-.116,.0190,.0124), (-.096,.0176,.0119),
-        (-.082,.0167,.0115), (-.061,.0173,.0120),
-        (-.020,.0180,.0127), (.013,.0183,.0127),
+        # Rounded terminal cap, a narrow groove, then the riveted metal sleeve.
+        # The end has its own silhouette rather than a bullet-shaped continuation.
+        (-.159,.0185,.0115), (-.157,.0215,.0135),
+        (-.153,.0230,.0145), (-.149,.0230,.0145),
+        (-.145,.0200,.0125), (-.141,.0220,.0140),
+        (-.137,.0210,.0135), (-.123,.0200,.0130),
+        (-.104,.0196,.0127), (-.082,.0195,.0125),
+        # The wood is a softly flattened oval, only subtly narrower near guard.
+        (-.061,.0195,.0126), (-.020,.0192,.0126), (.013,.0188,.0126),
         (.041,.0186,.0125), (.053,.0186,.0125),
         (.062,.0183,.0120), (.069,.0176,.0108),
         (.076,.0155,.0078)
@@ -455,6 +461,8 @@ def main():
            resolution=(1000,1200), samples=64, hidden_parent=sheathed)
     render("hilt_and_cuff", (.18,-1.6,.05), (-.20,0,-.005), .43,
            resolution=(1000,1200), samples=64)
+    render("grip_pommel_oblique", (.9,-1.1,-.07), (-.20,0,-.065), .29,
+           resolution=(1000,1200), samples=64, hidden_parent=sheathed)
     render("sheathed_lid", (.58,-1.6,.09), (.20,0,.045), .46,
            resolution=(1000,1200), samples=64)
     render("sprite_readability", (1.5,-2.7,.6), (0,0,.36), 1.30,
