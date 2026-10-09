@@ -1,0 +1,109 @@
+{
+  "schema": "byzantine_invalid_order_voice_install/1",
+  "state": "INSTALLED; author listening/native-trigger acceptance pending",
+  "installedAt": "2026-10-08T21:52:38.272092-05:00",
+  "bundleVersion": "2026.10.08.1",
+  "sourceCommit": "df89b97c47ae870675490b9e5666aee9405c4073",
+  "installerToolsCommit": "cbad60e337b6a7ac4c7aca398d904a1458d1b5fd",
+  "files": [
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/HopliteAudio/HopliteVoices.dat",
+      "sha256": "2475c74215506d871100b2a1057082bd1bd2188b8cc695e0ae32104791c7cf50",
+      "beforeSHA256": "9b699bac61e0cda274109fd8276c52a801115c9851c4159eed3c4601fd15e084"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/SentinelVoices.dat",
+      "sha256": "03f66948e66226a0d8acbc0c22979fbed1ee1759906e95f4d4502d901f00e660",
+      "beforeSHA256": "57b734d3f1e5270d2b40225b6b01c4be7f4cda6d633af7c4f0be88918d9f8dff"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/VanguardVoices.dat",
+      "sha256": "5daaf15db575a3707b603461b36af2794b13df8ad8adb7524188acf236e8b0f3",
+      "beforeSHA256": "3e7bfe830bc27b11f8b9dbb9719d85a0b77a32aecd09ba55c45ea9b345113c2d"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/VarangianVoices.dat",
+      "sha256": "f4b733ee93c7b6f96eab870c3609166fe7fd411bd9bca4554f9aa8a03a422da8",
+      "beforeSHA256": "6868fd12ac4fb28d9fdc4d4b20f2964a70666f4f18ff3e8ea4dd0393b47f7ca1"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/IconBearerVoices.dat",
+      "sha256": "d8ab51756009d38fa3685fb701650bc22afcc2a6a80c8c71bf69896c9f00b190",
+      "beforeSHA256": "a542e7f3afd1f3edec72fa79383aa1b57fb6fb768e5af3930e2413bc109f6504"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantinePreview/BorderRiderVoices.dat",
+      "sha256": "e1b49b15d8fb2d7e460b65d5a4a6681f8441dd20993f4689607e22b8c0ea33ed",
+      "beforeSHA256": "9fdac46305c22b2c4aecfce2855a8cf8b87e144ef5312922d9703ee0c54a77e1"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/FireSiphonerVoices.dat",
+      "sha256": "69cd86ffbdfa9aae3ce080ca0ee04cc92d8c9ba35c4947bc7ffa7363243d714b",
+      "beforeSHA256": "13a4bcc9f3d3a1f017b17fced494f4f83a6a8af48dd0b338063096c3c232a303"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/CataphractVoices.dat",
+      "sha256": "c19548d4d43186e8819cf2301552bac9d535ff74b8b09e2c221411dbf5f96522",
+      "beforeSHA256": "f56bc789c1a5142b88a8f079265470a33321ec82d9d8950e3122d14c063e8275"
+    }
+  ],
+  "backup": "BepInEx/plugins_archive/abi-migration-20261008-215156",
+  "replacements": 9,
+  "preservedClips": 170,
+  "fullPCMVerified": 179,
+  "sourceChecks": [
+    {
+      "project": "runtime/units/checks/UnitsChecks.csproj",
+      "passLines": 59,
+      "result": "ALL CHECKS PASSED"
+    },
+    {
+      "project": "runtime/preview/checks/PreviewChecks.csproj",
+      "passLines": 12,
+      "result": "ALL CHECKS PASSED"
+    }
+  ],
+  "installedChecks": [
+    {
+      "project": "UnitsChecks",
+      "passLines": 53,
+      "result": "ALL CHECKS PASSED"
+    },
+    {
+      "project": "PreviewChecks",
+      "passLines": 11,
+      "result": "ALL CHECKS PASSED"
+    }
+  ],
+  "allRawGainReproductionsExact": true,
+  "rawFrameCountsRetained": true,
+  "clippedSamples": 0,
+  "otherPluginConfigFilesPreserved": 4277,
+  "abicheck": "PASS: 24 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "dependencyCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-09T02:51:47.8051100+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "runtimeDLLsChanged": false,
+  "spritesStatsSettingsCombatAudioChanged": false,
+  "sourceMP3sChanged": false,
+  "gameStartedOrControlled": false,
+  "rollback": "runtime/rollback_invalid_order_voices.py --game <game> (dry-run first); eight verified prior bank files, shared lock and whole-install ABI gates",
+  "coverage": "Offline data/production source parsers and closed native-name mappings. Actual failed-order voice playback, pronunciation and author listening are pending.",
+  "rollbackDryRunVerified": true
+}

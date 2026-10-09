@@ -991,15 +991,15 @@
         "../stronghold-static-preview/review/GARRISON_NATIVE_UI_2026-10-04.md",
         "../stronghold-static-preview/native-integration-installed.json"
       ],
-      "current_parts": "Native recruitment/building integration exists; 0.5.4 receipted, 0.5.5 UI candidate prepared.",
-      "remaining": "Six UI defects, candidate installation, placement/resources/elevation/flatten/crash/save regression acceptance.",
+      "current_parts": "Current Garrison0.5.5 is installed (Sentinel R78 receipt and actual DLL hash); historical native integration receipt remains0.5.4. Eight-slot/native UI implementation exists; Skirmish placement has no accepted correction.",
+      "remaining": "Identify and correct the author-reported Skirmish placement failure; complete current placement/resources/elevation/flatten/UI/recruitment/crash/save acceptance.",
       "items": [
         {
           "id": "S-GARRISON-01",
           "title": "Placement/resources/elevation/flatten",
-          "status": "QA",
+          "status": "open",
           "required": true,
-          "evidence": "Author reported stone bypass, terrain sinking and flatten disagreement; older fixes exist.",
+          "evidence": "Author2026-10-08 recalls inability to place in Skirmish; reported play version unknown and failure stage/cause unestablished. Current Garrison0.5.5 enabled, SDK1.0.0/SE2.14.1, ABI PASS24/5 and dependency graph PASS; latest game log empty. runtime/GARRISON_SKIRMISH_TRIAGE_2026-10-08.json preserves hashes/log/config. Placement remains failed/unaccepted; missing/greyed button versus cursor/paid rejection detail pending. No speculative placement change.",
           "acceptance": "Accept actual cost rejection/payment, high-ground position, previews and synchronized flatten states in editor/Skirmish."
         },
         {
@@ -1303,15 +1303,15 @@
         "runtime/combat-audio/README.md",
         "runtime/combat-audio/NON_DIALOGUE_AUDIO_AUDIT_2026-10-08.md"
       ],
-      "current_parts": "Historical recordings/implementations retained. Author2026-10-08 invalidates all non-dialogue sound acceptance; current hurt filters observed inactive at100%.",
+      "current_parts": "Historical recordings/implementations retained. Author2026-10-08 invalidates all non-dialogue sound acceptance; current hurt filters observed inactive at100%. Nine failed-order dialogue replacements now installed as bundle2026.10.08.1; actual trigger/listening acceptance pending.",
       "remaining": "Actual dialogue slot gaps plus24 separately published OPEN non-dialogue sound requirements; exact current-version author verification required for each.",
       "items": [
         {
           "id": "S-AUDIO-01",
           "title": "Invalid-move/target recordings",
-          "status": "open",
+          "status": "QA",
           "required": true,
-          "evidence": "October 8 intake: all nine replacement MP3s collected and hashed/decoded. Unprompted Greek ASR matches two earlier Theos takes to Sentinel m4/ATKNT, new 18:46 CDT Theos take to Icon Bearer M4, and Olaf to Varangian m4. Border Rider ASR wording unresolved. art/voices/VOICE_REPLACEMENTS_2026-10-08.json. Original masters/installed banks retained; installation, listening and native-trigger acceptance pending.",
+          "evidence": "INSTALLED2026-10-08 bundle2026.10.08.1 from df89b97c47: nine corrected failed-order takes in eight banks. Full179 PCM matches,170 other clips byte-identical, raw/gain reproduction and source/installed production parsers PASS. Whole-install ABI PASS24/5; runtime DLLs/art/stats/settings/combat audio preserved; verified backup/rollback. runtime/voice_invalid_order_install_2026-10-08.json. Author listening and actual failed-order branch acceptance pending.",
           "acceptance": "Record/map confirmed required replacements and verify actual failed-order branch; retain accepted unaffected takes."
         },
         {

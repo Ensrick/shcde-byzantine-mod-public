@@ -30,6 +30,11 @@ hashes, backup and whole-install ABI checks; it records a rollback receipt.
 Only the eight voice DATs are replaced. Runtime DLLs, custom-unit identity,
 stock speech, sprites, gameplay, combat sound effects and settings are preserved.
 The bundle has its own version; existing plugin DLL versions are unchanged.
+`runtime/rollback_invalid_order_voices.py --game <game> --dry-run` validates
+the current banks and their prior backups. Without `--dry-run`, it restores the
+eight prior banks under the shared install lock with whole-install ABI checks.
+Use this bundle-aware route: the legacy ABI rollback's new-file path removes
+upgrades instead of restoring their saved originals.
 
 The roster mastering workflow and Fire Siphoner/Cataphract conversion workflows
 read the pinned replacement sources so later processing retains these takes.

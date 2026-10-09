@@ -239,11 +239,13 @@
   "required_replacements": 9,
   "observed_downloads": 9,
   "missing": [],
-  "installed": false,
-  "originals_replaced": false,
-  "scope": "All nine supplied takes mapped and prepared as pinned WAVs/eight banks; installation pending. Border Rider rechecked with larger unprompted Greek ASR. Other170 clips preserved.",
+  "installed": true,
+  "originals_replaced": true,
+  "scope": "INSTALLED bundle2026.10.08.1: all nine corrected takes in eight exact-unit voice banks. Full179 PCM and production source/installed checks pass; other170 clips preserved. Actual gameplay triggering and author listening remain pending.",
   "transcription_limit": "Machine transcription is slot-identification evidence, not author listening acceptance, pronunciation/performance approval, or in-game trigger verification.",
   "reproduction": "Ignored offline helper used faster-whisper 1.2.1 / small multilingual model, CPU int8, fixed Greek, beam 5, temperature 0, no prompt, no previous-text conditioning or VAD; existing FFmpeg 7.1 decoded float32 mono PCM. Sources were not uploaded or played.",
   "decoder_note": "PyAV 19.0.1 rejected metadata_errors from faster-whisper 1.2.1 on first attempt. Used existing FFmpeg decoding and supplied PCM arrays to inference; no package or game runtime change outside the ignored intake environment.",
-  "replacement_bundle": "art/voices/replacements_20261008/manifest.json"
+  "replacement_bundle": "art/voices/replacements_20261008/manifest.json",
+  "source_mp3s_changed": false,
+  "install_receipt": "runtime/voice_invalid_order_install_2026-10-08.json"
 }
