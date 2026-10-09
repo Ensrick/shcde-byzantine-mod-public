@@ -1,6 +1,38 @@
 {
   "note": "Third-party models whose renders can appear in shipped sprites, keyed like the prepared gear files (art/<unit>/gear/_source/prepared/<key>.blend and its sidecar .json's key), which the identity renderer records per atlas in sources.json. build_release.ps1 fails when a packaged file (approved_art.json) contains a model that is missing here or not 'verified', when an atlas's recorded gear names a model its review did not list, or when the repo-root CREDITS.md shipped with the build lacks the model's credit: every string of each creditsRows entry must appear in one table row, and a model with a 'changes' heading needs that heading followed by at least one '- ' line. Record the evidence for a model's status in its note.",
   "models": {
+    "landscape_wildmesh_bear": {
+      "title": "Realistic Animated Bear 3D Model",
+      "licence": "CC BY4.0",
+      "status": "verified",
+      "prepared": [],
+      "creditsRows": [
+        [
+          "Realistic Animated Bear 3D Model",
+          "WildMesh 3D",
+          "CC BY4.0"
+        ]
+      ],
+      "changes": null,
+      "source": "https://sketchfab.com/3d-models/bffc3c87d2d148ff8533e1cc8a11c9f1",
+      "note": "Exact NTFS archive identity and primary API licence verified2026-10-08. Companion landscape art/animals/downloads_r2/source_receipts.json has every source/map hash. Local offline review only; no source-model publication, sprite export or installation. Bear author warns of known rig problems; inspect before use. Deer demo has2 clips, full100+ advertisement is not owned coverage."
+    },
+    "landscape_wildmesh_deer_demo": {
+      "title": "DEER - Realistic 3D Model (DEMO FREE)",
+      "licence": "CC BY-NC4.0",
+      "status": "verified",
+      "prepared": [],
+      "creditsRows": [
+        [
+          "DEER - Realistic 3D Model (DEMO FREE)",
+          "WildMesh 3D",
+          "CC BY-NC4.0"
+        ]
+      ],
+      "changes": "Our changes to WildMesh deer demo:",
+      "source": "https://sketchfab.com/3d-models/3997d669818c4e0d8c8bcafb0a1ae2ee",
+      "note": "Exact NTFS archive identity and primary API licence verified2026-10-08. Companion landscape art/animals/downloads_r2/source_receipts.json has every source/map hash. Local offline review only; no source-model publication, sprite export or installation. Bear author warns of known rig problems; inspect before use. Deer demo has2 clips, full100+ advertisement is not owned coverage."
+    },
     "landscape_wildmesh_wolf_demo": {
       "title": "WOLF - Realistic 3D Model (DEMO FREE)",
       "licence": "CC BY-NC4.0",

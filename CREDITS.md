@@ -277,3 +277,22 @@ Our changes to Quaternius landscape animals:
 Our changes to WildMesh wolf demo:
 - retained original geometry, UVs, skin weights, rest rig and two demo clips; adapted12 Quaternius CC0 wolf animations with anatomical rest mapping and original-length paw IK;
 - separate bounded root ground contact and uniform review scale; exact source/archive/licence/recipe hashes and unresolved deformation/reach checks in companion shcde-landscape-themes/art/animals/wolf_demo_fit_r1/. Attribution required; no commercial use.
+## Landscape animal intake R2 (2026-10-08)
+
+WildMesh 3D: DEER demo (CC BY-NC4.0), UID3997d669818c4e0d8c8bcafb0a1ae2ee;
+Realistic Animated Bear (CC BY4.0), UIDbffc3c87d2d148ff8533e1cc8a11c9f1.
+Exact primary links, licence verification, maps, archive/file hashes and changes
+are recorded in ../shcde-landscape-themes/CREDITS.md and
+art/animals/downloads_r2/source_receipts.json in that repository. Original models
+preserved; deer adaptation uses Quaternius CC0 donor motion. Attribution required.
+AnimalMesh 3D boar is inventoried only: API/licence-description conflict unresolved.
+No boar import, public binary publication or game installation in this round.
+## Landscape animal R2 release credit rows
+
+| Asset | Creator | Licence | Primary source |
+|---|---|---|---|
+| DEER - Realistic 3D Model (DEMO FREE) | WildMesh 3D | CC BY-NC4.0 | https://sketchfab.com/3d-models/3997d669818c4e0d8c8bcafb0a1ae2ee |
+| Realistic Animated Bear 3D Model | WildMesh 3D | CC BY4.0 | https://sketchfab.com/3d-models/bffc3c87d2d148ff8533e1cc8a11c9f1 |
+
+Our changes to WildMesh deer demo:
+- Preserve original mesh, skin, UVs, material maps and rest skeleton. Adapt Quaternius CC0 full-body deer/stag clips using rest-aware rotation and four hoof targets; hide antlers for deer, largest rack for stag. Coupled neck contact correction in proposed stag fall. Review only; no packaged source binaries.
