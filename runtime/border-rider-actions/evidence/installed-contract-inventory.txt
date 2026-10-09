@@ -1,0 +1,402 @@
+TYPE ByzantinePreview.SpriteSwap
+  FIELD System.Int32 MissingSlotLogLimit
+  FIELD ByzantinePreview.FileArt[] artByFile
+  FIELD System.Collections.Generic.HashSet`1<System.String> loggedOnce
+  FIELD System.Collections.Generic.Dictionary`2<UnityEngine.SpriteRenderer,ByzantinePreview.SpriteSwap/Binding> bindings
+  FIELD System.Collections.Generic.Dictionary`2<UnityEngine.SpriteRenderer,ByzantinePreview.SpriteSwap/GhostOriginal> borderGhosts
+  FIELD System.Collections.Generic.List`1<UnityEngine.SpriteRenderer> staleBindings
+  FIELD System.Collections.Generic.List`1<ByzantinePreview.SpriteSwap/RefreshRequest> pendingRefresh
+  FIELD System.Collections.Generic.List`1<System.IDisposable> subscriptions
+  FIELD System.Reflection.FieldInfo cursorField
+  FIELD System.Reflection.FieldInfo secondCursorField
+  FIELD BepInEx.Logging.ManualLogSource log
+  FIELD ByzantinePreview.HoplitePlacement hoplites
+  FIELD ByzantinePreview.FileArt hopliteAlertArt
+  FIELD ByzantinePreview.FileArt hopliteRestArt
+  FIELD ByzantinePreview.FileArt hopliteDigArt
+  FIELD ByzantinePreview.FileArt hopliteLadderArt
+  FIELD ByzantinePreview.FileArt hopliteRunArt
+  FIELD ByzantinePreview.HopliteAppearanceArt hopliteAppearances
+  FIELD ByzantinePreview.HopliteLadderRoute hopliteLadderRoute
+  FIELD ByzantinePreview.HopliteCombatRuntime CombatRoute
+  FIELD ByzantinePreview.BorderRiderPlacement borderRiders
+  FIELD ByzantinePreview.FileArt[] borderHorseCoats
+  FIELD ByzantinePreview.LordAppearanceRoute lords
+  FIELD ByzantinePreview.FileArt lordArt
+  FIELD MonoMod.RuntimeDetour.Hook hook
+  FIELD ByzantinePreview.SpriteSwap/SetBodySpriteDelegate original
+  FIELD System.Int32 missingSlotLogs
+  FIELD System.Int32 lastRefreshRevision
+  FIELD System.Int32 lastLordRevision
+  FIELD System.Int32 lastBorderRevision
+  FIELD System.Single lastLordSweepAt
+  FIELD UnityEngine.SpriteRenderer ghostRenderer
+  FIELD UnityEngine.Sprite ghostNativeSprite
+  FIELD UnityEngine.Material ghostNativeMaterial
+  FIELD System.Boolean celebratePreviewActive
+  FIELD System.Single celebratePreviewStarted
+  METHOD System.Void ByzantinePreview.SpriteSwap::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)
+  BINDING ByzantinePreview.HopliteTravelSequence Travel
+  BINDING System.Boolean PlaybackActive
+  BINDING System.Int32 PlaybackKind
+  BINDING System.Boolean PreviewingRun
+  BINDING System.Int32 RunSlot
+  BINDING System.Int32 UnitId
+  BINDING System.Int32 Global
+  BINDING System.Int32 File
+  BINDING System.Int32 Image
+  BINDING System.Int32 Colour
+  BINDING System.Int32 ChopFeet
+  BINDING System.Int32 Transparency
+  BINDING Chimp Chimp
+  BINDING System.Boolean Alternate
+  BINDING System.Boolean WasHoplite
+  BINDING System.Boolean HasFrame
+  BINDING System.Boolean PreviewingCelebrate
+  BINDING System.UInt32 LordGlobal
+  BINDING System.Byte LordOwner
+  BINDING System.Boolean WasLord
+  BINDING System.Boolean PreviewingLord
+  BINDING System.Int32 BorderGlobal
+  BINDING ByzantineHorse.HorseCoat BorderCoat
+  BINDING System.Boolean WasBorder
+  BINDING System.Boolean PreviewingBorder
+  BINDING System.Boolean HasPreviewSelection
+  BINDING System.Boolean PreviewSelection
+  BINDING System.Boolean PreviewingAlert
+  BINDING System.Boolean AlertStarted
+  BINDING System.Boolean PreviewingRest
+  BINDING System.Boolean PreviewingDig
+  BINDING System.Boolean PreviewingLadder
+  BINDING System.Int32 AlertSlot
+  BINDING System.Int32 RestSlot
+  BINDING System.Single AlertStartedAt
+TYPE ByzantinePreview.BorderRiderPlacement
+  FIELD ByzantinePreview.BorderRiderPlacement <Active>k__BackingField
+  FIELD System.String SaveKey
+  FIELD System.String CoatSaveKey
+  FIELD System.Int32 Mapper
+  FIELD BepInEx.Logging.ManualLogSource log
+  FIELD ByzantinePreview.BorderRiderIdentities identities
+  FIELD ByzantineHorse.HorseCoatState coats
+  FIELD System.Collections.Generic.Dictionary`2<System.Int32,System.Int32> deleting
+  FIELD System.Collections.Generic.List`1<System.IDisposable> subscriptions
+  FIELD System.Object engineLock
+  FIELD MonoMod.RuntimeDetour.Hook startHook
+  FIELD MonoMod.RuntimeDetour.Hook placeHook
+  FIELD ByzantinePreview.BorderRiderPlacement/StartMapper startOriginal
+  FIELD ByzantinePreview.BorderRiderPlacement/PlaceMapper placeOriginal
+  FIELD System.Boolean arming
+  FIELD System.Boolean armed
+  FIELD System.Int32 placementDepth
+  FIELD System.Boolean saveRegistered
+  FIELD System.Boolean coatSaveRegistered
+  FIELD System.Int32 revision
+  PROPERTY ByzantinePreview.BorderRiderPlacement Active
+  PROPERTY System.Int32 Revision
+  PROPERTY System.Boolean IsArmed
+  METHOD System.Boolean ByzantinePreview.BorderRiderPlacement::get_IsArmed()
+  METHOD System.Boolean ByzantinePreview.BorderRiderPlacement::IsLocalVoiceIdentity(System.Int32,System.Int32,System.Boolean)
+  METHOD System.Void ByzantinePreview.BorderRiderPlacement::ReadIdentity(System.Int32,System.Int32&,System.Boolean&)
+TYPE Chimp
+  FIELD System.Int32 file1
+  FIELD System.Int32 image1
+  FIELD System.Int32 colour1
+  FIELD System.Boolean altFrame1Set
+  FIELD System.Int32 baseSortLayer
+  FIELD UnityEngine.Vector3 position
+  FIELD System.Int32 file2
+  FIELD System.Int32 image2
+  FIELD System.Int32 colour2
+  FIELD System.Boolean gameObject2_enabled
+  FIELD UnityEngine.GameObject gameObject2
+  FIELD UnityEngine.SpriteRenderer sprRenderer2
+  FIELD System.Int32 image3
+  FIELD System.Int32 colour3
+  FIELD System.Boolean gameObject3_enabled
+  FIELD UnityEngine.GameObject gameObject3
+  FIELD UnityEngine.SpriteRenderer sprRenderer3
+  FIELD System.Int32 file4
+  FIELD System.Int32 image4
+  FIELD System.Int32 colour4
+  FIELD System.Boolean gameObject4_enabled
+  FIELD UnityEngine.GameObject gameObject4
+  FIELD UnityEngine.SpriteRenderer sprRenderer4
+  FIELD System.Int32 file5
+  FIELD System.Int32 image5
+  FIELD System.Boolean gameObject5_enabled
+  FIELD UnityEngine.GameObject gameObject5
+  FIELD UnityEngine.SpriteRenderer sprRenderer5
+  FIELD System.Int32 hpsRealSortOrder
+  FIELD System.Int32 file6
+  FIELD System.Int32 image6
+  FIELD System.Boolean gameObject6_enabled
+  FIELD UnityEngine.GameObject gameObject6
+  FIELD UnityEngine.SpriteRenderer sprRenderer6
+  FIELD System.Int32 hps2RealSortOrder
+  FIELD System.Int32 file7
+  FIELD System.Int32 image7
+  FIELD System.Boolean gameObject7_enabled
+  FIELD UnityEngine.GameObject gameObject7
+  FIELD UnityEngine.SpriteRenderer sprRenderer7
+  FIELD System.Int32 hi
+  FIELD System.Boolean interp
+  FIELD UnityEngine.Vector3 nextPos
+  FIELD UnityEngine.Vector3 pos
+  FIELD System.Single nextHi
+  FIELD System.Int32 numNextFrames
+  FIELD System.DateTime nextTimeStart
+  FIELD System.DateTime nextTimeEnd
+  FIELD System.Int32 nextBaseSortLayer
+  FIELD System.Int32 nextLayerDelay
+  FIELD System.Boolean nextBaseSortLayerApplied
+  FIELD System.Int32 yOffset1
+  FIELD System.Int32 yOffset2
+  FIELD System.Int32 yOffset3
+  FIELD System.Int32 siegeFlag_x
+  FIELD System.Int32 siegeFlag_y
+  FIELD System.Int32 hpsX
+  FIELD System.Int32 hpsY
+  FIELD System.Int32 oilX
+  FIELD System.Int32 oilY
+  FIELD System.Int32 targetX
+  FIELD System.Int32 targetY
+  FIELD System.Int32 chopFeet
+  FIELD System.Int32 tele_x_adjust
+  FIELD System.Int32 gameObjectType
+  FIELD System.Int32 rotation8TargetFacing
+  FIELD System.Int32 rotation8LastFacing
+  FIELD System.Boolean rotating
+  FIELD System.DateTime rotationStart
+  FIELD System.DateTime rotationEnd
+  FIELD System.Single bodyWidth
+  FIELD System.Single bodyHeight
+  FIELD System.Single bodyHeightBelow
+  FIELD System.Int32 assassin_rope_x
+  FIELD System.Int32 assassin_rope_y
+  FIELD System.Int32 assassin_rope_fade
+TYPE SpriteMapping
+  FIELD System.Int32[] mpLoadRemapping
+  FIELD System.Int32[] remapColours
+  FIELD System.Int32[] defaultRemapColours
+  FIELD System.Int32[] shcRemapColours
+  METHOD System.Void SpriteMapping::SetBodySprite(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)
+    IL_0000: ldarg.1
+    IL_0001: ldarg.2
+    IL_0002: ldarg.s altFrame
+    IL_0004: call UnityEngine.Sprite SpriteMapping::getBodyImage(System.Int32,System.Int32,System.Boolean)
+    IL_0009: stloc.0
+    IL_000a: ldarg.0
+    IL_000b: ldloc.0
+    IL_000c: callvirt System.Void UnityEngine.SpriteRenderer::set_sprite(UnityEngine.Sprite)
+    IL_0011: ldarg.3
+    IL_0012: stloc.1
+    IL_0013: ldarg.1
+    IL_0014: ldc.i4.s 29
+    IL_0016: sub
+    IL_0017: ldc.i4.2
+    IL_0018: ble.un.s IL_0036
+    IL_001a: ldarg.1
+    IL_001b: ldc.i4.s 70
+    IL_001d: sub
+    IL_001e: ldc.i4.2
+    IL_001f: ble.un.s IL_0036
+    IL_0021: ldarg.1
+    IL_0022: ldc.i4.s 97
+    IL_0024: beq.s IL_0036
+    IL_0026: ldarg.3
+    IL_0027: ldc.i4.0
+    IL_0028: blt.s IL_0036
+    IL_002a: ldarg.3
+    IL_002b: ldc.i4.8
+    IL_002c: bgt.s IL_0036
+    IL_002e: ldsfld System.Int32[] SpriteMapping::remapColours
+    IL_0033: ldarg.3
+    IL_0034: ldelem.i4
+    IL_0035: stloc.1
+    IL_0036: ldarg.0
+    IL_0037: ldsfld spriteLoader spriteLoader::instance
+    IL_003c: ldarg.1
+    IL_003d: ldloc.1
+    IL_003e: ldarg.s chopFeet
+    IL_0040: ldloca.s V_2
+    IL_0042: ldarg.s transparency
+    IL_0044: callvirt UnityEngine.Material spriteLoader::GetGMMaterial(Enums/GM,System.Int32,System.Int32,UnityEngine.Color&,System.Int32)
+    IL_0049: callvirt System.Void UnityEngine.Renderer::set_sharedMaterial(UnityEngine.Material)
+    IL_004e: ldarg.0
+    IL_004f: ldloc.2
+    IL_0050: callvirt System.Void UnityEngine.SpriteRenderer::set_color(UnityEngine.Color)
+    IL_0055: ret
+  METHOD System.Void SpriteMapping::BuildPlayerColourMapping(System.Int32,System.Boolean)
+  METHOD System.Void SpriteMapping::BuildMultiPlayerColourMapping()
+  METHOD System.Void SpriteMapping::BuildMultiPlayerColourMapping(System.Int32[])
+  METHOD System.Void SpriteMapping::BuildSkirmishLoadColourMapping(System.Int32[],System.Int32)
+  METHOD System.Void SpriteMapping::SetRemapColours(System.Int32[])
+  METHOD System.Int32 SpriteMapping::RemapMPLoadedColour(System.Int32)
+TYPE spriteLoader
+  FIELD System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Sprite> allSprites
+  FIELD UnityEngine.Sprite[][] gmSprites
+  FIELD UnityEngine.Sprite[][] gmAltSprites
+  FIELD UnityEngine.Material[][] gmMaterials
+  FIELD UnityEngine.Color[][] gmColors
+  FIELD spriteLoader instance
+  FIELD System.Boolean spritesLoaded
+  FIELD UnityEngine.Color[] defaultColours
+  FIELD UnityEngine.Color[] lordLadyColours
+  FIELD UnityEngine.Color[] jesterColours
+  FIELD UnityEngine.Color[] knightColours
+  FIELD UnityEngine.Color[] animalColours
+  FIELD UnityEngine.Color[] rabbitColours
+  FIELD UnityEngine.Color[] foliageColours
+  FIELD UnityEngine.Color[] pineFoliageColours
+  FIELD UnityEngine.Color[] oakFoliageColours
+  FIELD UnityEngine.Color[] shrub1FoliageColours
+  FIELD UnityEngine.Color[] shrub2FoliageColours
+  FIELD UnityEngine.Color[] appleFoliageColours
+  FIELD UnityEngine.Color[] birchFoliageColours
+  FIELD UnityEngine.Color[] chestnutFoliageColours
+  FIELD System.Collections.Generic.Dictionary`2<System.String,System.String> spriteToFileMatch
+  FIELD System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Material[]> pathToMaterialArray
+  FIELD UnityEngine.Material[] plainMaterials
+  FIELD UnityEngine.Material defaultMaterial
+  FIELD UnityEngine.Sprite[] treeAnim
+TYPE EngineInterface
+  FIELD System.Object threadLock
+  FIELD System.Int32 CHIMPS_LIMIT_FAKE
+  FIELD System.Int32 CHIMPS_LIMIT
+  FIELD System.Boolean flattenedLandscape
+  FIELD System.Int32[] selectedChimps
+  PROPERTY System.Boolean FlattenedLandscape
+  METHOD System.Int32 EngineInterface::DLL_SetMPRadarColours(System.Int32*)
+  METHOD System.Void EngineInterface::DLL_GetColourMapping(System.Int32*,System.Int32)
+  METHOD System.Void EngineInterface::SetMPRadarColours(System.Int32[])
+TYPE SHCDESE.Interop.GameUnit
+  FIELD System.UInt32 r_AnimationFrame
+  FIELD System.UInt32 r_SpriteAnimationGroup
+  FIELD SHCDESE.Interop.GM r_GameMaterialIndex
+  FIELD System.UInt32 r_SpritePlayerColorId
+  FIELD System.UInt16 r_UnitHover
+  FIELD System.UInt32 r_HealthBarBlocks
+  FIELD System.UInt32 r_TicksAlive1
+  FIELD System.UInt32 r_TicksAlive2
+  FIELD System.UInt32 r_CurrentSpriteAnimationFrame
+  FIELD SHCDESE.Interop.Dircs r_Direction
+  FIELD System.UInt32 r_IsInvisible
+  FIELD System.UInt16 r_SpawnedForPlayerIndex
+  FIELD SHCDESE.Interop.Enums.AliveState r_AliveState
+  FIELD SHCDESE.Interop.eChimps r_UnitChimp
+  FIELD System.UInt16 r_ControllableForPlayerId
+  FIELD System.UInt32 r_GlobalId
+  FIELD System.UInt32 r_CreationTickStamp
+  FIELD System.UInt32 r_WorkerTargetContextEntityGlobalId
+  FIELD System.UInt16 r_UnitSelected
+  FIELD System.UInt16 r_CurrentWorldPositionX
+  FIELD System.UInt16 r_CurrentWorldPositionY
+  FIELD System.UInt16 r_HeightElevation
+  FIELD System.UInt16 r_LookAtWorldPositionX
+  FIELD System.UInt16 r_LookAtWorldPositionY
+  FIELD System.UInt16 r_LookAtHeight
+  FIELD System.UInt16 r_CurrentTilePositionX
+  FIELD System.UInt16 r_CurrentTilePositionY
+  FIELD System.UInt16 r_TargetTilePositionX
+  FIELD System.UInt16 r_TargetTilePositionY
+  FIELD System.UInt16 r_PreviousTilePositionX
+  FIELD System.UInt16 r_PreviousTilePositionY
+  FIELD System.UInt32 r_CurrentPositionTileId
+  FIELD System.UInt32 r_TargetPositionTileId
+  FIELD System.UInt32 r_PreviousPositionTileId
+  FIELD System.UInt16 r_NextTilePositionX2
+  FIELD System.UInt16 r_NextTilePositionY2
+  FIELD System.UInt32 r_NextPositionTileId2
+  FIELD System.UInt16 r_TargetTilePositionX2
+  FIELD System.UInt16 r_TargetTilePositionY2
+  FIELD System.UInt16 r_PathPlanRelated1
+  FIELD System.UInt16 r_PathPlanStateBitFlags
+  FIELD System.UInt16 r_MovementSubstep
+  FIELD System.UInt16 r_CurrentPathPlanIndex
+  FIELD System.UInt16 r_PathPlanLength
+  FIELD System.UInt16 r_SelectedConnectionRecordId
+  FIELD System.UInt32 r_SelectedConnectionRecordGlobalId
+  FIELD System.UInt16 r_InterestingTodo1
+  FIELD System.UInt16 r_IsKilledByProjectile
+  FIELD System.UInt16 r_InterestingTodo4MaybeRandomPathing
+  FIELD System.UInt16 r_SelectionAllowed
+  FIELD System.UInt16 r_WorldDistanceToNearestEnemy
+  FIELD System.UInt32 r_InitialNextOrTargetPCLId
+  FIELD System.UInt32 r_AnimationTimer
+  FIELD SHCDESE.Interop.Dircs r_MovementDirection
+  FIELD System.UInt16 r_SpeedBonus
+  FIELD System.UInt16 r_AIState
+  FIELD System.UInt16 r_ResumeAIState
+  FIELD System.UInt16 r_TimeSinceDeathTicker
+  FIELD SHCDESE.Interop.eChimps r_TransformIntoUnitOfType
+  FIELD System.UInt16 r_CurrentHealthPercentage
+  FIELD System.UInt16 r_TribeLeaderUnitId
+  FIELD System.UInt16 r_TribeId
+  FIELD System.UInt16 r_AttackMoveToTargetTileX
+  FIELD System.UInt16 r_AttackMoveToTargetTileY
+  FIELD SHCDESE.Interop.GameUnit/<r_ProdCycleTimerRingBuffer>e__FixedBuffer r_ProdCycleTimerRingBuffer
+  FIELD System.UInt32 r_AverageProdCycleDurationTicks
+  FIELD System.UInt16 r_ProdCycleTimerRingIndex
+  FIELD System.UInt16 r_WorkModeFlags
+  FIELD SHCDESE.Interop.Enums.AITribeObjectiveRole r_AIObjectiveRole
+  FIELD SHCDESE.Interop.Enums.AITribeObjectiveRole r_AIObjectiveRole2
+  FIELD System.UInt16 r_CarryOverGoodsAmount
+  FIELD System.UInt16 r_CarryBonusYieldAmount
+  FIELD System.UInt16 r_RestAttemptCounter
+  FIELD System.UInt16 r_ProductivityRestCarryTicks
+  FIELD System.UInt16 r_ProductivityRestDurationTicks
+  FIELD System.Int16 r_AIReferenceTargetTileX
+  FIELD System.Int16 r_AIReferenceTargetTileY
+  FIELD System.UInt16 r_AssignedEngineer1
+  FIELD System.UInt16 r_AssignedEngineer2
+  FIELD System.UInt16 r_AssignedEngineer3
+  FIELD System.UInt16 r_AssignedEngineer4
+  FIELD System.UInt32 r_AssignedEngineer1GlobalId
+  FIELD System.UInt32 r_AssignedEngineer2GlobalId
+  FIELD System.UInt32 r_AssignedEngineer3GlobalId
+  FIELD System.UInt32 r_AssignedEngineer4GlobalId
+  FIELD System.UInt16 r_LinkedProductionBuildingId
+  FIELD System.UInt16 r_LinkedProductionBuildingTileEndX
+  FIELD System.UInt16 r_LinkedProductionBuildingTileEndY
+  FIELD System.UInt16 r_AttackingUnitId
+  FIELD System.UInt16 r_RangedAttackTargetUnitId
+  FIELD System.UInt16 r_TargetVegetationId
+  FIELD System.UInt16 r_CurrentSpeed2
+  FIELD System.UInt16 r_CurrentSpeed
+  FIELD System.UInt32 r_AliveTicks1
+  FIELD System.UInt32 r_AliveTicks2
+  FIELD System.UInt16 r_AIObjectiveState
+  FIELD System.UInt16 r_PathConnectionMode
+  FIELD System.Byte r_StoneAmmoLeft
+  FIELD System.Byte r_StoneAmmoStacksLeft
+  FIELD System.UInt32 r_LinkedProductionBuildingGlobalId
+  FIELD System.UInt16 r_TicksSinceRestPulse
+  FIELD System.UInt16 r_CarryGoodAmount
+  FIELD System.UInt16 r_AI_LastIssuedTribeCommand
+  FIELD System.UInt16 r_AI_ContextTargetUnitId
+  FIELD System.UInt32 r_AI_ContextTargetUnitGlobalId
+  FIELD System.UInt32 r_AI_ContextTargetBuildingTileId
+  FIELD System.UInt16 r_IsMannedByEngineer
+  FIELD System.UInt32 r_MoatWorkTaskIndex
+  FIELD System.UInt32 r_CurrentHealth
+  FIELD System.UInt32 r_MaxHealth
+  FIELD System.UInt16 r_LinkedStableBuildingId
+  FIELD System.UInt32 r_ShootingSalvoLeft
+  FIELD System.UInt32 r_LinkedStableGlobalId
+  FIELD System.UInt32 r_BlessedElapseTickTimer
+  FIELD System.UInt16 r_ContextTargetTileX
+  FIELD System.UInt16 r_ContextTargetTileY
+  FIELD System.Byte r_ChimpName1
+  FIELD System.Byte r_ChimpName2
+  FIELD System.UInt16 r_UnknownAttackiterator
+  FIELD System.UInt16 r_AISiegeEngineRelatedMaybe
+  FIELD System.UInt16 r_SiegeEngineRelatedUnknown
+  FIELD System.UInt32 r_ContextCurrentPositionTileId
+  FIELD System.UInt16 r_AITribeRoleRelatedUnknown
+  FIELD System.UInt16 r_AITribeRole
+  FIELD System.UInt16 r_FarmerAIRelatedUnknown
+  FIELD System.UInt32 r_NearestEnemyWorldTiles
+  FIELD System.UInt16 r_StealthTimer
+  FIELD System.UInt16 r_DemolisherShieldHealth
+  FIELD System.UInt32 r_DemolisherShieldLastTakenDamageCooldown
