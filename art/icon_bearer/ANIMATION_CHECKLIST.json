@@ -59,12 +59,30 @@
    "label": "Attack 2: horizontal cut",
    "slots": "none on the healer carrier (runtime route needed)",
    "status": "author_approved_3d",
-   "action": "IB_R82_Restrained_Forearm_Roll",
-   "candidate_sha256": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53",
-   "scene": "D:/CodexArtReviews/icon_bearer_cape_r85w/icon_bearer_cape_r85w_LOCAL.blend",
-   "review": "review/free_cape_r85",
-   "author_words": "That'll do (R82); Excellent! Next (R84D); this actually looks good. Some clipping is unavoidable. (R85W)",
-   "pending_revision": {"state": "proposed_speed_option", "author_request": "Further slowdown after R18 timing revision", "case": "art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json", "scene_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218", "body_motion_review": "accepted path preserved; playback rate proposed at80%", "author_words": "It's still a bit fast", "scope": "whole clip playback revision after R18 was still too fast", "rate": 0.8, "cloth_review": "R17 appearance liked; original return guard RED/open", "exported": false, "installed": false}
+   "action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+   "candidate_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+   "scene": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_response_r17\\icon_bearer_varangian_cut_response_r17_LOCAL.blend",
+   "review": "review/varangian_cut_timing_r19",
+   "author_words": "Good, that's good! Use that",
+   "pending_revision": {
+    "state": "pending_export_and_native_integration",
+    "timing_approved": true,
+    "case": "art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json",
+    "rate": 0.8,
+    "cloth_return": "RED/open; no waiver inferred",
+    "exported": false,
+    "installed": false
+   },
+   "approval_scope": "Displayed R19 cut motion/timing selected at80%; native cloak-return guard remains RED/open",
+   "playback_profile": "art/icon_bearer/cut_playback.json",
+   "historical_approval": {
+    "status": "author_approved_3d",
+    "action": "IB_R82_Restrained_Forearm_Roll",
+    "candidate_sha256": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53",
+    "scene": "D:/CodexArtReviews/icon_bearer_cape_r85w/icon_bearer_cape_r85w_LOCAL.blend",
+    "review": "review/free_cape_r85",
+    "author_words": "That'll do (R82); Excellent! Next (R84D); this actually looks good. Some clipping is unavoidable. (R85W)"
+   }
   },
   {
    "id": "death_arrow",

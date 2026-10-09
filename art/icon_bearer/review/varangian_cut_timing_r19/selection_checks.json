@@ -1,0 +1,417 @@
+{
+  "state": "PASS_SELECTED_SOURCE_CLOCK",
+  "author_words": "Good, that's good! Use that",
+  "baseline": {
+    "commit": "5dcc4ac002f63d366943dd0c269281dad6f137a8",
+    "scene": "icon_bearer_cape_r85w",
+    "matches_R19_selection": false
+  },
+  "candidate_scene_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+  "profile_sha256": "12de85137a13a5410b231049ce2e6cd350c03e3300e816dbce72a55c52d4a257",
+  "review_gif_sha256": "10145f80d36f09f6e6a34285687ec80b9a936ecf0dd2bdd23a0341425f4f558b",
+  "actual_exporter_samples": [
+    {
+      "phase": 0,
+      "source_frame": 85.0,
+      "native_frame": 325.0,
+      "seconds": 0.0
+    },
+    {
+      "phase": 1,
+      "source_frame": 85.58333333333333,
+      "native_frame": 330.24999999999994,
+      "seconds": 0.024305555555555358
+    },
+    {
+      "phase": 2,
+      "source_frame": 86.16666666666667,
+      "native_frame": 335.50000000000006,
+      "seconds": 0.048611111111111306
+    },
+    {
+      "phase": 3,
+      "source_frame": 86.75,
+      "native_frame": 340.75,
+      "seconds": 0.07291666666666667
+    },
+    {
+      "phase": 4,
+      "source_frame": 87.33333333333333,
+      "native_frame": 345.99999999999994,
+      "seconds": 0.09722222222222203
+    },
+    {
+      "phase": 5,
+      "source_frame": 87.91666666666667,
+      "native_frame": 351.25000000000006,
+      "seconds": 0.12152777777777797
+    },
+    {
+      "phase": 6,
+      "source_frame": 88.5,
+      "native_frame": 356.5,
+      "seconds": 0.14583333333333334
+    },
+    {
+      "phase": 7,
+      "source_frame": 89.08333333333333,
+      "native_frame": 361.74999999999994,
+      "seconds": 0.1701388888888887
+    },
+    {
+      "phase": 8,
+      "source_frame": 89.66666666666667,
+      "native_frame": 367.00000000000006,
+      "seconds": 0.19444444444444464
+    },
+    {
+      "phase": 9,
+      "source_frame": 90.25,
+      "native_frame": 372.25,
+      "seconds": 0.21875
+    },
+    {
+      "phase": 10,
+      "source_frame": 90.83333333333333,
+      "native_frame": 377.49999999999994,
+      "seconds": 0.24305555555555536
+    },
+    {
+      "phase": 11,
+      "source_frame": 91.41666666666667,
+      "native_frame": 382.75000000000006,
+      "seconds": 0.2673611111111113
+    },
+    {
+      "phase": 12,
+      "source_frame": 92.0,
+      "native_frame": 388.0,
+      "seconds": 0.2916666666666667
+    },
+    {
+      "phase": 13,
+      "source_frame": 92.58333333333333,
+      "native_frame": 393.24999999999994,
+      "seconds": 0.31597222222222204
+    },
+    {
+      "phase": 14,
+      "source_frame": 93.16666666666667,
+      "native_frame": 398.50000000000006,
+      "seconds": 0.34027777777777796
+    },
+    {
+      "phase": 15,
+      "source_frame": 93.75,
+      "native_frame": 403.75,
+      "seconds": 0.3645833333333333
+    },
+    {
+      "phase": 16,
+      "source_frame": 94.33333333333333,
+      "native_frame": 408.99999999999994,
+      "seconds": 0.3888888888888887
+    },
+    {
+      "phase": 17,
+      "source_frame": 94.91666666666667,
+      "native_frame": 414.25000000000006,
+      "seconds": 0.41319444444444464
+    },
+    {
+      "phase": 18,
+      "source_frame": 95.5,
+      "native_frame": 419.5,
+      "seconds": 0.4375
+    },
+    {
+      "phase": 19,
+      "source_frame": 96.08333333333333,
+      "native_frame": 424.74999999999994,
+      "seconds": 0.46180555555555536
+    },
+    {
+      "phase": 20,
+      "source_frame": 96.66666666666667,
+      "native_frame": 430.00000000000006,
+      "seconds": 0.4861111111111113
+    },
+    {
+      "phase": 21,
+      "source_frame": 97.25,
+      "native_frame": 435.25,
+      "seconds": 0.5104166666666666
+    },
+    {
+      "phase": 22,
+      "source_frame": 97.83333333333333,
+      "native_frame": 440.49999999999994,
+      "seconds": 0.534722222222222
+    },
+    {
+      "phase": 23,
+      "source_frame": 98.41666666666667,
+      "native_frame": 445.75000000000006,
+      "seconds": 0.559027777777778
+    },
+    {
+      "phase": 24,
+      "source_frame": 99.0,
+      "native_frame": 451.0,
+      "seconds": 0.5833333333333334
+    },
+    {
+      "phase": 25,
+      "source_frame": 99.58333333333333,
+      "native_frame": 456.24999999999994,
+      "seconds": 0.6076388888888887
+    },
+    {
+      "phase": 26,
+      "source_frame": 100.16666666666667,
+      "native_frame": 461.50000000000006,
+      "seconds": 0.6319444444444446
+    },
+    {
+      "phase": 27,
+      "source_frame": 100.75,
+      "native_frame": 466.75,
+      "seconds": 0.65625
+    },
+    {
+      "phase": 28,
+      "source_frame": 101.33333333333333,
+      "native_frame": 472.0,
+      "seconds": 0.6805555555555554
+    },
+    {
+      "phase": 29,
+      "source_frame": 101.91666666666667,
+      "native_frame": 477.25,
+      "seconds": 0.7048611111111113
+    },
+    {
+      "phase": 30,
+      "source_frame": 102.5,
+      "native_frame": 482.5,
+      "seconds": 0.7291666666666666
+    },
+    {
+      "phase": 31,
+      "source_frame": 103.08333333333333,
+      "native_frame": 487.75,
+      "seconds": 0.753472222222222
+    },
+    {
+      "phase": 32,
+      "source_frame": 103.66666666666667,
+      "native_frame": 493.0,
+      "seconds": 0.777777777777778
+    },
+    {
+      "phase": 33,
+      "source_frame": 104.25,
+      "native_frame": 498.25,
+      "seconds": 0.8020833333333334
+    },
+    {
+      "phase": 34,
+      "source_frame": 104.83333333333333,
+      "native_frame": 503.5,
+      "seconds": 0.8263888888888887
+    },
+    {
+      "phase": 35,
+      "source_frame": 105.41666666666667,
+      "native_frame": 508.75,
+      "seconds": 0.8506944444444446
+    },
+    {
+      "phase": 36,
+      "source_frame": 106.0,
+      "native_frame": 514.0,
+      "seconds": 0.875
+    },
+    {
+      "phase": 37,
+      "source_frame": 106.58333333333333,
+      "native_frame": 519.25,
+      "seconds": 0.8993055555555554
+    },
+    {
+      "phase": 38,
+      "source_frame": 107.16666666666667,
+      "native_frame": 524.5,
+      "seconds": 0.9236111111111113
+    },
+    {
+      "phase": 39,
+      "source_frame": 107.75,
+      "native_frame": 529.75,
+      "seconds": 0.9479166666666666
+    },
+    {
+      "phase": 40,
+      "source_frame": 108.33333333333333,
+      "native_frame": 535.0,
+      "seconds": 0.972222222222222
+    },
+    {
+      "phase": 41,
+      "source_frame": 108.91666666666667,
+      "native_frame": 540.25,
+      "seconds": 0.996527777777778
+    },
+    {
+      "phase": 42,
+      "source_frame": 109.5,
+      "native_frame": 545.5,
+      "seconds": 1.0208333333333333
+    },
+    {
+      "phase": 43,
+      "source_frame": 110.08333333333333,
+      "native_frame": 550.75,
+      "seconds": 1.0451388888888886
+    },
+    {
+      "phase": 44,
+      "source_frame": 110.66666666666667,
+      "native_frame": 556.0,
+      "seconds": 1.0694444444444446
+    },
+    {
+      "phase": 45,
+      "source_frame": 111.25,
+      "native_frame": 561.25,
+      "seconds": 1.09375
+    },
+    {
+      "phase": 46,
+      "source_frame": 111.83333333333333,
+      "native_frame": 566.5,
+      "seconds": 1.1180555555555554
+    },
+    {
+      "phase": 47,
+      "source_frame": 112.41666666666667,
+      "native_frame": 571.75,
+      "seconds": 1.1423611111111114
+    },
+    {
+      "phase": 48,
+      "source_frame": 113.0,
+      "native_frame": 577.0,
+      "seconds": 1.1666666666666667
+    },
+    {
+      "phase": 49,
+      "source_frame": 113.58333333333333,
+      "native_frame": 582.25,
+      "seconds": 1.190972222222222
+    },
+    {
+      "phase": 50,
+      "source_frame": 114.16666666666667,
+      "native_frame": 587.5,
+      "seconds": 1.215277777777778
+    },
+    {
+      "phase": 51,
+      "source_frame": 114.75,
+      "native_frame": 592.75,
+      "seconds": 1.2395833333333333
+    },
+    {
+      "phase": 52,
+      "source_frame": 115.33333333333333,
+      "native_frame": 610.9999999999998,
+      "seconds": 1.2638888888888886
+    },
+    {
+      "phase": 53,
+      "source_frame": 115.91666666666667,
+      "native_frame": 639.0000000000002,
+      "seconds": 1.2881944444444446
+    },
+    {
+      "phase": 54,
+      "source_frame": 116.5,
+      "native_frame": 667.0,
+      "seconds": 1.3125
+    },
+    {
+      "phase": 55,
+      "source_frame": 117.08333333333334,
+      "native_frame": 695.0000000000005,
+      "seconds": 1.336805555555556
+    },
+    {
+      "phase": 56,
+      "source_frame": 117.66666666666666,
+      "native_frame": 722.9999999999995,
+      "seconds": 1.3611111111111107
+    },
+    {
+      "phase": 57,
+      "source_frame": 118.25,
+      "native_frame": 751.0,
+      "seconds": 1.3854166666666667
+    },
+    {
+      "phase": 58,
+      "source_frame": 118.83333333333334,
+      "native_frame": 779.0000000000005,
+      "seconds": 1.4097222222222225
+    },
+    {
+      "phase": 59,
+      "source_frame": 119.41666666666666,
+      "native_frame": 806.9999999999995,
+      "seconds": 1.4340277777777775
+    },
+    {
+      "phase": 60,
+      "source_frame": 120.0,
+      "native_frame": 835.0,
+      "seconds": 1.4583333333333333
+    },
+    {
+      "phase": 61,
+      "source_frame": 120.58333333333334,
+      "native_frame": 863.0000000000005,
+      "seconds": 1.4826388888888893
+    },
+    {
+      "phase": 62,
+      "source_frame": 121.16666666666666,
+      "native_frame": 890.9999999999995,
+      "seconds": 1.506944444444444
+    },
+    {
+      "phase": 63,
+      "source_frame": 121.75,
+      "native_frame": 919.0,
+      "seconds": 1.53125
+    }
+  ],
+  "private_slots": [
+    512,
+    1023
+  ],
+  "frame_tuples": 512,
+  "thrust_source_unchanged": true,
+  "victory_136_times_unchanged": true,
+  "invalid_clock_or_phase_rejections": [
+    "state",
+    "rate",
+    "active_seconds",
+    "native_clock_knots",
+    "phase -1",
+    "phase 64",
+    "phase 1.5"
+  ],
+  "exported": false,
+  "installed": false,
+  "limits": "Actual Python exporter selection/clock/slot/provenance checks. No Blender render, fresh native contact/velocity audit, native controller cadence or live-game verification claimed. Original cloak-return guard stays RED/open."
+}

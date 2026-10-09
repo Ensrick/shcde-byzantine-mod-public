@@ -8,21 +8,25 @@ import os, math, hashlib, json
 from pathlib import Path
 os.environ['ICON_BEARER_SCENE'] = 'idle'
 import unit_icon_bearer_final as base
+from icon_bearer_cut_timing import load_profile, native_frame, runtime_seconds
 try:
     import bpy
 except ImportError:
     bpy = None
 UNIT, FILE, MAX_SLOT = 'IconBearerAttacks', 'body_bedouin_healer', 1023
+CUT_PLAYBACK = load_profile()
 SCENES = {
     'thrust': ('icon_bearer_thrust_r94', '8cfbf0e32351778d72e4ae1a85a76e1b3f7ec502fbba7d2f924d071d66bda560',85,157),
-    'cut': ('icon_bearer_cape_r85w', '8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53',61,205),
+    'cut': (CUT_PLAYBACK['scene_stem'], CUT_PLAYBACK['scene_sha256'],325,919),
 }
 SCENE = os.environ.get('ICON_BEARER_ATTACK', 'thrust')
 STEM, SHA, FIRST, LAST = SCENES[SCENE]
 BLEND = base.ROOT/STEM/(STEM+'_LOCAL.blend')
 BLOCKS = ['thrust','cut']
 INPUTS = tuple(str(base.ROOT/s/(s+'_LOCAL.blend')).replace(str(base.REPO)+os.sep,'').replace('\\','/') for s,h,a,b in SCENES.values()) + ('runtime/preview/tools/unit_icon_bearer_final.py','runtime/preview/tools/unit_icon_bearer_attacks.py')
+INPUTS += ('runtime/preview/tools/icon_bearer_cut_timing.py', 'art/icon_bearer/cut_playback.json', CUT_PLAYBACK['review'])
 SHADOW_EXCLUDE = base.SHADOW_EXCLUDE + ('IB_R84_Native_IB_Banner','IB_R84_Native_IB_Standard_Side_Cloth','IB_R84_Pendant','IB_R84_Conforming','IB_R94_Thrust_IB_Banner','IB_R94_Thrust_IB_Standard_Side_Cloth','IB_R94_Thrust_Pendant','IB_R94_Thrust_Conforming')
+SHADOW_EXCLUDE += ('IB_Cut_Response_R15_Banner_', 'IB_Cut_Response_R15_Pendant_', 'IB_Cut_Response_R15_Conforming_')
 def frames(block):
     if block != SCENE: raise SystemExit('One read-only scene per render process; set ICON_BEARER_ATTACK')
     first = 0 if block == 'thrust' else 512
@@ -43,5 +47,11 @@ class Posing(base.Posing):
             if o.hide_render and any(m.type=='CLOTH' for m in o.modifiers):o.hide_viewport=True
         self.neutral_team();self.gpu()
         self.snaps,self.hidden,self.muted,self.key,self.print_cache=[],{},[],None,{}
-    def time(self, block, phase, alt):return FIRST+phase*(LAST-FIRST)/63
-    def describe(self, block, phase, alt):return f'{STEM} approved frame {self.time(block,phase,alt):.4f}'
+    def time(self, block, phase, alt):
+        if block == 'cut':
+            return native_frame(phase, CUT_PLAYBACK)
+        return FIRST+phase*(LAST-FIRST)/63
+    def describe(self, block, phase, alt):
+        timing = (f', R19 rate0.8, runtime {runtime_seconds(phase,CUT_PLAYBACK):.6f}s, '
+                  f'active duration {CUT_PLAYBACK["active_seconds"]:.6f}s' if block == 'cut' else '')
+        return f'{STEM} approved frame {self.time(block,phase,alt):.4f}{timing}'

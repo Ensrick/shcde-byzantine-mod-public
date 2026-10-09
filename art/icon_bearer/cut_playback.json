@@ -1,0 +1,72 @@
+{
+  "schema": "icon_bearer_cut_playback/1",
+  "state": "TIMING_APPROVED",
+  "review": "art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json",
+  "approval": {
+    "date": "2026-10-08",
+    "author_words": "Good, that's good! Use that",
+    "review_commit": "5dcc4ac002f63d366943dd0c269281dad6f137a8",
+    "scope": "Use displayed R19 cut motion at80% original speed; original cloak-return diagnostics remain open.",
+    "review_media": "art/icon_bearer/review/varangian_cut_timing_r19/media/icon_bearer_80_percent.gif",
+    "review_media_sha256": "10145f80d36f09f6e6a34285687ec80b9a936ecf0dd2bdd23a0341425f4f558b"
+  },
+  "scene_stem": "icon_bearer_varangian_cut_response_r17",
+  "scene_sha256": "e455d2df4550d7d8b6bb1f5cf76e0a2a27aacfceeb3b4d05c46903b89a5a8218",
+  "action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+  "source_fps": 30,
+  "rate": 0.8,
+  "active_source_frames": [
+    85,
+    121.75
+  ],
+  "active_seconds": 1.53125,
+  "native_clock_knots": [
+    [
+      1,
+      1
+    ],
+    [
+      84,
+      84
+    ],
+    [
+      85,
+      325
+    ],
+    [
+      115,
+      595
+    ],
+    [
+      121.75,
+      919
+    ],
+    [
+      130,
+      952
+    ],
+    [
+      190,
+      1192
+    ]
+  ],
+  "export_phases": 64,
+  "cut_slot_start": 512,
+  "facings": 8,
+  "preview_tail_frames": 0,
+  "native_delivery": {
+    "status": "pending together with the new atlas",
+    "simulation_hz": 40,
+    "nearest_cycle_updates": 61,
+    "quantized_seconds": 1.525,
+    "rule": "All64 active phases, including the final recovery sample; chain immediately. Do not use the installed legacy48-phase/108-update cut clock for this new bank."
+  },
+  "cloak_return_guard": {
+    "state": "RED/open",
+    "source_evidence": "art/icon_bearer/review/varangian_cut_response_r12/settle_audit.json",
+    "author_waiver": null
+  },
+  "exported": false,
+  "installed": false,
+  "release_ready": false
+}

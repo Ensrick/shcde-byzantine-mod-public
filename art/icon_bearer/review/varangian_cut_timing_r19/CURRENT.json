@@ -1,5 +1,5 @@
 {
-  "state": "PROPOSED_SPEED_OPTION",
+  "state": "TIMING_APPROVED",
   "case": "art/icon_bearer/review/varangian_cut_timing_r19/CURRENT.json",
   "author_words": "It's still a bit fast",
   "source_case": "art/icon_bearer/review/varangian_cut_response_r12/CURRENT.json",
@@ -30,5 +30,15 @@
   "native_evidence_reused_from": "art/icon_bearer/review/varangian_cut_response_r12/CURRENT.json",
   "original_cloak_return_guard": "RED/open, unchanged; slower playback does not establish settled cloth",
   "agent_review": "Opened output GIF still; reused the previously inspected full R17 game/rear phase sequence. All38 decoded GIF RGB frames match R17 and R18 exactly; encoded delays and139 decoded90Hz video frames verified. No continuous playback, new native velocity audit or live-game verification claimed.",
-  "author_review": "pending"
+  "author_review": "approved timing and selection of displayed R19 candidate",
+  "approval": {
+    "date": "2026-10-08",
+    "author_words": "Good, that's good! Use that",
+    "review_commit": "5dcc4ac002f63d366943dd0c269281dad6f137a8",
+    "scope": "Use displayed R19 cut motion at80% original speed; original cloak-return diagnostics remain open.",
+    "review_media": "art/icon_bearer/review/varangian_cut_timing_r19/media/icon_bearer_80_percent.gif",
+    "review_media_sha256": "10145f80d36f09f6e6a34285687ec80b9a936ecf0dd2bdd23a0341425f4f558b"
+  },
+  "selected_for_export": true,
+  "remaining": "Source selected for the next cut export. Existing cloak-return guard remains RED/open. Atlas render, native cut cadence integration and installation are not completed by this approval record."
 }
