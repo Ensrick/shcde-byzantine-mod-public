@@ -1,0 +1,632 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\scripts\modules\addon_utils.py", line 432, in enable
+    mod = importlib.import_module(module_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\danjo\AppData\Roaming\Blender Foundation\Blender\4.4\extensions\user_default\bitsquid\__init__.py", line 56, in <module>
+    import uvicorn
+ModuleNotFoundError: No module named 'uvicorn'
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\start_m36_reference.blend"
+Fra:1 Mem:58.18M (Peak 58.18M) | Time:00:00.24 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:58.19M (Peak 58.19M) | Time:00:00.25 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:60.22M (Peak 60.22M) | Time:00:00.25 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:60.22M (Peak 60.22M) | Time:00:00.25 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:60.70M (Peak 60.70M) | Time:00:00.25 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:61.10M (Peak 61.10M) | Time:00:00.25 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:61.34M (Peak 61.34M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:61.87M (Peak 61.87M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:62.19M (Peak 62.19M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:62.34M (Peak 62.34M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:62.66M (Peak 62.66M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:62.99M (Peak 62.99M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:63.32M (Peak 63.32M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:63.39M (Peak 63.39M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:63.56M (Peak 63.56M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:63.68M (Peak 63.68M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:63.77M (Peak 63.77M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:64.19M (Peak 64.19M) | Time:00:00.26 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:65.10M (Peak 65.10M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:65.09M (Peak 65.10M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading T_Hair_1_Normal
+Fra:1 Mem:65.09M (Peak 65.10M) | Time:00:00.28 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading T_Peasant_BaseColor
+Fra:1 Mem:69.10M (Peak 69.10M) | Time:00:00.29 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading T_Peasant_ORM
+Fra:1 Mem:89.11M (Peak 93.12M) | Time:00:00.39 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading T_Peasant_Normal
+Fra:1 Mem:93.11M (Peak 97.12M) | Time:00:00.57 | Mem:12.00M, Peak:12.00M | Scene, ViewLayer | Updating Images | Loading T_Regular_Male_Dark_BaseColor
+Fra:1 Mem:97.11M (Peak 101.12M) | Time:00:00.63 | Mem:16.00M, Peak:16.00M | Scene, ViewLayer | Updating Images | Loading T_Regular_Male_Roughness
+Fra:1 Mem:101.11M (Peak 105.12M) | Time:00:00.67 | Mem:20.00M, Peak:20.00M | Scene, ViewLayer | Updating Images | Loading T_Regular_Male_Normal
+Fra:1 Mem:105.11M (Peak 121.12M) | Time:00:00.70 | Mem:36.00M, Peak:36.00M | Scene, ViewLayer | Updating Images | Loading T_Hair_1_BaseColor
+Fra:1 Mem:121.11M (Peak 125.12M) | Time:00:00.71 | Mem:40.00M, Peak:40.00M | Scene, ViewLayer | Updating Images | Loading quilted_leather_brown.png
+Fra:1 Mem:122.11M (Peak 125.12M) | Time:00:00.71 | Mem:41.00M, Peak:41.00M | Scene, ViewLayer | Updating Images | Loading Metal009_1K-PNG_Color.png
+Fra:1 Mem:126.11M (Peak 130.12M) | Time:00:00.73 | Mem:45.00M, Peak:45.00M | Scene, ViewLayer | Updating Images | Loading Metal009_1K-PNG_Roughness.png
+Fra:1 Mem:130.11M (Peak 130.12M) | Time:00:00.73 | Mem:49.00M, Peak:49.00M | Scene, ViewLayer | Updating Images | Loading Metal009_1K-PNG_Displacement.png
+Fra:1 Mem:146.11M (Peak 162.12M) | Time:00:00.97 | Mem:65.00M, Peak:65.00M | Scene, ViewLayer | Updating Images | Loading T_Eye_Brown.png
+Fra:1 Mem:162.36M (Peak 162.36M) | Time:00:00.98 | Mem:65.25M, Peak:65.25M | Scene, ViewLayer | Updating Images | Loading T_Superhero_Male_Dark.png
+Fra:1 Mem:162.36M (Peak 162.36M) | Time:00:00.98 | Mem:81.25M, Peak:81.25M | Scene, ViewLayer | Updating Images | Loading chainmail_dark.png.001
+Fra:1 Mem:163.36M (Peak 164.37M) | Time:00:00.98 | Mem:82.25M, Peak:82.25M | Scene, ViewLayer | Updating Images | Loading strap_leather_dark.png.001
+Fra:1 Mem:164.36M (Peak 165.37M) | Time:00:00.99 | Mem:83.25M, Peak:83.25M | Scene, ViewLayer | Updating Images | Loading shield_back_wood.png
+Fra:1 Mem:165.36M (Peak 166.37M) | Time:00:01.00 | Mem:84.25M, Peak:84.25M | Scene, ViewLayer | Updating Images | Loading iron_dark.png
+Fra:1 Mem:166.36M (Peak 167.37M) | Time:00:01.00 | Mem:85.25M, Peak:85.25M | Scene, ViewLayer | Updating Images | Loading shield_paint.png
+Fra:1 Mem:167.36M (Peak 167.37M) | Time:00:01.01 | Mem:86.25M, Peak:86.25M | Scene, ViewLayer | Updating Images | Loading strap_leather_dark.png
+Fra:1 Mem:168.36M (Peak 169.37M) | Time:00:01.01 | Mem:87.25M, Peak:87.25M | Scene, ViewLayer | Updating Images | Loading quilted_leather_brown.png.001
+Fra:1 Mem:169.35M (Peak 185.36M) | Time:00:01.15 | Mem:104.25M, Peak:104.25M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:169.35M (Peak 185.36M) | Time:00:01.15 | Mem:104.25M, Peak:104.25M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:169.35M (Peak 185.36M) | Time:00:01.15 | Mem:104.25M, Peak:104.25M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:169.35M (Peak 185.36M) | Time:00:01.15 | Mem:104.25M, Peak:104.25M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:169.45M (Peak 185.36M) | Time:00:01.16 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:169.45M (Peak 185.36M) | Time:00:01.16 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:169.45M (Peak 185.36M) | Time:00:01.16 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:169.45M (Peak 185.36M) | Time:00:01.16 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:169.45M (Peak 185.36M) | Time:00:01.16 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:169.45M (Peak 185.36M) | Time:00:01.16 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:169.46M (Peak 185.36M) | Time:00:01.16 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:169.46M (Peak 185.36M) | Time:00:01.17 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:169.46M (Peak 185.36M) | Time:00:01.17 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:169.46M (Peak 185.36M) | Time:00:01.17 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:169.97M (Peak 185.36M) | Time:00:01.17 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:171.85M (Peak 185.36M) | Time:00:01.17 | Mem:104.27M, Peak:104.27M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:171.85M (Peak 185.36M) | Time:00:01.18 | Mem:106.15M, Peak:106.15M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:171.85M (Peak 185.36M) | Time:00:01.18 | Mem:106.15M, Peak:106.15M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:171.85M (Peak 185.36M) | Time:00:01.18 | Mem:107.17M, Peak:107.17M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:171.85M (Peak 185.36M) | Time:00:01.20 | Mem:108.28M, Peak:109.30M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:171.85M (Peak 185.36M) | Time:00:01.20 | Mem:108.28M, Peak:109.30M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.20 | Mem:108.28M, Peak:109.30M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.20 | Mem:109.53M, Peak:109.53M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.20 | Mem:109.53M, Peak:109.53M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.20 | Mem:109.53M, Peak:109.53M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.20 | Mem:109.53M, Peak:109.53M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.20 | Mem:109.53M, Peak:109.53M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.20 | Mem:109.61M, Peak:109.61M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.21 | Mem:109.61M, Peak:109.61M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.21 | Mem:109.61M, Peak:109.61M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:173.09M (Peak 185.36M) | Time:00:01.21 | Mem:109.61M, Peak:109.61M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:173.10M (Peak 185.36M) | Time:00:01.21 | Mem:109.53M, Peak:109.61M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:173.10M (Peak 185.36M) | Time:00:01.21 | Mem:109.61M, Peak:109.61M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:173.10M (Peak 185.36M) | Time:00:01.21 | Mem:109.61M, Peak:109.61M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:173.10M (Peak 185.36M) | Time:00:01.21 | Mem:109.61M, Peak:109.61M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:176.63M (Peak 185.36M) | Time:00:01.49 | Remaining:00:01.98 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:180.15M (Peak 187.18M) | Time:00:03.04 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:180.15M (Peak 187.18M) | Time:00:03.04 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\front\_f00001_beauty.png'
+Time: 00:03.14 (Saving: 00:00.09)
+
+Fra:1 Mem:176.72M (Peak 176.72M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:176.74M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:176.73M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:176.73M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:176.67M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:176.62M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:176.51M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:176.45M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:176.33M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:176.27M (Peak 176.74M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:176.11M (Peak 176.74M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:175.96M (Peak 176.74M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:175.83M (Peak 176.74M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:175.79M (Peak 176.74M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:175.76M (Peak 176.74M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:175.76M (Peak 176.74M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:175.63M (Peak 176.74M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:175.33M (Peak 176.74M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:174.14M (Peak 176.74M) | Time:00:00.04 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Initializing
+Fra:1 Mem:174.14M (Peak 176.74M) | Time:00:00.04 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:174.14M (Peak 176.74M) | Time:00:00.04 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:174.14M (Peak 176.74M) | Time:00:00.04 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:174.14M (Peak 176.74M) | Time:00:00.04 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:174.12M (Peak 176.74M) | Time:00:00.04 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:171.51M (Peak 176.74M) | Time:00:00.04 | Mem:107.87M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:171.57M (Peak 176.74M) | Time:00:00.04 | Mem:107.87M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:171.56M (Peak 176.74M) | Time:00:00.04 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:171.56M (Peak 176.74M) | Time:00:00.04 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:171.56M (Peak 176.74M) | Time:00:00.04 | Mem:108.94M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:171.56M (Peak 176.74M) | Time:00:00.07 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:171.56M (Peak 176.74M) | Time:00:00.07 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:172.80M (Peak 176.74M) | Time:00:00.07 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:172.80M (Peak 176.74M) | Time:00:00.07 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:172.80M (Peak 176.74M) | Time:00:00.07 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:172.80M (Peak 176.74M) | Time:00:00.07 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:172.80M (Peak 176.74M) | Time:00:00.07 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:172.80M (Peak 176.74M) | Time:00:00.07 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:172.80M (Peak 176.74M) | Time:00:00.07 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:172.80M (Peak 176.74M) | Time:00:00.07 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.30 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.30 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.30 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.30 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.30 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.30 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.35 | Remaining:00:00.37 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:182.56M (Peak 189.59M) | Time:00:00.76 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:182.56M (Peak 189.59M) | Time:00:00.76 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\front\_f00001_mask.png'
+Time: 00:00.79 (Saving: 00:00.03)
+
+R36_REVIEW_FRAME 1 front initial
+Fra:1 Mem:178.97M (Peak 178.97M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:179.12M (Peak 179.12M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:179.22M (Peak 179.22M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:179.22M (Peak 179.22M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:179.30M (Peak 179.30M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:179.31M (Peak 179.31M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:179.84M (Peak 179.84M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:179.86M (Peak 179.86M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:179.90M (Peak 179.90M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:179.92M (Peak 179.92M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:179.97M (Peak 179.97M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:180.02M (Peak 180.02M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:180.07M (Peak 180.07M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:180.09M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:180.08M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:180.08M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:180.19M (Peak 180.19M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:180.01M (Peak 180.19M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:180.53M (Peak 181.27M) | Time:00:00.02 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Initializing
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.02 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.02 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.02 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.02 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:179.75M (Peak 181.27M) | Time:00:00.02 | Mem:114.13M, Peak:117.55M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:181.64M (Peak 181.64M) | Time:00:00.02 | Mem:114.13M, Peak:117.55M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.03 | Mem:116.01M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.03 | Mem:116.01M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.03 | Mem:117.02M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.04 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.04 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.04 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.04 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.04 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.04 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.04 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.04 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.04 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:176.63M (Peak 182.88M) | Time:00:00.04 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.04 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.04 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.04 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.04 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.04 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.04 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.18 | Remaining:00:01.01 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:180.15M (Peak 187.18M) | Time:00:01.10 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:180.15M (Peak 187.18M) | Time:00:01.10 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\back\_f00001_beauty.png'
+Time: 00:01.19 (Saving: 00:00.08)
+
+Fra:1 Mem:176.72M (Peak 176.72M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:176.92M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:176.91M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:176.91M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:176.87M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:176.07M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:175.99M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:175.99M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:175.92M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:175.80M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:175.74M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:175.59M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:175.60M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:175.49M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:175.45M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:175.42M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:175.42M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:175.35M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Initializing
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:174.12M (Peak 176.92M) | Time:00:00.01 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:171.51M (Peak 176.92M) | Time:00:00.01 | Mem:107.87M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:171.57M (Peak 176.92M) | Time:00:00.01 | Mem:107.88M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.01 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.01 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.01 | Mem:108.94M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.02 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.02 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:172.80M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.17 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.17 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.17 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.17 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.17 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.17 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.23 | Remaining:00:00.40 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:182.56M (Peak 189.60M) | Time:00:00.68 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:182.56M (Peak 189.60M) | Time:00:00.68 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\back\_f00001_mask.png'
+Time: 00:00.71 (Saving: 00:00.02)
+
+R36_REVIEW_FRAME 1 back initial
+Fra:1 Mem:178.97M (Peak 178.97M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:178.98M (Peak 178.98M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:179.22M (Peak 179.22M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:179.22M (Peak 179.22M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:179.30M (Peak 179.30M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:179.32M (Peak 179.32M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:179.84M (Peak 179.84M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:179.86M (Peak 179.86M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:179.90M (Peak 179.90M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:179.92M (Peak 179.92M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:179.97M (Peak 179.97M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:180.03M (Peak 180.03M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:180.07M (Peak 180.07M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:180.09M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:180.08M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:180.08M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:180.17M (Peak 180.17M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:180.40M (Peak 180.40M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:180.53M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Initializing
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:179.75M (Peak 181.27M) | Time:00:00.02 | Mem:114.13M, Peak:117.55M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:181.64M (Peak 181.64M) | Time:00:00.02 | Mem:114.13M, Peak:117.55M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:116.01M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:116.01M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:117.02M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.03 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.03 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.17 | Remaining:00:01.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:180.15M (Peak 187.18M) | Time:00:01.22 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:180.15M (Peak 187.18M) | Time:00:01.22 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\left\_f00001_beauty.png'
+Time: 00:01.26 (Saving: 00:00.03)
+
+Fra:1 Mem:176.72M (Peak 176.72M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:176.72M (Peak 176.72M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:176.72M (Peak 176.72M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:176.73M (Peak 176.73M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:176.67M (Peak 176.73M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:176.80M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:176.69M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:176.63M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:176.52M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:175.84M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:175.73M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:175.48M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:175.44M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:175.37M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:175.48M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:175.43M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:175.42M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:175.29M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:174.14M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Initializing
+Fra:1 Mem:174.14M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:174.14M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:174.14M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:174.14M (Peak 176.80M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:174.13M (Peak 176.80M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:171.51M (Peak 176.80M) | Time:00:00.01 | Mem:107.87M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:171.57M (Peak 176.80M) | Time:00:00.01 | Mem:107.88M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:171.56M (Peak 176.80M) | Time:00:00.01 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:171.56M (Peak 176.80M) | Time:00:00.01 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:171.56M (Peak 176.80M) | Time:00:00.01 | Mem:108.94M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:171.56M (Peak 176.80M) | Time:00:00.02 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:171.56M (Peak 176.80M) | Time:00:00.02 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:172.81M (Peak 176.80M) | Time:00:00.02 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:172.81M (Peak 176.80M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:172.81M (Peak 176.80M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:172.81M (Peak 176.80M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:172.81M (Peak 176.80M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:172.81M (Peak 176.80M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:172.81M (Peak 176.80M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:172.81M (Peak 176.80M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.16 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.16 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.16 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.16 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.16 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.16 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.21 | Remaining:00:00.32 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:182.56M (Peak 189.60M) | Time:00:00.58 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:182.56M (Peak 189.60M) | Time:00:00.58 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\left\_f00001_mask.png'
+Time: 00:00.63 (Saving: 00:00.02)
+
+R36_REVIEW_FRAME 1 left initial
+Fra:1 Mem:178.97M (Peak 178.97M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:179.17M (Peak 179.17M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:179.29M (Peak 179.29M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:179.42M (Peak 179.42M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:179.68M (Peak 179.68M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:179.76M (Peak 179.76M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:179.84M (Peak 179.84M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:179.86M (Peak 179.86M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:179.90M (Peak 179.90M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:179.92M (Peak 179.92M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:179.98M (Peak 179.98M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:180.03M (Peak 180.03M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:180.07M (Peak 180.07M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:180.09M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:180.08M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:180.08M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:180.18M (Peak 180.18M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:180.25M (Peak 180.25M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:180.53M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Initializing
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:180.52M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.01 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:179.75M (Peak 181.27M) | Time:00:00.02 | Mem:114.13M, Peak:117.55M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:181.64M (Peak 181.64M) | Time:00:00.02 | Mem:114.13M, Peak:117.55M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:116.01M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:116.01M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:117.02M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.02 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.02 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.02 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.02 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.02 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.02 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.02 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.02 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.02 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.02 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.02 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.22 | Remaining:00:01.34 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:180.15M (Peak 187.19M) | Time:00:01.43 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:180.15M (Peak 187.19M) | Time:00:01.43 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\right\_f00001_beauty.png'
+Time: 00:01.46 (Saving: 00:00.03)
+
+Fra:1 Mem:176.72M (Peak 176.72M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:176.92M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:176.91M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:176.91M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:176.88M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:176.08M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:175.98M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:175.99M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:175.92M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:175.97M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:175.91M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:175.77M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:175.62M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:175.57M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:175.64M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:175.62M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:175.62M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:175.49M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Initializing
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.01 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.01 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.01 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.01 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.01 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.03 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.03 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.03 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.03 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.03 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:171.51M (Peak 176.92M) | Time:00:00.03 | Mem:107.87M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:171.57M (Peak 176.92M) | Time:00:00.03 | Mem:107.88M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.03 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.03 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.04 | Mem:108.94M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.04 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.04 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.04 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.04 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.04 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.04 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.04 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.04 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.04 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.04 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.20 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.22 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.22 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.22 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.22 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.22 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.28 | Remaining:00:00.37 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:182.56M (Peak 189.60M) | Time:00:00.73 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:182.56M (Peak 189.60M) | Time:00:00.73 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\right\_f00001_mask.png'
+Time: 00:00.76 (Saving: 00:00.02)
+
+R36_REVIEW_FRAME 1 right initial
+Fra:1 Mem:178.97M (Peak 178.97M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:178.98M (Peak 178.98M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:178.97M (Peak 178.98M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:178.98M (Peak 178.98M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:179.19M (Peak 179.19M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:179.25M (Peak 179.25M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:179.84M (Peak 179.84M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:179.86M (Peak 179.86M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:179.90M (Peak 179.90M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:179.93M (Peak 179.93M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:179.98M (Peak 179.98M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:180.03M (Peak 180.03M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:180.07M (Peak 180.07M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:180.09M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:180.08M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:180.08M (Peak 180.09M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:180.18M (Peak 180.18M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:180.25M (Peak 180.25M) | Time:00:00.00 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Body
+Fra:1 Mem:180.53M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Initializing
+Fra:1 Mem:180.53M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:180.53M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:180.53M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:180.53M (Peak 181.27M) | Time:00:00.01 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:117.55M, Peak:117.55M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:180.54M (Peak 181.27M) | Time:00:00.02 | Mem:115.42M, Peak:117.55M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:179.75M (Peak 181.27M) | Time:00:00.02 | Mem:114.13M, Peak:117.55M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:181.64M (Peak 181.64M) | Time:00:00.02 | Mem:114.13M, Peak:117.55M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:116.01M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:116.01M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:117.02M, Peak:117.55M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:181.63M (Peak 181.64M) | Time:00:00.02 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:118.14M, Peak:119.16M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:182.88M (Peak 182.88M) | Time:00:00.03 | Mem:119.38M, Peak:119.38M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.03 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:176.64M (Peak 182.88M) | Time:00:00.24 | Remaining:00:01.46 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:180.15M (Peak 187.19M) | Time:00:01.66 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:180.15M (Peak 187.19M) | Time:00:01.66 | Mem:113.14M, Peak:119.38M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\front34\_f00001_beauty.png'
+Time: 00:01.70 (Saving: 00:00.03)
+
+Fra:1 Mem:176.72M (Peak 176.72M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:176.92M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | R36_Preview_Soil
+Fra:1 Mem:176.86M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | B3_Shovel
+Fra:1 Mem:176.09M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_R
+Fra:1 Mem:176.04M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_Shoulder_Cover_L
+Fra:1 Mem:175.98M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Hoplite_CC0_Black_Beard
+Fra:1 Mem:175.89M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Fitted_Helmet
+Fra:1 Mem:175.92M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Left_Forearm_Shield
+Fra:1 Mem:175.81M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Quilted_Cuirass
+Fra:1 Mem:175.91M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_R
+Fra:1 Mem:175.77M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Byzantine_Padded_Sleeve_L
+Fra:1 Mem:175.62M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Head_Only
+Fra:1 Mem:175.49M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyes
+Fra:1 Mem:175.52M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | CC0_Eyebrows
+Fra:1 Mem:175.62M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:175.62M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Legs
+Fra:1 Mem:175.49M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Feet
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Initializing
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:174.14M (Peak 176.92M) | Time:00:00.00 | Mem:113.14M, Peak:113.14M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.00 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.00 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.00 | Mem:113.13M, Peak:113.14M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:174.13M (Peak 176.92M) | Time:00:00.00 | Mem:110.99M, Peak:113.14M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:171.51M (Peak 176.92M) | Time:00:00.00 | Mem:107.87M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:171.57M (Peak 176.92M) | Time:00:00.00 | Mem:107.88M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.01 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.01 | Mem:107.92M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.01 | Mem:108.94M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.01 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:171.56M (Peak 176.92M) | Time:00:00.01 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.01 | Mem:110.05M, Peak:113.14M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.01 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:172.81M (Peak 176.92M) | Time:00:00.02 | Mem:111.30M, Peak:113.14M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.18 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.18 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.18 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.18 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.18 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.18 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:179.05M (Peak 183.13M) | Time:00:00.25 | Remaining:00:00.46 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:182.56M (Peak 189.60M) | Time:00:00.72 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:182.56M (Peak 189.60M) | Time:00:00.72 | Mem:117.54M, Peak:117.54M | Scene, ViewLayer | Finished
+Saved: 'C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_straight_down_r39\out\review_start_r2\front34\_f00001_mask.png'
+Time: 00:00.75 (Saving: 00:00.02)
+
+R36_REVIEW_FRAME 1 front34 initial
+R36_REVIEW_DONE art/hoplite/actions/dig_straight_down_r39/out/review_start_r2/render_manifest.json
+
+Blender quit

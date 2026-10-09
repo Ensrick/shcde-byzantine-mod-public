@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\scripts\modules\addon_utils.py", line 432, in enable
+    mod = importlib.import_module(module_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\danjo\AppData\Roaming\Blender Foundation\Blender\4.4\extensions\user_default\bitsquid\__init__.py", line 56, in <module>
+    import uvicorn
+ModuleNotFoundError: No module named 'uvicorn'
+R39_LITERAL_PAIR False False start r fine static refusal: {'value': 2.652174421119358, 'phi_deg': 43.75, 'E': [-0.37508320808410645, 0.06362895667552948, 1.1639567613601685], 'native_metrics': {'supination': -53.231177968938155, 'extension': -45.72652192049705, 'deviation_radial': -6.645884826033246, 'wrist_ellipse': 3.652184421119358, 'native_lowerarm_axial_deg': -24.43138463286991, 'native_hand_axial_deg': -24.431343677203753, 'native_split_twist_sum_deg': -48.86272831007366, 'native_split_twist_difference_deg': -4.095566615092139e-05, 'humerus_elevation_from_torso_down_deg': 70.10879092429771, 'humerus_neutral_transported_roll_deg': 51.16704081319019, 'clavicle_elevation_excursion_from_native_rest_deg': 6.31735045434813, 'clavicle_protraction_excursion_from_native_rest_deg': -15.231289810222052, 'clavicle_source_relative_rotation_deg': 1.0672170578144923e-07}, 'violations': {'pre_supination': 0.0, 'pre_extension': 0.8290608768198819, 'pre_deviation_radial': 0.0, 'supination': 0.0, 'wrist_ellipse': 2.652174421119358, 'native_lowerarm_axial_deg': 0.0, 'native_hand_axial_deg': 0.0, 'native_split_twist_sum_deg': 0.0, 'native_split_twist_difference_deg': 0.0, 'humerus_elevation_from_torso_down_deg': 0.0, 'humerus_neutral_transported_roll_deg': 0.0, 'clavicle_elevation_excursion_from_native_rest_deg': 0.0, 'clavicle_protraction_excursion_from_native_rest_deg': 0.0, 'clavicle_source_relative_rotation_deg': 0.0}, 'reasons': ['pre_extension', 'native_wrist_ellipse']} bc9a6ee88eda1f30ce0b4cf6ed148f1a821812bd4ef85f98b79fbb764b2d6316
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_r20\out\key\p14.blend"
+
+Blender quit

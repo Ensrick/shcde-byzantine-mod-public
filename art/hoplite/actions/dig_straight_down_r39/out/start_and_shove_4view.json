@@ -1,0 +1,22 @@
+{
+  "schema": "hoplite_r39_static_pair_native_pixels/1",
+  "scope": "Eight unscaled native images with label margins; two static poses, no connecting animation.",
+  "sources": [
+    {
+      "path": "art/hoplite/actions/dig_straight_down_r39/out/review_start_r2/render_manifest.json",
+      "sha256": "95a8e574493ed2121bc156aeea103b52e4c8da09fd13920d0e05cfe32c2ffeea",
+      "scene": "art/hoplite/actions/dig_straight_down_r39/out/start_m36_reference.blend",
+      "scene_sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b"
+    },
+    {
+      "path": "art/hoplite/actions/dig_straight_down_r39/out/review_end_proposal/render_manifest.json",
+      "sha256": "8b820c17d871ce1534837973ac8b7c59410f98c6d9a7202ac8a203e78faa3ef5",
+      "scene": "art/hoplite/actions/dig_straight_down_r39/out/end_m36_proposed_left_restore.blend",
+      "scene_sha256": "2ea141697f5c8c96736c8292a8cf2a07637e9464298f9188230e5801a2d90fe9"
+    }
+  ],
+  "output": "art/hoplite/actions/dig_straight_down_r39/out/start_and_shove_4view.png",
+  "output_sha256": "10d1f647854999594a44d5263651316e8b965df3da2401cdc72aca99836c5713",
+  "author_approved": false,
+  "left_grip": "End restores p14 orientation/radial position at the unchanged M36 shaft station; underhand role retained. Exact M36 orientation is deliberately changed."
+}

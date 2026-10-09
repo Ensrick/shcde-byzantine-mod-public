@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\scripts\modules\addon_utils.py", line 432, in enable
+    mod = importlib.import_module(module_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\danjo\AppData\Roaming\Blender Foundation\Blender\4.4\extensions\user_default\bitsquid\__init__.py", line 56, in <module>
+    import uvicorn
+ModuleNotFoundError: No module named 'uvicorn'
+R39_ROTATED_PREFLIGHT {"arms": {"l": {"S": [0.28746557235717773, -0.19670994579792023, 0.9093111753463745], "W": [0.13477197289466858, -0.11756039410829544, 0.4713146388530731], "reach_m": 0.4705538735660154, "length_feasible": true, "anticipated_flex_deg": 24.817475329661104}, "r": {"S": [0.09328749775886536, 0.04176793247461319, 1.1214816570281982], "W": [-0.1897868514060974, 0.10199911147356033, 0.8994302153587341], "reach_m": 0.3647817459581218, "length_feasible": true, "anticipated_flex_deg": 76.33793393821213}}, "blade_bottom_z": -0.014527346938848495, "shaft_pitch_deg": 40.00000637580473}
+R39_M36_ROTATED_DOWN False 0.175 l: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 23, 'deviation_radial': 3} 877defaee98729d45638c047afb0b68b53f247aa7df8e145da0f237afbd1d456
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_r20\out\key\p14.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_complete_r36_motion\out\initial_both_bind_seed.blend"
+
+Blender quit

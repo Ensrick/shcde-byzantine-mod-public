@@ -1,0 +1,181 @@
+{
+  "schema": "hoplite_r39_vertical_static_probe/1",
+  "scope": "STATIC_ONLY_P14_BODY_CORRECTED_BOTH_GRASP_DIAGNOSTIC",
+  "source_frame": 16,
+  "source_pins": {
+    "art/hoplite/actions/dig_r20/out/key/p14.blend": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+    "art/hoplite/review/dig_motion_r21/protected_baseline_key.json": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+    "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/native_both_arm_solver.py": "9fa46a5a05062cfee79ee86c99a65891a3e6e894e2d78ebf4f2dbe0ce3c5baa5",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+  },
+  "script_sha256": "115574d3aa06845a7087c2f1b1baa43080d32637615978923b2c18099d1173ac",
+  "controller_sha256": "4d59a629dbb55ea6a7785eaceb5d423c6cc5ea8a1572ddfd121e82231c201749",
+  "historical_p14": {
+    "path": "art/hoplite/actions/dig_straight_down_r39/out/historical_p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+    "scope": "Byte-identical historical whole approved pose; not a current strict-native-cap acceptance."
+  },
+  "tool_initial_matrix": [
+    [
+      -0.738956093788147,
+      -0.4928340017795563,
+      0.45941194891929626,
+      -0.40173009037971497
+    ],
+    [
+      -0.6737542152404785,
+      0.5405271053314209,
+      -0.5038709044456482,
+      -0.1702863574028015
+    ],
+    [
+      1.1309346348298277e-08,
+      -0.6818690299987793,
+      -0.7314748167991638,
+      1.3255232572555542
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "full_corrected_G": {
+    "l": [
+      [
+        -0.11188079416751862,
+        0.9095878601074219,
+        -0.40016382932662964,
+        -0.07751693576574326
+      ],
+      [
+        -0.9675332307815552,
+        -0.007869631052017212,
+        0.2526226341724396,
+        0.031029168516397476
+      ],
+      [
+        0.22663341462612152,
+        0.41543540358543396,
+        0.880936861038208,
+        0.6166139841079712
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "r": [
+      [
+        0.3331192135810852,
+        0.940555989742279,
+        -0.06622923910617828,
+        -0.0706866905093193
+      ],
+      [
+        -0.9327783584594727,
+        0.31847822666168213,
+        -0.16880670189857483,
+        -0.06686044484376907
+      ],
+      [
+        -0.13767975568771362,
+        0.11801055073738098,
+        0.9834214448928833,
+        0.04460112005472183
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "allowed_changed_bases": [
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r"
+  ],
+  "clavicles_held_at_original_source": true,
+  "analytic_reach": {
+    "l": {
+      "r_world": [
+        -0.20342320203781128,
+        -0.18475592136383057,
+        -0.3193432688713074
+      ],
+      "horizontal_squared_m2": 0.07551574960631413,
+      "min_span_m": 0.12470782401789603,
+      "max_span_m": 0.48164397772512735,
+      "downward_intervals_m": [
+        [
+          0,
+          0.07621351804122789
+        ]
+      ],
+      "initial_reachable": true
+    },
+    "r": {
+      "r_world": [
+        -0.11232975125312805,
+        -0.1530659794807434,
+        0.09428942203521729
+      ],
+      "horizontal_squared_m2": 0.036047167090988985,
+      "min_span_m": 0.12046535452747262,
+      "max_span_m": 0.4637591082995211,
+      "downward_intervals_m": [
+        [
+          0,
+          0.5174032878441481
+        ]
+      ],
+      "initial_reachable": true
+    }
+  },
+  "shared_intervals_m": [
+    [
+      0,
+      0.07621351804122789
+    ]
+  ],
+  "maximum_connected_test_depth_m": 0.07545138286081561,
+  "static_checkpoints_m": [
+    0,
+    0.07545138286081561
+  ],
+  "rows": [
+    {
+      "down_m": 0,
+      "passed": false,
+      "arms": {
+        "l": {
+          "S": [
+            0.1269623339176178,
+            -0.22722481191158295,
+            1.1726710796356201
+          ],
+          "W": [
+            -0.07646086812019348,
+            -0.4119807481765747,
+            0.8533278107643127
+          ],
+          "span_m": 0.42130259252052066
+        }
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 20, 'extension': 8}",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\dig_straight_down_r39\\probe_vertical.py\", line 71, in <module>\n    E,fit=solver.solve(s,Mh,E0+Vector((0,0,-down*.6)),previous=None);solver.apply(s,Mh,E)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\dig_complete_r36_motion\\reference\\native_left_arm_solver.py\", line 474, in solve\n    E, row = super().solve(side, Mh, Eguide, previous)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\dig_arm_push_r26\\arm_solver.py\", line 393, in solve\n    raise ArmFitError('%s: no anatomical continuous elbow; rejected %r' % (side, rejected))\n_r36_original_arm_solver.ArmFitError: l: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 20, 'extension': 8}\n"
+    }
+  ],
+  "author_approved": false,
+  "installed": false,
+  "animation_created": false
+}

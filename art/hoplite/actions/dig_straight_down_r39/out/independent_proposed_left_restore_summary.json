@@ -1,0 +1,869 @@
+{
+  "schema": "hoplite_r39_proposed_left_restore_independent_static_summary/1",
+  "status": "UNAPPROVED_STATIC_GRIP_RESTORATION_PROPOSAL",
+  "scope": "Two saved static endpoints only; no intermediate poses, motion, recovery, loop, physics or author acceptance.",
+  "mechanical_passed": true,
+  "geometry_passed": false,
+  "complete_motion_coverage": false,
+  "detailed_receipt": {
+    "path": "art/hoplite/actions/dig_straight_down_r39/out/independent_proposed_left_restore.json",
+    "sha256": "8922ac8f78e9f681507f300e4d79ae738f1d8c2edea323649aebb874d2da83e3",
+    "bytes": 129950
+  },
+  "original_physical_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+  "references": {
+    "original_anatomical_calibration_assets_rest_fingers_feet": {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "bytes": 18491498
+    },
+    "literal_p14_frame": 16,
+    "frozen_body": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+      "bytes": 18491853
+    },
+    "body_reference": "corrected-both",
+    "rigid_tool_start": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+      "bytes": 18491853
+    },
+    "tool_reference": "corrected-both",
+    "full_tool_relative_grips": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+      "bytes": 18491853
+    },
+    "grip_reference": "corrected-both",
+    "start_is_not_labeled_literal_p14_arm_identity": true
+  },
+  "target_validation": {
+    "reference": {
+      "path": "art/hoplite/actions/dig_straight_down_r39/out/m36_proposed_left_restore_probe.json",
+      "sha256": "fb556e0d16eb5834f483e9634ba8c34bfed1c7dbe25a9e628e5b9cfe4450658f",
+      "bytes": 39568
+    },
+    "independent_reconstruction_maximum_matrix_error": 5.960464477539063e-08,
+    "declared_whole_tool_rotation": {
+      "world_yaw_deg": 25,
+      "shallower_pitch_deg": 5,
+      "pitch_world_axis": [
+        -0.9248285889625549,
+        -0.38038405776023865,
+        0.0
+      ],
+      "RH_wrist_delta_m": [
+        0.075,
+        0,
+        -0.175
+      ]
+    },
+    "declared_LH_slide": null,
+    "unapproved_LH_orbit_proposal": {
+      "seed_local_shaft_orbit_deg": 45,
+      "seed_station_delta_m": 0.0,
+      "p14_station_delta_m": -0.11999982595443726,
+      "p14_orientation_error": 5.960464477539062e-07,
+      "p14_radial_XY_error": 5.21540641784668e-07,
+      "full_seed_G_difference": 0.716918483376503,
+      "right_full_G_error": 0.0
+    },
+    "source_full_LH_G_preserved": false,
+    "source_LH_orientation_and_radial_XY_preserved": false,
+    "source_full_RH_G_preserved": true
+  },
+  "grip_contract": {
+    "declared_LH_tool_local_orbit_deg": 45.0,
+    "declared_LH_shaft_station_delta_m": 0.0,
+    "full_source_LH_G_preserved": false,
+    "LH_orientation_and_radial_XY_preserved": false,
+    "full_RH_source_G_preserved": true,
+    "grip_proposal_status": "UNAPPROVED_PROPOSED_LEFT_GRIP_RESTORATION"
+  },
+  "rows": [
+    {
+      "role": "START",
+      "candidate": {
+        "path": "art/hoplite/actions/dig_straight_down_r39/out/start_m36_reference.blend",
+        "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+        "bytes": 18491853
+      },
+      "mechanical_passed": true,
+      "geometry_passed": false,
+      "geometry_failures": [
+        {
+          "check": "actual_arm_mesh_cuirass_source_new_l",
+          "triangle_identity_count": 9
+        }
+      ],
+      "body_nonarm_basis_max_error": 0.0,
+      "literal_p14_nonarm_basis_deviation_DIAGNOSTIC": 1.0099899470806122,
+      "literal_p14_pelvis_deviation_m_DIAGNOSTIC": [
+        0.15264882147312164,
+        0.21018655598163605,
+        -0.1008521318435669
+      ],
+      "literal_p14_chest_deviation_m_DIAGNOSTIC": [
+        0.21753805875778198,
+        0.13771404325962067,
+        -0.15403079986572266
+      ],
+      "tool_matrix_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_blade_minimum_z_m": 0.08795899897813797,
+      "full_expected_G_errors": {
+        "l": [
+          0.0,
+          1.7075472925031875e-06,
+          0.0
+        ],
+        "r": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "unmodified_source_full_G_deviation_DIAGNOSTIC": {
+        "l": [
+          0.0,
+          1.7075472925031875e-06,
+          0.0
+        ],
+        "r": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "actual_hand_role_measurements": {
+        "l": {
+          "source_anatomical_finger_world": [
+            -0.6969247460365295,
+            -0.32850104570388794,
+            -0.6374818682670593
+          ],
+          "source_anatomical_radial_world": [
+            0.7122085690498352,
+            -0.4211527407169342,
+            -0.5615953803062439
+          ],
+          "source_anatomical_palm_world": [
+            -0.08399306982755661,
+            -0.8454096913337708,
+            0.5274728536605835
+          ],
+          "palm_world_z_DIAGNOSTIC": 0.5274728536605835,
+          "thumb_radial_dot_blade_axis": 0.8640861362218857,
+          "actual_G_literal_p14_orientation_max_error": 0.7169178873300552,
+          "actual_G_literal_p14_radial_XY_max_error": 0.06390103325247765,
+          "actual_G_literal_p14_shaft_station_delta_m": -0.1199999451637268,
+          "scope": "Original rest finger/radial/palm axes transported by actual saved hand, with all actual original finger bases protected. World palm signs are diagnostic; actual shaft/fist surface and visual human grip preference are separate.",
+          "actual_evaluated_fist_surface": {
+            "object": "Male_Peasant_Arms",
+            "selected_hand_finger_vertices": 1069,
+            "required_native_groups": [
+              "hand_l",
+              "index_01_l",
+              "index_02_l",
+              "index_03_l",
+              "index_04_leaf_l",
+              "middle_01_l",
+              "middle_02_l",
+              "middle_03_l",
+              "middle_04_leaf_l",
+              "pinky_01_l",
+              "pinky_02_l",
+              "pinky_03_l",
+              "pinky_04_leaf_l",
+              "ring_01_l",
+              "ring_02_l",
+              "ring_03_l",
+              "ring_04_leaf_l",
+              "thumb_01_l",
+              "thumb_02_l",
+              "thumb_03_l",
+              "thumb_04_leaf_l"
+            ],
+            "weight_threshold_exclusive": 0.8,
+            "actual_tool_local_shaft_z_range_m": [
+              0.5945824980735779,
+              0.7121525406837463
+            ],
+            "declared_hand_station_z_m": 0.6166139245033264,
+            "actual_tool_axis_radial_distance_range_m": [
+              0.0028643496859358008,
+              0.09475490059767624
+            ],
+            "scope": "Actual evaluated hand/finger surface location relative to shaft axis. No watertight fist/shaft occupancy or all-digit penetration certificate; closed original finger basis and mesh topology are checked separately, and images establish visible grip preference."
+          }
+        },
+        "r": {
+          "source_anatomical_finger_world": [
+            -0.6946826577186584,
+            0.18702447414398193,
+            -0.6945775747299194
+          ],
+          "source_anatomical_radial_world": [
+            0.34250253438949585,
+            -0.7631182670593262,
+            -0.5480351448059082
+          ],
+          "source_anatomical_palm_world": [
+            0.6325410008430481,
+            0.6186048984527588,
+            -0.46606865525245667
+          ],
+          "palm_world_z_DIAGNOSTIC": -0.46606865525245667,
+          "thumb_radial_dot_blade_axis": 0.978686198592186,
+          "actual_G_literal_p14_orientation_max_error": 0.7583542466163635,
+          "actual_G_literal_p14_radial_XY_max_error": 0.06956581026315689,
+          "actual_G_literal_p14_shaft_station_delta_m": 8.940696716308594e-08,
+          "scope": "Original rest finger/radial/palm axes transported by actual saved hand, with all actual original finger bases protected. World palm signs are diagnostic; actual shaft/fist surface and visual human grip preference are separate.",
+          "actual_evaluated_fist_surface": {
+            "object": "Male_Peasant_Arms",
+            "selected_hand_finger_vertices": 1069,
+            "required_native_groups": [
+              "hand_r",
+              "index_01_r",
+              "index_02_r",
+              "index_03_r",
+              "index_04_leaf_r",
+              "middle_01_r",
+              "middle_02_r",
+              "middle_03_r",
+              "middle_04_leaf_r",
+              "pinky_01_r",
+              "pinky_02_r",
+              "pinky_03_r",
+              "pinky_04_leaf_r",
+              "ring_01_r",
+              "ring_02_r",
+              "ring_03_r",
+              "ring_04_leaf_r",
+              "thumb_01_r",
+              "thumb_02_r",
+              "thumb_03_r",
+              "thumb_04_leaf_r"
+            ],
+            "weight_threshold_exclusive": 0.8,
+            "actual_tool_local_shaft_z_range_m": [
+              0.007923215627670288,
+              0.10707303881645203
+            ],
+            "declared_hand_station_z_m": 0.04460106045007706,
+            "actual_tool_axis_radial_distance_range_m": [
+              0.001933229029587256,
+              0.09850277796907828
+            ],
+            "scope": "Actual evaluated hand/finger surface location relative to shaft axis. No watertight fist/shaft occupancy or all-digit penetration certificate; closed original finger basis and mesh topology are checked separately, and images establish visible grip preference."
+          }
+        }
+      },
+      "original_source_foot_errors": {
+        "l": [
+          4.3450365399787824e-07,
+          2.5702746714425582e-05,
+          5.364418029785156e-07
+        ],
+        "r": [
+          1.914088812271525e-07,
+          2.1893301812531915e-05,
+          4.3213367462158203e-07
+        ]
+      },
+      "declared_original_shield_mount_error": [
+        1.4341328188894724e-07,
+        2.0004557982154225e-05,
+        3.427267074584961e-07
+      ],
+      "surfaces": {
+        "l": {
+          "source_new_distal_armcoat_triangle_identities": 9,
+          "additional_distal_armcoat_identities_beyond_seed": 0,
+          "distal_armcoat": {
+            "crossing": 148,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "FULL_arm_sleeve_shield": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "FULL_arm_sleeve_shield_selection": {
+            "objects": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ],
+            "selected_triangles": 4262,
+            "selected_vertices": 2235,
+            "distal_filter": false,
+            "dominant_side_arm_weight_exclusive": 0.8,
+            "required_native_groups": [
+              "upperarm_l",
+              "lowerarm_l",
+              "hand_l"
+            ],
+            "boundary_exclusion": "All three triangle vertices require summed side upperarm/lowerarm/hand weight >0.8. Opposite side, low/mixed arm-weight torso attachments and mixed-boundary triangles remain outside this selection. No proximal65percent crop."
+          },
+          "FULL_arm_sleeve_cuirass_including_proximal_joins": {
+            "narrow_phase": {
+              "crossing": 270,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_face_count": 133,
+            "original_source_crossing_face_count": 144,
+            "scope": "FULL side-dominant arm/sleeve selection includes proximal intentional garment joins; source-new contacts are retained as geometry evidence, not proof of a joint violation."
+          },
+          "FULL_arm_sleeve_cuirass_source_new_triangle_identities_including_proximal_joins": 121
+        },
+        "r": {
+          "source_new_distal_armcoat_triangle_identities": 0,
+          "additional_distal_armcoat_identities_beyond_seed": 0,
+          "distal_armcoat": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "FULL_arm_sleeve_shield": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "FULL_arm_sleeve_shield_selection": {
+            "objects": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ],
+            "selected_triangles": 4304,
+            "selected_vertices": 2258,
+            "distal_filter": false,
+            "dominant_side_arm_weight_exclusive": 0.8,
+            "required_native_groups": [
+              "upperarm_r",
+              "lowerarm_r",
+              "hand_r"
+            ],
+            "boundary_exclusion": "All three triangle vertices require summed side upperarm/lowerarm/hand weight >0.8. Opposite side, low/mixed arm-weight torso attachments and mixed-boundary triangles remain outside this selection. No proximal65percent crop."
+          },
+          "FULL_arm_sleeve_cuirass_including_proximal_joins": {
+            "narrow_phase": {
+              "crossing": 17,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_face_count": 6,
+            "original_source_crossing_face_count": 6,
+            "scope": "FULL side-dominant arm/sleeve selection includes proximal intentional garment joins; source-new contacts are retained as geometry evidence, not proof of a joint violation."
+          },
+          "FULL_arm_sleeve_cuirass_source_new_triangle_identities_including_proximal_joins": 6
+        }
+      },
+      "actual_shield_cuirass": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "original_joint_metrics": {
+        "l": {
+          "wrist": {
+            "supination": 39.81546635026725,
+            "extension": -7.205004674619299,
+            "deviation_radial": 1.8076225466355516,
+            "palm_up": 0.5274728536605835,
+            "thumb_to_blade": null
+          },
+          "wrist_ellipse": 0.10575031493851027,
+          "native_hinge_plane_error_deg": 0.0,
+          "elbow_flexion_deg": 25.530859617957816
+        },
+        "r": {
+          "wrist": {
+            "supination": 49.51498881508574,
+            "extension": 1.5794812455654685e-05,
+            "deviation_radial": 7.086321263890036e-05,
+            "palm_up": -0.46606865525245667,
+            "thumb_to_blade": null
+          },
+          "wrist_ellipse": 3.527134860460661e-11,
+          "native_hinge_plane_error_deg": 0.0,
+          "elbow_flexion_deg": 75.79271907846424
+        }
+      }
+    },
+    {
+      "role": "END",
+      "candidate": {
+        "path": "art/hoplite/actions/dig_straight_down_r39/out/end_m36_proposed_left_restore.blend",
+        "sha256": "2ea141697f5c8c96736c8292a8cf2a07637e9464298f9188230e5801a2d90fe9",
+        "bytes": 18494249
+      },
+      "mechanical_passed": true,
+      "geometry_passed": false,
+      "geometry_failures": [
+        {
+          "check": "actual_arm_mesh_cuirass_source_new_l",
+          "triangle_identity_count": 27
+        }
+      ],
+      "body_nonarm_basis_max_error": 0.0,
+      "literal_p14_nonarm_basis_deviation_DIAGNOSTIC": 1.0099899470806122,
+      "literal_p14_pelvis_deviation_m_DIAGNOSTIC": [
+        0.15264882147312164,
+        0.21018655598163605,
+        -0.1008521318435669
+      ],
+      "literal_p14_chest_deviation_m_DIAGNOSTIC": [
+        0.21753805875778198,
+        0.13771404325962067,
+        -0.15403079986572266
+      ],
+      "tool_matrix_error": [
+        0.0,
+        0.0,
+        1.1920928955078125e-07
+      ],
+      "actual_blade_minimum_z_m": -0.014527346938848495,
+      "full_expected_G_errors": {
+        "l": [
+          6.664001874625056e-08,
+          3.1442177909450095e-06,
+          1.4901161193847656e-07
+        ],
+        "r": [
+          8.624670582108368e-08,
+          1.788707704337418e-05,
+          2.905726432800293e-07
+        ]
+      },
+      "unmodified_source_full_G_deviation_DIAGNOSTIC": {
+        "l": [
+          0.06390556525304512,
+          44.99999620659923,
+          0.7169183641672134
+        ],
+        "r": [
+          8.624670582108368e-08,
+          1.788707704337418e-05,
+          2.905726432800293e-07
+        ]
+      },
+      "actual_hand_role_measurements": {
+        "l": {
+          "source_anatomical_finger_world": [
+            -0.2951861023902893,
+            -0.06084994226694107,
+            -0.9535001516342163
+          ],
+          "source_anatomical_radial_world": [
+            0.8822351694107056,
+            -0.4004642069339752,
+            -0.24756760895252228
+          ],
+          "source_anatomical_palm_world": [
+            -0.3667784035205841,
+            -0.9142897725105286,
+            0.17189502716064453
+          ],
+          "palm_world_z_DIAGNOSTIC": 0.17189502716064453,
+          "thumb_radial_dot_blade_axis": 0.8640863001346588,
+          "actual_G_literal_p14_orientation_max_error": 6.556510925292969e-07,
+          "actual_G_literal_p14_radial_XY_max_error": 5.438923835754395e-07,
+          "actual_G_literal_p14_shaft_station_delta_m": -0.11999988555908203,
+          "scope": "Original rest finger/radial/palm axes transported by actual saved hand, with all actual original finger bases protected. World palm signs are diagnostic; actual shaft/fist surface and visual human grip preference are separate.",
+          "actual_evaluated_fist_surface": {
+            "object": "Male_Peasant_Arms",
+            "selected_hand_finger_vertices": 1069,
+            "required_native_groups": [
+              "hand_l",
+              "index_01_l",
+              "index_02_l",
+              "index_03_l",
+              "index_04_leaf_l",
+              "middle_01_l",
+              "middle_02_l",
+              "middle_03_l",
+              "middle_04_leaf_l",
+              "pinky_01_l",
+              "pinky_02_l",
+              "pinky_03_l",
+              "pinky_04_leaf_l",
+              "ring_01_l",
+              "ring_02_l",
+              "ring_03_l",
+              "ring_04_leaf_l",
+              "thumb_01_l",
+              "thumb_02_l",
+              "thumb_03_l",
+              "thumb_04_leaf_l"
+            ],
+            "weight_threshold_exclusive": 0.8,
+            "actual_tool_local_shaft_z_range_m": [
+              0.5937060117721558,
+              0.7121526598930359
+            ],
+            "declared_hand_station_z_m": 0.6166139245033264,
+            "actual_tool_axis_radial_distance_range_m": [
+              0.0028643813155521764,
+              0.09465064195823206
+            ],
+            "scope": "Actual evaluated hand/finger surface location relative to shaft axis. No watertight fist/shaft occupancy or all-digit penetration certificate; closed original finger basis and mesh topology are checked separately, and images establish visible grip preference."
+          }
+        },
+        "r": {
+          "source_anatomical_finger_world": [
+            -0.6628823280334473,
+            -0.16621941328048706,
+            -0.7300397753715515
+          ],
+          "source_anatomical_radial_world": [
+            0.6657155752182007,
+            -0.5770738124847412,
+            -0.473084032535553
+          ],
+          "source_anatomical_palm_world": [
+            0.3426511585712433,
+            0.7995980381965637,
+            -0.4931868314743042
+          ],
+          "palm_world_z_DIAGNOSTIC": -0.4931868314743042,
+          "thumb_radial_dot_blade_axis": 0.9786860644817352,
+          "actual_G_literal_p14_orientation_max_error": 0.7583543062210083,
+          "actual_G_literal_p14_radial_XY_max_error": 0.06956574320793152,
+          "actual_G_literal_p14_shaft_station_delta_m": 1.4156103134155273e-07,
+          "scope": "Original rest finger/radial/palm axes transported by actual saved hand, with all actual original finger bases protected. World palm signs are diagnostic; actual shaft/fist surface and visual human grip preference are separate.",
+          "actual_evaluated_fist_surface": {
+            "object": "Male_Peasant_Arms",
+            "selected_hand_finger_vertices": 1069,
+            "required_native_groups": [
+              "hand_r",
+              "index_01_r",
+              "index_02_r",
+              "index_03_r",
+              "index_04_leaf_r",
+              "middle_01_r",
+              "middle_02_r",
+              "middle_03_r",
+              "middle_04_leaf_r",
+              "pinky_01_r",
+              "pinky_02_r",
+              "pinky_03_r",
+              "pinky_04_leaf_r",
+              "ring_01_r",
+              "ring_02_r",
+              "ring_03_r",
+              "ring_04_leaf_r",
+              "thumb_01_r",
+              "thumb_02_r",
+              "thumb_03_r",
+              "thumb_04_leaf_r"
+            ],
+            "weight_threshold_exclusive": 0.8,
+            "actual_tool_local_shaft_z_range_m": [
+              0.007923197001218796,
+              0.1070731058716774
+            ],
+            "declared_hand_station_z_m": 0.04460106045007706,
+            "actual_tool_axis_radial_distance_range_m": [
+              0.0019332027662856525,
+              0.09954877582225405
+            ],
+            "scope": "Actual evaluated hand/finger surface location relative to shaft axis. No watertight fist/shaft occupancy or all-digit penetration certificate; closed original finger basis and mesh topology are checked separately, and images establish visible grip preference."
+          }
+        }
+      },
+      "original_source_foot_errors": {
+        "l": [
+          4.3450365399787824e-07,
+          2.5702746714425582e-05,
+          5.364418029785156e-07
+        ],
+        "r": [
+          1.914088812271525e-07,
+          2.1893301812531915e-05,
+          4.3213367462158203e-07
+        ]
+      },
+      "declared_original_shield_mount_error": [
+        1.4341328188894724e-07,
+        2.0004557982154225e-05,
+        3.427267074584961e-07
+      ],
+      "surfaces": {
+        "l": {
+          "source_new_distal_armcoat_triangle_identities": 27,
+          "additional_distal_armcoat_identities_beyond_seed": 23,
+          "distal_armcoat": {
+            "crossing": 248,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "FULL_arm_sleeve_shield": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "FULL_arm_sleeve_shield_selection": {
+            "objects": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ],
+            "selected_triangles": 4262,
+            "selected_vertices": 2235,
+            "distal_filter": false,
+            "dominant_side_arm_weight_exclusive": 0.8,
+            "required_native_groups": [
+              "upperarm_l",
+              "lowerarm_l",
+              "hand_l"
+            ],
+            "boundary_exclusion": "All three triangle vertices require summed side upperarm/lowerarm/hand weight >0.8. Opposite side, low/mixed arm-weight torso attachments and mixed-boundary triangles remain outside this selection. No proximal65percent crop."
+          },
+          "FULL_arm_sleeve_cuirass_including_proximal_joins": {
+            "narrow_phase": {
+              "crossing": 419,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_face_count": 206,
+            "original_source_crossing_face_count": 144,
+            "scope": "FULL side-dominant arm/sleeve selection includes proximal intentional garment joins; source-new contacts are retained as geometry evidence, not proof of a joint violation."
+          },
+          "FULL_arm_sleeve_cuirass_source_new_triangle_identities_including_proximal_joins": 202
+        },
+        "r": {
+          "source_new_distal_armcoat_triangle_identities": 0,
+          "additional_distal_armcoat_identities_beyond_seed": 0,
+          "distal_armcoat": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "FULL_arm_sleeve_shield": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "FULL_arm_sleeve_shield_selection": {
+            "objects": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ],
+            "selected_triangles": 4304,
+            "selected_vertices": 2258,
+            "distal_filter": false,
+            "dominant_side_arm_weight_exclusive": 0.8,
+            "required_native_groups": [
+              "upperarm_r",
+              "lowerarm_r",
+              "hand_r"
+            ],
+            "boundary_exclusion": "All three triangle vertices require summed side upperarm/lowerarm/hand weight >0.8. Opposite side, low/mixed arm-weight torso attachments and mixed-boundary triangles remain outside this selection. No proximal65percent crop."
+          },
+          "FULL_arm_sleeve_cuirass_including_proximal_joins": {
+            "narrow_phase": {
+              "crossing": 158,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_face_count": 78,
+            "original_source_crossing_face_count": 6,
+            "scope": "FULL side-dominant arm/sleeve selection includes proximal intentional garment joins; source-new contacts are retained as geometry evidence, not proof of a joint violation."
+          },
+          "FULL_arm_sleeve_cuirass_source_new_triangle_identities_including_proximal_joins": 77
+        }
+      },
+      "actual_shield_cuirass": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "original_joint_metrics": {
+        "l": {
+          "wrist": {
+            "supination": 64.840598932485,
+            "extension": 20.029953048072933,
+            "deviation_radial": -5.176578518148843,
+            "palm_up": 0.17189502716064453,
+            "thumb_to_blade": null
+          },
+          "wrist_ellipse": 0.8280084663683659,
+          "native_hinge_plane_error_deg": 0.0,
+          "elbow_flexion_deg": 55.76590775269152
+        },
+        "r": {
+          "wrist": {
+            "supination": -36.99098354657231,
+            "extension": -13.372909655120376,
+            "deviation_radial": -10.138894873694609,
+            "palm_up": -0.4931868314743042,
+            "thumb_to_blade": null
+          },
+          "wrist_ellipse": 1.0000049100903552,
+          "native_hinge_plane_error_deg": 0.0,
+          "elbow_flexion_deg": 76.337918438393
+        }
+      }
+    }
+  ],
+  "arm_endpoint_deltas": {
+    "l": {
+      "world_delta_m": {
+        "shoulder": [
+          0.0,
+          -1.4901161193847656e-08,
+          0.0
+        ],
+        "elbow": [
+          0.12436340004205704,
+          0.07946286350488663,
+          -0.06037253141403198
+        ],
+        "wrist": [
+          0.21454642713069916,
+          0.0317036509513855,
+          -0.10188746452331543
+        ]
+      },
+      "shoulder_relative_elbow_delta_m": [
+        0.12436340004205704,
+        0.07946287840604782,
+        -0.06037253141403198
+      ],
+      "shoulder_relative_wrist_delta_m": [
+        0.21454642713069916,
+        0.03170366585254669,
+        -0.10188746452331543
+      ],
+      "arm_share_of_world_vertical_wrist_descent": 1.0,
+      "world_elbow_horizontal_motion_m": 0.14758252588439105,
+      "world_shoulder_horizontal_motion_m": 1.4901161193847656e-08,
+      "elbow_flexion_start_end_deg": [
+        25.530859617957816,
+        55.76590775269152
+      ]
+    },
+    "r": {
+      "world_delta_m": {
+        "shoulder": [
+          -5.21540641784668e-08,
+          1.4901161193847656e-08,
+          0.0
+        ],
+        "elbow": [
+          0.052764587104320526,
+          0.14994636178016663,
+          -0.18234360218048096
+        ],
+        "wrist": [
+          0.07500001788139343,
+          -1.4156103134155273e-07,
+          -0.17500007152557373
+        ]
+      },
+      "shoulder_relative_elbow_delta_m": [
+        0.052764639258384705,
+        0.14994634687900543,
+        -0.18234360218048096
+      ],
+      "shoulder_relative_wrist_delta_m": [
+        0.07500007003545761,
+        -1.564621925354004e-07,
+        -0.17500007152557373
+      ],
+      "arm_share_of_world_vertical_wrist_descent": 1.0,
+      "world_elbow_horizontal_motion_m": 0.15895915533053778,
+      "world_shoulder_horizontal_motion_m": 5.4241045484546706e-08,
+      "elbow_flexion_start_end_deg": [
+        75.79271907846424,
+        76.337918438393
+      ]
+    }
+  },
+  "pelvis_start_to_end_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "chest_start_to_end_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "author_approved": false,
+  "installed": false,
+  "native_modified_or_saved_by_inspection": false,
+  "limitations": [
+    "Exactly two saved poses were checked; interpolation, movement, recovery, loop, velocity, full dig and dynamic clearance remain unchecked.",
+    "End LEFT orientation and radial XY deliberately change from corrected BOTH seed to the literal p14 orientation. Its station stays at the seed position, about12cm nearer the handle than literal p14. This is a new unapproved grasp proposal, not protected full-LH-G invariance.",
+    "Original wrist/shoulder/hinge/rest/finger/limb policies were not changed. RH wrist ellipse is almost at the original numerical boundary; future motion needs full guards.",
+    "LEFT arm/cuirass surface contacts remain refused. FULL arm/cuirass supplemental counts include intentional proximal joins and are not clinical joint diagnoses; additional faces have not all been material-classified.",
+    "Actual hand/finger mesh locations are sampled and original closed finger bases protected, but shaft/fist solid contact and human grip preference require the rendered views.",
+    "Measured RH elbow descends18.23cm but its flexion changes only75.79 to76.34degrees. This measures upper-arm descent and does not establish a large elbow-extension stroke."
+  ]
+}
