@@ -1,0 +1,2205 @@
+{
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED static wrist correction; author pending",
+  "source_r7_commit": "f2ddc3e6d0",
+  "source_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+  "candidate_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+  "author_report": "Oh, strange. Why is his wrist doing a 180? Looks vaguely humanly possible, but very uncomfortable and it serves no purpose to point the sword behind him",
+  "fit": {
+    "status": "Static relaxed pose candidate; author review pending",
+    "source_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+    "candidate_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+    "reference": {
+      "asset": "UAL1_Standard.glb",
+      "clip": "Idle_Loop",
+      "frame": 0,
+      "license": "CC0",
+      "transfer": "semantic rest-aware body pose; separately fitted native arms",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+    },
+    "whole_sword_factor_from_r5": 1.1,
+    "gear": [
+      {
+        "object": "Foot R6 | Blade_low",
+        "source": "Foot R5 | Blade_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00037760811392217875,
+            3.176032259943895e-05,
+            5.26060612173751e-05,
+            1.0966323614120483
+          ],
+          [
+            -5.354792665457353e-05,
+            -9.401562238053884e-06,
+            -0.00037869278457947075,
+            0.412890762090683
+          ],
+          [
+            -3.014522917510476e-05,
+            -0.00038113887421786785,
+            1.3724888049182482e-05,
+            0.13536639511585236
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R6 | Guard_low",
+        "source": "Foot R5 | Guard_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00037760811392217875,
+            3.176032259943895e-05,
+            5.26060612173751e-05,
+            0.352133572101593
+          ],
+          [
+            -5.354792665457353e-05,
+            -9.401562238053884e-06,
+            -0.00037869278457947075,
+            0.3073146641254425
+          ],
+          [
+            -3.014522917510476e-05,
+            -0.00038113887421786785,
+            1.3724888049182482e-05,
+            0.07593151181936264
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R6 | Hild_low",
+        "source": "Foot R5 | Hild_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00037760811392217875,
+            3.176032259943895e-05,
+            5.26060612173751e-05,
+            0.2630508542060852
+          ],
+          [
+            -5.354792665457353e-05,
+            -9.401562238053884e-06,
+            -0.00037869278457947075,
+            0.29468196630477905
+          ],
+          [
+            -3.014522917510476e-05,
+            -0.00038113887421786785,
+            1.3724888049182482e-05,
+            0.06881986558437347
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R6 | R4 | Arming Sword D octagonal pommel",
+        "source": "Foot R5 | R4 | Arming Sword D octagonal pommel",
+        "bone": "RightHand",
+        "mount": [
+          [
+            0.004015387035906315,
+            -0.00046405193279497325,
+            -0.00033548963256180286,
+            0.11908059567213058
+          ],
+          [
+            0.0005694155697710812,
+            0.003332823747768998,
+            8.385628461837769e-05,
+            0.2742658257484436
+          ],
+          [
+            0.0003205566026736051,
+            -0.00010735520481830463,
+            0.004053486045449972,
+            0.05732569098472595
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Shield_Main",
+        "source": "R5 shield | templar_heater | Shield_Main",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            -0.026490796357393265
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.22957494854927063
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.18216803669929504
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Handle",
+        "source": "R5 shield | templar_heater | Handle",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -0.9984371662139893,
+            -1.0982728004455566,
+            -8.888035774230957,
+            -0.018673919141292572
+          ],
+          [
+            8.944218635559082,
+            0.329123854637146,
+            -1.0454168319702148,
+            0.24232809245586395
+          ],
+          [
+            0.45204418897628784,
+            -8.937881469726562,
+            1.0536502599716187,
+            -0.05341202765703201
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Strap",
+        "source": "R5 shield | templar_heater | Strap",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.1097084283828735,
+            -8.80391788482666,
+            1.5683916807174683,
+            0.07060697674751282
+          ],
+          [
+            8.934126853942871,
+            -1.0229889154434204,
+            0.5789127945899963,
+            -0.4809492230415344
+          ],
+          [
+            -0.3875488340854645,
+            1.6262820959091187,
+            8.85467529296875,
+            -0.07339280098676682
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Studs",
+        "source": "R5 shield | templar_heater | Studs",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            -0.17637257277965546
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.8865036964416504
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.2660820186138153
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Studs_Middle",
+        "source": "R5 shield | templar_heater | Studs_Middle",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            0.3408827781677246
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.4122214913368225
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.4177529811859131
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | stand-off Handle 0",
+        "source": "R5 shield | stand-off Handle 0",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.32273733615875244,
+            -0.47275835275650024
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.09247596561908722,
+            0.18400195240974426
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -2.116394519805908,
+            -0.08996020257472992
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | stand-off Handle 1",
+        "source": "R5 shield | stand-off Handle 1",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.32273733615875244,
+            0.407989501953125
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.09247596561908722,
+            0.287596195936203
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -2.116394519805908,
+            -0.194370299577713
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | stand-off Strap 0",
+        "source": "R5 shield | stand-off Strap 0",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.32273733615875244,
+            -0.30886563658714294
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.09247596561908722,
+            -0.5262717604637146
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -2.116394519805908,
+            -0.10170868039131165
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | stand-off Strap 1",
+        "source": "R5 shield | stand-off Strap 1",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.32273733615875244,
+            0.42089396715164185
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.09247596561908722,
+            -0.44147610664367676
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -2.116394519805908,
+            -0.23651181161403656
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "original_actions": [
+      "A_TPose",
+      "Crouch_Fwd_Loop",
+      "Crouch_Idle_Loop",
+      "Dance_Loop",
+      "Death01",
+      "Driving_Loop",
+      "Fixing_Kneeling",
+      "Foot R1 | clean mounted heater | physical hand mount",
+      "Foot R1 | clean mounted heater | rigid original grip",
+      "Foot R1 | heater fixed palm grip | physical hand mount",
+      "Foot R1 | heater fixed palm grip | rigid original grip",
+      "Foot R1 | heater forearm enarme | physical hand mount",
+      "Foot R1 | heater forearm enarme | rigid original grip",
+      "Foot R1 | heater grip return 0 | physical hand mount",
+      "Foot R1 | heater grip return 0 | rigid original grip",
+      "Foot R1 | heater grip return 1 | physical hand mount",
+      "Foot R1 | heater grip return 1 | rigid original grip",
+      "Foot R1 | one-handed sword | rigid original grip",
+      "Foot R1 | sword and shield ready idle",
+      "Foot R2 | ready idle | coupled forearm roll",
+      "Foot R2 | Type XIV | blade015 | physical hand mount",
+      "Foot R2 | Type XIV | Box056 | physical hand mount",
+      "Foot R2 | Type XIV | Cylinder018 | physical hand mount",
+      "Foot R2 | Type XIV | Cylinder019 | physical hand mount",
+      "Foot R2 | Type XIV | leather grip | physical hand mount",
+      "Foot R3 | Type XIV | blade015 | original fist physical mount",
+      "Foot R3 | Type XIV | Box056 | original fist physical mount",
+      "Foot R3 | Type XIV | Cylinder018 | original fist physical mount",
+      "Foot R3 | Type XIV | Cylinder019 | original fist physical mount",
+      "Foot R3 | Type XIV | leather grip | original fist physical mount",
+      "Foot R4 | Blade_low | original physical hand mount",
+      "Foot R4 | Guard_low | original physical hand mount",
+      "Foot R4 | Hild_low | original physical hand mount",
+      "Foot R4 | R4 | Arming Sword D octagonal pommel | original physical hand mount",
+      "Foot R5 | Blade_low | unchanged physical hand",
+      "Foot R5 | Guard_low | unchanged physical hand",
+      "Foot R5 | Hild_low | unchanged physical hand",
+      "Foot R5 | R4 | Arming Sword D octagonal pommel | unchanged physical hand",
+      "Hit_Chest",
+      "Hit_Head",
+      "Hospitaller back cape mesh.002Action",
+      "Hospitaller shoulder mantle mesh.002Action",
+      "Hospitaller standing | casual look R6",
+      "Hospitaller_RelaxedIdle_R1",
+      "Hospitaller_RelaxedIdle_Upright_R2",
+      "Hospitaller_Sprint_Carry_R1",
+      "Hospitaller_Sprint_Carry_R3",
+      "Idle_Loop",
+      "Idle_Loop | clothed review timeline.001",
+      "Idle_Talking_Loop",
+      "Idle_Torch_Loop",
+      "Interact",
+      "Jog_Fwd_Loop",
+      "Jump_Land",
+      "Jump_Loop",
+      "Jump_Start",
+      "Left planted foot targetAction | clothed review timeline.001",
+      "PickUp_Table",
+      "Pistol_Aim_Down",
+      "Pistol_Aim_Neutral",
+      "Pistol_Aim_Up",
+      "Pistol_Idle_Loop",
+      "Pistol_Reload",
+      "Pistol_Shoot",
+      "Punch_Cross",
+      "Punch_Jab",
+      "Push_Loop",
+      "R4 shield | templar_heater | Handle | original physical hand mount",
+      "R4 shield | templar_heater | Shield_Main | original physical hand mount",
+      "R4 shield | templar_heater | Strap | original physical hand mount",
+      "R4 shield | templar_heater | Studs | original physical hand mount",
+      "R4 shield | templar_heater | Studs_Middle | original physical hand mount",
+      "R5 shield | stand-off Handle 0 | unchanged physical hand",
+      "R5 shield | stand-off Handle 1 | unchanged physical hand",
+      "R5 shield | stand-off Strap 0 | unchanged physical hand",
+      "R5 shield | stand-off Strap 1 | unchanged physical hand",
+      "R5 shield | templar_heater | Handle | unchanged physical hand",
+      "R5 shield | templar_heater | Shield_Main | unchanged physical hand",
+      "R5 shield | templar_heater | Strap | unchanged physical hand",
+      "R5 shield | templar_heater | Studs | unchanged physical hand",
+      "R5 shield | templar_heater | Studs_Middle | unchanged physical hand",
+      "Right planted foot targetAction | clothed review timeline.001",
+      "Right sword grip targetAction | clothed review timeline.001",
+      "Roll",
+      "Sitting_Enter",
+      "Sitting_Exit",
+      "Sitting_Idle_Loop",
+      "Sitting_Talking_Loop",
+      "Spell_Simple_Enter",
+      "Spell_Simple_Exit",
+      "Spell_Simple_Idle_Loop",
+      "Spell_Simple_Shoot",
+      "Sprint_Loop",
+      "Standing R6 | low smooth breezeAction",
+      "Swim_Fwd_Loop",
+      "Swim_Idle_Loop",
+      "Sword_Attack",
+      "Sword_Idle",
+      "TemplarAction.001",
+      "Walk_Formal_Loop",
+      "Walk_Loop"
+    ],
+    "finger_quaternions": {
+      "mixamorig:LeftHandThumb1": [
+        1.0,
+        4.00468671557519e-08,
+        -2.8449107958294917e-08,
+        -5.064469732474208e-08
+      ],
+      "mixamorig:LeftHandThumb2": [
+        0.9890612959861755,
+        -0.12796351313591003,
+        0.06279495358467102,
+        -0.03794579952955246
+      ],
+      "mixamorig:LeftHandThumb3": [
+        1.0,
+        -5.215402154590265e-08,
+        1.5046111911942717e-08,
+        -5.8847692940844354e-08
+      ],
+      "mixamorig:LeftHandThumb4": [
+        1.0,
+        4.365552364049563e-09,
+        -6.752098880014046e-09,
+        -5.523907731230793e-08
+      ],
+      "mixamorig:LeftHandThumb4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:LeftHandIndex1": [
+        0.9789835214614868,
+        0.1782640814781189,
+        -0.07475403696298599,
+        -0.06500022858381271
+      ],
+      "mixamorig:LeftHandIndex2": [
+        0.8137394189834595,
+        0.5668705105781555,
+        0.04256719723343849,
+        -0.12113641947507858
+      ],
+      "mixamorig:LeftHandIndex3": [
+        1.0,
+        -2.328435222409553e-10,
+        -1.909575608749492e-08,
+        -1.0721615817388397e-09
+      ],
+      "mixamorig:LeftHandIndex4": [
+        1.0,
+        -7.450584149637507e-09,
+        1.3969865264584769e-08,
+        -9.778883480748846e-09
+      ],
+      "mixamorig:LeftHandIndex4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:LeftHandMiddle1": [
+        0.9936498999595642,
+        0.06018410250544548,
+        0.08044125884771347,
+        0.05052107945084572
+      ],
+      "mixamorig:LeftHandMiddle2": [
+        0.8122437596321106,
+        0.5831936597824097,
+        0.007895108312368393,
+        0.009108086116611958
+      ],
+      "mixamorig:LeftHandMiddle3": [
+        1.0,
+        -2.607703031287656e-08,
+        1.724379861123282e-09,
+        -1.9418465058151924e-08
+      ],
+      "mixamorig:LeftHandMiddle4": [
+        1.0,
+        -1.6299299687716484e-09,
+        -2.7939832669687803e-09,
+        9.313185778125899e-09
+      ],
+      "mixamorig:LeftHandMiddle4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:LeftHandRing1": [
+        0.9368497133255005,
+        0.3387284278869629,
+        -0.05552971735596657,
+        0.06702298671007156
+      ],
+      "mixamorig:LeftHandRing2": [
+        1.0,
+        7.45060546591958e-09,
+        2.3799962889370363e-08,
+        -2.2499175855728026e-09
+      ],
+      "mixamorig:LeftHandRing3": [
+        1.0,
+        2.2351732908987287e-08,
+        2.544819643901519e-08,
+        1.4232295342253565e-08
+      ],
+      "mixamorig:LeftHandRing4": [
+        1.0,
+        -1.3971539480905903e-09,
+        2.0954700197250986e-09,
+        -1.3969844836481116e-08
+      ],
+      "mixamorig:LeftHandRing4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:LeftHandPinky1": [
+        0.9848642349243164,
+        0.05968259274959564,
+        0.08746298402547836,
+        0.1372167468070984
+      ],
+      "mixamorig:LeftHandPinky2": [
+        1.0,
+        -2.2351738238057806e-08,
+        1.7933569296246787e-08,
+        1.7439445443301338e-08
+      ],
+      "mixamorig:LeftHandPinky3": [
+        1.0,
+        1.1175870895385742e-08,
+        2.7739851304886542e-08,
+        -1.3461159298344683e-08
+      ],
+      "mixamorig:LeftHandPinky4": [
+        1.0,
+        -4.970961953176811e-08,
+        1.5366786954018608e-08,
+        -6.402784968884134e-10
+      ],
+      "mixamorig:LeftHandPinky4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandThumb1": [
+        1.0,
+        -3.725287633926655e-09,
+        -1.4071105169932707e-08,
+        -4.900716987776832e-08
+      ],
+      "mixamorig:RightHandThumb2": [
+        0.9662179946899414,
+        -0.2017645686864853,
+        -0.14057563245296478,
+        0.07715149223804474
+      ],
+      "mixamorig:RightHandThumb3": [
+        0.9717575907707214,
+        0.06643915176391602,
+        -0.09258314222097397,
+        0.2066432237625122
+      ],
+      "mixamorig:RightHandThumb4": [
+        1.0,
+        -5.005872605323702e-09,
+        -5.587970086651239e-09,
+        -2.1507762681949316e-08
+      ],
+      "mixamorig:RightHandThumb4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandIndex1": [
+        0.9638832807540894,
+        0.21435177326202393,
+        -0.15504173934459686,
+        0.030731456354260445
+      ],
+      "mixamorig:RightHandIndex2": [
+        0.8656968474388123,
+        0.4685080945491791,
+        0.08781744539737701,
+        -0.1528308093547821
+      ],
+      "mixamorig:RightHandIndex3": [
+        0.7717124223709106,
+        0.5986400842666626,
+        0.15323898196220398,
+        0.15035861730575562
+      ],
+      "mixamorig:RightHandIndex4": [
+        1.0,
+        5.50799894583065e-09,
+        2.2555489920250693e-08,
+        -4.6267757625173545e-08
+      ],
+      "mixamorig:RightHandIndex4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandMiddle1": [
+        0.9679888486862183,
+        0.2233944684267044,
+        -0.10416733473539352,
+        -0.047346021980047226
+      ],
+      "mixamorig:RightHandMiddle2": [
+        0.8359774351119995,
+        0.5402664542198181,
+        -0.007827318273484707,
+        -0.09587796032428741
+      ],
+      "mixamorig:RightHandMiddle3": [
+        0.8990136384963989,
+        0.43749672174453735,
+        0.017780521884560585,
+        0.007378033362329006
+      ],
+      "mixamorig:RightHandMiddle4": [
+        1.0,
+        -9.545945367506192e-09,
+        -1.8626437281454855e-08,
+        1.862603848934441e-09
+      ],
+      "mixamorig:RightHandMiddle4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandRing1": [
+        0.9325060844421387,
+        0.3157249391078949,
+        -0.12982282042503357,
+        -0.1178821548819542
+      ],
+      "mixamorig:RightHandRing2": [
+        0.9919712543487549,
+        -0.02230106107890606,
+        0.011170096695423126,
+        -0.12397950887680054
+      ],
+      "mixamorig:RightHandRing3": [
+        0.8022785186767578,
+        0.590803861618042,
+        -0.05849364399909973,
+        -0.06227533891797066
+      ],
+      "mixamorig:RightHandRing4": [
+        1.0,
+        9.126960520688954e-08,
+        -1.8626407083388585e-09,
+        6.51925802230835e-09
+      ],
+      "mixamorig:RightHandRing4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandPinky1": [
+        0.9724798202514648,
+        0.1250266432762146,
+        0.08623463660478592,
+        -0.1766773909330368
+      ],
+      "mixamorig:RightHandPinky2": [
+        1.0,
+        8.195635814445268e-08,
+        -1.3863853176587781e-08,
+        -2.874436688671267e-09
+      ],
+      "mixamorig:RightHandPinky3": [
+        0.9362907409667969,
+        0.3350408375263214,
+        0.01749262586236,
+        0.10392937809228897
+      ],
+      "mixamorig:RightHandPinky4": [
+        1.0,
+        -6.51925802230835e-09,
+        1.5832483768463135e-08,
+        9.313222193441106e-09
+      ],
+      "mixamorig:RightHandPinky4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "limb_checks": {
+      "Right": {
+        "target": [
+          -0.7882622480392456,
+          0.2210617959499359,
+          2.6625449657440186
+        ],
+        "elbow_or_knee": [
+          -0.7530844211578369,
+          -0.07828473299741745,
+          3.369259834289551
+        ],
+        "endpoint_error_m": 3.01357335092972e-07,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.6161938164655488,
+          0.7683046829828986
+        ],
+        "distal_axis_angle_degrees": 0.0
+      },
+      "Left": {
+        "target": [
+          0.49614062905311584,
+          -0.18905046582221985,
+          2.7589197158813477
+        ],
+        "elbow_or_knee": [
+          0.9399880766868591,
+          0.29575976729393005,
+          3.1630055904388428
+        ],
+        "endpoint_error_m": 1.6049041769309353e-07,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.615673078315236,
+          0.7715743290089824
+        ],
+        "distal_axis_angle_degrees": 29.999994004636886
+      }
+    },
+    "shield_pose_search": {
+      "yaw": 50,
+      "roll": 25,
+      "outward": 40,
+      "forward": 0,
+      "wrist_axis_angle": 30,
+      "projected_head_gaps": [
+        0.5479846387295291,
+        0.1668790001525553
+      ],
+      "top": 3.9655000470590114,
+      "extra_board_stand_off": 0.12
+    },
+    "extra_board_stand_off": 0.12,
+    "shield_up_method": "normalized authored board +Z mapped through unchanged mesh transform; painted face normal",
+    "cloth_status": "Standing-derived hanging shapes frozen in actual new Spine2 frame; no new live simulation",
+    "complete_animation": false,
+    "pre_ground_fit_sha256": "2b1fe65bd7ced80c7926b785132b25bc11ea69ef5e5ce5605d7d1e31aec0732c",
+    "ground_fit": [
+      {
+        "wrist_bend_reduced_degrees": 0,
+        "sword_lowest_z": -0.2142723798751831,
+        "metal_body_crossings": {
+          "Foot R6 | Blade_low": 0,
+          "Foot R6 | Guard_low": 0,
+          "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "wrist_bend_reduced_degrees": 5,
+        "sword_lowest_z": -0.05967676639556885,
+        "metal_body_crossings": {
+          "Foot R6 | Blade_low": 0,
+          "Foot R6 | Guard_low": 0,
+          "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "wrist_bend_reduced_degrees": 10,
+        "sword_lowest_z": 0.11588561534881592,
+        "metal_body_crossings": {
+          "Foot R6 | Blade_low": 0,
+          "Foot R6 | Guard_low": 0,
+          "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      }
+    ],
+    "prepared_sha256": "c092e5201921a0a645d6283191aeed36c62117980e7a455e2fe178a0a227ee77",
+    "static_cloth": [
+      {
+        "role": "mantle",
+        "seed": "Foot R1 | mantle",
+        "vertices": 377,
+        "source_bone_frame": "mixamorig:Spine2",
+        "live_physics": false,
+        "native_solver": false,
+        "new_vertex_edits": 120,
+        "board_fit": {
+          "before": 128,
+          "after": 0,
+          "iterations": 86,
+          "step_m": 0.006,
+          "direction": [
+            -0.7660444378852844,
+            0.6427876353263855,
+            0.0
+          ]
+        },
+        "evaluated_shield_crossings": 0,
+        "final_mesh": "R6 | fitted static mantle",
+        "scope": "Frozen standing-derived seed in new static spine frame; localized fit behind held board, not motion approval"
+      },
+      {
+        "role": "cloak",
+        "seed": "Foot R1 | cloak",
+        "vertices": 1353,
+        "source_bone_frame": "mixamorig:Spine2",
+        "live_physics": false,
+        "native_solver": false,
+        "new_vertex_edits": 282,
+        "board_fit": {
+          "before": 346,
+          "after": 0,
+          "iterations": 76,
+          "step_m": 0.006,
+          "direction": [
+            -0.7660444378852844,
+            0.6427876353263855,
+            0.0
+          ]
+        },
+        "evaluated_shield_crossings": 0,
+        "final_mesh": "R6 | fitted static cloak",
+        "scope": "Frozen standing-derived seed in new static spine frame; localized fit behind held board, not motion approval"
+      }
+    ],
+    "r7_source_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+    "r7_baseline": {
+      "signed_flex": 75.54874725584189,
+      "hinge_error": 8.952500867442133,
+      "forearm_off_axis_error": 5.249307308780627,
+      "upper_twist": -134.5409023463711,
+      "forearm_twist": 103.76454122934636,
+      "wrist_bend": 15.000015785338661,
+      "wrist_twist": 49.218172404382635,
+      "socket_gap": 0.0
+    },
+    "r7_baseline_rejection": "off-hinge elbow rotation; upper-arm axial twist; forearm axial twist: {'signed_flex': 75.54874725584189, 'hinge_error': 8.952500867442133, 'forearm_off_axis_error': 5.249307308780627, 'upper_twist': -134.5409023463711, 'forearm_twist': 103.76454122934636, 'wrist_bend': 15.000015785338661, 'wrist_twist': 49.218172404382635, 'socket_gap': 0.0}",
+    "r7_anatomy": {
+      "signed_flex": 71.56545838485826,
+      "hinge_error": 5.762972112198269e-06,
+      "forearm_off_axis_error": 0.0,
+      "upper_twist": -74.31926786834123,
+      "forearm_twist": -60.000001669652114,
+      "wrist_bend": 19.999980635165624,
+      "wrist_twist": -74.20030646356712,
+      "socket_gap": 0.0
+    },
+    "r7_limits": {
+      "flex_min": 5,
+      "flex_max": 140,
+      "hinge_error_max": 8,
+      "upper_twist_max": 75,
+      "forearm_twist_max": 70,
+      "wrist_bend_max": 35,
+      "wrist_twist_max": 75
+    },
+    "r7_guide": [
+      -0.65,
+      0.08,
+      -0.5
+    ],
+    "r7_wrist_offset": [
+      -0.1,
+      0.0,
+      0.0
+    ],
+    "r7_negative_tests": [
+      {
+        "case": "forearm excessive twist",
+        "rejected": true,
+        "reason": "forearm axial twist: {'signed_flex': 71.56545838485826, 'hinge_error': 5.762972112198269e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -74.31926786834123, 'forearm_twist': -160.00000900586508, 'wrist_bend': 19.99999088044938, 'wrist_twist': -74.20030646356712, 'socket_gap': 0.0}",
+        "exact_rollback": true
+      },
+      {
+        "case": "off-hinge rotation",
+        "rejected": true,
+        "reason": "off-hinge elbow rotation: {'signed_flex': 15.255442271248972, 'hinge_error': 25.658614049146095, 'forearm_off_axis_error': 14.626815956636456, 'upper_twist': -74.31926786834123, 'forearm_twist': -65.67036324689417, 'wrist_bend': 19.99997038988187, 'wrist_twist': -74.20030646356712, 'socket_gap': 0.0}",
+        "exact_rollback": true
+      }
+    ],
+    "r7_pre_seal_sha256": "b47682304c670e904177c9bf6c5a2f8a0281c1a432bb216603e3be3a7f2ae54d",
+    "r7_native_profile": {
+      "type": "LIMIT_ROTATION",
+      "mute": false,
+      "influence": 1.0,
+      "owner_space": "LOCAL",
+      "euler_order": "XYZ",
+      "use_transform_limit": true,
+      "use_limit_x": true,
+      "min_x": -0.13962634015954636,
+      "max_x": 0.13962634015954636,
+      "use_limit_y": true,
+      "min_y": -1.2217304763960306,
+      "max_y": 1.2217304763960306,
+      "use_limit_z": true,
+      "min_z": -1.8537389154766926,
+      "max_z": 0.5024555747156523
+    },
+    "r7_native_clamp_delta": 4.76837158203125e-07,
+    "r7_sealed_anatomy": {
+      "signed_flex": 71.56545838484867,
+      "hinge_error": 7.683962816264368e-06,
+      "forearm_off_axis_error": 0.0,
+      "upper_twist": -74.31926786834123,
+      "forearm_twist": -60.000001669652114,
+      "wrist_bend": 19.99997038988187,
+      "wrist_twist": -74.20030646356712,
+      "socket_gap": 0.0
+    },
+    "r7_native_negative_tests": [
+      {
+        "case": "excessive pronation",
+        "rejections": 8,
+        "exact_rollback": true
+      },
+      {
+        "case": "reversed elbow flexion",
+        "rejections": 8,
+        "exact_rollback": true
+      },
+      {
+        "case": "widen limits then reinitialize",
+        "rejected": true
+      }
+    ],
+    "r8_parameters": {
+      "solver": "orientation-first",
+      "wrist_bend_trial": 19.99993623893602,
+      "wrist_roll_trial": 0,
+      "forearm_roll_trial": 0,
+      "flex_trial": 10,
+      "offset": [
+        -0.4453151822090149,
+        0.10807092487812042,
+        -0.05433201789855957
+      ],
+      "blade_direction": [
+        0.0,
+        -0.800000011920929,
+        -0.6000000238418579
+      ],
+      "bottom": 0.3725581765174866
+    },
+    "r8_anatomy": {
+      "signed_flex": 9.999982521914252,
+      "hinge_error": 2.3478775271918838e-06,
+      "forearm_off_axis_error": 0.0,
+      "upper_twist": -40.04100046195927,
+      "forearm_twist": -8.537735648293941e-06,
+      "wrist_bend": 28.996256724968493,
+      "wrist_twist": -3.467777190972387e-06,
+      "socket_gap": 0.0,
+      "blade_direction": [
+        1.4901161193847656e-07,
+        -0.8000001907348633,
+        -0.6000000238418579
+      ],
+      "blade_forward": 0.8000001907348633
+    },
+    "r8_source_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+    "r8_sword_axis": [
+      0.9870126843452454,
+      0.1399678885936737,
+      0.07883048057556152
+    ],
+    "r8_baseline": {
+      "signed_flex": 71.56545838484867,
+      "hinge_error": 7.683962816264368e-06,
+      "forearm_off_axis_error": 0.0,
+      "upper_twist": -74.31926786834123,
+      "forearm_twist": -60.000001669652114,
+      "wrist_bend": 19.99997038988187,
+      "wrist_twist": -74.20030646356712,
+      "socket_gap": 0.0
+    },
+    "r8_baseline_RED": "Rest wrist axial roll exceeds 15 degrees: {'signed_flex': 71.56545838484867, 'hinge_error': 7.683962816264368e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -74.31926786834123, 'forearm_twist': -60.000001669652114, 'wrist_bend': 19.99997038988187, 'wrist_twist': -74.20030646356712, 'socket_gap': 0.0, 'blade_direction': [-0.15189191699028015, 0.6885185241699219, -0.7091341614723206], 'blade_forward': -0.6885185241699219}",
+    "r8_screened": 1032120,
+    "r8_attempts": [
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 0,
+          "flex_trial": 10,
+          "offset": [
+            -0.07527381181716919,
+            0.08551989495754242,
+            -0.2503926753997803
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.27457162737846375
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.999986609246008, 'hinge_error': 1.451415198627725e-05, 'forearm_off_axis_error': 0.0, 'upper_twist': -40.72550153001044, 'forearm_twist': -3.415094992117375e-06, 'wrist_bend': 28.996256724968493, 'wrist_twist': -3.4677767838613883e-06, 'socket_gap': 0.0, 'blade_direction': [0.20000013709068298, -0.8000002503395081, -0.5656854510307312], 'blade_forward': 0.8000002503395081}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 9.999970680788948,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 0,
+          "flex_trial": 10,
+          "offset": [
+            -0.39796799421310425,
+            0.1542184203863144,
+            -0.08894729614257812
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.44193458557128906
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.999988094206214, 'hinge_error': 2.0917454333164514e-05, 'forearm_off_axis_error': 0.0, 'upper_twist': -49.45904244055772, 'forearm_twist': -2.5613205316437823e-06, 'wrist_bend': 19.625469410142777, 'wrist_twist': -9.42738228735345e-06, 'socket_gap': 0.0, 'blade_direction': [0.20000004768371582, -0.8000001311302185, -0.5656853914260864], 'blade_forward': 0.8000001311302185}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 0,
+          "flex_trial": 10,
+          "offset": [
+            -0.31482940912246704,
+            -0.06522977352142334,
+            -0.12189650535583496
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.4089853763580322
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.999983491412717, 'hinge_error': 8.537736462515939e-07, 'forearm_off_axis_error': 0.0, 'upper_twist': -45.495828589752406, 'forearm_twist': 3.4150945850063755e-06, 'wrist_bend': 28.99626355515766, 'wrist_twist': -4.334721285159984e-06, 'socket_gap': 0.0, 'blade_direction': [0.2000001072883606, -0.8000001311302185, -0.5656854510307312], 'blade_forward': 0.8000001311302185}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 20,
+          "flex_trial": 10,
+          "offset": [
+            -0.0991479754447937,
+            0.05893470346927643,
+            -0.24018502235412598
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.28477928042411804
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.99999789222084, 'hinge_error': 1.8783020217535402e-05, 'forearm_off_axis_error': 0.0, 'upper_twist': -59.7388903678717, 'forearm_twist': 19.99998234271292, 'wrist_bend': 28.996277215536, 'wrist_twist': -6.9355535677227765e-06, 'socket_gap': 0.0, 'blade_direction': [0.20000019669532776, -0.800000011920929, -0.5656856298446655], 'blade_forward': 0.800000011920929}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": -20,
+          "flex_trial": 10,
+          "offset": [
+            -0.04379945993423462,
+            0.10173092782497406,
+            -0.2616846561431885
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.26327964663505554
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.999985693071665, 'hinge_error': 1.0458727166582083e-05, 'forearm_off_axis_error': 0.0, 'upper_twist': -21.370036327947435, 'forearm_twist': -20.000013078564184, 'wrist_bend': 28.99624989477932, 'wrist_twist': 1.7338883919306941e-06, 'socket_gap': 0.0, 'blade_direction': [0.20000025629997253, -0.8000000715255737, -0.565685510635376], 'blade_forward': 0.8000000715255737}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 0,
+          "flex_trial": 10,
+          "offset": [
+            -0.3447491526603699,
+            0.03604297339916229,
+            -0.11799144744873047
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.43293991684913635
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.99998397281455, 'hinge_error': 2.9882077618805802e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -51.31289580017717, 'forearm_twist': -8.537736462515939e-07, 'wrist_bend': 22.718945755058886, 'wrist_twist': -2.60083309678479e-06, 'socket_gap': 0.0, 'blade_direction': [0.20000022649765015, -0.8000000715255737, -0.5656851530075073], 'blade_forward': 0.8000000715255737}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 20,
+          "flex_trial": 20,
+          "offset": [
+            -0.1754642128944397,
+            0.11959697306156158,
+            -0.1950986385345459
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.3298656642436981
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 19.999966110826865, 'hinge_error': 3.4150945850063776e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -61.684319488788084, 'forearm_twist': 19.99999600309126, 'wrist_bend': 28.99624989477932, 'wrist_twist': -8.669440941875972e-06, 'socket_gap': 0.0, 'blade_direction': [0.20000037550926208, -0.8000002503395081, -0.5656855702400208], 'blade_forward': 0.8000002503395081}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 0,
+          "flex_trial": 20,
+          "offset": [
+            -0.37223440408706665,
+            0.01501929759979248,
+            -0.07945108413696289
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.4514307975769043
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 19.99998091068935, 'hinge_error': 1.024528375501918e-05, 'forearm_off_axis_error': 0.0, 'upper_twist': -47.058633928459265, 'forearm_twist': 9.391510922989531e-06, 'wrist_bend': 28.99624989477932, 'wrist_twist': -7.802497254799374e-06, 'socket_gap': 0.0, 'blade_direction': [0.2000000774860382, -0.8000000715255737, -0.5656854510307312], 'blade_forward': 0.8000000715255737}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 9.999970680788948,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 20,
+          "flex_trial": 10,
+          "offset": [
+            -0.4159228205680847,
+            0.12428916990756989,
+            -0.0761876106262207
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.4546942710876465
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.999982005635214, 'hinge_error': 2.9882077618805802e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -68.78988139556824, 'forearm_twist': 20.000014786111475, 'wrist_bend': 19.62547965542653, 'wrist_twist': -1.114145149806426e-05, 'socket_gap': 0.0, 'blade_direction': [0.19999966025352478, -0.800000011920929, -0.5656853318214417], 'blade_forward': 0.800000011920929}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": -20,
+          "flex_trial": 10,
+          "offset": [
+            -0.28914111852645874,
+            -0.045539677143096924,
+            -0.14015460014343262
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.39072728157043457
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.999985878777265, 'hinge_error': 8.537736462515971e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -26.21370083635512, 'forearm_twist': -19.99999941818584, 'wrist_bend': 28.99624989477932, 'wrist_twist': 4.334720470937986e-06, 'socket_gap': 0.0, 'blade_direction': [0.2000001072883606, -0.8000001311302185, -0.5656852722167969], 'blade_forward': 0.8000001311302185}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 0,
+          "flex_trial": 20,
+          "offset": [
+            -0.4030936360359192,
+            0.10954035818576813,
+            -0.06573367118835449
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.48519769310951233
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 19.99998302406477, 'hinge_error': 8.537736462515971e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -52.88903708323848, 'forearm_twist': -1.536792563252869e-05, 'wrist_bend': 22.718964538079103, 'wrist_twist': 3.4677775980833865e-06, 'socket_gap': 0.0, 'blade_direction': [0.19999992847442627, -0.800000011920929, -0.5656855702400208], 'blade_forward': 0.800000011920929}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 9.999970680788948,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 0,
+          "flex_trial": 10,
+          "offset": [
+            -0.5283892750740051,
+            0.10940493643283844,
+            0.012873411178588867
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.5638047456741333
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 9.999990261075391, 'hinge_error': 6.830189170012768e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -53.40159155402916, 'forearm_twist': -5.549528700635361e-06, 'wrist_bend': 14.948907187326748, 'wrist_twist': 0.0, 'socket_gap': 0.0, 'blade_direction': [0.2000003159046173, -0.800000011920929, -0.5656852722167969], 'blade_forward': 0.800000011920929}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": -20,
+          "flex_trial": 20,
+          "offset": [
+            -0.32163816690444946,
+            0.05380120873451233,
+            -0.11541223526000977
+          ],
+          "blade_direction": [
+            0.20000000298023224,
+            -0.800000011920929,
+            -0.5656854510307312
+          ],
+          "bottom": 0.4154696464538574
+        },
+        "rejected": "Rest blade must point down and forward: {'signed_flex': 19.999982388977557, 'hinge_error': 4.2688682312579694e-07, 'forearm_off_axis_error': 0.0, 'upper_twist': -28.502022529079078, 'forearm_twist': -19.99999941818584, 'wrist_bend': 28.996236234400982, 'wrist_twist': 3.4677767838613883e-06, 'socket_gap': 0.0, 'blade_direction': [0.2000001072883606, -0.8000001907348633, -0.5656852722167969], 'blade_forward': 0.8000001907348633}"
+      },
+      {
+        "parameters": {
+          "solver": "orientation-first",
+          "wrist_bend_trial": 19.99993623893602,
+          "wrist_roll_trial": 0,
+          "forearm_roll_trial": 0,
+          "flex_trial": 10,
+          "offset": [
+            -0.4453151822090149,
+            0.10807092487812042,
+            -0.05433201789855957
+          ],
+          "blade_direction": [
+            0.0,
+            -0.800000011920929,
+            -0.6000000238418579
+          ],
+          "bottom": 0.3725581765174866
+        },
+        "contacts": {
+          "Foot R6 | Blade_low": 0,
+          "Foot R6 | Guard_low": 0,
+          "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "sword_garments": {
+          "Foot R6 | Blade_low": {
+            "cloak": 0,
+            "mantle": 0
+          },
+          "Foot R6 | Guard_low": {
+            "cloak": 0,
+            "mantle": 0
+          },
+          "Foot R6 | R4 | Arming Sword D octagonal pommel": {
+            "cloak": 0,
+            "mantle": 0
+          },
+          "Foot R6 | Hild_low": {
+            "cloak": 0,
+            "mantle": 0
+          }
+        }
+      }
+    ],
+    "r8_negative_tests": [
+      {
+        "case": "native hand axial roll -90",
+        "rejected": true,
+        "exact_rollback": true,
+        "reason": "wrist axial twist: {'signed_flex': 9.999982521914252, 'hinge_error': 2.3478775271918838e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -40.04100046195927, 'forearm_twist': -8.537735648293941e-06, 'wrist_bend': 28.996256724968493, 'wrist_twist': -90.00000250447816, 'socket_gap': 0.0}"
+      },
+      {
+        "case": "native hand axial roll 90",
+        "rejected": true,
+        "exact_rollback": true,
+        "reason": "wrist axial twist: {'signed_flex': 9.999982521914252, 'hinge_error': 2.3478775271918838e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -40.04100046195927, 'forearm_twist': -8.537735648293941e-06, 'wrist_bend': 28.996256724968493, 'wrist_twist': 89.999995674289, 'socket_gap': 0.0}"
+      }
+    ]
+  },
+  "preservation": {
+    "baseline_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+    "candidate_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+    "baseline_asset_cache_sha256": "84639e0b6aed9ff4cc2263b61f8e8ce3f573dd3084ec293a080994e6f22b1228",
+    "protected_counts": {
+      "meshes": 102,
+      "materials": 30,
+      "images": 59
+    },
+    "protected_asset_hashes": {
+      "meshes": {
+        "Belt_Buckle": "61d4159f31f3f02cf0a33d9c7336b7f992fd4bad7796381267d991bc5d761489",
+        "Body": "21ee4ecff1a77e357d5bea3201c38168e57ba214badab568bd2dd757b21a8636",
+        "Cloth review ground collider": "a64935667ac5937502021f988c1295d2ab0fae6e20c05dea2b2802a6f22a1917",
+        "Foot R1 | body": "40f6438f748a25fa38d5da9313e7a24d7b34c6b53f1308310ce3c8bd51db4bfa",
+        "Foot R1 | clean mounted heater": "d24e4579521424c07756d95e9f503fb7255ca988ca4dfb7c17b9924e49c3bf07",
+        "Foot R1 | cloak": "92f97424831f96f089c4edfdfcc5b91c6b547d3f152cda82c41f01f72ebad068",
+        "Foot R1 | cloak | frozen native display": "b88a0849f0ad9d9805e03c9d29a4e580c0bd0772734b32f1180cc553d294ee02",
+        "Foot R1 | closed skin mixamorig:Head": "d9f15dccdaa068a6b2c399c0a31327dfc22015c2387e0f57cb8c3886bcd10031",
+        "Foot R1 | closed skin mixamorig:Hips": "f54497bc557a65cf323241876022978bb279d20c107004194ce04cc727b720ba",
+        "Foot R1 | closed skin mixamorig:LeftArm": "9d9d3e58de26818a2b4d72eeeecbce093a321e240c3c8cc8157a2e03ae33de66",
+        "Foot R1 | closed skin mixamorig:LeftFoot": "aa74f0b4256e5e5e3e2f1719b6d1ba93ff1aa66d8ef282624a717dfb24bbb28c",
+        "Foot R1 | closed skin mixamorig:LeftForeArm": "1b35f18f82176c3f8ba27d56ca2ef342fd5e7fcadfbcd93c8fbab5afea560633",
+        "Foot R1 | closed skin mixamorig:LeftHand": "3e43f005172932270f408134a69b4e746be4b51747a72be47df134ceb269ba2a",
+        "Foot R1 | closed skin mixamorig:LeftLeg": "9d69aacf4b29756c10d5037ba789eccd78366e15cf0fa4bfd34d90603cdbd726",
+        "Foot R1 | closed skin mixamorig:LeftShoulder": "3269d29041467be6dc188f09f2e94f4a0e9346b4585f0564210bc179d6d2bbf9",
+        "Foot R1 | closed skin mixamorig:LeftToeBase": "0ff15321eccbe9674e143018b950e72e285ce7cd8d26ed380daf43413db386dd",
+        "Foot R1 | closed skin mixamorig:LeftUpLeg": "0a828569ef1be33c2a7f6ab0daafcd83045a3cefab6802a5906913f1c1f5d98b",
+        "Foot R1 | closed skin mixamorig:Neck": "c8ef9e7e082c380feab6ea851f9f8021371c3ef0f1449d3b6a0eb378b824e209",
+        "Foot R1 | closed skin mixamorig:RightArm": "acefb97887907fd260cc82bc96ba64fb7788070d24be6b9c0b45717000ff974c",
+        "Foot R1 | closed skin mixamorig:RightFoot": "38b244934dc6fc6d99be526ba71857a8a1e76f68634dedda1cde4f763d6e13f6",
+        "Foot R1 | closed skin mixamorig:RightForeArm": "1e90649967f2dc8ecbad6b88ac7967f0d8df3e514fdc21f9e7cbd73f3c820693",
+        "Foot R1 | closed skin mixamorig:RightHand": "2b7d1a891237ae2e83fed71c2e3e8413ad8866b30b38b48f8ad145331248e544",
+        "Foot R1 | closed skin mixamorig:RightLeg": "6d2aa86fedfc5e12a180d9ce58a6631f32101d3e7d98c3d4797fcbd4e52eb242",
+        "Foot R1 | closed skin mixamorig:RightShoulder": "5ff6aca5bb16aef9a00ef28d10dc3cc910bb4d39460127e7f5a974df995c59fc",
+        "Foot R1 | closed skin mixamorig:RightToeBase": "d153a19d9de3b4fb983865136cd7a8daa835ee826df0b27d2e0a6b27510e7f63",
+        "Foot R1 | closed skin mixamorig:RightUpLeg": "1e2ca91cfdffb78cb4472f92cb305020708428f1c44b764c94aad829f6f400e0",
+        "Foot R1 | closed skin mixamorig:Spine": "2260fafd8ac20dfd7194c08d9390465b90384abae9a7a23d9712cbebc04b4327",
+        "Foot R1 | closed skin mixamorig:Spine1": "42841c720f5e4832b3da17b7522fab1092056644cdaa147cb5082955f628266e",
+        "Foot R1 | closed skin mixamorig:Spine2": "fdaa52e7ce7ca66969ee2cdc6e8dc800034d7b3e24d8ebf7d4bb3edf937db9c7",
+        "Foot R1 | heater fixed palm grip": "2f2344ad4025d3c167fc86a4933e0fb9b8dd7dcd13b9e1b81103d305d2110188",
+        "Foot R1 | heater forearm enarme": "00433e58e4e3c2a824f1439223671a573de3d9a3674f9fe001fd3dce0212eef3",
+        "Foot R1 | heater grip return 0": "764dcaa6595deb7c73125fb5381386b239cc921766fd7c818564fdabe248e3c6",
+        "Foot R1 | heater grip return 1": "b0b91839f2263bb3c1af4f79759513ff63ea505a8e8723f137a89729657c0289",
+        "Foot R1 | mantle": "d8b5da0916ca66cf50d728c1a3f55ed95452bce254289af3b41fca1c74f92923",
+        "Foot R1 | mantle | frozen native display": "c32bc3464337019bd4adb1e17ff89b915ad7aea45514abec4c58130d5dd868a3",
+        "Foot R1 | one-handed sword": "cf192ac5f208be39cef29c3dde6fedb786cf1050bd5865e0d746b57aad65f122",
+        "Foot R1 | short sheath": "9c9019a118b0cbf6d5fa00ad5357997701764055255ce9bd424a6ef965897156",
+        "Foot R2 | Type XIV | Box056": "eb833a5f303e17a346af4135c403699cd8a9b8366d7b9fd0330716c59d90d615",
+        "Foot R2 | Type XIV | Cylinder018": "b79e4bd8bcf2fd20a2bb18476d7ab75d1ddcff5618319b9c4b2c7cd0113bf608",
+        "Foot R2 | Type XIV | Cylinder019": "266b777dc4e9e07a8b9ba194e4d9ea2fa249c11c6395f0da9175b008434005ff",
+        "Foot R2 | Type XIV | blade015": "96299e5feb6348909d6ed56f9b5a9166dd7188ba15c9b44dd7bef8c67bf2835c",
+        "Foot R2 | Type XIV | leather grip": "043d8f65e803faadb69b4e43b84701a1135dad3520bd2ae5d3e6219c92eba3c0",
+        "Foot R3 | Type XIV | Box056": "b2a2f842159c8b945c47fc65cde22eac603a45954edcccd9215c3befd0dd50e1",
+        "Foot R3 | Type XIV | Cylinder018": "328ccd47d544de85b040d62b3d099d437ccee70dbe50d8de884417f1c5508fbd",
+        "Foot R3 | Type XIV | Cylinder019": "eb4dfe192942f5ac722df8920e93226c09feeef0211c1ba3abb660bc6b037305",
+        "Foot R3 | Type XIV | blade015": "8ed48d6ee94f27ab203b4bc0e6374c5a89129653a3a48f456223fe2e8f2a76c8",
+        "Foot R3 | Type XIV | leather grip": "d67f99da7585ef958678b255da1682cf3cf1bee1b43054d543572678d4f3c8d5",
+        "Foot R4 | Blade_low": "1edfba79e3ef5d0af39d6c95f8859d75aa692d6ad511d5e67d437978ff46a690",
+        "Foot R4 | Guard_low": "9b92885ba353afee2fd5c814648df84d5107c20e2770661ccbd421d593c9e15f",
+        "Foot R4 | Hild_low": "9a458607a0c835de641784a177788079d6af3cbc453fb1e519d9a3f8371d01f7",
+        "Foot R4 | R4 | Arming Sword D octagonal pommel": "3922efc8fcf669da727ab68674707ad9c94d2c4c58420acc4502c9605a7a7fa2",
+        "Foot R5 | Blade_low": "fbb4d325c8d037fe2775c65924d0a05912f0831ae2f9f61b8ea3ebc2187e2676",
+        "Foot R5 | Guard_low": "28a222681ffa1a3193b2f8d9f3270ba5ba22a489e06d40c2eb6ae8895f75bdca",
+        "Foot R5 | Hild_low": "35103d811c920d1c75bd7d698ea47fd6da25ec5ea31b370947b7ff9406686d74",
+        "Foot R5 | R4 | Arming Sword D octagonal pommel": "9e0e11933e3061da408b74cf92f83e09c9fd7a1748c922c204d8993e0a359749",
+        "Foot R6 | Blade_low": "9a8cfa4d2204acd3d42507be505a7b5fd12545e8d50665dc2daff363dbe1bbfd",
+        "Foot R6 | Guard_low": "f23d242f3373cec7b11336f838c0d278a53a0120c91a7e3029d06d723535c0ed",
+        "Foot R6 | Hild_low": "15b1a365bd885bfa6e65ce14bf53d04802e0fca2acf5da6a360b651d3c3bf9c7",
+        "Foot R6 | R4 | Arming Sword D octagonal pommel": "645cfe92da0657fefbeaffdd0287ecc6da8e2196ab415fae2e2a807bbb9c7b6d",
+        "Helmet": "bd4d356d381019b98f662b09199014bd029e5cae75e59614430d86336342b9c6",
+        "Hospitaller back cape": "a97254937c6dd82520c7cf35b8660513d4f80337d8c52c58d7447842e277684e",
+        "Hospitaller back cape | baked display": "705d3b61aa683446e4c577d7fd47aa4b0b35652f92d4050d72a229ffa44f56aa",
+        "Hospitaller sheath collider | one-handed short": "0f9ac5c64b454445eca627908ebed96fa0597aaec94ad2cf7fd6dd145bbfd2f9",
+        "Hospitaller sheath | one-handed short": "2a1356e23e915d6951f79820db71d5fec25ff1681d0f594aff3717e8fd8441d3",
+        "Hospitaller shoulder mantle": "7e1ea052086d3f531907abf5b53f371c88616fa4de8dff3707e4704e30d3c61a",
+        "Hospitaller shoulder mantle | baked display": "c87f3466486d8978439ac7daac69224bcd85a4cc9272741ed15f0b23e13be920",
+        "Icosphere": "cacfffcb000f864079f86c03de1bc6b5aac1d89f805656949f4606b31a4835ff",
+        "Mannequin": "56f31ad2885c155a5bbbea5f5c95acbf5ac809512e069cd83befc56e64ca2a99",
+        "R4 shield | templar_heater | Handle": "0410ee4b4a106755530b15c6e352a739b60437bfd11a0e41fd57eb0fb9314971",
+        "R4 shield | templar_heater | Shield_Main": "896b251213b053c29d834b890d5bc0ad2be7f3db1d60d9460f1406e2975bfe8f",
+        "R4 shield | templar_heater | Strap": "8b1a1e9a1fd29318df06c10b4d2faab28eed7fdfe5f95895353fdb83b0a731f5",
+        "R4 shield | templar_heater | Studs": "f85c8a2c62987d0d233ebab9279d2cef2a0b5c51d596807f27cfb6abeb7b6e7f",
+        "R4 shield | templar_heater | Studs_Middle": "b2501c4687dcc282ef962b05e94befbd5efac4d5148bce0418d8485ce74c8c84",
+        "R5 shield | stand-off Handle 0": "40a65ecde814008b7089f91332ef827a75a61ff3e86c92a3b7dd391d72e6cacc",
+        "R5 shield | stand-off Handle 1": "782e907b422be6d0efd58afb52c3de89521440fe9275be8d5f0773fa238d97ea",
+        "R5 shield | stand-off Strap 0": "a444df719cd775908ee32f4756a2caddc946539c87041ee9188e15a6d36a695c",
+        "R5 shield | stand-off Strap 1": "486b51e0831b7539644eee730603399b4b2b82abd2c59aa96a17b355cfba1e6d",
+        "R5 shield | templar_heater | Handle": "04bf58098d02aa29d65ebc0c02ba83d7981c5d6b45694ba5081b07677cda9859",
+        "R5 shield | templar_heater | Shield_Main": "672177b5c6eca82d38945fdc4f906e67602ff816dbfed8fc5a8039a88128a820",
+        "R5 shield | templar_heater | Strap": "3308fe40ed79d9ad388e18f63b068c188468878ec19dc5ac2a913255987d2521",
+        "R5 shield | templar_heater | Studs": "796a0657880167f14ea3064e16c6575a06a87d57bb1f230fb0a7e9cad9049bf0",
+        "R5 shield | templar_heater | Studs_Middle": "36a21c3b45511bd59ffa82f69245ac7544c9bda0ca0d6a38d47ed8354c715a3c",
+        "R6 shield | stand-off Handle 0": "91b61052db4673bddfeb62e796c9f0bbc640cec6b5d5b9eb1a895f020f594708",
+        "R6 shield | stand-off Handle 1": "cbc7d089c3acc3847ae52fb3c6dbfc301c57830ade997755124c442350757719",
+        "R6 shield | stand-off Strap 0": "af3239985eba6e2feef3f9ddb19cea21b1e2cb3dc0204267ab60a524ece8c829",
+        "R6 shield | stand-off Strap 1": "89e6d3366cad13738ad88935061773d450f92470c02e93240b6717f908641452",
+        "R6 shield | templar_heater | Handle": "77ee84a38ddc198f860905ae57cf868221e5e4f06024417f9d169920d24bd73c",
+        "R6 shield | templar_heater | Shield_Main": "4f87549567daf29572f8f56e515c8a10c51e529f9a35d42a811dc42b52cadfae",
+        "R6 shield | templar_heater | Strap": "d8d5af2d5288cc07bdff525e9b3889392e5abe27da5f30a331a923cb3a7f64fb",
+        "R6 shield | templar_heater | Studs": "10bf56924995cec6c15f5d791ecb0cbcbd70ca10e006f55736fdf2fad011f888",
+        "R6 shield | templar_heater | Studs_Middle": "f4bfcbf2dd71be51d337205ad2d0933bf39b63b110154b8344301e2d39080a65",
+        "R6 | fitted static cloak": "28abe3b9beca9d786f1bdf4e2abc204489ecf6652be358a01f791154b721ddea",
+        "R6 | fitted static mantle": "cfde8865ffafa37bc00b2b29ccfaab0cf09b6df7cb77172b3f0bdbb8fc029800",
+        "Scabbard": "335628eb954deeb2c0d4c75addb6a71b272f725bb3db9b506b40f6ce9814fb73",
+        "Scabbard smooth cloth collider": "8f991ce5c2b819abfeb1b1d70b4f4a1eaceab39c3176fd3629e7fa87992ebcca",
+        "Shield": "8102ccddf65bf89a93c45a7ca9ad8fd11af1b1082e9f9e58d57815a615a4d9e7",
+        "Studio ground": "3493160c2a75b3acd207bb4095b650b97ea0dff2ab70d4cd3d794e21992b723f",
+        "Sword": "4afa430b51fddbea7fd7284f4f7cb7a892c9ce73e1f45d9acfc2782e1d6df8fd",
+        "SwordBlade_low": "a7ce4ad86745e8408a86d459fdc6b4ff58f379a89a9462c6fdb34c631935912c",
+        "SwordGrip_low": "1c1f245964778b20e20d5849151e6314775e7fa0521aa2873479146a48449f29",
+        "SwordGuard_low": "8cd278abf690bc39d11f43d429fd99afb1e90282453dcea9b1f9fe5da74ba2fb",
+        "SwordPommel_low": "109957c36276cc17d21450ef59983123e53c362a88f0461efc3f1796676e72f6"
+      },
+      "materials": {
+        "01 - Defaultwef": "bac4433836d057f9e9cc6d7c294b437c8a1d5896068baf316758542e69e16b98",
+        "Hospitaller Body trial texture": "181faa930e7abea919462a608ec2d53fc32e8ff785d5cedee46af04dc7ecafc8",
+        "Hospitaller Shield trial texture": "56687172e8fe4a537b53b2d801b63bcd4356e1ad7e7ecd3f9a55c0cc1067a128",
+        "Hospitaller Shield trial texture.001": "5c9de6a2c8d481a5c5da52e8d66eb94e65b7bfdc7dff58d6d68bc4cd4e96bbd5",
+        "Hospitaller tabard cloth cape": "ae9a2f88ccf64ae5d0a53c2ab5112e604dc3488c9c49385dbe2246e6b03f9b66",
+        "Hospitaller tabard cloth mantle": "2640dd69bce29ae924e1c360d92c3e5ab94f177748754aa3fd4a7cb826a32c6a",
+        "Leather_Brown": "12e6b312491143a09be5028cd7e831e8943682df78d4b437c3701fa37661df5b",
+        "M_Joints": "2da6b3bed0d5ff2a8d64b70c3f489c42065d10ab72c6927f9c8d89e79e13896a",
+        "M_Main": "2d203f3c81f616fdaadbf60b6161a8f7fefe0bc8aa537b5bcbe2165a5f053dac",
+        "Metal_Rim": "c161c2815079bda9a2e893519b410e44832c212ee5afa097fa549e372b7ea0e6",
+        "Metal_Studs": "850dc167370b38e8d62792ce43baf9d78b309288336a3ec33a02f60cfe0de099",
+        "Norman sword PBR trial": "fc283bd591c05afebb8820e349b4742112d6a189c2f423c2c746a6342005c7ca",
+        "R12 heater | plain wooden back and edge": "fd13c4471074ad22193c32ff64e86a4cb7720b48238a5b5d2b83e2e77700e601",
+        "R12 kit | hospitaller | white_on_team": "3b1975972e8c4dbb1bd58dacd9e74b07bbd912cc884fea125cf92b9259096ab0",
+        "R14 | shield enarmes leather": "0e013e3d9212f1a4b25079a0547786bf776bbaaaf7d4a5595c8acb27483ce503",
+        "R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail": "1cfe6320aba0606deb432a1bb74921676e27d0680c4062707c177ee5d870be74",
+        "R16 clean cloth | hospitaller/white_on_team | fitted back cape": "25fbba91daee72c26d5fcdcf7232d960d1813cf70af3eae8d985ca3b3136be8e",
+        "R16 clean cloth | hospitaller/white_on_team | fitted shoulder mantle": "8534d3e1245ef6270a1fd8fe674fbab5911f1bc21381c14b90385704067087a1",
+        "R4 paint | hospitaller/white_on_team": "c0b2214b2ae7ad67a5c0802e2e6f752e2a227977789c64b8880210bc7572e5a0",
+        "R4 | D leather detail with dark brown dye": "de02d50e6de12da8d8afa92addf79e57fe15480fa8c31bedc0bc715cf8441dbe",
+        "Red": "bc674f3204d7ef8ab3a2d324b002ae7cb399e90dd541a4c61b8c9cb50dc65c5e",
+        "Studio ground": "35e9d51c0cfbcb406d2d4dfd2dec696e6f69a7ea10e7e4ecdee0a153aca3cdd9",
+        "Sword_and_Shield": "ef8960dfc3bd7c3d55b6643c5609bcabd7e176cc27afa75be6e7b847db902901",
+        "Templar": "f5013310aec769dbc558549f76cb6918c9c85186055fd3243f67e13ecd8785ad",
+        "White": "12eae77e3a3c5868ba9abf9c99f5a7a97dfbb435a824debad16ef8dd8d32637d",
+        "Wood": "5d260bfbe23539aeeb6cc23e5affe5c2373aa790831f724b22328c4e1335d765",
+        "Wood_Handle": "ac65d5c839aee1f1b9e66054fe1e11b09b6926cd765eb794af6b414c96ab71e0",
+        "blade": "8837d008073bb082c6041f2d424b21b114375f52c8a384c31111064af4d932e2",
+        "grip": "84e433e3c992ea4f1039580f8702a5e49897226f291cc4d8e652d6a4e906ca86",
+        "hilt_metal": "1811d7f0c1e34f9700eb9d983d8a6513011b971515aa007b9ac51a824907aec8"
+      },
+      "images": {
+        "2HNorman Sword_baseColor.png": "5b845e8eff16a64b71902ad2a981fd2a26b9183d063c481d2ab1f4d4a7bb4fe5",
+        "2HNorman Sword_metallic.png": "a2283766707b444c82b7833fe5a2c237dc2f4e8cd0155832d06260f6104509f8",
+        "2HNorman Sword_normalOPGL.png": "729030fa765000efbf1d6cc265114c76d47a177020cb3ca7918287d2c5583607",
+        "2HNorman Sword_roughness.png": "b0145a48de72e597ec0b3969b7d764a9ffb3a7d59bf77f0c72d6cd57ee6d31cd",
+        "Cross_of_the_Knights_Hospitaller.svg.webp": "eb66fcf861d9b0d58afb73fdead84b64a8af13a286aed3bbd41520e9ee5e975d",
+        "Cross_of_the_Knights_Hospitaller.svg.webp.001": "eb66fcf861d9b0d58afb73fdead84b64a8af13a286aed3bbd41520e9ee5e975d",
+        "Cross_of_the_Knights_Hospitaller.svg.webp.002": "eb66fcf861d9b0d58afb73fdead84b64a8af13a286aed3bbd41520e9ee5e975d",
+        "FabricLeatherBlack001_COL_4K.jpg": "22d71357d312726ae38fee4b90027f9c4de86e23d067d311786dad262cee80d7",
+        "FabricLeatherBlack001_GLOSS_4K.jpg": "5fc0c5e12723ea2c27fb8a9e77940df5d4d5c5592453ed84014d48f59507abee",
+        "FabricLeatherBlack001_NRM_4K.jpg": "2ba43d04e6da8bc3e5b2b4a6d1dc16e358c314fa59dee1e118c28b1ebf432d4a",
+        "Hospitaller cloth UV mask candidate.001": "d345a74ce9599e6456dd87a47ff411a13e29d6c2084fb1c26d99cf4d9eca728c",
+        "Hospitaller neutral team cloth candidate (memory only).001": "2aa57e4c5f5d0d7d3398dff0847f187e9b108a34d1f0fca1a690bdd391359f48",
+        "MetalStainlessSteelBrushedWorn004_COL_4K_M.jpg": "4d9ca6ff4ec98e47742b57bf23e6a0d21c0129f3babd96dd60d518033ecb5bf4",
+        "MetalStainlessSteelBrushedWorn004_METALNES.jpg": "05cd10c5d48ac647dd379483b82de313ac8b7db9ed8bb2dd1fb055985e711287",
+        "MetalStainlessSteelBrushedWorn004_NRM16_4K.jpg": "9498bc72cb9796f605e00aee6254b1982573e304c72c8e4a41d2e9af61d85b2e",
+        "MetalStainlessSteelBrushedWorn004_ROUGHNES.jpg": "58f375f265b0217722dfe01ffa086e47f1519780f7ace651d3ee57db91bc6f7c",
+        "R16 clean diffuse | derived cloth": "a3c267b8eb93d17b8c810e653ea7d19c6cb48b6e3df7deaff8c5bdc940795609",
+        "R16 clean normal | derived cloth": "faca9c79c343a7b45331b81ba3f0576b6956184424b0826605957929f39943bd",
+        "R16 repair mask | diffuse": "8212e9ae28c146775cc192e0c8398f22e87f3e486193e0c26870b0b91999c586",
+        "R16 repair mask | normal": "03bf5a11081a43bbc50ca071a0804fa5bd45b10fc0680c34a4e5ffe71947fca5",
+        "Shield_001_Metal_Rim_Diffuse.png": "190d56749d7fc115b749b8263eb15717bec41f6fef75e659dfb4a25c109cedb9",
+        "Shield_001_Metal_Rim_Diffuse.png.001": "d5f81e64b9171ba76762bcfc75334f15a02768da902b5f38624c24a5c67156d9",
+        "Shield_001_Metal_Rim_Glossiness.png": "f5288b46c49a151a156d6bbc72503b7c9af0b16871f8efbcf15a32906c4335bd",
+        "Shield_001_Metal_Rim_Normal.png": "cce9752e3f464d598f6dc0e0fa27a724c5c6398403651cee5a2db3f316e41ba1",
+        "Shield_001_Metal_Rim_Specular.png": "2163e0273e005f4a87590bd6671bdfced8dcb98f041c2a47183106ccce5f8648",
+        "Sword_and_Shield_Base_color.png": "8a209112f58e8371f9b87c6d6252b0fe371a4137eea1ff527bc3a30f34145ace",
+        "Sword_and_Shield_Hospitaller_trial.png": "66f1432a8574de75ccd457c18826f4cbb1bd7acccbda7fb74a750cb38dcdc319",
+        "Sword_and_Shield_Hospitaller_trial.png.001": "66f1432a8574de75ccd457c18826f4cbb1bd7acccbda7fb74a750cb38dcdc319",
+        "Sword_and_Shield_Metallic.png": "63aee4152bd5e2a458e1eec5422cdaf0b32e8cf1e7719116aae74f54e9a85d73",
+        "Sword_and_Shield_Metallic.png.001": "63aee4152bd5e2a458e1eec5422cdaf0b32e8cf1e7719116aae74f54e9a85d73",
+        "Sword_and_Shield_Normal_OpenGL.png": "5d672b09ae407292d924da172cfb120550776e0c497d7a45fc036c94dcdeeeb6",
+        "Sword_and_Shield_Normal_OpenGL.png.001": "5d672b09ae407292d924da172cfb120550776e0c497d7a45fc036c94dcdeeeb6",
+        "Sword_and_Shield_Roughness.png": "a32ae3583d54739c1bd350726868a292064758cbe1ffdd08c5443566746a2d11",
+        "Sword_and_Shield_Roughness.png.001": "a32ae3583d54739c1bd350726868a292064758cbe1ffdd08c5443566746a2d11",
+        "Templar_Base_color.png": "19914fc9099ddcbf5bc000d09796f6d3c5bdfdda383f681e93638d288c44177e",
+        "Templar_Hospitaller_trial.png": "0c35514dc7f4aa2ae62d8da37243b426486ec62915b3a8b7b29c1e95afc77ecd",
+        "Templar_Metallic.png": "0b003044e4d62875ab03b509ef4145aca523a9bcfab8e980adc0631df940a9d9",
+        "Templar_Metallic.png.001": "0b003044e4d62875ab03b509ef4145aca523a9bcfab8e980adc0631df940a9d9",
+        "Templar_Normal_OpenGL.png.001": "db47f790b675c68b70c2742cf5b7b1e28b28f0415df69b393e48f2983f90a3bc",
+        "Templar_Normal_OpenGL.png.002": "db47f790b675c68b70c2742cf5b7b1e28b28f0415df69b393e48f2983f90a3bc",
+        "Templar_Roughness.png": "e482de8fc0204090831032cacc0f642ac26998d66bb9759dc3de4bab0a3c6193",
+        "Templar_Roughness.png.001": "e482de8fc0204090831032cacc0f642ac26998d66bb9759dc3de4bab0a3c6193",
+        "TexturesCom_Leather_Plain03_01x01_512_norm.jpg": "49ac70c441fb2622cc955973bccef53ebf285174470033666e2a9cc36491277e",
+        "TexturesCom_Leather_Plain03_01x01_512_roug.jpg": "f8c956d501443cb78e301c1f54f1748cde640b01d99aa2f9ad16b7b9ea662278",
+        "TexturesCom_Metal_SteelBrushed_1K_albedo.jpg": "d2bb24f8d1306e7598522ee642d33dc99fd5799cc6e7c9d19e8df19befedce25",
+        "TexturesCom_Metal_SteelBrushed_1K_roughnes.jpg": "680ef1f69e76695a36b85ca7e2e6cf8feb83b209bdd6722e1ba014e03377b5ff",
+        "Wood006_2K_Color.jpg": "df5ae884593feeb529b19eca1d66693599f53e94523939c737974a914b6e527b",
+        "Wood006_2K_Color.jpg.001": "df5ae884593feeb529b19eca1d66693599f53e94523939c737974a914b6e527b",
+        "Wood006_2K_Displacement.jpg": "4ddbccf724f11433036f493b489a72a8c6ef804c7d276a085134e0a05255064f",
+        "Wood006_2K_NormalDX.jpg": "23a561c0ec832dc85dddab194b69539a1aeb4377d02355cb5e7313fbbe34400b",
+        "Wood006_2K_Roughness.jpg": "4a8e7a2dd0e40413f9c63a6330f02b7c5e048a280d6ab003ca9ddae259af995b",
+        "WoodFineDark004_COL_3K.jpg": "281d9db9a252aa21ee7048d038fc306712ce7a1b33519ed64737c36615be6acf",
+        "WoodFineDark004_DISP16_3K.tif": "d8cc0437d4a861c6a17025ee759a52ee4a6eb5a6dec45e55f21f286c3178ed30",
+        "WoodFineDark004_GLOSS_3K.jpg": "2adf472da7e2efb54e9952406aae700b13dc9a512e54d256d1392c379531f0b1",
+        "WoodFineDark004_NRM_3K.jpg": "523796252c90fadfae342d53c28f1be2be6ece5a1beb528d90ee4a36e71793a1",
+        "brown_leather_albedo_2k.jpg": "bb64a27e13448a9485104514f8bd7f32efd3607029dc8bde103d49e5bf2b544a",
+        "brown_leather_disp_2k.png": "6215a86211131a0a668ba26dd1fbc57380c0fa2877e286362dfc345a9cd6c00c",
+        "brown_leather_nor_gl_2k.exr": "9375f467b9711c60e904226fe2d15079e8c3b0b5e8ce23a54a5d97963d8b9f70",
+        "brown_leather_rough_2k.jpg": "b7b42df26407c23567aec37918a4124c72a8a85ab0405d8f6a105d04ee6d95c0"
+      }
+    },
+    "protected_rest_bones": 78,
+    "protected_action_curve_sets": 104,
+    "changed_pose_bones": [
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand"
+    ],
+    "baseline_RED": "Rest wrist axial roll exceeds 15 degrees: {'signed_flex': 71.56545838484867, 'hinge_error': 7.683962816264368e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -74.31926786834123, 'forearm_twist': -60.000001669652114, 'wrist_bend': 19.99997038988187, 'wrist_twist': -74.20030646356712, 'socket_gap': 0.0, 'blade_direction': [-0.15189191699028015, 0.6885185241699219, -0.7091341614723206], 'blade_forward': -0.6885185241699219}",
+    "native_elbow_profile": {
+      "type": "LIMIT_ROTATION",
+      "mute": false,
+      "influence": 1.0,
+      "owner_space": "LOCAL",
+      "euler_order": "XYZ",
+      "use_transform_limit": true,
+      "use_limit_x": true,
+      "min_x": -0.13962634015954636,
+      "max_x": 0.13962634015954636,
+      "use_limit_y": true,
+      "min_y": -1.2217304763960306,
+      "max_y": 1.2217304763960306,
+      "use_limit_z": true,
+      "min_z": -1.8537389154766926,
+      "max_z": 0.5024555747156523
+    },
+    "constant_pose_samples": [
+      {
+        "frame": 1,
+        "signed_flex": 9.999982521914252,
+        "hinge_error": 2.3478775271918838e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -40.04100046195927,
+        "forearm_twist": -8.537735648293941e-06,
+        "wrist_bend": 28.996256724968493,
+        "wrist_twist": -3.467777190972387e-06,
+        "socket_gap": 0.0,
+        "blade_direction": [
+          1.4901161193847656e-07,
+          -0.8000001907348633,
+          -0.6000000238418579
+        ],
+        "blade_forward": 0.8000001907348633
+      },
+      {
+        "frame": 60.5,
+        "signed_flex": 9.999982521914252,
+        "hinge_error": 2.3478775271918838e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -40.04100046195927,
+        "forearm_twist": -8.537735648293941e-06,
+        "wrist_bend": 28.996256724968493,
+        "wrist_twist": -3.467777190972387e-06,
+        "socket_gap": 0.0,
+        "blade_direction": [
+          1.4901161193847656e-07,
+          -0.8000001907348633,
+          -0.6000000238418579
+        ],
+        "blade_forward": 0.8000001907348633
+      },
+      {
+        "frame": 135,
+        "signed_flex": 9.999982521914252,
+        "hinge_error": 2.3478775271918838e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -40.04100046195927,
+        "forearm_twist": -8.537735648293941e-06,
+        "wrist_bend": 28.996256724968493,
+        "wrist_twist": -3.467777190972387e-06,
+        "socket_gap": 0.0,
+        "blade_direction": [
+          1.4901161193847656e-07,
+          -0.8000001907348633,
+          -0.6000000238418579
+        ],
+        "blade_forward": 0.8000001907348633
+      },
+      {
+        "frame": 269.5,
+        "signed_flex": 9.999982521914252,
+        "hinge_error": 2.3478775271918838e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -40.04100046195927,
+        "forearm_twist": -8.537735648293941e-06,
+        "wrist_bend": 28.996256724968493,
+        "wrist_twist": -3.467777190972387e-06,
+        "socket_gap": 0.0,
+        "blade_direction": [
+          1.4901161193847656e-07,
+          -0.8000001907348633,
+          -0.6000000238418579
+        ],
+        "blade_forward": 0.8000001907348633
+      },
+      {
+        "frame": 270,
+        "signed_flex": 9.999982521914252,
+        "hinge_error": 2.3478775271918838e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -40.04100046195927,
+        "forearm_twist": -8.537735648293941e-06,
+        "wrist_bend": 28.996256724968493,
+        "wrist_twist": -3.467777190972387e-06,
+        "socket_gap": 0.0,
+        "blade_direction": [
+          1.4901161193847656e-07,
+          -0.8000001907348633,
+          -0.6000000238418579
+        ],
+        "blade_forward": 0.8000001907348633
+      }
+    ],
+    "wrist_roll_negative_tests": [
+      {
+        "degrees": -30,
+        "rejected": true,
+        "reason": "Rest wrist axial roll exceeds 15 degrees: {'signed_flex': 9.999982521914252, 'hinge_error': 2.3478775271918838e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -40.04100046195927, 'forearm_twist': -8.537735648293941e-06, 'wrist_bend': 28.996256724968493, 'wrist_twist': -30.000007665015225, 'socket_gap': 0.0, 'blade_direction': [0.4172372817993164, -0.5346402525901794, -0.734896719455719], 'blade_forward': 0.5346402525901794}",
+        "exact_rollback": true
+      },
+      {
+        "degrees": 30,
+        "rejected": true,
+        "reason": "Rest wrist axial roll exceeds 15 degrees: {'signed_flex': 9.999982521914252, 'hinge_error': 2.3478775271918838e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -40.04100046195927, 'forearm_twist': -8.537735648293941e-06, 'wrist_bend': 28.996256724968493, 'wrist_twist': 30.000000834826057, 'socket_gap': 0.0, 'blade_direction': [-0.43607431650161743, -0.8359984159469604, -0.3330857753753662], 'blade_forward': 0.8359984159469604}",
+        "exact_rollback": true
+      }
+    ],
+    "sword_garment_contacts": {
+      "Foot R6 | Blade_low": {
+        "cloak": 0,
+        "mantle": 0
+      },
+      "Foot R6 | Guard_low": {
+        "cloak": 0,
+        "mantle": 0
+      },
+      "Foot R6 | Hild_low": {
+        "cloak": 0,
+        "mantle": 0
+      },
+      "Foot R6 | R4 | Arming Sword D octagonal pommel": {
+        "cloak": 0,
+        "mantle": 0
+      }
+    },
+    "rigid_hand_region": {
+      "vertices": 112,
+      "edges": 318,
+      "max_edge_strain_from_r7": 2.2761493705392155e-05
+    },
+    "asset_coverage_limitations": [],
+    "limitations": [
+      "Static rest only; not clinical joint ROM, motion or all shields",
+      "Inherited frozen garment contacts still require cleanup; no new cloth bake or game installation"
+    ]
+  },
+  "contacts": {
+    "baseline_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+    "candidate_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+    "protected_meshes": 87,
+    "protected_rest_bones": 78,
+    "preserved_finger_bones": 50,
+    "preserved_source_actions": 101,
+    "rigid_mount_max_error": 2.4139881134033203e-06,
+    "whole_sword_scale_from_r5": 1.1,
+    "right_glove_selector": {
+      "vertices": 123,
+      "triangles": 206
+    },
+    "actual_entire_sword_scale_ratios": {
+      "Foot R6 | Blade_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | Guard_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | Hild_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | R4 | Arming Sword D octagonal pommel": [
+        1.0999999622270575,
+        1.0999999695708362,
+        1.1000000629548885
+      ]
+    },
+    "baseline_helmet_coverage": {
+      "projected_gaps": [
+        -1.2353579998016357,
+        -0.7123528626409713
+      ],
+      "actual_crossings": 0
+    },
+    "contacts": {
+      "shield_helmet": 0,
+      "shield_body": 0,
+      "shield_vertex_to_helmet_min": 0.6268260478973389,
+      "shield_top_z": 3.965500593185425,
+      "helmet_bottom_z": 3.8253982067108154,
+      "front_and_game_oblique_high_shield_gaps": [
+        0.639910101890564,
+        0.17733797014661257
+      ]
+    },
+    "sword_contacts": {
+      "Foot R6 | Blade_low": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      },
+      "Foot R6 | Guard_low": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      },
+      "Foot R6 | Hild_low": {
+        "body": 96,
+        "glove": 59,
+        "grip_expected": true
+      },
+      "Foot R6 | R4 | Arming Sword D octagonal pommel": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      }
+    },
+    "sword_lowest_z": 0.3725583553314209,
+    "limbs": {
+      "Right": {
+        "socket_gap": 0.0,
+        "wrist_axis_angle": 28.996256724968493,
+        "shoulder": [
+          -0.5082622170448303,
+          0.3710618019104004,
+          3.7125449180603027
+        ],
+        "elbow": [
+          -0.9032537937164307,
+          0.40144649147987366,
+          3.240577459335327
+        ],
+        "wrist": [
+          -1.333577275276184,
+          0.3291327953338623,
+          2.608213186264038
+        ]
+      },
+      "Left": {
+        "socket_gap": 0.0,
+        "wrist_axis_angle": 30.000000834826057,
+        "shoulder": [
+          0.5442411303520203,
+          0.2957598865032196,
+          3.634638547897339
+        ],
+        "elbow": [
+          0.9399880766868591,
+          0.29575976729393005,
+          3.1630055904388428
+        ],
+        "wrist": [
+          0.4961407780647278,
+          -0.18905052542686462,
+          2.7589197158813477
+        ]
+      }
+    },
+    "forearm_torso_selectors": {
+      "Right": {
+        "vertices": 55,
+        "triangles": 87,
+        "torso_triangles": 201,
+        "forearm_torso_crossings": 0
+      },
+      "Left": {
+        "vertices": 68,
+        "triangles": 113,
+        "torso_triangles": 201,
+        "forearm_torso_crossings": 0
+      }
+    },
+    "garment_surfaces": {
+      "mantle": {
+        "vertices": 2850,
+        "triangles": 5696,
+        "body_crossings": 812,
+        "helmet_crossings": 36,
+        "shield_crossings": 0,
+        "live_cloth": false
+      },
+      "cloak": {
+        "vertices": 10530,
+        "triangles": 21056,
+        "body_crossings": 929,
+        "helmet_crossings": 0,
+        "shield_crossings": 0,
+        "live_cloth": false
+      }
+    },
+    "scope": "one static rest pose, not motion, all-shield variants, sprite export or author acceptance"
+  },
+  "renders": [
+    {
+      "source_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+      "frame": 270,
+      "renderer": "CYCLES",
+      "samples": 32,
+      "lighting": "hoplite-b",
+      "native_mask": true,
+      "views": [
+        "front",
+        "right",
+        "front_left",
+        "left",
+        "back"
+      ],
+      "dimensions": [
+        520,
+        620
+      ],
+      "material_edits": false,
+      "diagnostic": false,
+      "complete_action": false
+    },
+    {
+      "source_sha256": "2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950",
+      "frame": 270,
+      "renderer": "CYCLES",
+      "samples": 32,
+      "lighting": "hoplite-b",
+      "native_mask": true,
+      "views": [
+        "front",
+        "right",
+        "oblique"
+      ],
+      "dimensions": [
+        520,
+        620
+      ],
+      "material_edits": false,
+      "diagnostic": true,
+      "complete_action": false
+    }
+  ],
+  "publication": {
+    "native_red_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "panels": [
+      {
+        "folder": "views_f",
+        "view": "front",
+        "margin": 110,
+        "nonblank_pixels": 60106,
+        "neutral_sha256": "10a6dd8ac11681dedd3308703e9b497fab91f273fc79cf711103fc26496bec03",
+        "mask_sha256": "2ee3cdcd5f9d91dfd3fa18959db84aba2df727f6e3a38402077ec823c8c9d097",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_f",
+        "view": "right",
+        "margin": 81,
+        "nonblank_pixels": 47431,
+        "neutral_sha256": "ab75a16f10f5ae56596a990bd7e864b57281f1e89dd87c62fbdaf04524bdf804",
+        "mask_sha256": "e2a419be175a1485e58e8ab6d3e95e1a914c068fa2b0e2df5ae01929321290a2",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_f",
+        "view": "front_left",
+        "margin": 54,
+        "nonblank_pixels": 50932,
+        "neutral_sha256": "12191675d76dbfd1f9f27650c349c3d15b0f92b38139f47e2c681fd701984bf9",
+        "mask_sha256": "e95ead39ea1e69a9cf4f8080eafb727a498941de884f64a462eff296420f3935",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_f",
+        "view": "front",
+        "margin": 110,
+        "nonblank_pixels": 60106,
+        "neutral_sha256": "10a6dd8ac11681dedd3308703e9b497fab91f273fc79cf711103fc26496bec03",
+        "mask_sha256": "2ee3cdcd5f9d91dfd3fa18959db84aba2df727f6e3a38402077ec823c8c9d097",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_f",
+        "view": "right",
+        "margin": 81,
+        "nonblank_pixels": 47431,
+        "neutral_sha256": "ab75a16f10f5ae56596a990bd7e864b57281f1e89dd87c62fbdaf04524bdf804",
+        "mask_sha256": "e2a419be175a1485e58e8ab6d3e95e1a914c068fa2b0e2df5ae01929321290a2",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_f",
+        "view": "front_left",
+        "margin": 54,
+        "nonblank_pixels": 50932,
+        "neutral_sha256": "12191675d76dbfd1f9f27650c349c3d15b0f92b38139f47e2c681fd701984bf9",
+        "mask_sha256": "e95ead39ea1e69a9cf4f8080eafb727a498941de884f64a462eff296420f3935",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_f",
+        "view": "left",
+        "margin": 81,
+        "nonblank_pixels": 48857,
+        "neutral_sha256": "f7a9bf7212431471c456cf20e35fa96c79928f581ed5d60fe7273430968d6873",
+        "mask_sha256": "e139382d5820b010dff5c552ac3d2f68436e67ce37a01a30c2ee133a23629a8f",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_f",
+        "view": "back",
+        "margin": 117,
+        "nonblank_pixels": 62177,
+        "neutral_sha256": "f1df5bb76603243c3639790a294c830660607be69f6f5e1c329347f7a186874a",
+        "mask_sha256": "f3770acce15f09b2986e6403d29655b513bf74ada36d3a8c784446d984a34b84",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_f",
+        "view": "front",
+        "margin": 110,
+        "nonblank_pixels": 39946,
+        "neutral_sha256": "cd73fb59c2934c7872f9f82a65695af967ac4a0d26ae3f56bf33a0daec66ef51",
+        "mask_sha256": "c37b1afb764cc6fa16d7058cf3aadee723807d7f9bff7ac4b8adfd0ec0354a91",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_f",
+        "view": "right",
+        "margin": 81,
+        "nonblank_pixels": 33027,
+        "neutral_sha256": "e92b77ab64e29581c6d1ed5d420a2b789ff3b459426b26035d1c71991975f17d",
+        "mask_sha256": "10ce16e30b64a9215b8c491814fe55a748f844f571b38ea2fd19e7309b283935",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_f",
+        "view": "oblique",
+        "margin": 111,
+        "nonblank_pixels": 39346,
+        "neutral_sha256": "3b7d5b9af6554aaa48dd939b9106c7eb3ddb781ff82971e5541a8e75438b7033",
+        "mask_sha256": "62e5c3c79145c2ad6f29034f6dd26e814579bff5d043d344f7c877a778b42c42",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_g",
+        "view": "right",
+        "margin": 71,
+        "nonblank_pixels": 33429,
+        "neutral_sha256": "a9976dfb48d411e972cc0d3e78456211081f4c9f931e055424169463f020f26c",
+        "mask_sha256": "35c579b971a24a81c5081ceef273e91e7325731df5ad26523b680c1b7a90ce80",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_f",
+        "view": "right",
+        "margin": 81,
+        "nonblank_pixels": 33027,
+        "neutral_sha256": "e92b77ab64e29581c6d1ed5d420a2b789ff3b459426b26035d1c71991975f17d",
+        "mask_sha256": "10ce16e30b64a9215b8c491814fe55a748f844f571b38ea2fd19e7309b283935",
+        "alpha_identical": true
+      }
+    ],
+    "published": [
+      {
+        "name": "Crusader_Rest_Wrist_All_Angles_R8B.png",
+        "sha256": "5daa46e740ac4adaccbc590901e7edefd5cdc3e647e95fb96a944ab534c0e6a2",
+        "dimensions": [
+          1590,
+          1390
+        ]
+      },
+      {
+        "name": "Crusader_Rest_Wrist_Arms_R8B.png",
+        "sha256": "fcb2e0f973ec19c5ff98c67cfa80d791e8e84c00bbb2e1fa34ba23d5e5d61348",
+        "dimensions": [
+          1590,
+          740
+        ]
+      },
+      {
+        "name": "Crusader_Rest_Wrist_Before_After_R8B.png",
+        "sha256": "f82ab498c62887d2418840e3e475d6bd04de2d050ed426b9f1f9d39d92198ab9",
+        "dimensions": [
+          1060,
+          740
+        ]
+      },
+      {
+        "name": "Crusader_Rest_Wrist_R8B.png",
+        "sha256": "2413a98afe27062e67e98453966941b586cf0e7e8408fbbb9a900efcef7119df",
+        "dimensions": [
+          1590,
+          740
+        ]
+      }
+    ]
+  },
+  "recipe_hashes": {
+    "audit.py": "d7237a8e1c2004fae1d7dd30b925be22b3f758e573a4b5be22817d989e121ea7",
+    "build.py": "cab26e7d9410401823efc05320703178675bb093e00f978441ac3a45abce71a4",
+    "compose.py": "b861118d48b952a1e44f1835600d3ab3443c85aff1035fb7438d8d2a4289e53f",
+    "guard.py": "d77ca93e24ec76559e5bc8cbf4de5b421dbc459684379e4f4a5de769659fe291",
+    "prepare_commit.py": "bae95a402267203e7efc7c90bb220b0966d5ba63d810495d040e50f894757ffa",
+    "record.py": "99f47a913c32aecaac45f2370bcabfdd2db55d06bfec1c055acbabf2f44f15c6",
+    "solve.py": "76cfece16bb989adad200a19395485b6bcdf46e1f8987934f6e41dccd2d316b7",
+    "test_record.py": "d1836566270c9686934d16e5ca34351a6ae18ed07a66bcbd2aa534da51ad75f7"
+  },
+  "dependency_hashes": {
+    "art/hospitaller/rest_elbow_r7/guard.py": "b95310264f9c573743406746fce6e2fb00de01ffa7b96e6c007c3629a643aaed",
+    "art/hospitaller/rest_elbow_r7/audit.py": "a821f7760cba4c5e2ab4bac2398c3da52d81f804d346e0fbdbdd5f7f1b3d9a4f",
+    "art/hospitaller/rest_pose_r6/audit.py": "0d6735e80ae2cceb704847495473376410dc8f4daeef31db1636a29cb4eb6491",
+    "art/hospitaller/rest_pose_r6/render.py": "41739662cf56372009d03f10922dc8aadbee5a62fd04b0037c42e1302a4f30cf",
+    "art/hospitaller/mounted_posture_r14/fit.py": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e",
+    "art/tools/anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art/reference_workflow/checks/compare_preservation.py": "623a86390b87fd41f494dd30ae9d4d33b37140a0ccf4247e47e0361ccaf7f3eb"
+  },
+  "opened_views": [
+    "front",
+    "right",
+    "front_left",
+    "left",
+    "back",
+    "diagnostic front/right/oblique",
+    "matched R7/R8 right-side comparison"
+  ],
+  "observed": "R8 arm hangs relaxed; original fist no longer rolled over; blade goes down-forward rather than behind. Shield and equipment scale unchanged.",
+  "limitations": [
+    "Rest-only style bounds, not universal or clinical ROM",
+    "Pre-key wrist gate, not a new native wrist constraint or complete motion guard",
+    "Inherited static garment contacts remain OPEN; no new cloth simulation",
+    "No full action bank, other shield fits, sprites, runtime, install, game or desktop changes"
+  ]
+}
