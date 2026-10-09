@@ -1,0 +1,79 @@
+{
+  "schema": "hoplite_r38_complete_native_action/1",
+  "status": "IN_DEVELOPMENT",
+  "motion_scope": "complete",
+  "fps": 60,
+  "duration": 4.9,
+  "native_samples_per_frame": 2,
+  "phase_times": {
+    "ready": 0,
+    "shove": 0.9,
+    "lever": 1.65,
+    "lift": 2.35,
+    "toss": 3.05,
+    "unwind": 3.75,
+    "return": 4.7,
+    "reset": 4.9
+  },
+  "action_name": "Hoplite_Natural_Arms_R38_W",
+  "soil_release_time": 2.7,
+  "soil_hide_before_reset_s": 0.12,
+  "upper_pivot_lever_deg": 12,
+  "loaded_lift_world_m": [
+    0,
+    0,
+    0
+  ],
+  "loaded_torso_rise_deg": 10,
+  "toss_torso_rise_deg": 12,
+  "side_toss_yaw_deg": 22,
+  "start_upright_cotransform_deg": 24,
+  "source_grasps_constant": true,
+  "no_chair_preparation": true,
+  "no_sideways_spine_bank": true,
+  "no_post_burial_rejoin": true,
+  "source_p14": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "grasp_reference_scene": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+  "grasp_reference_sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+  "native_helper_sha256": "9fa46a5a05062cfee79ee86c99a65891a3e6e894e2d78ebf4f2dbe0ce3c5baa5",
+  "native_motion_helper_sha256": "81709d8d025561833ffa075bc888cf1538eff3f6650c9b61679f8b2faffd8276",
+  "static_endpoints": {
+    "start": {
+      "scene": "art/hoplite/actions/dig_natural_arms_r38/out/start_upright_s.blend",
+      "sha256": "f42117d99d6e0fa679edbb3d8fdbdad77e61a72a406aa7d9c5e8fb36aafc8a9e"
+    },
+    "windup": {
+      "scene": "art/hoplite/actions/dig_natural_arms_r38/out/high_hip_valid_windup_f.blend",
+      "sha256": "caa36c378f84d86ed8847d4f41aada30c95e65f8ad501b1c49aa3b9962fa5c8c"
+    },
+    "shove": {
+      "scene": "art/hoplite/actions/dig_natural_arms_r38/out/high_hip_valid_shove_f.blend",
+      "sha256": "34db42d2123cf690a2de54db4417c15088736adad129a601153735a75bc566ba"
+    },
+    "lever": {
+      "scene": "art/hoplite/actions/dig_natural_arms_r38/out/high_hip_lever_l.blend",
+      "sha256": "56bfc7945c4e8fef6da2a112ab2b93808ede4b920cdf63a5672dc2adc145d3f8"
+    },
+    "lift": {
+      "scene": "art/hoplite/actions/dig_natural_arms_r38/out/loaded_cotransport_v.blend",
+      "sha256": "c3c15e25786bdb2bcd85acb77efaeac09d8622ad18b2c839ea6704c40c476f80"
+    }
+  },
+  "lever_pivot_fraction_l_to_r": 1.0,
+  "lever_pivot_translation_m": [
+    0,
+    0,
+    0
+  ],
+  "soil_load_policy": "Grow during pressure only; full visible carried load from shove through release; stationary after actual impact; hidden empty reset.",
+  "loaded_mode": "common_spine01_transport",
+  "loaded_lift_cotransform_deg": 10,
+  "builder_sha256": "13d2faaaf12c6f7bcd1a7d7241f201746601a10e634815f6354e47312708ecc6",
+  "controller_sha256": "c300e8d555c8c8076d20509a34eda4f2ab949c2d518af8b86afbc0c8998287d7",
+  "shield_stow_reference": {
+    "path": "art/hoplite/actions/dig_natural_arms_r38/out/stow_w.json",
+    "sha256": "d71abb7af86de8c54433211c0531741e871612ebcabfac7871f0600dab797004"
+  },
+  "shield_stow_status": "DECLARED_FIXED_PROP_STATION_CANDIDATE_UNAPPROVED",
+  "toss_mode": "common_spine01_transport_from_V"
+}

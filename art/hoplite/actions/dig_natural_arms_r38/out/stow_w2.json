@@ -1,0 +1,1375 @@
+{
+  "schema": "hoplite_r38_back_shield_stow_w2/1",
+  "scope": "ONE unapproved fixed prop-mount proposal at four saved poses; no animation approval, native skin/weight edit or changed physical caps.",
+  "source_pins": {
+    "art/hoplite/actions/dig_r20/out/key/p14.blend": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+    "art/hoplite/review/dig_motion_r21/protected_baseline_key.json": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+    "art/hoplite/actions/dig_natural_arms_r38/out/hoplite_natural_arms_r38_r.blend": "af6978045d0d5071d97f52a28580f4613d27eaf9307c45eb437bb0e1ac974881",
+    "art/hoplite/actions/dig_natural_arms_r38/out/independent_r_geometry.json": "f112a136e297f18f28c2ed631afdf5ca23106c69575aa26951e8bece53464197",
+    "art/hoplite/actions/dig_natural_arms_r38/reference/native_both_arm_solver.py": "9fa46a5a05062cfee79ee86c99a65891a3e6e894e2d78ebf4f2dbe0ce3c5baa5",
+    "art/hoplite/actions/dig_natural_arms_r38/reference/guard_both_bind_hinge.py": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755",
+    "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+  },
+  "script_sha256": "62467795f797331f19fb056f92501f9d125f3dc33c5948fd71c7ded37f779686",
+  "author_approved": false,
+  "installed": false,
+  "original_shield_mount_preserved": false,
+  "rows": [
+    {
+      "frame": 1,
+      "old": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4262,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_L"
+              ],
+              "side": "l",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          },
+          "r": {
+            "bvh_candidate_pairs": 324,
+            "narrow_phase": {
+              "crossing": 324,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [
+              {
+                "triangles": [
+                  316,
+                  1401
+                ],
+                "centroid_a": [
+                  -0.4227086007595062,
+                  -0.03153398633003235,
+                  1.0710476636886597
+                ],
+                "centroid_b": [
+                  -0.43824896216392517,
+                  -0.04079796001315117,
+                  1.0826747417449951
+                ]
+              },
+              {
+                "triangles": [
+                  316,
+                  2360
+                ],
+                "centroid_a": [
+                  -0.4227086007595062,
+                  -0.03153398633003235,
+                  1.0710476636886597
+                ],
+                "centroid_b": [
+                  -0.4261028468608856,
+                  -0.03658957779407501,
+                  1.0802607536315918
+                ]
+              },
+              {
+                "triangles": [
+                  316,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.4227086007595062,
+                  -0.03153398633003235,
+                  1.0710476636886597
+                ],
+                "centroid_b": [
+                  -0.42660945653915405,
+                  -0.028459705412387848,
+                  1.0621627569198608
+                ]
+              },
+              {
+                "triangles": [
+                  2872,
+                  2360
+                ],
+                "centroid_a": [
+                  -0.42714565992355347,
+                  -0.033311035484075546,
+                  1.0645184516906738
+                ],
+                "centroid_b": [
+                  -0.4261028468608856,
+                  -0.03658957779407501,
+                  1.0802607536315918
+                ]
+              },
+              {
+                "triangles": [
+                  2872,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.42714565992355347,
+                  -0.033311035484075546,
+                  1.0645184516906738
+                ],
+                "centroid_b": [
+                  -0.42660945653915405,
+                  -0.028459705412387848,
+                  1.0621627569198608
+                ]
+              },
+              {
+                "triangles": [
+                  1337,
+                  2360
+                ],
+                "centroid_a": [
+                  -0.4269654154777527,
+                  -0.030623406171798706,
+                  1.0634944438934326
+                ],
+                "centroid_b": [
+                  -0.4261028468608856,
+                  -0.03658957779407501,
+                  1.0802607536315918
+                ]
+              },
+              {
+                "triangles": [
+                  1337,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.4269654154777527,
+                  -0.030623406171798706,
+                  1.0634944438934326
+                ],
+                "centroid_b": [
+                  -0.42660945653915405,
+                  -0.028459705412387848,
+                  1.0621627569198608
+                ]
+              },
+              {
+                "triangles": [
+                  381,
+                  1401
+                ],
+                "centroid_a": [
+                  -0.43254679441452026,
+                  -0.030770473182201385,
+                  1.0655978918075562
+                ],
+                "centroid_b": [
+                  -0.43824896216392517,
+                  -0.04079796001315117,
+                  1.0826747417449951
+                ]
+              }
+            ],
+            "selected_triangles": 4304,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_R"
+              ],
+              "side": "r",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.07589786499738693,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.07545321492943913
+      },
+      "proposed": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4262,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_L"
+              ],
+              "side": "l",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4304,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_R"
+              ],
+              "side": "r",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.009390093386173248,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.007331243483349681
+      },
+      "old_source_mount_error": 4.76837158203125e-07,
+      "new_declared_mount_error": 1.4901161193847656e-07,
+      "new_offset_from_original_mount_m": [
+        0.23969483375549316,
+        0.001792818307876587,
+        0.022261708974838257
+      ],
+      "shield_rotation_world_matrix_error": 4.172325134277344e-07,
+      "body_world_matrix_error": 0.0,
+      "body_local_basis_error": 0.0,
+      "full_tool_matrix_error": 0.0,
+      "full_G_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "old_guard_passed": true,
+      "new_guard_passed": true,
+      "new_guard_failures": []
+    },
+    {
+      "frame": 55,
+      "old": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4262,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_L"
+              ],
+              "side": "l",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4304,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_R"
+              ],
+              "side": "r",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.07589786499738693,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.0754530858371254
+      },
+      "proposed": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4262,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_L"
+              ],
+              "side": "l",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4304,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_R"
+              ],
+              "side": "r",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.009389982558786869,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.0073311051819473505
+      },
+      "old_source_mount_error": 2.384185791015625e-07,
+      "new_declared_mount_error": 2.2351741790771484e-07,
+      "new_offset_from_original_mount_m": [
+        0.23969480395317078,
+        0.0017927661538124084,
+        0.022261664271354675
+      ],
+      "shield_rotation_world_matrix_error": 1.1920928955078125e-07,
+      "body_world_matrix_error": 0.0,
+      "body_local_basis_error": 0.0,
+      "full_tool_matrix_error": 0.0,
+      "full_G_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "old_guard_passed": true,
+      "new_guard_passed": true,
+      "new_guard_failures": []
+    },
+    {
+      "frame": 142,
+      "old": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4262,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_L"
+              ],
+              "side": "l",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          },
+          "r": {
+            "bvh_candidate_pairs": 323,
+            "narrow_phase": {
+              "crossing": 323,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [
+              {
+                "triangles": [
+                  74,
+                  2169
+                ],
+                "centroid_a": [
+                  -0.42173323035240173,
+                  -0.07755517959594727,
+                  1.0416181087493896
+                ],
+                "centroid_b": [
+                  -0.4169212281703949,
+                  -0.06267467141151428,
+                  1.040518045425415
+                ]
+              },
+              {
+                "triangles": [
+                  74,
+                  2264
+                ],
+                "centroid_a": [
+                  -0.42173323035240173,
+                  -0.07755517959594727,
+                  1.0416181087493896
+                ],
+                "centroid_b": [
+                  -0.4364810883998871,
+                  -0.08805810660123825,
+                  1.0441901683807373
+                ]
+              },
+              {
+                "triangles": [
+                  596,
+                  2265
+                ],
+                "centroid_a": [
+                  -0.42217573523521423,
+                  -0.08276782929897308,
+                  1.0400159358978271
+                ],
+                "centroid_b": [
+                  -0.4355927109718323,
+                  -0.07594519853591919,
+                  1.0295151472091675
+                ]
+              },
+              {
+                "triangles": [
+                  1342,
+                  2169
+                ],
+                "centroid_a": [
+                  -0.4309287965297699,
+                  -0.06881606578826904,
+                  1.033270239830017
+                ],
+                "centroid_b": [
+                  -0.4169212281703949,
+                  -0.06267467141151428,
+                  1.040518045425415
+                ]
+              },
+              {
+                "triangles": [
+                  1342,
+                  2265
+                ],
+                "centroid_a": [
+                  -0.4309287965297699,
+                  -0.06881606578826904,
+                  1.033270239830017
+                ],
+                "centroid_b": [
+                  -0.4355927109718323,
+                  -0.07594519853591919,
+                  1.0295151472091675
+                ]
+              },
+              {
+                "triangles": [
+                  1342,
+                  2264
+                ],
+                "centroid_a": [
+                  -0.4309287965297699,
+                  -0.06881606578826904,
+                  1.033270239830017
+                ],
+                "centroid_b": [
+                  -0.4364810883998871,
+                  -0.08805810660123825,
+                  1.0441901683807373
+                ]
+              },
+              {
+                "triangles": [
+                  1343,
+                  2169
+                ],
+                "centroid_a": [
+                  -0.42414653301239014,
+                  -0.06997662782669067,
+                  1.039957880973816
+                ],
+                "centroid_b": [
+                  -0.4169212281703949,
+                  -0.06267467141151428,
+                  1.040518045425415
+                ]
+              },
+              {
+                "triangles": [
+                  2874,
+                  2169
+                ],
+                "centroid_a": [
+                  -0.42468833923339844,
+                  -0.07273924350738525,
+                  1.0395245552062988
+                ],
+                "centroid_b": [
+                  -0.4169212281703949,
+                  -0.06267467141151428,
+                  1.040518045425415
+                ]
+              }
+            ],
+            "selected_triangles": 4304,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_R"
+              ],
+              "side": "r",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.07589780539274216,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.07545316753385123
+      },
+      "proposed": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4262,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_L"
+              ],
+              "side": "l",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4304,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_R"
+              ],
+              "side": "r",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.009390040300786495,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.0073311543092131615
+      },
+      "old_source_mount_error": 2.682209014892578e-07,
+      "new_declared_mount_error": 2.682209014892578e-07,
+      "new_offset_from_original_mount_m": [
+        0.23969481885433197,
+        0.0017927959561347961,
+        0.022261694073677063
+      ],
+      "shield_rotation_world_matrix_error": 1.7881393432617188e-07,
+      "body_world_matrix_error": 0.0,
+      "body_local_basis_error": 0.0,
+      "full_tool_matrix_error": 0.0,
+      "full_G_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "old_guard_passed": true,
+      "new_guard_passed": true,
+      "new_guard_failures": []
+    },
+    {
+      "frame": 257,
+      "old": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4262,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_L"
+              ],
+              "side": "l",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          },
+          "r": {
+            "bvh_candidate_pairs": 349,
+            "narrow_phase": {
+              "crossing": 349,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [
+              {
+                "triangles": [
+                  380,
+                  2360
+                ],
+                "centroid_a": [
+                  -0.424914687871933,
+                  -0.04575987160205841,
+                  1.0438874959945679
+                ],
+                "centroid_b": [
+                  -0.4361644387245178,
+                  -0.06423374265432358,
+                  1.0640597343444824
+                ]
+              },
+              {
+                "triangles": [
+                  380,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.424914687871933,
+                  -0.04575987160205841,
+                  1.0438874959945679
+                ],
+                "centroid_b": [
+                  -0.4359407424926758,
+                  -0.05409754440188408,
+                  1.0469980239868164
+                ]
+              },
+              {
+                "triangles": [
+                  267,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.4334908425807953,
+                  -0.045429911464452744,
+                  1.0388182401657104
+                ],
+                "centroid_b": [
+                  -0.44201716780662537,
+                  -0.056017570197582245,
+                  1.0472896099090576
+                ]
+              },
+              {
+                "triangles": [
+                  267,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.4334908425807953,
+                  -0.045429911464452744,
+                  1.0388182401657104
+                ],
+                "centroid_b": [
+                  -0.4359407424926758,
+                  -0.05409754440188408,
+                  1.0469980239868164
+                ]
+              },
+              {
+                "triangles": [
+                  266,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.42834267020225525,
+                  -0.047722041606903076,
+                  1.0317704677581787
+                ],
+                "centroid_b": [
+                  -0.44201716780662537,
+                  -0.056017570197582245,
+                  1.0472896099090576
+                ]
+              },
+              {
+                "triangles": [
+                  266,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.42834267020225525,
+                  -0.047722041606903076,
+                  1.0317704677581787
+                ],
+                "centroid_b": [
+                  -0.4359407424926758,
+                  -0.05409754440188408,
+                  1.0469980239868164
+                ]
+              },
+              {
+                "triangles": [
+                  381,
+                  2360
+                ],
+                "centroid_a": [
+                  -0.4318450391292572,
+                  -0.045590028166770935,
+                  1.0473642349243164
+                ],
+                "centroid_b": [
+                  -0.4361644387245178,
+                  -0.06423374265432358,
+                  1.0640597343444824
+                ]
+              },
+              {
+                "triangles": [
+                  464,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.43305063247680664,
+                  -0.05498760566115379,
+                  1.036086082458496
+                ],
+                "centroid_b": [
+                  -0.44201716780662537,
+                  -0.056017570197582245,
+                  1.0472896099090576
+                ]
+              }
+            ],
+            "selected_triangles": 4304,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_R"
+              ],
+              "side": "r",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.07589805126190186,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.07545337959891185
+      },
+      "proposed": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4262,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_L"
+              ],
+              "side": "l",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 934
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_L",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 4304,
+            "selection_query": {
+              "objects": [
+                "Male_Peasant_Arms",
+                "Byzantine_Padded_Sleeve_R"
+              ],
+              "side": "r",
+              "distal": false,
+              "dominant_arm_weight_greater_than": 0.8
+            },
+            "nonempty_selection_receipt": [
+              {
+                "object": "Male_Peasant_Arms",
+                "evaluated_vertices": 3315,
+                "selected_triangles": 976
+              },
+              {
+                "object": "Byzantine_Padded_Sleeve_R",
+                "evaluated_vertices": 1664,
+                "selected_triangles": 3328
+              }
+            ]
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.00939008966088295,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.007331298431381583
+      },
+      "old_source_mount_error": 3.129243850708008e-07,
+      "new_declared_mount_error": 2.2351741790771484e-07,
+      "new_offset_from_original_mount_m": [
+        0.23969483375549316,
+        0.0017927363514900208,
+        0.02226164937019348
+      ],
+      "shield_rotation_world_matrix_error": 1.4901161193847656e-07,
+      "body_world_matrix_error": 0.0,
+      "body_local_basis_error": 0.0,
+      "full_tool_matrix_error": 0.0,
+      "full_G_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "old_guard_passed": true,
+      "new_guard_passed": true,
+      "new_guard_failures": [],
+      "static_body_world_matrix_error": 0.0
+    }
+  ],
+  "scene_saved": true,
+  "limitations": [
+    "Actual FULL dominant arm-weight arm/padded-sleeve triangles include proximal upper arms. Mixed-weight boundaries remain excluded by the original >0.8 selection.",
+    "Unsigned nearest gaps are sampled, not global separation. Closed convex coat containment is conservative and can include actual concavities.",
+    "Shield rotation is unchanged and normal distance deliberately changes to fit the back; flush appearance needs native pixels. Only four poses are inspected, not the complete changed animation.",
+    "R has independent LEFT coat/forearm refusals. This proposal only investigates shield stow."
+  ],
+  "projected_footprint_measurement": {
+    "method": "Exact intervals of ALL selected actual full-arm triangle vertices and ALL shield triangle vertices, projected onto original back-plane LEFT. Max arm coordinate +8mm minus shield right edge gives a separating plane, not a blind offset grid.",
+    "rows": [
+      {
+        "frame": 1,
+        "shield_left_interval_m": [
+          -0.37965227058157325,
+          0.3796522207558155
+        ],
+        "actual_full_selected_R_left_interval_m": [
+          -0.4898149501532316,
+          -0.14930398459546268
+        ],
+        "required_left_shift_for8mm_projected_separation_m": 0.23834828598611058,
+        "selected_R_vertices": 2258,
+        "selected_shield_vertices": 1258
+      },
+      {
+        "frame": 55,
+        "shield_left_interval_m": [
+          -0.37965217884629965,
+          0.37965218094177544
+        ],
+        "actual_full_selected_R_left_interval_m": [
+          -0.4905977201415226,
+          -0.15066208434291184
+        ],
+        "required_left_shift_for8mm_projected_separation_m": 0.23699009450338782,
+        "selected_R_vertices": 2258,
+        "selected_shield_vertices": 1258
+      },
+      {
+        "frame": 142,
+        "shield_left_interval_m": [
+          -0.3796521625481546,
+          0.37965219048783183
+        ],
+        "actual_full_selected_R_left_interval_m": [
+          -0.4685992100276053,
+          -0.14855884131975472
+        ],
+        "required_left_shift_for8mm_projected_separation_m": 0.23909332122839988,
+        "selected_R_vertices": 2258,
+        "selected_shield_vertices": 1258
+      },
+      {
+        "frame": 257,
+        "shield_left_interval_m": [
+          -0.37965218257158995,
+          0.3796521257609129
+        ],
+        "actual_full_selected_R_left_interval_m": [
+          -0.4793505948036909,
+          -0.14795266930013895
+        ],
+        "required_left_shift_for8mm_projected_separation_m": 0.239699513271451,
+        "selected_R_vertices": 2258,
+        "selected_shield_vertices": 1258
+      }
+    ],
+    "derived_left_shift_m": 0.239699513271451
+  },
+  "flush_geometry_measurement": {
+    "method": "First inward-normal hit of closed outward convex actual-R coat hull from actual shield surface samples after lateral separation. Leave8mm normal ray reserve, then require actual triangle and enclosure tests.",
+    "sample_hit_count": 1860,
+    "first_normal_ray_distance_m": 0.030282719060778618,
+    "shield_witness_world_m": [
+      -0.17974741756916046,
+      0.01474185660481453,
+      1.0288574695587158
+    ],
+    "coat_hull_witness_world_m": [
+      -0.17730481922626495,
+      -0.006900239735841751,
+      1.0078171491622925
+    ],
+    "derived_inward_shift_m": 0.022282719060778618,
+    "normal_ray_reserve_m": 0.008
+  },
+  "mount_proposal": {
+    "original_p14_spine02_mount": [
+      [
+        -0.8663068413734436,
+        -0.00021321357053238899,
+        -0.49951231479644775,
+        1.895730383694172e-05
+      ],
+      [
+        -0.4979074001312256,
+        0.08045832067728043,
+        0.8634898066520691,
+        -0.09183043986558914
+      ],
+      [
+        0.04000583291053772,
+        0.9967581629753113,
+        -0.06980779767036438,
+        -0.2673783004283905
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "proposed_spine02_mount": [
+      [
+        -0.8663068413734436,
+        -0.00021321357053238899,
+        -0.49951231479644775,
+        0.23971377313137054
+      ],
+      [
+        -0.4979074001312256,
+        0.08045832067728043,
+        0.8634898066520691,
+        -0.09003761410713196
+      ],
+      [
+        0.04000583291053772,
+        0.9967581629753113,
+        -0.06980779767036438,
+        -0.24511656165122986
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_world_plane_left": [
+      0.9396195411682129,
+      -0.3422205150127411,
+      0.0005026087164878845
+    ],
+    "source_world_plane_up": [
+      -0.13415105640888214,
+      -0.366980642080307,
+      0.9205045700073242
+    ],
+    "source_world_normal_back": [
+      0.31483110785484314,
+      0.8649915456771851,
+      0.39073142409324646
+    ],
+    "source_shield_object_thin_axis": 1,
+    "source_local_extent_m": [
+      0.612000048160553,
+      0.21699999272823334,
+      1.0920000076293945
+    ],
+    "translation_source_world_m": [
+      0.21821105480194092,
+      -0.10130444914102554,
+      -0.00858608353883028
+    ],
+    "translation_spine02_local_m": [
+      0.23969481885433197,
+      0.001792827621102333,
+      0.022261742502450943
+    ],
+    "left_m": 0.239699513271451,
+    "down_m": 0,
+    "normal_translation_m": -0.022282717283815145,
+    "mount_rotation_matrix_error": 0.0
+  },
+  "four_pose_stow_geometry_passed": true,
+  "scene": {
+    "path": "art/hoplite/actions/dig_natural_arms_r38/out/stow_w2_frame257.blend",
+    "sha256": "3036a65e9950b461cf24ce25b7b71acca0b4261f33c0566173ed5fd3295c8058",
+    "frame_start": 1,
+    "frame_end": 1,
+    "frame_current": 1,
+    "from_motion_frame": 257
+  },
+  "original_raw_asset_fingerprints_unchanged": true,
+  "source_guard_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+  "sampled_native_body_and_contact_preserved": true,
+  "completed": true
+}

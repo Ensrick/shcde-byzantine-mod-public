@@ -1,0 +1,60 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\scripts\modules\addon_utils.py", line 432, in enable
+    mod = importlib.import_module(module_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\danjo\AppData\Roaming\Blender Foundation\Blender\4.4\extensions\user_default\bitsquid\__init__.py", line 56, in <module>
+    import uvicorn
+ModuleNotFoundError: No module named 'uvicorn'
+R38_FULL_FRAME 0 1.0 0.0 shove
+R38_FULL_FRAME 24 13.0 0.2 shove
+R38_FULL_FRAME 48 25.0 0.4 shove
+R38_FULL_FRAME 72 37.0 0.6 shove
+R38_FULL_FRAME 96 49.0 0.8 shove
+R38_FULL_FRAME 120 61.0 1.0 lever
+R38_FULL_FRAME 144 73.0 1.2 lever
+R38_FULL_FRAME 168 85.0 1.4 lever
+R38_FULL_FRAME 192 97.0 1.6 lever
+R38_FULL_FRAME 216 109.0 1.8 loaded_lift
+R38_FULL_FRAME 240 121.0 2.0 loaded_lift
+R38_FULL_FRAME 264 133.0 2.2 loaded_lift
+R38_FULL_FRAME 288 145.0 2.4 side_toss
+R38_FULL_FRAME 312 157.0 2.6 side_toss
+R38_FULL_FRAME 336 169.0 2.8 side_toss
+R38_FULL_FRAME 360 181.0 3.0 side_toss
+R38_FULL_FRAME 384 193.0 3.2 empty_unwind
+R38_FULL_FRAME 408 205.0 3.4 empty_unwind
+R38_FULL_FRAME 432 217.0 3.6 empty_unwind
+R38_FULL_FRAME 456 229.0 3.8 empty_return
+R38_FULL_FRAME 480 241.0 4.0 empty_return
+R38_FULL_FRAME 504 253.0 4.2 empty_return
+R38_FULL_FRAME 528 265.0 4.4 empty_return
+R38_FULL_FRAME 552 277.0 4.6 empty_return
+R38_FULL_FRAME 576 289.0 4.8 empty_reset
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Traceback (most recent call last):
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_r20\out\key\p14.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_natural_arms_r38\out\start_upright_s.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_natural_arms_r38\out\high_hip_valid_windup_f.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_natural_arms_r38\out\high_hip_valid_shove_f.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_natural_arms_r38\out\high_hip_lever_l.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_natural_arms_r38\out\high_hip_loaded_lift_o.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_natural_arms_r38\out\high_hip_side_toss_p.blend"
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_natural_arms_r38\build_cycle.py", line 103, in <module>
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_natural_arms_r38\out\start_upright_s.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(sceneout));saved={'path':str(sceneout.relative_to(ROOT)),'sha256':sha(sceneout)}
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\pathlib.py", line 730, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'art\\hoplite\\actions\\dig_natural_arms_r38\\out\\hoplite_natural_arms_r38_r.blend' is not in the subpath of 'C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod' OR one path is relative and the other is absolute.
+Info: Saved "hoplite_natural_arms_r38_r.blend"
+
+Blender quit

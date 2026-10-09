@@ -1,0 +1,1039 @@
+{
+  "schema": "hoplite_r38_back_shield_stow_w/1",
+  "scope": "ONE unapproved fixed prop-mount proposal at four saved poses; no animation approval, native skin/weight edit or changed physical caps.",
+  "source_pins": {
+    "art/hoplite/actions/dig_r20/out/key/p14.blend": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+    "art/hoplite/review/dig_motion_r21/protected_baseline_key.json": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+    "art/hoplite/actions/dig_natural_arms_r38/out/hoplite_natural_arms_r38_r.blend": "af6978045d0d5071d97f52a28580f4613d27eaf9307c45eb437bb0e1ac974881",
+    "art/hoplite/actions/dig_natural_arms_r38/out/independent_r_geometry.json": "f112a136e297f18f28c2ed631afdf5ca23106c69575aa26951e8bece53464197",
+    "art/hoplite/actions/dig_natural_arms_r38/reference/native_both_arm_solver.py": "9fa46a5a05062cfee79ee86c99a65891a3e6e894e2d78ebf4f2dbe0ce3c5baa5",
+    "art/hoplite/actions/dig_natural_arms_r38/reference/guard_both_bind_hinge.py": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755",
+    "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+  },
+  "script_sha256": "185096fc71b286bc93b1934611934dbf991e59173eb31aaf9349ff197e096038",
+  "author_approved": false,
+  "installed": false,
+  "original_shield_mount_preserved": false,
+  "rows": [
+    {
+      "frame": 1,
+      "old": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3397
+          },
+          "r": {
+            "bvh_candidate_pairs": 324,
+            "narrow_phase": {
+              "crossing": 324,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [
+              {
+                "triangles": [
+                  302,
+                  1401
+                ],
+                "centroid_a": [
+                  -0.43254679441452026,
+                  -0.030770473182201385,
+                  1.0655978918075562
+                ],
+                "centroid_b": [
+                  -0.43824896216392517,
+                  -0.04079796001315117,
+                  1.0826747417449951
+                ]
+              },
+              {
+                "triangles": [
+                  302,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.43254679441452026,
+                  -0.030770473182201385,
+                  1.0655978918075562
+                ],
+                "centroid_b": [
+                  -0.43266400694847107,
+                  -0.030319783836603165,
+                  1.0629218816757202
+                ]
+              },
+              {
+                "triangles": [
+                  302,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.43254679441452026,
+                  -0.030770473182201385,
+                  1.0655978918075562
+                ],
+                "centroid_b": [
+                  -0.42660945653915405,
+                  -0.028459705412387848,
+                  1.0621627569198608
+                ]
+              },
+              {
+                "triangles": [
+                  1160,
+                  2360
+                ],
+                "centroid_a": [
+                  -0.4269654154777527,
+                  -0.030623406171798706,
+                  1.0634944438934326
+                ],
+                "centroid_b": [
+                  -0.4261028468608856,
+                  -0.03658957779407501,
+                  1.0802607536315918
+                ]
+              },
+              {
+                "triangles": [
+                  1160,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.4269654154777527,
+                  -0.030623406171798706,
+                  1.0634944438934326
+                ],
+                "centroid_b": [
+                  -0.42660945653915405,
+                  -0.028459705412387848,
+                  1.0621627569198608
+                ]
+              },
+              {
+                "triangles": [
+                  203,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.4346848428249359,
+                  -0.032000910490751266,
+                  1.0572494268417358
+                ],
+                "centroid_b": [
+                  -0.43266400694847107,
+                  -0.030319783836603165,
+                  1.0629218816757202
+                ]
+              },
+              {
+                "triangles": [
+                  203,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.4346848428249359,
+                  -0.032000910490751266,
+                  1.0572494268417358
+                ],
+                "centroid_b": [
+                  -0.42660945653915405,
+                  -0.028459705412387848,
+                  1.0621627569198608
+                ]
+              },
+              {
+                "triangles": [
+                  301,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.4258253574371338,
+                  -0.03134689852595329,
+                  1.0617703199386597
+                ],
+                "centroid_b": [
+                  -0.43266400694847107,
+                  -0.030319783836603165,
+                  1.0629218816757202
+                ]
+              }
+            ],
+            "selected_triangles": 3476
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.07589786499738693,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.07545321492943913
+      },
+      "proposed": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3397
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3476
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.0065398188307881355,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.006525056203827262
+      },
+      "old_source_mount_error": 4.76837158203125e-07,
+      "new_declared_mount_error": 1.4901161193847656e-07,
+      "new_offset_from_original_mount_m": [
+        0.14161545038223267,
+        0.0070412009954452515,
+        0.08726032078266144
+      ],
+      "shield_rotation_world_matrix_error": 4.172325134277344e-07,
+      "body_world_matrix_error": 0.0,
+      "body_local_basis_error": 0.0,
+      "full_tool_matrix_error": 0.0,
+      "full_G_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "old_guard_passed": true,
+      "new_guard_passed": true,
+      "new_guard_failures": []
+    },
+    {
+      "frame": 55,
+      "old": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3393
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3474
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.07589786499738693,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.0754530858371254
+      },
+      "proposed": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3393
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3474
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.006539685185998678,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.0065249912440776825
+      },
+      "old_source_mount_error": 2.384185791015625e-07,
+      "new_declared_mount_error": 2.2351741790771484e-07,
+      "new_offset_from_original_mount_m": [
+        0.14161542057991028,
+        0.007041148841381073,
+        0.08726024627685547
+      ],
+      "shield_rotation_world_matrix_error": 1.1920928955078125e-07,
+      "body_world_matrix_error": 0.0,
+      "body_local_basis_error": 0.0,
+      "full_tool_matrix_error": 0.0,
+      "full_G_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "old_guard_passed": true,
+      "new_guard_passed": true,
+      "new_guard_failures": []
+    },
+    {
+      "frame": 142,
+      "old": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3399
+          },
+          "r": {
+            "bvh_candidate_pairs": 323,
+            "narrow_phase": {
+              "crossing": 323,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [
+              {
+                "triangles": [
+                  1034,
+                  681
+                ],
+                "centroid_a": [
+                  -0.42460429668426514,
+                  -0.07905431091785431,
+                  1.0728223323822021
+                ],
+                "centroid_b": [
+                  -0.412522554397583,
+                  -0.06041179224848747,
+                  1.0712741613388062
+                ]
+              },
+              {
+                "triangles": [
+                  1034,
+                  682
+                ],
+                "centroid_a": [
+                  -0.42460429668426514,
+                  -0.07905431091785431,
+                  1.0728223323822021
+                ],
+                "centroid_b": [
+                  -0.4308337867259979,
+                  -0.09645940363407135,
+                  1.0891218185424805
+                ]
+              },
+              {
+                "triangles": [
+                  2306,
+                  682
+                ],
+                "centroid_a": [
+                  -0.4250269830226898,
+                  -0.0815504789352417,
+                  1.0716850757598877
+                ],
+                "centroid_b": [
+                  -0.4308337867259979,
+                  -0.09645940363407135,
+                  1.0891218185424805
+                ]
+              },
+              {
+                "triangles": [
+                  1032,
+                  2168
+                ],
+                "centroid_a": [
+                  -0.41333115100860596,
+                  -0.07752253860235214,
+                  1.063636064529419
+                ],
+                "centroid_b": [
+                  -0.4100475013256073,
+                  -0.06859201937913895,
+                  1.0577479600906372
+                ]
+              },
+              {
+                "triangles": [
+                  1032,
+                  2171
+                ],
+                "centroid_a": [
+                  -0.41333115100860596,
+                  -0.07752253860235214,
+                  1.063636064529419
+                ],
+                "centroid_b": [
+                  -0.4283587336540222,
+                  -0.10463961958885193,
+                  1.0755956172943115
+                ]
+              },
+              {
+                "triangles": [
+                  1031,
+                  2169
+                ],
+                "centroid_a": [
+                  -0.4212350845336914,
+                  -0.0744231566786766,
+                  1.0593822002410889
+                ],
+                "centroid_b": [
+                  -0.4169212281703949,
+                  -0.06267467141151428,
+                  1.040518045425415
+                ]
+              },
+              {
+                "triangles": [
+                  1031,
+                  2168
+                ],
+                "centroid_a": [
+                  -0.4212350845336914,
+                  -0.0744231566786766,
+                  1.0593822002410889
+                ],
+                "centroid_b": [
+                  -0.4100475013256073,
+                  -0.06859201937913895,
+                  1.0577479600906372
+                ]
+              },
+              {
+                "triangles": [
+                  2300,
+                  2168
+                ],
+                "centroid_a": [
+                  -0.41418349742889404,
+                  -0.08006428182125092,
+                  1.0627870559692383
+                ],
+                "centroid_b": [
+                  -0.4100475013256073,
+                  -0.06859201937913895,
+                  1.0577479600906372
+                ]
+              }
+            ],
+            "selected_triangles": 3476
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.07589780539274216,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.07545316753385123
+      },
+      "proposed": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3399
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3476
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.006539769936352968,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.006524980068206787
+      },
+      "old_source_mount_error": 2.682209014892578e-07,
+      "new_declared_mount_error": 2.682209014892578e-07,
+      "new_offset_from_original_mount_m": [
+        0.14161548018455505,
+        0.0070412009954452515,
+        0.08726027607917786
+      ],
+      "shield_rotation_world_matrix_error": 1.7881393432617188e-07,
+      "body_world_matrix_error": 0.0,
+      "body_local_basis_error": 0.0,
+      "full_tool_matrix_error": 0.0,
+      "full_G_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "old_guard_passed": true,
+      "new_guard_passed": true,
+      "new_guard_failures": []
+    },
+    {
+      "frame": 257,
+      "old": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3399
+          },
+          "r": {
+            "bvh_candidate_pairs": 349,
+            "narrow_phase": {
+              "crossing": 349,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [
+              {
+                "triangles": [
+                  301,
+                  2360
+                ],
+                "centroid_a": [
+                  -0.424914687871933,
+                  -0.04575987160205841,
+                  1.0438874959945679
+                ],
+                "centroid_b": [
+                  -0.4361644387245178,
+                  -0.06423374265432358,
+                  1.0640597343444824
+                ]
+              },
+              {
+                "triangles": [
+                  301,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.424914687871933,
+                  -0.04575987160205841,
+                  1.0438874959945679
+                ],
+                "centroid_b": [
+                  -0.4359407424926758,
+                  -0.05409754440188408,
+                  1.0469980239868164
+                ]
+              },
+              {
+                "triangles": [
+                  203,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.4334908425807953,
+                  -0.045429911464452744,
+                  1.0388182401657104
+                ],
+                "centroid_b": [
+                  -0.44201716780662537,
+                  -0.056017570197582245,
+                  1.0472896099090576
+                ]
+              },
+              {
+                "triangles": [
+                  203,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.4334908425807953,
+                  -0.045429911464452744,
+                  1.0388182401657104
+                ],
+                "centroid_b": [
+                  -0.4359407424926758,
+                  -0.05409754440188408,
+                  1.0469980239868164
+                ]
+              },
+              {
+                "triangles": [
+                  202,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.42834267020225525,
+                  -0.047722041606903076,
+                  1.0317704677581787
+                ],
+                "centroid_b": [
+                  -0.44201716780662537,
+                  -0.056017570197582245,
+                  1.0472896099090576
+                ]
+              },
+              {
+                "triangles": [
+                  202,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.42834267020225525,
+                  -0.047722041606903076,
+                  1.0317704677581787
+                ],
+                "centroid_b": [
+                  -0.4359407424926758,
+                  -0.05409754440188408,
+                  1.0469980239868164
+                ]
+              },
+              {
+                "triangles": [
+                  377,
+                  1400
+                ],
+                "centroid_a": [
+                  -0.43305063247680664,
+                  -0.05498760566115379,
+                  1.036086082458496
+                ],
+                "centroid_b": [
+                  -0.44201716780662537,
+                  -0.056017570197582245,
+                  1.0472896099090576
+                ]
+              },
+              {
+                "triangles": [
+                  377,
+                  2361
+                ],
+                "centroid_a": [
+                  -0.43305063247680664,
+                  -0.05498760566115379,
+                  1.036086082458496
+                ],
+                "centroid_b": [
+                  -0.4359407424926758,
+                  -0.05409754440188408,
+                  1.0469980239868164
+                ]
+              }
+            ],
+            "selected_triangles": 3476
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.07589805126190186,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.07545337959891185
+      },
+      "proposed": {
+        "arms_vs_shield": {
+          "l": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3399
+          },
+          "r": {
+            "bvh_candidate_pairs": 0,
+            "narrow_phase": {
+              "crossing": 0,
+              "coplanar_overlap": 0,
+              "touching": 0,
+              "degenerate": 0,
+              "none": 0
+            },
+            "crossing_examples": [],
+            "selected_triangles": 3476
+          }
+        },
+        "shield_vs_coat": {
+          "bvh_candidate_pairs": 0,
+          "narrow_phase": {
+            "crossing": 0,
+            "coplanar_overlap": 0,
+            "touching": 0,
+            "degenerate": 0,
+            "none": 0
+          },
+          "crossing_examples": []
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344,
+        "shield_actual_surface_samples": 11282,
+        "sampled_unsigned_actual_coat_gap_min_m": 0.006539948750287294,
+        "shield_samples_inside_closed_convex_coat": 0,
+        "minimum_convex_outward_plane_m": 0.006525196135044098
+      },
+      "old_source_mount_error": 3.129243850708008e-07,
+      "new_declared_mount_error": 2.2351741790771484e-07,
+      "new_offset_from_original_mount_m": [
+        0.14161545038223267,
+        0.0070410966873168945,
+        0.08726024627685547
+      ],
+      "shield_rotation_world_matrix_error": 1.4901161193847656e-07,
+      "body_world_matrix_error": 0.0,
+      "body_local_basis_error": 0.0,
+      "full_tool_matrix_error": 0.0,
+      "full_G_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "old_guard_passed": true,
+      "new_guard_passed": true,
+      "new_guard_failures": [],
+      "static_body_world_matrix_error": 0.0
+    }
+  ],
+  "scene_saved": true,
+  "limitations": [
+    "Actual distal arm/shield triangle tests use the existing source-calibrated selection excluding proximal upper-arm attachment joins.",
+    "Unsigned nearest gaps are sampled, not global separation. Closed convex coat containment is conservative and can include actual concavities.",
+    "Shield rotation is unchanged and normal distance deliberately changes to fit the back; flush appearance needs native pixels. Only four poses are inspected, not the complete changed animation.",
+    "R has independent LEFT coat/forearm refusals. This proposal only investigates shield stow."
+  ],
+  "projected_footprint_measurement": {
+    "method": "Exact intervals of ALL selected actual distal arm triangle vertices and ALL shield triangle vertices, projected onto original back-plane LEFT. Max arm coordinate +8mm minus shield right edge gives a separating plane, not a blind offset grid.",
+    "rows": [
+      {
+        "frame": 1,
+        "shield_left_interval_m": [
+          -0.37965227058157325,
+          0.3796522207558155
+        ],
+        "actual_distal_R_left_interval_m": [
+          -0.4898149501532316,
+          -0.2509244019165635
+        ],
+        "required_left_shift_for8mm_projected_separation_m": 0.13672786866500974,
+        "selected_R_vertices": 1871,
+        "selected_shield_vertices": 1258
+      },
+      {
+        "frame": 55,
+        "shield_left_interval_m": [
+          -0.37965217884629965,
+          0.37965218094177544
+        ],
+        "actual_distal_R_left_interval_m": [
+          -0.4905977201415226,
+          -0.2506978502497077
+        ],
+        "required_left_shift_for8mm_projected_separation_m": 0.13695432859659196,
+        "selected_R_vertices": 1870,
+        "selected_shield_vertices": 1258
+      },
+      {
+        "frame": 142,
+        "shield_left_interval_m": [
+          -0.3796521625481546,
+          0.37965219048783183
+        ],
+        "actual_distal_R_left_interval_m": [
+          -0.4685992100276053,
+          -0.24928779061883688
+        ],
+        "required_left_shift_for8mm_projected_separation_m": 0.13836437192931772,
+        "selected_R_vertices": 1871,
+        "selected_shield_vertices": 1258
+      },
+      {
+        "frame": 257,
+        "shield_left_interval_m": [
+          -0.37965218257158995,
+          0.3796521257609129
+        ],
+        "actual_distal_R_left_interval_m": [
+          -0.4793505948036909,
+          -0.24601812800392509
+        ],
+        "required_left_shift_for8mm_projected_separation_m": 0.14163405456766487,
+        "selected_R_vertices": 1871,
+        "selected_shield_vertices": 1258
+      }
+    ],
+    "derived_left_shift_m": 0.14163405456766487
+  },
+  "flush_geometry_measurement": {
+    "method": "First inward-normal hit of closed outward convex actual-R coat hull from actual shield surface samples after lateral separation. Leave8mm normal ray reserve, then require actual triangle and enclosure tests.",
+    "sample_hit_count": 3089,
+    "first_normal_ray_distance_m": 0.09551376849412918,
+    "shield_witness_world_m": [
+      -0.22051739692687988,
+      0.00436604768037796,
+      1.1325358152389526
+    ],
+    "coat_hull_witness_world_m": [
+      -0.21281328797340393,
+      -0.0638946071267128,
+      1.0661730766296387
+    ],
+    "derived_inward_shift_m": 0.08751376849412917,
+    "normal_ray_reserve_m": 0.008
+  },
+  "mount_proposal": {
+    "original_p14_spine02_mount": [
+      [
+        -0.8663068413734436,
+        -0.00021321357053238899,
+        -0.49951231479644775,
+        1.895730383694172e-05
+      ],
+      [
+        -0.4979074001312256,
+        0.08045832067728043,
+        0.8634898066520691,
+        -0.09183043986558914
+      ],
+      [
+        0.04000583291053772,
+        0.9967581629753113,
+        -0.06980779767036438,
+        -0.2673783004283905
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "proposed_spine02_mount": [
+      [
+        -0.8663068413734436,
+        -0.00021321357053238899,
+        -0.49951231479644775,
+        0.14163440465927124
+      ],
+      [
+        -0.4979074001312256,
+        0.08045832067728043,
+        0.8634898066520691,
+        -0.0847892314195633
+      ],
+      [
+        0.04000583291053772,
+        0.9967581629753113,
+        -0.06980779767036438,
+        -0.18011794984340668
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_world_plane_left": [
+      0.9396195411682129,
+      -0.3422205150127411,
+      0.0005026087164878845
+    ],
+    "source_world_plane_up": [
+      -0.13415105640888214,
+      -0.366980642080307,
+      0.9205045700073242
+    ],
+    "source_world_normal_back": [
+      0.31483110785484314,
+      0.8649915456771851,
+      0.39073142409324646
+    ],
+    "source_shield_object_thin_axis": 1,
+    "source_local_extent_m": [
+      0.612000048160553,
+      0.21699999272823334,
+      1.0920000076293945
+    ],
+    "translation_source_world_m": [
+      0.10553008317947388,
+      -0.1241687461733818,
+      -0.034123193472623825
+    ],
+    "translation_spine02_local_m": [
+      0.14161545038223267,
+      0.007041208446025848,
+      0.08726035058498383
+    ],
+    "left_m": 0.14163405456766487,
+    "down_m": 0,
+    "normal_translation_m": -0.087513767182827,
+    "mount_rotation_matrix_error": 0.0
+  },
+  "four_pose_stow_geometry_passed": true,
+  "scene": {
+    "path": "art/hoplite/actions/dig_natural_arms_r38/out/stow_w_frame257.blend",
+    "sha256": "19d968fc32973566aa93705d0c51ce3d3980bee2cb3e68b2cd4c10e12e4d9fc1",
+    "frame_start": 1,
+    "frame_end": 1,
+    "frame_current": 1,
+    "from_motion_frame": 257
+  },
+  "original_raw_asset_fingerprints_unchanged": true,
+  "source_guard_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+  "sampled_native_body_and_contact_preserved": true,
+  "completed": true
+}

@@ -1248,3 +1248,5 @@ fits are local review candidates, not source approval or game changes.
 
 ## Hospitaller Equipment Correction R5 (2026-10-08)
 The author supersedes the non-pommel-only enlargement request: "Well, actually all of it, it looks very tiny". Enlarge the whole one-handed sword, retaining D Arming Sword241012 octagonal pommel, dark-brown grip and original physical hand pose. The author also reports the heater "practically backwards"; its painted face must point outward with a real palm attachment. The 25-percent candidate is an agent-chosen review amount, not an approved final scale. Keep R4 and approved transfers unchanged; no complete action or installation approval is inferred.
+
+2026-10-08 Hoplite R38 confirmed: author wants high hips/soft knees, forward body weight and substantial shoulder/elbow shovel entry followed directly by handle-down levering and dirt extraction. Keep entire corrected BOTH-seed grasps and original p14 anatomy protections. X native/four-view/source bank is a complete unapproved candidate; safe joints and full shield clearance do not approve choreography or retained LEFT elbow garment overlap. Dig/fill sprites/game remain unchanged.

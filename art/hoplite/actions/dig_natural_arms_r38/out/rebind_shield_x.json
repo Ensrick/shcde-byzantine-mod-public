@@ -1,0 +1,187 @@
+{
+  "schema": "hoplite_r38_prop_only_rebind_x/1",
+  "scope": "Only shield transform channels rekeyed. No IK or body/tool/soil animation edits; no full equipment or author approval.",
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/out/hoplite_natural_arms_r38_w.blend",
+      "sha256": "25c408aea331c1e9052b03a6d2b9ead77fc5360a859eacb3073a1acbce1a3476"
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/recipe_full_w.json",
+      "sha256": "ee33f182b706294bb05020d7cf59da27e510fb12289e0144b26b14808d95e56a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/out/build_w.json",
+      "sha256": "2bdc1c3f611ec09670a58e81c59d936108146d6c40119a21bb272575358077dc"
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/build_cycle_w.py",
+      "sha256": "13d2faaaf12c6f7bcd1a7d7241f201746601a10e634815f6354e47312708ecc6"
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/motion_controller_w.py",
+      "sha256": "c300e8d555c8c8076d20509a34eda4f2ab949c2d518af8b86afbc0c8998287d7"
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/out/stow_w2.json",
+      "sha256": "6f058a316e92aaf269fd9c4596375bbe2335999c5cc228730dfb457c948aa3ef"
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/probe_shield_stow_w2.py",
+      "sha256": "62467795f797331f19fb056f92501f9d125f3dc33c5948fd71c7ded37f779686"
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/out/stow_w2_frame257.blend",
+      "sha256": "3036a65e9950b461cf24ce25b7b71acca0b4261f33c0566173ed5fd3295c8058"
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/rebind_shield_x.py",
+      "sha256": "7c85aa9969f28ec5a6c1450a44b57b5a61f6d9d125df989d6fcdefc4e45af7d8"
+    }
+  ],
+  "body_tool_soil_arrays_before": {
+    "Shared_Humanoid_CC0_Rig": {
+      "stable_channel_array_sha256": "a970ec07fb10f39cb0886c0dee8e44546e981e91993f739d18ddb00e61e6be6e",
+      "action_name": "Hoplite_Natural_Arms_R38_W_Shared_Humanoid_CC0_Rig",
+      "curve_count": 650,
+      "key_counts": [
+        589
+      ]
+    },
+    "B3_Shovel": {
+      "stable_channel_array_sha256": "a44256439b9e18d15eb6cb153b2599aaeb1fe0ae548f02c8c6c1bf3499562d61",
+      "action_name": "Hoplite_Natural_Arms_R38_W_B3_Shovel",
+      "curve_count": 10,
+      "key_counts": [
+        589
+      ]
+    },
+    "B3_Soil_Lump": {
+      "stable_channel_array_sha256": "8c1e556b6c646afb3859b29a77e09977e5a9a0cc457e3013be0a0bcc290a839a",
+      "action_name": "Hoplite_Natural_Arms_R38_W_B3_Soil_Lump",
+      "curve_count": 12,
+      "key_counts": [
+        589
+      ]
+    }
+  },
+  "body_tool_soil_arrays_after": {
+    "Shared_Humanoid_CC0_Rig": {
+      "stable_channel_array_sha256": "a970ec07fb10f39cb0886c0dee8e44546e981e91993f739d18ddb00e61e6be6e",
+      "action_name": "Hoplite_Natural_Arms_R38_W_Shared_Humanoid_CC0_Rig",
+      "curve_count": 650,
+      "key_counts": [
+        589
+      ]
+    },
+    "B3_Shovel": {
+      "stable_channel_array_sha256": "a44256439b9e18d15eb6cb153b2599aaeb1fe0ae548f02c8c6c1bf3499562d61",
+      "action_name": "Hoplite_Natural_Arms_R38_W_B3_Shovel",
+      "curve_count": 10,
+      "key_counts": [
+        589
+      ]
+    },
+    "B3_Soil_Lump": {
+      "stable_channel_array_sha256": "8c1e556b6c646afb3859b29a77e09977e5a9a0cc457e3013be0a0bcc290a839a",
+      "action_name": "Hoplite_Natural_Arms_R38_W_B3_Soil_Lump",
+      "curve_count": 12,
+      "key_counts": [
+        589
+      ]
+    }
+  },
+  "body_tool_soil_arrays_saved_reopened": {
+    "Shared_Humanoid_CC0_Rig": {
+      "stable_channel_array_sha256": "a970ec07fb10f39cb0886c0dee8e44546e981e91993f739d18ddb00e61e6be6e",
+      "action_name": "Hoplite_Natural_Arms_R38_W_Shared_Humanoid_CC0_Rig",
+      "curve_count": 650,
+      "key_counts": [
+        589
+      ]
+    },
+    "B3_Shovel": {
+      "stable_channel_array_sha256": "a44256439b9e18d15eb6cb153b2599aaeb1fe0ae548f02c8c6c1bf3499562d61",
+      "action_name": "Hoplite_Natural_Arms_R38_W_B3_Shovel",
+      "curve_count": 10,
+      "key_counts": [
+        589
+      ]
+    },
+    "B3_Soil_Lump": {
+      "stable_channel_array_sha256": "8c1e556b6c646afb3859b29a77e09977e5a9a0cc457e3013be0a0bcc290a839a",
+      "action_name": "Hoplite_Natural_Arms_R38_W_B3_Soil_Lump",
+      "curve_count": 12,
+      "key_counts": [
+        589
+      ]
+    }
+  },
+  "all_protected_channel_arrays_bit_identical": true,
+  "protected_action_names_unchanged": true,
+  "native_half_frame_keys": 589,
+  "shield_action": "Hoplite_Natural_Arms_R38_X_Byzantine_Left_Forearm_Shield",
+  "fixed_spine02_mount": [
+    [
+      -0.8663068413734436,
+      -0.00021321357053238899,
+      -0.49951231479644775,
+      0.23971377313137054
+    ],
+    [
+      -0.4979074001312256,
+      0.08045832067728043,
+      0.8634898066520691,
+      -0.09003761410713196
+    ],
+    [
+      0.04000583291053772,
+      0.9967581629753113,
+      -0.06980779767036438,
+      -0.24511656165122986
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "maximum_keyed_mount_matrix_error": 5.364418029785156e-07,
+  "body_motion_base": {
+    "native": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/out/hoplite_natural_arms_r38_w.blend",
+      "sha256": "25c408aea331c1e9052b03a6d2b9ead77fc5360a859eacb3073a1acbce1a3476"
+    },
+    "recipe": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/recipe_full_w.json",
+      "sha256": "ee33f182b706294bb05020d7cf59da27e510fb12289e0144b26b14808d95e56a"
+    },
+    "build_receipt": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/out/build_w.json",
+      "sha256": "2bdc1c3f611ec09670a58e81c59d936108146d6c40119a21bb272575358077dc"
+    },
+    "builder": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/build_cycle_w.py",
+      "sha256": "13d2faaaf12c6f7bcd1a7d7241f201746601a10e634815f6354e47312708ecc6"
+    },
+    "controller": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/motion_controller_w.py",
+      "sha256": "c300e8d555c8c8076d20509a34eda4f2ab949c2d518af8b86afbc0c8998287d7"
+    }
+  },
+  "saved_native": {
+    "path": "art/hoplite/actions/dig_natural_arms_r38/out/hoplite_natural_arms_r38_x.blend",
+    "sha256": "4ac5b314608cfe0baf2ae45f33652dad5639364996a3716c0715003ae3a6e604"
+  },
+  "recipe": {
+    "path": "art/hoplite/actions/dig_natural_arms_r38/recipe_full_x.json",
+    "sha256": "9b5e42864e85dbd17a9f3bdf092350ba58f0da1fa71c4276beabe43d16869f62"
+  },
+  "author_approved": false,
+  "installed": false,
+  "limitations": [
+    "W2 was reviewed in four static native views. Full X all-frame surfaces remain independently pending.",
+    "The left-offset curved shield has a lower-back air gap; fixed mounting is not an author style approval."
+  ]
+}

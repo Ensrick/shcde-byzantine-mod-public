@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "scope": "POST_SAVE_METADATA_RECOVERY_ONLY_NO_POSE_REPLAY",
+  "status": "SAVED_COMPLETE_CANDIDATE_AUTHOR_PENDING",
+  "approval": false,
+  "installed": false,
+  "inputs": {
+    "saved_native": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/out/hoplite_natural_arms_r38_r.blend",
+      "sha256": "af6978045d0d5071d97f52a28580f4613d27eaf9307c45eb437bb0e1ac974881"
+    },
+    "recipe": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/recipe_full_r.json",
+      "sha256": "231c639d0ea5fe8bfff2bc60ffde93a7970df394e2b867b9bf939986a044b487"
+    },
+    "executed_builder_preserved": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/reference/build_cycle_r_postsave_metadata_error.py",
+      "sha256": "616b6abe923df09620ded11af95525430c2e19b4c7eec25d6f3c2fc6942b4e8c"
+    },
+    "raw_log_preserved": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/out/build_r.log",
+      "sha256": "fac83db8d3d9fd8f963e0d49c2fb5fa6b9ac2f60982f31ac9f8b94529f6e5213"
+    },
+    "path_corrected_builder": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/build_cycle.py",
+      "sha256": "46e528c0558b896b721ea4424169a759087bbbfc9f5270450a30fd6b7b05423b"
+    },
+    "recovery_script": {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/recover_saved_build_receipt.py",
+      "sha256": "4b8fdc519f26ee461461925178e61fae80762911a56c7d46c4e6daff5a5b0c0f"
+    }
+  },
+  "failure": {
+    "stage": "AFTER_NATIVE_SAVE_BEFORE_BUILD_REPORT_WRITE",
+    "error": "ValueError: relative output path could not be made relative to absolute repository ROOT",
+    "original_build_report_written": false,
+    "original_in_memory_fit_rows_unavailable": true,
+    "path_fix": "Resolve recipe/output paths before metadata relative_to(ROOT); no motion/controller/recipe/native change"
+  },
+  "saved_timeline": {
+    "fps": 60,
+    "frame_start": 1,
+    "frame_end": 295,
+    "duration_s": 4.9,
+    "native_half_frame_key_count": 589,
+    "action_name": "Hoplite_Natural_Arms_R38_R",
+    "phase_times": {
+      "ready": 0,
+      "shove": 0.9,
+      "lever": 1.65,
+      "lift": 2.35,
+      "toss": 3.05,
+      "unwind": 3.75,
+      "return": 4.7,
+      "reset": 4.9
+    }
+  },
+  "metadata_checks": {
+    "bound_recipe_hash_matches": true,
+    "complete_scope_marker": true,
+    "author_pending_marker": true,
+    "native_frame_range_matches": true,
+    "native_fps_matches": true,
+    "Shared_Humanoid_CC0_Rig_all_half_frame_keys": true,
+    "Shared_Humanoid_CC0_Rig_linear_keys": true,
+    "B3_Shovel_all_half_frame_keys": true,
+    "B3_Shovel_linear_keys": true,
+    "Byzantine_Left_Forearm_Shield_all_half_frame_keys": true,
+    "Byzantine_Left_Forearm_Shield_linear_keys": true,
+    "B3_Soil_Lump_all_half_frame_keys": true,
+    "B3_Soil_Lump_linear_keys": true
+  },
+  "metadata_checks_passed": true,
+  "actions": {
+    "Shared_Humanoid_CC0_Rig": {
+      "action": "Hoplite_Natural_Arms_R38_R_Shared_Humanoid_CC0_Rig",
+      "curve_count": 650,
+      "key_counts": [
+        589
+      ],
+      "all_exact_half_frame_times": true,
+      "all_linear": true
+    },
+    "B3_Shovel": {
+      "action": "Hoplite_Natural_Arms_R38_R_B3_Shovel",
+      "curve_count": 10,
+      "key_counts": [
+        589
+      ],
+      "all_exact_half_frame_times": true,
+      "all_linear": true
+    },
+    "Byzantine_Left_Forearm_Shield": {
+      "action": "Hoplite_Natural_Arms_R38_R_Byzantine_Left_Forearm_Shield",
+      "curve_count": 10,
+      "key_counts": [
+        589
+      ],
+      "all_exact_half_frame_times": true,
+      "all_linear": true
+    },
+    "B3_Soil_Lump": {
+      "action": "Hoplite_Natural_Arms_R38_R_B3_Soil_Lump",
+      "curve_count": 12,
+      "key_counts": [
+        589
+      ],
+      "all_exact_half_frame_times": true,
+      "all_linear": true
+    }
+  },
+  "verification_scope": "Key coverage and saved recipe/status binding only. Independent saved mechanics and actual surfaces are separate receipts."
+}

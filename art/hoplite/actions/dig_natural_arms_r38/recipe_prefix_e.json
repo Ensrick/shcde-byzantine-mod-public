@@ -1,0 +1,21 @@
+{
+  "schema": "hoplite_r38_connected_arm_stroke/1",
+  "status": "IN_DEVELOPMENT",
+  "motion_scope": "prefix",
+  "fps": 60,
+  "duration": 1.2,
+  "native_samples_per_frame": 2,
+  "phase_times": {
+    "ready": 0,
+    "shove": 1.2
+  },
+  "start_scene": "art/hoplite/actions/dig_natural_arms_r38/out/high_hip_valid_windup_c.blend",
+  "start_sha256": "54a93fa286aa14af84d9baf7cad71b99ae4d618923c26f86e647dbbd67a657bc",
+  "end_scene": "art/hoplite/actions/dig_natural_arms_r38/out/high_hip_valid_shove_c.blend",
+  "end_sha256": "b65ded09abf33a9d780c8eb9e131defdf91b58c58f30a110071644a5d19d28d7",
+  "action_name": "Hoplite_Natural_Arms_R38_Stroke_E",
+  "source_grasps_constant": true,
+  "no_preparation_hip_drop": true,
+  "no_sideways_body_bank": true,
+  "scope": "CONNECTED_SHOVE_ONLY_NO_FULL_ACTION_OR_APPROVAL"
+}
