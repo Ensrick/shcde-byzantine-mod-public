@@ -1,0 +1,153 @@
+{
+  "state": "PROPOSED: equipped static review, author approval pending",
+  "source_scene": "icon_bearer_spathion_fit_r3_LOCAL.blend",
+  "source_sha256": "fe55a37b749c3b716c58f981bceaa99165f54244251cfe3bf55419b8e4e9b425",
+  "source_pointer": "../CURRENT.json",
+  "frame": 265,
+  "scene_saved": false,
+  "geometry_or_pose_changed": false,
+  "all_equipment_visibility_preserved": true,
+  "protected_meshes": 214,
+  "protected_actions": 358,
+  "protected_bones": 65,
+  "protected_non_camera_transforms": 234,
+  "renderer": "Cycles CPU24 samples; saved atlas scene lights",
+  "team_presentation": {
+    "team": "red",
+    "mask_strength": 0.94,
+    "cloth_scale": 0.374
+  },
+  "check_coverage": "Read-only static R3 at frame265. Exact meshes/actions/bone rest and pose/gear transforms/visibility/source bytes; not whole-action contact or game acceptance.",
+  "views": [
+    {
+      "file": "front.png",
+      "label": "Front: sword and sheath",
+      "azimuth_deg": 0,
+      "elevation_deg": 12,
+      "target_m": [
+        0.0,
+        0.0,
+        0.6550365686416626
+      ],
+      "ortho_scale_m": 2.1,
+      "sha256": "cd968e987c5a71386dd886feb5b5c954c6cba401044f4d69b01412c7de6d0543"
+    },
+    {
+      "file": "sword_quarter.png",
+      "label": "Sword side: three-quarter",
+      "azimuth_deg": -45,
+      "elevation_deg": 12,
+      "target_m": [
+        0.0,
+        0.0,
+        0.6550365686416626
+      ],
+      "ortho_scale_m": 2.1,
+      "sha256": "f94b11599f1df967578725779d0f755ab8f411570672db82679ffb5019354644"
+    },
+    {
+      "file": "sword_profile.png",
+      "label": "Sword side: profile",
+      "azimuth_deg": -90,
+      "elevation_deg": 12,
+      "target_m": [
+        0.0,
+        0.0,
+        0.6550365686416626
+      ],
+      "ortho_scale_m": 2.1,
+      "sha256": "ee00b807a4d477ab6b9d0455e0f09bb4b9e7bf750350675de576a1fd4df99d87"
+    },
+    {
+      "file": "sword_rear.png",
+      "label": "Sword side: rear three-quarter",
+      "azimuth_deg": -135,
+      "elevation_deg": 12,
+      "target_m": [
+        0.0,
+        0.0,
+        0.6550365686416626
+      ],
+      "ortho_scale_m": 2.1,
+      "sha256": "b9ccf5d3bd1d8fad98cc3ccf74f03f2501fb77ba226e3bfa53c61a5b6141cb8c"
+    },
+    {
+      "file": "back.png",
+      "label": "Back: cloak and belt",
+      "azimuth_deg": 180,
+      "elevation_deg": 12,
+      "target_m": [
+        0.0,
+        0.0,
+        0.6550365686416626
+      ],
+      "ortho_scale_m": 2.1,
+      "sha256": "57b5f2a4a3cc6dbd93c4ddd5d6238ed2bf98cfff4791b373f4220e505b6800a7"
+    },
+    {
+      "file": "sheath_rear.png",
+      "label": "Sheath side: rear three-quarter",
+      "azimuth_deg": 135,
+      "elevation_deg": 12,
+      "target_m": [
+        0.0,
+        0.0,
+        0.6550365686416626
+      ],
+      "ortho_scale_m": 2.1,
+      "sha256": "23a13979e1bd58e831dd63b3511ac2cd166af581bbb5871685c806a35aa8bd13"
+    },
+    {
+      "file": "sheath_profile.png",
+      "label": "Sheath side: profile",
+      "azimuth_deg": 90,
+      "elevation_deg": 12,
+      "target_m": [
+        0.0,
+        0.0,
+        0.6550365686416626
+      ],
+      "ortho_scale_m": 2.1,
+      "sha256": "ad1864262013e33fd82508b22fdacc5aa01fe2bd82adcde5cf9896e1620d2647"
+    },
+    {
+      "file": "sheath_quarter.png",
+      "label": "Sheath side: three-quarter",
+      "azimuth_deg": 45,
+      "elevation_deg": 12,
+      "target_m": [
+        0.0,
+        0.0,
+        0.6550365686416626
+      ],
+      "ortho_scale_m": 2.1,
+      "sha256": "23b9ac92c55ff98cf8c743b56fa0ccd7a9a1ced30ba2d2c4c38b34fd7aff331a"
+    },
+    {
+      "file": "sword_grip.png",
+      "label": "Drawn sword: palm, guard and blade base",
+      "azimuth_deg": -40,
+      "elevation_deg": 18,
+      "target_m": [
+        -0.3131582736968994,
+        0.09573406726121902,
+        0.7783774733543396
+      ],
+      "ortho_scale_m": 0.72,
+      "sha256": "d582a5ba5754779d188934a86dbea85f673440a9b97d93c5d124bb83a709119a"
+    },
+    {
+      "file": "sheath_belt.png",
+      "label": "Sheath: belt attachment and mouth",
+      "azimuth_deg": 105,
+      "elevation_deg": 18,
+      "target_m": [
+        0.2543761134147644,
+        0.006553378887474537,
+        0.6969635486602783
+      ],
+      "ortho_scale_m": 0.8,
+      "sha256": "033a7d70912a5cecddfe7492244f81e7f7f278548e60f58a781f83cce77c2eb1"
+    }
+  ]
+}
