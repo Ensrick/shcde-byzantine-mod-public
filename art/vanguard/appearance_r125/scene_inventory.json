@@ -1,0 +1,7195 @@
+{
+  "source": {
+    "name": "rest_javelin",
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+    "sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+    "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+    "first": 3808,
+    "samples": [
+      1.0,
+      5.875,
+      10.75,
+      15.625,
+      20.5,
+      25.375,
+      30.25,
+      35.125,
+      40.0,
+      44.875,
+      49.75,
+      54.625,
+      59.5,
+      64.375,
+      69.25,
+      74.125,
+      79.0,
+      83.875,
+      88.75,
+      93.625,
+      98.5,
+      103.375,
+      108.25,
+      113.125,
+      118.0,
+      122.875,
+      127.75,
+      132.625,
+      137.5,
+      142.375,
+      147.25,
+      152.125
+    ],
+    "kind": "idle",
+    "authority": "javelin_palm_r105/manifest.json"
+  },
+  "objects": [
+    {
+      "name": "Shared_Humanoid_CC0_Rig",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "",
+      "dimensions": [
+        0.5628795027732849,
+        1.3533649444580078,
+        1.4628899097442627
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Male_Peasant_Arms",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5503231883049011,
+        0.5863011479377747,
+        0.6693583726882935
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team",
+        "MI_Regular_Male",
+        "Vanguard_r3_Male_Peasant_Arms_Upper_Sleeve_Brown"
+      ]
+    },
+    {
+      "name": "Male_Peasant_Body",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5917463302612305,
+        0.4069274365901947,
+        0.8055967092514038
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "MI_Peasant",
+        "Vanguard_Look2_Linen_Team",
+        "Vanguard_Look2_Skirt_Team",
+        "Vanguard_r3_Male_Peasant_Body_Upper_Sleeve_Brown",
+        "Vanguard_r2_Brown_Padded_Short_Skirt"
+      ]
+    },
+    {
+      "name": "Male_Peasant_Feet",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5955943465232849,
+        0.6762803792953491,
+        0.42732909321784973
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_Look2_Male_Peasant_Feet"
+      ]
+    },
+    {
+      "name": "Male_Peasant_Legs",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5264917612075806,
+        0.4776608943939209,
+        0.5904122591018677
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_Look2_Male_Peasant_Legs"
+      ]
+    },
+    {
+      "name": "Shared_Humanoid_Rectangular_Buckle",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.10400243103504181,
+        0.02115548402070999,
+        0.050473570823669434
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Plain pewter buckle"
+      ]
+    },
+    {
+      "name": "CC0_Eyebrows",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.1229836493730545,
+        0.048102006316185,
+        0.030828118324279785
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Dark eyebrows"
+      ]
+    },
+    {
+      "name": "CC0_Eyes",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.09659647941589355,
+        0.04005513712763786,
+        0.030204296112060547
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "CC0 brown eyes"
+      ]
+    },
+    {
+      "name": "CC0_Head_Only",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.524150013923645,
+        0.23038813471794128,
+        0.29544782638549805
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "CC0 Superhero Male skin"
+      ]
+    },
+    {
+      "name": "Ground",
+      "type": "MESH",
+      "hidden": false,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        200.0,
+        200.0,
+        0.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        -0.004000000189989805
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Ground"
+      ]
+    },
+    {
+      "name": "Byzantine_Padded_Sleeve_L",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.28520482778549194,
+        0.27352529764175415,
+        0.18698632717132568
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team",
+        "Sol_Vanguard_Shoulder_L"
+      ]
+    },
+    {
+      "name": "Byzantine_Padded_Sleeve_R",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.19324150681495667,
+        0.1524432748556137,
+        0.31474804878234863
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team",
+        "Sol_Vanguard_Shoulder_R"
+      ]
+    },
+    {
+      "name": "Byzantine_Quilted_Cuirass",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.4141196608543396,
+        0.33711177110671997,
+        0.2948859930038452
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "armor_leather",
+        "armor_edge"
+      ]
+    },
+    {
+      "name": "Byzantine_Mail_Front_Slit_Liner",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.03739999979734421,
+        0.047999992966651917,
+        0.37349987030029297
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "mail"
+      ]
+    },
+    {
+      "name": "Byzantine_Right_Hand_Spear",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "hand_r",
+      "dimensions": [
+        0.09679681062698364,
+        0.03799999877810478,
+        2.859999895095825
+      ],
+      "location": [
+        -0.25053921341896057,
+        0.17686820030212402,
+        -0.9276601076126099
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "spear_iron",
+        "spear_wood"
+      ]
+    },
+    {
+      "name": "Byzantine_Left_Forearm_Shield",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "lowerarm_l",
+      "dimensions": [
+        0.612000048160553,
+        0.21699999272823334,
+        1.0920000076293945
+      ],
+      "location": [
+        -0.07638978958129883,
+        -0.10241678357124329,
+        -0.11477901041507721
+      ],
+      "rotation": [
+        0.025153284892439842,
+        0.06317884474992752,
+        -1.5421921014785767
+      ],
+      "materials": [
+        "team_colour",
+        "shield_rim",
+        "shield_boss_iron",
+        "shield_back_wood",
+        "belt_leather"
+      ]
+    },
+    {
+      "name": "Byzantine_Fitted_Helmet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "Head",
+      "dimensions": [
+        0.28328371047973633,
+        0.2642393410205841,
+        0.373215913772583
+      ],
+      "location": [
+        -0.02452082186937332,
+        -1.6670777797698975,
+        0.06745005398988724
+      ],
+      "rotation": [
+        -1.6046078205108643,
+        -0.1928560733795166,
+        -0.007312942296266556
+      ],
+      "materials": [
+        "Sol_Vanguard_Helmet",
+        "mail.001"
+      ]
+    },
+    {
+      "name": "Shield_Leather_Forearm_Band",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "dimensions": [
+        0.030000001192092896,
+        0.17917630076408386,
+        0.1980000138282776
+      ],
+      "location": [
+        0.0,
+        2.9802322387695312e-08,
+        -3.725290298461914e-08
+      ],
+      "rotation": [
+        3.725290298461914e-09,
+        -2.7939677238464355e-09,
+        3.434251993894577e-09
+      ],
+      "materials": [
+        "belt_leather"
+      ]
+    },
+    {
+      "name": "Shield_Band_lower_Rivet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "dimensions": [
+        0.014000000432133675,
+        0.006000000052154064,
+        0.014000000432133675
+      ],
+      "location": [
+        0.08500000089406967,
+        -0.022495834156870842,
+        0.017999999225139618
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "shield_boss_iron"
+      ]
+    },
+    {
+      "name": "Shield_Band_upper_Rivet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "dimensions": [
+        0.014000000432133675,
+        0.006000000052154064,
+        0.014000000432133675
+      ],
+      "location": [
+        0.08500000089406967,
+        -0.013756944797933102,
+        0.2160000056028366
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "shield_boss_iron"
+      ]
+    },
+    {
+      "name": "Sol_Lamellar_Coat__r1_reference",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.44858318567276,
+        0.34074264764785767,
+        0.5336110591888428
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Sol_Lamellar_Undercoat"
+      ]
+    },
+    {
+      "name": "Sol_Lamellar_Plates__r1_reference",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.4411536753177643,
+        0.35861915349960327,
+        0.5217742919921875
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0005300282500684261
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Sol_Lamellar_Light",
+        "Sol_Lamellar_Dark"
+      ]
+    },
+    {
+      "name": "Vanguard_Kite_Shield",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "lowerarm_l",
+      "dimensions": [
+        0.5278735756874084,
+        0.15742658078670502,
+        1.1699997186660767
+      ],
+      "location": [
+        -0.11578626185655594,
+        -0.04395255446434021,
+        -0.0007708538323640823
+      ],
+      "rotation": [
+        -0.02515329420566559,
+        -0.06317905336618423,
+        1.5994004011154175
+      ],
+      "materials": [
+        "Kite_Shield_Boss",
+        "Kite_Shield_Leather",
+        "Kite_Shield_Back",
+        "Kite_Shield_Rim",
+        "Kite_Shield_Pad",
+        "Kite_Shield_Straps"
+      ]
+    },
+    {
+      "name": "Vanguard_Sword",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "hand_r",
+      "dimensions": [
+        0.1591838151216507,
+        0.030999988317489624,
+        0.9438460469245911
+      ],
+      "location": [
+        -0.024495244026184082,
+        0.04106391966342926,
+        0.0007626786828041077
+      ],
+      "rotation": [
+        0.11865032464265823,
+        -0.30297520756721497,
+        -1.7829031944274902
+      ],
+      "materials": [
+        "Vanguard_r4_Magpie_Polished",
+        "Vanguard_r4_Magpie_Bright_Steel_Blade"
+      ]
+    },
+    {
+      "name": "Vanguard_Javelin_Throw",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "hand_r",
+      "dimensions": [
+        0.03099999576807022,
+        0.031000003218650818,
+        1.7100002765655518
+      ],
+      "location": [
+        -0.03355512022972107,
+        0.05045377090573311,
+        -0.0028635170310735703
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_Javelin_Wood",
+        "Vanguard_Weapon_Steel",
+        "Vanguard_Shield_Leather"
+      ]
+    },
+    {
+      "name": "Vanguard_Javelin_Left_A",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "hand_l",
+      "dimensions": [
+        0.03099999949336052,
+        0.03099999949336052,
+        1.7100000381469727
+      ],
+      "location": [
+        0.0333150252699852,
+        0.050610728561878204,
+        -0.0046150656417012215
+      ],
+      "rotation": [
+        0.14947621524333954,
+        -0.4281800389289856,
+        -2.8706631660461426
+      ],
+      "materials": [
+        "Vanguard_Javelin_Wood",
+        "Vanguard_Weapon_Steel",
+        "Vanguard_Shield_Leather"
+      ]
+    },
+    {
+      "name": "Vanguard_Javelin_Left_B",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "hand_l",
+      "dimensions": [
+        0.030999988317489624,
+        0.030999980866909027,
+        1.709998607635498
+      ],
+      "location": [
+        0.03816746547818184,
+        0.13841266930103302,
+        -0.29169657826423645
+      ],
+      "rotation": [
+        -0.43089085817337036,
+        0.14342725276947021,
+        1.1748137474060059
+      ],
+      "materials": [
+        "Vanguard_Javelin_Wood",
+        "Vanguard_Weapon_Steel",
+        "Vanguard_Shield_Leather"
+      ]
+    },
+    {
+      "name": "Vanguard_Javelin_Left_C",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "hand_l",
+      "dimensions": [
+        0.030999984592199326,
+        0.030999979004263878,
+        1.7099993228912354
+      ],
+      "location": [
+        0.08999329060316086,
+        0.049370408058166504,
+        -0.2937008738517761
+      ],
+      "rotation": [
+        -0.4065375328063965,
+        0.07192258536815643,
+        1.2349486351013184
+      ],
+      "materials": [
+        "Vanguard_Javelin_Wood",
+        "Vanguard_Weapon_Steel",
+        "Vanguard_Shield_Leather"
+      ]
+    },
+    {
+      "name": "B1_UAL2_Donor",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.6530416011810303,
+        0.7787308692932129,
+        1.5951931476593018
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "B1_UAL2_Donor",
+      "bone": "",
+      "dimensions": [
+        0.6448124647140503,
+        0.7864365577697754,
+        1.606223225593567
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.001",
+        "M_Joints.001"
+      ]
+    },
+    {
+      "name": "B1_UAL1_Donor",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.6427057981491089,
+        0.6879775524139404,
+        1.640045404434204
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.001",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "B1_UAL1_Donor",
+      "bone": "",
+      "dimensions": [
+        0.6391850113868713,
+        0.6944189071655273,
+        1.7036142349243164
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.002",
+        "M_Joints.002"
+      ]
+    },
+    {
+      "name": "B1_UAL1_Donor.001",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.6284894943237305,
+        0.8978207111358643,
+        1.6235491037368774
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.002",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "B1_UAL1_Donor.001",
+      "bone": "",
+      "dimensions": [
+        0.6307966709136963,
+        0.9403020143508911,
+        1.7684547901153564
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main",
+        "M_Joints"
+      ]
+    },
+    {
+      "name": "B1_UAL1_Donor.002",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.8236856460571289,
+        1.410461187362671,
+        1.4852709770202637
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.003",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "B1_UAL1_Donor.002",
+      "bone": "",
+      "dimensions": [
+        0.7887169122695923,
+        1.3740065097808838,
+        1.576171636581421
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.003",
+        "M_Joints.003"
+      ]
+    },
+    {
+      "name": "B1_UAL1_Donor.003",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.8236856460571289,
+        1.410461187362671,
+        1.4852709770202637
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.004",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "B1_UAL1_Donor.003",
+      "bone": "",
+      "dimensions": [
+        0.7887169122695923,
+        1.3740065097808838,
+        1.576171636581421
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.004",
+        "M_Joints.004"
+      ]
+    },
+    {
+      "name": "B1_UAL1_Donor.004",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.8236856460571289,
+        1.410461187362671,
+        1.4852709770202637
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.005",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "B1_UAL1_Donor.004",
+      "bone": "",
+      "dimensions": [
+        0.7887169122695923,
+        1.3740065097808838,
+        1.576171636581421
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.005",
+        "M_Joints.005"
+      ]
+    },
+    {
+      "name": "B1_UAL2_Donor.001",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.5716671347618103,
+        0.7428412437438965,
+        1.641918420791626
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.006",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "B1_UAL2_Donor.001",
+      "bone": "",
+      "dimensions": [
+        0.5898343324661255,
+        0.7324053049087524,
+        1.7828091382980347
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.006",
+        "M_Joints.006"
+      ]
+    },
+    {
+      "name": "Vanguard_Death_Shield",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "lowerarm_l",
+      "dimensions": [
+        0.527873694896698,
+        0.15742658078670502,
+        1.1700000762939453
+      ],
+      "location": [
+        0.2387726604938507,
+        -0.18804803490638733,
+        1.140908122062683
+      ],
+      "rotation": [
+        -0.025153296068310738,
+        -0.0631788969039917,
+        1.5994004011154175
+      ],
+      "materials": [
+        "Kite_Shield_Boss",
+        "Kite_Shield_Leather",
+        "Kite_Shield_Back",
+        "Kite_Shield_Rim",
+        "Kite_Shield_Pad",
+        "Kite_Shield_Straps"
+      ]
+    },
+    {
+      "name": "Vanguard_Death_Sword",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "hand_r",
+      "dimensions": [
+        0.15918387472629547,
+        0.03099999763071537,
+        0.9438463449478149
+      ],
+      "location": [
+        -0.2735573649406433,
+        -0.22921603918075562,
+        0.9376914501190186
+      ],
+      "rotation": [
+        0.3238770365715027,
+        -0.02370009757578373,
+        -2.9031054973602295
+      ],
+      "materials": [
+        "Magpie_Sword"
+      ]
+    },
+    {
+      "name": "Vanguard_Death_Javelin",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "",
+      "dimensions": [
+        0.03099999949336052,
+        0.03099999949336052,
+        1.7100002765655518
+      ],
+      "location": [
+        -0.374820739030838,
+        -0.24064166843891144,
+        1.3632694482803345
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_Javelin_Wood",
+        "Vanguard_Weapon_Steel",
+        "Vanguard_Shield_Leather"
+      ]
+    },
+    {
+      "name": "Vanguard_Death_Spare_b",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "hand_l",
+      "dimensions": [
+        0.03099999949336052,
+        0.03099999763071537,
+        1.709999918937683
+      ],
+      "location": [
+        0.04713483899831772,
+        -0.2899206280708313,
+        1.1459872722625732
+      ],
+      "rotation": [
+        0.07544942200183868,
+        -0.26965513825416565,
+        -0.2764904499053955
+      ],
+      "materials": [
+        "Vanguard_Javelin_Wood",
+        "Vanguard_Weapon_Steel",
+        "Vanguard_Shield_Leather"
+      ]
+    },
+    {
+      "name": "Vanguard_Death_Spare_c",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "hand_l",
+      "dimensions": [
+        0.03099999949336052,
+        0.03099999763071537,
+        1.709999918937683
+      ],
+      "location": [
+        0.04713483899831772,
+        -0.2899206280708313,
+        1.1459872722625732
+      ],
+      "rotation": [
+        0.07544942200183868,
+        -0.26965513825416565,
+        -0.2764904499053955
+      ],
+      "materials": [
+        "Vanguard_Javelin_Wood",
+        "Vanguard_Weapon_Steel",
+        "Vanguard_Shield_Leather"
+      ]
+    },
+    {
+      "name": "Vanguard_Death_Arrow",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "spine_03",
+      "dimensions": [
+        0.18299995362758636,
+        0.21131017804145813,
+        1.000000238418579
+      ],
+      "location": [
+        -0.10004915297031403,
+        -0.1262345314025879,
+        0.11723098903894424
+      ],
+      "rotation": [
+        -0.20868101716041565,
+        -0.18802164494991302,
+        0.19927281141281128
+      ],
+      "materials": [
+        "Vanguard_Death_Arrow_Wood",
+        "Vanguard_Death_Arrow_Vane"
+      ]
+    },
+    {
+      "name": "Vanguard_Death_Blood",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "",
+      "dimensions": [
+        0.832484245300293,
+        0.6537904739379883,
+        0.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_Death_Blood_Red"
+      ]
+    },
+    {
+      "name": "Vanguard_Kite_Shield_Melee",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.527873694896698,
+        0.15742658078670502,
+        1.1700000762939453
+      ],
+      "location": [
+        0.25133299827575684,
+        -0.17191900312900543,
+        1.1366339921951294
+      ],
+      "rotation": [
+        -0.025153296068310738,
+        -0.0631788969039917,
+        1.5994004011154175
+      ],
+      "materials": [
+        "Kite_Shield_Boss",
+        "Kite_Shield_Leather",
+        "Kite_Shield_Back",
+        "Kite_Shield_Rim",
+        "Kite_Shield_Pad",
+        "Kite_Shield_Straps"
+      ]
+    },
+    {
+      "name": "Vanguard_War_Helmet",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "Head",
+      "dimensions": [
+        0.1966799944639206,
+        0.26672208309173584,
+        0.3023674190044403
+      ],
+      "location": [
+        -0.0018199996557086706,
+        0.034803807735443115,
+        0.01669999398291111
+      ],
+      "rotation": [
+        -1.570796251296997,
+        -1.0976651587668584e-08,
+        2.0236283759800244e-09
+      ],
+      "materials": [
+        "Vanguard_Bold_Scratches_Helmet_R32_0",
+        "Vanguard_Bold_Scratches_Helmet_R32_1"
+      ]
+    },
+    {
+      "name": "Vanguard_Belt_Scabbard",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "pelvis",
+      "dimensions": [
+        0.06320001184940338,
+        0.03199999779462814,
+        0.839099645614624
+      ],
+      "location": [
+        0.17506104707717896,
+        0.08842206001281738,
+        -0.03934822976589203
+      ],
+      "rotation": [
+        -0.05229073390364647,
+        1.6742031574249268,
+        -1.5707961320877075
+      ],
+      "materials": [
+        "Vanguard_Scabbard_Leather",
+        "Vanguard_Weapon_Steel"
+      ]
+    },
+    {
+      "name": "Vanguard_Sword_Sheathed",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "pelvis",
+      "dimensions": [
+        0.15918388962745667,
+        0.03099999949336052,
+        0.9438464045524597
+      ],
+      "location": [
+        0.17506104707717896,
+        0.08842206001281738,
+        -0.03934822976589203
+      ],
+      "rotation": [
+        -0.05229073390364647,
+        1.6742031574249268,
+        -1.5707961320877075
+      ],
+      "materials": [
+        "Magpie_Sword"
+      ]
+    },
+    {
+      "name": "Sol_Lamellar_Coat",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5196051597595215,
+        0.3470918536186218,
+        0.5336110591888428
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r2_Dark_Brown_Lamellar_Backing"
+      ]
+    },
+    {
+      "name": "Sol_Lamellar_Plates",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.4981870651245117,
+        0.36635246872901917,
+        0.5217742919921875
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0005300282500684261
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r2_Sol_Lamellar_Light.002",
+        "Vanguard_r2_Sol_Lamellar_Dark.002"
+      ]
+    },
+    {
+      "name": "Vanguard_r5_Scabbard_Suspension",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "pelvis",
+      "dimensions": [
+        0.041402582079172134,
+        0.027312984690070152,
+        0.0534367710351944
+      ],
+      "location": [
+        0.17506104707717896,
+        0.08842206001281738,
+        -0.03934822976589203
+      ],
+      "rotation": [
+        -0.052290987223386765,
+        1.6742031574249268,
+        -1.5707956552505493
+      ],
+      "materials": [
+        "Vanguard_Scabbard_Leather"
+      ]
+    },
+    {
+      "name": "Vanguard_r8_Padded_Coif",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.18458299338817596,
+        0.21374112367630005,
+        0.26796698570251465
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r7_Brown_Padded_Coif"
+      ]
+    },
+    {
+      "name": "Vanguard_r8_Head_With_Coif",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.524150013923645,
+        0.23038813471794128,
+        0.29544782638549805
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "CC0 Superhero Male skin"
+      ]
+    },
+    {
+      "name": "Vanguard_Fantasy_Scale_Torso_Skirt_R17",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5026950240135193,
+        0.4338717460632324,
+        0.7456206679344177
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_Nordwar_Scale_Original_PBR_R17"
+      ]
+    },
+    {
+      "name": "Vanguard_Scale_Padded_Armhole_Lining_R17",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5165754556655884,
+        0.25464585423469543,
+        0.40016257762908936
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r3_Male_Peasant_Body_Upper_Sleeve_Brown"
+      ]
+    },
+    {
+      "name": "Vanguard_Fitted_Padded_Shoulders_R21",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5917463302612305,
+        0.4069274365901947,
+        0.8055967092514038
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "MI_Peasant",
+        "Vanguard_Look2_Linen_Team",
+        "Vanguard_Look2_Skirt_Team",
+        "Vanguard_r3_Male_Peasant_Body_Upper_Sleeve_Brown",
+        "Vanguard_r2_Brown_Padded_Short_Skirt"
+      ]
+    },
+    {
+      "name": "Vanguard_Fitted_Armhole_Lining_R21",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5165754556655884,
+        0.25280123949050903,
+        0.40016257762908936
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r3_Male_Peasant_Body_Upper_Sleeve_Brown"
+      ]
+    },
+    {
+      "name": "Vanguard_Fitted_Padded_Shoulders_R22",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5917463302612305,
+        0.4069274365901947,
+        0.8055967092514038
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "MI_Peasant",
+        "Vanguard_Look2_Linen_Team",
+        "Vanguard_Look2_Skirt_Team",
+        "Vanguard_r3_Male_Peasant_Body_Upper_Sleeve_Brown",
+        "Vanguard_r2_Brown_Padded_Short_Skirt"
+      ]
+    },
+    {
+      "name": "Vanguard_Fitted_Armhole_Lining_R22",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.5165754556655884,
+        0.2504086196422577,
+        0.3836740255355835
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r3_Male_Peasant_Body_Upper_Sleeve_Brown"
+      ]
+    },
+    {
+      "name": "Vanguard_Donor_Upper_Section_R23_L",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "upperarm_l",
+      "dimensions": [
+        0.16784800589084625,
+        0.2952810525894165,
+        0.2255139946937561
+      ],
+      "location": [
+        5.3551048040390015e-08,
+        -0.24156156182289124,
+        1.0523945093154907e-07
+      ],
+      "rotation": [
+        -2.1420419216156006e-08,
+        3.9898639947466563e-17,
+        3.725290298461914e-09
+      ],
+      "materials": [
+        "Vanguard_Nordwar_Scale_Original_PBR_R17"
+      ]
+    },
+    {
+      "name": "Vanguard_Donor_Upper_Section_R23_R",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "upperarm_r",
+      "dimensions": [
+        0.16838806867599487,
+        0.30093055963516235,
+        0.2250068187713623
+      ],
+      "location": [
+        1.1641532182693481e-09,
+        -0.2269158661365509,
+        4.6566128730773926e-09
+      ],
+      "rotation": [
+        4.770490386116832e-18,
+        -3.725290298461914e-09,
+        -2.5611375242817758e-09
+      ],
+      "materials": [
+        "Vanguard_Nordwar_Scale_Original_PBR_R17"
+      ]
+    },
+    {
+      "name": "Vanguard_Leather_Scale_Arms_R24_L",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "upperarm_l",
+      "dimensions": [
+        0.16784794628620148,
+        0.2952810823917389,
+        0.22551393508911133
+      ],
+      "location": [
+        5.3551048040390015e-08,
+        -0.24156156182289124,
+        1.0523945093154907e-07
+      ],
+      "rotation": [
+        -2.1420419216156006e-08,
+        3.9898639947466563e-17,
+        3.725290298461914e-09
+      ],
+      "materials": [
+        "Vanguard_Nordwar_Scale_Original_PBR_R17",
+        "Vanguard_Pants_Matched_Leather_Scales_R24"
+      ]
+    },
+    {
+      "name": "Vanguard_Leather_Scale_Arms_R24_R",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "upperarm_r",
+      "dimensions": [
+        0.16838803887367249,
+        0.3009305000305176,
+        0.22500678896903992
+      ],
+      "location": [
+        1.1641532182693481e-09,
+        -0.2269158661365509,
+        4.6566128730773926e-09
+      ],
+      "rotation": [
+        4.770490386116832e-18,
+        -3.725290298461914e-09,
+        -2.5611375242817758e-09
+      ],
+      "materials": [
+        "Vanguard_Nordwar_Scale_Original_PBR_R17",
+        "Vanguard_Pants_Matched_Leather_Scales_R24"
+      ]
+    },
+    {
+      "name": "Vanguard_Neck_Collar_Fit_R29",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.19000187516212463,
+        0.22053226828575134,
+        0.32353997230529785
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "CC0 Superhero Male skin"
+      ]
+    },
+    {
+      "name": "R35_Quaternius_Standing_Source",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.745187520980835,
+        0.6879774332046509,
+        1.6423014402389526
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.007",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "R35_Quaternius_Standing_Source",
+      "bone": "",
+      "dimensions": [
+        1.9444541931152344,
+        0.36959850788116455,
+        1.8287169933319092
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.007",
+        "M_Joints.007"
+      ]
+    },
+    {
+      "name": "R37_Quaternius_Idle_Source",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.745187520980835,
+        0.6879774332046509,
+        1.6423014402389526
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.008",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "R37_Quaternius_Idle_Source",
+      "bone": "",
+      "dimensions": [
+        1.9444541931152344,
+        0.36959850788116455,
+        1.8287169933319092
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.008",
+        "M_Joints.008"
+      ]
+    },
+    {
+      "name": "R40_Quaternius_Sword_Idle_Source",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9834153652191162,
+        0.3459860682487488,
+        1.680403470993042
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.009",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "R40_Quaternius_Sword_Idle_Source",
+      "bone": "",
+      "dimensions": [
+        1.9444541931152344,
+        0.36959850788116455,
+        1.8287169933319092
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.009",
+        "M_Joints.009"
+      ]
+    },
+    {
+      "name": "R49_Quaternius_Punch_Source",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.6427057981491089,
+        0.6879775524139404,
+        1.640045404434204
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.010",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "R49_Quaternius_Punch_Source",
+      "bone": "",
+      "dimensions": [
+        1.9444541931152344,
+        0.36959850788116455,
+        1.8287169933319092
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.010",
+        "M_Joints.010"
+      ]
+    },
+    {
+      "name": "R50_Quaternius_Punch_Source",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.7466527819633484,
+        0.6879775524139404,
+        1.642094612121582
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.011",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "R50_Quaternius_Punch_Source",
+      "bone": "",
+      "dimensions": [
+        1.9444541931152344,
+        0.36959850788116455,
+        1.8287169933319092
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.011",
+        "M_Joints.011"
+      ]
+    },
+    {
+      "name": "R58 original-bind donor proxy",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.5919662714004517,
+        1.8363100290298462,
+        1.0502989292144775
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "R58 Quaternius original Melee Hook reference",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.6602375507354736,
+        1.2096854448318481,
+        1.3222589492797852
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.012",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "R58 Quaternius original Melee Hook reference",
+      "bone": "",
+      "dimensions": [
+        1.9444541931152344,
+        0.36959850788116455,
+        1.8287169933319092
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.012",
+        "M_Joints.012"
+      ]
+    },
+    {
+      "name": "Vanguard_Closed_Brown_Torso_Lining_R60",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Vanguard_R73_Original_Motion_Review_Rig",
+      "bone": "",
+      "dimensions": [
+        0.415243923664093,
+        0.2738310992717743,
+        0.3654665946960449
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Vanguard_r3_Male_Peasant_Body_Upper_Sleeve_Brown"
+      ]
+    },
+    {
+      "name": "Vanguard_R73_Original_Motion_Review_Rig",
+      "type": "ARMATURE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "",
+      "dimensions": [
+        0.5550488233566284,
+        1.3276983499526978,
+        1.4901540279388428
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Armature",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        0.7773045301437378,
+        0.6903973817825317,
+        1.6424694061279297
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Mannequin.013",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Armature",
+      "bone": "",
+      "dimensions": [
+        0.746376097202301,
+        0.6927752494812012,
+        1.7836997509002686
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "M_Main.013",
+        "M_Joints.013"
+      ]
+    },
+    {
+      "name": "Icosphere",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.001",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.002",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.003",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.004",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.005",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.006",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.007",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.008",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.009",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.010",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.011",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.012",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    },
+    {
+      "name": "Icosphere.013",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "dimensions": [
+        1.9021157026290894,
+        1.9999998807907104,
+        2.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": []
+    }
+  ],
+  "materials": [
+    {
+      "name": "armor_edge",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.059253521263599396,
+            0.01960664801299572,
+            0.00854038167744875,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.7699999809265137
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "armor_edge_texture",
+          "type": "TEX_IMAGE",
+          "image": "strap_leather_dark.png"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "armor_edge_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "armor_leather",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.15487249195575714,
+            0.059253521263599396,
+            0.02451501414179802,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.7599999904632568
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "armor_leather_texture",
+          "type": "TEX_IMAGE",
+          "image": "quilted_leather_brown.png.001"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "armor_leather_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "belt_leather",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.06372379511594772,
+            0.02451501414179802,
+            0.00854038167744875,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.6000000238418579
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "belt_leather_texture",
+          "type": "TEX_IMAGE",
+          "image": "strap_leather_dark.png.001"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "belt_leather_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "CC0 brown eyes",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.3799999952316284
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "T_Eye_Brown.png"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "CC0 Superhero Male skin",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8199999928474426
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "T_Superhero_Male_Dark.png"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Dark eyebrows",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.03999999910593033,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8199999928474426
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Ground",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.2800000011920929,
+            0.3199999928474426,
+            0.3400000035762787,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8199999928474426
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Kite_Shield_Back",
+      "team": true,
+      "props": {
+        "gear_model": "kite_shield",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAKite_Shield_Back\", name=\"team_images\", address=0x0000020108BF3EA0>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Kite_Shield_wood_sample_R13"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Kite_Shield_Boss",
+      "team": false,
+      "props": {
+        "gear_model": "kite_shield"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.8999999761581421,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Kite_Shield_metal_1_albedo"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Kite_Shield_Leather",
+      "team": true,
+      "props": {
+        "gear_model": "kite_shield",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAKite_Shield_Leather\", name=\"team_images\", address=0x0000020108BF37E0>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Kite_Shield_lether_3_sample_R13"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Kite_Shield_Pad",
+      "team": true,
+      "props": {
+        "gear_model": "kite_shield",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAKite_Shield_Pad\", name=\"team_images\", address=0x0000020108BF32A0>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Kite_Shield_lether_1_sample_R13"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Kite_Shield_Rim",
+      "team": false,
+      "props": {
+        "gear_model": "kite_shield"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.8999999761581421,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Kite_Shield_letner_4_albedo"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Kite_Shield_Straps",
+      "team": true,
+      "props": {
+        "gear_model": "kite_shield",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAKite_Shield_Straps\", name=\"team_images\", address=0x0000020108BF2BE0>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Kite_Shield_lether_2_sample_R13"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.001",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40037965774536133,
+            0.13159601390361786,
+            0.7071905136108398,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.002",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.003",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.004",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.005",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.006",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40037965774536133,
+            0.13159601390361786,
+            0.7071905136108398,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.007",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.008",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.009",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.010",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40197500586509705,
+            0.132868230342865,
+            0.7083759903907776,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.011",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40037965774536133,
+            0.13159601390361786,
+            0.7071905136108398,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.012",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40037965774536133,
+            0.13159601390361786,
+            0.7071905136108398,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Joints.013",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.40037965774536133,
+            0.13159601390361786,
+            0.7071905136108398,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.001",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.8007264733314514,
+            0.40298932790756226,
+            0.0429254025220871,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.002",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.003",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.004",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.005",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.006",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.8007264733314514,
+            0.40298932790756226,
+            0.0429254025220871,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.007",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.008",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.009",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.010",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.7990983128547668,
+            0.40197819471359253,
+            0.042311523109674454,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.011",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.8007264733314514,
+            0.40298932790756226,
+            0.0429254025220871,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.012",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.8007264733314514,
+            0.40298932790756226,
+            0.0429254025220871,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "M_Main.013",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.8007264733314514,
+            0.40298932790756226,
+            0.0429254025220871,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Magpie_Sword",
+      "team": false,
+      "props": {
+        "gear_model": "magpie"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.6000000238418579,
+          "roughness": 0.44999998807907104
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Magpie_Base_Colour"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "mail",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.1259673833847046,
+            0.13286831974983215,
+            0.1473190039396286,
+            1.0
+          ],
+          "metallic": 0.44999998807907104,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "mail_texture",
+          "type": "TEX_IMAGE",
+          "image": "chainmail_dark.png"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "mail_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "mail.001",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.1259673833847046,
+            0.13286831974983215,
+            0.1473190039396286,
+            1.0
+          ],
+          "metallic": 0.44999998807907104,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "mail_texture",
+          "type": "TEX_IMAGE",
+          "image": "chainmail_dark.png.001"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "mail_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Material",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "MI_Peasant",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Mix",
+          "type": "MIX"
+        },
+        {
+          "name": "Color Attribute",
+          "type": "VERTEX_COLOR"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_BaseColor"
+        },
+        {
+          "name": "Separate Color",
+          "type": "SEPARATE_COLOR"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_ORM"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_Normal"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Color Attribute",
+          "Color",
+          "Mix",
+          "B"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ]
+      ]
+    },
+    {
+      "name": "MI_Regular_Male",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Mix",
+          "type": "MIX"
+        },
+        {
+          "name": "Color Attribute",
+          "type": "VERTEX_COLOR"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "T_Regular_Male_Dark_BaseColor"
+        },
+        {
+          "name": "Math",
+          "type": "MATH"
+        },
+        {
+          "name": "Separate Color",
+          "type": "SEPARATE_COLOR"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "T_Regular_Male_Roughness"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "T_Regular_Male_Normal"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Color Attribute",
+          "Color",
+          "Mix",
+          "B"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Math",
+          "Value"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ]
+      ]
+    },
+    {
+      "name": "Plain pewter buckle",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.5099999904632568,
+            0.550000011920929,
+            0.5400000214576721,
+            1.0
+          ],
+          "metallic": 0.7200000286102295,
+          "roughness": 0.3700000047683716
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "shield_back_wood",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.17064493894577026,
+            0.08353512734174728,
+            0.027211781591176987,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.800000011920929
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "shield_back_wood_texture",
+          "type": "TEX_IMAGE",
+          "image": "shield_back_wood.png"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "shield_back_wood_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "shield_boss_iron",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.19599418342113495,
+            0.2049017697572708,
+            0.22341398894786835,
+            1.0
+          ],
+          "metallic": 0.800000011920929,
+          "roughness": 0.3499999940395355
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "shield_boss_iron_texture",
+          "type": "TEX_IMAGE",
+          "image": "iron_dark.png"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "shield_boss_iron_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "shield_rim",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.07323895394802094,
+            0.03310476616024971,
+            0.0134117491543293,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.6000000238418579
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Sol_Lamellar_Dark",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.23296001553535461,
+            0.254800021648407,
+            0.27300000190734863,
+            1.0
+          ],
+          "metallic": 0.6000000238418579,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Sol_Lamellar_Light",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.3020800054073334,
+            0.3303999900817871,
+            0.3540000021457672,
+            1.0
+          ],
+          "metallic": 0.6000000238418579,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Sol_Lamellar_Undercoat",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.2687999904155731,
+            0.2939999997615814,
+            0.3149999976158142,
+            1.0
+          ],
+          "metallic": 0.2800000011920929,
+          "roughness": 0.7200000286102295
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Sol_Vanguard_Helmet",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.6399999856948853,
+            0.699999988079071,
+            0.75,
+            1.0
+          ],
+          "metallic": 0.8999999761581421,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Sol_Vanguard_Shoulder_L",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.22016000747680664,
+            0.24079999327659607,
+            0.257999986410141,
+            1.0
+          ],
+          "metallic": 0.6000000238418579,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Sol_Vanguard_Shoulder_R",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.22016000747680664,
+            0.24079999327659607,
+            0.257999986410141,
+            1.0
+          ],
+          "metallic": 0.6000000238418579,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "spear_iron",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.34239163994789124,
+            0.3546920716762543,
+            0.3931231200695038,
+            1.0
+          ],
+          "metallic": 0.8500000238418579,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "spear_wood",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.21404114365577698,
+            0.10653922706842422,
+            0.03310476616024971,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "spear_wood_texture",
+          "type": "TEX_IMAGE",
+          "image": "spear_wood.png"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "spear_wood_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "team_colour",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.31854677200317383,
+            0.010022825561463833,
+            0.010022825561463833,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "team_colour_texture",
+          "type": "TEX_IMAGE",
+          "image": "shield_paint.png"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "team_colour_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Bold_Scratches_Helmet_R32_0",
+      "team": false,
+      "props": {
+        "gear_model": "war_helmet",
+        "team_colour": "0.0",
+        "material_role": "Image-generated scratch/wear map, armor-matched steel hue; original fine finish retained; not retouched sprites"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.2926969826221466,
+            0.29245126247406006,
+            0.47069865465164185,
+            1.0
+          ],
+          "metallic": 0.805882453918457,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "r2 steel microfinish",
+          "type": "TEX_NOISE"
+        },
+        {
+          "name": "Bump",
+          "type": "BUMP"
+        },
+        {
+          "name": "R31 model-local surface coordinates",
+          "type": "TEX_COORD"
+        },
+        {
+          "name": "R31 enlarge visible scratch marks",
+          "type": "VECT_MATH"
+        },
+        {
+          "name": "R31 centered texture window",
+          "type": "VECT_MATH"
+        },
+        {
+          "name": "R31 image-generated scratches",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_Helmet_Bold_Scratches_R32"
+        },
+        {
+          "name": "R31 scratch detail scalar",
+          "type": "RGBTOBW"
+        },
+        {
+          "name": "R31 controlled wear tone",
+          "type": "MAP_RANGE"
+        },
+        {
+          "name": "R31 retain armor-matched steel color",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.2926969826221466,
+              0.29245126247406006,
+              0.47069865465164185,
+              1.0
+            ],
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "R31 scratches and rubbed polish",
+          "type": "MAP_RANGE"
+        },
+        {
+          "name": "R31 shallow scratch relief",
+          "type": "BUMP"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "r2 steel microfinish",
+          "Fac",
+          "Bump",
+          "Height"
+        ],
+        [
+          "R31 model-local surface coordinates",
+          "Generated",
+          "R31 enlarge visible scratch marks",
+          "Vector"
+        ],
+        [
+          "R31 enlarge visible scratch marks",
+          "Vector",
+          "R31 centered texture window",
+          "Vector"
+        ],
+        [
+          "R31 centered texture window",
+          "Vector",
+          "R31 image-generated scratches",
+          "Vector"
+        ],
+        [
+          "R31 image-generated scratches",
+          "Color",
+          "R31 scratch detail scalar",
+          "Color"
+        ],
+        [
+          "R31 scratch detail scalar",
+          "Val",
+          "R31 controlled wear tone",
+          "Value"
+        ],
+        [
+          "R31 controlled wear tone",
+          "Result",
+          "R31 retain armor-matched steel color",
+          "Color2"
+        ],
+        [
+          "R31 retain armor-matched steel color",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "R31 scratch detail scalar",
+          "Val",
+          "R31 scratches and rubbed polish",
+          "Value"
+        ],
+        [
+          "R31 scratches and rubbed polish",
+          "Result",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Bump",
+          "Normal",
+          "R31 shallow scratch relief",
+          "Normal"
+        ],
+        [
+          "R31 scratch detail scalar",
+          "Val",
+          "R31 shallow scratch relief",
+          "Height"
+        ],
+        [
+          "R31 shallow scratch relief",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Bold_Scratches_Helmet_R32_1",
+      "team": false,
+      "props": {
+        "gear_model": "war_helmet",
+        "team_colour": "0.0",
+        "material_role": "Image-generated scratch/wear map, armor-matched steel hue; original fine finish retained; not retouched sprites"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.24879243969917297,
+            0.24858355522155762,
+            0.40009385347366333,
+            1.0
+          ],
+          "metallic": 0.805882453918457,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "r2 steel microfinish",
+          "type": "TEX_NOISE"
+        },
+        {
+          "name": "Bump",
+          "type": "BUMP"
+        },
+        {
+          "name": "R31 model-local surface coordinates",
+          "type": "TEX_COORD"
+        },
+        {
+          "name": "R31 enlarge visible scratch marks",
+          "type": "VECT_MATH"
+        },
+        {
+          "name": "R31 centered texture window",
+          "type": "VECT_MATH"
+        },
+        {
+          "name": "R31 image-generated scratches",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_Helmet_Bold_Scratches_R32"
+        },
+        {
+          "name": "R31 scratch detail scalar",
+          "type": "RGBTOBW"
+        },
+        {
+          "name": "R31 controlled wear tone",
+          "type": "MAP_RANGE"
+        },
+        {
+          "name": "R31 retain armor-matched steel color",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.24879243969917297,
+              0.24858355522155762,
+              0.40009385347366333,
+              1.0
+            ],
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "R31 scratches and rubbed polish",
+          "type": "MAP_RANGE"
+        },
+        {
+          "name": "R31 shallow scratch relief",
+          "type": "BUMP"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "r2 steel microfinish",
+          "Fac",
+          "Bump",
+          "Height"
+        ],
+        [
+          "R31 model-local surface coordinates",
+          "Generated",
+          "R31 enlarge visible scratch marks",
+          "Vector"
+        ],
+        [
+          "R31 enlarge visible scratch marks",
+          "Vector",
+          "R31 centered texture window",
+          "Vector"
+        ],
+        [
+          "R31 centered texture window",
+          "Vector",
+          "R31 image-generated scratches",
+          "Vector"
+        ],
+        [
+          "R31 image-generated scratches",
+          "Color",
+          "R31 scratch detail scalar",
+          "Color"
+        ],
+        [
+          "R31 scratch detail scalar",
+          "Val",
+          "R31 controlled wear tone",
+          "Value"
+        ],
+        [
+          "R31 controlled wear tone",
+          "Result",
+          "R31 retain armor-matched steel color",
+          "Color2"
+        ],
+        [
+          "R31 retain armor-matched steel color",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "R31 scratch detail scalar",
+          "Val",
+          "R31 scratches and rubbed polish",
+          "Value"
+        ],
+        [
+          "R31 scratches and rubbed polish",
+          "Result",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Bump",
+          "Normal",
+          "R31 shallow scratch relief",
+          "Normal"
+        ],
+        [
+          "R31 scratch detail scalar",
+          "Val",
+          "R31 shallow scratch relief",
+          "Height"
+        ],
+        [
+          "R31 shallow scratch relief",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Death_Arrow_Vane",
+      "team": false,
+      "props": {},
+      "nodes": [],
+      "links": []
+    },
+    {
+      "name": "Vanguard_Death_Arrow_Wood",
+      "team": false,
+      "props": {},
+      "nodes": [],
+      "links": []
+    },
+    {
+      "name": "Vanguard_Death_Blood_Red",
+      "team": false,
+      "props": {},
+      "nodes": [],
+      "links": []
+    },
+    {
+      "name": "Vanguard_Javelin_Wood",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.3199999928474426,
+            0.1899999976158142,
+            0.08500000089406967,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8299999833106995
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Look2_Linen_Team",
+      "team": true,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAVanguard_Look2_Linen_Team\", name=\"team_images\", address=0x0000020108BF1F20>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8999999761581421
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "UV Map",
+          "type": "UVMAP"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_Look2_linen_sample_R13"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Look2_Male_Peasant_Feet",
+      "team": false,
+      "props": {
+        "vanguard_look2": "1"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Mix",
+          "type": "MIX"
+        },
+        {
+          "name": "Color Attribute",
+          "type": "VERTEX_COLOR"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_Look2_Male_Peasant_Feet"
+        },
+        {
+          "name": "Separate Color",
+          "type": "SEPARATE_COLOR"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_ORM"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_Normal"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Color Attribute",
+          "Color",
+          "Mix",
+          "B"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Look2_Male_Peasant_Legs",
+      "team": false,
+      "props": {
+        "vanguard_look2": "1"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Mix",
+          "type": "MIX"
+        },
+        {
+          "name": "Color Attribute",
+          "type": "VERTEX_COLOR"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_Look2_Male_Peasant_Legs"
+        },
+        {
+          "name": "Separate Color",
+          "type": "SEPARATE_COLOR"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_ORM"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_Normal"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Color Attribute",
+          "Color",
+          "Mix",
+          "B"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Look2_Skirt_Team",
+      "team": true,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAVanguard_Look2_Skirt_Team\", name=\"team_images\", address=0x0000020108BF16E0>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Mix",
+          "type": "MIX"
+        },
+        {
+          "name": "Color Attribute",
+          "type": "VERTEX_COLOR"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_Look2_skirt_sample_R13"
+        },
+        {
+          "name": "Separate Color",
+          "type": "SEPARATE_COLOR"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_ORM"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_Normal"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Color Attribute",
+          "Color",
+          "Mix",
+          "B"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Nordwar_Scale_Original_PBR_R17",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Armor001_albedo.jpeg"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "Armor001_metallic.jpeg"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "Armor001_roughness.jpeg"
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "image": "Armor001_normal.png"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.003",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Pants_Matched_Leather_Scales_R24",
+      "team": false,
+      "props": {
+        "material_role": "nonmetallic brown leather scales; pants-matched albedo with original donor detail",
+        "team_colour": "0.0"
+      },
+      "nodes": [
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Armor001_albedo.jpeg"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "Armor001_metallic.jpeg"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "Armor001_roughness.jpeg"
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "image": "Armor001_normal.png"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "RGB to BW",
+          "type": "RGBTOBW"
+        },
+        {
+          "name": "Math",
+          "type": "MATH"
+        },
+        {
+          "name": "Math.001",
+          "type": "MATH"
+        },
+        {
+          "name": "Math.002",
+          "type": "MATH"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              0.08865560591220856,
+              0.03954624757170677,
+              0.017641952261328697,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "Math.003",
+          "type": "MATH"
+        },
+        {
+          "name": "Noise Texture",
+          "type": "TEX_NOISE"
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "TEX_COORD"
+        },
+        {
+          "name": "Bump",
+          "type": "BUMP"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture.003",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "RGB to BW",
+          "Color"
+        ],
+        [
+          "RGB to BW",
+          "Val",
+          "Math",
+          "Value"
+        ],
+        [
+          "Math",
+          "Value",
+          "Math.001",
+          "Value"
+        ],
+        [
+          "Math.001",
+          "Value",
+          "Math.002",
+          "Value"
+        ],
+        [
+          "Math.002",
+          "Value",
+          "Mix (Legacy)",
+          "Color1"
+        ],
+        [
+          "Mix (Legacy)",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Math.003",
+          "Value"
+        ],
+        [
+          "Math.003",
+          "Value",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Texture Coordinate",
+          "Object",
+          "Noise Texture",
+          "Vector"
+        ],
+        [
+          "Noise Texture",
+          "Fac",
+          "Bump",
+          "Height"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Bump",
+          "Normal"
+        ],
+        [
+          "Bump",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r2_Brown_Padded_Short_Skirt",
+      "team": false,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "0.0"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8799999952316284
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_Look2_Byzantine_Padded_Sleeve_R"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "UV Map",
+          "type": "UVMAP"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix (Legacy)",
+          "Color1"
+        ],
+        [
+          "Mix (Legacy)",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Image Texture",
+          "Vector"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team",
+      "team": true,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAVanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team\", name=\"team_images\", address=0x0000020108BF0D20>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8500000238418579
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_sample_R13"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix (Legacy)",
+          "Color1"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team",
+      "team": true,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAVanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team\", name=\"team_images\", address=0x0000020108BF07E0>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8500000238418579
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_sample_R13"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix (Legacy)",
+          "Color1"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r2_Dark_Brown_Lamellar_Backing",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.05000000074505806,
+            0.027000000700354576,
+            0.014000000432133675,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8999999761581421
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team",
+      "team": true,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "1.0",
+        "team_images": "<bpy id prop: owner=\"MAVanguard_r2_Male_Peasant_Arms_Sleeves_Team\", name=\"team_images\", address=0x0000020108BF02A0>",
+        "team_mask_strength": "0.94"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.5
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Mix",
+          "type": "MIX"
+        },
+        {
+          "name": "Color Attribute",
+          "type": "VERTEX_COLOR"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r2_Male_Peasant_Arms_Sleeves_sample_R13"
+        },
+        {
+          "name": "Separate Color",
+          "type": "SEPARATE_COLOR"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_ORM"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_Normal"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Color Attribute",
+          "Color",
+          "Mix",
+          "B"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r2_Sol_Lamellar_Dark.002",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.0949999988079071,
+            0.10999999940395355,
+            0.12999999523162842,
+            1.0
+          ],
+          "metallic": 0.9700000286102295,
+          "roughness": 0.2800000011920929
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "r2 steel microfinish",
+          "type": "TEX_NOISE"
+        },
+        {
+          "name": "Bump",
+          "type": "BUMP"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "r2 steel microfinish",
+          "Fac",
+          "Bump",
+          "Height"
+        ],
+        [
+          "Bump",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r2_Sol_Lamellar_Light.002",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.14000000059604645,
+            0.1599999964237213,
+            0.18000000715255737,
+            1.0
+          ],
+          "metallic": 0.9700000286102295,
+          "roughness": 0.2800000011920929
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "r2 steel microfinish",
+          "type": "TEX_NOISE"
+        },
+        {
+          "name": "Bump",
+          "type": "BUMP"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "r2 steel microfinish",
+          "Fac",
+          "Bump",
+          "Height"
+        ],
+        [
+          "Bump",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r3_Male_Peasant_Arms_Upper_Sleeve_Brown",
+      "team": false,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "0.0"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8799999952316284
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Mix",
+          "type": "MIX"
+        },
+        {
+          "name": "Color Attribute",
+          "type": "VERTEX_COLOR"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r3_Male_Peasant_Arms_Brown_Cloth"
+        },
+        {
+          "name": "Separate Color",
+          "type": "SEPARATE_COLOR"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_ORM.001"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "T_Peasant_Normal.001"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Color Attribute",
+          "Color",
+          "Mix",
+          "B"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Separate Color",
+          "Blue",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Separate Color",
+          "Green",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Separate Color",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Normal Map",
+          "Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r3_Male_Peasant_Body_Upper_Sleeve_Brown",
+      "team": false,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "0.0"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8799999952316284
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "UV Map",
+          "type": "UVMAP"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r3_Male_Peasant_Body_Brown_Cloth"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r4_Magpie_Bright_Steel_Blade",
+      "team": false,
+      "props": {
+        "gear_model": "magpie"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.9300000071525574,
+          "roughness": 0.23999999463558197
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Magpie_Base_Colour"
+        },
+        {
+          "name": "r4 native Metallic",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r4_Magpie_Metallic"
+        },
+        {
+          "name": "r4 native Roughness",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r4_Magpie_Roughness"
+        },
+        {
+          "name": "r4 native Normal",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r4_Magpie_Normal"
+        },
+        {
+          "name": "Math",
+          "type": "MATH"
+        },
+        {
+          "name": "Math.001",
+          "type": "MATH"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.6499999761581421,
+              0.6499999761581421,
+              0.6499999761581421,
+              1.0
+            ],
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "r4 metal albedo lift",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              1.350000023841858,
+              1.350000023841858,
+              1.350000023841858,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "r4 bright blade steel",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              0.6800000071525574,
+              0.7099999785423279,
+              0.7400000095367432,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "r4 native Metallic",
+          "Color",
+          "Math",
+          "Value"
+        ],
+        [
+          "r4 native Roughness",
+          "Color",
+          "Math.001",
+          "Value"
+        ],
+        [
+          "r4 native Metallic",
+          "Color",
+          "Mix (Legacy)",
+          "Fac"
+        ],
+        [
+          "Math.001",
+          "Value",
+          "Mix (Legacy)",
+          "Color2"
+        ],
+        [
+          "r4 native Normal",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "r4 native Metallic",
+          "Color",
+          "r4 metal albedo lift",
+          "Fac"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "r4 metal albedo lift",
+          "Color1"
+        ],
+        [
+          "r4 metal albedo lift",
+          "Color",
+          "r4 bright blade steel",
+          "Color1"
+        ],
+        [
+          "r4 bright blade steel",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r4_Magpie_Polished",
+      "team": false,
+      "props": {
+        "gear_model": "magpie"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.6000000238418579,
+          "roughness": 0.44999998807907104
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Magpie_Base_Colour"
+        },
+        {
+          "name": "r4 native Metallic",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r4_Magpie_Metallic"
+        },
+        {
+          "name": "r4 native Roughness",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r4_Magpie_Roughness"
+        },
+        {
+          "name": "r4 native Normal",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_r4_Magpie_Normal"
+        },
+        {
+          "name": "Math",
+          "type": "MATH"
+        },
+        {
+          "name": "Math.001",
+          "type": "MATH"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.6499999761581421,
+              0.6499999761581421,
+              0.6499999761581421,
+              1.0
+            ],
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP"
+        },
+        {
+          "name": "r4 metal albedo lift",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              1.350000023841858,
+              1.350000023841858,
+              1.350000023841858,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "r4 native Metallic",
+          "Color",
+          "Math",
+          "Value"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "r4 native Roughness",
+          "Color",
+          "Math.001",
+          "Value"
+        ],
+        [
+          "r4 native Metallic",
+          "Color",
+          "Mix (Legacy)",
+          "Fac"
+        ],
+        [
+          "Math.001",
+          "Value",
+          "Mix (Legacy)",
+          "Color2"
+        ],
+        [
+          "Mix (Legacy)",
+          "Color",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "r4 native Normal",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "r4 native Metallic",
+          "Color",
+          "r4 metal albedo lift",
+          "Fac"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "r4 metal albedo lift",
+          "Color1"
+        ],
+        [
+          "r4 metal albedo lift",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_r7_Brown_Padded_Coif",
+      "team": false,
+      "props": {
+        "vanguard_look2": "1",
+        "team_colour": "0.0"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.8799999952316284
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Vanguard_Look2_Byzantine_Padded_Sleeve_R"
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "colors": [
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "UV Map",
+          "type": "UVMAP"
+        },
+        {
+          "name": "Coif quilt relief",
+          "type": "BUMP"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix (Legacy)",
+          "Color1"
+        ],
+        [
+          "Mix (Legacy)",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "UV Map",
+          "UV",
+          "Image Texture",
+          "Vector"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Coif quilt relief",
+          "Height"
+        ],
+        [
+          "Coif quilt relief",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Scabbard_Leather",
+      "team": false,
+      "props": {
+        "vanguard_scabbard": "1"
+      },
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.06372379511594772,
+            0.0134117491543293,
+            0.007194409146904945,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.699999988079071
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Shield_Leather",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.28999999165534973,
+            0.1599999964237213,
+            0.08500000089406967,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.800000011920929
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    },
+    {
+      "name": "Vanguard_Weapon_Steel",
+      "team": false,
+      "props": {},
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "base": [
+            0.3199999928474426,
+            0.3449999988079071,
+            0.36500000953674316,
+            1.0
+          ],
+          "metallic": 0.800000011920929,
+          "roughness": 0.44999998807907104
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL"
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    }
+  ],
+  "shield_material_regions": [
+    {
+      "index": 0,
+      "material": "Kite_Shield_Boss",
+      "faces": 2865,
+      "bounds": [
+        [
+          -0.15776078402996063,
+          0.1575177162885666
+        ],
+        [
+          -0.031439729034900665,
+          0.06615184992551804
+        ],
+        [
+          -0.10757285356521606,
+          0.1302584409713745
+        ]
+      ],
+      "normal": [
+        -1.930968210217543e-05,
+        0.020101234316825867,
+        -5.0635320803849027e-05
+      ]
+    },
+    {
+      "index": 1,
+      "material": "Kite_Shield_Leather",
+      "faces": 512,
+      "bounds": [
+        [
+          -0.26050975918769836,
+          0.2605098485946655
+        ],
+        [
+          -0.05378439649939537,
+          0.023514315485954285
+        ],
+        [
+          -0.8151466846466064,
+          0.3486000597476959
+        ]
+      ],
+      "normal": [
+        9.848736226558685e-08,
+        0.43280085921287537,
+        0.00030914542730897665
+      ]
+    },
+    {
+      "index": 2,
+      "material": "Kite_Shield_Back",
+      "faces": 224,
+      "bounds": [
+        [
+          -0.25925904512405396,
+          0.25925907492637634
+        ],
+        [
+          -0.05378439649939537,
+          0.0036304257810115814
+        ],
+        [
+          -0.8138753175735474,
+          0.34731152653694153
+        ]
+      ],
+      "normal": [
+        -1.0314397513866425e-07,
+        -0.4328009784221649,
+        -0.00030914595117792487
+      ]
+    },
+    {
+      "index": 3,
+      "material": "Kite_Shield_Rim",
+      "faces": 1056,
+      "bounds": [
+        [
+          -0.2639367878437042,
+          0.263936847448349
+        ],
+        [
+          -0.05641701817512512,
+          0.025118008255958557
+        ],
+        [
+          -0.8178658485412598,
+          0.3521341383457184
+        ]
+      ],
+      "normal": [
+        1.1896190699189901e-09,
+        1.0239887160423677e-08,
+        4.874891601502895e-10
+      ]
+    },
+    {
+      "index": 4,
+      "material": "Kite_Shield_Pad",
+      "faces": 154,
+      "bounds": [
+        [
+          -0.15967655181884766,
+          0.15967653691768646
+        ],
+        [
+          -0.029937349259853363,
+          -0.003991372883319855
+        ],
+        [
+          -0.0712244063615799,
+          0.0712243914604187
+        ]
+      ],
+      "normal": [
+        -1.0913936421275139e-08,
+        -0.04541459307074547,
+        -1.601074473001063e-08
+      ]
+    },
+    {
+      "index": 5,
+      "material": "Kite_Shield_Straps",
+      "faces": 844,
+      "bounds": [
+        [
+          -0.12469339370727539,
+          0.1447790414094925
+        ],
+        [
+          -0.09127470850944519,
+          -0.010452289134263992
+        ],
+        [
+          -0.11134415864944458,
+          0.11134415864944458
+        ]
+      ],
+      "normal": [
+        -2.0463630789890885e-12,
+        -8.580087751397514e-10,
+        -2.2532731236424297e-10
+      ]
+    }
+  ]
+}

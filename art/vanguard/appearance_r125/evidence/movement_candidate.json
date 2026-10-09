@@ -1,0 +1,15 @@
+{
+  "state": "OFFLINE CANDIDATE ONLY, not a release or installation",
+  "baseline_version": "0.1.60",
+  "baseline_dll": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
+  "baseline_source": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-game-r123\\build_73fb9bb9c8\\src",
+  "source_delta": [
+    "runtime/units/src/UnitPlacement.cs",
+    "runtime/units/src/UnitSprites.cs",
+    "runtime/units/src/VanguardMovement.cs"
+  ],
+  "output": "C:\\CodexArtReviews\\vanguard-r125\\movement_candidate",
+  "candidate_dll": "C:\\CodexArtReviews\\vanguard-r125\\movement_candidate\\runtime\\units\\bin\\Release\\net481\\ByzantineUnits.dll",
+  "candidate_sha256": "5D3227BB8BE4F2FB32B2325652F442EB5D9192612763222042C56AFEE14E6AE5",
+  "limits": "Existing balance profile keeps native delay2. This changes visual banks only; stock routes/tables and native movement physics are unchanged. Physics equivalence and actual editor integration require author game QA. Production release must use committed inputs, current baseline, locks/ABI/rollback."
+}

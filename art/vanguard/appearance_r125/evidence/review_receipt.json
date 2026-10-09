@@ -1,0 +1,172 @@
+{
+  "state": "PROPOSED, author review required before full sprite export",
+  "source": {
+    "name": "rest_javelin",
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+    "sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+    "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+    "first": 3808,
+    "samples": [
+      1.0,
+      5.875,
+      10.75,
+      15.625,
+      20.5,
+      25.375,
+      30.25,
+      35.125,
+      40.0,
+      44.875,
+      49.75,
+      54.625,
+      59.5,
+      64.375,
+      69.25,
+      74.125,
+      79.0,
+      83.875,
+      88.75,
+      93.625,
+      98.5,
+      103.375,
+      108.25,
+      113.125,
+      118.0,
+      122.875,
+      127.75,
+      132.625,
+      137.5,
+      142.375,
+      147.25,
+      152.125
+    ],
+    "kind": "idle",
+    "authority": "javelin_palm_r105/manifest.json"
+  },
+  "patterns": [
+    {
+      "key": "chevrons_white",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_chevrons_white.png",
+      "sha256": "9ac479960a271bdc662c6acc18eb3a53ddb5839fcc7b0fb0a647a86ccd79aab4"
+    },
+    {
+      "key": "chevrons_gold",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_chevrons_gold.png",
+      "sha256": "e83ba8c7f669fc1d25fcc698e72f5aa094a25bbac47dc524d74428145018479f"
+    },
+    {
+      "key": "diagonal_white",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_diagonal_white.png",
+      "sha256": "652fff37db304b95ee603370f1b57bb1f52e5e10a3f44d68f39211c866767538"
+    },
+    {
+      "key": "diagonal_gold",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_diagonal_gold.png",
+      "sha256": "4887ac0450bfc1af0ce369b348b212ce0acfb68635c1e88a3439ca21e5166c45"
+    },
+    {
+      "key": "cross_bs_gold",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_cross_bs_gold.png",
+      "sha256": "7cbb123f2ec8dc2b7f1c9d5decba68bf4ff7b633e72894fc0c55a1200aa2e351"
+    },
+    {
+      "key": "four_discs_gold",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_four_discs_gold.png",
+      "sha256": "15522ad7b93a979b7d2b859a02d1fbc2d88b5c3c7157f459553531086d985c86"
+    },
+    {
+      "key": "crescent_star",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_crescent_star.png",
+      "sha256": "65589b7433309d8d6e80fe146c83ac9f89bb4e7db49eab53f7dcf1de52def54d"
+    },
+    {
+      "key": "flower_border",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_flower_border.png",
+      "sha256": "067a9764a8f135a0db06051506d9b8403de78b2c4c006e2357f28f3e6296f9d1"
+    },
+    {
+      "key": "tetragrammatic_cross",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_tetragrammatic_cross.png",
+      "sha256": "21c21dbc7abcb4d26482062653341ad8d361badbbec687d305d177ed063ba63c"
+    },
+    {
+      "key": "four_discs_cross",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_four_discs_cross.png",
+      "sha256": "899a7181cadeb31eaa7eae97629417305d3869679d87fd2a0808dea029cac825"
+    },
+    {
+      "key": "scalloped_star",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_scalloped_star.png",
+      "sha256": "76bf12e865e51f2d033751892978261dc9aa6b298e37f5d0588358c022fc4f03"
+    },
+    {
+      "key": "diamond_ring",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_diamond_ring.png",
+      "sha256": "b5981a01e5743511f6332d8ab1e740b22906de899883c3e273444274f9c9db28"
+    },
+    {
+      "key": "chi_rho_gold",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_chi_rho_gold.png",
+      "sha256": "2f1c636a929076576a56d97af860b4e72a0d23b8f41fd5db820b021e9247a6f7"
+    },
+    {
+      "key": "chi_rho",
+      "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\pattern_chi_rho.png",
+      "sha256": "cc317f0ea78b6373df08558a152b1901eafcbf7a691494ce9cce56c8baa3e2ee"
+    }
+  ],
+  "new_library": "C:\\CodexArtReviews\\vanguard-r125\\vanguard_appearance_r125.blend",
+  "library_sha256": "637d8e26ff734e019885027b7d569deca7bf5c7fd9b463cf9c2848e0d4f2a5ff",
+  "change": {
+    "allowed_materials": [
+      "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team",
+      "Kite_Shield_Back",
+      "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team",
+      "Vanguard_Look2_Skirt_Team",
+      "Kite_Shield_Pad",
+      "Kite_Shield_Leather",
+      "Vanguard_Bold_Scratches_Helmet_R32_0",
+      "Vanguard_Look2_Linen_Team",
+      "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team",
+      "Vanguard_Nordwar_Scale_Original_PBR_R17",
+      "Vanguard_Bold_Scratches_Helmet_R32_1",
+      "Kite_Shield_Straps"
+    ],
+    "shield_meshes": [
+      "Kite_Shield_Model"
+    ],
+    "new_uv": "Vanguard_R125_PaintProjection",
+    "pattern": "chevrons_white",
+    "mask_strength": 0.94
+  },
+  "original_geometry_rigs_attachments_actions_and_materials_preserved": true,
+  "legacy_face_material_index_changes": {
+    "Male_Peasant_Arms": 4750,
+    "Kite_Shield_Model": 2790,
+    "Sulitsa_Javelin_Model": 296,
+    "Sulitsa_Javelin_Model.901": 296,
+    "Sulitsa_Javelin_Model.902": 296,
+    "War_Helmet_Model.001": 15984,
+    "Vanguard_Belt_Scabbard": 52,
+    "meshId1_name.004": 203,
+    "meshId1_name.005": 205
+  },
+  "visible_shared_meshes": {},
+  "baseline": {
+    "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\source_before.png",
+    "sha256": "b559bf2187fd60d4c72fae2d1b649a5a974519c6935bf9145c1aa21f7f7552d0"
+  },
+  "legacy_mask": {
+    "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\legacy_team_mask.png",
+    "sha256": "c4c054de3d6926b6210c5e2031c84d066e5c78959c7e55e2c1ba59163b15bcff"
+  },
+  "unique_mesh_mask": {
+    "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\unique_mesh_team_mask.png",
+    "sha256": "f6c174b91c88722de38eaa471d4c9d70b2ffda6423d6a81749407ba568ab0ee7"
+  },
+  "paint_mask": {
+    "path": "C:\\CodexArtReviews\\vanguard-r125\\review\\paint_team_mask.png",
+    "sha256": "54a9f30d9ce20ecae04df25523a981df9eda25f4b23b64bf3bbcda63eb98225c"
+  },
+  "limits": "Fixed original pose and lighting; approximate team palette in 3D, not game acceptance. No full sprite export/runtime/install."
+}

@@ -1,0 +1,15 @@
+{
+  "baselineSha256": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
+  "candidateSha256": "5D3227BB8BE4F2FB32B2325652F442EB5D9192612763222042C56AFEE14E6AE5",
+  "preservedMethods": 844,
+  "preservedTypeLayouts": 176,
+  "allowedChangedMethods": [
+    "System.Boolean ByzantineUnits.UnitSprites::RemapChanged(ByzantineUnits.UnitSprites/Binding)",
+    "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)"
+  ],
+  "addedType": "VanguardMovement",
+  "addedMethod": "UnitPlacement.TryReadVanguardMovement",
+  "referencesUnchanged": true,
+  "generatedNameNormalization": "Exactly two UnitPlacement static-constructor lambda ordinals 50 to 49; callback bodies verified",
+  "limits": "Offline scope check only. API resolution, install and author game QA remain pending."
+}
