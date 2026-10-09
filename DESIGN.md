@@ -1277,3 +1277,5 @@ Preserve the author-approved R8B sword-down body/wrist/grip. Repair the mantle i
 ## Wildlife arrow-death and brown bear direction2026-10-09
 
 Author permits ordinary death motion reused for arrow death with an embedded arrow and requests blood splatter on all five species deaths. Make bear darker brown. Preserve approved rest/source motions and final corpse hold. Separate private art/effects/material review precedes sprites and native integration; main C-LAND-03 and companion L-28/L-28-ANIM remain open. docs/art/ANIMAL_DEATH_EFFECTS_2026-10-09.md.
+
+2026-10-09 Hoplite R44 animation direction: Author requests animation from R43 AJ and rear T crossbar parallel with ground. Supersedes the earlier static-only phase; does not constitute approval. Preserve new-tool underhand LEFT/overhand RIGHT roles and original native anatomy/fingers; bounded wrist tilt and8cm lower-hand shaft accommodation in this trial. Native review before full dig/fill, receiver transfer, export or installation.

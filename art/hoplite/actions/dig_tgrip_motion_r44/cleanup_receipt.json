@@ -1,0 +1,906 @@
+{
+  "scope": "Owned byte-identical backups, interrupted failed-A PNG scratch and encoded composition scratch only; AJ/current and failed native scenes plus all final native frames preserved.",
+  "removed": [
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend1",
+        "sha256": "a832aa1e70be1ee535a0127c6ba0d13b69bb7f6dfb0974c6e7fd8e56bb87e289",
+        "bytes": 34519916
+      },
+      "identical_preserved_file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion_a.blend",
+        "sha256": "a832aa1e70be1ee535a0127c6ba0d13b69bb7f6dfb0974c6e7fd8e56bb87e289",
+        "bytes": 34519916
+      }
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/back/f00005.png",
+        "sha256": "514c4d90984b72a9e5517122c92a08d7d086fd3d64d338483e4ee0ec3e189087",
+        "bytes": 92044
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/back/f00009.png",
+        "sha256": "e26ad7f0b0b2703a7184f9402cf548aa0620a4da6427c7ad0ea090d4794bf429",
+        "bytes": 92139
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/back/f00013.png",
+        "sha256": "0671cb2469e4e39a6933d5f26bec2961ff35610b541c42946291bbf893155a58",
+        "bytes": 91950
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/back/f00017.png",
+        "sha256": "fd05136bd80014de844e8caac9dd4efcefa352e71a2c7cad77b3ce10cb74045d",
+        "bytes": 92017
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/back/f00021.png",
+        "sha256": "7b132815b9b9192c0e73710d8b9d8d1bdb01b341256bdd674c06e3621e8eb898",
+        "bytes": 92230
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/back/f00025.png",
+        "sha256": "3bab86abaa8216111e7a5f25a0d879f02a4044725da7d9b6944248a078103896",
+        "bytes": 91848
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/back/f00029.png",
+        "sha256": "84359e7dc1b7a466be92769aeaeaf391bf400784e3a2d70c0c94812ffe72c012",
+        "bytes": 91875
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/back/f00033.png",
+        "sha256": "5f8902b82f1b53ba999a26eba35815e16957004816cfb8c21bc6f7beda36d0f2",
+        "bytes": 91991
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/front/f00005.png",
+        "sha256": "547b7cef95e83a8b38607c31bf6adadd676f9dc7ecff736838efdda6cdff2cd1",
+        "bytes": 109719
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/front/f00009.png",
+        "sha256": "4fe3dc6a46a1fb4deeefb2fa884f42c3bf0fb6ce55128957ceddfc8feeb0073b",
+        "bytes": 109904
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/front/f00013.png",
+        "sha256": "7c97f9a1e6e74cff45a15869288077d27978ebe3665a1b8e24cf94d96926923c",
+        "bytes": 109932
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/front/f00017.png",
+        "sha256": "3d02f7c6d27876fa7c21f9a3872139623bb05c4cd2d5ce4595ed9ebf4a3e39f1",
+        "bytes": 109892
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/front/f00021.png",
+        "sha256": "f586725e40c272cbef5c953c1ad21cdad1156fd07a25b8ae2bc03234836d6b3b",
+        "bytes": 109989
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/front/f00025.png",
+        "sha256": "0e23995800c6726f16c79076f65832555903a3b7511cb29e7d4fa76fadf4834a",
+        "bytes": 110090
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/front/f00029.png",
+        "sha256": "4eb4ba1dfe07cb280ae272edbc7cd16282d2e47b83549b38e5f0a6251cc4bbdf",
+        "bytes": 110267
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/front/f00033.png",
+        "sha256": "27bf31293178d5b42e3a5db30041638587d3c68fa1205e2a02df9f585ece9799",
+        "bytes": 110283
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/game/f00005.png",
+        "sha256": "73ce7935791a4a054ca1939b0d8b9d074c0456701017a189181d751c3780e6ef",
+        "bytes": 187882
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/game/f00009.png",
+        "sha256": "ecd79c7b0ef6184346b68d073a6e36b2af490efdf179f9ec47e262e042d5d051",
+        "bytes": 187883
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/game/f00013.png",
+        "sha256": "91f216cc7f281462a2edf458778e0dbcc9aed198c6202627f1fd6c7feced2301",
+        "bytes": 187755
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/game/f00017.png",
+        "sha256": "4dd7d28d9dc3921a3af97e027c0f37ba6e149d5a821d733e468289a8bc529c06",
+        "bytes": 187850
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/game/f00021.png",
+        "sha256": "d82277b1657cf536b87097355017375b36744577dba6e3110f630c2fdc447b49",
+        "bytes": 188074
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/game/f00025.png",
+        "sha256": "1ef06cb370ca466b6a0f8b21cf5effd8976bc2a13680de2e268031b21e75657c",
+        "bytes": 187754
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/game/f00029.png",
+        "sha256": "66f4c4ba8c7684b1a73df72805cf62abf8baff48ad840ca370e32d0f414aae3a",
+        "bytes": 187752
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/left/f00005.png",
+        "sha256": "3344ce4c58e30f5c78423b3b4b0698e35594e0c2ef54709b68f579a0aa873b1a",
+        "bytes": 97635
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/left/f00009.png",
+        "sha256": "9b9d8613f0f60a5d124169c215df57b665f2225a111f28d274f7c0804535a27c",
+        "bytes": 97469
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/left/f00013.png",
+        "sha256": "33f28ec3fff6aabc1f1c4ec0173ab3dc5377a3ae8ea44042d2d984fde9897c80",
+        "bytes": 97579
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/left/f00017.png",
+        "sha256": "60aa2b536bf493aa48d66611997276b70e6639cd0e35a97935b7c8d29d4c3d68",
+        "bytes": 97584
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/left/f00021.png",
+        "sha256": "dca3f020635fdcabc2ee43dae86f2e89eab86d98305cd05790c7382e29e92a97",
+        "bytes": 97497
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/left/f00025.png",
+        "sha256": "70e8149feb7e370208d448c74469566aad689f1b080f7808b5d2219c16e425de",
+        "bytes": 97493
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/left/f00029.png",
+        "sha256": "cc274a034d61252910ce63b5b9cfa1788e67967fe44a8580f5ec4a5c16c2035a",
+        "bytes": 97948
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/left/f00033.png",
+        "sha256": "aa176eadd532c0a1c73e1a3873037870c8c188639766336edceaf81e3923fbbf",
+        "bytes": 97941
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/right/f00005.png",
+        "sha256": "b0aa5093b18745e9cfc84bf45919f75d67b76a62fa10edf4c9246b444ef77ca9",
+        "bytes": 103847
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/right/f00009.png",
+        "sha256": "47d2aaf0864d3a7e03905a4d0f33965a55dbaa9311f6beadf0063dd33fbdb058",
+        "bytes": 103790
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/right/f00013.png",
+        "sha256": "17551b11eea21b3b4b62f700981f0ae85835fd03e60531ca47f23aeb2c6bcfef",
+        "bytes": 103859
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/right/f00017.png",
+        "sha256": "889f6df0b59c0a344e724d2bc2c7b49000a9cf90ce36560494229c640316ca58",
+        "bytes": 103728
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/right/f00021.png",
+        "sha256": "ed1c4abf40fa25c6e457aaba3171a25935406203ff8f2276d802492405fffd7c",
+        "bytes": 103667
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/right/f00025.png",
+        "sha256": "80d46b083961805cf0bca74cabeb1676bd1cea9c36243caedc710dea276ee540",
+        "bytes": 103859
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/right/f00029.png",
+        "sha256": "30bf9daca04af31f00c6cd5d06af69f5a832bd263e0bac513d14c7aedbfbd639",
+        "bytes": 103802
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review/right/f00033.png",
+        "sha256": "ca45fa8a6acd2e0a4794ffd42db55d9245fa06e6649a81fc9a8ffa3974a66563",
+        "bytes": 104138
+      },
+      "reason": "Interrupted failed-A render scratch; exact failed native scene and first-frame views preserved."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00001.png",
+        "sha256": "72fd0cf64cb78478eda284199c6031666dbc9ef7f578029e862b0d229dc4b0f2",
+        "bytes": 374861
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00002.png",
+        "sha256": "cc510dd98d5fba374bcc0cae00916faa580d35320b19d6f607885e6056e2bd8f",
+        "bytes": 375930
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00003.png",
+        "sha256": "396b5a4e375b53453b370a2f2348540c8ef7f8d260ba79e835c36f32e157bd2c",
+        "bytes": 375734
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00004.png",
+        "sha256": "2356686e42d3e15cac45d576fe60e369d8604763e99d91f33d1f36b2812c6e1f",
+        "bytes": 376170
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00005.png",
+        "sha256": "04cf70628fd492720d51e89b3b1b09a53d54639dd3d75d06cebf434f0e923f33",
+        "bytes": 376084
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00006.png",
+        "sha256": "1a267428ab7f4db01329f7adb8882b85c9ba73699f6ad33ece4abef0d5d4176a",
+        "bytes": 376102
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00007.png",
+        "sha256": "94fc692a198776ed8af0a48295fe26a33f4b23dd919bfc070bdf369bb7945c00",
+        "bytes": 375967
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00008.png",
+        "sha256": "ff1068e3aba92d446bea1eea67bd1499b02e63467be61d6680f702b1a037483d",
+        "bytes": 376865
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00009.png",
+        "sha256": "8f013aacc871d5172ee075f80d1bd6722b1ef78237b20ab64326a0db626a9c59",
+        "bytes": 377340
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00010.png",
+        "sha256": "f55b1064a19b1e14e003ea5d34af058622d5b160ecaefdaf47f895a242790bc7",
+        "bytes": 377645
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00011.png",
+        "sha256": "b5287d614fa28dad2072e7a056b812dcff512c508e4c2a25ceee6f5fe5aee648",
+        "bytes": 377434
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00012.png",
+        "sha256": "8533e67c5a8efa687e8b4330f11ec17b65f4b5ef2314d7f10b41e22f88842b59",
+        "bytes": 377432
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00013.png",
+        "sha256": "1495d860c4313aedb96264ff5da7c7e24d5df068a907d22639f4c15349c57e48",
+        "bytes": 377338
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00014.png",
+        "sha256": "faf96d04de98bd143476a740284e7b6a623ba74307d0a1f53ff1bce41dc00a8f",
+        "bytes": 377967
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00015.png",
+        "sha256": "eba440c2b0419f5febecb05b1522281975bd73f2cada5e789d2c04c6922ed5ec",
+        "bytes": 377490
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00016.png",
+        "sha256": "e40db98326b66f6f121a301e56d24974d6ceb4f11f046c917edeb11e97edb0d1",
+        "bytes": 377551
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00017.png",
+        "sha256": "a12a09aa52d8c95c47c685bcc969b5b6ce7d0383f4b2266be7d6ba0da65ba96f",
+        "bytes": 377828
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00018.png",
+        "sha256": "ae16193ec9fa1c7c9b3f3fde3d936c857c0a2ea8808a792dbe990ef4590accaf",
+        "bytes": 377938
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00019.png",
+        "sha256": "130e7fe929f2b27ad49b50781a21d2a975ed2761d41b8d21100efb5af85cfbbf",
+        "bytes": 377431
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00020.png",
+        "sha256": "89fa6bab1a8e335c99fbe4ef6f772b2524926592099928640307d0c82a833ea3",
+        "bytes": 376956
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00021.png",
+        "sha256": "a672cb676e56ae7eb3341b780b7ea635476bbe4263ed937b044b21e7632f44c2",
+        "bytes": 376182
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00022.png",
+        "sha256": "06a8fb2f01bcf718b2c02283ad03a78b8eb910362d4c00bd8987f108ce870267",
+        "bytes": 375514
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00023.png",
+        "sha256": "ad8f96c65b813c0497ca1e669a78b1a544bf4b9b4bdd8b00cfc001972c88a810",
+        "bytes": 375443
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00024.png",
+        "sha256": "0771409a0a73bdfb86749f4bb93ccd49dcafa2eedcec5250bf4a88a1316f50e4",
+        "bytes": 374927
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00025.png",
+        "sha256": "17a4dc94b8e441a1a0bd51b813676d69a6daf62d070dad7e65798767dd6f900b",
+        "bytes": 375475
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00026.png",
+        "sha256": "893cae5be047f86e270e27880b61615646643d2f4c20b3b671124b2658bc9c06",
+        "bytes": 375600
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00027.png",
+        "sha256": "ec9dd1c9a0be350fb74d7bc622f045ee370f9a406d7157200377d6ccab6e731e",
+        "bytes": 375590
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00028.png",
+        "sha256": "dbfb48890b271c6640e0bf0aa04ce996277da2416e44381f778eaf6db78a5d34",
+        "bytes": 375877
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00029.png",
+        "sha256": "1d109f829cee41d4cf53d7855368f28e6b62ec6dab9158aa722c50776693ba4d",
+        "bytes": 376427
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00030.png",
+        "sha256": "91f93da0f38f14b23ff1a2517cee2fe67a75c946561c88ea084f99f20bd27b4f",
+        "bytes": 376756
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00031.png",
+        "sha256": "a555757bc833e4ef54de455a3624893ef9756d26f15d78b6b8e8498dc1ae55c5",
+        "bytes": 377099
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00032.png",
+        "sha256": "02cb3b16d0c3d922ed2e556fc454e1928eb6ecb6ecef1e593cf549e2467380a0",
+        "bytes": 376604
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00033.png",
+        "sha256": "7d15f7adbaf0a0e0e05274648870cdc15bf3451a211a2d5e64e388e336a3875a",
+        "bytes": 376074
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00034.png",
+        "sha256": "ba5c990b9dc3d23d9a30fcb12135c3d69b2602a0c00278ded7190855ce62cc5d",
+        "bytes": 375739
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00035.png",
+        "sha256": "3154d978e9fde15c0e9afa9db504e39cbb7a776ba9983ef265dc6fcd0f70314d",
+        "bytes": 375479
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00036.png",
+        "sha256": "62c2fe2c993d08a71e03bfaf75a7f2f3d52248f270aa39b943a9070288cb8518",
+        "bytes": 375724
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00037.png",
+        "sha256": "80d85aca41f23f0a5450d959ddb1fc771113e254e22778996ec2a83026cad2c2",
+        "bytes": 375555
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00038.png",
+        "sha256": "1e66b243154620b98b5bfb3a1bd031d0a7492a128c014e1cb1e31c7a8833f906",
+        "bytes": 374697
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00039.png",
+        "sha256": "d4702cc605957f57d5a5bb97d216015c9ee85baef668dd95cf53da9672dd271c",
+        "bytes": 374975
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00040.png",
+        "sha256": "5d0d16296784d737cf2a99de25aa057463868aec87b87cd5999fb8bde990af79",
+        "bytes": 374610
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00041.png",
+        "sha256": "f7b51e3f607cfc891491a52142341f2ae8717d9a1719d96ea615491eaa5407ec",
+        "bytes": 374793
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00042.png",
+        "sha256": "f1e1f7f921214210bc4c601e161ea5e3b49433c39a07cfab2a364e8274b605dc",
+        "bytes": 374482
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00043.png",
+        "sha256": "5788456a1143608bf051ebd127006a601739c568affd1fc705dd89bdc6ea3f32",
+        "bytes": 374527
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00044.png",
+        "sha256": "9a4377af9d90329782ef488e28cd2897781ac61d882dd9ecda79366892d48d53",
+        "bytes": 375063
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00045.png",
+        "sha256": "9e5dfa463b16ece01a8b67a95bc23cf7c9b71f56cca3c294deafbfca39020da7",
+        "bytes": 375017
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00046.png",
+        "sha256": "abe73aa22df4f9e38bc0f683d31cf39b4728a14e27627c649790963fe669e6f0",
+        "bytes": 375756
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00047.png",
+        "sha256": "c5343230300fa26e74b195663d2c57d5085b75de1bf63bec41c7d04388976f62",
+        "bytes": 375357
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00048.png",
+        "sha256": "de05c99587ca4d0efe45d9bc42d85355b9275cb3e974ef8b031f7ffeccd39e73",
+        "bytes": 375697
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00049.png",
+        "sha256": "4116d0894449a240a4293ca3c42213673ee2126286de68e303209367f354454d",
+        "bytes": 375578
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00050.png",
+        "sha256": "4ab976d7c709eaf2b10712535658af33c974133f2538addcae697349c2ca0053",
+        "bytes": 375982
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00051.png",
+        "sha256": "043b7b67abd3bf089a9829d3f6460a8f8c6d8c70b05646b58f4013ac98ea1636",
+        "bytes": 376116
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00052.png",
+        "sha256": "6f360f3e4fc82cc379decb9184fc0c2ca321d34ce49336170520b91707768254",
+        "bytes": 376411
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00053.png",
+        "sha256": "eae4fe909be211ec8fe17e2534831a78681998997a4a36776c66f75269589417",
+        "bytes": 376239
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00054.png",
+        "sha256": "c32afea192b8caf9be6f8c5a60fcdd056fbd28b190e134b643a17a0fa680f26b",
+        "bytes": 375922
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00055.png",
+        "sha256": "8ff4f2cf00bb20e01a2addbabb80f6473bb6ca09f3d304ace3a9a1289684cf69",
+        "bytes": 376160
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00056.png",
+        "sha256": "d52bbf29f2e3041d77d00d1a8f6339ac536d7be69b5daa9c75fdcb09c6fad3a9",
+        "bytes": 376393
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00057.png",
+        "sha256": "6d79529ad1c711cd178931bf4efe9493646a419ac5eb564ad52844ef0b6b02ab",
+        "bytes": 376417
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00058.png",
+        "sha256": "197a92cc8807b3db90c59fc4d5df72b2638bfeb3c62f905727e484021ec974ac",
+        "bytes": 376392
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00059.png",
+        "sha256": "c5ce71881afc02a8d742beeeef2e9f8efca78c30b17fe33bce147cb60907f54f",
+        "bytes": 376542
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00060.png",
+        "sha256": "ad4dc8f9695e790a6d6e1fdf92238c9fe446889365c7b20fe8d3de2baedf918a",
+        "bytes": 376532
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00061.png",
+        "sha256": "740c53413236ffb9d872d8da3866914361527dcff29881d681e3747b74d42c41",
+        "bytes": 376522
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00062.png",
+        "sha256": "3c026a8d5d252b2d55c312e0a61493d926cbbd4ea8d1c5442602d0c82ea364b4",
+        "bytes": 376315
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00063.png",
+        "sha256": "e5f0e44b14951731b6d78883ee6292f20ed23e45e1245fa6b154e6b460fbdec2",
+        "bytes": 376052
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00064.png",
+        "sha256": "cfb5dba2b3be0cba1c8f290c07fd81af36eed50e8d3822c743ca9bb5d33e196a",
+        "bytes": 375784
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00065.png",
+        "sha256": "4808efe1d371081582f1f2acc54febf90cf958afe49dc92c516500538f7734d5",
+        "bytes": 375899
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00066.png",
+        "sha256": "dccc3cad923c3e8aa6a4cee1bc4c003ff31bbc9f2946ce9646dddda31813bc8e",
+        "bytes": 375931
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00067.png",
+        "sha256": "969f501362eb8e172972b6e3c521080aac79d1fe3cef4fd261e4cea02a51e601",
+        "bytes": 375833
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00068.png",
+        "sha256": "445d78ff9fc516211d393f7871b17df0e738fbfa2353a1424263469d6bc68a16",
+        "bytes": 375893
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00069.png",
+        "sha256": "d0f866fb0b3a64f1c4f02c0840d7b9d2a99d6d80aa525a71c010ae571f95d1c3",
+        "bytes": 375719
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00070.png",
+        "sha256": "5da304967e5d7b9bfd0f6a0946ca773b0b3b88cc1c8a22a27dd1e5cc1c98390f",
+        "bytes": 375828
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00071.png",
+        "sha256": "ba22ee2d95753fa0f530ab9461120d60354e30b6cc1942bc4e745885fe48f94d",
+        "bytes": 375748
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    },
+    {
+      "file": {
+        "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_frames/00072.png",
+        "sha256": "cdc165a4b96bcd6a1dd4f17bc53c765b8eefa961d665a485905c426866b6e3b2",
+        "bytes": 375564
+      },
+      "reason": "Encoded unscaled composition scratch; source native frames, MP4 and exact input hashes retained."
+    }
+  ],
+  "reclaimed_bytes": 66141746
+}

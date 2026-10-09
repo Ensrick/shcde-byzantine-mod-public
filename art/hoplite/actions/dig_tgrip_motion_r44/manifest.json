@@ -1,0 +1,164 @@
+{
+  "schema": "hoplite_r44_level_tgrip_motion_review/1",
+  "status": "PROPOSED_EMPTY_STROKE_NATIVE_CHECKS_PASS_EQUIPMENT_AUTHOR_PENDING",
+  "scope": "New shovel from R43 AJ: complete preparation/insertion/lever/empty-lift/recovery trial only. No dirt-load/deposit, reverse fill, accepted bank, sprites or installation.",
+  "source_reason": "Author explicitly requests animation from AJ and horizontal rear T crossbar, superseding previous static-only phase. This is authorization to develop, not approval.",
+  "inputs": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/inputs.json",
+    "sha256": "9b6a77e255a3d1756c5b6f4e85f4a378411cf614155cde04d07c7b2e56a1be59",
+    "bytes": 958
+  },
+  "candidate": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
+    "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
+    "bytes": 34525700
+  },
+  "native_motion": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_native.json",
+    "sha256": "701ab96956763d734ab7b67f9ab6287ab8179fc1a489eda0af39f99f84c55229",
+    "bytes": 921454
+  },
+  "saved_check": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/saved_motion_checks.json",
+    "sha256": "4b3bfb8fd70e3cd7b8504e36d346ccf7075cfb010caaae26fcb755f2eaa7b869",
+    "bytes": 1203448
+  },
+  "builder": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/build_motion.py",
+    "sha256": "6074d0e9b0056fc3ab63117d0d938c391bf6f59ece40ee1d9d6f514ac1080563",
+    "bytes": 7421
+  },
+  "checker": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/check_saved.py",
+    "sha256": "c98ce712f89b3742147d1c7ff40075b904588bd17b529adf7f665ba4d4f99564",
+    "bytes": 6591
+  },
+  "level_start": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/level_start.blend",
+    "sha256": "e8a63040d930b1ab3f71d5060812bdd439ebe4cf026349acaf1f8ddb62b4da22",
+    "bytes": 34021856
+  },
+  "level_start_check": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/level_start_checks.json",
+    "sha256": "f9ac120256a6ba43181a66b8269918f1c5b17aa12c803e75c8e73b09fa01b12f",
+    "bytes": 38665
+  },
+  "preview": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.gif",
+    "sha256": "62756fdb852588e9a36ae5ab5974f598f0df143f84b877366bb3433f8bf0ae2e",
+    "bytes": 4723033
+  },
+  "native_video": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.mp4",
+    "sha256": "4caec80ce240b0826db5a6be8585e6b84fc8c5aa1d8919afad910aaba1d67c9a",
+    "bytes": 598756
+  },
+  "video_receipt": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/video_receipt.json",
+    "sha256": "78806e5e2e23c0bf798063826d3adf8e39b715527fc5df08f7c2db19fb724e73",
+    "bytes": 16557
+  },
+  "game_preview": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/game_loop.gif",
+    "sha256": "6811d47e099a48aba4997e74d948cd36865fd92b3ff073b817d6a1ebc50c8718",
+    "bytes": 4070036
+  },
+  "preview_receipt": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.json",
+    "sha256": "0a4e3851da44998b789f525dc2bac05bfeb1ba2843150a85602fc3c372c4d4e5",
+    "bytes": 72081
+  },
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review_b/render_manifest.json",
+    "sha256": "78835c0f6293a39b7b6b397be0919a88079d7afcd3d2dd81153c7eb63aa8ece2",
+    "bytes": 219892
+  },
+  "unobstructed_key_manifest": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/key_review/render_manifest.json",
+    "sha256": "f5d9625ecb083c7e6411edb7843633ecd9c0aa3e46f19f8514e2aac525982540",
+    "bytes": 18999
+  },
+  "unobstructed_key_boards": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/key_review_board.json",
+    "sha256": "1a0668f80bfc79e73e719f0272cc5f38a57acb998a5f2a721a46fc91abf48227",
+    "bytes": 6242
+  },
+  "right_grip_manifest": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/right_grips/render_manifest.json",
+    "sha256": "1d50e98df989511826260300e663bd0d8b91d697de55c5e1f4f3fd2efe69e182",
+    "bytes": 13898
+  },
+  "left_grip_manifest": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/left_grips/render_manifest.json",
+    "sha256": "13574b875b8530db110c27b7c11bafea6583bb150cf519e013e03816fce406d4",
+    "bytes": 12084
+  },
+  "review_bank": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/shared_human_body_bank.json",
+    "sha256": "9b54a1beea59d4ad5d4283360c26c43fc5c42303d66c02c15c15bb8cbcc67ca7",
+    "bytes": 3290563
+  },
+  "review_bank_status": "UNAPPROVED; receiver equipment/grip checks required",
+  "fps": 60,
+  "duration_s": 4.8,
+  "frames": 289,
+  "full_half_checks": 577,
+  "native_pose_checks_passed": true,
+  "equipped_geometry_passed": false,
+  "actual_grasp_surface_verified": false,
+  "original_crossbar_tilt_deg": 26.950853754292446,
+  "max_saved_crossbar_tilt_deg": 6.952008180089563e-06,
+  "blade_bottom_range_m": [
+    -0.08769889175891876,
+    0.20796407759189606
+  ],
+  "left_contact_policy": "Underhand throughout; original40 fingers; at most8cm axial shaft travel toward upper hand and return, wrist tilt/turn within unchanged original caps. Entire hand/tool orientation is not frozen.",
+  "right_contact_policy": "Overhand throughout at fixed end-bar center; original fingers, bounded tilt/turn with original anatomy caps. Actual finger/bar surface contact still open.",
+  "source_preservation": "Original character meshes/rests/UVs/weights, native limb lengths/scales/translations, original40 fingers, sealed BOTH arm caps and positive forward wrist cone; source relative shield mount; fixed R43 hips and planted soft-knee legs.",
+  "joint_check_scope": "Same-agent saved-scene second pass. 577 full/half native pose checks; grasp centers/stations/roles, forward wrists, feet/knees/fingers/pelvis/shield and recovery. Surface crossing samples reported separately; not complete grasp or equipment clearance.",
+  "loop_error": 5.066394805908203e-07,
+  "failed_a_loop_error": 0.3196435123682022,
+  "geometry_summary": {
+    "l": {
+      "max_new_distal_skin_faces": 35,
+      "max_selected_sleeve_coat_crossing_pairs": 284,
+      "max_selected_full_arm_shield_crossing_pairs": 0
+    },
+    "r": {
+      "max_new_distal_skin_faces": 77,
+      "max_selected_sleeve_coat_crossing_pairs": 762,
+      "max_selected_full_arm_shield_crossing_pairs": 0
+    }
+  },
+  "mesh_sample_count": 25,
+  "failed_a": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion_a.blend",
+      "sha256": "a832aa1e70be1ee535a0127c6ba0d13b69bb7f6dfb0974c6e7fd8e56bb87e289",
+      "bytes": 34519916
+    },
+    "native_motion": {
+      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_native_a.json",
+      "sha256": "f8401b3201cdddec044dbb9516080c8d63becabfe93a010b16cf1cc27e2e7e37",
+      "bytes": 921518
+    },
+    "saved_check": {
+      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/saved_motion_checks_a.json",
+      "sha256": "ac0894a187be1e6e2f8c553c62c759678dc3ddd9635f8a6e301d8d4a5a579139",
+      "bytes": 1202597
+    },
+    "archival_note": "Original reports retain the then-current canonical path; these exact failed bytes are archived at the scene path above."
+  },
+  "same_agent_second_pass": true,
+  "independent_review": false,
+  "pixel_review": "Root opened all4 unobstructed cardinal views at preparation, insertion, lever, empty lift and exact recovery. Equipped/game sequence and neighborhoods reviewed as recorded in VISUAL_REVIEW.md.",
+  "known_remaining": [
+    "Actual costume/skin-coat crossings remain; selected arms/shield and shield/coat samples are separately reported. No equipped pass.",
+    "Actual new shovel/finger wrap is unverified; center/role checks are limited evidence.",
+    "This first moving stroke has no soil load or lateral deposit. Complete dig/fill and game window retiming remain open.",
+    "Human bank is unapproved and must not be automatically promoted to other loadouts."
+  ],
+  "author_approved": false,
+  "installed": false,
+  "installed_dig_fill": "B4 unchanged"
+}
