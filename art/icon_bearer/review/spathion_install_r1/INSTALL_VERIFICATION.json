@@ -1,0 +1,29 @@
+{
+  "state": "INSTALLED",
+  "version": "0.1.7",
+  "sourceCommit": "599eb013b7adc9634907380aa6201805d062afb1",
+  "backup": "runtime/icon-bearer/backups/20261009-181119-spathion",
+  "changedFiles": 18,
+  "writtenFiles": 18,
+  "protectedFiles": 4418,
+  "configsUnchanged": true,
+  "controller": "All108 compiled methods preserved; only version metadata/startup label changes",
+  "atlasFrames": {
+    "IconBearer": 1600,
+    "IconBearerAttacks": 1024,
+    "IconBearerVictory": 1088
+  },
+  "compiledIdentity": {
+    "limits": "Compiled equivalence, not live visual acceptance",
+    "candidateVersion": "0.1.7",
+    "types": 27,
+    "baselineSha256": "523C5787F8A04A7E666079921C9B06842CF0C181EA10B1DA67D074DA56ACD96F",
+    "passed": true,
+    "allowed": "Assembly/plugin version metadata and exact startup version label only",
+    "methods": 108,
+    "baselineVersion": "0.1.6",
+    "candidateSha256": "6C4212650B0E79413F4F009739513490F36E0558608FFD14AFAE9C2E986D677C"
+  },
+  "abi": "PASS: 25 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "liveAcceptance": "pending; author tests; game not launched"
+}

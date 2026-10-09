@@ -1,5 +1,6 @@
 {
   "schema": "byzantine_units_installed/1",
+  "iconBearerSpathionArt": {"version": "0.1.7", "sourceCommit": "599eb013b7adc9634907380aa6201805d062afb1", "receipt": "art/icon_bearer/review/spathion_install_r1/INSTALL_VERIFICATION.json", "backup": "runtime/icon-bearer/backups/20261009-181119-spathion"},
   "installed": true,
   "name": "Byzantine units",
   "version": "0.1.34",
@@ -227,24 +228,34 @@
       "bytes": 10754
     },
     {
-      "path": "units\\IconBearer\\body_bedouin_healer\\page0.png",
-      "sha256": "E11F0BDB9C03E89B481DB9667ACE2EE320DD6A12F1B3A495FFAE3D4FD9421332",
-      "bytes": 13870314
-    },
-    {
-      "path": "units\\IconBearer\\body_bedouin_healer\\page0_m.png",
-      "sha256": "329B91B07AAD5390B670B193BE61015B72505036DB0B305813D11F945738CAFF",
-      "bytes": 4650373
-    },
-    {
       "path": "units\\IconBearer\\body_bedouin_healer\\frames.tsv",
-      "sha256": "126D06CDB09408DD9EB1B9F89319B2DB718D729813DDB469EB7A95C110583563",
-      "bytes": 80517
+      "sha256": "435CCB9DAF1FE2477F8FDE3720109D98BA00B331FCDF29B35191BED5CAEF1363",
+      "bytes": 81713
     },
     {
       "path": "units\\IconBearer\\body_bedouin_healer\\manifest.json",
-      "sha256": "5A1B22C3734B92BD6418460B6EF395ECF265A5DBEE002AB2C035E9910EC32E3D",
-      "bytes": 4865
+      "sha256": "040EF723E3E734ADA5AFD4991922BA32E4A56AD4DC8281F6269FCDEF39DE0346",
+      "bytes": 61062
+    },
+    {
+      "path": "units\\IconBearer\\body_bedouin_healer\\page0.png",
+      "sha256": "F5D4D8D3F71BB686607EAA4B1514582E2FD90E9868C14199D5C3382F2D9F2F77",
+      "bytes": 9463007
+    },
+    {
+      "path": "units\\IconBearer\\body_bedouin_healer\\page0_m.png",
+      "sha256": "23E36F308B26F650305D96C02F5346C467806BBDA6F07CD7245AC5257F975263",
+      "bytes": 3007027
+    },
+    {
+      "path": "units\\IconBearer\\body_bedouin_healer\\page1.png",
+      "sha256": "678C24504896F3C19FE49357225F51DDC11F21368EC237E2F21C401C2A450D23",
+      "bytes": 4188167
+    },
+    {
+      "path": "units\\IconBearer\\body_bedouin_healer\\page1_m.png",
+      "sha256": "9AC3FE0D669B47BF95B4BD36E2DCD6FA7580EDFA44D644D557C45D4CDE042858",
+      "bytes": 1529175
     },
     {
       "path": "units\\IconBearer\\button.png",
@@ -759,15 +770,15 @@
       "file": "body_bedouin_healer",
       "frames": 1344,
       "inBetweens": 256,
-      "slots": "0-127, 384-1599",
-      "blocks": "walk full; heal (blessing) full; idle full; death, arrow full; death, doubled over A full; death, doubled over B full; run full; team colour in 448706 pixels",
-      "teamColour": "source mask red attenuated",
-      "from": "runtime\\preview\\out\\identity_units\\IconBearer\\body_bedouin_healer",
+      "slots": "carrier coverage complete",
+      "blocks": "walk; heal (the blessing); idle; death with arrow (111); death (114-116); death, doubled over (113); run",
+      "teamColour": "source mask red preserved",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\IconBearer\\body_bedouin_healer",
       "button": "runtime\\preview\\out\\identity_units\\IconBearer\\button.png",
       "unusedSources": [],
-      "files": 5,
-      "megabytes": 17.7
+      "files": 6,
+      "megabytes": 17.5,
+      "fromSource": "art/icon_bearer/review/spathion_install_r1/FINAL.json"
     },
     {
       "unit": "Varangian (danish_axe)",

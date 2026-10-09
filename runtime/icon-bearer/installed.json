@@ -1,11 +1,11 @@
 {
   "schema": "byzantine-icon-bearer-controller/1",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "state": "INSTALLED",
-  "sourceCommit": "59c3fba82d0ecc5812716be9563df0fb370bed0f",
-  "installed": "2026-10-08T22:35:12.7441132-05:00",
+  "sourceCommit": "599eb013b7adc9634907380aa6201805d062afb1",
+  "installed": "2026-10-09T18:12:18.408843-05:00",
   "target": "BepInEx/plugins/ByzantineIconBearerController",
-  "backup": "runtime/icon-bearer/backups/20261008-223509-controller",
+  "backup": "runtime/icon-bearer/backups/20261009-181119-spathion",
   "hadPrevious": true,
   "ownerDllSha256": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
   "approvedSceneSha256": {
@@ -36,11 +36,11 @@
   },
   "dependencyStack": {
     "schema": "icon-bearer-dependency-stack/1",
-    "checkedAtUtc": "2026-10-09T03:35:07.236656Z",
+    "checkedAtUtc": "2026-10-09T23:11:45.9806656Z",
     "passed": true,
     "scriptExtender": {
       "schema": 1,
-      "checkedAtUtc": "2026-10-08T22:35:05.7960817-05:00",
+      "checkedAtUtc": "2026-10-09T18:11:37.8892531-05:00",
       "policy": "exact latest official published stable assembly version; fail closed when unknown",
       "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
       "latestTag": "v2.14.1",
@@ -1461,51 +1461,51 @@
   "files": [
     {
       "name": "ByzantineIconBearerController.dll",
-      "sha256": "523C5787F8A04A7E666079921C9B06842CF0C181EA10B1DA67D074DA56ACD96F"
-    },
-    {
-      "name": "info.json",
-      "sha256": "FF3062B700BEF9A2BD1BC5362BA9208E0E1EA76402166F01F2C27B700978CAC4"
-    },
-    {
-      "name": "attacks/sources.json",
-      "sha256": "674062A2DF34328F359125391525C4B8EC7A5230986EE2B75B0D5738E2C04CAD"
-    },
-    {
-      "name": "attacks/manifest.json",
-      "sha256": "DF787D1206124083E988F8DBD622E39C3E312CC5578405E645A12ABB1B2AE668"
+      "sha256": "6C4212650B0E79413F4F009739513490F36E0558608FFD14AFAE9C2E986D677C"
     },
     {
       "name": "attacks/frames.tsv",
-      "sha256": "805CB7CB2DA80EEBBCE04C73F549B038E796D6C30AAFDB1F8BC1A269F5709289"
+      "sha256": "021820BB4C5ECF272ECC94355DDE8E2032685F7D79232366CA9011EC88026CE9"
+    },
+    {
+      "name": "attacks/manifest.json",
+      "sha256": "132C7A3401CC6AB1526428F86E222FADDB1AEA6764009FA9D489A5F4DDF36DCD"
     },
     {
       "name": "attacks/page0.png",
-      "sha256": "7CE0B9F9EFE5DDA33184E793BB329ED1B2F9A80E9C067F23E14B8057E1BEE466"
+      "sha256": "3F6E39133AB644D25AA78B059A49E9B398DD42430FBCEE75438444DDB2BAB8CD"
     },
     {
       "name": "attacks/page0_m.png",
-      "sha256": "3EF1B4A90BA3C35154744B8A063C22A2C273429D16A5CACF1CE74C5627738967"
+      "sha256": "4AF966188CBDC907D1035C91E0D31E3DBFED3611E299F9D44C3DE8CC1A810628"
     },
     {
-      "name": "victory/sources.json",
-      "sha256": "56503E19D4AF04DE77EEF6812A14ECCBED6DBC14930903DD735656B5A69101B4"
+      "name": "attacks/sources.json",
+      "sha256": "83639884F0227FBB5C943CA50CE2F75E532C4DCD0D2F44A43327F98EA521E1B7"
     },
     {
-      "name": "victory/manifest.json",
-      "sha256": "98D8345AA64A103B0DD20C38F592863510B3AC383C0EB9A3B60850FAC9F15A9B"
+      "name": "info.json",
+      "sha256": "9F2B495C3876C645603F1557878C9B2633073E6128D518FD2E2C2BB4A31E7FBD"
     },
     {
       "name": "victory/frames.tsv",
-      "sha256": "5C4A21179BFC4BB3D1676B9122D0BB043CCCFCD6728F09F0D2F0BE588140327C"
+      "sha256": "1C23D0C5B7F5E082BC2238CE1489169F4E2819FBDA92A8C25EBC161433BE4F19"
+    },
+    {
+      "name": "victory/manifest.json",
+      "sha256": "A961C20A51D38CA8236215EF98A33D549DB5EC7EC4FCB127928D9B94AD471088"
     },
     {
       "name": "victory/page0.png",
-      "sha256": "03ADC4617EE327FAF0A03C7ED35C798FB1855ECCF828D9412544D787929E32D0"
+      "sha256": "6B137D7EEE24A086896FE58AFA4EF253D55ED485C59E440F0F52C5FB69AD812C"
     },
     {
       "name": "victory/page0_m.png",
-      "sha256": "0E367123C889442559D5E8AF23333D1CBC99CD473A2FA8FBF3895CD8974BBF44"
+      "sha256": "D63E0878C49D17A240279B8040EDD881F3CD150C5D707BB4B2892343C6A5963F"
+    },
+    {
+      "name": "victory/sources.json",
+      "sha256": "457A5FBBC30B2F45CADCE8D9746C8C9D0160D644BA76ED387988FD91EC6B1005"
     }
   ],
   "nativeChecks": "passed; actual native enemy cursor/right-click AttackUnit command construction, exact selection gate, acquisition/FSM, 700-beat repeated combat with real native end routine (timer arithmetic simulated), ordinary-Healer passthrough, conflict/hash refusal and detach",
@@ -1531,8 +1531,37 @@
   "diagnostics": "IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true",
   "atlasChecks": "1024 frames; all facings, hashes, page bounds, pivots and mask strength verified",
   "others": {
-    "count": 4240,
+    "count": 4418,
     "unchanged": true
   },
-  "liveAcceptance": "pending"
+  "liveAcceptance": "pending",
+  "spathion": {
+    "state": "INSTALLED",
+    "version": "0.1.7",
+    "sourceCommit": "599eb013b7adc9634907380aa6201805d062afb1",
+    "backup": "runtime/icon-bearer/backups/20261009-181119-spathion",
+    "changedFiles": 18,
+    "writtenFiles": 18,
+    "protectedFiles": 4418,
+    "configsUnchanged": true,
+    "controller": "All108 compiled methods preserved; only version metadata/startup label changes",
+    "atlasFrames": {
+      "IconBearer": 1600,
+      "IconBearerAttacks": 1024,
+      "IconBearerVictory": 1088
+    },
+    "compiledIdentity": {
+      "limits": "Compiled equivalence, not live visual acceptance",
+      "candidateVersion": "0.1.7",
+      "types": 27,
+      "baselineSha256": "523C5787F8A04A7E666079921C9B06842CF0C181EA10B1DA67D074DA56ACD96F",
+      "passed": true,
+      "allowed": "Assembly/plugin version metadata and exact startup version label only",
+      "methods": 108,
+      "baselineVersion": "0.1.6",
+      "candidateSha256": "6C4212650B0E79413F4F009739513490F36E0558608FFD14AFAE9C2E986D677C"
+    },
+    "abi": "PASS: 25 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "liveAcceptance": "pending; author tests; game not launched"
+  }
 }
