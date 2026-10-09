@@ -1,0 +1,7 @@
+{
+  "state": "REPRODUCED_PRE_MUTATION_PARSER_FAILURE",
+  "correction": "Parse audit dictionaries as hashtables, including empty extension key",
+  "baselineRed": true,
+  "DDeletionStarted": false,
+  "reason": "The provided JSON includes a property whose name is an empty string, this is only supported using the -AsHashTable switch."
+}

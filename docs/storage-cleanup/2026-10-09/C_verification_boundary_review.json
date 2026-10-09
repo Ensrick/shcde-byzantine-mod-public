@@ -1,0 +1,16 @@
+{
+  "state": "CORRECTED_AND_VERIFIED",
+  "baseline": "C_verify_initial.json",
+  "root_cause": "A live diagnostic file had zero bytes at stat time but grew to 3604 bytes during hashing. The existing game was running in another chat. Full-file immutability is inappropriate for that log.",
+  "evidence": "C_snapshot_race_proof.json proves the original hash is exactly the first 3604 bytes of the current log. All original data is retained.",
+  "correction": "Only the explicitly identified live game diagnostic log gets a prefix preservation check. All installed assets, generated banks and the complete rollback retain full SHA-256 and size checks. No change to deletion scope.",
+  "acceptance": {
+    "all_354903_C_candidates_absent": true,
+    "no_skipped_deletions": true,
+    "immutable_assets_and_latest_rollback_preserved": true,
+    "live_log_original_content_preserved": true
+  },
+  "regression": "The original verifier reported RED against the running log; the corrected verifier reports VERIFIED using all original snapshot records and the independent prefix proof.",
+  "no_game_writes": true,
+  "no_installed_code_change": true
+}

@@ -1,0 +1,4680 @@
+[
+  {
+    "scene": "D:\\CodexArtReviews\\icon_bearer_death_arrow_r90d\\icon_bearer_death_arrow_r90d_LOCAL.blend",
+    "references": [
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_albedo.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_albedo.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "eagle_REFERENCE.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\review\\eagle_banner_r39\\eagle_REFERENCE.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "iron_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\iron_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Magpie_Base_Colour",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Base_Colour.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_opacity.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_opacity.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_back_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_back_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_paint.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_paint.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "spear_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\spear_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Eye_Brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Eye_Brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_ORM",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Dark_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Superhero_Male_Dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Superhero_Male_Dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Metallic",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Metallic.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_albedo_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_metallic_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_normal_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_roughness_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Varangian_Gold_Trim_Albedo",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+        "packed": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Banner_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Long_Mantle_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R45_Main_Cloth_World",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Main_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76D_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76F_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76G_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77C_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78E_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78L_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78N_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R79G_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R80B_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R81_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R82_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R83F_Free_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84C_Native_Cloak_Solver_ARCHIVE",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R85_Cape_Solver",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R90_Death_Arrow_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R90_Death_Arrow_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R90_Death_Arrow_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R90_Death_Arrow_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Left_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Right_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      }
+    ]
+  },
+  {
+    "scene": "D:\\CodexArtReviews\\icon_bearer_death_melee_r91\\icon_bearer_death_melee_r91_LOCAL.blend",
+    "references": [
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_albedo.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_albedo.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "eagle_REFERENCE.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\review\\eagle_banner_r39\\eagle_REFERENCE.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "iron_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\iron_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Magpie_Base_Colour",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Base_Colour.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_opacity.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_opacity.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_back_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_back_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_paint.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_paint.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "spear_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\spear_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Eye_Brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Eye_Brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_ORM",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Dark_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Superhero_Male_Dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Superhero_Male_Dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Metallic",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Metallic.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_albedo_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_metallic_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_normal_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_roughness_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Varangian_Gold_Trim_Albedo",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+        "packed": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Banner_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Long_Mantle_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R45_Main_Cloth_World",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Main_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76D_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76F_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76G_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77C_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78E_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78L_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78N_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R79G_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R80B_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R81_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R82_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R83F_Free_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84C_Native_Cloak_Solver_ARCHIVE",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R85_Cape_Solver",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R90_Death_Melee_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R90_Death_Melee_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R90_Death_Melee_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R90_Death_Melee_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Left_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Right_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      }
+    ]
+  },
+  {
+    "scene": "D:\\CodexArtReviews\\icon_bearer_idle_r89\\icon_bearer_idle_r89_LOCAL.blend",
+    "references": [
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_albedo.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_albedo.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "eagle_REFERENCE.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\review\\eagle_banner_r39\\eagle_REFERENCE.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "iron_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\iron_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Magpie_Base_Colour",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Base_Colour.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_opacity.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_opacity.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_back_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_back_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_paint.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_paint.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "spear_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\spear_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Eye_Brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Eye_Brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_ORM",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Dark_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Superhero_Male_Dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Superhero_Male_Dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Metallic",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Metallic.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_albedo_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_metallic_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_normal_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_roughness_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Varangian_Gold_Trim_Albedo",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+        "packed": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Banner_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Long_Mantle_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R45_Main_Cloth_World",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Main_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76D_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76F_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76G_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77C_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78E_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78L_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78N_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R79G_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R80B_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R81_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R82_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R83F_Free_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84C_Native_Cloak_Solver_ARCHIVE",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R85_Cape_Solver",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R89_Idle_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R89_Idle_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R89_Idle_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R89_Idle_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Left_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Right_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": false
+      }
+    ]
+  },
+  {
+    "scene": "D:\\CodexArtReviews\\icon_bearer_run_r88\\icon_bearer_run_r88_LOCAL.blend",
+    "references": [
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_albedo.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_albedo.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "eagle_REFERENCE.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\review\\eagle_banner_r39\\eagle_REFERENCE.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "iron_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\iron_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Magpie_Base_Colour",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Base_Colour.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_opacity.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_opacity.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_back_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_back_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_paint.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_paint.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "spear_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\spear_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Eye_Brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Eye_Brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_ORM",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Dark_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Superhero_Male_Dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Superhero_Male_Dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Metallic",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Metallic.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_albedo_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_metallic_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_normal_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_roughness_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Varangian_Gold_Trim_Albedo",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+        "packed": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Banner_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Long_Mantle_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R45_Main_Cloth_World",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Main_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76D_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76F_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76G_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77C_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78E_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78L_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78N_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R79G_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R80B_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R81_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R82_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R83F_Free_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84C_Native_Cloak_Solver_ARCHIVE",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R85_Cape_Solver",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R88_Run_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R88_Run_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R88_Run_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R88_Run_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Left_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Right_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": false
+      }
+    ]
+  },
+  {
+    "scene": "D:\\CodexArtReviews\\icon_bearer_thrust_r94\\icon_bearer_thrust_r94_LOCAL.blend",
+    "references": [
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_albedo.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_albedo.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "eagle_REFERENCE.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\review\\eagle_banner_r39\\eagle_REFERENCE.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "iron_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\iron_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Magpie_Base_Colour",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Base_Colour.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_opacity.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_opacity.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_back_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_back_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_paint.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_paint.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "spear_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\spear_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Eye_Brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Eye_Brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_ORM",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Dark_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Superhero_Male_Dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Superhero_Male_Dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Metallic",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Metallic.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_albedo_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_metallic_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_normal_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_roughness_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Varangian_Gold_Trim_Albedo",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+        "packed": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Banner_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Long_Mantle_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R45_Main_Cloth_World",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Main_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76D_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76F_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76G_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77C_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78E_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78L_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78N_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R79G_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R80B_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R81_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R82_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R83F_Free_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84C_Native_Cloak_Solver_ARCHIVE",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R85_Cape_Solver",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R94_Thrust_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R94_Thrust_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R94_Thrust_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R94_Thrust_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Left_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Right_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": false
+      }
+    ]
+  },
+  {
+    "scene": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_response_r17\\icon_bearer_varangian_cut_response_r17_LOCAL.blend",
+    "references": [
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_albedo.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_albedo.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "eagle_REFERENCE.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\review\\eagle_banner_r39\\eagle_REFERENCE.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "iron_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\iron_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Magpie_Base_Colour",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Base_Colour.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_opacity.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_opacity.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_back_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_back_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_paint.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_paint.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "spear_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\spear_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Eye_Brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Eye_Brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_ORM",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Dark_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Superhero_Male_Dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Superhero_Male_Dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Metallic",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Metallic.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_albedo_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_metallic_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_normal_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_roughness_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Varangian_Gold_Trim_Albedo",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+        "packed": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Banner_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Cut_Response_R17_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Cut_Settle_R10_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Cut_Settle_R10_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Cut_Settle_R11_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Long_Mantle_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R45_Main_Cloth_World",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Main_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76D_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76F_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76G_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77C_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78E_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78L_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78N_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R79G_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R80B_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R81_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R82_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R83F_Free_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84C_Native_Cloak_Solver_ARCHIVE",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R85_Cape_Solver",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Left_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Right_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": false
+      }
+    ]
+  },
+  {
+    "scene": "D:\\CodexArtReviews\\icon_bearer_victory_r11\\icon_bearer_victory_r11_LOCAL.blend",
+    "references": [
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_albedo.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_albedo.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "eagle_REFERENCE.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\review\\eagle_banner_r39\\eagle_REFERENCE.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "iron_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\iron_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Magpie_Base_Colour",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Base_Colour.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_opacity.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_opacity.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_back_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_back_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_paint.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_paint.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "spear_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\spear_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Eye_Brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Eye_Brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_ORM",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Dark_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Superhero_Male_Dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Superhero_Male_Dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Metallic",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Metallic.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_albedo_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_metallic_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_normal_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_roughness_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Varangian_Gold_Trim_Albedo",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+        "packed": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Banner_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Long_Mantle_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R45_Main_Cloth_World",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Main_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76D_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76F_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76G_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77C_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78E_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78L_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78N_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R79G_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R80B_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R81_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R82_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R83F_Free_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84C_Native_Cloak_Solver_ARCHIVE",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R85_Cape_Solver",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Left_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Right_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IbVictoryR11_Cape",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IbVictoryR11_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IbVictoryR11_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IbVictoryR11_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": false
+      }
+    ]
+  },
+  {
+    "scene": "D:\\CodexArtReviews\\icon_bearer_walk_r86\\icon_bearer_walk_r86_LOCAL.blend",
+    "references": [
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "chainmail_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\chainmail_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_albedo.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_albedo.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "default_material_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\default_material_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "eagle_REFERENCE.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\review\\eagle_banner_r39\\eagle_REFERENCE.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "iron_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\iron_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Magpie_Base_Colour",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Base_Colour.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_metallic.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_metallic.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_normal.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_opacity.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_opacity.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "plume_roughness.jpg",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\_source\\procedural_helmet_test_10\\source\\model\\textures\\plume_roughness.jpg",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "quilted_leather_brown.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\quilted_leather_brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_back_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_back_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "shield_paint.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\shield_paint.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "spear_wood.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\spear_wood.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "strap_leather_dark.png.001",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\textures\\strap_leather_dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Eye_Brown.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Eye_Brown.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Hair_1_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\head_variant_candidate\\assets\\T_Hair_1_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Peasant_ORM",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Dark_BaseColor",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Regular_Male_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "T_Superhero_Male_Dark.png",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\T_Superhero_Male_Dark.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Metallic",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Metallic.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Normal",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Normal.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Vanguard_r4_Magpie_Roughness",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\magpie\\textures\\Magpie_Roughness.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_albedo_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_albedo_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_metallic_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_normal_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "varangian_armour_torso_roughness_1024",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+        "packed": true
+      },
+      {
+        "kind": "image",
+        "name": "Varangian_Gold_Trim_Albedo",
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+        "packed": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Banner_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Long_Mantle_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R45_Main_Cloth_World",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R46_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Left_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Main_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R48_Right_World_Cloth",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76D_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76E_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76F_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R76G_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77B_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R77C_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78E_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78K_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78L_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78N_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Banner_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Left_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R78O_IB_Standard_Side_Cloth_Right_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R79G_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R80B_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R81_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R82_World_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R83F_Free_Cloak_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R84C_Native_Cloak_Solver_ARCHIVE",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R85_Cape_Solver",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R86_Walk_Cape",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R86_Walk_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R86_Walk_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_R86_Walk_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Left_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "IB_Standard_Side_Cloth_Right_Weighted_Physics",
+        "path": "",
+        "disk": true,
+        "baked": true
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Banner",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Left",
+        "path": "",
+        "disk": true,
+        "baked": false
+      },
+      {
+        "kind": "physics",
+        "name": "R84C_ARCHIVE_IB_R84_Native_IB_Standard_Side_Cloth_Right",
+        "path": "",
+        "disk": true,
+        "baked": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "batch": "D",
+  "state": "VERIFIED",
+  "protected_hashes_checked": 8,
+  "protected_metadata_checked": 410631,
+  "protected_changed": [],
+  "removed_files_absent": 192777,
+  "remaining_candidates": [],
+  "deletedGiB": 9.359,
+  "live_append_only_log_checks": [],
+  "other_owner_mutable_audit_files": [
+    {
+      "path": "D:\\CodexArtReviews\\storage_audit_20261009_sentinel\\progress.json",
+      "classification": "mutable audit bookkeeping outside deletion roots",
+      "retained": true
+    }
+  ],
+  "no_game_files_written": true,
+  "no_recursive_directory_deletion": true
+}

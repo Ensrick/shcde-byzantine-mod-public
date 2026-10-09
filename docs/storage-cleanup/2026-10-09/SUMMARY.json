@@ -1,0 +1,61 @@
+{
+  "state": "VERIFIED_COMPLETE",
+  "completedUtc": "2026-10-09T19:27:17.938843+00:00",
+  "author_scope": [
+    "Go ahead and remove the verified C: batch, keeping the current assets and latest rollback. Then check the older art reviews on D: for anything else we can safely remove.",
+    "Just keep whatever we need to make the model and whatever is needed to properly get a new render in-game"
+  ],
+  "deletedBytes": 39841029480,
+  "deletedGiB": 37.105,
+  "deletedFiles": 547680,
+  "batches": [
+    {
+      "batch": "C",
+      "skipped": 0,
+      "deletedGiB": 27.745,
+      "directoriesRecursivelyDeleted": 0,
+      "completedUtc": "2026-10-09T19:07:42.8255770Z",
+      "state": "REMOVED_VERIFIED_FILES",
+      "deletedFiles": 354903,
+      "deletedBytes": 29791502747
+    },
+    {
+      "state": "REMOVED_VERIFIED_FILES",
+      "completedUtc": "2026-10-09T19:18:45.7256508Z",
+      "deletedFiles": 192777,
+      "skipped": 0,
+      "batch": "D",
+      "directoriesRecursivelyDeleted": 0,
+      "deletedBytes": 10049526733,
+      "deletedGiB": 9.359
+    }
+  ],
+  "preserved": [
+    "Original model/rig/source scenes, all non-duplicate scene backups, textures and licenses",
+    "Animation/pose/motion banks and cloth physics caches",
+    "Procedural modeling, renderer, finishing, packing and installation scripts/settings",
+    "Current packed atlases, installed assets and latest rollback",
+    "Active Border Rider export and latest Sentinel/Icon Bearer rounds"
+  ],
+  "verification": {
+    "C_immutable_full_hashes": 72,
+    "C_live_log_original_prefix_hashes": 1,
+    "D_approved_model_scene_hashes": 8,
+    "D_retained_source_metadata_records": 410631,
+    "missing_current_external_texture_or_library_inputs": 0,
+    "deleted_candidates_colliding_with_current_scene_inputs": 0,
+    "skipped_deletions": 0,
+    "changed_source_files": 0
+  },
+  "regeneration_note": "Cleared raw/finished intermediates must be regenerated with their retained source renderers and finishing scripts before repacking those historical exports. Current packed atlases and latest export inputs remain available.",
+  "boundaries": [
+    "No game or desktop launch/control",
+    "No writes to the game install",
+    "No junction traversal",
+    "No tracked source or asset deletion",
+    "No recursive directory deletion"
+  ],
+  "remaining_large_data_note": "Older non-identical model scenes and physics caches were retained because their source/rebuild dependency status has not been proven redundant.",
+  "audit_records": "Losslessly compressed JSONL manifests retained locally; compact receipts, scripts and proof JSON committed.",
+  "other_owner_activity": "Another session is performing a separate storage audit. Its mutable progress.json and a running game diagnostic log were correctly separated from immutable model/asset checks; both remain preserved."
+}

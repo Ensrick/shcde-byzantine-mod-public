@@ -1,0 +1,10 @@
+{
+  "state": "IDENTIFIED_OTHER_OWNER_ACTIVITY",
+  "baseline": "D_verify_initial.json",
+  "path": "D:\\CodexArtReviews\\storage_audit_20261009_sentinel\\progress.json",
+  "current_bytes": 3773,
+  "reason": "Another session created a storage audit while this cleanup ran. Its progress.json is audit bookkeeping, not a model, texture, animation or renderer input. It remains present and is outside every deletion root.",
+  "source_files_changed": 0,
+  "correction": "Separate this exact mutable audit progress file from source-file immutability. Keep asserting existence; preserve all other retained source metadata and eight approved scene hashes.",
+  "snapshot": "D_other_audit_progress_snapshot.json"
+}

@@ -1,0 +1,311 @@
+{
+  "reason": "Other session has a running game; immutable hash check included a live append-only diagnostic log. No deletion target overlaps game or diagnostics. Original prefix must remain exact.",
+  "checks": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1404429707544Z.log",
+      "original_bytes": 72547,
+      "current_bytes": 72547,
+      "original_sha256": "21bd90ae34bc377c31227f16011bc819a79575e3f54a9b8374741070213e0ac9",
+      "original_prefix_sha256": "21bd90ae34bc377c31227f16011bc819a79575e3f54a9b8374741070213e0ac9",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1502396490930Z.log",
+      "original_bytes": 3301,
+      "current_bytes": 3301,
+      "original_sha256": "43e1c3eac16a014ad443ce4d6343fed72031b67965c7b1d01b297ed9cebc530e",
+      "original_prefix_sha256": "43e1c3eac16a014ad443ce4d6343fed72031b67965c7b1d01b297ed9cebc530e",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1513008005502Z.log",
+      "original_bytes": 3301,
+      "current_bytes": 3301,
+      "original_sha256": "fc78cf6de6a20474d127eef7d87e062ea42768c13067af0099e42116797f9db4",
+      "original_prefix_sha256": "fc78cf6de6a20474d127eef7d87e062ea42768c13067af0099e42116797f9db4",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1540203833373Z.log",
+      "original_bytes": 3214,
+      "current_bytes": 3214,
+      "original_sha256": "753cad5089fb6ec07715b35299c3d2bbf9873a9e8d3e9e4a21ee390787808acc",
+      "original_prefix_sha256": "753cad5089fb6ec07715b35299c3d2bbf9873a9e8d3e9e4a21ee390787808acc",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1551558202845Z.log",
+      "original_bytes": 3301,
+      "current_bytes": 3301,
+      "original_sha256": "e0206a44a739612e6e0992059f5c6fa38aa4d177c3b9dbc0a8a9f3218baa3c56",
+      "original_prefix_sha256": "e0206a44a739612e6e0992059f5c6fa38aa4d177c3b9dbc0a8a9f3218baa3c56",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1559053019008Z.log",
+      "original_bytes": 3301,
+      "current_bytes": 3301,
+      "original_sha256": "de68aacd773796653cb0a5d703e849fe406076e6d6b7194c306620a7aa64f708",
+      "original_prefix_sha256": "de68aacd773796653cb0a5d703e849fe406076e6d6b7194c306620a7aa64f708",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1606512038773Z.log",
+      "original_bytes": 1822,
+      "current_bytes": 1822,
+      "original_sha256": "bd225378a42ec173dd4c1da2c463dfa8b240bf0dfa7c055ff0657b197b6b6fb4",
+      "original_prefix_sha256": "bd225378a42ec173dd4c1da2c463dfa8b240bf0dfa7c055ff0657b197b6b6fb4",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1612576162995Z.log",
+      "original_bytes": 1996,
+      "current_bytes": 1996,
+      "original_sha256": "8ea2dde23fa02f956b2a6749ef2b1f6438c887f0088c8173c3b17e5ae1c30bc3",
+      "original_prefix_sha256": "8ea2dde23fa02f956b2a6749ef2b1f6438c887f0088c8173c3b17e5ae1c30bc3",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1617368058543Z.log",
+      "original_bytes": 1909,
+      "current_bytes": 1909,
+      "original_sha256": "dab87866368babae5e37eaebd9f2cbc94f67062d9c9ff339bf43b84171515aa0",
+      "original_prefix_sha256": "dab87866368babae5e37eaebd9f2cbc94f67062d9c9ff339bf43b84171515aa0",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1622435530241Z.log",
+      "original_bytes": 4954,
+      "current_bytes": 4954,
+      "original_sha256": "f0170fddedbf4ead6bc41a9ee2cd8160bd16bb44369e381c39f82737c245be73",
+      "original_prefix_sha256": "f0170fddedbf4ead6bc41a9ee2cd8160bd16bb44369e381c39f82737c245be73",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1632542001924Z.log",
+      "original_bytes": 4954,
+      "current_bytes": 4954,
+      "original_sha256": "c737a7199338f9bf5f22e1bf6f976c773195756a90c1aa382d9470a1b78baa45",
+      "original_prefix_sha256": "c737a7199338f9bf5f22e1bf6f976c773195756a90c1aa382d9470a1b78baa45",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1642408434815Z.log",
+      "original_bytes": 3301,
+      "current_bytes": 3301,
+      "original_sha256": "8093b965fbadb4fc33d55462ebdb6ecb76eae97cfad39381d81eb66eb5d29df4",
+      "original_prefix_sha256": "8093b965fbadb4fc33d55462ebdb6ecb76eae97cfad39381d81eb66eb5d29df4",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1649474994151Z.log",
+      "original_bytes": 6520,
+      "current_bytes": 6520,
+      "original_sha256": "0fd42583b15234e7591cd9b0ba233f39880fd5604b1de5bf08f3daf8e62faf9f",
+      "original_prefix_sha256": "0fd42583b15234e7591cd9b0ba233f39880fd5604b1de5bf08f3daf8e62faf9f",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1704054291718Z.log",
+      "original_bytes": 3214,
+      "current_bytes": 3214,
+      "original_sha256": "23591e3dd5046985ad7a559c0cd334291e11aa78f358af949b425a1f53fb43c1",
+      "original_prefix_sha256": "23591e3dd5046985ad7a559c0cd334291e11aa78f358af949b425a1f53fb43c1",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1710517382048Z.log",
+      "original_bytes": 3823,
+      "current_bytes": 3823,
+      "original_sha256": "5e8d1cf5d80058c44f030e6dc27fc0836e8f8b8d42211fcb60ba96b97b0c96d1",
+      "original_prefix_sha256": "5e8d1cf5d80058c44f030e6dc27fc0836e8f8b8d42211fcb60ba96b97b0c96d1",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1723123200314Z.log",
+      "original_bytes": 4954,
+      "current_bytes": 4954,
+      "original_sha256": "80ea6dd6122fa7b84dfbb763b2821c35a80bee32ecd318a84f5c772f5b235e6d",
+      "original_prefix_sha256": "80ea6dd6122fa7b84dfbb763b2821c35a80bee32ecd318a84f5c772f5b235e6d",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1733357302023Z.log",
+      "original_bytes": 1996,
+      "current_bytes": 1996,
+      "original_sha256": "90dc2a9d4a60201c547d7e629513fe598680a8a1efc5c9adee38f86585980920",
+      "original_prefix_sha256": "90dc2a9d4a60201c547d7e629513fe598680a8a1efc5c9adee38f86585980920",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1738176934150Z.log",
+      "original_bytes": 2083,
+      "current_bytes": 2083,
+      "original_sha256": "6f6ebe4608a1e080dd05dee6f3000c4575e05068dbe8fb43e696d5bb5871b7ee",
+      "original_prefix_sha256": "6f6ebe4608a1e080dd05dee6f3000c4575e05068dbe8fb43e696d5bb5871b7ee",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1742353918812Z.log",
+      "original_bytes": 4084,
+      "current_bytes": 4084,
+      "original_sha256": "ef1dc2a8ea82ca18e7078ac0ff71c3e55d3cbd41943120a06f93650d4fb4a8b4",
+      "original_prefix_sha256": "ef1dc2a8ea82ca18e7078ac0ff71c3e55d3cbd41943120a06f93650d4fb4a8b4",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1752150435646Z.log",
+      "original_bytes": 1387,
+      "current_bytes": 1387,
+      "original_sha256": "419291cba6dc67e921a6d787a9915da24b7b34c6441f8ceffeda5ecbfd061b92",
+      "original_prefix_sha256": "419291cba6dc67e921a6d787a9915da24b7b34c6441f8ceffeda5ecbfd061b92",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1757321272070Z.log",
+      "original_bytes": 1909,
+      "current_bytes": 1909,
+      "original_sha256": "58992d6c333c8d5aaf041e17a744bef133ef59fca97726bec6f161a70d981140",
+      "original_prefix_sha256": "58992d6c333c8d5aaf041e17a744bef133ef59fca97726bec6f161a70d981140",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1803125415323Z.log",
+      "original_bytes": 2170,
+      "current_bytes": 2170,
+      "original_sha256": "3f25ff182235b781bbb58931fd35a62aa71a63f86a59af3b0379577dd9507d1d",
+      "original_prefix_sha256": "3f25ff182235b781bbb58931fd35a62aa71a63f86a59af3b0379577dd9507d1d",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1811214162333Z.log",
+      "original_bytes": 1474,
+      "current_bytes": 1474,
+      "original_sha256": "376281cfd5638a9f4255ede30fa11fdadd4a9a3e5e5212bb5420475bfcde2835",
+      "original_prefix_sha256": "376281cfd5638a9f4255ede30fa11fdadd4a9a3e5e5212bb5420475bfcde2835",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1815154300522Z.log",
+      "original_bytes": 9130,
+      "current_bytes": 9130,
+      "original_sha256": "d5591c9c7e92116f7782787ac39054890e1d8de0140380a7f5ae37d9a2fb60e9",
+      "original_prefix_sha256": "d5591c9c7e92116f7782787ac39054890e1d8de0140380a7f5ae37d9a2fb60e9",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1834036682790Z.log",
+      "original_bytes": 2866,
+      "current_bytes": 2866,
+      "original_sha256": "84a6819801b2b36807550aeae78974d22a69e4b90471d469cb4e0aa197eec9d4",
+      "original_prefix_sha256": "84a6819801b2b36807550aeae78974d22a69e4b90471d469cb4e0aa197eec9d4",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1839474109548Z.log",
+      "original_bytes": 1648,
+      "current_bytes": 1648,
+      "original_sha256": "16473b522fac42a422070f92d67f1befebd4770c3c8bd90eeac2ecc423ec1ebe",
+      "original_prefix_sha256": "16473b522fac42a422070f92d67f1befebd4770c3c8bd90eeac2ecc423ec1ebe",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1844068629466Z.log",
+      "original_bytes": 6955,
+      "current_bytes": 6955,
+      "original_sha256": "d6ddf138767b5f6d3bf5d9c5e4a0d1f798271e0f3d40306822f09ea375c8d1af",
+      "original_prefix_sha256": "d6ddf138767b5f6d3bf5d9c5e4a0d1f798271e0f3d40306822f09ea375c8d1af",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1900238706623Z.log",
+      "original_bytes": 1648,
+      "current_bytes": 1648,
+      "original_sha256": "72eba7c7080cccc6c8d9c00ad436184d39585668c39ada29f64ec0e0d1603b30",
+      "original_prefix_sha256": "72eba7c7080cccc6c8d9c00ad436184d39585668c39ada29f64ec0e0d1603b30",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1905090004155Z.log",
+      "original_bytes": 3301,
+      "current_bytes": 3301,
+      "original_sha256": "d084abe3bc7961c115f621877fb823e33678a87c699caede0b71cb80d31eb556",
+      "original_prefix_sha256": "d084abe3bc7961c115f621877fb823e33678a87c699caede0b71cb80d31eb556",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1918304623326Z.log",
+      "original_bytes": 3562,
+      "current_bytes": 3562,
+      "original_sha256": "4c5e0aeacee2b6d0a6b159371c1cc021be79d99afd9544141358ef058af4ef76",
+      "original_prefix_sha256": "4c5e0aeacee2b6d0a6b159371c1cc021be79d99afd9544141358ef058af4ef76",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T1929414104019Z.log",
+      "original_bytes": 4954,
+      "current_bytes": 4954,
+      "original_sha256": "ecf88dfda3b28cf7f24088bc0477a730ca84e13713e8d561eb12eb4181de18f2",
+      "original_prefix_sha256": "ecf88dfda3b28cf7f24088bc0477a730ca84e13713e8d561eb12eb4181de18f2",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\icon-bearer\\backups\\20261008-223509-controller\\previous\\diagnostics\\session-20261008T2211358795941Z.log",
+      "original_bytes": 115433,
+      "current_bytes": 115433,
+      "original_sha256": "02a410c763f58cfbbd823f050124458f88ff1ded365d89581f93ca5604b1f109",
+      "original_prefix_sha256": "02a410c763f58cfbbd823f050124458f88ff1ded365d89581f93ca5604b1f109",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineIconBearerController\\diagnostics\\session-20261009T1838423314299Z.log",
+      "original_bytes": 92622,
+      "current_bytes": 92622,
+      "original_sha256": "fe4b5181b35645e24e27910f437ec4d6c5fdda91341094169be2601d5f776b8f",
+      "original_prefix_sha256": "fe4b5181b35645e24e27910f437ec4d6c5fdda91341094169be2601d5f776b8f",
+      "original_prefix_preserved": true,
+      "classification": "live diagnostic log outside deletion roots"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineIconBearerController\\diagnostics\\session-20261009T1852299649595Z.log",
+      "original_bytes": 0,
+      "current_bytes": 5605,
+      "original_sha256": "acfe443b1b3e320b4dd1972b81ff819bf94e74cc44f50c09413ba3d7313a2363",
+      "original_prefix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_prefix_preserved": false,
+      "classification": "live diagnostic log outside deletion roots"
+    }
+  ]
+}
