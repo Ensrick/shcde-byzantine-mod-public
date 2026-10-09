@@ -12,9 +12,9 @@ and ISSUES.md R-03 to R-07. Updated 2026-10-08.
 | 4 | Melee 2, horizontal cut | B3 sword lunge | R7: longer right passing step, forward weight transfer and distributed hip/shoulder drive on the R6 timing, original arm/grasp and fresh native cloak ([round](review_tools/sword_body_drive_r7/README.md)); R6 body motion rejected | 3D-APPROVED 2026-10-07: "Excellent! Next?" | Freeze for the complete-unit sprite review | [ ] |
 | 5 | Celebrate | B3 cheer | R2: both sword and shield rise and shake with shoulder/elbow articulation and chest response ([round](review_tools/sword_celebrate_r2/README.md)); R1 single-arm salute superseded | 3D-APPROVED 2026-10-08: "Excellent, Next?" | Freeze for the complete-unit sprite review | [ ] |
 | 6 | Death A (disease) | B3 backward fall | R5: brief native forward force pulse, guided settling, passive shield and fresh cloth ([round](review_tools/sword_disease_r5/README.md)); R4 revision requested | 3D-APPROVED 2026-10-08: "Ok, good!" | Freeze for the complete-unit sprite review | [ ] |
-| 7 | Death C (melee) | B3 forward fall | none | not started | Reuse the approved R5 fall with blood splatter | [ ] |
-| 8 | Death B (arrow) | B3 arrow death | none | not started | Author on the current model | [ ] |
-| 9 | Ladder climb | none | none | not started | Author the climb; runtime ladder route | [ ] |
+| 7 | Death C (melee) | B3 forward fall | [Overnight R1 attempts](review_tools/sword_remaining_overnight_r1/README.md), native previews/checks in progress | Author review pending; requested all three for 2026-10-09 morning | Reuse the approved R5 fall with blood splatter | [ ] |
+| 8 | Death B (arrow) | B3 arrow death | [Overnight R1 attempts](review_tools/sword_remaining_overnight_r1/README.md), native previews/checks in progress | Author review pending; requested all three for 2026-10-09 morning | Author on the current model | [ ] |
+| 9 | Ladder climb | none | [Overnight R1 attempts](review_tools/sword_remaining_overnight_r1/README.md), native previews/checks in progress | Author review pending; requested all three for 2026-10-09 morning | Author the climb; runtime ladder route | [ ] |
 
 Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 1 ladder block. Current-model
 approvals: 4 of 9 complete; the idle's pose is approved, its motion is not.

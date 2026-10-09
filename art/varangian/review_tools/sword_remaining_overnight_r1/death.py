@@ -24,7 +24,9 @@ def visibility(o,start):
         for p in fc.keyframe_points:p.interpolation='CONSTANT'
 if ACTION=='melee':
     sc.frame_set(100);bpy.context.view_layer.update()
-    chest=rig.matrix_world@rig.pose.bones['spine_03'].head;head=rig.matrix_world@rig.pose.bones['head'].head
+    chest=rig.matrix_world@rig.pose.bones['spine_03'].head
+    evaluated_head=bpy.data.objects['CC0_Head_Only'].evaluated_get(bpy.context.evaluated_depsgraph_get())
+    head=sum((evaluated_head.matrix_world@Vector(v) for v in evaluated_head.bound_box),Vector())/8
     center=chest.lerp(head,.55);center.z=.0015
     blood=material('Overnight melee dark blood',(.16,.008,.005));random.seed(7)
     def pool(n,center,rx,ry,start,full):
