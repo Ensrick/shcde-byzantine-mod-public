@@ -6,11 +6,21 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).absolute().parent))
 from common import *
 r=json.loads((OUT/'manifest.json').read_text());assert sha(OUT/r['candidate'])==r['candidate_sha256']
+# Underlying source feet are intentionally completely masked under the visible boots.
+# Verify the source emptiness and exact bind/Mask configuration before excluding them.
+def foot_signature(o):
+    return dict(vertices=[list(v.co) for v in o.data.vertices],polygons=[list(p.vertices) for p in o.data.polygons],weights=[[(g.group,g.weight) for g in v.groups] for v in o.data.vertices],groups=[(g.name,g.index) for g in o.vertex_groups],masks=[dict(vertex_group=m.vertex_group,invert=m.invert_vertex_group,viewport=m.show_viewport,render=m.show_render) for m in o.modifiers if m.type=='MASK'])
+bpy.ops.wm.open_mainfile(filepath=r['source'],load_ui=False)
+bpy.context.scene.frame_set(0);bpy.context.view_layer.update()
+original_feet=bpy.data.objects['Male_Peasant_Feet'];foot_bind=foot_signature(original_feet)
+e=original_feet.evaluated_get(bpy.context.evaluated_depsgraph_get());m=e.to_mesh()
+assert not m.vertices and not m.polygons,'Source feet unexpectedly nonempty';e.to_mesh_clear()
 bpy.ops.wm.open_mainfile(filepath=str(OUT/r['candidate']),load_ui=False)
+assert foot_signature(bpy.data.objects['Male_Peasant_Feet'])==foot_bind,'Masked feet bind/config changed'
 sc=bpy.context.scene;rig=bpy.data.objects['Shared_Humanoid_CC0_Rig']
 names=['Varangian_Core_sword_shield_Weapon','Varangian climbing sword leather scabbard','Varangian climbing scabbard belt suspension']
 props=[bpy.data.objects[n] for n in names]
-body=[o for o in sc.objects if o.type=='MESH' and not o.hide_render and o not in props and (o.name.startswith(('Varangian_Armour','Varangian_Helmet','Sword Ladder Overnight R1 cloak | ')) or o.name in ('CC0_Head_Only','Male_Peasant_Arms','Male_Peasant_Feet','Overnight ladder preview only','Varangian_Core_sword_shield_Shield'))]
+body=[o for o in sc.objects if o.type=='MESH' and not o.hide_render and o not in props and (o.name.startswith(('Varangian_Armour','Varangian_Helmet','Sword Ladder Overnight R1 cloak | ')) or 'boot' in o.name.lower() or o.name in ('CC0_Head_Only','Male_Peasant_Arms','Overnight ladder preview only','Varangian_Core_sword_shield_Shield'))]
 assert len(body)>10 and len(rig.data.bones)==65
 def surface(o):
     e=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=e.to_mesh();m.calc_loop_triangles()
