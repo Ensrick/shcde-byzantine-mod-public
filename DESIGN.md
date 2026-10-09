@@ -1246,3 +1246,5 @@ Preserve existing two-handed gear, mounted lance kit, R33/R34 transfer
 approvals and original fingers/body motion. Painted-source and first-heater
 fits are local review candidates, not source approval or game changes.
 
+## Hospitaller Equipment Correction R5 (2026-10-08)
+The author supersedes the non-pommel-only enlargement request: "Well, actually all of it, it looks very tiny". Enlarge the whole one-handed sword, retaining D Arming Sword241012 octagonal pommel, dark-brown grip and original physical hand pose. The author also reports the heater "practically backwards"; its painted face must point outward with a real palm attachment. The 25-percent candidate is an agent-chosen review amount, not an approved final scale. Keep R4 and approved transfers unchanged; no complete action or installation approval is inferred.

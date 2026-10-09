@@ -1,0 +1,3292 @@
+{
+  "date_utc": "2026-10-09T04:48:33.243167+00:00",
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED; user rendered verdict pending; no installation",
+  "author_reports": [
+    "Well, actually all of it, it looks very tiny",
+    "The heater shield from what I can see is practically backwards?"
+  ],
+  "superseded": "Non-pommel-only enlargement proposal; no partial-only pass was saved.",
+  "source": {
+    "checkpoint": "R4 fit B",
+    "sha256": "061be1cfa2faac87a6338d14b705905b0f462b402ed0e8625131ce8f39175ba5"
+  },
+  "candidate": {
+    "status": "PROPOSED R5 whole-sword size and heater orientation; author review pending",
+    "source_sha256": "061be1cfa2faac87a6338d14b705905b0f462b402ed0e8625131ce8f39175ba5",
+    "sword_sha256": "0d9c08a5fe58e8c5e480b0a06a11946445ce05c08c6324c5fe24eb62747414a4",
+    "shields_sha256": "bf0d5c47f5fc2f442f914c1386bbc735fe8784958689a1ed5e8e2e5abc22c4db",
+    "candidate_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+    "sword_scale": 3.365622542332858,
+    "sword_grip_axial_offset": 0.07859963028505446,
+    "original_grip_anchor_in_hand": [
+      -0.03130108863115311,
+      0.25294044613838196,
+      0.04532112926244736
+    ],
+    "pommel_seat_axial_shift": -0.05409296812769025,
+    "grip_longitudinal_scale": 1.143909750942867,
+    "grip_vertices_edited": 72,
+    "blade_and_guard_vertices_edited": 0,
+    "sword_axis_in_hand": [
+      0.987015962600708,
+      0.13996703922748566,
+      0.07879551500082016
+    ],
+    "sword_objects": [
+      "Foot R5 | Blade_low",
+      "Foot R5 | Guard_low",
+      "Foot R5 | Hild_low",
+      "Foot R5 | R4 | Arming Sword D octagonal pommel"
+    ],
+    "shield": "templar_heater",
+    "shield_scale": 2.691717329731052,
+    "shield_handle_source_vertices": 846,
+    "shield_handle_alignment": "Authored wooden handle principal frame aligned to existing palm-grip frame",
+    "shield_objects": [
+      "R5 shield | templar_heater | Shield_Main",
+      "R5 shield | templar_heater | Handle",
+      "R5 shield | templar_heater | Strap",
+      "R5 shield | templar_heater | Studs",
+      "R5 shield | templar_heater | Studs_Middle",
+      "R5 shield | stand-off Handle 0",
+      "R5 shield | stand-off Handle 1",
+      "R5 shield | stand-off Strap 0",
+      "R5 shield | stand-off Strap 1"
+    ],
+    "hidden_original_shields": [
+      "Foot R1 | clean mounted heater",
+      "Foot R1 | heater forearm enarme",
+      "Foot R1 | heater fixed palm grip",
+      "Foot R1 | heater grip return 0",
+      "Foot R1 | heater grip return 1"
+    ],
+    "gear": [
+      {
+        "object": "Foot R5 | Blade_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00034328008769080043,
+            2.8873020710307173e-05,
+            4.782369069289416e-05,
+            0.9940929412841797
+          ],
+          [
+            -4.867993266088888e-05,
+            -8.546874596504495e-06,
+            -0.000344266154570505,
+            0.3983498215675354
+          ],
+          [
+            -2.7404752472648397e-05,
+            -0.0003464898909442127,
+            1.2477170457714237e-05,
+            0.12718045711517334
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R5 | Guard_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00034328008769080043,
+            2.8873020710307173e-05,
+            4.782369069289416e-05,
+            0.31727588176727295
+          ],
+          [
+            -4.867993266088888e-05,
+            -8.546874596504495e-06,
+            -0.000344266154570505,
+            0.3023715615272522
+          ],
+          [
+            -2.7404752472648397e-05,
+            -0.0003464898909442127,
+            1.2477170457714237e-05,
+            0.07314874976873398
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R5 | Hild_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00034328008769080043,
+            2.8873020710307173e-05,
+            4.782369069289416e-05,
+            0.23629158735275269
+          ],
+          [
+            -4.867993266088888e-05,
+            -8.546874596504495e-06,
+            -0.000344266154570505,
+            0.2908872961997986
+          ],
+          [
+            -2.7404752472648397e-05,
+            -0.0003464898909442127,
+            1.2477170457714237e-05,
+            0.06668361276388168
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R5 | R4 | Arming Sword D octagonal pommel",
+        "bone": "RightHand",
+        "mount": [
+          [
+            0.003650351893156767,
+            -0.00042186537757515907,
+            -0.00030499056447297335,
+            0.10540953278541565
+          ],
+          [
+            0.0005176505073904991,
+            0.003029839601367712,
+            7.623298733960837e-05,
+            0.27232715487480164
+          ],
+          [
+            0.0002914150827564299,
+            -9.759563545230776e-05,
+            0.0036849870812147856,
+            0.056234367191791534
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | templar_heater | Shield_Main",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            -0.008417516015470028
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.22439628839492798
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.06364995241165161
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | templar_heater | Handle",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -0.9984371662139893,
+            -1.0982728004455566,
+            -8.888035774230957,
+            -0.018673919141292572
+          ],
+          [
+            8.944218635559082,
+            0.329123854637146,
+            -1.0454168319702148,
+            0.24232809245586395
+          ],
+          [
+            0.45204418897628784,
+            -8.937881469726562,
+            1.0536502599716187,
+            -0.05341202765703201
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | templar_heater | Strap",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.1097084283828735,
+            -8.80391788482666,
+            1.5683916807174683,
+            0.07060697674751282
+          ],
+          [
+            8.934126853942871,
+            -1.0229889154434204,
+            0.5789127945899963,
+            -0.4809492230415344
+          ],
+          [
+            -0.3875488340854645,
+            1.6262820959091187,
+            8.85467529296875,
+            -0.07339280098676682
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | templar_heater | Studs",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            -0.1582992970943451
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.8813250660896301
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.14756393432617188
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | templar_heater | Studs_Middle",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            0.35895606875419617
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.40704283118247986
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.29923489689826965
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | stand-off Handle 0",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.1506107598543167,
+            -0.46372172236442566
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.043155450373888016,
+            0.1865912824869156
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -0.9876508116722107,
+            -0.0307011641561985
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | stand-off Handle 1",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.1506107598543167,
+            0.4170261323451996
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.043155450373888016,
+            0.29018551111221313
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -0.9876508116722107,
+            -0.1351112574338913
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | stand-off Strap 0",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.1506107598543167,
+            -0.29982900619506836
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.043155450373888016,
+            -0.5236824154853821
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -0.9876508116722107,
+            -0.04244964197278023
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R5 shield | stand-off Strap 1",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.1506107598543167,
+            0.42993059754371643
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.043155450373888016,
+            -0.4388867914676666
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -0.9876508116722107,
+            -0.17725276947021484
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "samples": 151,
+    "frames": [
+      270,
+      345
+    ],
+    "body_or_finger_edits": 0,
+    "limitations": [
+      "Other three shield shapes painted in the source bank; individual hand fitting follows selection review.",
+      "Inherited cloth remains frozen, not rebaked for changed equipment.",
+      "No attack changes, sprites, runtime menus or installation."
+    ],
+    "entire_sword_factor": 1.25,
+    "copied_source_objects": {
+      "Foot R5 | Blade_low": "Foot R4 | Blade_low",
+      "Foot R5 | Guard_low": "Foot R4 | Guard_low",
+      "Foot R5 | Hild_low": "Foot R4 | Hild_low",
+      "Foot R5 | R4 | Arming Sword D octagonal pommel": "Foot R4 | R4 | Arming Sword D octagonal pommel",
+      "R5 shield | templar_heater | Shield_Main": "R4 shield | templar_heater | Shield_Main",
+      "R5 shield | templar_heater | Handle": "R4 shield | templar_heater | Handle",
+      "R5 shield | templar_heater | Strap": "R4 shield | templar_heater | Strap",
+      "R5 shield | templar_heater | Studs": "R4 shield | templar_heater | Studs",
+      "R5 shield | templar_heater | Studs_Middle": "R4 shield | templar_heater | Studs_Middle"
+    },
+    "shield_rotation_degrees": 180,
+    "shield_rotation_axis_world": [
+      -0.1295139640569687,
+      0.030328044667840004,
+      0.9911136627197266
+    ],
+    "shield_fixed_handle_world": [
+      -0.5830020904541016,
+      -0.5924007892608643,
+      3.1866893768310547
+    ],
+    "baseline_orientation": {
+      "painted_faces": 244,
+      "handle_vertices": 846,
+      "handle_center": [
+        -0.5830020904541016,
+        -0.5924007892608643,
+        3.1866893768310547
+      ],
+      "paint_center": [
+        -1.2712724208831787,
+        -0.5000075101852417,
+        2.649409055709839
+      ],
+      "painted_normal": [
+        -0.07561659812927246,
+        0.9971350431442261,
+        -0.001975803868845105
+      ],
+      "torso_reference": [
+        0.0030904076993465424,
+        0.30873268842697144,
+        3.4314467906951904
+      ],
+      "outward_dot": -0.41679921495961025,
+      "front_to_handle_dot": -0.16541135020088404,
+      "character_forward_dot": -0.9971350431442261
+    },
+    "shield_axis_selection": "grip",
+    "shield_board_stand_off": 0.085,
+    "stand_off_brackets": [
+      "R5 shield | stand-off Handle 0",
+      "R5 shield | stand-off Handle 1",
+      "R5 shield | stand-off Strap 0",
+      "R5 shield | stand-off Strap 1"
+    ],
+    "mirror_references_remapped": true,
+    "new_vertex_edits": 0,
+    "candidate_orientation": {
+      "painted_faces": 244,
+      "handle_vertices": 846,
+      "handle_center": [
+        -0.5830020904541016,
+        -0.5924012064933777,
+        3.1866893768310547
+      ],
+      "paint_center": [
+        0.22497543692588806,
+        -0.7960768342018127,
+        2.8572568893432617
+      ],
+      "painted_normal": [
+        0.06575369834899902,
+        -0.9948254227638245,
+        0.07745163887739182
+      ],
+      "torso_reference": [
+        0.0030904076993465424,
+        0.30873268842697144,
+        3.4314467906951904
+      ],
+      "outward_dot": 0.8454089686274529,
+      "front_to_handle_dot": -0.25695429369807243,
+      "character_forward_dot": 0.9948254227638245
+    }
+  },
+  "audit": {
+    "status": "PROPOSED; author review and full actions remain open",
+    "source_mesh_count": 74,
+    "original_meshes_changed": [],
+    "copied_meshes_changed": [],
+    "lost_source_actions": [],
+    "rig_action_unchanged": true,
+    "half_frame_pose_and_mount_samples": 151,
+    "actual_contact_phases": 16,
+    "contacts": [
+      {
+        "frame": 270.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.5830020904541016,
+            -0.5924012064933777,
+            3.1866893768310547
+          ],
+          "paint_center": [
+            0.22497543692588806,
+            -0.7960768342018127,
+            2.8572568893432617
+          ],
+          "painted_normal": [
+            0.06575369834899902,
+            -0.9948254227638245,
+            0.07745163887739182
+          ],
+          "torso_reference": [
+            0.0030904076993465424,
+            0.30873268842697144,
+            3.4314467906951904
+          ],
+          "outward_dot": 0.8454089686274529,
+          "front_to_handle_dot": -0.25695429369807243,
+          "character_forward_dot": 0.9948254227638245
+        }
+      },
+      {
+        "frame": 275.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.5882753133773804,
+            -0.5924205183982849,
+            3.219804286956787
+          ],
+          "paint_center": [
+            0.21205969154834747,
+            -0.8037278056144714,
+            2.876803398132324
+          ],
+          "painted_normal": [
+            0.06875067949295044,
+            -0.9925443530082703,
+            0.10064304620027542
+          ],
+          "torso_reference": [
+            0.004602630622684956,
+            0.3147391080856323,
+            3.4276177883148193
+          ],
+          "outward_dot": 0.8457699008285999,
+          "front_to_handle_dot": -0.256955161690712,
+          "character_forward_dot": 0.9925443530082703
+        }
+      },
+      {
+        "frame": 280.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.5972955822944641,
+            -0.5967422723770142,
+            3.2235159873962402
+          ],
+          "paint_center": [
+            0.19657528400421143,
+            -0.8046385645866394,
+            2.863812208175659
+          ],
+          "painted_normal": [
+            0.07408406585454941,
+            -0.9925157427787781,
+            0.09707823395729065
+          ],
+          "torso_reference": [
+            0.001704484224319458,
+            0.3116169273853302,
+            3.4195969104766846
+          ],
+          "outward_dot": 0.8465121742337942,
+          "front_to_handle_dot": -0.2569541111588478,
+          "character_forward_dot": 0.9925157427787781
+        }
+      },
+      {
+        "frame": 285.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.6058681607246399,
+            -0.6033788919448853,
+            3.19388484954834
+          ],
+          "paint_center": [
+            0.18716804683208466,
+            -0.7974935173988342,
+            2.8247640132904053
+          ],
+          "painted_normal": [
+            0.07852772623300552,
+            -0.9945891499519348,
+            0.06801296770572662
+          ],
+          "torso_reference": [
+            -0.004892891272902489,
+            0.301127552986145,
+            3.4120402336120605
+          ],
+          "outward_dot": 0.8471666993573308,
+          "front_to_handle_dot": -0.2569549139589071,
+          "character_forward_dot": 0.9945891499519348
+        }
+      },
+      {
+        "frame": 290.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.6099852919578552,
+            -0.6061394214630127,
+            3.155773639678955
+          ],
+          "paint_center": [
+            0.18771429359912872,
+            -0.786888599395752,
+            2.7899293899536133
+          ],
+          "painted_normal": [
+            0.07985351979732513,
+            -0.9961220622062683,
+            0.036936093121767044
+          ],
+          "torso_reference": [
+            -0.012063770554959774,
+            0.2918626070022583,
+            3.4095053672790527
+          ],
+          "outward_dot": 0.8473596582189202,
+          "front_to_handle_dot": -0.25695481710135937,
+          "character_forward_dot": 0.9961220622062683
+        }
+      },
+      {
+        "frame": 295.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.608162522315979,
+            -0.6024226546287537,
+            3.1329972743988037
+          ],
+          "paint_center": [
+            0.1970549374818802,
+            -0.7797262668609619,
+            2.7822506427764893
+          ],
+          "painted_normal": [
+            0.0767284631729126,
+            -0.9967725276947021,
+            0.02360716462135315
+          ],
+          "torso_reference": [
+            -0.017131173983216286,
+            0.29023265838623047,
+            3.4143178462982178
+          ],
+          "outward_dot": 0.8469413304701447,
+          "front_to_handle_dot": -0.25695493910461664,
+          "character_forward_dot": 0.9967725276947021
+        }
+      },
+      {
+        "frame": 300.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.6046546101570129,
+            -0.5973062515258789,
+            3.1375391483306885
+          ],
+          "paint_center": [
+            0.20552116632461548,
+            -0.7815812230110168,
+            2.8021326065063477
+          ],
+          "painted_normal": [
+            0.07120241969823837,
+            -0.9969070553779602,
+            0.033265482634305954
+          ],
+          "torso_reference": [
+            -0.019234465435147285,
+            0.29502296447753906,
+            3.422788619995117
+          ],
+          "outward_dot": 0.8462017429992557,
+          "front_to_handle_dot": -0.25695383735001087,
+          "character_forward_dot": 0.9969070553779602
+        }
+      },
+      {
+        "frame": 305.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.6031079888343811,
+            -0.5938833951950073,
+            3.1694250106811523
+          ],
+          "paint_center": [
+            0.20650659501552582,
+            -0.7916824221611023,
+            2.8404290676116943
+          ],
+          "painted_normal": [
+            0.06658494472503662,
+            -0.9958058595657349,
+            0.06274670362472534
+          ],
+          "torso_reference": [
+            -0.01819799654185772,
+            0.3040553331375122,
+            3.4299750328063965
+          ],
+          "outward_dot": 0.845551329664886,
+          "front_to_handle_dot": -0.25695415399968624,
+          "character_forward_dot": 0.9958058595657349
+        }
+      },
+      {
+        "frame": 310.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.6045954823493958,
+            -0.5922898054122925,
+            3.2075939178466797
+          ],
+          "paint_center": [
+            0.19960829615592957,
+            -0.8016048073768616,
+            2.872511863708496
+          ],
+          "painted_normal": [
+            0.06648734956979752,
+            -0.9934398531913757,
+            0.09304179251194
+          ],
+          "torso_reference": [
+            -0.01525148842483759,
+            0.3125286102294922,
+            3.4308032989501953
+          ],
+          "outward_dot": 0.8454748950898647,
+          "front_to_handle_dot": -0.25695498287677765,
+          "character_forward_dot": 0.9934398531913757
+        }
+      },
+      {
+        "frame": 315.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.6081796884536743,
+            -0.5935395956039429,
+            3.2280936241149902
+          ],
+          "paint_center": [
+            0.1886865198612213,
+            -0.8056892156600952,
+            2.877615213394165
+          ],
+          "painted_normal": [
+            0.07087375223636627,
+            -0.9919766187667847,
+            0.10468721389770508
+          ],
+          "torso_reference": [
+            -0.012234857305884361,
+            0.3150777816772461,
+            3.4246418476104736
+          ],
+          "outward_dot": 0.84605020750314,
+          "front_to_handle_dot": -0.25695375353097916,
+          "character_forward_dot": 0.9919766187667847
+        }
+      },
+      {
+        "frame": 320.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.6111587285995483,
+            -0.59940505027771,
+            3.2107532024383545
+          ],
+          "paint_center": [
+            0.18235118687152863,
+            -0.8014139533042908,
+            2.846923351287842
+          ],
+          "painted_normal": [
+            0.07602893561124802,
+            -0.9935072064399719,
+            0.08463505655527115
+          ],
+          "torso_reference": [
+            -0.011268770322203636,
+            0.3073844313621521,
+            3.4162437915802
+          ],
+          "outward_dot": 0.8468073587864637,
+          "front_to_handle_dot": -0.2569544054567814,
+          "character_forward_dot": 0.9935072064399719
+        }
+      },
+      {
+        "frame": 325.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.610630214214325,
+            -0.6050162315368652,
+            3.1721091270446777
+          ],
+          "paint_center": [
+            0.18479111790657043,
+            -0.7912228107452393,
+            2.804047107696533
+          ],
+          "painted_normal": [
+            0.07955871522426605,
+            -0.9955716133117676,
+            0.0500744991004467
+          ],
+          "torso_reference": [
+            -0.011066881939768791,
+            0.2960313856601715,
+            3.4100825786590576
+          ],
+          "outward_dot": 0.8473178818821907,
+          "front_to_handle_dot": -0.25695430114865303,
+          "character_forward_dot": 0.9955716133117676
+        }
+      },
+      {
+        "frame": 330.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.604170560836792,
+            -0.6048216223716736,
+            3.1391584873199463
+          ],
+          "paint_center": [
+            0.19739706814289093,
+            -0.781438410282135,
+            2.7798056602478027
+          ],
+          "painted_normal": [
+            0.07910086959600449,
+            -0.9965395331382751,
+            0.025533869862556458
+          ],
+          "torso_reference": [
+            -0.009544933214783669,
+            0.2897426187992096,
+            3.4106249809265137
+          ],
+          "outward_dot": 0.8472532276064157,
+          "front_to_handle_dot": -0.25695469696074724,
+          "character_forward_dot": 0.9965395331382751
+        }
+      },
+      {
+        "frame": 335.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.5942190885543823,
+            -0.6002145409584045,
+            3.1302478313446045
+          ],
+          "paint_center": [
+            0.2136940360069275,
+            -0.7789174914360046,
+            2.78647518157959
+          ],
+          "painted_normal": [
+            0.07465407252311707,
+            -0.9969218969345093,
+            0.02394684962928295
+          ],
+          "torso_reference": [
+            -0.0060228221118450165,
+            0.2913433611392975,
+            3.4175214767456055
+          ],
+          "outward_dot": 0.8466635923832655,
+          "front_to_handle_dot": -0.2569547798484564,
+          "character_forward_dot": 0.9969218969345093
+        }
+      },
+      {
+        "frame": 340.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.586444079875946,
+            -0.5960633158683777,
+            3.152834415435791
+          ],
+          "paint_center": [
+            0.22332483530044556,
+            -0.7867786884307861,
+            2.8200576305389404
+          ],
+          "painted_normal": [
+            0.06900959461927414,
+            -0.9965004324913025,
+            0.04716410115361214
+          ],
+          "torso_reference": [
+            -0.0010855123400688171,
+            0.29897838830947876,
+            3.426171064376831
+          ],
+          "outward_dot": 0.8459044266492128,
+          "front_to_handle_dot": -0.25695473328232765,
+          "character_forward_dot": 0.9965004324913025
+        }
+      },
+      {
+        "frame": 345.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R5 | Blade_low": 0,
+          "Foot R5 | Guard_low": 0,
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+        },
+        "shield_body_crossings": 0,
+        "orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.5830022692680359,
+            -0.5924011468887329,
+            3.186690330505371
+          ],
+          "paint_center": [
+            0.2249753773212433,
+            -0.7960768938064575,
+            2.8572568893432617
+          ],
+          "painted_normal": [
+            0.06575372070074081,
+            -0.9948254227638245,
+            0.07745172828435898
+          ],
+          "torso_reference": [
+            0.0030904076993465424,
+            0.30873268842697144,
+            3.4314470291137695
+          ],
+          "outward_dot": 0.8454087972640991,
+          "front_to_handle_dot": -0.2569542434066534,
+          "character_forward_dot": 0.9948254227638245
+        }
+      }
+    ],
+    "max_rig_basis_error": 0,
+    "max_physical_mount_error": 4.76837158203125e-06,
+    "minimum_guard_plane_gap": 0.07609945069998503,
+    "minimum_pommel_plane_gap": 0.052858252776786685,
+    "maximum_metal_hand_crossings": 0,
+    "maximum_shield_body_crossings": 0,
+    "entire_sword_scale_ratios": {
+      "Foot R5 | Blade_low": [
+        1.25,
+        1.2500000261502473,
+        1.25
+      ],
+      "Foot R5 | Guard_low": [
+        1.25,
+        1.2500000261502473,
+        1.25
+      ],
+      "Foot R5 | Hild_low": [
+        1.25,
+        1.2500000261502473,
+        1.25
+      ],
+      "Foot R5 | R4 | Arming Sword D octagonal pommel": [
+        1.2499999803265927,
+        1.2500000237727846,
+        1.25
+      ]
+    },
+    "evaluated_surface_max_errors": {
+      "Foot R5 | Blade_low": 4.842304232499576e-07,
+      "Foot R5 | Guard_low": 4.915124923727108e-07,
+      "Foot R5 | Hild_low": 5.127385417844431e-07,
+      "Foot R5 | R4 | Arming Sword D octagonal pommel": 7.90744969929552e-07,
+      "R5 shield | templar_heater | Shield_Main": 1.0679050008755277e-06,
+      "R5 shield | templar_heater | Handle": 4.951133646320149e-07,
+      "R5 shield | templar_heater | Strap": 7.434171249429239e-07,
+      "R5 shield | templar_heater | Studs": 9.830249847454215e-07,
+      "R5 shield | templar_heater | Studs_Middle": 4.915124923727108e-07
+    },
+    "minimum_outward_dot": 0.8454087972640991,
+    "minimum_character_forward_dot": 0.9919766187667847,
+    "maximum_front_to_handle_dot": -0.25695375353097916,
+    "limits": [
+      "Ready idle only, not complete attacks.",
+      "No fresh cloth bake or alternate shield fits.",
+      "Grasp skin/leather compression and strap fit need visual review."
+    ],
+    "bounded_equipment_gate": "PASS"
+  },
+  "evidence": {
+    "baseline/orientation.json": {
+      "sha256": "5b5d34418679e8170f3592eaebbeeb29e3e661bb8a43ad998bd24f18818845b3",
+      "data": {
+        "painted_faces": 244,
+        "handle_vertices": 846,
+        "handle_center": [
+          -0.5830020904541016,
+          -0.5924007892608643,
+          3.1866893768310547
+        ],
+        "paint_center": [
+          -1.2712724208831787,
+          -0.5000075101852417,
+          2.649409055709839
+        ],
+        "painted_normal": [
+          -0.07561659812927246,
+          0.9971350431442261,
+          -0.001975803868845105
+        ],
+        "torso_reference": [
+          0.0030904076993465424,
+          0.30873268842697144,
+          3.4314467906951904
+        ],
+        "outward_dot": -0.41679921495961025,
+        "front_to_handle_dot": -0.16541135020088404,
+        "orientation_gate": "FAIL"
+      }
+    },
+    "candidate_a/fit.json": {
+      "sha256": "f531f6e82ab402e274a058c941e695274a74e678d1ac9a81fa17a7d4a8818f6f",
+      "data": {
+        "status": "PROPOSED R5 whole-sword size and heater orientation; author review pending",
+        "source_sha256": "061be1cfa2faac87a6338d14b705905b0f462b402ed0e8625131ce8f39175ba5",
+        "sword_sha256": "0d9c08a5fe58e8c5e480b0a06a11946445ce05c08c6324c5fe24eb62747414a4",
+        "shields_sha256": "bf0d5c47f5fc2f442f914c1386bbc735fe8784958689a1ed5e8e2e5abc22c4db",
+        "candidate_sha256": "c1b6374162b74e469f91b53ccc162e09ca5b02a642bf016e668c971cc6abb97f",
+        "sword_scale": 3.365622542332858,
+        "sword_grip_axial_offset": 0.07859963028505446,
+        "original_grip_anchor_in_hand": [
+          -0.03130108863115311,
+          0.25294044613838196,
+          0.04532112926244736
+        ],
+        "pommel_seat_axial_shift": -0.05409296812769025,
+        "grip_longitudinal_scale": 1.143909750942867,
+        "grip_vertices_edited": 72,
+        "blade_and_guard_vertices_edited": 0,
+        "sword_axis_in_hand": [
+          0.987015962600708,
+          0.13996703922748566,
+          0.07879551500082016
+        ],
+        "sword_objects": [
+          "Foot R5 | Blade_low",
+          "Foot R5 | Guard_low",
+          "Foot R5 | Hild_low",
+          "Foot R5 | R4 | Arming Sword D octagonal pommel"
+        ],
+        "shield": "templar_heater",
+        "shield_scale": 2.691717329731052,
+        "shield_handle_source_vertices": 846,
+        "shield_handle_alignment": "Authored wooden handle principal frame aligned to existing palm-grip frame",
+        "shield_objects": [
+          "R5 shield | templar_heater | Shield_Main",
+          "R5 shield | templar_heater | Handle",
+          "R5 shield | templar_heater | Strap",
+          "R5 shield | templar_heater | Studs",
+          "R5 shield | templar_heater | Studs_Middle"
+        ],
+        "hidden_original_shields": [
+          "Foot R1 | clean mounted heater",
+          "Foot R1 | heater forearm enarme",
+          "Foot R1 | heater fixed palm grip",
+          "Foot R1 | heater grip return 0",
+          "Foot R1 | heater grip return 1"
+        ],
+        "gear": [
+          {
+            "object": "Foot R5 | Blade_low",
+            "bone": "RightHand",
+            "mount": [
+              [
+                -0.00034328008769080043,
+                2.8873020710307173e-05,
+                4.782369069289416e-05,
+                0.9940929412841797
+              ],
+              [
+                -4.867993266088888e-05,
+                -8.546874596504495e-06,
+                -0.000344266154570505,
+                0.3983498215675354
+              ],
+              [
+                -2.7404752472648397e-05,
+                -0.0003464898909442127,
+                1.2477170457714237e-05,
+                0.12718045711517334
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "object": "Foot R5 | Guard_low",
+            "bone": "RightHand",
+            "mount": [
+              [
+                -0.00034328008769080043,
+                2.8873020710307173e-05,
+                4.782369069289416e-05,
+                0.31727588176727295
+              ],
+              [
+                -4.867993266088888e-05,
+                -8.546874596504495e-06,
+                -0.000344266154570505,
+                0.3023715615272522
+              ],
+              [
+                -2.7404752472648397e-05,
+                -0.0003464898909442127,
+                1.2477170457714237e-05,
+                0.07314874976873398
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "object": "Foot R5 | Hild_low",
+            "bone": "RightHand",
+            "mount": [
+              [
+                -0.00034328008769080043,
+                2.8873020710307173e-05,
+                4.782369069289416e-05,
+                0.23629158735275269
+              ],
+              [
+                -4.867993266088888e-05,
+                -8.546874596504495e-06,
+                -0.000344266154570505,
+                0.2908872961997986
+              ],
+              [
+                -2.7404752472648397e-05,
+                -0.0003464898909442127,
+                1.2477170457714237e-05,
+                0.06668361276388168
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "object": "Foot R5 | R4 | Arming Sword D octagonal pommel",
+            "bone": "RightHand",
+            "mount": [
+              [
+                0.003650351893156767,
+                -0.00042186537757515907,
+                -0.00030499056447297335,
+                0.10540953278541565
+              ],
+              [
+                0.0005176505073904991,
+                0.003029839601367712,
+                7.623298733960837e-05,
+                0.27232715487480164
+              ],
+              [
+                0.0002914150827564299,
+                -9.759563545230776e-05,
+                0.0036849870812147856,
+                0.056234367191791534
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "object": "R5 shield | templar_heater | Shield_Main",
+            "bone": "LeftHand",
+            "mount": [
+              [
+                -0.3974926471710205,
+                5.393826484680176,
+                -7.207556247711182,
+                0.3945639729499817
+              ],
+              [
+                -0.09739424288272858,
+                -7.216733932495117,
+                -5.395321846008301,
+                0.022213134914636612
+              ],
+              [
+                -9.001819610595703,
+                -0.1600939929485321,
+                0.3766360580921173,
+                -0.012092380784451962
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "object": "R5 shield | templar_heater | Handle",
+            "bone": "LeftHand",
+            "mount": [
+              [
+                -8.234256744384766,
+                -0.8567276000976562,
+                -3.5585505962371826,
+                -0.01757495291531086
+              ],
+              [
+                3.524245262145996,
+                0.5100530982017517,
+                -8.277666091918945,
+                0.24315132200717926
+              ],
+              [
+                0.98841792345047,
+                -8.955785751342773,
+                -0.13101640343666077,
+                -0.05349346250295639
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "object": "R5 shield | templar_heater | Strap",
+            "bone": "LeftHand",
+            "mount": [
+              [
+                -8.283346176147461,
+                -3.5343775749206543,
+                0.30755606293678284,
+                0.6526199579238892
+              ],
+              [
+                3.5448482036590576,
+                -8.27695369720459,
+                0.35540705919265747,
+                -0.036913130432367325
+              ],
+              [
+                0.14309832453727722,
+                0.4476899206638336,
+                8.998851776123047,
+                -0.1159675270318985
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "object": "R5 shield | templar_heater | Studs",
+            "bone": "LeftHand",
+            "mount": [
+              [
+                -0.3974926471710205,
+                5.393826484680176,
+                -7.207556247711182,
+                0.8871005773544312
+              ],
+              [
+                -0.09739424288272858,
+                -7.216733932495117,
+                -5.395321846008301,
+                -0.42036646604537964
+              ],
+              [
+                -9.001819610595703,
+                -0.1600939929485321,
+                0.3766360580921173,
+                -0.16239982843399048
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "object": "R5 shield | templar_heater | Studs_Middle",
+            "bone": "LeftHand",
+            "mount": [
+              [
+                -0.3974926471710205,
+                5.393826484680176,
+                -7.207556247711182,
+                0.7365025281906128
+              ],
+              [
+                -0.09739424288272858,
+                -7.216733932495117,
+                -5.395321846008301,
+                0.2797844409942627
+              ],
+              [
+                -9.001819610595703,
+                -0.1600939929485321,
+                0.3766360580921173,
+                -0.21348321437835693
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "samples": 151,
+        "frames": [
+          270,
+          345
+        ],
+        "body_or_finger_edits": 0,
+        "limitations": [
+          "Other three shield shapes painted in the source bank; individual hand fitting follows selection review.",
+          "Inherited cloth remains frozen, not rebaked for changed equipment.",
+          "No attack changes, sprites, runtime menus or installation."
+        ],
+        "entire_sword_factor": 1.25,
+        "copied_source_objects": {
+          "Foot R5 | Blade_low": "Foot R4 | Blade_low",
+          "Foot R5 | Guard_low": "Foot R4 | Guard_low",
+          "Foot R5 | Hild_low": "Foot R4 | Hild_low",
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": "Foot R4 | R4 | Arming Sword D octagonal pommel",
+          "R5 shield | templar_heater | Shield_Main": "R4 shield | templar_heater | Shield_Main",
+          "R5 shield | templar_heater | Handle": "R4 shield | templar_heater | Handle",
+          "R5 shield | templar_heater | Strap": "R4 shield | templar_heater | Strap",
+          "R5 shield | templar_heater | Studs": "R4 shield | templar_heater | Studs",
+          "R5 shield | templar_heater | Studs_Middle": "R4 shield | templar_heater | Studs_Middle"
+        },
+        "shield_rotation_degrees": 180,
+        "shield_rotation_axis_world": [
+          0.386257141828537,
+          0.009217532351613045,
+          0.9223451018333435
+        ],
+        "shield_fixed_handle_world": [
+          -0.5830020904541016,
+          -0.5924007892608643,
+          3.1866893768310547
+        ],
+        "baseline_orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.5830020904541016,
+            -0.5924007892608643,
+            3.1866893768310547
+          ],
+          "paint_center": [
+            -1.2712724208831787,
+            -0.5000075101852417,
+            2.649409055709839
+          ],
+          "painted_normal": [
+            -0.07561659812927246,
+            0.9971350431442261,
+            -0.001975803868845105
+          ],
+          "torso_reference": [
+            0.0030904076993465424,
+            0.30873268842697144,
+            3.4314467906951904
+          ],
+          "outward_dot": -0.41679921495961025,
+          "front_to_handle_dot": -0.16541135020088404,
+          "character_forward_dot": -0.9971350431442261
+        },
+        "new_vertex_edits": 0,
+        "candidate_orientation": {
+          "painted_faces": 244,
+          "handle_vertices": 846,
+          "handle_center": [
+            -0.5830020904541016,
+            -0.5924007892608643,
+            3.1866888999938965
+          ],
+          "paint_center": [
+            -0.48227137327194214,
+            -0.6988147497177124,
+            2.320981025695801
+          ],
+          "painted_normal": [
+            0.05874548852443695,
+            -0.9975376129150391,
+            -0.03830970823764801
+          ],
+          "torso_reference": [
+            0.0030904076993465424,
+            0.30873268842697144,
+            3.4314467906951904
+          ],
+          "outward_dot": 0.6466227900236845,
+          "front_to_handle_dot": -0.1654111030511558,
+          "character_forward_dot": 0.9975376129150391
+        }
+      }
+    },
+    "candidate_a/audit.json": {
+      "sha256": "c20122f459e6bca92987f20de966f94b89dcf9d14e1ff903f18f4ca0bae136a6",
+      "data": {
+        "status": "PROPOSED; author review and full actions remain open",
+        "source_mesh_count": 74,
+        "original_meshes_changed": [],
+        "copied_meshes_changed": [],
+        "lost_source_actions": [],
+        "rig_action_unchanged": true,
+        "half_frame_pose_and_mount_samples": 151,
+        "actual_contact_phases": 16,
+        "contacts": [
+          {
+            "frame": 270.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.5830020904541016,
+                -0.5924007892608643,
+                3.1866888999938965
+              ],
+              "paint_center": [
+                -0.48227137327194214,
+                -0.6988147497177124,
+                2.320981025695801
+              ],
+              "painted_normal": [
+                0.05874548852443695,
+                -0.9975376129150391,
+                -0.03830970823764801
+              ],
+              "torso_reference": [
+                0.0030904076993465424,
+                0.30873268842697144,
+                3.4314467906951904
+              ],
+              "outward_dot": 0.6466227900236845,
+              "front_to_handle_dot": -0.1654111030511558,
+              "character_forward_dot": 0.9975376129150391
+            }
+          },
+          {
+            "frame": 275.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.588275134563446,
+                -0.5924206972122192,
+                3.219804525375366
+              ],
+              "paint_center": [
+                -0.5076008439064026,
+                -0.7203105092048645,
+                2.354902744293213
+              ],
+              "painted_normal": [
+                0.05905237793922424,
+                -0.9981448650360107,
+                -0.014820239506661892
+              ],
+              "torso_reference": [
+                0.004602630622684956,
+                0.3147391080856323,
+                3.4276177883148193
+              ],
+              "outward_dot": 0.6463535027578473,
+              "front_to_handle_dot": -0.16541149793192744,
+              "character_forward_dot": 0.9981448650360107
+            }
+          },
+          {
+            "frame": 280.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.5972954034805298,
+                -0.5967421531677246,
+                3.2235138416290283
+              ],
+              "paint_center": [
+                -0.5338515043258667,
+                -0.7225516438484192,
+                2.356872320175171
+              ],
+              "painted_normal": [
+                0.06205175071954727,
+                -0.9979075193405151,
+                -0.018174976110458374
+              ],
+              "torso_reference": [
+                0.001704484224319458,
+                0.3116169273853302,
+                3.4195969104766846
+              ],
+              "outward_dot": 0.6457433691248298,
+              "front_to_handle_dot": -0.16541090793907642,
+              "character_forward_dot": 0.9979075193405151
+            }
+          },
+          {
+            "frame": 285.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6058685183525085,
+                -0.6033791303634644,
+                3.1938858032226562
+              ],
+              "paint_center": [
+                -0.5459111928939819,
+                -0.7038347721099854,
+                2.3236918449401855
+              ],
+              "painted_normal": [
+                0.06598696857690811,
+                -0.9966991543769836,
+                -0.04729263857007027
+              ],
+              "torso_reference": [
+                -0.004892891272902489,
+                0.301127552986145,
+                3.4120402336120605
+              ],
+              "outward_dot": 0.6451300494372845,
+              "front_to_handle_dot": -0.1654105675406754,
+              "character_forward_dot": 0.9966991543769836
+            }
+          },
+          {
+            "frame": 290.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 119,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6099856495857239,
+                -0.6061390042304993,
+                3.155773162841797
+              ],
+              "paint_center": [
+                -0.5396704077720642,
+                -0.6784568428993225,
+                2.283564805984497
+              ],
+              "painted_normal": [
+                0.06866228580474854,
+                -0.9945454597473145,
+                -0.07851714640855789
+              ],
+              "torso_reference": [
+                -0.012063770554959774,
+                0.2918626070022583,
+                3.4095053672790527
+              ],
+              "outward_dot": 0.6449348665773869,
+              "front_to_handle_dot": -0.1654113493859768,
+              "character_forward_dot": 0.9945454597473145
+            }
+          },
+          {
+            "frame": 295.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 138,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6081625819206238,
+                -0.6024227738380432,
+                3.1329991817474365
+              ],
+              "paint_center": [
+                -0.5186445116996765,
+                -0.6617535352706909,
+                2.261570930480957
+              ],
+              "painted_normal": [
+                0.0681099146604538,
+                -0.9934242963790894,
+                -0.09202878177165985
+              ],
+              "torso_reference": [
+                -0.017131173983216286,
+                0.29023265838623047,
+                3.4143178462982178
+              ],
+              "outward_dot": 0.6453504022210836,
+              "front_to_handle_dot": -0.16541081480681896,
+              "character_forward_dot": 0.9934242963790894
+            }
+          },
+          {
+            "frame": 300.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 124,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6046541333198547,
+                -0.5973058938980103,
+                3.137535333633423
+              ],
+              "paint_center": [
+                -0.5005592703819275,
+                -0.6644534468650818,
+                2.268296480178833
+              ],
+              "painted_normal": [
+                0.06457875669002533,
+                -0.9944944381713867,
+                -0.082525335252285
+              ],
+              "torso_reference": [
+                -0.019234465435147285,
+                0.29502296447753906,
+                3.422788619995117
+              ],
+              "outward_dot": 0.6460087839514017,
+              "front_to_handle_dot": -0.16541110537946224,
+              "character_forward_dot": 0.9944944381713867
+            }
+          },
+          {
+            "frame": 305.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6031081676483154,
+                -0.5938833951950073,
+                3.169429302215576
+              ],
+              "paint_center": [
+                -0.4985566735267639,
+                -0.6871356964111328,
+                2.302650213241577
+              ],
+              "painted_normal": [
+                0.06007442995905876,
+                -0.9967820048332214,
+                -0.053071264177560806
+              ],
+              "torso_reference": [
+                -0.01819799654185772,
+                0.3040553331375122,
+                3.4299750328063965
+              ],
+              "outward_dot": 0.6465186327695847,
+              "front_to_handle_dot": -0.16540947929024696,
+              "character_forward_dot": 0.9967820048332214
+            }
+          },
+          {
+            "frame": 310.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6045958399772644,
+                -0.5922896862030029,
+                3.207595109939575
+              ],
+              "paint_center": [
+                -0.5135970115661621,
+                -0.7129404544830322,
+                2.3426756858825684
+              ],
+              "painted_normal": [
+                0.058180954307317734,
+                -0.9980508089065552,
+                -0.02257358469069004
+              ],
+              "torso_reference": [
+                -0.01525148842483759,
+                0.3125286102294922,
+                3.4308032989501953
+              ],
+              "outward_dot": 0.6465747831389308,
+              "front_to_handle_dot": -0.1654107659123838,
+              "character_forward_dot": 0.9980508089065552
+            }
+          },
+          {
+            "frame": 315.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6081799864768982,
+                -0.5935394167900085,
+                3.2280914783477783
+              ],
+              "paint_center": [
+                -0.5365723371505737,
+                -0.725523054599762,
+                2.363003969192505
+              ],
+              "painted_normal": [
+                0.05995403230190277,
+                -0.9981445074081421,
+                -0.010637626051902771
+              ],
+              "torso_reference": [
+                -0.012234857305884361,
+                0.3150777816772461,
+                3.4246418476104736
+              ],
+              "outward_dot": 0.6461331923492253,
+              "front_to_handle_dot": -0.1654107514768839,
+              "character_forward_dot": 0.9981445074081421
+            }
+          },
+          {
+            "frame": 320.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6111590266227722,
+                -0.5994051098823547,
+                3.210752248764038
+              ],
+              "paint_center": [
+                -0.5492387413978577,
+                -0.7143648862838745,
+                2.3424949645996094
+              ],
+              "painted_normal": [
+                0.06377418339252472,
+                -0.9974935054779053,
+                -0.030651794746518135
+              ],
+              "torso_reference": [
+                -0.011268770322203636,
+                0.3073844313621521,
+                3.4162437915802
+              ],
+              "outward_dot": 0.6454766821116209,
+              "front_to_handle_dot": -0.16541087348014116,
+              "character_forward_dot": 0.9974935054779053
+            }
+          },
+          {
+            "frame": 325.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 105,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6106307506561279,
+                -0.6050161719322205,
+                3.1721091270446777
+              ],
+              "paint_center": [
+                -0.5455294847488403,
+                -0.6892879009246826,
+                2.3005683422088623
+              ],
+              "painted_normal": [
+                0.06768340617418289,
+                -0.9955662488937378,
+                -0.06532111763954163
+              ],
+              "torso_reference": [
+                -0.011066881939768791,
+                0.2960313856601715,
+                3.4100825786590576
+              ],
+              "outward_dot": 0.6449771523475647,
+              "front_to_handle_dot": -0.16541080549359322,
+              "character_forward_dot": 0.9955662488937378
+            }
+          },
+          {
+            "frame": 330.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 138,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.6041704416275024,
+                -0.6048214435577393,
+                3.139155626296997
+              ],
+              "paint_center": [
+                -0.5244007706642151,
+                -0.6664326190948486,
+                2.266939878463745
+              ],
+              "painted_normal": [
+                0.06916618347167969,
+                -0.993536651134491,
+                -0.09000571072101593
+              ],
+              "torso_reference": [
+                -0.009544933214783669,
+                0.2897426187992096,
+                3.4106249809265137
+              ],
+              "outward_dot": 0.6450436562299728,
+              "front_to_handle_dot": -0.16541160363703966,
+              "character_forward_dot": 0.993536651134491
+            }
+          },
+          {
+            "frame": 335.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 143,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.5942193865776062,
+                -0.6002151966094971,
+                3.1302452087402344
+              ],
+              "paint_center": [
+                -0.49721455574035645,
+                -0.6594403386116028,
+                2.259611129760742
+              ],
+              "painted_normal": [
+                0.06705068051815033,
+                -0.9935212731361389,
+                -0.09175882488489151
+              ],
+              "torso_reference": [
+                -0.0060228221118450165,
+                0.2913433611392975,
+                3.4175214767456055
+              ],
+              "outward_dot": 0.6456085275858641,
+              "front_to_handle_dot": -0.16541062528267503,
+              "character_forward_dot": 0.9935212731361389
+            }
+          },
+          {
+            "frame": 340.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 114,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.5864441394805908,
+                -0.5960637331008911,
+                3.15283465385437
+              ],
+              "paint_center": [
+                -0.48249614238739014,
+                -0.675553023815155,
+                2.2846169471740723
+              ],
+              "painted_normal": [
+                0.062391530722379684,
+                -0.9956880211830139,
+                -0.06864910572767258
+              ],
+              "torso_reference": [
+                -0.0010855123400688171,
+                0.29897838830947876,
+                3.426171064376831
+              ],
+              "outward_dot": 0.6462488882243633,
+              "front_to_handle_dot": -0.16541053308174014,
+              "character_forward_dot": 0.9956880211830139
+            }
+          },
+          {
+            "frame": 345.0,
+            "hand_vertices": 131,
+            "hand_faces": 249,
+            "metal_hand_crossings": {
+              "Foot R5 | Blade_low": 0,
+              "Foot R5 | Guard_low": 0,
+              "Foot R5 | R4 | Arming Sword D octagonal pommel": 0
+            },
+            "shield_body_crossings": 102,
+            "orientation": {
+              "painted_faces": 244,
+              "handle_vertices": 846,
+              "handle_center": [
+                -0.5830023288726807,
+                -0.5924007892608643,
+                3.1866893768310547
+              ],
+              "paint_center": [
+                -0.4822715222835541,
+                -0.698814868927002,
+                2.320981740951538
+              ],
+              "painted_normal": [
+                0.05874572694301605,
+                -0.9975376129150391,
+                -0.038309574127197266
+              ],
+              "torso_reference": [
+                0.0030904076993465424,
+                0.30873268842697144,
+                3.4314470291137695
+              ],
+              "outward_dot": 0.646622784435749,
+              "front_to_handle_dot": -0.1654111836105585,
+              "character_forward_dot": 0.9975376129150391
+            }
+          }
+        ],
+        "max_rig_basis_error": 0,
+        "max_physical_mount_error": 5.245208740234375e-06,
+        "minimum_guard_plane_gap": 0.07609945069998503,
+        "minimum_pommel_plane_gap": 0.052858252776786685,
+        "maximum_metal_hand_crossings": 0,
+        "maximum_shield_body_crossings": 143,
+        "entire_sword_scale_ratios": {
+          "Foot R5 | Blade_low": [
+            1.25,
+            1.2500000261502473,
+            1.25
+          ],
+          "Foot R5 | Guard_low": [
+            1.25,
+            1.2500000261502473,
+            1.25
+          ],
+          "Foot R5 | Hild_low": [
+            1.25,
+            1.2500000261502473,
+            1.25
+          ],
+          "Foot R5 | R4 | Arming Sword D octagonal pommel": [
+            1.2499999803265927,
+            1.2500000237727846,
+            1.25
+          ]
+        },
+        "minimum_outward_dot": 0.6449348665773869,
+        "minimum_character_forward_dot": 0.9934242963790894,
+        "maximum_front_to_handle_dot": -0.16540947929024696,
+        "limits": [
+          "Ready idle only, not complete attacks.",
+          "No fresh cloth bake or alternate shield fits.",
+          "Grasp skin/leather compression and strap fit need visual review."
+        ],
+        "bounded_equipment_gate": "FAIL"
+      }
+    },
+    "diagnostic_baseline_evaluated/diagnostic.json": {
+      "sha256": "d639b642ffd05178d5943171317a6c08af48a47d290d518d9b1d0af3f06677a8",
+      "data": {
+        "frame": 270,
+        "pairs": 280,
+        "affected_body_vertices": 114,
+        "anatomy": {
+          "mixamorig:LeftHand": 22,
+          "mixamorig:LeftForeArm": 21,
+          "mixamorig:LeftHandIndex1": 2,
+          "mixamorig:LeftHandThumb1": 7,
+          "mixamorig:LeftHandIndex2": 4,
+          "mixamorig:LeftHandIndex3": 4,
+          "mixamorig:LeftHandMiddle1": 2,
+          "mixamorig:LeftHandMiddle2": 7,
+          "mixamorig:LeftHandMiddle3": 4,
+          "mixamorig:LeftHandRing2": 8,
+          "mixamorig:LeftHandRing3": 4,
+          "mixamorig:LeftHandPinky1": 3,
+          "mixamorig:LeftHandPinky2": 5,
+          "mixamorig:LeftHandPinky3": 4,
+          "mixamorig:LeftHandThumb3": 9,
+          "mixamorig:LeftHandThumb2": 8
+        },
+        "body_vertex_plane_offsets": [
+          -0.15506732393987477,
+          -0.1864454554161057,
+          -0.1061602991539985,
+          -0.03949673369061202,
+          -0.0757380161085166,
+          -0.17827707866672426,
+          -0.04365156020503491,
+          -0.26400418346747756,
+          -0.19900537037756294,
+          -0.0607522192876786,
+          0.046636481769382954,
+          -0.16905268625123426,
+          -0.03753560595214367,
+          -0.09730548830702901,
+          -0.12012208241503686,
+          -0.13081994035746902,
+          -0.17565905605442822,
+          -0.10044610756449401,
+          -0.11424368189182132,
+          -0.015559590654447675,
+          -0.0580050585558638,
+          -0.03228852350730449,
+          -0.0734508247114718,
+          -0.06830210250336677,
+          -0.056236926931887865,
+          -0.05948023055680096,
+          -0.07057268684729934,
+          0.026088993879966438,
+          0.03025944100227207,
+          0.06287849706131965,
+          0.059369599795900285,
+          -0.0982211665250361,
+          -0.19761344778817147,
+          -0.1365354363224469,
+          -0.13196562381926924,
+          -0.07186032505705953,
+          -0.07074379385448992,
+          -0.06876034144079313,
+          -0.066603556915652,
+          0.003908190177753568,
+          0.040720311808399856,
+          0.039087414275854826,
+          0.002619798411615193,
+          0.038030646624974906,
+          0.09287052229046822,
+          0.04271356365643442,
+          -0.06431137421168387,
+          -0.07791285018902272,
+          -0.06898657989222556,
+          -0.05522717261919752,
+          -0.004097807686775923,
+          0.0016497884062118828,
+          0.006864405411761254,
+          0.0014108933974057436,
+          0.04346491815522313,
+          0.06965091719757766,
+          0.0714335817610845,
+          0.045552358438726515,
+          -0.1197334254393354,
+          -0.0846746796160005,
+          -0.09546773752663285,
+          -0.12552664114627987,
+          -0.043722859292756766,
+          -0.034497950109653175,
+          -0.04188963782507926,
+          -0.05103597691049799,
+          0.01899735222104937,
+          0.00969834061106667,
+          0.005602843652013689,
+          0.014950844633858651,
+          -0.1333825596375391,
+          0.0714744406286627,
+          0.0069372751750051975,
+          -0.006170794484205544,
+          0.05852640571538359,
+          0.078440289827995,
+          0.02735190000385046,
+          0.017581217689439654,
+          0.05054388509597629,
+          -0.023210651124827564,
+          -0.026379843591712415,
+          0.034931440954096615,
+          -0.02528994285967201,
+          -0.08198416896630079,
+          -0.01589084684383124,
+          0.015320800361223519,
+          0.0006599039770662785,
+          0.022469347226433456,
+          0.04242968023754656,
+          -0.06773677351884544,
+          0.010255767847411335,
+          -0.1396011175820604,
+          -0.09091961197555065,
+          -0.04987204715143889,
+          -0.0467800252372399,
+          -0.035528197535313666,
+          0.05037765728775412,
+          0.01837533077923581,
+          -0.07772802142426372,
+          -0.06551192770712078,
+          -0.11148661386687309,
+          -0.12054940959205851,
+          -0.12217370857251808,
+          -0.17622425023000687,
+          -0.06857187964487821,
+          0.01639444287866354,
+          -0.2088244300102815,
+          -0.17696065886411816,
+          -0.05622494244016707,
+          0.03205424768384546,
+          -0.21995564142707735,
+          -0.18944734754040837,
+          -0.05832246015779674,
+          0.04297750652767718
+        ],
+        "hardware": [
+          {
+            "name": "R4 shield | templar_heater | Shield_Main",
+            "vertices": 1430,
+            "bounds": [
+              [
+                -2.092423439025879,
+                -0.7309107780456543,
+                1.516998052597046
+              ],
+              [
+                0.1399713158607483,
+                -0.4213414490222931,
+                4.350996017456055
+              ]
+            ],
+            "components": 1,
+            "plane_offsets": [
+              -0.0674176129832631
+            ],
+            "modifiers": [
+              {
+                "name": "Auto Smooth",
+                "type": "NODES",
+                "mirror_object": null
+              }
+            ],
+            "evaluated_bounds": [
+              [
+                -2.092423439025879,
+                -0.7309107780456543,
+                1.516998052597046
+              ],
+              [
+                0.1399713158607483,
+                -0.4213414490222931,
+                4.350996017456055
+              ]
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Handle",
+            "vertices": 920,
+            "bounds": [
+              [
+                -0.6825629472732544,
+                -0.6817970275878906,
+                2.696768045425415
+              ],
+              [
+                -0.48308274149894714,
+                -0.4998796880245209,
+                3.674147129058838
+              ]
+            ],
+            "components": 3,
+            "plane_offsets": [
+              -0.14523479528725147,
+              -0.09987842163536698,
+              -0.1338784247491276
+            ],
+            "modifiers": [
+              {
+                "name": "Auto Smooth",
+                "type": "NODES",
+                "mirror_object": null
+              }
+            ],
+            "evaluated_bounds": [
+              [
+                -0.6825629472732544,
+                -0.6817970275878906,
+                2.696768045425415
+              ],
+              [
+                -0.48308274149894714,
+                -0.4998796880245209,
+                3.674147129058838
+              ]
+            ],
+            "wood_grip_axis": [
+              0.12951396322570846,
+              -0.03032804454076543,
+              -0.9911136882537258
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Strap",
+            "vertices": 424,
+            "bounds": [
+              [
+                -1.4159319400787354,
+                -0.701442301273346,
+                2.6626226902008057
+              ],
+              [
+                -1.1943731307983398,
+                -0.5404639840126038,
+                3.5077953338623047
+              ]
+            ],
+            "components": 3,
+            "plane_offsets": [
+              -0.11562666174722835,
+              -0.08230694977100939,
+              -0.06273748696548864
+            ],
+            "modifiers": [
+              {
+                "name": "Auto Smooth",
+                "type": "NODES",
+                "mirror_object": null
+              }
+            ],
+            "evaluated_bounds": [
+              [
+                -1.4159319400787354,
+                -0.701442301273346,
+                2.6626226902008057
+              ],
+              [
+                -1.1943731307983398,
+                -0.5404639840126038,
+                3.5077953338623047
+              ]
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Studs",
+            "vertices": 185,
+            "bounds": [
+              [
+                -2.0270845890045166,
+                -0.6394098997116089,
+                2.3194594383239746
+              ],
+              [
+                -1.1083948612213135,
+                -0.4585753083229065,
+                4.306338787078857
+              ]
+            ],
+            "components": 5,
+            "plane_offsets": [
+              0.009851385140791535,
+              -0.07473942101933062,
+              -0.07243834133259952,
+              -0.06984463904518634,
+              0.004261062829755247
+            ],
+            "modifiers": [
+              {
+                "name": "Mirror",
+                "type": "MIRROR",
+                "mirror_object": "R4 shield | templar_heater | Shield_Main"
+              },
+              {
+                "name": "Auto Smooth",
+                "type": "NODES",
+                "mirror_object": null
+              }
+            ],
+            "evaluated_bounds": [
+              [
+                -2.0270845890045166,
+                -0.6394098997116089,
+                1.8888790607452393
+              ],
+              [
+                0.09590890258550644,
+                -0.3971685469150543,
+                4.306338787078857
+              ]
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Studs_Middle",
+            "vertices": 74,
+            "bounds": [
+              [
+                -1.7452683448791504,
+                -0.5356289744377136,
+                1.555666446685791
+              ],
+              [
+                -0.704166829586029,
+                -0.40870949625968933,
+                3.9775643348693848
+              ]
+            ],
+            "components": 2,
+            "plane_offsets": [
+              0.02905591088347137,
+              0.01164057943969965
+            ],
+            "modifiers": [
+              {
+                "name": "Auto Smooth",
+                "type": "NODES",
+                "mirror_object": null
+              }
+            ],
+            "evaluated_bounds": [
+              [
+                -1.7452683448791504,
+                -0.5356289744377136,
+                1.555666446685791
+              ],
+              [
+                -0.704166829586029,
+                -0.40870949625968933,
+                3.9775643348693848
+              ]
+            ]
+          }
+        ],
+        "visible": [
+          {
+            "name": "Belt_Buckle",
+            "vertices": 26,
+            "center": [
+              -0.010760943405330181,
+              -0.191368967294693,
+              2.6010286808013916
+            ]
+          },
+          {
+            "name": "Foot R1 | body",
+            "vertices": 1371,
+            "center": [
+              -3.3527612686157227e-08,
+              0.0804072692990303,
+              -0.05893823131918907
+            ]
+          },
+          {
+            "name": "Foot R1 | cloak | frozen native display",
+            "vertices": 1353,
+            "center": [
+              0.777186393737793,
+              1.451383113861084,
+              0.4434497356414795
+            ]
+          },
+          {
+            "name": "Foot R1 | mantle | frozen native display",
+            "vertices": 377,
+            "center": [
+              0.777186393737793,
+              1.451383113861084,
+              0.4434497356414795
+            ]
+          },
+          {
+            "name": "Foot R1 | short sheath",
+            "vertices": 29,
+            "center": [
+              0.47504785656929016,
+              0.08146455883979797,
+              2.5150609016418457
+            ]
+          },
+          {
+            "name": "Foot R4 | Blade_low",
+            "vertices": 57,
+            "center": [
+              -1.2295738458633423,
+              0.22098878026008606,
+              2.2647130489349365
+            ]
+          },
+          {
+            "name": "Foot R4 | Guard_low",
+            "vertices": 90,
+            "center": [
+              -0.839699387550354,
+              0.6037679314613342,
+              2.2155802249908447
+            ]
+          },
+          {
+            "name": "Foot R4 | Hild_low",
+            "vertices": 72,
+            "center": [
+              -0.7930490374565125,
+              0.6495692133903503,
+              2.2097012996673584
+            ]
+          },
+          {
+            "name": "Foot R4 | R4 | Arming Sword D octagonal pommel",
+            "vertices": 12322,
+            "center": [
+              -0.7176559567451477,
+              0.7235909700393677,
+              2.200199842453003
+            ]
+          },
+          {
+            "name": "Helmet",
+            "vertices": 216,
+            "center": [
+              -0.00044050454744137824,
+              0.047299664467573166,
+              4.279987812042236
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Handle",
+            "vertices": 920,
+            "center": [
+              -0.5828222036361694,
+              -0.551419734954834,
+              3.1854588985443115
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Shield_Main",
+            "vertices": 1430,
+            "center": [
+              -1.0429672002792358,
+              -0.6428020596504211,
+              3.1680781841278076
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Strap",
+            "vertices": 424,
+            "center": [
+              -1.3047157526016235,
+              -0.5687541365623474,
+              3.085111379623413
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Studs",
+            "vertices": 185,
+            "center": [
+              -1.704634189605713,
+              -0.558540940284729,
+              3.295193672180176
+            ]
+          },
+          {
+            "name": "R4 shield | templar_heater | Studs_Middle",
+            "vertices": 74,
+            "center": [
+              -1.226257562637329,
+              -0.47173693776130676,
+              2.766874074935913
+            ]
+          }
+        ]
+      }
+    },
+    "board_standoff_scan/scan.json": {
+      "sha256": "f58b4ec5ac5281e38ed2e5d0f79c2270d24b2c1345b86ccd62a22c3e98157261",
+      "data": {
+        "handle_vertices": 846,
+        "handle_axis_world": [
+          0.1295139640569687,
+          -0.030328044667840004,
+          -0.9911136627197266
+        ],
+        "handle_center_world": [
+          -0.5830020904541016,
+          -0.5924007296562195,
+          3.1866893768310547
+        ],
+        "trials": [
+          {
+            "angle": 180,
+            "board_offset": 0.0,
+            "crossings": [
+              134,
+              134,
+              134,
+              134,
+              134,
+              134
+            ],
+            "maximum": 134
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.025,
+            "crossings": [
+              53,
+              53,
+              53,
+              53,
+              53,
+              53
+            ],
+            "maximum": 53
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.05,
+            "crossings": [
+              26,
+              26,
+              26,
+              26,
+              26,
+              26
+            ],
+            "maximum": 26
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.07500000000000001,
+            "crossings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maximum": 0
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.1,
+            "crossings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maximum": 0
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.125,
+            "crossings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maximum": 0
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.15000000000000002,
+            "crossings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maximum": 0
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.17500000000000002,
+            "crossings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maximum": 0
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.2,
+            "crossings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maximum": 0
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.225,
+            "crossings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maximum": 0
+          },
+          {
+            "angle": 180,
+            "board_offset": 0.25,
+            "crossings": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maximum": 0
+          }
+        ]
+      }
+    },
+    "views_baseline_b/render.json": {
+      "sha256": "c23f318663eb13c726c10b38fbc166a64bb2d2de7b0d84ce7973b1ce00762450",
+      "data": {
+        "source_sha256": "061be1cfa2faac87a6338d14b705905b0f462b402ed0e8625131ce8f39175ba5",
+        "frame": 270,
+        "renderer": "CYCLES",
+        "samples": 32,
+        "lighting": "hoplite-b",
+        "native_mask": true,
+        "views": [
+          "front_left",
+          "right",
+          "back_left",
+          "left",
+          "front"
+        ],
+        "dimensions": [
+          440,
+          560
+        ],
+        "material_edits": false,
+        "diagnostic_grip_only": false,
+        "hidden_for_diagnostic": [],
+        "complete_action": false,
+        "fresh_cloth_bake": false
+      }
+    },
+    "views_b/render.json": {
+      "sha256": "85de2bb2d9286b28ba14e9ed8a22bb0de65852f61cc5f3983b58913e6d4c8d61",
+      "data": {
+        "source_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+        "frame": 270,
+        "renderer": "CYCLES",
+        "samples": 32,
+        "lighting": "hoplite-b",
+        "native_mask": true,
+        "views": [
+          "front_left",
+          "right",
+          "back_left",
+          "left",
+          "front"
+        ],
+        "dimensions": [
+          440,
+          560
+        ],
+        "material_edits": false,
+        "complete_action": false,
+        "fresh_cloth_bake": false
+      }
+    },
+    "sword_pair_b/render.json": {
+      "sha256": "3f701e9a3c235766debe040b2abe08770d058fa29303ceb1e9a829a38e5da680",
+      "data": {
+        "frame": 270,
+        "samples": 32,
+        "renderer": "CYCLES",
+        "comparison_transform": [
+          [
+            -0.0627111867070198,
+            0.016935905441641808,
+            -0.3656776547431946,
+            0.7473042607307434
+          ],
+          [
+            0.25364136695861816,
+            -0.2655046880245209,
+            -0.055794257670640945,
+            0.49690234661102295
+          ],
+          [
+            -0.26395654678344727,
+            -0.25915271043777466,
+            0.033264387398958206,
+            -0.45060017704963684
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "fixed_camera_scales": [
+          1.65,
+          0.46
+        ],
+        "individual_normalization": false,
+        "lighting": "native hoplite preset"
+      }
+    },
+    "grip_b/render.json": {
+      "sha256": "7bfc08e73f0c4bb87a8af0409239c7141df58c073e85e1054eee0e2c048de145",
+      "data": {
+        "source_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+        "frame": 270,
+        "renderer": "CYCLES",
+        "samples": 32,
+        "lighting": "hoplite-b",
+        "native_mask": true,
+        "views": [
+          "right",
+          "front",
+          "oblique"
+        ],
+        "dimensions": [
+          520,
+          430
+        ],
+        "material_edits": false,
+        "diagnostic_grip_only": true,
+        "hidden_for_diagnostic": [
+          "Foot R1 | mantle | frozen native display",
+          "Foot R1 | cloak | frozen native display",
+          "R5 shield | templar_heater | Shield_Main",
+          "R5 shield | templar_heater | Handle",
+          "R5 shield | templar_heater | Strap",
+          "R5 shield | templar_heater | Studs",
+          "R5 shield | templar_heater | Studs_Middle",
+          "R5 shield | stand-off Handle 0",
+          "R5 shield | stand-off Handle 1",
+          "R5 shield | stand-off Strap 0",
+          "R5 shield | stand-off Strap 1"
+        ],
+        "complete_action": false,
+        "fresh_cloth_bake": false
+      }
+    }
+  },
+  "media": {
+    "native_red_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "native_palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "panels": [
+      {
+        "name": "views_baseline_b/neutral_front_left_270.png",
+        "sha256": "25b518a44c09208b7b2e803bc045508c3957d096476f7ee14a0945504b373c17",
+        "nonblank_pixels": 43505,
+        "unclipped_margin": 48,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "views_b/neutral_front_left_270.png",
+        "sha256": "342065ff1413749f24245841707eb550e38c12e068db0dd333d3d1303ad4fcf1",
+        "nonblank_pixels": 38975,
+        "unclipped_margin": 31,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "views_baseline_b/neutral_right_270.png",
+        "sha256": "10e5edcabfb117ae6ddd57b2c4bd423e05b00ca1e4478873fb8ba2f0304ed29e",
+        "nonblank_pixels": 35002,
+        "unclipped_margin": 53,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "views_b/neutral_right_270.png",
+        "sha256": "cc0b48a96ee4d8516999367c797fec8c8e706e872e4f1bfd4e236728ea98a095",
+        "nonblank_pixels": 35417,
+        "unclipped_margin": 53,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "views_b/neutral_front_left_270.png",
+        "sha256": "342065ff1413749f24245841707eb550e38c12e068db0dd333d3d1303ad4fcf1",
+        "nonblank_pixels": 38975,
+        "unclipped_margin": 31,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "views_b/neutral_right_270.png",
+        "sha256": "cc0b48a96ee4d8516999367c797fec8c8e706e872e4f1bfd4e236728ea98a095",
+        "nonblank_pixels": 35417,
+        "unclipped_margin": 53,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "views_b/neutral_front_270.png",
+        "sha256": "c8dd71b61fde8cc0068e55aced3f16498bed6337166f37f2040c9b6449b6a25b",
+        "nonblank_pixels": 34101,
+        "unclipped_margin": 40,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "views_b/neutral_back_left_270.png",
+        "sha256": "b663c3da903cadd9d127ca88ff8b5bb6a97f5822784fe4192ccdd5c051201527",
+        "nonblank_pixels": 36114,
+        "unclipped_margin": 108,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "views_b/neutral_left_270.png",
+        "sha256": "04931d023621f9bed34d27a0fd0272e82ce34662cf34b177ecf40feace139a0c",
+        "nonblank_pixels": 36621,
+        "unclipped_margin": 53,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "sword_pair_b/before_full.png",
+        "sha256": "54ddf6f9468b65f897f4f4d599a65582688e9574f8f0edea9e1d1f311e5d1f15",
+        "nonblank_pixels": 10136,
+        "unclipped_margin": 145,
+        "paired_mask": false,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "sword_pair_b/before_hilt.png",
+        "sha256": "f400af4b245cc6ec6b18110da8e76c4c7c6a0d18ebca37cfae92ac0403cbc6c8",
+        "nonblank_pixels": 24514,
+        "unclipped_margin": 0,
+        "paired_mask": false,
+        "intentional_detail_crop": true
+      },
+      {
+        "name": "sword_pair_b/after_full.png",
+        "sha256": "1bbc117c9c49f2bb262398ec3f80ab5ecacaf7e8318d9d80262b192e65db952d",
+        "nonblank_pixels": 16166,
+        "unclipped_margin": 37,
+        "paired_mask": false,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "sword_pair_b/after_hilt.png",
+        "sha256": "a8489a40b5085eeb660759100e1b10211dd32459031b39212c7e7509df4524a8",
+        "nonblank_pixels": 33574,
+        "unclipped_margin": 0,
+        "paired_mask": false,
+        "intentional_detail_crop": true
+      },
+      {
+        "name": "grip_b/neutral_right_270.png",
+        "sha256": "4648b285c319d02229b3b242a764438a2f55885c1dea9a70511f0e33c69a85b3",
+        "nonblank_pixels": 136508,
+        "unclipped_margin": 0,
+        "paired_mask": true,
+        "intentional_detail_crop": true
+      },
+      {
+        "name": "grip_b/neutral_front_270.png",
+        "sha256": "a68bd11a6d307a80d05cbafdbe2f306118e000f2d5f5ed92b3d89d08fc1dac72",
+        "nonblank_pixels": 148064,
+        "unclipped_margin": 0,
+        "paired_mask": true,
+        "intentional_detail_crop": true
+      },
+      {
+        "name": "grip_b/neutral_oblique_270.png",
+        "sha256": "aceb434b77af49f9b4cc22b017a74924602ee0e9cf75889c26e6792e471cb0e1",
+        "nonblank_pixels": 102682,
+        "unclipped_margin": 0,
+        "paired_mask": true,
+        "intentional_detail_crop": true
+      }
+    ],
+    "published": [
+      {
+        "name": "Crusader_Equipment_Angles_R5.png",
+        "sha256": "43be58ccb893f4c3914510ead405e84e48ca2222280e7408a9a44bc8342a75f3",
+        "size": [
+          1350,
+          1270
+        ]
+      },
+      {
+        "name": "Crusader_Equipment_Fit_R5.png",
+        "sha256": "c6ba4b575028fb83a2d2c9830e5637231b2ed72f1638fefc958167f4ca93a2a5",
+        "size": [
+          900,
+          1270
+        ]
+      },
+      {
+        "name": "Crusader_Grip_R5.png",
+        "sha256": "1ac0a421ba24bac4fcfd52f8aa1469c8c65cf5f2d13026cb8636b3f734481bc4",
+        "size": [
+          1590,
+          510
+        ]
+      },
+      {
+        "name": "Crusader_Sword_Size_R5.png",
+        "sha256": "4ce85de8b96f09152e61778f19af90ac92e944caa5c20f8ae9fb96c98c7b5a0d",
+        "size": [
+          1080,
+          1450
+        ]
+      }
+    ]
+  },
+  "source_rights": "Same unresolved private Nordling/heater rights as R4; D remains credited CC BY4.0.",
+  "review": {
+    "method": "Self-audit; final media visually opened before delivery",
+    "limits": [
+      "Static ready idle only.",
+      "Other shield fits/actions/fresh cloth remain open.",
+      "No sprites, runtime, dependency or game changes."
+    ]
+  }
+}
