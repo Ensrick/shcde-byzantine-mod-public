@@ -1,0 +1,67 @@
+{
+  "state": "PROPOSED; author review pending; not installed",
+  "author_report": "The grip is a bit too large/long",
+  "source": "D:\\CodexArtReviews\\icon_bearer_spathion_fit_r2\\icon_bearer_spathion_fit_r2_LOCAL.blend",
+  "source_sha256": "c27ad33c5010938e239e441377dae7a03eb961b28239b79fd4017525f9657172",
+  "candidate": "D:\\CodexArtReviews\\icon_bearer_spathion_fit_r3\\icon_bearer_spathion_fit_r3_LOCAL.blend",
+  "candidate_sha256": "fe55a37b749c3b716c58f981bceaa99165f54244251cfe3bf55419b8e4e9b425",
+  "asset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_gear\\spathion_r1\\byzantine_spathion_r1.blend",
+  "asset_sha256": "31635275018cb9627b5ddd14f5fdb75a389012c73f503811b43d5ee43ebdb0db",
+  "frame": 265,
+  "edit": {
+    "length_factor": 0.8,
+    "width_factor": 0.8,
+    "depth_factor": 0.88,
+    "fixed_guard_z_m": 0.075,
+    "changed_objects": [
+      "Drawn_Continuous_rounded_grip_and_pommel",
+      "Drawn_Pommel_rivet_1_-1",
+      "Drawn_Pommel_rivet_1_1",
+      "Drawn_Pommel_rivet_2_-1",
+      "Drawn_Pommel_rivet_2_1",
+      "Sheathed_Continuous_rounded_grip_and_pommel",
+      "Sheathed_Pommel_rivet_1_-1",
+      "Sheathed_Pommel_rivet_1_1",
+      "Sheathed_Pommel_rivet_2_-1",
+      "Sheathed_Pommel_rivet_2_1"
+    ],
+    "guard_to_pommel_before_m": 0.23399999999999999,
+    "guard_to_pommel_after_m": 0.1872,
+    "maximum_grip_width_before_m": 0.05,
+    "maximum_grip_width_after_m": 0.04000000000000001,
+    "shared_asset_changed": false
+  },
+  "protected_meshes": 212,
+  "protected_actions": 358,
+  "protected_bones": 65,
+  "mounts_exactly_preserved": true,
+  "view_transform_probe": {
+    "baseline": "RED: world-space inspection round trip changes local basis",
+    "maximum_basis_drift": 1.1920931086706332e-07,
+    "maximum_world_drift_m": 1.7881393432617188e-07,
+    "candidate": "GREEN: realize from fresh input without inspection transforms"
+  },
+  "preview_recipe": "build_review_r3_preview_probe.py",
+  "finalize_recipe": "finalize_fit_r3.py",
+  "hilt_recipe_sha256": "21dba505b80e2f19d24f920dd48b0cafaaee568533f13e13e9c1a726beee8617",
+  "preview_sha256": {
+    "grip_before.png": "c45c69f64c16778430328bb2c85f544c2f2ea35f867e40ae82979349919d5a32",
+    "grip_after.png": "71ad39804b249c0417260a327041d6615601888e98092b139dcef386fbe7e01f",
+    "grip_other_side.png": "f54de8d83a8b4e7cd86ed32c4c296be62c12665b764c21cdc6b5824c9cf2311c",
+    "sheath_front.png": "82465e3637ecf2bdf41dd1d2f01a2a33bebdd73b076d7842896b07b75852d56f",
+    "sheath_oblique.png": "1458adc0bd103f478bd2a2c742550e6777dfa626f008745a205f0e2e22dab5a6",
+    "sheath_side.png": "bd3b81b310c452976db58eb28f7411f6b0a37419685216f63bde828e8cdf3c2b",
+    "sheath_back.png": "98f53bd887c6a68bfa2112239cf7cebc2271c9924f6daedd42109114b60f6937",
+    "sheath_opening.png": "6b7ae88b01daa9f8b7dcc940a0afd6b85baab8c9bf591f5a7b00f6a2a347b248",
+    "sheath_rings.png": "6c216253e4f063d0efa939d372aa7c0ce5e3eb007b5a5f47f7602d470b02bbea",
+    "sheath_tip.png": "713639e45e814009b85e0a47412c239061610f7dc42c8c3be9dba12bc6a08193",
+    "sheath_on_hip.png": "795c823f61c16f8a9fabdfd7204f351fd31aced844db73366f4f68a2a24782ac"
+  },
+  "check_coverage": "Static equipped pose; unchanged non-hilt mesh/UV/shape keys, actions, rig rest/pose and exact grip/mouth transforms. R2/shared asset unchanged.",
+  "pending": [
+    "Author smaller-grip review",
+    "Complete action/clearance checks",
+    "Visibility routing",
+    "Sprite export/install"
+  ]
+}

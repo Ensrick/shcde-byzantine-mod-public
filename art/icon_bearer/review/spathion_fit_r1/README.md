@@ -1,16 +1,21 @@
-# Icon Bearer: shared spathion fit — current R2
+# Icon Bearer: shared spathion fit — current R3
 
 **State: PROPOSED 3D fitting, pending author review.** No sprites or game files
 changed. The accepted shared R11 shape is being fitted to the Icon Bearer first.
 This is separate from approval of the current installed attacks and cloth.
 R1's hand fit was sound, but its opening measurement selected the belt strap;
-see `OPENING_REVIEW.md`. R2 is the current proposal, with its evidence in `r2/`.
+see `OPENING_REVIEW.md`. R2 remains the fit checkpoint in `r2/`. R3 responds to
+the author's oversized-grip report with a unit-local hilt 20% shorter/narrower
+and 12% shallower. Blade, guard, sheath, hand pose and mounts are unchanged.
+Current previews include the supplied sheath from four angles and detail views:
+see `r3/REVIEW.md`, `r3/receipt.json` and `CURRENT.json`.
 
 ## Inputs and protected work
 
 - Shared asset: `art/shared_gear/spathion_r1/byzantine_spathion_r1.blend`, source
   integration documentation commit `230f064c`. Author accepted its R11 shape
-  as “Good enough”; its proportions and materials are unchanged here.
+  as “Good enough”; that shared source remains unchanged. R3 adjusts only the
+  fitted unit's hilt, not the shared file.
 - Approved relaxed/alert idle: `D:/CodexArtReviews/icon_bearer_idle_r89/icon_bearer_idle_r89_LOCAL.blend`,
   SHA-256 `c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218`.
 - Static preview frame 265, existing approved pose. Model, hands/fingers,
