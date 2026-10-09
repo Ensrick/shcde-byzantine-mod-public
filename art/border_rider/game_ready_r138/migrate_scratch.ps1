@@ -2,13 +2,13 @@ param([switch]$Execute)
 $ErrorActionPreference = 'Stop'
 $brRepo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $brSource = 'D:\CodexArtReviews\border_rider_game_ready_r138'
-$brDestination = 'C:\Users\danjo\.codex\art-scratch\border_rider_game_ready_r138'
+$brDestination = Join-Path $env:USERPROFILE '.codex\art-scratch\border_rider_game_ready_r138'
 $brLink = Join-Path $PSScriptRoot '_work'
 $brOldLink = Join-Path $PSScriptRoot '_work_D_original'
 $brResolvedSource = [IO.Path]::GetFullPath($brSource).TrimEnd('\')
 $brResolvedDestination = [IO.Path]::GetFullPath($brDestination).TrimEnd('\')
 if ($brResolvedSource -ne 'D:\CodexArtReviews\border_rider_game_ready_r138' -or
-    $brResolvedDestination -ne 'C:\Users\danjo\.codex\art-scratch\border_rider_game_ready_r138') { throw 'Unexpected move target' }
+    $brResolvedDestination -ne [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE '.codex\art-scratch\border_rider_game_ready_r138'))) { throw 'Unexpected move target' }
 if ((Get-Item -LiteralPath $brLink).LinkType -ne 'Junction' -or
     (Get-Item -LiteralPath $brLink).Target -ne $brSource) { throw 'Unexpected scratch junction' }
 $brRunning = Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'python|blender' -and $_.CommandLine -match 'game_ready_r138/(run_export|render|finish|pack).py' }

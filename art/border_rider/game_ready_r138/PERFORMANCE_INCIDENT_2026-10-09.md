@@ -56,6 +56,21 @@ production render; source/logs are retained under _work/benchmark/failed_probe_1
 The probe now executes the exporter in an isolated namespace. Production remains
 at64samples unless actual evidence warrants a separately recorded change.
 
+Measured follow-up: warmed per-pass averages were0.277seconds at8samples,
+0.226at16 and0.262at64; changing render state dominates this short GPU probe.
+Eight-sample opaque RGB differed by6.11/255 on average in the shown pose;
+sixteen samples differed by4.13/255. Keep64; lowering quality would not provide
+the claimed8x wall-clock saving. A separate pass-major prototype preserved all36
+images and9shadow arrays exactly, but took12.8seconds for9frame records and did
+not establish a speed benefit over the current renderer. It is retained as a
+benchmark only and is not the production export path.
+
+Actual recovery: hash/receipt verification skipped all16complete actions in
+4.389seconds. The interrupted seventeenth action reused its raw renders,
+finished in120.09seconds and packed in5.02seconds with exit0. The corrected job
+then advanced to standing_aim_4. PERFORMANCE_CHECKS.json records these facts;
+subsequent counts belong to the live progress/terminal receipt, not this snapshot.
+
 State: offline recovery/candidate only. No source model, cloth bake, runtime,
 game install or desktop changes. Full base bank, variants, native routing and
 author in-game acceptance remain open. Machine evidence is in ignored _work;
