@@ -1,0 +1,24 @@
+{
+  "schema":"crusader_equipment_choices/4",
+  "state":"PROPOSED_LOCAL_3D_REVIEW",
+  "appearance_only":true,
+  "shield_shapes":["templar_heater","medieval_heater","crusader_kite","triangular_kite"],
+  "crosses":["hospitaller","templar","jerusalem"],
+  "patterns":["white_on_team","team_on_white","quartered"],
+  "defaults":{"shield_shape":"templar_heater","cross":"hospitaller","pattern":"white_on_team"},
+  "shape_sources":{
+    "templar_heater":"templar-shield.zip",
+    "medieval_heater":"medieval-shield.zip",
+    "crusader_kite":"crussader-knights.zip / original Shield mesh",
+    "triangular_kite":"Retained clean Cataphract kite; alternative source review pending"
+  },
+  "one_handed_sword":{
+    "blade_and_guard":"nordling-sword-low-poly.zip",
+    "pommel_and_finish":"arming-sword-241012.zip",
+    "donor_choice":"Author explicitly selected D, octagonal pommel",
+    "grip_color":"dark brown",
+    "replaces":"Type XIV selection for the one-handed branch only"
+  },
+  "protected":"Existing two-handed kit, approved mounting/dismounting and body/finger poses are not superseded.",
+  "runtime_status":"Static/source choices only; no game-menu implementation or distribution clearance claimed."
+}

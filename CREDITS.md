@@ -252,6 +252,7 @@ Our changes to FlukierJupiter's Arming Sword:
 - Supplied texture links restored where missing; shader reconstruction recorded in manifest.json.
 
 Our changes to leeeck's Arming Sword 241012:
+- R4: complete octagonal pommel/end cap and supplied steel/leather maps transferred to Nordling blade/guard; local brown dye, copied-grip fitting and pommel seating, originals retained.
 - Original geometry preserved; uniform length normalization for comparison only.
 - Supplied texture links restored where missing; shader reconstruction recorded in manifest.json.
 

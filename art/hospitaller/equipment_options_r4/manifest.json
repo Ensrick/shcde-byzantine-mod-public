@@ -1,0 +1,1979 @@
+{
+  "schema": "crusader-equipment-options/4",
+  "date": "2026-10-08",
+  "status": "PROPOSED_LOCAL_3D_REVIEW",
+  "source_archives": [
+    {
+      "source": "nordling-sword-low-poly.zip",
+      "sha256": "70d49948aec5cb6cd8d992534829dbcb9ea678b19bd789370f71af2b49efdb68"
+    },
+    {
+      "source": "templar-shield.zip",
+      "sha256": "78af8cb5b959d32d86f7ff3bec7a735872110d8359d07da194512c9ff82c9655"
+    },
+    {
+      "source": "medieval-shield.zip",
+      "sha256": "c15515ee11a3deacf70463dcf5f8d132611bd916a045892d41ea7684ef6049f5"
+    },
+    {
+      "source": "crussader-knights.zip",
+      "sha256": "43eeed6f5992be27c6f7bfa8ea0dd7c5ad6b60f354025d7973def3f66a8eb40e"
+    }
+  ],
+  "sword": {
+    "status": "PROPOSED isolated hybrid; in-hand fit follows",
+    "source_sha256": "198c75d894f012ae0945ab91fc8c6d99b1955eefd9abb3bbf1b2ee3d2d7a1706",
+    "donor_sha256": "9bf756d1460560abf9a7743cafa3065cea31d85ca70adba67bed065af9cd6071",
+    "source_geometry_unchanged": {
+      "Blade_low": "d9bb42c077171951147a87fcfaf3dd27ff53bf488bbcd7b69bdb4669167a4ee6",
+      "Guard_low": "e8878ffab495faab6f8199cd5b3e86e1c504ebfc7c4fa04785e3fd75afe366a3",
+      "Hild_low": "c2f3162e03a0c71107a038d84bfc732776689c7be54fb2ffee76724e8b367bfe"
+    },
+    "original_pommel_retained_hidden": "Knod_low",
+    "pommel_vertices": 12322,
+    "donor_component_selection": "Box1401 complete 11360-vertex octagonal pommel and 962-vertex end cap; centroid Z below -0.4",
+    "pommel_uniform_scale": 1,
+    "pommel_seat_z": -0.4572659730911255,
+    "grip_center": [
+      -1.862645149230957e-09,
+      -3.259629011154175e-09,
+      -0.38746440410614014
+    ],
+    "pieces": [
+      "Blade_low",
+      "Guard_low",
+      "Hild_low",
+      "R4 | Arming Sword D octagonal pommel"
+    ],
+    "material_change": "Authored D steel/leather maps; reversible dark-brown leather shader dye",
+    "source_display_scale": 0.010333775378592824,
+    "display_rotation": [
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "license": "Private review only; new source license verification remains open",
+    "candidate_sha256": "0d9c08a5fe58e8c5e480b0a06a11946445ce05c08c6324c5fe24eb62747414a4"
+  },
+  "shield_bank": {
+    "shapes": {
+      "templar_heater": {
+        "objects": [
+          "R4 shield | templar_heater | Shield_Main",
+          "R4 shield | templar_heater | Handle",
+          "R4 shield | templar_heater | Strap",
+          "R4 shield | templar_heater | Studs",
+          "R4 shield | templar_heater | Studs_Middle"
+        ],
+        "board": "R4 shield | templar_heater | Shield_Main",
+        "paint_slot": 5,
+        "painted_faces": 244,
+        "source_sha256": "7f2b49815e9c0778d3dd67e327d7921dfa82ecd975d1a0db9dc7906e24113afa",
+        "geometry_sha256": {
+          "Shield_Main": "03d76c04d258b75cafdbac023450e81a06261f5270cd0d729208a51f24f9d68a",
+          "Handle": "dea6b8c4752d7c08ed72614cbaf475310cbecbf333ec65186c78a6bc6edb46ec",
+          "Strap": "9fffd3384b73f1005d55a16647449871e83c9ec54dfeea704a5d4e6695cca372",
+          "Studs": "b2d6a5afa43b0a6367188e77933cf480f79e0daf4cad8c5ad1d0c111d2b30e7b",
+          "Studs_Middle": "22a8e1d1477f03bdfcb6800cc2b27c9b38fb45e7753deda811995099ccd933f0"
+        },
+        "width": 0.6801223754882812,
+        "height": 1.0000000596046448,
+        "cross_center_z": 0.12,
+        "cross_world_extent": 0.4352783203125
+      },
+      "medieval_heater": {
+        "objects": [
+          "R4 shield | medieval_heater | polySurface17.001"
+        ],
+        "board": "R4 shield | medieval_heater | polySurface17.001",
+        "paint_slot": 1,
+        "painted_faces": 124,
+        "source_sha256": "204ea8b9eda9e27f937fe48a14b0e1628d0c86cc1c720060a0256a9bd093ddb4",
+        "geometry_sha256": {
+          "polySurface17.001": "337d1f19b976361e84ec1b189192022fa2b6699aa8b411f733533eb87bacf8a1"
+        },
+        "width": 0.582453727722168,
+        "height": 1.0000000298023224,
+        "cross_center_z": 0.13,
+        "cross_world_extent": 0.3727703857421875
+      },
+      "crusader_kite": {
+        "objects": [
+          "R4 shield | crusader_kite | Shield"
+        ],
+        "board": "R4 shield | crusader_kite | Shield",
+        "paint_slot": 1,
+        "painted_faces": 16,
+        "source_sha256": "411f73673106a10b6037348c3764007695ce7fde45ab8646f33853fd6ece2866",
+        "geometry_sha256": {
+          "Shield": "65a7656ead867ad683701ff1ddd18fc3e6b3bff3b84a168304ccadae9dfc0db8"
+        },
+        "width": 0.48171962797641754,
+        "height": 0.9999999105930328,
+        "cross_center_z": 0.17,
+        "cross_world_extent": 0.30830056190490723
+      },
+      "triangular_kite": {
+        "objects": [
+          "R4 shield | triangular_kite | R20 | enlarged mounted cataphract_kite_no_boss"
+        ],
+        "board": "R4 shield | triangular_kite | R20 | enlarged mounted cataphract_kite_no_boss",
+        "paint_slot": 3,
+        "painted_faces": 169,
+        "source_sha256": "5d6e9ac2ea49b4a996bfe1a0636d9740ed8ac8c15945eec730dcde01029fd275",
+        "geometry_sha256": {
+          "R20 | enlarged mounted cataphract_kite_no_boss": "ecf9fff59ee1a9db18a9c30165c423baf35cd6ecde158dc776ca73278a439a23"
+        },
+        "width": 0.4871751517057419,
+        "height": 0.9999998807907104,
+        "cross_center_z": 0.16,
+        "cross_world_extent": 0.3117920970916748
+      }
+    },
+    "materials": {
+      "hospitaller/white_on_team": "R4 paint | hospitaller/white_on_team",
+      "hospitaller/team_on_white": "R4 paint | hospitaller/team_on_white",
+      "hospitaller/quartered": "R4 paint | hospitaller/quartered",
+      "templar/white_on_team": "R4 paint | templar/white_on_team",
+      "templar/team_on_white": "R4 paint | templar/team_on_white",
+      "templar/quartered": "R4 paint | templar/quartered",
+      "jerusalem/white_on_team": "R4 paint | jerusalem/white_on_team",
+      "jerusalem/team_on_white": "R4 paint | jerusalem/team_on_white",
+      "jerusalem/quartered": "R4 paint | jerusalem/quartered"
+    },
+    "glyph_spans": {
+      "hospitaller": 0.9328125,
+      "templar": 1.0,
+      "jerusalem": 0.75
+    },
+    "candidate_sha256": "bf0d5c47f5fc2f442f914c1386bbc735fe8784958689a1ed5e8e2e5abc22c4db"
+  },
+  "fitted_kit": {
+    "status": "PROPOSED ready-idle equipment review; not full-action approval",
+    "source_sha256": "a35af77d931d99ab4f94b78b760b5be8aaf71bac54fe3b8b683ecc6cd0490cb2",
+    "sword_sha256": "0d9c08a5fe58e8c5e480b0a06a11946445ce05c08c6324c5fe24eb62747414a4",
+    "shields_sha256": "bf0d5c47f5fc2f442f914c1386bbc735fe8784958689a1ed5e8e2e5abc22c4db",
+    "candidate_sha256": "061be1cfa2faac87a6338d14b705905b0f462b402ed0e8625131ce8f39175ba5",
+    "sword_scale": 2.6924980338662863,
+    "sword_grip_axial_offset": 0.07859963028505446,
+    "original_grip_anchor_in_hand": [
+      -0.03130108863115311,
+      0.25294044613838196,
+      0.04532112926244736
+    ],
+    "pommel_seat_axial_shift": -0.05409296812769025,
+    "grip_longitudinal_scale": 1.143909750942867,
+    "grip_vertices_edited": 72,
+    "blade_and_guard_vertices_edited": 0,
+    "sword_axis_in_hand": [
+      0.987015962600708,
+      0.13996703922748566,
+      0.07879551500082016
+    ],
+    "sword_objects": [
+      "Foot R4 | Blade_low",
+      "Foot R4 | Guard_low",
+      "Foot R4 | Hild_low",
+      "Foot R4 | R4 | Arming Sword D octagonal pommel"
+    ],
+    "shield": "templar_heater",
+    "shield_scale": 2.691717329731052,
+    "shield_handle_source_vertices": 846,
+    "shield_handle_alignment": "Authored wooden handle principal frame aligned to existing palm-grip frame",
+    "shield_objects": [
+      "R4 shield | templar_heater | Shield_Main",
+      "R4 shield | templar_heater | Handle",
+      "R4 shield | templar_heater | Strap",
+      "R4 shield | templar_heater | Studs",
+      "R4 shield | templar_heater | Studs_Middle"
+    ],
+    "hidden_original_shields": [
+      "Foot R1 | clean mounted heater",
+      "Foot R1 | heater forearm enarme",
+      "Foot R1 | heater fixed palm grip",
+      "Foot R1 | heater grip return 0",
+      "Foot R1 | heater grip return 1"
+    ],
+    "gear": [
+      {
+        "object": "Foot R4 | Blade_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00027462406433187425,
+            2.309841693204362e-05,
+            3.825895328191109e-05,
+            0.7890141606330872
+          ],
+          [
+            -3.894394467351958e-05,
+            -6.837499768153066e-06,
+            -0.000275412923656404,
+            0.36926794052124023
+          ],
+          [
+            -2.192380270571448e-05,
+            -0.0002771919243969023,
+            9.98173618427245e-06,
+            0.11080858111381531
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R4 | Guard_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00027462406433187425,
+            2.309841693204362e-05,
+            3.825895328191109e-05,
+            0.2475605010986328
+          ],
+          [
+            -3.894394467351958e-05,
+            -6.837499768153066e-06,
+            -0.000275412923656404,
+            0.2924853265285492
+          ],
+          [
+            -2.192380270571448e-05,
+            -0.0002771919243969023,
+            9.98173618427245e-06,
+            0.06758322566747665
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R4 | Hild_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00027462406433187425,
+            2.309841693204362e-05,
+            3.825895328191109e-05,
+            0.18277305364608765
+          ],
+          [
+            -3.894394467351958e-05,
+            -6.837499768153066e-06,
+            -0.000275412923656404,
+            0.28329792618751526
+          ],
+          [
+            -2.192380270571448e-05,
+            -0.0002771919243969023,
+            9.98173618427245e-06,
+            0.0624111145734787
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R4 | R4 | Arming Sword D octagonal pommel",
+        "bone": "RightHand",
+        "mount": [
+          [
+            0.002920281607657671,
+            -0.00033749229623936117,
+            -0.00024399244284722954,
+            0.07806740701198578
+          ],
+          [
+            0.0004141203826293349,
+            0.002423871774226427,
+            6.0986389144090936e-05,
+            0.2684498131275177
+          ],
+          [
+            0.00023313207202591002,
+            -7.807651127222925e-05,
+            0.0029479896184056997,
+            0.054051723331213
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R4 shield | templar_heater | Shield_Main",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.6487900614738464,
+            -5.393825054168701,
+            -7.189294338226318,
+            -0.1098513975739479
+          ],
+          [
+            0.2856294512748718,
+            7.21673583984375,
+            -5.388635158538818,
+            0.6932013034820557
+          ],
+          [
+            8.98319149017334,
+            0.1600930541753769,
+            0.6905656456947327,
+            -0.036530982702970505
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R4 shield | templar_heater | Handle",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.9984626770019531,
+            1.0982725620269775,
+            -8.888030052185059,
+            -0.008680004626512527
+          ],
+          [
+            -8.944215774536133,
+            -0.3291231393814087,
+            -1.0454413890838623,
+            0.23933292925357819
+          ],
+          [
+            -0.45204639434814453,
+            8.937881469726562,
+            1.0536491870880127,
+            0.027921367436647415
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R4 shield | templar_heater | Strap",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            1.0845814943313599,
+            -8.93542766571045,
+            -0.4266566336154938,
+            -0.0851655825972557
+          ],
+          [
+            -8.937082290649414,
+            -1.063550353050232,
+            -0.4446203410625458,
+            0.9641152620315552
+          ],
+          [
+            0.3905283808708191,
+            0.4766644537448883,
+            -8.990023612976074,
+            0.046385228633880615
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R4 shield | templar_heater | Studs",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.6487900614738464,
+            -5.393825054168701,
+            -7.189294338226318,
+            -0.3825902044773102
+          ],
+          [
+            0.2856294512748718,
+            7.21673583984375,
+            -5.388635158538818,
+            1.3004205226898193
+          ],
+          [
+            8.98319149017334,
+            0.1600930541753769,
+            0.6905656456947327,
+            0.09748335182666779
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R4 shield | templar_heater | Studs_Middle",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.6487900614738464,
+            -5.393825054168701,
+            -7.189294338226318,
+            0.2501266598701477
+          ],
+          [
+            0.2856294512748718,
+            7.21673583984375,
+            -5.388635158538818,
+            0.9614004492759705
+          ],
+          [
+            8.98319149017334,
+            0.1600930541753769,
+            0.6905656456947327,
+            0.1128285750746727
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "samples": 151,
+    "frames": [
+      270,
+      345
+    ],
+    "body_or_finger_edits": 0,
+    "limitations": [
+      "Other three shield shapes painted in the source bank; individual hand fitting follows selection review.",
+      "Inherited cloth remains frozen, not rebaked for changed equipment.",
+      "No attack changes, sprites, runtime menus or installation."
+    ]
+  },
+  "actual_hand_audit": {
+    "status": "PROPOSED; rendered review and author verdict remain necessary",
+    "original_meshes_changed": [],
+    "lost_source_actions": [],
+    "rig_action_unchanged": true,
+    "half_frame_pose_and_mount_samples": 151,
+    "actual_hand_contact_phases": 16,
+    "contacts": [
+      {
+        "frame": 270.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 275.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 280.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 285.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 290.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 295.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 300.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 305.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 310.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 315.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 320.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 325.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 330.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 335.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 340.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "frame": 345.0,
+        "hand_vertices": 131,
+        "hand_faces": 249,
+        "metal_hand_crossings": {
+          "Foot R4 | Blade_low": 0,
+          "Foot R4 | Guard_low": 0,
+          "Foot R4 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      }
+    ],
+    "max_rig_basis_error": 0,
+    "max_physical_mount_error": 3.919005393981934e-06,
+    "minimum_guard_plane_gap": 0.011999889276921749,
+    "minimum_pommel_plane_gap": 0.011999792419373989,
+    "maximum_metal_hand_crossings": 0,
+    "coverage_limits": [
+      "No cloth rebake or full-action acceptance.",
+      "Other three shapes are paint-bank choices, not hand-fit approvals.",
+      "Shield/body contact needs separate rendered fitting review."
+    ],
+    "bounded_sword_hand_gate": "PASS"
+  },
+  "bank_checks": {
+    "pommel_threshold_baseline": "RED: source-connected edge cut reproduced",
+    "whole_component_candidate": "GREEN: 12322 vertices and no boundary-edge cut",
+    "saved_selections": [
+      {
+        "shape": "templar_heater",
+        "key": "hospitaller/white_on_team",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "templar_heater",
+        "key": "hospitaller/team_on_white",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "templar_heater",
+        "key": "hospitaller/quartered",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "templar_heater",
+        "key": "templar/white_on_team",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "templar_heater",
+        "key": "templar/team_on_white",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "templar_heater",
+        "key": "templar/quartered",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "templar_heater",
+        "key": "jerusalem/white_on_team",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "templar_heater",
+        "key": "jerusalem/team_on_white",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "templar_heater",
+        "key": "jerusalem/quartered",
+        "uv_projection_error": 5.9494321469344413e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "hospitaller/white_on_team",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "hospitaller/team_on_white",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "hospitaller/quartered",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "templar/white_on_team",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "templar/team_on_white",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "templar/quartered",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "jerusalem/white_on_team",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "jerusalem/team_on_white",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "medieval_heater",
+        "key": "jerusalem/quartered",
+        "uv_projection_error": 5.9321136891554715e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "hospitaller/white_on_team",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "hospitaller/team_on_white",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "hospitaller/quartered",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "templar/white_on_team",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "templar/team_on_white",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "templar/quartered",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "jerusalem/white_on_team",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "jerusalem/team_on_white",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "crusader_kite",
+        "key": "jerusalem/quartered",
+        "uv_projection_error": 5.936698199704438e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "hospitaller/white_on_team",
+        "uv_projection_error": 5.945563219533767e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "hospitaller/team_on_white",
+        "uv_projection_error": 5.945563219533767e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "hospitaller/quartered",
+        "uv_projection_error": 5.945563219533767e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "templar/white_on_team",
+        "uv_projection_error": 5.945563219533767e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "templar/team_on_white",
+        "uv_projection_error": 5.945563219533767e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "templar/quartered",
+        "uv_projection_error": 5.945563219533767e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "jerusalem/white_on_team",
+        "uv_projection_error": 5.945563219533767e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "jerusalem/team_on_white",
+        "uv_projection_error": 5.945563219533767e-08
+      },
+      {
+        "shape": "triangular_kite",
+        "key": "jerusalem/quartered",
+        "uv_projection_error": 5.945563219533767e-08
+      }
+    ],
+    "invalid_choices_refused_without_mutation": 3
+  },
+  "red_baseline": {
+    "scene_sha256": "4defeb8a706702402ba8c3edf7fd287dc434edee971acee777c89b4739ddba38",
+    "metal_hand_crossings": 243,
+    "audit_sha256": "07b096466ed3239b341847d6f1c2d5367df634fcc4f7db6595ac63962b083950",
+    "gate": "FAIL: pommel/glove crowding"
+  },
+  "final_render_images": {
+    "shield_views_a": [
+      {
+        "file": "crusader_kite_back.png",
+        "sha256": "52178f9e18b4ecaf6a24852abbc65e98fbb33c9defd712c71ac7918e61683b95"
+      },
+      {
+        "file": "crusader_kite_hospitaller_quartered_mask.png",
+        "sha256": "d20be08b78db0467111f7fbfe7ac0a51268fd69a04f6db2aef9d4a2fb63a70b9"
+      },
+      {
+        "file": "crusader_kite_hospitaller_quartered_neutral.png",
+        "sha256": "93035236f610aeba0baa8793fd298d4e8eeea6178d5485eca2a342d3c4371305"
+      },
+      {
+        "file": "crusader_kite_hospitaller_team_on_white_mask.png",
+        "sha256": "1d291680f4f0179657abb5037bd9619584992507c98bd3bc94d336a295cba36a"
+      },
+      {
+        "file": "crusader_kite_hospitaller_team_on_white_neutral.png",
+        "sha256": "d5a0894cafe950985364ab91f1da0f62e7a4dc11fb7279d373434dea2e04f118"
+      },
+      {
+        "file": "crusader_kite_hospitaller_white_on_team_mask.png",
+        "sha256": "d7ec6003626e9c5ba54393ea3425145a81f6a126aa22c48940c9ecca15813e32"
+      },
+      {
+        "file": "crusader_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "5f43c5f558cb0622a8714516c63f2a47b3cf0cd06171823cfd5bd855a62abdbb"
+      },
+      {
+        "file": "crusader_kite_jerusalem_quartered_mask.png",
+        "sha256": "575ae60cfba70653df95a5170c253a96c75e68b367e63cf904a4b21c5cac4178"
+      },
+      {
+        "file": "crusader_kite_jerusalem_quartered_neutral.png",
+        "sha256": "3a30e613a80b364909b59eed624395857b638c8e02689dece0a1122184494315"
+      },
+      {
+        "file": "crusader_kite_jerusalem_team_on_white_mask.png",
+        "sha256": "4606bae6e765dc97efe06877521462e5a3458e69b89ba7489f54cc11453b7a57"
+      },
+      {
+        "file": "crusader_kite_jerusalem_team_on_white_neutral.png",
+        "sha256": "2c1d658b3aec3158e3c54fa2c0f4e4954b9a2955de18036360a45c65318103a7"
+      },
+      {
+        "file": "crusader_kite_jerusalem_white_on_team_mask.png",
+        "sha256": "a0db1e1a1bd31a02b572d2e7132d1b9542a68a11e896ae1b8e5af0a807f6747a"
+      },
+      {
+        "file": "crusader_kite_jerusalem_white_on_team_neutral.png",
+        "sha256": "ef73d9897e3d0055e749716fc08602e2f3f7aa0eac519e6e78dab046b0fb150a"
+      },
+      {
+        "file": "crusader_kite_oblique.png",
+        "sha256": "7db926f862d6454fd9cbbb40d911982ec27d5becb107b68729b290d2b75869d0"
+      },
+      {
+        "file": "crusader_kite_profile.png",
+        "sha256": "5ade58512a2c64b350a8d86615a6cb93731a5420ee8dc281a6cab317e091747f"
+      },
+      {
+        "file": "crusader_kite_templar_quartered_mask.png",
+        "sha256": "37aee71b4f85a049062f1191c8fe37d25e98e898706881c4fd4c26259aed69f9"
+      },
+      {
+        "file": "crusader_kite_templar_quartered_neutral.png",
+        "sha256": "b4c6e0c228d038bbdbae292e81bb252ad27b46d787f152589de7ab2a557c9e25"
+      },
+      {
+        "file": "crusader_kite_templar_team_on_white_mask.png",
+        "sha256": "364571433f7ba1ce4fd67d94311057e66e93fd3550e21072bc05dd8f25b8c84e"
+      },
+      {
+        "file": "crusader_kite_templar_team_on_white_neutral.png",
+        "sha256": "e2059e85fbe5ea06e7d3f2bba4aee92e6ff0fd1555dce3826fbe9354b34aba59"
+      },
+      {
+        "file": "crusader_kite_templar_white_on_team_mask.png",
+        "sha256": "5ea073b06dd8edbb475928857174e588e5c7c30bc28693186978beb0de6d2d7e"
+      },
+      {
+        "file": "crusader_kite_templar_white_on_team_neutral.png",
+        "sha256": "68c0feb95e06a30df84d8dac7a742139d2568839e54f4188b8fd77e2777d227b"
+      },
+      {
+        "file": "medieval_heater_back.png",
+        "sha256": "c8f8db35bf867e05a8ad8600e0be34075078cd690ecc22ee6897ea14976c4727"
+      },
+      {
+        "file": "medieval_heater_hospitaller_quartered_mask.png",
+        "sha256": "6c12d93daaba9900b869c5827d6cfc88da45c1fc8bba75a3cfada6b0a734411c"
+      },
+      {
+        "file": "medieval_heater_hospitaller_quartered_neutral.png",
+        "sha256": "369d192b945bd5713c9f6d46d841b3852f2ba7d7073e28dbb3fe6231e97bc4de"
+      },
+      {
+        "file": "medieval_heater_hospitaller_team_on_white_mask.png",
+        "sha256": "3dcb58cd32ccccbd1a87ea8bd4b98f7a0b6a7b3fdd6760d2ff54d8deb0e35724"
+      },
+      {
+        "file": "medieval_heater_hospitaller_team_on_white_neutral.png",
+        "sha256": "352a6bd75acb34b8c46f4d719835e263778928b533bc03f2edf1ba1da70042a3"
+      },
+      {
+        "file": "medieval_heater_hospitaller_white_on_team_mask.png",
+        "sha256": "067b3e2f1361a74f81f03158a9f168426974db2b204b9cd4bb1c59b6fd63ab7c"
+      },
+      {
+        "file": "medieval_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "03cbf99c2ca11632ed335280dd5e7806dd4c3570acb781575e37fd309607002a"
+      },
+      {
+        "file": "medieval_heater_jerusalem_quartered_mask.png",
+        "sha256": "79927be54cb76bf0660d447fbc2bf85fefd35caa53c3675fff366cb72d615537"
+      },
+      {
+        "file": "medieval_heater_jerusalem_quartered_neutral.png",
+        "sha256": "13265a85f0ca90d75036c3be7c37df795286b7de39d1cbc4825a367f3385a995"
+      },
+      {
+        "file": "medieval_heater_jerusalem_team_on_white_mask.png",
+        "sha256": "7b45bd88bb64b8b0a53a8121ee1aa674aac359caf8da2ab24783ad430479dfdc"
+      },
+      {
+        "file": "medieval_heater_jerusalem_team_on_white_neutral.png",
+        "sha256": "6f49dda022fe99892336af18f12e7636d2415be3991f309fc16c3461346169ea"
+      },
+      {
+        "file": "medieval_heater_jerusalem_white_on_team_mask.png",
+        "sha256": "9d1f01894f53b63dc4b089ae0514ccab4d628b9c832d8beac7822d9d4e5b1a17"
+      },
+      {
+        "file": "medieval_heater_jerusalem_white_on_team_neutral.png",
+        "sha256": "d88f564f1ea0c044fa24ed48d4572f808ed7d8d76ddc79a2dfe8bf283c246f45"
+      },
+      {
+        "file": "medieval_heater_oblique.png",
+        "sha256": "1bec0c1fe6403186eec3819ae2d169d77f5e4d475f5b994970f7e865ef41caa6"
+      },
+      {
+        "file": "medieval_heater_profile.png",
+        "sha256": "fcfa3bb9fa850f9870dd85736ac3407407cc83491ef27a45becdad98077cdedb"
+      },
+      {
+        "file": "medieval_heater_templar_quartered_mask.png",
+        "sha256": "4cef44461412cd8f92fd4643ebef06f2fbf01d7d20038a235f7a0bd9f3c3b2ae"
+      },
+      {
+        "file": "medieval_heater_templar_quartered_neutral.png",
+        "sha256": "b192f0ba6bef15ab09c4809320beb9dd31afdd6fb3bfdfa8f2ce3886446aa505"
+      },
+      {
+        "file": "medieval_heater_templar_team_on_white_mask.png",
+        "sha256": "53f1fb9bba751ccfcaa76f4567c08d7a260350301c76f30dd7523c7932ff7437"
+      },
+      {
+        "file": "medieval_heater_templar_team_on_white_neutral.png",
+        "sha256": "f496e58a030f708e7db1bf7bca17699dfdb3914b69b06e31e0840a0aec69704e"
+      },
+      {
+        "file": "medieval_heater_templar_white_on_team_mask.png",
+        "sha256": "58907d8fd865034d98ea3e91d4ba26b5f9c81cd4eb5381df74d947b63a1c49ec"
+      },
+      {
+        "file": "medieval_heater_templar_white_on_team_neutral.png",
+        "sha256": "5107c8f161a73727f897207a00d6eb3d403e0a44a181b9d3fad4b1af38ae46d8"
+      },
+      {
+        "file": "templar_heater_back.png",
+        "sha256": "c928babb9e8a59a2e10117d66844bfd147c7b478d9ece7c1c3840948fac77c2a"
+      },
+      {
+        "file": "templar_heater_hospitaller_quartered_mask.png",
+        "sha256": "d56bd590f3c15008e8c288dd575547fb34e166209417636ac4c7b1bef078ca0a"
+      },
+      {
+        "file": "templar_heater_hospitaller_quartered_neutral.png",
+        "sha256": "14cb73a07a3979f0ee36137ce208e44530e6ee528cd4733b6a45af032c1f971d"
+      },
+      {
+        "file": "templar_heater_hospitaller_team_on_white_mask.png",
+        "sha256": "9140de87e2996c8c8a2542bb2cc453ac6f287e2c30dcd42f79c6bab8233cc61e"
+      },
+      {
+        "file": "templar_heater_hospitaller_team_on_white_neutral.png",
+        "sha256": "396b177cddf28ec04d856ef74f40bb5cca2be34e050adf986a3d6942325ae3c6"
+      },
+      {
+        "file": "templar_heater_hospitaller_white_on_team_mask.png",
+        "sha256": "fe64aefcf9e18688fbac3aeace9e978f8a8cadb576bf05c150d1b35cee4bb94f"
+      },
+      {
+        "file": "templar_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "0b61ae1112d3280f5cd15297294dbe5f959fb3552d0c7cd7a548070cc3756ba8"
+      },
+      {
+        "file": "templar_heater_jerusalem_quartered_mask.png",
+        "sha256": "c0391f65df8f70bcdfd05873d38b3fab483f21d1231af37a321868cd6035e9df"
+      },
+      {
+        "file": "templar_heater_jerusalem_quartered_neutral.png",
+        "sha256": "9df2fb9e4b3957c8766f00d346bd41cae1f30a44f30e544ef39518dae48350b9"
+      },
+      {
+        "file": "templar_heater_jerusalem_team_on_white_mask.png",
+        "sha256": "5f0ab2e71e4fd4d4cc64f54fbfb5e2d5ba8ad693c746b001ecdb5521700c4bbf"
+      },
+      {
+        "file": "templar_heater_jerusalem_team_on_white_neutral.png",
+        "sha256": "b57b35200277d23a505548ae85dfc4de069bbf334a54678cbe04315ff8abcce1"
+      },
+      {
+        "file": "templar_heater_jerusalem_white_on_team_mask.png",
+        "sha256": "ba4474d159404fc14051ea6f1c23a1dbde9bced046225aa66247b5adfa41124f"
+      },
+      {
+        "file": "templar_heater_jerusalem_white_on_team_neutral.png",
+        "sha256": "b95f2828dc1ccf8353008820b6e1ab29a50d6dd812ed7ddddbecc93e1d636d37"
+      },
+      {
+        "file": "templar_heater_oblique.png",
+        "sha256": "74b09b42405ce2acd1b60ae83cd688d474b6bec4b2fcc0ddc6f1ff8956ca8012"
+      },
+      {
+        "file": "templar_heater_profile.png",
+        "sha256": "a9eea2fa2513658f2bcc27392c089b7e01073b5b360134ff4c935bc364909779"
+      },
+      {
+        "file": "templar_heater_templar_quartered_mask.png",
+        "sha256": "b6d33f404ebbbe50fd3b45c06773cdd475856b7569626a9223a831e41d94b118"
+      },
+      {
+        "file": "templar_heater_templar_quartered_neutral.png",
+        "sha256": "09318fe69a7c5c8b97a9c6924157d8210f2624ebea65bf5d13a1fcef16642830"
+      },
+      {
+        "file": "templar_heater_templar_team_on_white_mask.png",
+        "sha256": "506c01455a8d5563ee98fcca1dc843604ff2499c0720d2b17090df55472b605e"
+      },
+      {
+        "file": "templar_heater_templar_team_on_white_neutral.png",
+        "sha256": "64812c1250cc7c3a71bd7fb0dcba6a6a48b3532e38a41a560260830365501c5a"
+      },
+      {
+        "file": "templar_heater_templar_white_on_team_mask.png",
+        "sha256": "65edc7b685dfde35763705da25c73cd84955595ff686343db42cf6c5a703a5f9"
+      },
+      {
+        "file": "templar_heater_templar_white_on_team_neutral.png",
+        "sha256": "b2d59343a611b8bd38cb1b999cf416732a23c8c6b93ba8bfb317e6ed17aa6b10"
+      },
+      {
+        "file": "triangular_kite_back.png",
+        "sha256": "917d99acbee827d73305fb6003042ef2ac30443ef7d2755a023b6b0feab27a85"
+      },
+      {
+        "file": "triangular_kite_hospitaller_quartered_mask.png",
+        "sha256": "07e962c7fbb3655b554b1c74f44868cdbe2b8d10bd68397f425b3a19ff779359"
+      },
+      {
+        "file": "triangular_kite_hospitaller_quartered_neutral.png",
+        "sha256": "8d4a28fe1647bf110628abd78265c030b0e65108613e82cd17000a4106c84433"
+      },
+      {
+        "file": "triangular_kite_hospitaller_team_on_white_mask.png",
+        "sha256": "c0d5f0fe5d85df4d6373b524951f99079f9345c8245d1bd98cefcdabfce52ca3"
+      },
+      {
+        "file": "triangular_kite_hospitaller_team_on_white_neutral.png",
+        "sha256": "7eb3012957fc1fb8a38ed0ce3fa70b8f4bef3e3cc7e04c52b5608a684024783f"
+      },
+      {
+        "file": "triangular_kite_hospitaller_white_on_team_mask.png",
+        "sha256": "498899c7fd572ca1e7ac2e1f8b96cf627b539162dbb46d438c4623e79d39bb68"
+      },
+      {
+        "file": "triangular_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "aa6ff509dc52af2897e8b4762bf908effc349a50d23e2b9e7dac15cd73b6d446"
+      },
+      {
+        "file": "triangular_kite_jerusalem_quartered_mask.png",
+        "sha256": "8614f24413d3ffb24dccb803a0689c08b12683f436a0eec8ba6a8b9942bb1991"
+      },
+      {
+        "file": "triangular_kite_jerusalem_quartered_neutral.png",
+        "sha256": "4cdf48634ef8e9003456a7db6be3ab83086eea6448075c80a2a088743a755279"
+      },
+      {
+        "file": "triangular_kite_jerusalem_team_on_white_mask.png",
+        "sha256": "494e2c222ecde6068e5b5b39b0c9e5162620a1e277fa7c018de1707ff7cf6c48"
+      },
+      {
+        "file": "triangular_kite_jerusalem_team_on_white_neutral.png",
+        "sha256": "efc2863317157f064abbd0f0dab039595f8733c0c16f2afd426e9850f1a933eb"
+      },
+      {
+        "file": "triangular_kite_jerusalem_white_on_team_mask.png",
+        "sha256": "84807c2ff33a1267da2aa2e337348be4d53aed79f0deeca98cfc9144801a7f04"
+      },
+      {
+        "file": "triangular_kite_jerusalem_white_on_team_neutral.png",
+        "sha256": "de363cd422075361ad03e4aa9e7ec29539d0fcb5a17dd73b314381d9be0d3681"
+      },
+      {
+        "file": "triangular_kite_oblique.png",
+        "sha256": "04ff305cc6f2a69b661b4efa771e89aeb2c2504344cbc57e97880b8dc91c53be"
+      },
+      {
+        "file": "triangular_kite_profile.png",
+        "sha256": "f9af8fd0fcd5a15583505b02460f881dc91195aa5893628bbb609e606234b508"
+      },
+      {
+        "file": "triangular_kite_templar_quartered_mask.png",
+        "sha256": "1d1fa1230bef553c696ab2c5224a9a5e7adfb2e9b43ac47c3da134271ba4c189"
+      },
+      {
+        "file": "triangular_kite_templar_quartered_neutral.png",
+        "sha256": "800fbfd98fcc62c68dfc0ebb0b4bb34c8465b31b419ffa616e8152257746b28f"
+      },
+      {
+        "file": "triangular_kite_templar_team_on_white_mask.png",
+        "sha256": "dd4fdadd595f19f49d5ff66478502c52bbfb5e83d81c0b39454283aec582e50e"
+      },
+      {
+        "file": "triangular_kite_templar_team_on_white_neutral.png",
+        "sha256": "e21165793ddfa51f15a558eb023ca93266a44c2246c86dc9d8e1002634d1bf90"
+      },
+      {
+        "file": "triangular_kite_templar_white_on_team_mask.png",
+        "sha256": "8c7804fd0a55781875b4016a060b72faac971f7e415398579d2e9a34f147a155"
+      },
+      {
+        "file": "triangular_kite_templar_white_on_team_neutral.png",
+        "sha256": "0d3d5c6dddf6eea7a0876ed43af624c1d4526e60807fa344315a0bc641cf62f8"
+      }
+    ],
+    "shield_side_masks_b": [
+      {
+        "file": "crusader_kite_back_mask.png",
+        "sha256": "f652b42f05638276817448962dbe410abe32e18575030c1d88687a2ec0e38a87"
+      },
+      {
+        "file": "crusader_kite_back_neutral.png",
+        "sha256": "ec1bafdb8fef9a68cead895188c0462adaea8273e51c2c7f86b71ba87542db37"
+      },
+      {
+        "file": "crusader_kite_oblique_mask.png",
+        "sha256": "0fd5e9b85df4f0a2fdc184efa95f0307082fae4875b8f3e3434afa33133384c2"
+      },
+      {
+        "file": "crusader_kite_oblique_neutral.png",
+        "sha256": "0fd19283e6275708539f965196bb02a7b26ee390152ed781e4f530ee586cdcc5"
+      },
+      {
+        "file": "crusader_kite_profile_mask.png",
+        "sha256": "791f554c90b55af9234b9a71bfea6eac14e50a940276992456375d41a8d801b0"
+      },
+      {
+        "file": "crusader_kite_profile_neutral.png",
+        "sha256": "cd60489e07cc347896324761a5cea1fbaec0d8e7e5c0d018fa161ef6f5a3259d"
+      },
+      {
+        "file": "medieval_heater_back_mask.png",
+        "sha256": "15ae74f3c7d34c8c9f31c3b5399e2159637b2da7b4157c2b258d0614649be51d"
+      },
+      {
+        "file": "medieval_heater_back_neutral.png",
+        "sha256": "3ee1528bf7c85073a575df71ba27fe0f80d3f8cb35144489c59938c1c6483994"
+      },
+      {
+        "file": "medieval_heater_oblique_mask.png",
+        "sha256": "ee0fd355a3efccbb2546e84e19740213a1504f87618f8007fddd0d5d40d56954"
+      },
+      {
+        "file": "medieval_heater_oblique_neutral.png",
+        "sha256": "997c9e9ccbf5dc38e5cb2f528d7fc59d206cbccdb67b0aa5d045182374125062"
+      },
+      {
+        "file": "medieval_heater_profile_mask.png",
+        "sha256": "53c9f08ea0df1e11a0d9daccbcdd3ee53d11cb447b693a4f5118f2a2abb4970f"
+      },
+      {
+        "file": "medieval_heater_profile_neutral.png",
+        "sha256": "abae3573ea987be5b8a80f70beb7ae484027244d7cecae91d1c5b782125f44d4"
+      },
+      {
+        "file": "templar_heater_back_mask.png",
+        "sha256": "35db44071e94561f80a0a3034e39facf6dfb9ace7fa959d5cf6754904b501c1f"
+      },
+      {
+        "file": "templar_heater_back_neutral.png",
+        "sha256": "e62db3b7daae574fff19a4f74bab7a982bad4d5fcbdea906fcca3801d6deef36"
+      },
+      {
+        "file": "templar_heater_oblique_mask.png",
+        "sha256": "46dadd2f6b3dec3a9a5239edf17089503845e14414cb0dcb2a90f80829874469"
+      },
+      {
+        "file": "templar_heater_oblique_neutral.png",
+        "sha256": "c4b3f5173ef4abfdad0bc6b2a21a1bfea0cc6362f62021b8144ff01e03aa13b4"
+      },
+      {
+        "file": "templar_heater_profile_mask.png",
+        "sha256": "238bec75b85f277ce6d5821d1fd6edb939da6b42532510d24cfdce37540033dc"
+      },
+      {
+        "file": "templar_heater_profile_neutral.png",
+        "sha256": "7d3243da7eb10f123af6ec885fd1f5384eab707161f531fa53f6cb969d077585"
+      },
+      {
+        "file": "triangular_kite_back_mask.png",
+        "sha256": "f48063448631496597d278d680311387cd3a22cbab6c1d7bcf231876e7236369"
+      },
+      {
+        "file": "triangular_kite_back_neutral.png",
+        "sha256": "3e20a4aa503f0a34639015a3cb22169c83a5d90037dae6b56f8c74da90b81bc9"
+      },
+      {
+        "file": "triangular_kite_oblique_mask.png",
+        "sha256": "4055c0f9d9594850fdc8e86726f3641fb928eded61abf29eedb669e870e39727"
+      },
+      {
+        "file": "triangular_kite_oblique_neutral.png",
+        "sha256": "2851751617af96494399a7846d4edac3b44a616f2e65c810755af5f814003b89"
+      },
+      {
+        "file": "triangular_kite_profile_mask.png",
+        "sha256": "ff4d3a8c23a36cbda34bbe72f35848ac1803370441129dcad141a4064ad43df1"
+      },
+      {
+        "file": "triangular_kite_profile_neutral.png",
+        "sha256": "398063f918e93bd2c52df5299623695244adef3effa4b6b6de36e4cceea70d74"
+      }
+    ],
+    "sword_views_b": [
+      {
+        "file": "hybrid_full.png",
+        "sha256": "78f2703fc7658dc06a566fd26bacfc84401a3bff62562c7c732a183ad3f943de"
+      },
+      {
+        "file": "hybrid_hilt.png",
+        "sha256": "62478f7c48be4253d72a6f02af6f8be5a9bcd5dc2cb638b9ec588f7139143526"
+      }
+    ],
+    "foot_views_b": [
+      {
+        "file": "mask_back_left_270.png",
+        "sha256": "7e82c2fe2afbbdd2c8cb638c84891da8678fb5ccfda9e579ac7bb7b7cd0c2016"
+      },
+      {
+        "file": "mask_front_left_270.png",
+        "sha256": "b80f73ea0f23ec1ee1fc9b7d57500ccf6862e01e2000ed156312dbb9c9473cb6"
+      },
+      {
+        "file": "mask_left_270.png",
+        "sha256": "aad39a8122fb46e3a88f40864587f794156e348a2b9bd3e7fe2ae0bb5535bed7"
+      },
+      {
+        "file": "mask_right_270.png",
+        "sha256": "745e8d7f9168b5678f076be8a44f677df93d34278ae576807515e629ccc5f0c7"
+      },
+      {
+        "file": "neutral_back_left_270.png",
+        "sha256": "104eec87681b549b40572b320c3dea4146bffd7f319c1700676a867ea9d33d88"
+      },
+      {
+        "file": "neutral_front_left_270.png",
+        "sha256": "75068feda7a950c92d6a55cf1f3b1d155294fd77612e383fe1b94cdb17516db3"
+      },
+      {
+        "file": "neutral_left_270.png",
+        "sha256": "d0f7dde524c610a75bdbe4c29970505333cff08d9f9c5118f468e3a89abccfde"
+      },
+      {
+        "file": "neutral_right_270.png",
+        "sha256": "14bb0128be15cca9882559ce300b6f6fff51f5fc8cb7ebd39d5fb654d8100665"
+      }
+    ],
+    "grip_views_b": [
+      {
+        "file": "front.png",
+        "sha256": "633800a43834b4d0b79fb05bfd988784a207de296c22ae82e5937562cdfe9dbf"
+      },
+      {
+        "file": "oblique.png",
+        "sha256": "c2629081908d178aa087529dd38b45ea1c3df478416543e97eaa97fe39021afb"
+      },
+      {
+        "file": "right.png",
+        "sha256": "4a8d0ad4411f5247089510b5fd002ca22250c438fa1baf9b3766f16f4fd739f2"
+      }
+    ]
+  },
+  "publication": {
+    "native_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "checks": [
+      {
+        "name": "templar_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "0b61ae1112d3280f5cd15297294dbe5f959fb3552d0c7cd7a548070cc3756ba8",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_hospitaller_team_on_white_neutral.png",
+        "sha256": "396b177cddf28ec04d856ef74f40bb5cca2be34e050adf986a3d6942325ae3c6",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_hospitaller_quartered_neutral.png",
+        "sha256": "14cb73a07a3979f0ee36137ce208e44530e6ee528cd4733b6a45af032c1f971d",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_templar_white_on_team_neutral.png",
+        "sha256": "b2d59343a611b8bd38cb1b999cf416732a23c8c6b93ba8bfb317e6ed17aa6b10",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_templar_team_on_white_neutral.png",
+        "sha256": "64812c1250cc7c3a71bd7fb0dcba6a6a48b3532e38a41a560260830365501c5a",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_templar_quartered_neutral.png",
+        "sha256": "09318fe69a7c5c8b97a9c6924157d8210f2624ebea65bf5d13a1fcef16642830",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_jerusalem_white_on_team_neutral.png",
+        "sha256": "b95f2828dc1ccf8353008820b6e1ab29a50d6dd812ed7ddddbecc93e1d636d37",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_jerusalem_team_on_white_neutral.png",
+        "sha256": "b57b35200277d23a505548ae85dfc4de069bbf334a54678cbe04315ff8abcce1",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_jerusalem_quartered_neutral.png",
+        "sha256": "9df2fb9e4b3957c8766f00d346bd41cae1f30a44f30e544ef39518dae48350b9",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "03cbf99c2ca11632ed335280dd5e7806dd4c3570acb781575e37fd309607002a",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_hospitaller_team_on_white_neutral.png",
+        "sha256": "352a6bd75acb34b8c46f4d719835e263778928b533bc03f2edf1ba1da70042a3",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_hospitaller_quartered_neutral.png",
+        "sha256": "369d192b945bd5713c9f6d46d841b3852f2ba7d7073e28dbb3fe6231e97bc4de",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_templar_white_on_team_neutral.png",
+        "sha256": "5107c8f161a73727f897207a00d6eb3d403e0a44a181b9d3fad4b1af38ae46d8",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_templar_team_on_white_neutral.png",
+        "sha256": "f496e58a030f708e7db1bf7bca17699dfdb3914b69b06e31e0840a0aec69704e",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_templar_quartered_neutral.png",
+        "sha256": "b192f0ba6bef15ab09c4809320beb9dd31afdd6fb3bfdfa8f2ce3886446aa505",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_jerusalem_white_on_team_neutral.png",
+        "sha256": "d88f564f1ea0c044fa24ed48d4572f808ed7d8d76ddc79a2dfe8bf283c246f45",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_jerusalem_team_on_white_neutral.png",
+        "sha256": "6f49dda022fe99892336af18f12e7636d2415be3991f309fc16c3461346169ea",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_jerusalem_quartered_neutral.png",
+        "sha256": "13265a85f0ca90d75036c3be7c37df795286b7de39d1cbc4825a367f3385a995",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "5f43c5f558cb0622a8714516c63f2a47b3cf0cd06171823cfd5bd855a62abdbb",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_hospitaller_team_on_white_neutral.png",
+        "sha256": "d5a0894cafe950985364ab91f1da0f62e7a4dc11fb7279d373434dea2e04f118",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_hospitaller_quartered_neutral.png",
+        "sha256": "93035236f610aeba0baa8793fd298d4e8eeea6178d5485eca2a342d3c4371305",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_templar_white_on_team_neutral.png",
+        "sha256": "68c0feb95e06a30df84d8dac7a742139d2568839e54f4188b8fd77e2777d227b",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_templar_team_on_white_neutral.png",
+        "sha256": "e2059e85fbe5ea06e7d3f2bba4aee92e6ff0fd1555dce3826fbe9354b34aba59",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_templar_quartered_neutral.png",
+        "sha256": "b4c6e0c228d038bbdbae292e81bb252ad27b46d787f152589de7ab2a557c9e25",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_jerusalem_white_on_team_neutral.png",
+        "sha256": "ef73d9897e3d0055e749716fc08602e2f3f7aa0eac519e6e78dab046b0fb150a",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_jerusalem_team_on_white_neutral.png",
+        "sha256": "2c1d658b3aec3158e3c54fa2c0f4e4954b9a2955de18036360a45c65318103a7",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_jerusalem_quartered_neutral.png",
+        "sha256": "3a30e613a80b364909b59eed624395857b638c8e02689dece0a1122184494315",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "aa6ff509dc52af2897e8b4762bf908effc349a50d23e2b9e7dac15cd73b6d446",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_hospitaller_team_on_white_neutral.png",
+        "sha256": "7eb3012957fc1fb8a38ed0ce3fa70b8f4bef3e3cc7e04c52b5608a684024783f",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_hospitaller_quartered_neutral.png",
+        "sha256": "8d4a28fe1647bf110628abd78265c030b0e65108613e82cd17000a4106c84433",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_templar_white_on_team_neutral.png",
+        "sha256": "0d3d5c6dddf6eea7a0876ed43af624c1d4526e60807fa344315a0bc641cf62f8",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_templar_team_on_white_neutral.png",
+        "sha256": "e21165793ddfa51f15a558eb023ca93266a44c2246c86dc9d8e1002634d1bf90",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_templar_quartered_neutral.png",
+        "sha256": "800fbfd98fcc62c68dfc0ebb0b4bb34c8465b31b419ffa616e8152257746b28f",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_jerusalem_white_on_team_neutral.png",
+        "sha256": "de363cd422075361ad03e4aa9e7ec29539d0fcb5a17dd73b314381d9be0d3681",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_jerusalem_team_on_white_neutral.png",
+        "sha256": "efc2863317157f064abbd0f0dab039595f8733c0c16f2afd426e9850f1a933eb",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_jerusalem_quartered_neutral.png",
+        "sha256": "4cdf48634ef8e9003456a7db6be3ab83086eea6448075c80a2a088743a755279",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "0b61ae1112d3280f5cd15297294dbe5f959fb3552d0c7cd7a548070cc3756ba8",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "03cbf99c2ca11632ed335280dd5e7806dd4c3570acb781575e37fd309607002a",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "5f43c5f558cb0622a8714516c63f2a47b3cf0cd06171823cfd5bd855a62abdbb",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "aa6ff509dc52af2897e8b4762bf908effc349a50d23e2b9e7dac15cd73b6d446",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "0b61ae1112d3280f5cd15297294dbe5f959fb3552d0c7cd7a548070cc3756ba8",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "03cbf99c2ca11632ed335280dd5e7806dd4c3570acb781575e37fd309607002a",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "5f43c5f558cb0622a8714516c63f2a47b3cf0cd06171823cfd5bd855a62abdbb",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "aa6ff509dc52af2897e8b4762bf908effc349a50d23e2b9e7dac15cd73b6d446",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "0b61ae1112d3280f5cd15297294dbe5f959fb3552d0c7cd7a548070cc3756ba8",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_back_neutral.png",
+        "sha256": "e62db3b7daae574fff19a4f74bab7a982bad4d5fcbdea906fcca3801d6deef36",
+        "alpha_pixels": 50954,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_profile_neutral.png",
+        "sha256": "7d3243da7eb10f123af6ec885fd1f5384eab707161f531fa53f6cb969d077585",
+        "alpha_pixels": 6262,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "templar_heater_oblique_neutral.png",
+        "sha256": "c4b3f5173ef4abfdad0bc6b2a21a1bfea0cc6362f62021b8144ff01e03aa13b4",
+        "alpha_pixels": 40260,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_hospitaller_white_on_team_neutral.png",
+        "sha256": "03cbf99c2ca11632ed335280dd5e7806dd4c3570acb781575e37fd309607002a",
+        "alpha_pixels": 39296,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_back_neutral.png",
+        "sha256": "3ee1528bf7c85073a575df71ba27fe0f80d3f8cb35144489c59938c1c6483994",
+        "alpha_pixels": 39283,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_profile_neutral.png",
+        "sha256": "abae3573ea987be5b8a80f70beb7ae484027244d7cecae91d1c5b782125f44d4",
+        "alpha_pixels": 5583,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "medieval_heater_oblique_neutral.png",
+        "sha256": "997c9e9ccbf5dc38e5cb2f528d7fc59d206cbccdb67b0aa5d045182374125062",
+        "alpha_pixels": 30683,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "5f43c5f558cb0622a8714516c63f2a47b3cf0cd06171823cfd5bd855a62abdbb",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_back_neutral.png",
+        "sha256": "ec1bafdb8fef9a68cead895188c0462adaea8273e51c2c7f86b71ba87542db37",
+        "alpha_pixels": 30038,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_profile_neutral.png",
+        "sha256": "cd60489e07cc347896324761a5cea1fbaec0d8e7e5c0d018fa161ef6f5a3259d",
+        "alpha_pixels": 3852,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "crusader_kite_oblique_neutral.png",
+        "sha256": "0fd19283e6275708539f965196bb02a7b26ee390152ed781e4f530ee586cdcc5",
+        "alpha_pixels": 23716,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_hospitaller_white_on_team_neutral.png",
+        "sha256": "aa6ff509dc52af2897e8b4762bf908effc349a50d23e2b9e7dac15cd73b6d446",
+        "alpha_pixels": 32832,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_back_neutral.png",
+        "sha256": "3e20a4aa503f0a34639015a3cb22169c83a5d90037dae6b56f8c74da90b81bc9",
+        "alpha_pixels": 32837,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_profile_neutral.png",
+        "sha256": "398063f918e93bd2c52df5299623695244adef3effa4b6b6de36e4cceea70d74",
+        "alpha_pixels": 3890,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "triangular_kite_oblique_neutral.png",
+        "sha256": "2851751617af96494399a7846d4edac3b44a616f2e65c810755af5f814003b89",
+        "alpha_pixels": 25705,
+        "unclipped_margin": 68,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "hybrid_full.png",
+        "sha256": "78f2703fc7658dc06a566fd26bacfc84401a3bff62562c7c732a183ad3f943de",
+        "alpha_pixels": 17401,
+        "unclipped_margin": 64,
+        "paired_mask": false,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "hybrid_hilt.png",
+        "sha256": "62478f7c48be4253d72a6f02af6f8be5a9bcd5dc2cb638b9ec588f7139143526",
+        "alpha_pixels": 50839,
+        "unclipped_margin": 0,
+        "paired_mask": false,
+        "intentional_detail_crop": true
+      },
+      {
+        "name": "right.png",
+        "sha256": "4a8d0ad4411f5247089510b5fd002ca22250c438fa1baf9b3766f16f4fd739f2",
+        "alpha_pixels": 143271,
+        "unclipped_margin": 0,
+        "paired_mask": false,
+        "intentional_detail_crop": true
+      },
+      {
+        "name": "front.png",
+        "sha256": "633800a43834b4d0b79fb05bfd988784a207de296c22ae82e5937562cdfe9dbf",
+        "alpha_pixels": 155718,
+        "unclipped_margin": 0,
+        "paired_mask": false,
+        "intentional_detail_crop": true
+      },
+      {
+        "name": "oblique.png",
+        "sha256": "c2629081908d178aa087529dd38b45ea1c3df478416543e97eaa97fe39021afb",
+        "alpha_pixels": 99868,
+        "unclipped_margin": 0,
+        "paired_mask": false,
+        "intentional_detail_crop": true
+      },
+      {
+        "name": "neutral_front_left_270.png",
+        "sha256": "75068feda7a950c92d6a55cf1f3b1d155294fd77612e383fe1b94cdb17516db3",
+        "alpha_pixels": 61364,
+        "unclipped_margin": 16,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "neutral_right_270.png",
+        "sha256": "14bb0128be15cca9882559ce300b6f6fff51f5fc8cb7ebd39d5fb654d8100665",
+        "alpha_pixels": 49364,
+        "unclipped_margin": 22,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "neutral_back_left_270.png",
+        "sha256": "104eec87681b549b40572b320c3dea4146bffd7f319c1700676a867ea9d33d88",
+        "alpha_pixels": 45238,
+        "unclipped_margin": 87,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      },
+      {
+        "name": "neutral_left_270.png",
+        "sha256": "d0f7dde524c610a75bdbe4c29970505333cff08d9f9c5118f468e3a89abccfde",
+        "alpha_pixels": 50636,
+        "unclipped_margin": 22,
+        "paired_mask": true,
+        "intentional_detail_crop": false
+      }
+    ],
+    "published": [
+      {
+        "name": "Crusader_Shield_Cross_Patterns_R4.png",
+        "sha256": "4e2880bf78b1ab5850e3bb39500c81349318039647b514c03e7d9b7aabdf72b8",
+        "size": [
+          1900,
+          1270
+        ]
+      },
+      {
+        "name": "Crusader_Shield_Native_Red_Blue_R4.png",
+        "sha256": "8508cd413249b3471d4a41be0ca9cc3e22e5f53d228ca2274940c8e870a03673",
+        "size": [
+          1420,
+          1020
+        ]
+      },
+      {
+        "name": "Crusader_Four_Shield_Shapes_R4.png",
+        "sha256": "e22534e2bd9885d491b2310f132c090d95097bcdbb97c04dc874ed4e7672a02d",
+        "size": [
+          1420,
+          1930
+        ]
+      },
+      {
+        "name": "Crusader_New_Arming_Sword_R4.png",
+        "sha256": "00b00115e582e13c6b2317ae34b3a66a0301ca984ec8f6f5aacbc971969be54a",
+        "size": [
+          1500,
+          1180
+        ]
+      },
+      {
+        "name": "Crusader_Foot_Equipment_R4.png",
+        "sha256": "342cec89301aa1d012b002639f1efcfa33892087da9c3441ca0f87fd9ba521a0",
+        "size": [
+          900,
+          1220
+        ]
+      }
+    ]
+  },
+  "author_review": "Pending. No prior two-handed or mounted approval is superseded.",
+  "installed_game_changes": 0,
+  "provenance": {
+    "donor_D": "leeeck / Arming Sword 241012 / CC BY4.0; existing primary verification in sword_options_r1/manifest.json",
+    "new_sources": "Nordling and two new heaters: source rights unresolved; private review only, no public promotion",
+    "clean_triangle": "Previously credited sheffrator source; retain current boss/rim-free version",
+    "original_kite": "Purchased original Crusader kit; preserve existing rights record"
+  },
+  "coverage_limits": [
+    "Other three shield shapes painted in the source bank; individual hand fitting follows selection review.",
+    "Inherited cloth remains frozen, not rebaked for changed equipment.",
+    "No attack changes, sprites, runtime menus or installation."
+  ]
+}
