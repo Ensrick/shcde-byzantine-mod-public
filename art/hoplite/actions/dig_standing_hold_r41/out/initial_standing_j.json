@@ -1,0 +1,4295 @@
+{
+  "schema": "hoplite_r41_reference_pre_lift/1",
+  "scope": "ONE static upright starting hold. Both shaft stations match the proposed reference pre-lift H; closed hands may orbit without changing palm roles; no motion.",
+  "source_pins": {
+    "art/hoplite/actions/dig_r20/out/key/p14.blend": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+    "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+    "art/hoplite/review/dig_motion_r21/protected_baseline_key.json": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+  },
+  "script_sha256": "dcc32a6b3190bdb54defe5151b695cef2d5c65f372cc4422f005cb762879ff08",
+  "saved": false,
+  "author_approved": false,
+  "trials": [
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 50, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 20, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 70, 'deviation_radial': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 15, 'clearance_elbow_below_shoulder': 4, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 12, 'clearance_elbow_below_shoulder': 3, 'deviation_radial': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'clearance_elbow_below_shoulder': 10, 'extension': 14, 'deviation_radial': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 14, 'clearance_elbow_below_shoulder': 8, 'deviation_radial': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 53, 'extension': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4919499228822917,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.2893337607383728,
+            -0.2717726230621338,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 23, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 28, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 23, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 17, 'clearance_elbow_below_shoulder': 1, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 15, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 7, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.49142401948164793,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.3236258327960968,
+            -0.24431003630161285,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 56, 'deviation_radial': 14, 'clearance_elbow_below_shoulder': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 17, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 17, 'supination': 50, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'clearance_elbow_below_shoulder': 8, 'deviation_radial': 6, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 17, 'clearance_elbow_below_shoulder': 1, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 14, 'extension': 10, 'supination': 49}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 8, 'extension': 17, 'clearance_elbow_below_shoulder': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 9, 'deviation_radial': 3, 'clearance_elbow_below_shoulder': 16}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 18, 'extension': 10, 'supination': 45}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4816470758326327,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.247717022895813,
+            -0.2858504354953766,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 50, 'deviation_radial': 22, 'clearance_elbow_below_shoulder': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 19, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 65, 'deviation_radial': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {
+        "r": {
+          "fit": {
+            "supination": -64.99983813079399,
+            "extension": -16.340605159551416,
+            "deviation_radial": 7.068025684795113,
+            "palm_up": -0.8563836216926575,
+            "thumb_to_blade": 0.9786861911416054,
+            "side": "r",
+            "elbow": [
+              -0.17393341660499573,
+              0.21709087491035461,
+              1.166723608970642
+            ],
+            "shoulder": [
+              -0.0144468629732728,
+              0.116030752658844,
+              1.292588233947754
+            ],
+            "wrist": [
+              -0.18470266461372375,
+              -0.019061241298913956,
+              1.1836351156234741
+            ],
+            "elbow_flexion": 116.83412368777694,
+            "swivel_delta_deg": -29.872500000000002,
+            "cost": 873.779490799346,
+            "upperarm_quaternion": [
+              0.3492695391178131,
+              0.24284736812114716,
+              -0.7750434279441833,
+              0.4672725796699524
+            ],
+            "upperarm_rotation_delta_quaternion": null,
+            "upperarm_rotation_step_deg": 58.708509675191486,
+            "upperarm_rotation_prediction_error_deg": null,
+            "cost_components": {
+              "guide": 751.7196689732372,
+              "continuity": 3.850875116639121,
+              "clearance": 0.27163842487178774,
+              "upper_rotation": 117.18742968158975,
+              "wrist_boundary_margin": 0.7498786030082996
+            },
+            "candidate_count": 62,
+            "full_circle_fallback": false,
+            "rejections": {
+              "supination": 34,
+              "deviation_radial": 1,
+              "clearance_elbow_below_shoulder": 8
+            },
+            "clearance_m": {
+              "elbow_below_shoulder": 0.005864624977111821,
+              "elbow_surface_distance": 0.10645167112350463
+            },
+            "clearance_status": "checked",
+            "reach_error_m": 0.0,
+            "elbow_step_m": null,
+            "target_hand_matrix": [
+              [
+                0.4305042624473572,
+                -0.09650829434394836,
+                0.8974139094352722,
+                -0.18470266461372375
+              ],
+              [
+                -0.1822047084569931,
+                -0.9830901622772217,
+                -0.018315743654966354,
+                -0.019061241298913956
+              ],
+              [
+                0.884006142616272,
+                -0.15562835335731506,
+                -0.44080910086631775,
+                1.1836351156234741
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_physical": {
+              "supination": -64.99983813079399,
+              "extension": -16.340605159551416,
+              "deviation_radial": 7.068025684795113,
+              "wrist_ellipse": 0.7741481245638749,
+              "native_lowerarm_axial_deg": -25.82891675316859,
+              "native_hand_axial_deg": -25.828918726333775,
+              "native_split_twist_sum_deg": -51.65783547950237,
+              "native_split_twist_difference_deg": 1.9731651832444186e-06,
+              "humerus_elevation_from_torso_down_deg": 61.97695211358811,
+              "humerus_neutral_transported_roll_deg": -5.693792702527088,
+              "clavicle_elevation_excursion_from_native_rest_deg": 2.268031536495144,
+              "clavicle_protraction_excursion_from_native_rest_deg": -20.653128749397695,
+              "clavicle_source_relative_rotation_deg": 7.999994538680186
+            },
+            "motion_review": {},
+            "unwrapped_total_twist_deg": -51.65782431120892,
+            "world_quaternions": {
+              "upperarm_r": [
+                0.3492695391178131,
+                0.24284736812114716,
+                -0.7750434279441833,
+                0.4672725796699524
+              ],
+              "lowerarm_r": [
+                0.04150804504752159,
+                0.7206385135650635,
+                0.008332067169249058,
+                0.6920171976089478
+              ],
+              "hand_r": [
+                0.040637094527482986,
+                -0.8447490334510803,
+                0.08248397707939148,
+                -0.5272040367126465
+              ]
+            },
+            "native_basis_quaternions": {
+              "upperarm_r": [
+                0.8717634677886963,
+                0.06022100895643234,
+                -0.3728252947330475,
+                -0.31209486722946167
+              ],
+              "lowerarm_r": [
+                0.8495661020278931,
+                0.4433262050151825,
+                -0.19480198621749878,
+                -0.20916862785816193
+              ],
+              "hand_r": [
+                0.9701879620552063,
+                -0.10626725852489471,
+                -0.19919529557228088,
+                0.08811283111572266
+              ]
+            },
+            "rotation_delta_quaternions": {},
+            "source_hinge": "original_bent_R_rest_plane",
+            "guard_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "elbow_guide": [
+              -0.20218691229820251,
+              0.1348370760679245,
+              1.0125882625579834
+            ]
+          },
+          "orbit_deg": -45,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "E": [
+            -0.17393341660499573,
+            0.21709087491035461,
+            1.166723608970642
+          ],
+          "W": [
+            -0.18470266461372375,
+            -0.019061241298913956,
+            1.1836351156234741
+          ],
+          "palm_z": -0.8563834428787231
+        }
+      },
+      "contact_refusals": [
+        {
+          "side": "l",
+          "orbit": 0,
+          "slide": -0.2,
+          "error": "l: no anatomical continuous elbow; rejected {'extension': 11, 'supination': 53, 'deviation_radial': 9}",
+          "fine": {
+            "step_deg": 0.25,
+            "sample_count": 1440,
+            "valid_count": 0,
+            "selection_only": true,
+            "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "rejections": {
+              "native_wrist_ellipse": 1440,
+              "pre_extension": 777,
+              "pre_deviation_radial": 1249,
+              "native_humerus_neutral_transported_roll_deg": 787,
+              "native_native_split_twist_sum_deg": 974,
+              "native_native_lowerarm_axial_deg": 974,
+              "native_native_hand_axial_deg": 974,
+              "pre_supination": 1049,
+              "native_supination": 1049
+            },
+            "minimum_normalized_violation": {
+              "value": 1.004879342969375,
+              "phi_deg": 207.75,
+              "E": [
+                0.1606224924325943,
+                0.0252627432346344,
+                1.158198356628418
+              ],
+              "native_metrics": {
+                "supination": 113.87109765453233,
+                "extension": -34.78642840420345,
+                "deviation_radial": -3.1461148881380647,
+                "wrist_ellipse": 2.004889342969375,
+                "native_lowerarm_axial_deg": -32.85246660104959,
+                "native_hand_axial_deg": -32.85249619041995,
+                "native_split_twist_sum_deg": -65.70496279146954,
+                "native_split_twist_difference_deg": 2.958937034236442e-05,
+                "humerus_elevation_from_torso_down_deg": 48.52700507170153,
+                "humerus_neutral_transported_roll_deg": -20.417644580899495,
+                "clavicle_elevation_excursion_from_native_rest_deg": 8.550392194896956,
+                "clavicle_protraction_excursion_from_native_rest_deg": 16.009430869318862,
+                "clavicle_source_relative_rotation_deg": 7.50002278532486
+              },
+              "violations": {
+                "pre_supination": 0.751863040838959,
+                "pre_extension": 0.39145713616813793,
+                "pre_deviation_radial": 0.0,
+                "supination": 0.7518476562235744,
+                "wrist_ellipse": 1.004879342969375,
+                "native_lowerarm_axial_deg": 0.0,
+                "native_hand_axial_deg": 0.0,
+                "native_split_twist_sum_deg": 0.0,
+                "native_split_twist_difference_deg": 0.0,
+                "humerus_elevation_from_torso_down_deg": 0.0,
+                "humerus_neutral_transported_roll_deg": 0.0,
+                "clavicle_elevation_excursion_from_native_rest_deg": 0.0,
+                "clavicle_protraction_excursion_from_native_rest_deg": 0.0,
+                "clavicle_source_relative_rotation_deg": 0.0
+              },
+              "reasons": [
+                "pre_supination",
+                "pre_extension",
+                "native_supination",
+                "native_wrist_ellipse"
+              ]
+            }
+          }
+        },
+        {
+          "side": "l",
+          "orbit": 45,
+          "slide": -0.2,
+          "error": "l: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 8, 'deviation_radial': 21}",
+          "fine": {
+            "step_deg": 0.25,
+            "sample_count": 1440,
+            "valid_count": 0,
+            "selection_only": true,
+            "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "rejections": {
+              "pre_supination": 853,
+              "native_wrist_ellipse": 1360,
+              "pre_extension": 288,
+              "pre_deviation_radial": 1298,
+              "native_humerus_neutral_transported_roll_deg": 762,
+              "native_native_split_twist_sum_deg": 1132,
+              "native_native_lowerarm_axial_deg": 1132,
+              "native_native_hand_axial_deg": 1132,
+              "native_supination": 853
+            },
+            "minimum_normalized_violation": {
+              "value": 0.1344411020633605,
+              "phi_deg": 184.0,
+              "E": [
+                0.09920424222946167,
+                0.018261268734931946,
+                1.1951563358306885
+              ],
+              "native_metrics": {
+                "supination": 73.73867163411843,
+                "extension": 17.48998472497886,
+                "deviation_radial": -9.54345173223787,
+                "wrist_ellipse": 1.121921742348782,
+                "native_lowerarm_axial_deg": -21.433184476207007,
+                "native_hand_axial_deg": -21.433104687993847,
+                "native_split_twist_sum_deg": -42.86628916420085,
+                "native_split_twist_difference_deg": -7.9788213156462e-05,
+                "humerus_elevation_from_torso_down_deg": 63.37378044036908,
+                "humerus_neutral_transported_roll_deg": -42.72390979157569,
+                "clavicle_elevation_excursion_from_native_rest_deg": 8.550392194896956,
+                "clavicle_protraction_excursion_from_native_rest_deg": 16.009430869318862,
+                "clavicle_source_relative_rotation_deg": 7.50002278532486
+              },
+              "violations": {
+                "pre_supination": 0.1344411020633605,
+                "pre_extension": 0.0,
+                "pre_deviation_radial": 0.0,
+                "supination": 0.1344257174479759,
+                "wrist_ellipse": 0.12191174234878195,
+                "native_lowerarm_axial_deg": 0.0,
+                "native_hand_axial_deg": 0.0,
+                "native_split_twist_sum_deg": 0.0,
+                "native_split_twist_difference_deg": 0.0,
+                "humerus_elevation_from_torso_down_deg": 0.0,
+                "humerus_neutral_transported_roll_deg": 0.0,
+                "clavicle_elevation_excursion_from_native_rest_deg": 0.0,
+                "clavicle_protraction_excursion_from_native_rest_deg": 0.0,
+                "clavicle_source_relative_rotation_deg": 0.0
+              },
+              "reasons": [
+                "pre_supination",
+                "native_supination",
+                "native_wrist_ellipse"
+              ]
+            }
+          }
+        },
+        {
+          "side": "l",
+          "orbit": -45,
+          "slide": -0.2,
+          "error": "l: no anatomical continuous elbow; rejected {'extension': 25, 'deviation_radial': 3, 'supination': 45}",
+          "fine": {
+            "step_deg": 0.25,
+            "sample_count": 1440,
+            "valid_count": 0,
+            "selection_only": true,
+            "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "rejections": {
+              "native_wrist_ellipse": 1440,
+              "pre_extension": 513,
+              "pre_deviation_radial": 1440,
+              "native_humerus_neutral_transported_roll_deg": 795,
+              "native_native_split_twist_sum_deg": 866,
+              "native_native_lowerarm_axial_deg": 866,
+              "native_native_hand_axial_deg": 866,
+              "pre_supination": 899,
+              "native_supination": 899
+            },
+            "minimum_normalized_violation": {
+              "value": 4.1545188019325945,
+              "phi_deg": 336.25,
+              "E": [
+                0.2186485230922699,
+                -0.17981824278831482,
+                1.03146231174469
+              ],
+              "native_metrics": {
+                "supination": 23.801762403446286,
+                "extension": 43.743327728581534,
+                "deviation_radial": -17.360491070613897,
+                "wrist_ellipse": 5.154528801932594,
+                "native_lowerarm_axial_deg": -76.58329254070296,
+                "native_hand_axial_deg": -76.5833000340287,
+                "native_split_twist_sum_deg": -153.16659257473165,
+                "native_split_twist_difference_deg": 7.493325739460488e-06,
+                "humerus_elevation_from_torso_down_deg": 23.63848046263936,
+                "humerus_neutral_transported_roll_deg": 86.61910322237122,
+                "clavicle_elevation_excursion_from_native_rest_deg": 8.550392194896956,
+                "clavicle_protraction_excursion_from_native_rest_deg": 16.009430869318862,
+                "clavicle_source_relative_rotation_deg": 7.50002278532486
+              },
+              "violations": {
+                "pre_supination": 0.0,
+                "pre_extension": 0.7497331091432613,
+                "pre_deviation_radial": 0.4467075892178247,
+                "supination": 0.0,
+                "wrist_ellipse": 4.1545188019325945,
+                "native_lowerarm_axial_deg": 0.914557313517574,
+                "native_hand_axial_deg": 0.9145575008507174,
+                "native_split_twist_sum_deg": 0.9145699071841455,
+                "native_split_twist_difference_deg": 0.0,
+                "humerus_elevation_from_torso_down_deg": 0.0,
+                "humerus_neutral_transported_roll_deg": 0.15490804296494964,
+                "clavicle_elevation_excursion_from_native_rest_deg": 0.0,
+                "clavicle_protraction_excursion_from_native_rest_deg": 0.0,
+                "clavicle_source_relative_rotation_deg": 0.0
+              },
+              "reasons": [
+                "pre_extension",
+                "pre_deviation_radial",
+                "native_wrist_ellipse",
+                "native_native_lowerarm_axial_deg",
+                "native_native_hand_axial_deg",
+                "native_native_split_twist_sum_deg",
+                "native_humerus_neutral_transported_roll_deg"
+              ]
+            }
+          }
+        },
+        {
+          "side": "l",
+          "orbit": 90,
+          "slide": -0.2,
+          "error": "source palm role",
+          "palm": -0.4172700345516205
+        },
+        {
+          "side": "l",
+          "orbit": -90,
+          "slide": -0.2,
+          "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 21, 'supination': 46, 'extension': 6}",
+          "fine": {
+            "step_deg": 0.25,
+            "sample_count": 1440,
+            "valid_count": 0,
+            "selection_only": true,
+            "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "rejections": {
+              "native_wrist_ellipse": 1440,
+              "pre_deviation_radial": 1440,
+              "native_humerus_neutral_transported_roll_deg": 796,
+              "native_native_split_twist_sum_deg": 798,
+              "native_native_lowerarm_axial_deg": 798,
+              "native_native_hand_axial_deg": 798,
+              "pre_supination": 909,
+              "native_supination": 909,
+              "pre_extension": 225
+            },
+            "minimum_normalized_violation": {
+              "value": 2.683340730104287,
+              "phi_deg": 332.0,
+              "E": [
+                0.19049648940563202,
+                -0.1805771291255951,
+                1.0322047472000122
+              ],
+              "native_metrics": {
+                "supination": 7.36541163972087,
+                "extension": 13.606452649903849,
+                "deviation_radial": -22.08500109937272,
+                "wrist_ellipse": 3.683350730104287,
+                "native_lowerarm_axial_deg": -65.66529781784205,
+                "native_hand_axial_deg": -65.66530143531398,
+                "native_split_twist_sum_deg": -131.33059925315604,
+                "native_split_twist_difference_deg": 3.617471918460069e-06,
+                "humerus_elevation_from_torso_down_deg": 28.100725009678733,
+                "humerus_neutral_transported_roll_deg": 77.08478341182943,
+                "clavicle_elevation_excursion_from_native_rest_deg": 8.550392194896956,
+                "clavicle_protraction_excursion_from_native_rest_deg": 16.009430869318862,
+                "clavicle_source_relative_rotation_deg": 7.50002278532486
+              },
+              "violations": {
+                "pre_supination": 0.0,
+                "pre_extension": 0.0,
+                "pre_deviation_radial": 0.8404167582810601,
+                "supination": 0.0,
+                "wrist_ellipse": 2.683340730104287,
+                "native_lowerarm_axial_deg": 0.6416074454460511,
+                "native_hand_axial_deg": 0.6416075358828495,
+                "native_split_twist_sum_deg": 0.6416199906644505,
+                "native_split_twist_difference_deg": 0.0,
+                "humerus_elevation_from_torso_down_deg": 0.0,
+                "humerus_neutral_transported_roll_deg": 0.02778377882439246,
+                "clavicle_elevation_excursion_from_native_rest_deg": 0.0,
+                "clavicle_protraction_excursion_from_native_rest_deg": 0.0,
+                "clavicle_source_relative_rotation_deg": 0.0
+              },
+              "reasons": [
+                "pre_deviation_radial",
+                "native_wrist_ellipse",
+                "native_native_lowerarm_axial_deg",
+                "native_native_hand_axial_deg",
+                "native_native_split_twist_sum_deg",
+                "native_humerus_neutral_transported_roll_deg"
+              ]
+            }
+          }
+        },
+        {
+          "side": "l",
+          "orbit": 135,
+          "slide": -0.2,
+          "error": "source palm role",
+          "palm": -0.8446633815765381
+        },
+        {
+          "side": "l",
+          "orbit": -135,
+          "slide": -0.2,
+          "error": "source palm role",
+          "palm": -0.3821386396884918
+        },
+        {
+          "side": "l",
+          "orbit": 180,
+          "slide": -0.2,
+          "error": "source palm role",
+          "palm": -0.8301115036010742
+        }
+      ],
+      "passed": false,
+      "error": "No bounded l reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'clearance_elbow_below_shoulder': 11, 'deviation_radial': 4, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 14, 'clearance_elbow_below_shoulder': 9, 'deviation_radial': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 52, 'extension': 21}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.49075786786882436,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.2844855785369873,
+            -0.2724231779575348,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 24, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 2, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 22, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 17, 'native_wrist_ellipse': 1, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 16, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 59, 'deviation_radial': 6, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.49136853202201003,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.3192925453186035,
+            -0.24657951295375824,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 53, 'clearance_elbow_below_shoulder': 6, 'deviation_radial': 11, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 19, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 17, 'supination': 50, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'clearance_elbow_below_shoulder': 7, 'deviation_radial': 6, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 16, 'clearance_elbow_below_shoulder': 3, 'deviation_radial': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 14, 'extension': 11, 'supination': 48}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 10, 'extension': 16, 'clearance_elbow_below_shoulder': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 10, 'deviation_radial': 5, 'clearance_elbow_below_shoulder': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 19, 'extension': 9, 'supination': 45}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4794815784842313,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.24293871223926544,
+            -0.284803569316864,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 51, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 21, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 20, 'clearance_elbow_below_shoulder': 3, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 12, 'clearance_elbow_below_shoulder': 1, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'clearance_elbow_below_shoulder': 9, 'extension': 14, 'deviation_radial': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 13, 'clearance_elbow_below_shoulder': 7, 'deviation_radial': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 57, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.492955435635034,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.2938392758369446,
+            -0.271168053150177,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 24, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 28, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 23, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 30}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 18, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 14, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 7, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4913755884141536,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.32765287160873413,
+            -0.24220094084739685,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 59, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 17, 'deviation_radial': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 18, 'supination': 51, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 47, 'clearance_elbow_below_shoulder': 7, 'deviation_radial': 7, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 17, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'extension': 9, 'supination': 51}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 25,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 5, 'extension': 19, 'clearance_elbow_below_shoulder': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 9, 'deviation_radial': 2, 'clearance_elbow_below_shoulder': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 17, 'extension': 10, 'supination': 46}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.48354911960311714,
+          "S": [
+            -0.0144468629732728,
+            0.116030752658844,
+            1.292588233947754
+          ],
+          "W": [
+            -0.2521575689315796,
+            -0.2868232727050781,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 51, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 20, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 69, 'deviation_radial': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 16, 'clearance_elbow_below_shoulder': 4, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 12, 'clearance_elbow_below_shoulder': 1, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'clearance_elbow_below_shoulder': 10, 'extension': 15, 'deviation_radial': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 13, 'clearance_elbow_below_shoulder': 8, 'deviation_radial': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 55, 'extension': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.49427504840845,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.32929176092147827,
+            -0.3234243392944336,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 47, 'deviation_radial': 22, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 3, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 24, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 2, 'deviation_radial': 29, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 18, 'native_wrist_ellipse': 1, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 15, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 7, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.49375159891086945,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.36358383297920227,
+            -0.29596173763275146,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 58, 'deviation_radial': 14, 'clearance_elbow_below_shoulder': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 17, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 18, 'supination': 50, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 46, 'clearance_elbow_below_shoulder': 7, 'deviation_radial': 7, 'extension': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 16, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 14, 'extension': 9, 'supination': 50}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 7, 'extension': 19, 'clearance_elbow_below_shoulder': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 9, 'deviation_radial': 3, 'clearance_elbow_below_shoulder': 16}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 20, 'extension': 8, 'supination': 45}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.48402169632508074,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.28767502307891846,
+            -0.3375021517276764,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 50, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 19, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 65, 'deviation_radial': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 12, 'clearance_elbow_below_shoulder': 5, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'clearance_elbow_below_shoulder': 3, 'deviation_radial': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'clearance_elbow_below_shoulder': 11, 'deviation_radial': 3, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 14, 'clearance_elbow_below_shoulder': 9, 'deviation_radial': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 53, 'extension': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.49315518475086256,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.3244435787200928,
+            -0.3240748941898346,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 23, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'supination': 41, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 23, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 1, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 17, 'native_wrist_ellipse': 2, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 15, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 5, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.49376285383840446,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.359250545501709,
+            -0.29823121428489685,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 54, 'clearance_elbow_below_shoulder': 4, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 18, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 17, 'supination': 50, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'clearance_elbow_below_shoulder': 7, 'deviation_radial': 6, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 16, 'clearance_elbow_below_shoulder': 2, 'deviation_radial': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'extension': 11, 'supination': 49}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 10, 'extension': 17, 'clearance_elbow_below_shoulder': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 10, 'deviation_radial': 4, 'clearance_elbow_below_shoulder': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 20, 'extension': 8, 'supination': 45}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4819349870593985,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.2828966975212097,
+            -0.3364552855491638,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 50, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 21, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 23, 'clearance_elbow_below_shoulder': 3, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 11, 'clearance_elbow_below_shoulder': 1, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'clearance_elbow_below_shoulder': 7, 'extension': 15, 'deviation_radial': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 12, 'clearance_elbow_below_shoulder': 7, 'deviation_radial': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 59, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.49520228104255704,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.33379727602005005,
+            -0.3228197693824768,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 23, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'extension': 2, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 25, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 29, 'extension': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 18, 'clearance_elbow_below_shoulder': 1, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 14, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 64, 'deviation_radial': 7, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4936296248372672,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.3676108717918396,
+            -0.29385265707969666,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 17, 'deviation_radial': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 18, 'supination': 51, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 46, 'clearance_elbow_below_shoulder': 7, 'deviation_radial': 7, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 16, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 14, 'extension': 8, 'supination': 51}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 35,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 5, 'extension': 20, 'clearance_elbow_below_shoulder': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 9, 'deviation_radial': 1, 'clearance_elbow_below_shoulder': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 19, 'extension': 9, 'supination': 45}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.48583946803092803,
+          "S": [
+            -0.05440486967563629,
+            0.06437902897596359,
+            1.3013336658477783
+          ],
+          "W": [
+            -0.29211556911468506,
+            -0.33847498893737793,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 49, 'deviation_radial': 22, 'clearance_elbow_below_shoulder': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 23, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 6, 'supination': 67}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'clearance_elbow_below_shoulder': 5, 'extension': 14, 'deviation_radial': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 13, 'clearance_elbow_below_shoulder': 3, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'clearance_elbow_below_shoulder': 11, 'deviation_radial': 4, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 15, 'clearance_elbow_below_shoulder': 9, 'deviation_radial': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 52, 'extension': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4871916477376712,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.25091198086738586,
+            -0.22210687398910522,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 26, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 27, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 19, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 28, 'extension': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 17, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 16, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 57, 'deviation_radial': 7, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4866606177061327,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.28520408272743225,
+            -0.19464430212974548,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 53, 'clearance_elbow_below_shoulder': 6, 'deviation_radial': 11, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 18, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 17, 'extension': 6, 'supination': 50}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'clearance_elbow_below_shoulder': 8, 'deviation_radial': 6, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 16, 'clearance_elbow_below_shoulder': 3, 'deviation_radial': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'extension': 12, 'supination': 48}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5672191977500916
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 40,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 9, 'extension': 17, 'clearance_elbow_below_shoulder': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 10, 'deviation_radial': 4, 'clearance_elbow_below_shoulder': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.07768487185239792
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 16, 'extension': 11, 'supination': 45}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.476785982605403,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.20929524302482605,
+            -0.23618468642234802,
+            1.1658583879470825
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 48, 'deviation_radial': 22, 'clearance_elbow_below_shoulder': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 21, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 9, 'supination': 63, 'extension': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'clearance_elbow_below_shoulder': 6, 'native_wrist_ellipse': 1, 'extension': 15, 'deviation_radial': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 13, 'clearance_elbow_below_shoulder': 5, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 64, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'clearance_elbow_below_shoulder': 13, 'deviation_radial': 2, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 14, 'clearance_elbow_below_shoulder': 11, 'deviation_radial': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 50, 'extension': 21, 'deviation_radial': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.48583378141061784,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.24606382846832275,
+            -0.22275742888450623,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 25, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 3, 'deviation_radial': 28, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 18, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 27, 'extension': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 17, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 16, 'clearance_elbow_below_shoulder': 1, 'deviation_radial': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 56, 'extension': 10, 'deviation_radial': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.48645065767081963,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.28087079524993896,
+            -0.19691377878189087,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 51, 'clearance_elbow_below_shoulder': 6, 'deviation_radial': 10, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 19, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 17, 'extension': 7, 'supination': 49}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'clearance_elbow_below_shoulder': 7, 'deviation_radial': 6, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 16, 'clearance_elbow_below_shoulder': 6, 'deviation_radial': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'extension': 12, 'supination': 48}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.6173692941665649
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 35,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 11, 'extension': 16, 'clearance_elbow_below_shoulder': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 11, 'deviation_radial': 5, 'clearance_elbow_below_shoulder': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.0938970223069191
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 17, 'extension': 11, 'supination': 45}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4744405004501066,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.2045169323682785,
+            -0.23513782024383545,
+            1.162104845046997
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 49, 'deviation_radial': 24}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 24, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'clearance_elbow_below_shoulder': 4, 'deviation_radial': 15, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 12, 'clearance_elbow_below_shoulder': 3, 'deviation_radial': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 60,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'clearance_elbow_below_shoulder': 10, 'extension': 14, 'deviation_radial': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 14, 'clearance_elbow_below_shoulder': 8, 'deviation_radial': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 54, 'extension': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.48837716400348313,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.25541749596595764,
+            -0.22150231897830963,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 27, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 20, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 28, 'extension': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 40,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 18, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 16, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 58, 'deviation_radial': 7, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.48678245827814554,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.2892310917377472,
+            -0.19253520667552948,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.15,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 54, 'deviation_radial': 15, 'clearance_elbow_below_shoulder': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 18, 'deviation_radial': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 17, 'extension': 6, 'supination': 50}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.25,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'clearance_elbow_below_shoulder': 8, 'deviation_radial': 6, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 16, 'clearance_elbow_below_shoulder': 1, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'extension': 10, 'supination': 50}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.5127522349357605
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    },
+    {
+      "lean": 15,
+      "pitch": 45,
+      "yaw": 80,
+      "roll": 0,
+      "forward": 0.35,
+      "arms": {},
+      "contact_refusals": [
+        {
+          "side": "r",
+          "orbit": -45,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 7, 'extension': 18, 'clearance_elbow_below_shoulder': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 0,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 10, 'deviation_radial': 2, 'clearance_elbow_below_shoulder': 16}"
+        },
+        {
+          "side": "r",
+          "orbit": 45,
+          "slide": 0,
+          "error": "source palm role",
+          "palm": 0.06088150665163994
+        },
+        {
+          "side": "r",
+          "orbit": -90,
+          "slide": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 16, 'extension': 12, 'supination': 45}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "slide": 0,
+          "error": "original arm reach",
+          "reach": 0.4788809909273423,
+          "S": [
+            0.023974893614649773,
+            0.16569648683071136,
+            1.2726359367370605
+          ],
+          "W": [
+            -0.21373581886291504,
+            -0.23715756833553314,
+            1.1700239181518555
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No bounded r reference hold"
+    }
+  ]
+}

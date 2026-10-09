@@ -1,0 +1,108 @@
+{
+  "schema": "hoplite_r41_static_reference_review/1",
+  "status": "AUTHOR_REVIEW_PENDING",
+  "candidate": {
+    "revision": "R41 P human-reference ground-contact/pre-lift static pose",
+    "state": "PROPOSED_STATIC_REFERENCE_POSE_AUTHOR_REVIEW_PENDING_COSTUME_CLEARANCE_OPEN",
+    "phase": "Ground contact / pre-lift study only; not a new initial idle or compatible motion endpoint.",
+    "scene": {
+      "path": "art/hoplite/actions/dig_standing_hold_r41/out/reference_pre_lift_p.blend",
+      "sha256": "c50bca5eb43fee35d1b2e42579b9221e21c7582aa451a5412225c757c790ee08",
+      "bytes": 18493810
+    },
+    "candidate": {
+      "path": "art/hoplite/actions/dig_standing_hold_r41/out/reference_pre_lift_p.blend",
+      "sha256": "c50bca5eb43fee35d1b2e42579b9221e21c7582aa451a5412225c757c790ee08",
+      "bytes": 18493810
+    },
+    "recipe": {
+      "path": "art/hoplite/actions/dig_standing_hold_r41/out/reference_pre_lift_p.json",
+      "sha256": "00839e4deb84a56efdb520b75705c8e172681d5e2120bf9957de47c995ea62b4",
+      "bytes": 14739
+    },
+    "verification": {
+      "path": "art/hoplite/actions/dig_standing_hold_r41/out/saved_reference_p_checks.json",
+      "sha256": "34abd8232bba6d33f9ea16267000a90e10216978a095182482a015f01928a47f",
+      "bytes": 20213
+    },
+    "preview": {
+      "path": "art/hoplite/actions/dig_standing_hold_r41/out/reference_pre_lift_4view_p.png",
+      "sha256": "7d5fefc3c58463335a5973d90e85184594c2849b97250a8d9e4d1f578db86e61",
+      "bytes": 361641
+    },
+    "media_manifest": {
+      "path": "art/hoplite/actions/dig_standing_hold_r41/out/review_p/render_manifest.json",
+      "sha256": "740df5cd92c3ded3da3f53b9c89140760f19689d6c5e1ec1ba6cadd85cf27953",
+      "bytes": 11089
+    },
+    "reference": {
+      "path": "art/hoplite/actions/dig_standing_hold_r41/reference.json",
+      "sha256": "80e0144dc48c2e4662cfec6225037031c505ac462f890f75827d531c78d9cf0b",
+      "bytes": 1243
+    },
+    "mechanical_passed": true,
+    "selected_skin_and_shield_geometry_passed": true,
+    "equipped_geometry_passed": false,
+    "complete_native_loop": false,
+    "author_approved": false,
+    "installed": false,
+    "scope": "ONE static study based on the supplied human photograph. Initial low hold, actual push, loaded lever/lift/toss/recovery and connecting motion remain unresolved.",
+    "change": "Closer feet25.5cm versus74.1cm, both original-length knees12deg, hips81.1cm high, actual pelvis-to-neck inclination37.64deg. Blade bottom1.29cm below z=0.",
+    "grips": "Original closed fingers and p14 orientation/radial offsets restored by45degree octagonal-shaft orbital turns; LEFT underhand with20cm axial shift toward the top from M36 (32cm from p14), RIGHT overhand at unchanged station. Native joint caps unchanged.",
+    "geometry": "No new selected distal skin/coat crossing identities; full selected arms/sleeves vs shield and shield/cuirass clear. LEFT sleeve/coat49 new selected crossing faces remain open.",
+    "pixel_review": "Root opened all4 native cardinal images and front-right; labels only on unscaled native board. Hip/ankle clinical cones and continuous motion are not certified."
+  },
+  "source_calibration": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "body_asset_source": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+    "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b"
+  },
+  "native_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+  "native_build_dependency": {
+    "path": "art/hoplite/actions/dig_standing_hold_r41/out/reference_pre_lift_m.blend",
+    "sha256": "006cc13223e95e37782deb0f60b5f4b61f62ea06230941bba9c3e0ef3a4ff901",
+    "bytes": 18496550
+  },
+  "dependency_build": {
+    "path": "art/hoplite/actions/dig_standing_hold_r41/out/reference_pre_lift_m.json",
+    "sha256": "b674fae65c0928431be64e3e2f1157372d2bd70044194e30a34df5494791785d",
+    "bytes": 1098991
+  },
+  "readme": {
+    "path": "art/hoplite/actions/dig_standing_hold_r41/README.md",
+    "sha256": "cbeda15c04bf99f5a7fb8df4720cdc3505d98e0224fd70e32a28b2290cb9f625",
+    "bytes": 4066
+  },
+  "reference_photo": {
+    "path": "art/hoplite/actions/dig_standing_hold_r41/user_marked_dig_reference.png",
+    "sha256": "134f24cc2d45f23207478e28443c42c01a3aa27d10b4f61ce9c86107dd024d3e",
+    "bytes": 1562749
+  },
+  "reference_provenance": {
+    "path": "art/hoplite/actions/dig_standing_hold_r41/reference.json",
+    "sha256": "80e0144dc48c2e4662cfec6225037031c505ac462f890f75827d531c78d9cf0b",
+    "bytes": 1243
+  },
+  "native_board": {
+    "path": "art/hoplite/actions/dig_standing_hold_r41/out/reference_pre_lift_4view_p.json",
+    "sha256": "c50f2b439c3d19f94924795956f16fdc1e131a11f76657829020dc736dccc984",
+    "bytes": 1802
+  },
+  "mechanical_verification": {
+    "path": "art/hoplite/actions/dig_standing_hold_r41/out/saved_reference_p_checks.json",
+    "sha256": "34abd8232bba6d33f9ea16267000a90e10216978a095182482a015f01928a47f",
+    "bytes": 20213
+  },
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_standing_hold_r41/out/review_p/render_manifest.json",
+    "sha256": "740df5cd92c3ded3da3f53b9c89140760f19689d6c5e1ec1ba6cadd85cf27953",
+    "bytes": 11089
+  },
+  "visual_review": "Root inspected4cardinal production images and front-right. Closer feet/high hips/forward hinge/arm extension are visible. Sleeve/coat overlap, motion, loaded dirt, compatible start and author verdict remain open.",
+  "same_agent_review": true,
+  "author_approved": false,
+  "installed": false
+}

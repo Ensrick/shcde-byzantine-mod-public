@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\scripts\modules\addon_utils.py", line 432, in enable
+    mod = importlib.import_module(module_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\danjo\AppData\Roaming\Blender Foundation\Blender\4.4\extensions\user_default\bitsquid\__init__.py", line 56, in <module>
+    import uvicorn
+ModuleNotFoundError: No module named 'uvicorn'
+Info: Saved "reference_pre_lift_p.blend"
+REFERENCE_O True -0.01290990225970745 {'l': {'knee_flex_deg': 12.000009725440531, 'knee_world': [0.025838131085038185, -0.2261665016412735, 0.47875526547431946], 'foot_error': 8.940696716308594e-08, 'leg_segment_length_errors_m': [1.5031617950356235e-08, 3.6948832882188754e-10], 'hinge_plane': [-0.9811540842056274, -0.06640778481960297, 0.18145689368247986], 'knee_on_original_bend_side': True}, 'r': {'knee_flex_deg': 12.000058390538367, 'knee_world': [-0.2107033133506775, -0.11435021460056305, 0.4806513488292694], 'foot_error': 5.960464477539063e-08, 'leg_segment_length_errors_m': [1.5924228879971025e-08, 7.043151567520667e-08], 'hinge_plane': [-0.49084389209747314, 0.867296576499939, -0.08287829905748367], 'knee_on_original_bend_side': True}} 00839e4deb84a56efdb520b75705c8e172681d5e2120bf9957de47c995ea62b4
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_r20\out\key\p14.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_complete_r36_motion\out\initial_both_bind_seed.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_standing_hold_r41\out\reference_pre_lift_m.blend"
+
+Blender quit

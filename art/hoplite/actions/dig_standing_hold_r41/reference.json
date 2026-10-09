@@ -1,0 +1,21 @@
+{
+  "schema": "hoplite_user_photo_reference/1",
+  "date": "2026-10-09",
+  "source": "Human digging photograph supplied and annotated by the author in this chat.",
+  "original_path": "C:/Users/danjo/Downloads/Screenshot 2026-10-09 154921.png",
+  "local_copy": "art/hoplite/actions/dig_standing_hold_r41/user_marked_dig_reference.png",
+  "sha256": "134f24cc2d45f23207478e28443c42c01a3aa27d10b4f61ce9c86107dd024d3e",
+  "phase": "Just before lifting dirt, per author.",
+  "annotations": {
+    "blue": "LEFT shoulder, elbow and hand",
+    "magenta": "RIGHT shoulder, elbow and hand",
+    "red": "LEFT hip/knee/foot",
+    "green": "RIGHT knee/foot"
+  },
+  "author_direction": "Feet closer together; high hips with forward bend; shoulder/elbow motion extends and aims the shovel down, then gives leverage to lift. The torso must accommodate the arms rather than driving a chair-like squat.",
+  "camera": "Author estimates front from the shovel and waist-height camera; no calibrated camera or3D landmarks supplied.",
+  "limitations": [
+    "Perspective/occlusion and depth prevent exact3D joint reconstruction from this single photo.",
+    "Dots are the author's landmarks, not a fitted skeleton or clinical measurements."
+  ]
+}

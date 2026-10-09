@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\scripts\modules\addon_utils.py", line 432, in enable
+    mod = importlib.import_module(module_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\danjo\AppData\Roaming\Blender Foundation\Blender\4.4\extensions\user_default\bitsquid\__init__.py", line 56, in <module>
+    import uvicorn
+ModuleNotFoundError: No module named 'uvicorn'
+BODYAXES {"torso_bone_y": [-0.17595891654491425, -0.6929498314857483, 0.6991845965385437], "anatomical_up": [-0.35550689697265625, -0.8067992925643921, 0.4719000458717346], "anatomical_front": [-0.5945312976837158, -0.19438216090202332, -0.7802233099937439], "anatomical_left": [0.7212123870849609, -0.5579341053962708, -0.4105634391307831], "pelvis": [0.15264882147312164, 0.25318652391433716, 0.6728078126907349], "spine03": [0.16265632212162018, 0.03011840209364891, 0.9098793268203735], "neck": [0.12853005528450012, -0.10427543520927429, 1.0454827547073364], "points": {"thigh_l": [0.23808987438678741, 0.22143717110157013, 0.6542393565177917], "thigh_r": [0.07040424644947052, 0.2510046660900116, 0.7162135243415833], "upperarm_l": [0.28746557235717773, -0.19670994579792023, 0.9093111753463745], "upperarm_r": [0.09328749775886536, 0.04176793247461319, 1.1214816570281982], "lowerarm_l": [0.09067045897245407, -0.14867624640464783, 0.7777194976806641], "lowerarm_r": [-0.1001458615064621, 0.057673919945955276, 1.2390460968017578], "hand_l": [-0.0781804770231247, -0.19828219711780548, 0.6141728162765503], "hand_r": [-0.26478683948516846, 0.10199929028749466, 1.074430227279663], "foot_l": [0.29999983310699463, -0.26000043749809265, 0.07800017297267914], "foot_r": [-0.3100000023841858, 0.1599999964237213, 0.07799991220235825]}, "blade_bounds": [[-0.10999999940395355, 0.10999999940395355], [-0.022949999198317528, 0.022949999198317528], [0.0, 1.2999999523162842]]}
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_r20\out\key\p14.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_complete_r36_motion\out\initial_both_bind_seed.blend"
+
+Blender quit

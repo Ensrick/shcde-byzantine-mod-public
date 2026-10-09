@@ -1,0 +1,2494 @@
+{
+  "schema": "hoplite_r41_standing_low_hold/1",
+  "scope": "ONE static starting hold; no motion or acceptance.",
+  "script_sha256": "ba95737b8e65183cfbd8d1772a9e231fd9b7438f222ed49393d0a6e8f4377522",
+  "source_pins": {
+    "art/hoplite/actions/dig_r20/out/key/p14.blend": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+    "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+    "art/hoplite/review/dig_motion_r21/protected_baseline_key.json": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+  },
+  "original_policy": {
+    "policy": {
+      "angle_numeric_tolerance_deg": 0.001,
+      "arm_length_error_max_m": 2e-05,
+      "clavicle_elevation_excursion_from_native_rest_abs_deg": 20.0,
+      "clavicle_protraction_excursion_from_native_rest_abs_deg": 30.0,
+      "clavicle_source_relative_rotation_max_deg": 8.0,
+      "elbow_flexion_deg": [
+        3.0,
+        150.0
+      ],
+      "ellipse_numeric_tolerance": 1e-05,
+      "finger_basis_error_max": 2e-06,
+      "forearm_supination_abs_deg": 65.0,
+      "humerus_elevation_from_torso_down_max_deg": 120.0,
+      "humerus_neutral_transported_roll_abs_deg": 75.0,
+      "local_joint_translation_error_max_m": 2e-05,
+      "matrix_orthogonality_error_max": 3e-05,
+      "native_hand_axial_abs_deg": 40.0,
+      "native_hinge_plane_error_max_deg": 2.0,
+      "native_lowerarm_axial_abs_deg": 40.0,
+      "native_split_twist_difference_abs_deg": 3.0,
+      "native_split_twist_sum_abs_deg": 80.0,
+      "rig_world_element_error_max": 2e-05,
+      "scale_error_max": 2e-05,
+      "schema": "hoplite_r34_initial_upper_body_policy/1",
+      "scope": "ONE new initial working hold; conservative task restrictions, not clinical ROM.",
+      "wrist_deviation_abs_deg": 12.0,
+      "wrist_ellipse_max": 1.0,
+      "wrist_extension_abs_deg": 25.0
+    },
+    "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+    "source_calibration": {
+      "bone_count": 65,
+      "both_hinge_correction": {
+        "arms": {
+          "l": {
+            "corrected_hinge_local": [
+              -0.5621134042739868,
+              -3.315508081414009e-07,
+              0.8270601034164429
+            ],
+            "historical_hinge_local": [
+              -0.3111875057220459,
+              2.3283060812673284e-08,
+              0.9503484964370728
+            ],
+            "original_rest_hinge_cross_magnitude_m2": 0.051201819654136206,
+            "original_rest_hinge_world": [
+              0.3454970419406891,
+              -0.5242022275924683,
+              0.7783596515655518
+            ],
+            "source_axis_discrepancy_deg": 16.071274607594507
+          },
+          "r": {
+            "corrected_hinge_local": [
+              -0.9887166023254395,
+              6.370246978804062e-07,
+              0.14979805052280426
+            ],
+            "historical_hinge_local": [
+              -0.46702948212623596,
+              2.607703493140434e-07,
+              -0.8842418193817139
+            ],
+            "original_rest_hinge_cross_magnitude_m2": 0.04567096624902773,
+            "original_rest_hinge_world": [
+              0.9544973373413086,
+              -0.2904370129108429,
+              -0.0676836147904396
+            ],
+            "source_axis_discrepancy_deg": 70.77358006640421
+          }
+        },
+        "corrected_guard_script": {
+          "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+          "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+        },
+        "derivation": "Immutable ORIGINAL native rest heads: normalize((S-E) cross (W-E)), converted by ORIGINAL upper-arm rest rotation. No fitted pose or clinical cap inferred.",
+        "historical_r34_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "physical_caps_changed": false,
+        "source_key_rest_fingers_changed": false
+      },
+      "finger_count": 40,
+      "hand_anatomical_axes": {
+        "l": [
+          [
+            0.06482992321252823,
+            0.9963103532791138,
+            0.05623885244131088
+          ],
+          [
+            0.044948745518922806,
+            -0.05921575054526329,
+            0.9972327351570129
+          ],
+          [
+            0.9968835115432739,
+            -0.0621226541697979,
+            -0.048621851950883865
+          ]
+        ],
+        "r": [
+          [
+            -0.06455735862255096,
+            0.9963157176971436,
+            0.05645710974931717
+          ],
+          [
+            -0.03169528394937515,
+            -0.0585937537252903,
+            0.9977787137031555
+          ],
+          [
+            -0.9974106550216675,
+            -0.06262453645467758,
+            -0.03536117076873779
+          ]
+        ]
+      },
+      "helpers": [
+        {
+          "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+          "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+        },
+        {
+          "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+          "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+        }
+      ],
+      "key": {
+        "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+        "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+      },
+      "native_forearm_hand_twist_axes": {
+        "l": {
+          "hand_l": [
+            -0.8556653261184692,
+            -0.40096113085746765,
+            -0.3272109925746918
+          ],
+          "lowerarm_l": [
+            1.2619417475434602e-06,
+            1.0,
+            -3.091990095072106e-07
+          ]
+        },
+        "r": {
+          "hand_r": [
+            0.10044590383768082,
+            0.9745408892631531,
+            -0.20045159757137299
+          ],
+          "lowerarm_r": [
+            -5.215406986280868e-07,
+            1.0,
+            1.8253925304634322e-07
+          ]
+        }
+      },
+      "native_rest_clavicle_angles_in_torso_frame_deg": {
+        "l": {
+          "elevation": -17.462467323614725,
+          "protraction": -29.21451018975969
+        },
+        "r": {
+          "elevation": -18.28763479201474,
+          "protraction": -31.333851064786458
+        }
+      },
+      "native_upper_hinge_local": {
+        "l": [
+          -0.5621134042739868,
+          -3.315508081414009e-07,
+          0.8270601034164429
+        ],
+        "r": [
+          -0.9887166023254395,
+          6.370246978804062e-07,
+          0.14979805052280426
+        ]
+      },
+      "protected_arm_lengths_m": {
+        "l": [
+          0.2415614760337914,
+          0.24024760832043296
+        ],
+        "r": [
+          0.2269163216825067,
+          0.23700168381687114
+        ]
+      },
+      "rest_anatomical_frame_columns_left_back_up": [
+        [
+          0.9962934255599976,
+          0.08601988852024078,
+          -0.00019762117881327868
+        ],
+        [
+          -0.08478300273418427,
+          0.981574296951294,
+          -0.1712421029806137
+        ],
+        [
+          -0.014536246657371521,
+          0.17062413692474365,
+          0.985228955745697
+        ]
+      ],
+      "rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+      "schema": "hoplite_r36_both_bind_hinge_source_calibration/1",
+      "source": {
+        "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+        "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+      }
+    },
+    "source_calibration_sha256": "c5dc0c5909d30f54fc86e5fe31dcbf6c232488f973210b26b12d196785f47adb",
+    "guard_script": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+      "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+    },
+    "definitions": {
+      "wrist": "Existing original-finger anatomical wrist_decomp axes; candidate ellipse/supination caps do not expand from source.",
+      "native_split_twist": "Projected matrix_basis quaternion axial component about protected native forearm longitudinal axis in each bone rest frame. Rig intentionally shares turn half in lowerarm and hand; these are not clinical wrist-twist angles.",
+      "torso_frame": "Protected rest up from pelvis to spine03, left from shoulderline, back=up cross left; follows current spine03 relative to protected rest.",
+      "humeral_roll": "Torso-down arm with torso-forward elbow is neutral. Transport its +left hinge by minimal rotation from down to current upperarm direction; compare actual protected native hinge about humerus.",
+      "clavicle_source_delta": "Shortest quaternion difference of source and candidate clavicle matrix_basis in moving-parent joint frame; fixed quiet-hold restriction <=8 degrees.",
+      "clavicle_excursion": "Actual clavicle direction elevation/protraction in the moving torso frame minus the protected native REST clavicle direction angles. Absolute direction is also reported; arbitrary asymmetric native bind direction is not called pathological movement.",
+      "native_proper_rotation": "Reported raw shortest matrix_basis quaternion angle only. Native hand bind offsets make this angle unsuitable as a clinical wrist cap; physical ellipse, native projected axial twist and shoulder-relative swing/roll are refusal checks.",
+      "historical_source": "Optional exception only for exact complete source basis/world/rest/fingers/constraints, labeled historical. It never changes candidate policy.",
+      "native_hinge": "Actual original BENT bind-plane hinge for BOTH arms, transported by actual native upper-arm matrix. Legacy world-Z projected axes are rejected as bind geometry."
+    },
+    "limitations": [
+      "ONE static upper-body guard only; no motion/timing or medical guarantee.",
+      "Equipment triangle crossings, full hand-tool contacts, feet/knees, boot/blade direction and asset meshes require independent inspector.",
+      "Shoulder and wrist restrictions are conservative task-specific geometric checks, not universal human joint ROM."
+    ],
+    "research": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15844264/",
+        "use": "ISB segment-relative joint coordinates; does not supply these caps."
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3968403/",
+        "use": "Functional wrist movement is task-dependent; not a clinical certification of this guard."
+      }
+    ]
+  },
+  "body": {
+    "pelvis": [
+      -0.005000084638595581,
+      -0.05000022053718567,
+      0.8154967427253723
+    ],
+    "torso_lean_deg": 11.638381090965975,
+    "feet": {
+      "l": [
+        [
+          0.9899433851242065,
+          0.1347486972808838,
+          -0.04306666553020477,
+          0.342426598072052
+        ],
+        [
+          0.14051784574985504,
+          -0.9015037417411804,
+          0.4093237519264221,
+          -0.27205997705459595
+        ],
+        [
+          0.01633128523826599,
+          -0.4112590551376343,
+          -0.9113726615905762,
+          0.07800017297267914
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "r": [
+        [
+          0.882182240486145,
+          -0.43495452404022217,
+          0.1804673820734024,
+          -0.1791679859161377
+        ],
+        [
+          -0.47062447667121887,
+          -0.8010492324829102,
+          0.3699083924293518,
+          0.04310029745101929
+        ],
+        [
+          -0.016329705715179443,
+          -0.41125941276550293,
+          -0.9113723039627075,
+          0.07799991220235825
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "foot_translation_changes": {
+      "l": [
+        0.04242676496505737,
+        -0.012059539556503296,
+        0.0
+      ],
+      "r": [
+        0.1308320164680481,
+        -0.11689969897270203,
+        0.0
+      ]
+    },
+    "legs": {
+      "l": {
+        "knee_flex_deg": 12.000009725440531,
+        "knee_world": [
+          0.19166836142539978,
+          -0.2169664204120636,
+          0.45911043882369995
+        ],
+        "foot_error": 1.9371509552001953e-07,
+        "leg_segment_length_errors_m": [
+          3.142181792537002e-08,
+          2.345371291623266e-08
+        ],
+        "hinge_plane": [
+          -0.8807730078697205,
+          0.27187445759773254,
+          -0.3877154290676117
+        ],
+        "knee_on_original_bend_side": true
+      },
+      "r": {
+        "knee_flex_deg": 11.999960206569048,
+        "knee_world": [
+          -0.15924885869026184,
+          -0.019760170951485634,
+          0.4862402081489563
+        ],
+        "foot_error": 2.384185791015625e-07,
+        "leg_segment_length_errors_m": [
+          8.2157672331995e-09,
+          3.2004732197776775e-08
+        ],
+        "hinge_plane": [
+          -0.6517312526702881,
+          0.7441885471343994,
+          0.1463891714811325
+        ],
+        "knee_on_original_bend_side": true
+      }
+    },
+    "front": [
+      -0.7744954228401184,
+      -0.632579505443573,
+      0.0
+    ],
+    "left": [
+      0.686488151550293,
+      -0.7271410226821899,
+      0.0
+    ]
+  },
+  "saved": false,
+  "author_approved": false,
+  "installed": false,
+  "trials": [
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 32, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 22, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 26, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 22, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 20, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 23, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 6, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'supination': 41, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 24, 'extension': 6, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 10, 'deviation_radial': 21, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 24, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 25, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 21, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 20, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 21, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 3, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 24, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 26, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 24, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 21, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 24, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 4, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'supination': 42, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 25, 'extension': 7, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 20, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 23, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 19, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 19, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 19, 'extension': 9}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'supination': 43, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 10, 'deviation_radial': 22, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 19, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 23, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 22, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 18, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 18, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 17}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'supination': 42, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 21, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 20, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 19, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 20, 'extension': 8}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 2, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'supination': 41, 'extension': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 3, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 3, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 2, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 5, 'deviation_radial': 24, 'supination': 44}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 24, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 3, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 24, 'extension': 6, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 2, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 24, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 22, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 3, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 3, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'extension': 1, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'supination': 42, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 2, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.0954967427253723,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 26, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 24, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 2, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 4, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'supination': 41, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 4, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 23, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 23, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 2, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 23, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 20, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 26, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 7, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'supination': 42, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 25, 'extension': 6, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 9, 'deviation_radial': 22, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 23, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 22, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 19, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 3, 'deviation_radial': 26, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 4, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'supination': 41, 'extension': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 24, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'extension': 1, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 23, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 20, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 2, 'deviation_radial': 26, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 25, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'supination': 42, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 24, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 19, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 22, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 26, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 19, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 17, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 19, 'extension': 9}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 24, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'supination': 42, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 23, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 18, 'extension': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 21, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 24, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 18, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 17, 'extension': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 18}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 26, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 26, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 21, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 23, 'extension': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 27, 'extension': 3}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 10, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 18, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 22, 'extension': 7}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 3, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 32, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'extension': 2, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 4, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 26, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'extension': 1, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 26, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 24, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 1, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 4, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'supination': 41, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 25, 'extension': 5, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 25, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'extension': 1, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 5, 'deviation_radial': 25, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 9, 'deviation_radial': 22, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 1, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 3, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 32, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'extension': 1, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 3, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 27, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 1, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1354967427253724,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 4, 'deviation_radial': 26, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 24, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 1, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 6, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'extension': 2, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 24, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 22, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 2, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 24, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 19, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 1, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 25, 'extension': 7, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 3, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 4, 'supination': 40}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 23, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 22, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 30, 'extension': 1, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 23, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 19, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 1, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 5, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'supination': 40, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'extension': 2, 'supination': 40}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 25, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 23, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 3, 'deviation_radial': 28, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 25,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 26, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 20, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 2, 'deviation_radial': 28, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 9, 'deviation_radial': 24, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 27, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 5, 'supination': 40}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 20, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 20, 'extension': 11}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 30}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 12, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 14, 'deviation_radial': 16}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 26, 'extension': 3}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 23, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 27, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 5, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 18, 'extension': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 18, 'extension': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 2, 'deviation_radial': 30, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 16, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 23, 'extension': 6}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 26, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 27, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 4, 'supination': 40}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 21, 'extension': 9}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 41, 'deviation_radial': 21, 'extension': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 30, 'extension': 1}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 40,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 13, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 26, 'extension': 3}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 2, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 33, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 32, 'extension': 1, 'supination': 40}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 3, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 26, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 25, 'extension': 5, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 35,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 2, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 24, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 25, 'extension': 4, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 5, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 3, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'extension': 2, 'supination': 40}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 4, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 25, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 27, 'extension': 4, 'supination': 42}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 30,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 28, 'extension': 2, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 8, 'deviation_radial': 22, 'supination': 42}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 26, 'extension': 3, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.08,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 3, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 32, 'supination': 40}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'supination': 41}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.16,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 31, 'extension': 1, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 26, 'supination': 41}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 7, 'deviation_radial': 23, 'supination': 43}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    },
+    {
+      "RH_height_m": 1.1754967427253722,
+      "yaw_deg": 10,
+      "pitch_deg": 40,
+      "forward_m": 0.24,
+      "arms": {},
+      "contact_trials": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "error": "r: no anatomical continuous elbow; rejected {'deviation_radial': 29, 'extension': 1, 'supination': 43}"
+        },
+        {
+          "side": "r",
+          "orbit": -15,
+          "error": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "error": "r: no anatomical continuous elbow; rejected {'extension': 6, 'deviation_radial': 23, 'supination': 44}"
+        }
+      ],
+      "passed": false,
+      "error": "Protected low r hold refused"
+    }
+  ]
+}

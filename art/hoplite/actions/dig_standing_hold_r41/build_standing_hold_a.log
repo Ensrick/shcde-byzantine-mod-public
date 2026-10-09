@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\scripts\modules\addon_utils.py", line 432, in enable
+    mod = importlib.import_module(module_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "C:\Users\danjo\AppData\Roaming\Blender Foundation\Blender\4.4\extensions\user_default\bitsquid\__init__.py", line 56, in <module>
+    import uvicorn
+ModuleNotFoundError: No module named 'uvicorn'
+R41_BODY {"pelvis": [-0.005000084638595581, -0.05000022053718567, 0.8154967427253723], "torso_lean_deg": 11.638381090965975, "feet": {"l": [[0.9899433851242065, 0.1347486972808838, -0.04306666553020477, 0.342426598072052], [0.14051784574985504, -0.9015037417411804, 0.4093237519264221, -0.27205997705459595], [0.01633128523826599, -0.4112590551376343, -0.9113726615905762, 0.07800017297267914], [0.0, 0.0, 0.0, 1.0]], "r": [[0.882182240486145, -0.43495452404022217, 0.1804673820734024, -0.1791679859161377], [-0.47062447667121887, -0.8010492324829102, 0.3699083924293518, 0.04310029745101929], [-0.016329705715179443, -0.41125941276550293, -0.9113723039627075, 0.07799991220235825], [0.0, 0.0, 0.0, 1.0]]}, "foot_translation_changes": {"l": [0.04242676496505737, -0.012059539556503296, 0.0], "r": [0.1308320164680481, -0.11689969897270203, 0.0]}, "legs": {"l": {"knee_flex_deg": 12.000009725440531, "knee_world": [0.19166836142539978, -0.2169664204120636, 0.45911043882369995], "foot_error": 1.9371509552001953e-07, "leg_segment_length_errors_m": [3.142181792537002e-08, 2.345371291623266e-08], "hinge_plane": [-0.8807730078697205, 0.27187445759773254, -0.3877154290676117], "knee_on_original_bend_side": true}, "r": {"knee_flex_deg": 11.999960206569048, "knee_world": [-0.15924885869026184, -0.019760170951485634, 0.4862402081489563], "foot_error": 2.384185791015625e-07, "leg_segment_length_errors_m": [8.2157672331995e-09, 3.2004732197776775e-08], "hinge_plane": [-0.6517312526702881, 0.7441885471343994, 0.1463891714811325], "knee_on_original_bend_side": true}}, "front": [-0.7744954228401184, -0.632579505443573, 0.0], "left": [0.686488151550293, -0.7271410226821899, 0.0]}
+R41_TRIAL 12 False Protected low r hold refused
+R41_TRIAL 24 False Protected low r hold refused
+R41_TRIAL 36 False Protected low r hold refused
+R41_TRIAL 48 False Protected low r hold refused
+R41_TRIAL 60 False Protected low r hold refused
+R41_TRIAL 72 False Protected low r hold refused
+R41_RESULT False None 81 98cd5c9a419d3e4f3add6811d36e292b00a77c1307c89d62e3897b7311399ca4
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_r20\out\key\p14.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_complete_r36_motion\out\initial_both_bind_seed.blend"
+
+Blender quit
