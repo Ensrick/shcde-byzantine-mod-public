@@ -52,10 +52,13 @@ for f in range(433):
             local=bone.bone.convert_local_to_pose(target,bone.bone.matrix_local,invert=True,**kw)
             loc,q,_=local.decompose();q.make_compatible(prev.get(n,q));prev[n]=q.copy()
             # Original bone scales and non-root translations are invariant.
-            bone.rotation_mode='QUATERNION';bone.rotation_quaternion=q;bone.scale=basis[n].to_scale();bone.location=loc if n=='root' else basis[n].to_translation()
+            bone.rotation_mode='QUATERNION';bone.rotation_quaternion=q;bone.scale=(1,1,1);bone.location=loc if n in ('root','pelvis') else basis[n].to_translation()
         parent=actual.get(bone.parent.name) if bone.parent else None
         kw=dict(parent_matrix=parent,parent_matrix_local=bone.parent.bone.matrix_local) if bone.parent else {}
-        actual[n]=bone.bone.convert_local_to_pose(bone.matrix_basis,bone.bone.matrix_local,**kw)
+        # RNA matrix_basis can lag component assignments until depsgraph refresh.
+        # The parent matrix must use the just-authored transform, not the previous frame.
+        authored=basis[n] if n in protected else Matrix.LocRotScale(bone.location,bone.rotation_quaternion,bone.scale)
+        actual[n]=bone.bone.convert_local_to_pose(authored,bone.bone.matrix_local,**kw)
         q=bone.rotation_quaternion.copy();q.make_compatible(prev.get(n,q));prev[n]=q.copy()
         key(f'pose.bones["{n}"].rotation_quaternion',q,f);key(f'pose.bones["{n}"].location',bone.location,f);key(f'pose.bones["{n}"].scale',bone.scale,f)
         if n not in protected and repeat==0:
