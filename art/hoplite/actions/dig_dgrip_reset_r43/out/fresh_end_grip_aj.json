@@ -1,0 +1,2504 @@
+{
+  "schema": "hoplite_r43_reference_led_static/1",
+  "saved": true,
+  "scene": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_end_grip_aj.blend",
+    "sha256": "1d784445081875c6437e4f215ed6f5c84f267c3f24dc8bc67fbf3c868fc54139"
+  },
+  "winner": {
+    "passed": true,
+    "arms": {
+      "r": {
+        "S": [
+          -0.020662520080804825,
+          -0.21597102284431458,
+          1.2867019176483154
+        ],
+        "E": [
+          -0.19146548211574554,
+          -0.12036722898483276,
+          1.1719095706939697
+        ],
+        "W": [
+          -0.14000000059604645,
+          -0.3199999928474426,
+          1.0549999475479126
+        ],
+        "palm_z": -0.8192409873008728,
+        "orbit": 0,
+        "fit": {
+          "supination": -30.000000929370895,
+          "extension": -2.134434115628985e-06,
+          "deviation_radial": 1.280660469377391e-06,
+          "wrist_ellipse": 1.867881687523964e-14,
+          "native_lowerarm_axial_deg": -8.021344084970103,
+          "native_hand_axial_deg": -8.021331534528631,
+          "native_split_twist_sum_deg": -16.042675619498734,
+          "native_split_twist_difference_deg": -1.2550441482517272e-05,
+          "humerus_elevation_from_torso_down_deg": 35.26163023175621,
+          "humerus_neutral_transported_roll_deg": -16.92726905914323,
+          "clavicle_elevation_excursion_from_native_rest_deg": 6.3172535789294635,
+          "clavicle_protraction_excursion_from_native_rest_deg": -15.231223792008478,
+          "clavicle_source_relative_rotation_deg": 3.4696866236796714e-06,
+          "finger_axis_along_forearm_dot": 1.0000000968575478,
+          "signed_wrist_swing_deg": 0.0
+        },
+        "sup": -30,
+        "wrist_tilt": 0,
+        "contact_axis_fit": null
+      },
+      "l": {
+        "S": [
+          0.28916046023368835,
+          -0.2845408022403717,
+          1.0853111743927002
+        ],
+        "E": [
+          0.2112947404384613,
+          -0.31212133169174194,
+          0.8583129048347473
+        ],
+        "W": [
+          0.20000000298023224,
+          -0.4000000059604645,
+          0.6349999904632568
+        ],
+        "palm_z": 0.156983882188797,
+        "orbit": 320,
+        "fit": {
+          "supination": 63.24621569059359,
+          "extension": 9.690921190983845,
+          "deviation_radial": -10.151079185376929,
+          "wrist_ellipse": 0.865848496674114,
+          "native_lowerarm_axial_deg": -12.185160138502573,
+          "native_hand_axial_deg": -12.185142188598249,
+          "native_split_twist_sum_deg": -24.370302327100823,
+          "native_split_twist_difference_deg": -1.79499043326814e-05,
+          "humerus_elevation_from_torso_down_deg": 51.424825525200745,
+          "humerus_neutral_transported_roll_deg": -49.871075985830814,
+          "clavicle_elevation_excursion_from_native_rest_deg": 2.169536527982739,
+          "clavicle_protraction_excursion_from_native_rest_deg": 11.990953914506946,
+          "clavicle_source_relative_rotation_deg": 0.0,
+          "finger_axis_along_forearm_dot": 0.9698463110253215,
+          "signed_wrist_swing_deg": 14.106044111902431
+        },
+        "sup": 65,
+        "wrist_tilt": 10,
+        "contact_axis_fit": {
+          "left_tube_angle_deg": 17.513878919092242,
+          "right_crossbar_angle_deg": 10.109461872629248,
+          "left_station": 0.5161507046177263
+        }
+      }
+    },
+    "native_guard": {
+      "schema": "hoplite_r36_both_bind_hinge_upper_body_check/1",
+      "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+      "passed": true,
+      "strict_candidate_passed": true,
+      "historical_exact_source_exception": false,
+      "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+      "source_calibration_sha256": "c5dc0c5909d30f54fc86e5fe31dcbf6c232488f973210b26b12d196785f47adb",
+      "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.28916043043136597,
+            -0.28454089164733887,
+            1.0853111743927002
+          ],
+          "E_world_m": [
+            0.2112947702407837,
+            -0.31212130188941956,
+            0.8583128452301025
+          ],
+          "W_world_m": [
+            0.20000000298023224,
+            -0.4000000059604645,
+            0.6350000500679016
+          ],
+          "wrist": {
+            "supination": 63.246357514773536,
+            "extension": 9.690921624050462,
+            "deviation_radial": -10.15106010366066,
+            "palm_up": 0.15698382258415222,
+            "thumb_to_blade": null
+          },
+          "wrist_ellipse": 0.8658458198284931,
+          "elbow_flexion_deg": 21.504107932398455,
+          "native_lowerarm_axial_deg": -12.185160270679022,
+          "native_hand_axial_deg": -12.185142188598249,
+          "native_split_twist_sum_deg": -24.37030245927727,
+          "native_split_twist_difference_deg": -1.8082080771364417e-05,
+          "humerus_direction_in_torso_frame": [
+            0.08553668856620789,
+            -0.7770969867706299,
+            -0.6235412955284119
+          ],
+          "humerus_elevation_from_torso_down_deg": 51.424798204444066,
+          "humerus_neutral_transported_roll_deg": -49.871097555377915,
+          "native_hinge_plane_error_deg": 0.0,
+          "clavicle_direction_in_torso_frame": [
+            0.9213347434997559,
+            0.2856155335903168,
+            -0.26375383138656616
+          ],
+          "clavicle_outward_component": 0.9213347434997559,
+          "clavicle_elevation_deg": -15.29291840401369,
+          "clavicle_protraction_deg": -17.223536221770818,
+          "clavicle_elevation_excursion_from_native_rest_deg": 2.1695489196010342,
+          "clavicle_protraction_excursion_from_native_rest_deg": 11.990973967988879,
+          "clavicle_source_relative_rotation_deg": 0.0,
+          "native_proper_rotation_deg": {
+            "upperarm_l": 122.06711261214333,
+            "lowerarm_l": 42.136024000143884,
+            "hand_l": 131.38027667531304
+          },
+          "actual_arm_head_lengths_m": [
+            0.24156154772062177,
+            0.24024746467747427
+          ],
+          "minimum_margin_deg": {
+            "native_lowerarm_axial_deg": 27.81483972932098,
+            "native_hand_axial_deg": 27.81485781140175,
+            "native_split_twist_sum_deg": 55.62969754072273,
+            "native_split_twist_difference_deg": 2.9999819179192286,
+            "humerus_elevation_from_torso_down_deg": 68.57520179555593,
+            "humerus_neutral_transported_roll_deg": 25.128902444622085,
+            "native_hinge_plane_error_deg": 2.0,
+            "clavicle_elevation_excursion_from_native_rest_deg": 17.830451080398966,
+            "clavicle_protraction_excursion_from_native_rest_deg": 18.00902603201112,
+            "clavicle_source_relative_rotation_deg": 8.0,
+            "physical_forearm_supination": 1.7536424852264645
+          }
+        },
+        "r": {
+          "S_world_m": [
+            -0.02066253311932087,
+            -0.21597100794315338,
+            1.2867021560668945
+          ],
+          "E_world_m": [
+            -0.19146551191806793,
+            -0.12036727368831635,
+            1.1719095706939697
+          ],
+          "W_world_m": [
+            -0.13999998569488525,
+            -0.3199998736381531,
+            1.054999828338623
+          ],
+          "wrist": {
+            "supination": -30.00003927146468,
+            "extension": 4.909198465947265e-05,
+            "deviation_radial": -1.024528375501918e-05,
+            "palm_up": -0.819240927696228,
+            "thumb_to_blade": null
+          },
+          "wrist_ellipse": 4.5849661715231864e-12,
+          "elbow_flexion_deg": 105.59261586117643,
+          "native_lowerarm_axial_deg": -8.02133716394597,
+          "native_hand_axial_deg": -8.021334283003764,
+          "native_split_twist_sum_deg": -16.042671446949733,
+          "native_split_twist_difference_deg": -2.8809422190079204e-06,
+          "humerus_direction_in_torso_frame": [
+            -0.5137027502059937,
+            -0.26343342661857605,
+            -0.8165245652198792
+          ],
+          "humerus_elevation_from_torso_down_deg": 35.26161315628328,
+          "humerus_neutral_transported_roll_deg": -16.927297724210295,
+          "native_hinge_plane_error_deg": 0.0,
+          "clavicle_direction_in_torso_frame": [
+            -0.672579824924469,
+            0.7103657126426697,
+            -0.20740510523319244
+          ],
+          "clavicle_outward_component": 0.672579824924469,
+          "clavicle_elevation_deg": -11.970327975238286,
+          "clavicle_protraction_deg": -46.565089392670934,
+          "clavicle_elevation_excursion_from_native_rest_deg": 6.317306816776453,
+          "clavicle_protraction_excursion_from_native_rest_deg": -15.231238327884483,
+          "clavicle_source_relative_rotation_deg": 5.4689017220419285e-06,
+          "native_proper_rotation_deg": {
+            "upperarm_r": 49.279013964870614,
+            "lowerarm_r": 48.09947661813884,
+            "hand_r": 19.33581670431688
+          },
+          "actual_arm_head_lengths_m": [
+            0.22691643749943868,
+            0.2370016091543986
+          ],
+          "minimum_margin_deg": {
+            "native_lowerarm_axial_deg": 31.978662836054028,
+            "native_hand_axial_deg": 31.978665716996236,
+            "native_split_twist_sum_deg": 63.95732855305027,
+            "native_split_twist_difference_deg": 2.999997119057781,
+            "humerus_elevation_from_torso_down_deg": 84.73838684371671,
+            "humerus_neutral_transported_roll_deg": 58.07270227578971,
+            "native_hinge_plane_error_deg": 2.0,
+            "clavicle_elevation_excursion_from_native_rest_deg": 13.682693183223547,
+            "clavicle_protraction_excursion_from_native_rest_deg": 14.768761672115517,
+            "clavicle_source_relative_rotation_deg": 7.999994531098278,
+            "physical_forearm_supination": 34.99996072853532
+          }
+        }
+      },
+      "moving_torso_frame_columns_left_back_up": [
+        [
+          0.9155046939849854,
+          0.3211953938007355,
+          0.24224896728992462
+        ],
+        [
+          -0.061112526804208755,
+          0.706192672252655,
+          -0.705377459526062
+        ],
+        [
+          -0.3976384103298187,
+          0.6309720873832703,
+          0.666151762008667
+        ]
+      ],
+      "structural_maxima": {
+        "scale_error": 5.960464477539062e-07,
+        "finger_basis_error": 8.940696716308594e-08,
+        "joint_location_error_m": 3.7420629127234063e-07,
+        "native_orthogonality_error": 6.705522537231445e-08
+      },
+      "strict_candidate_failures": [],
+      "failures": [],
+      "protected_finger_count": 40,
+      "scene_saved": false,
+      "guard_script": {
+        "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+        "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+      },
+      "both_source_hinge_correction": {
+        "arms": {
+          "l": {
+            "corrected_hinge_local": [
+              -0.5621134042739868,
+              -3.315508081414009e-07,
+              0.8270601034164429
+            ],
+            "historical_hinge_local": [
+              -0.3111875057220459,
+              2.3283060812673284e-08,
+              0.9503484964370728
+            ],
+            "original_rest_hinge_cross_magnitude_m2": 0.051201819654136206,
+            "original_rest_hinge_world": [
+              0.3454970419406891,
+              -0.5242022275924683,
+              0.7783596515655518
+            ],
+            "source_axis_discrepancy_deg": 16.071274607594507
+          },
+          "r": {
+            "corrected_hinge_local": [
+              -0.9887166023254395,
+              6.370246978804062e-07,
+              0.14979805052280426
+            ],
+            "historical_hinge_local": [
+              -0.46702948212623596,
+              2.607703493140434e-07,
+              -0.8842418193817139
+            ],
+            "original_rest_hinge_cross_magnitude_m2": 0.04567096624902773,
+            "original_rest_hinge_world": [
+              0.9544973373413086,
+              -0.2904370129108429,
+              -0.0676836147904396
+            ],
+            "source_axis_discrepancy_deg": 70.77358006640421
+          }
+        },
+        "corrected_guard_script": {
+          "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+          "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+        },
+        "derivation": "Immutable ORIGINAL native rest heads: normalize((S-E) cross (W-E)), converted by ORIGINAL upper-arm rest rotation. No fitted pose or clinical cap inferred.",
+        "historical_r34_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "physical_caps_changed": false,
+        "source_key_rest_fingers_changed": false
+      }
+    },
+    "legs": {
+      "l": {
+        "knee_flex_deg": 26.440936107399565,
+        "S": [
+          0.09059999883174896,
+          -0.0021424675360322,
+          0.8522778749465942
+        ],
+        "E": [
+          0.12363963574171066,
+          -0.11158011853694916,
+          0.4836631417274475
+        ],
+        "F": [
+          0.1599999964237213,
+          -0.03999999910593033,
+          0.07800000160932541
+        ],
+        "forward_bend_dot": 0.09119832515716553,
+        "length_errors": [
+          4.418969468122924e-09,
+          7.372172705633062e-09
+        ]
+      },
+      "r": {
+        "knee_flex_deg": 26.720323287851645,
+        "S": [
+          -0.09059999883174896,
+          -0.0021424684673547745,
+          0.852277934551239
+        ],
+        "E": [
+          -0.12432205677032471,
+          -0.08126360177993774,
+          0.47604960203170776
+        ],
+        "F": [
+          -0.1599999964237213,
+          0.02500000037252903,
+          0.07800000160932541
+        ],
+        "forward_bend_dot": 0.09219750016927719,
+        "length_errors": [
+          4.7726872620668104e-08,
+          5.653172002739737e-08
+        ]
+      }
+    },
+    "geometry": {
+      "shield_cuirass": {
+        "narrow_phase": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "selected_shield_triangles": 2506,
+        "selected_coat_triangles": 1344
+      },
+      "l": {
+        "new_skin_faces_vs_original": [
+          [
+            189,
+            194,
+            97
+          ],
+          [
+            194,
+            11,
+            97
+          ]
+        ],
+        "new_skin_faces_vs_refused_seed": null,
+        "coat": {
+          "crossing": 138,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "full_arm_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "full_arm_shield_selection": {
+          "objects": [
+            {
+              "object": "Male_Peasant_Arms",
+              "evaluated_vertices": 3315,
+              "selected_triangles": 934
+            },
+            {
+              "object": "Byzantine_Padded_Sleeve_L",
+              "evaluated_vertices": 1664,
+              "selected_triangles": 3328
+            }
+          ],
+          "selected_triangles": 4262,
+          "selected_vertices": 2235,
+          "distal_filter": false,
+          "dominant_side_arm_weight_exclusive": 0.8,
+          "required_native_groups": [
+            "upperarm_l",
+            "lowerarm_l",
+            "hand_l"
+          ],
+          "boundary_exclusion": "All three triangle vertices require summed side upperarm/lowerarm/hand weight >0.8. Opposite side, low/mixed arm-weight torso attachments and mixed-boundary triangles remain outside this selection. No proximal65percent crop."
+        },
+        "skin_selected_triangles": 757,
+        "equipped_selected_triangles": 3393
+      },
+      "r": {
+        "new_skin_faces_vs_original": [
+          [
+            460,
+            612,
+            461
+          ],
+          [
+            461,
+            612,
+            641
+          ],
+          [
+            461,
+            641,
+            637
+          ],
+          [
+            463,
+            601,
+            611
+          ],
+          [
+            463,
+            611,
+            494
+          ],
+          [
+            530,
+            601,
+            463
+          ],
+          [
+            530,
+            604,
+            601
+          ],
+          [
+            552,
+            569,
+            639
+          ],
+          [
+            552,
+            639,
+            638
+          ],
+          [
+            553,
+            569,
+            552
+          ],
+          [
+            618,
+            552,
+            629
+          ],
+          [
+            618,
+            553,
+            552
+          ],
+          [
+            629,
+            552,
+            638
+          ],
+          [
+            629,
+            638,
+            642
+          ],
+          [
+            637,
+            604,
+            530
+          ],
+          [
+            637,
+            641,
+            604
+          ],
+          [
+            638,
+            578,
+            561
+          ],
+          [
+            638,
+            639,
+            578
+          ],
+          [
+            642,
+            638,
+            561
+          ],
+          [
+            2056,
+            2057,
+            2081
+          ],
+          [
+            2056,
+            2081,
+            2080
+          ],
+          [
+            2057,
+            2058,
+            2082
+          ],
+          [
+            2057,
+            2082,
+            2081
+          ],
+          [
+            2058,
+            2140,
+            2059
+          ],
+          [
+            2059,
+            2055,
+            2168
+          ],
+          [
+            2059,
+            2168,
+            2169
+          ],
+          [
+            2063,
+            2171,
+            2173
+          ],
+          [
+            2064,
+            2063,
+            2173
+          ],
+          [
+            2064,
+            2172,
+            2174
+          ],
+          [
+            2064,
+            2173,
+            2172
+          ],
+          [
+            2064,
+            2174,
+            2149
+          ],
+          [
+            2070,
+            2069,
+            2111
+          ],
+          [
+            2080,
+            2081,
+            2085
+          ],
+          [
+            2080,
+            2085,
+            2084
+          ],
+          [
+            2084,
+            2085,
+            2147
+          ],
+          [
+            2084,
+            2147,
+            2146
+          ],
+          [
+            2111,
+            2069,
+            2149
+          ],
+          [
+            2139,
+            2058,
+            2057
+          ],
+          [
+            2139,
+            2140,
+            2058
+          ],
+          [
+            2140,
+            2055,
+            2059
+          ],
+          [
+            2146,
+            2147,
+            2070
+          ],
+          [
+            2147,
+            2069,
+            2070
+          ],
+          [
+            2147,
+            2148,
+            2069
+          ],
+          [
+            2148,
+            2064,
+            2149
+          ],
+          [
+            2148,
+            2149,
+            2069
+          ],
+          [
+            2169,
+            2168,
+            2275
+          ],
+          [
+            2169,
+            2275,
+            2260
+          ],
+          [
+            2172,
+            2173,
+            2240
+          ]
+        ],
+        "new_skin_faces_vs_refused_seed": null,
+        "coat": {
+          "crossing": 517,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "full_arm_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "full_arm_shield_selection": {
+          "objects": [
+            {
+              "object": "Male_Peasant_Arms",
+              "evaluated_vertices": 3315,
+              "selected_triangles": 976
+            },
+            {
+              "object": "Byzantine_Padded_Sleeve_R",
+              "evaluated_vertices": 1664,
+              "selected_triangles": 3328
+            }
+          ],
+          "selected_triangles": 4304,
+          "selected_vertices": 2258,
+          "distal_filter": false,
+          "dominant_side_arm_weight_exclusive": 0.8,
+          "required_native_groups": [
+            "upperarm_r",
+            "lowerarm_r",
+            "hand_r"
+          ],
+          "boundary_exclusion": "All three triangle vertices require summed side upperarm/lowerarm/hand weight >0.8. Opposite side, low/mixed arm-weight torso attachments and mixed-boundary triangles remain outside this selection. No proximal65percent crop."
+        },
+        "skin_selected_triangles": 799,
+        "equipped_selected_triangles": 3478
+      }
+    },
+    "tool_matrix": [
+      [
+        0.8858113288879395,
+        0.02647414803504944,
+        0.46328985691070557,
+        -0.06297752261161804
+      ],
+      [
+        0.09962198883295059,
+        -0.9859426021575928,
+        -0.13413694500923157,
+        -0.3846527636051178
+      ],
+      [
+        0.4532260596752167,
+        0.1649738848209381,
+        -0.8759964108467102,
+        1.0053207874298096
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "declared_G": {
+      "l": [
+        [
+          0.2945875823497772,
+          -0.7428790926933289,
+          0.6011227965354919,
+          0.0635804831981659
+        ],
+        [
+          0.9263941049575806,
+          0.06761135160923004,
+          -0.37043535709381104,
+          -0.038999684154987335
+        ],
+        [
+          0.23454594612121582,
+          0.6660024523735046,
+          0.7081164717674255,
+          0.44829311966896057
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "r": [
+        [
+          0.10838530957698822,
+          -0.16409039497375488,
+          0.9804727435112,
+          -0.039270661771297455
+        ],
+        [
+          0.6054616570472717,
+          0.7931486964225769,
+          0.06581002473831177,
+          -0.057587265968322754
+        ],
+        [
+          -0.7884595394134521,
+          0.5865060091018677,
+          0.18531623482704163,
+          -0.08787481486797333
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "feet": {
+      "l": [
+        [
+          0.9998657703399658,
+          0.007972417399287224,
+          0.014319402165710926,
+          0.1599999964237213
+        ],
+        [
+          0.001376821892336011,
+          -0.911483108997345,
+          0.4113340377807617,
+          -0.03999999910593033
+        ],
+        [
+          0.016331233084201813,
+          -0.41125917434692383,
+          -0.9113720655441284,
+          0.07800000160932541
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "r": [
+        [
+          0.999865710735321,
+          -0.007972422055900097,
+          -0.014318324625492096,
+          -0.1599999964237213
+        ],
+        [
+          -0.0013772922102361917,
+          -0.9114835262298584,
+          0.41133415699005127,
+          0.02500000037252903
+        ],
+        [
+          -0.016330240294337273,
+          -0.41125935316085815,
+          -0.9113723039627075,
+          0.07800000160932541
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "actual_grasp_verified": false,
+    "equipped_contacts_open": true,
+    "contact_axis_fit": {
+      "left_tube_angle_deg": 17.513878919092242,
+      "right_crossbar_angle_deg": 10.109461872629248,
+      "left_station": 0.5161507046177263
+    },
+    "blade_bottom_z": 0.03210772946476936
+  },
+  "trials": [
+    {
+      "side": "r",
+      "guide_orbit": 0,
+      "sup": -30,
+      "wrist_tilt": 0,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 320,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination",
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination",
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 325,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination",
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination",
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 330,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": [
+        "supination"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 65,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination",
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 62.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "supination",
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 60,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 57.5,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": -10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 10,
+      "radial_tilt": 10,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": -10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": -5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 0,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 5,
+      "reasons": []
+    },
+    {
+      "side": "l",
+      "guide_orbit": 335,
+      "sup": 55,
+      "wrist_tilt": 15,
+      "radial_tilt": 10,
+      "reasons": [
+        "wrist_ellipse"
+      ]
+    }
+  ],
+  "author_approved": false,
+  "installed": false,
+  "scope": "Reference arm landmarks first; fit original closed-finger tube direction with native wrist tilt. Exact surface contact/equipped clearance pending."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "hoplite_r43_neutral_root_cameras/1",
+  "source_scene_sha256": "c4542453638b3f1b170dbff6c7cb1c1c49f9c1ffd0386394f672ff26ba846ed3",
+  "basis": "Saved hip heads left-minus-right is +X; forward is -Y. Native orthographic profiles.",
+  "camera_heading_basis": "Native neutral root: hip lateral +X, facing -Y; fixed cardinal orthographic cameras",
+  "camera_directions": {
+    "front": [
+      0,
+      -1,
+      0
+    ],
+    "back": [
+      0,
+      1,
+      0
+    ],
+    "left": [
+      1,
+      0,
+      0
+    ],
+    "right": [
+      -1,
+      0,
+      0
+    ]
+  }
+}

@@ -1270,3 +1270,5 @@ The author rejects R7 rolled-over right wrist and the sword pointing behind him.
 ## Wildlife animation author direction2026-10-09
 
 No new corpse-removal animation or mechanic; retain final grounded corpses. Wolf pups/juvenile states have no native audited requirement; gazelle fawn/sex coverage remains. Prefer whole pre-made animations and preserve all approved rests. Native bear/boar actions and isolated CC0 Pig Death donor are review candidates in the landscape companion3cfd544f39; do not count previews as export/live acceptance. Exact20-action evidence/remaining work in docs/art/ANIMAL_NATIVE_ACTIONS_2026-10-09.md and C-LAND-03.
+
+2026-10-09 Hoplite fresh shovel reset (author direction): retire all prior dig shovel/pose/action development and fit new end-grip model to three marked reference views. Preserve historical approvals and character/anatomy source, but do not use p14 body or old sockets as active pose. R43 AJ is one static draft, not equipped/grasp or motion approval; LEFT underhand and RIGHT overhand end grip, wrist tilt within original limits. Native views and actual surface/equipment review precede animation or transfer.

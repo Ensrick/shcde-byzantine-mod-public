@@ -1,0 +1,48 @@
+{
+  "schema": "hoplite_native_static_board/1",
+  "scope": "Unscaled native image copies with label margins only; no motion or approval claim.",
+  "render_manifest": "art/hoplite/actions/dig_dgrip_reset_r43/out/review_aj/render_manifest.json",
+  "render_manifest_sha256": "cee2ee71819477c4c1568c5b5e183e560db76d40ada7b5eeb80c8de21745fc70",
+  "source_scene": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_end_grip_aj.blend",
+  "source_sha256": "1d784445081875c6437e4f215ed6f5c84f267c3f24dc8bc67fbf3c868fc54139",
+  "native_images": [
+    {
+      "view": "front",
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/review_aj/front/f00001.png",
+      "sha256": "198db81b2840cb9058827d8fddae59affa2687328c1c7f64b380dfc9f32f0ca5",
+      "size": [
+        600,
+        600
+      ]
+    },
+    {
+      "view": "back",
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/review_aj/back/f00001.png",
+      "sha256": "09a0ff05465118e69f0445b91685875195af025e5fdb5356b7187012f87807d4",
+      "size": [
+        600,
+        600
+      ]
+    },
+    {
+      "view": "left",
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/review_aj/left/f00001.png",
+      "sha256": "7b8ecad2ea3b02fea0a60640c37e65adbf1e1946248d87b99ff175b73a7ff459",
+      "size": [
+        600,
+        600
+      ]
+    },
+    {
+      "view": "right",
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/review_aj/right/f00001.png",
+      "sha256": "74b510da808141d726c5aed3a1f8629195906b4749e34710b62c7929bdf39346",
+      "size": [
+        600,
+        600
+      ]
+    }
+  ],
+  "output": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_stance_4view_aj.png",
+  "output_sha256": "380db304331bba96e72bb3959094f5c562c8bdcf39f03180042d04a01f28e667"
+}

@@ -1,0 +1,1993 @@
+{
+  "schema": "hoplite_r43_fresh_static/1",
+  "saved": false,
+  "trials": [
+    {
+      "lean": 30,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 15, 'deviation_radial': 12, 'native_native_lowerarm_axial_deg': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 18, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 9, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 9, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 49, 'deviation_radial': 20, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 15, 'deviation_radial': 12, 'native_native_lowerarm_axial_deg': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 18, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 9, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 9, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 49, 'deviation_radial': 20, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 15, 'deviation_radial': 12, 'native_native_lowerarm_axial_deg': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 18, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 9, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 9, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 49, 'deviation_radial': 20, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {
+        "r": {
+          "fit": {
+            "supination": -6.498249723460297,
+            "extension": -3.095919867104792,
+            "deviation_radial": 0.8333483190471545,
+            "palm_up": -0.9156588912010193,
+            "thumb_to_blade": 0.9786861948668957,
+            "side": "r",
+            "elbow": [
+              -0.1278458684682846,
+              0.033356841653585434,
+              1.1574735641479492
+            ],
+            "shoulder": [
+              -0.14829014241695404,
+              -0.17875616252422333,
+              1.23545503616333
+            ],
+            "wrist": [
+              -0.17521513998508453,
+              0.24617153406143188,
+              1.0645442008972168
+            ],
+            "elbow_flexion": 17.038339007747368,
+            "swivel_delta_deg": -122.885,
+            "cost": 184.6971499460902,
+            "upperarm_quaternion": [
+              0.5571790933609009,
+              -0.13671094179153442,
+              -0.8105141520500183,
+              0.11801958084106445
+            ],
+            "upperarm_rotation_delta_quaternion": null,
+            "upperarm_rotation_step_deg": 71.59311203786453,
+            "upperarm_rotation_prediction_error_deg": null,
+            "cost_components": {
+              "guide": 8.464176859706638,
+              "continuity": 1.9634675833319795,
+              "clearance": 0.0,
+              "upper_rotation": 174.2695055030516,
+              "wrist_boundary_margin": 0.0
+            },
+            "candidate_count": 109,
+            "full_circle_fallback": true,
+            "rejections": {
+              "supination": 47,
+              "native_humerus_neutral_transported_roll_deg": 22
+            },
+            "clearance_m": {},
+            "clearance_status": "not_checked",
+            "reach_error_m": 0.0,
+            "elbow_step_m": null,
+            "target_hand_matrix": [
+              [
+                -0.33575180172920227,
+                0.12860675156116486,
+                0.933129608631134,
+                -0.17521513998508453
+              ],
+              [
+                0.3238154947757721,
+                -0.9145005941390991,
+                0.24255196750164032,
+                0.24617153406143188
+              ],
+              [
+                0.8845416307449341,
+                0.38359957933425903,
+                0.2654009759426117,
+                1.0645442008972168
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_physical": {
+              "supination": -6.498249723460297,
+              "extension": -3.095919867104792,
+              "deviation_radial": 0.8333483190471545,
+              "wrist_ellipse": 0.020158256029173517,
+              "native_lowerarm_axial_deg": 24.004593563527855,
+              "native_hand_axial_deg": 24.00445764789466,
+              "native_split_twist_sum_deg": 48.009051211422516,
+              "native_split_twist_difference_deg": 0.00013591563319437228,
+              "humerus_elevation_from_torso_down_deg": 30.354313482925882,
+              "humerus_neutral_transported_roll_deg": 75.00031399504188,
+              "clavicle_elevation_excursion_from_native_rest_deg": 6.317265797452652,
+              "clavicle_protraction_excursion_from_native_rest_deg": -15.23124099774239,
+              "clavicle_source_relative_rotation_deg": 8.811492168985572e-06
+            },
+            "motion_review": {},
+            "unwrapped_total_twist_deg": 48.00918648086427,
+            "world_quaternions": {
+              "upperarm_r": [
+                0.5571790933609009,
+                -0.13671094179153442,
+                -0.8105141520500183,
+                0.11801958084106445
+              ],
+              "lowerarm_r": [
+                0.7032982707023621,
+                -0.074314184486866,
+                -0.6740508675575256,
+                0.21331754326820374
+              ],
+              "hand_r": [
+                0.061538081616163254,
+                0.5730070471763611,
+                0.19738951325416565,
+                0.7930406332015991
+              ]
+            },
+            "native_basis_quaternions": {
+              "upperarm_r": [
+                0.8214101195335388,
+                -0.47590357065200806,
+                0.28762584924697876,
+                -0.12677781283855438
+              ],
+              "lowerarm_r": [
+                0.9159289598464966,
+                -0.35093018412590027,
+                0.194724902510643,
+                0.0020945605356246233
+              ],
+              "hand_r": [
+                0.14474894106388092,
+                0.9733778238296509,
+                -0.03282343968749046,
+                0.1746596395969391
+              ]
+            },
+            "rotation_delta_quaternions": {},
+            "source_hinge": "original_bent_R_rest_plane",
+            "guard_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "elbow_guide": [
+              -0.23829014599323273,
+              -0.18875616788864136,
+              1.0054550170898438
+            ]
+          },
+          "orbit": 120,
+          "S": [
+            -0.14829014241695404,
+            -0.17875616252422333,
+            1.23545503616333
+          ],
+          "E": [
+            -0.1278458684682846,
+            0.033356841653585434,
+            1.1574735641479492
+          ],
+          "W": [
+            -0.17521513998508453,
+            0.24617153406143188,
+            1.0645442008972168
+          ],
+          "palm_z": -0.9156588912010193
+        }
+      },
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'extension': 26}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r arm target unreachable: 0.469906 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "l",
+          "orbit": 60,
+          "reason": "l arm target unreachable: 0.631915 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 90,
+          "reason": "l arm target unreachable: 0.603395 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 120,
+          "reason": "l arm target unreachable: 0.564186 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 150,
+          "reason": "l arm target unreachable: 0.523682 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 180,
+          "reason": "l arm target unreachable: 0.493663 m, lengths 0.241561 + 0.240248"
+        }
+      ],
+      "passed": false,
+      "error": "No protected l grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {
+        "r": {
+          "fit": {
+            "supination": -6.498249723460297,
+            "extension": -3.095919867104792,
+            "deviation_radial": 0.8333483190471545,
+            "palm_up": -0.9156588912010193,
+            "thumb_to_blade": 0.9786861948668957,
+            "side": "r",
+            "elbow": [
+              -0.1278458684682846,
+              0.033356841653585434,
+              1.1574735641479492
+            ],
+            "shoulder": [
+              -0.14829014241695404,
+              -0.17875616252422333,
+              1.23545503616333
+            ],
+            "wrist": [
+              -0.17521513998508453,
+              0.24617153406143188,
+              1.0645442008972168
+            ],
+            "elbow_flexion": 17.038339007747368,
+            "swivel_delta_deg": -122.885,
+            "cost": 184.6971499460902,
+            "upperarm_quaternion": [
+              0.5571790933609009,
+              -0.13671094179153442,
+              -0.8105141520500183,
+              0.11801958084106445
+            ],
+            "upperarm_rotation_delta_quaternion": null,
+            "upperarm_rotation_step_deg": 71.59311203786453,
+            "upperarm_rotation_prediction_error_deg": null,
+            "cost_components": {
+              "guide": 8.464176859706638,
+              "continuity": 1.9634675833319795,
+              "clearance": 0.0,
+              "upper_rotation": 174.2695055030516,
+              "wrist_boundary_margin": 0.0
+            },
+            "candidate_count": 109,
+            "full_circle_fallback": true,
+            "rejections": {
+              "supination": 47,
+              "native_humerus_neutral_transported_roll_deg": 22
+            },
+            "clearance_m": {},
+            "clearance_status": "not_checked",
+            "reach_error_m": 0.0,
+            "elbow_step_m": null,
+            "target_hand_matrix": [
+              [
+                -0.33575180172920227,
+                0.12860675156116486,
+                0.933129608631134,
+                -0.17521513998508453
+              ],
+              [
+                0.3238154947757721,
+                -0.9145005941390991,
+                0.24255196750164032,
+                0.24617153406143188
+              ],
+              [
+                0.8845416307449341,
+                0.38359957933425903,
+                0.2654009759426117,
+                1.0645442008972168
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_physical": {
+              "supination": -6.498249723460297,
+              "extension": -3.095919867104792,
+              "deviation_radial": 0.8333483190471545,
+              "wrist_ellipse": 0.020158256029173517,
+              "native_lowerarm_axial_deg": 24.004593563527855,
+              "native_hand_axial_deg": 24.00445764789466,
+              "native_split_twist_sum_deg": 48.009051211422516,
+              "native_split_twist_difference_deg": 0.00013591563319437228,
+              "humerus_elevation_from_torso_down_deg": 30.354313482925882,
+              "humerus_neutral_transported_roll_deg": 75.00031399504188,
+              "clavicle_elevation_excursion_from_native_rest_deg": 6.317265797452652,
+              "clavicle_protraction_excursion_from_native_rest_deg": -15.23124099774239,
+              "clavicle_source_relative_rotation_deg": 8.811492168985572e-06
+            },
+            "motion_review": {},
+            "unwrapped_total_twist_deg": 48.00918648086427,
+            "world_quaternions": {
+              "upperarm_r": [
+                0.5571790933609009,
+                -0.13671094179153442,
+                -0.8105141520500183,
+                0.11801958084106445
+              ],
+              "lowerarm_r": [
+                0.7032982707023621,
+                -0.074314184486866,
+                -0.6740508675575256,
+                0.21331754326820374
+              ],
+              "hand_r": [
+                0.061538081616163254,
+                0.5730070471763611,
+                0.19738951325416565,
+                0.7930406332015991
+              ]
+            },
+            "native_basis_quaternions": {
+              "upperarm_r": [
+                0.8214101195335388,
+                -0.47590357065200806,
+                0.28762584924697876,
+                -0.12677781283855438
+              ],
+              "lowerarm_r": [
+                0.9159289598464966,
+                -0.35093018412590027,
+                0.194724902510643,
+                0.0020945605356246233
+              ],
+              "hand_r": [
+                0.14474894106388092,
+                0.9733778238296509,
+                -0.03282343968749046,
+                0.1746596395969391
+              ]
+            },
+            "rotation_delta_quaternions": {},
+            "source_hinge": "original_bent_R_rest_plane",
+            "guard_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "elbow_guide": [
+              -0.23829014599323273,
+              -0.18875616788864136,
+              1.0054550170898438
+            ]
+          },
+          "orbit": 120,
+          "S": [
+            -0.14829014241695404,
+            -0.17875616252422333,
+            1.23545503616333
+          ],
+          "E": [
+            -0.1278458684682846,
+            0.033356841653585434,
+            1.1574735641479492
+          ],
+          "W": [
+            -0.17521513998508453,
+            0.24617153406143188,
+            1.0645442008972168
+          ],
+          "palm_z": -0.9156588912010193
+        }
+      },
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'extension': 26}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r arm target unreachable: 0.469906 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "l",
+          "orbit": 60,
+          "reason": "l arm target unreachable: 0.622747 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 90,
+          "reason": "l arm target unreachable: 0.593788 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 120,
+          "reason": "l arm target unreachable: 0.553899 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 150,
+          "reason": "l arm target unreachable: 0.512582 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 180,
+          "reason": "l arm target unreachable: 0.481872 m, lengths 0.241561 + 0.240248"
+        }
+      ],
+      "passed": false,
+      "error": "No protected l grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {
+        "r": {
+          "fit": {
+            "supination": -6.498249723460297,
+            "extension": -3.095919867104792,
+            "deviation_radial": 0.8333483190471545,
+            "palm_up": -0.9156588912010193,
+            "thumb_to_blade": 0.9786861948668957,
+            "side": "r",
+            "elbow": [
+              -0.1278458684682846,
+              0.033356841653585434,
+              1.1574735641479492
+            ],
+            "shoulder": [
+              -0.14829014241695404,
+              -0.17875616252422333,
+              1.23545503616333
+            ],
+            "wrist": [
+              -0.17521513998508453,
+              0.24617153406143188,
+              1.0645442008972168
+            ],
+            "elbow_flexion": 17.038339007747368,
+            "swivel_delta_deg": -122.885,
+            "cost": 184.6971499460902,
+            "upperarm_quaternion": [
+              0.5571790933609009,
+              -0.13671094179153442,
+              -0.8105141520500183,
+              0.11801958084106445
+            ],
+            "upperarm_rotation_delta_quaternion": null,
+            "upperarm_rotation_step_deg": 71.59311203786453,
+            "upperarm_rotation_prediction_error_deg": null,
+            "cost_components": {
+              "guide": 8.464176859706638,
+              "continuity": 1.9634675833319795,
+              "clearance": 0.0,
+              "upper_rotation": 174.2695055030516,
+              "wrist_boundary_margin": 0.0
+            },
+            "candidate_count": 109,
+            "full_circle_fallback": true,
+            "rejections": {
+              "supination": 47,
+              "native_humerus_neutral_transported_roll_deg": 22
+            },
+            "clearance_m": {},
+            "clearance_status": "not_checked",
+            "reach_error_m": 0.0,
+            "elbow_step_m": null,
+            "target_hand_matrix": [
+              [
+                -0.33575180172920227,
+                0.12860675156116486,
+                0.933129608631134,
+                -0.17521513998508453
+              ],
+              [
+                0.3238154947757721,
+                -0.9145005941390991,
+                0.24255196750164032,
+                0.24617153406143188
+              ],
+              [
+                0.8845416307449341,
+                0.38359957933425903,
+                0.2654009759426117,
+                1.0645442008972168
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_physical": {
+              "supination": -6.498249723460297,
+              "extension": -3.095919867104792,
+              "deviation_radial": 0.8333483190471545,
+              "wrist_ellipse": 0.020158256029173517,
+              "native_lowerarm_axial_deg": 24.004593563527855,
+              "native_hand_axial_deg": 24.00445764789466,
+              "native_split_twist_sum_deg": 48.009051211422516,
+              "native_split_twist_difference_deg": 0.00013591563319437228,
+              "humerus_elevation_from_torso_down_deg": 30.354313482925882,
+              "humerus_neutral_transported_roll_deg": 75.00031399504188,
+              "clavicle_elevation_excursion_from_native_rest_deg": 6.317265797452652,
+              "clavicle_protraction_excursion_from_native_rest_deg": -15.23124099774239,
+              "clavicle_source_relative_rotation_deg": 8.811492168985572e-06
+            },
+            "motion_review": {},
+            "unwrapped_total_twist_deg": 48.00918648086427,
+            "world_quaternions": {
+              "upperarm_r": [
+                0.5571790933609009,
+                -0.13671094179153442,
+                -0.8105141520500183,
+                0.11801958084106445
+              ],
+              "lowerarm_r": [
+                0.7032982707023621,
+                -0.074314184486866,
+                -0.6740508675575256,
+                0.21331754326820374
+              ],
+              "hand_r": [
+                0.061538081616163254,
+                0.5730070471763611,
+                0.19738951325416565,
+                0.7930406332015991
+              ]
+            },
+            "native_basis_quaternions": {
+              "upperarm_r": [
+                0.8214101195335388,
+                -0.47590357065200806,
+                0.28762584924697876,
+                -0.12677781283855438
+              ],
+              "lowerarm_r": [
+                0.9159289598464966,
+                -0.35093018412590027,
+                0.194724902510643,
+                0.0020945605356246233
+              ],
+              "hand_r": [
+                0.14474894106388092,
+                0.9733778238296509,
+                -0.03282343968749046,
+                0.1746596395969391
+              ]
+            },
+            "rotation_delta_quaternions": {},
+            "source_hinge": "original_bent_R_rest_plane",
+            "guard_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "elbow_guide": [
+              -0.23829014599323273,
+              -0.18875616788864136,
+              1.0054550170898438
+            ]
+          },
+          "orbit": 120,
+          "S": [
+            -0.14829014241695404,
+            -0.17875616252422333,
+            1.23545503616333
+          ],
+          "E": [
+            -0.1278458684682846,
+            0.033356841653585434,
+            1.1574735641479492
+          ],
+          "W": [
+            -0.17521513998508453,
+            0.24617153406143188,
+            1.0645442008972168
+          ],
+          "palm_z": -0.9156588912010193
+        }
+      },
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'extension': 26}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r arm target unreachable: 0.469906 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "l",
+          "orbit": 60,
+          "reason": "l arm target unreachable: 0.643442 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 90,
+          "reason": "l arm target unreachable: 0.615457 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 120,
+          "reason": "l arm target unreachable: 0.577068 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 150,
+          "reason": "l arm target unreachable: 0.537535 m, lengths 0.241561 + 0.240248"
+        },
+        {
+          "side": "l",
+          "orbit": 180,
+          "reason": "l arm target unreachable: 0.508335 m, lengths 0.241561 + 0.240248"
+        }
+      ],
+      "passed": false,
+      "error": "No protected l grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 8, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 30}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 50, 'deviation_radial': 19, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 8, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 30}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 50, 'deviation_radial': 19, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 8, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 30}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 50, 'deviation_radial': 19, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 10, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 7, 'deviation_radial': 21}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 24, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 23, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'deviation_radial': 10, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 10, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 7, 'deviation_radial': 21}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 24, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 23, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'deviation_radial': 10, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 30,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 10, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 7, 'deviation_radial': 21}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 24, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 23, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'deviation_radial': 10, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 4}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 19, 'native_native_lowerarm_axial_deg': 2, 'deviation_radial': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 10, 'native_native_lowerarm_axial_deg': 4, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 5, 'deviation_radial': 21, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'deviation_radial': 24, 'extension': 2}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 19, 'native_native_lowerarm_axial_deg': 2, 'deviation_radial': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 10, 'native_native_lowerarm_axial_deg': 4, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 5, 'deviation_radial': 21, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'deviation_radial': 24, 'extension': 2}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 19, 'native_native_lowerarm_axial_deg': 2, 'deviation_radial': 7}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 10, 'native_native_lowerarm_axial_deg': 4, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 5, 'deviation_radial': 21, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 11, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'deviation_radial': 24, 'extension': 2}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r arm target unreachable: 0.482084 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r arm target unreachable: 0.495291 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r arm target unreachable: 0.487357 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 14, 'native_wrist_ellipse': 1, 'native_humerus_neutral_transported_roll_deg': 1, 'native_native_lowerarm_axial_deg': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 27}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r arm target unreachable: 0.482084 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r arm target unreachable: 0.495291 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r arm target unreachable: 0.487357 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 14, 'native_wrist_ellipse': 1, 'native_humerus_neutral_transported_roll_deg': 1, 'native_native_lowerarm_axial_deg': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 27}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r arm target unreachable: 0.482084 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r arm target unreachable: 0.495291 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r arm target unreachable: 0.487357 m, lengths 0.226916 + 0.237002"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 14, 'native_wrist_ellipse': 1, 'native_humerus_neutral_transported_roll_deg': 1, 'native_native_lowerarm_axial_deg': 10}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 72}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 27}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 7, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 12, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 21, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 7, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 12, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 21, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 7, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 12, 'deviation_radial': 17}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 42, 'deviation_radial': 25, 'extension': 5}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 21, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 15, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'extension': 8, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 27}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 7, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 49, 'deviation_radial': 10, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 27, 'extension': 1}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 15, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'extension': 8, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 27}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 7, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 49, 'deviation_radial': 10, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 27, 'extension': 1}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 35,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 15, 'deviation_radial': 12}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 47, 'extension': 8, 'deviation_radial': 18}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 27}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 7, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 49, 'deviation_radial': 10, 'extension': 14}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 27, 'extension': 1}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 13, 'deviation_radial': 15, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 27, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 51, 'deviation_radial': 16, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 13, 'deviation_radial': 15, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 27, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 51, 'deviation_radial': 16, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'extension': 13, 'deviation_radial': 15, 'native_wrist_ellipse': 1}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 8, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 27, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 51, 'deviation_radial': 16, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 24, 'native_native_lowerarm_axial_deg': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'native_native_lowerarm_axial_deg': 14, 'native_wrist_ellipse': 6, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'native_wrist_ellipse': 4, 'deviation_radial': 14, 'native_humerus_neutral_transported_roll_deg': 7, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 14, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 48, 'deviation_radial': 22, 'extension': 3}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 24, 'native_native_lowerarm_axial_deg': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'native_native_lowerarm_axial_deg': 14, 'native_wrist_ellipse': 6, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'native_wrist_ellipse': 4, 'deviation_radial': 14, 'native_humerus_neutral_transported_roll_deg': 7, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 14, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 48, 'deviation_radial': 22, 'extension': 3}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 65,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 24, 'native_native_lowerarm_axial_deg': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'native_native_lowerarm_axial_deg': 14, 'native_wrist_ellipse': 6, 'extension': 6}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'native_wrist_ellipse': 4, 'deviation_radial': 14, 'native_humerus_neutral_transported_roll_deg': 7, 'extension': 2}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'extension': 14, 'deviation_radial': 13}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 73}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 48, 'deviation_radial': 22, 'extension': 3}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 10, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 22, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r elbow flexion 157.959 outside [3.000, 150.000]"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 53, 'deviation_radial': 15, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 10, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 22, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r elbow flexion 157.959 outside [3.000, 150.000]"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 53, 'deviation_radial': 15, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 75,
+      "sidepitch": 12,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 42, 'extension': 10, 'deviation_radial': 20}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'extension': 11, 'deviation_radial': 19}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 22, 'extension': 8}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r elbow flexion 157.959 outside [3.000, 150.000]"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 53, 'deviation_radial': 15, 'extension': 5}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.32,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 7, 'deviation_radial': 21}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 6, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 24, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 26, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 12, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 19, 'extension': 9}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.28,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 7, 'deviation_radial': 21}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 6, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 24, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 26, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 12, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 19, 'extension': 9}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    },
+    {
+      "lean": 25,
+      "pitch": 70,
+      "sidepitch": 18,
+      "station": 0.36,
+      "arms": {},
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 60,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 7, 'deviation_radial': 21}"
+        },
+        {
+          "side": "r",
+          "orbit": 90,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'extension': 6, 'deviation_radial': 22}"
+        },
+        {
+          "side": "r",
+          "orbit": 120,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 24, 'extension': 4}"
+        },
+        {
+          "side": "r",
+          "orbit": 150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'deviation_radial': 26, 'extension': 3}"
+        },
+        {
+          "side": "r",
+          "orbit": -150,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 12, 'extension': 15}"
+        },
+        {
+          "side": "r",
+          "orbit": 180,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 19, 'extension': 9}"
+        }
+      ],
+      "passed": false,
+      "error": "No protected r grasp"
+    }
+  ],
+  "author_approved": false,
+  "installed": false,
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "scope": "Fresh native body; one static reference stance with new end-grip shovel. No old pose or action transferred."
+}

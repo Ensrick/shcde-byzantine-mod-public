@@ -1,0 +1,19 @@
+{
+  "schema": "hoplite_r43_static_diagnostic/1",
+  "status": "UNAPPROVED_REFERENCE_LANDMARK_POSE_CONTACTS_OPEN",
+  "motion_scope": "checkpoint",
+  "fps": 60,
+  "duration": 0,
+  "phase_times": {
+    "start": 0
+  },
+  "static_validation_receipt": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/saved_af_pose_checks.json",
+    "sha256": "a696545568615df46aec71d5dccf0828aa59195364f2c29dbe13d95d4de3312c"
+  },
+  "limitations": [
+    "Actual finger/tool surfaces not verified",
+    "Costume geometry review open",
+    "No motion or promotion"
+  ]
+}

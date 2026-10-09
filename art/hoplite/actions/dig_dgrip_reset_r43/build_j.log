@@ -1,0 +1,19 @@
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_dgrip_reset_r43\build_static_j.py", line 20, in <module>
+    exec(compile(s,str(H/'build_static_i.py'),'exec'))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_dgrip_reset_r43\build_static_i.py", line 15
+    insert="""base=base.replace('fresh_end_grip_h','fresh_end_grip_i')
+base=base.replace("channel=(r+f*.577350269).normalized() if s=='l' else r","channel=Vector(json.loads((H/'closed_hand_observations.json').read_bytes())[s]['old_channel_local']).normalized() if s=='l' else r")
+base=base.replace("(0,30,-30,45,-45,60,-60,75,-75,90,-90,120,-120,150,-150,180)","tuple(range(0,360,15))")
+base=base.replace('fresh_end_grip_i','fresh_end_grip_j')
+base=base.replace('(35,30,25)','(35,)')
+base=base.replace('[(70,12,30),(70,12,-30),(70,12,45),(70,12,-45),(65,12,30),(65,12,-30),(70,18,30),(70,18,-30)]','[(65,12,-30)]')
+base=base.replace('(.20,.24,.28)','(.20,)')
+old="except ArmFitError as e:row['refusals'].append({'side':s,'orbit':orbit,'reason':str(e)})"
+new="""except ArmFitError as e:
+           ^^^^^^
+SyntaxError: invalid syntax
+
+Blender quit

@@ -1,0 +1,78 @@
+{
+  "schema": "hoplite_dgrip_source_inputs/1",
+  "archive": {
+    "path": "C:\\Users\\danjo\\Downloads\\shovel-low-poly.zip",
+    "sha256": "c74ee1c9b80900775e02bb890adbb1aafee320a3847b50af0135723161b52be8",
+    "bytes": 21930967
+  },
+  "reference": {
+    "original": "C:\\Users\\danjo\\Downloads\\81qkcTIKEwL._AC_UF350,350_QL80_.png",
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/human_dgrip_reference.png",
+    "sha256": "2e55942d3185d29406a1d6675148e2142d811d25327e7fbc3cb495ee569c9e6b"
+  },
+  "files": [
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/model/shovel/Shovel.fbx",
+      "bytes": 104528,
+      "sha256": "f46333898e4dfc051130d05b48d850fe44bf6aef8acfd9c0970a157627a3cb4e"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/model/shovel/textures/Shovel_Albedo.png",
+      "bytes": 5501741,
+      "sha256": "fb987f0559e15c86eef82447bf790496e947a376c76f7da106ed6ca985192248"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/model/shovel/textures/Shovel_AO.png",
+      "bytes": 1301212,
+      "sha256": "2790f4a0eb5d22520f4bc59fd5a2c38e35c14fb04387e5eaa695fc9d4287edc3"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/model/shovel/textures/Shovel_Metallic.png",
+      "bytes": 1423467,
+      "sha256": "90e60053fc17181374e87223210512cc433681cd694cf4a512b1a66106788c11"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/model/shovel/textures/Shovel_Normal.png",
+      "bytes": 1821454,
+      "sha256": "7865764ed01a3117c474807c495adb99ca4ee1300b22f7b0525e853e2fe13310"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/model/shovel/textures/Shovel_Roughness.png",
+      "bytes": 1214569,
+      "sha256": "ba7b978a40f7b89cbad2aa6942999e9d69cf5cb62ce1b72b7d6767778e270496"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/textures/Shovel_Roughness.png",
+      "bytes": 1128029,
+      "sha256": "a3d0f45869ea438bba6ede95a26e14116f3492d161f2add04726a38d406b41e1"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/textures/Shovel_Normal.png",
+      "bytes": 1818769,
+      "sha256": "634246b61d94789923c0d06d519e70fb2c34144825f9ba4ebcbb383592ae0907"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/textures/Shovel_AO.png",
+      "bytes": 836205,
+      "sha256": "86b134b9cd0dfe76101b1aa95755c54bc97b1f097ae80d5e722da46adec4bf7d"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/textures/Shovel_Albedo.png",
+      "bytes": 5493680,
+      "sha256": "d6e436c69f818f09754c378670b8175f2d53b83d3ccd091b0d5814e01b4cd9cd"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/textures/Shovel_Metallic.png",
+      "bytes": 1337959,
+      "sha256": "223d413d60e582e984be2599811defc5c67ab2933873d6bdcf32523fc1952262"
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/textures/internal_ground_ao_texture.jpeg",
+      "bytes": 8041,
+      "sha256": "51c009266f5fb532d538f9f9ac4866d750245ebf0d75c7b1478f238258259b44"
+    }
+  ],
+  "author_direction": "Throw out old shovel model, pose and dig animations; start fresh with the downloaded end-grip shovel and human photo. RIGHT hand on end grip; maintain human wrists/elbows and LEFT underhand shaft support. Reclaim obsolete scoped artifacts where safely recoverable.",
+  "scope": "Fresh one-pose review first. Old dig is retired from new development; existing game installation and unrelated approved Hoplite actions preserved.",
+  "license": "Author-supplied download; inspect included source/license metadata before game promotion."
+}

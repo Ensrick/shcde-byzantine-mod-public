@@ -1,0 +1,1385 @@
+{
+  "schema": "hoplite_obsolete_dig_cleanup/1",
+  "scope": "Only untracked automatic backups/caches in retired dig folders. Tracked review/source/canonical native files and all non-dig assets retained. No Git LFS cache pruning.",
+  "removed": [
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/__pycache__/arm_solver.cpython-311.pyc",
+      "bytes": 39509,
+      "sha256": "d8b886fdbe3dbee3e8b2514b8507d1b6f97984383d0d4f8ddb0e35816326e308",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/__pycache__/package_review.cpython-312.pyc",
+      "bytes": 13489,
+      "sha256": "fb0c8f816f13116ce71198bd0b911882953de408f397e35ff6a86fc8723a0e3d",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/__pycache__/validate_cycle.cpython-311.pyc",
+      "bytes": 50113,
+      "sha256": "4d990b6964ed43ada1526443efe0c63ae5b7d3035fd87cfd12ade4e411e08a25",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/__pycache__/arm_solver.cpython-311.pyc",
+      "bytes": 40415,
+      "sha256": "d0c04ce8420266a39c09752191c12365974718e88f5f3e6da24a4cf4e91e343b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/__pycache__/build_cycle.cpython-311.pyc",
+      "bytes": 43770,
+      "sha256": "9c7201277c6e2257824ca320d065044f110986594df2ed30aeef917a86bb5efb",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/__pycache__/build_cycle.cpython-312.pyc",
+      "bytes": 36773,
+      "sha256": "ab6cdc1a51387a4c3626d3321413aae03b6a6a504d7e12710ef496c4c07692db",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/__pycache__/contact_path.cpython-311.pyc",
+      "bytes": 3730,
+      "sha256": "90ed3a0b04e7684ab05b7426f61c799f43ecfe7820ffb47f9d7a355d6151564a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/__pycache__/contact_path.cpython-312.pyc",
+      "bytes": 2989,
+      "sha256": "da70fae8f56c37883da61f37147d0baeba805cad9355f6ed071fcd4bfb07146b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/__pycache__/validate_cycle.cpython-311.pyc",
+      "bytes": 50984,
+      "sha256": "58a94d5391e9a277d608565f2c71d8b742e761e42976cb30781d4f4178070aae",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/__pycache__/validate_cycle.cpython-312.pyc",
+      "bytes": 43127,
+      "sha256": "592994adbdcad7ddf31bf0fda890a563ecdb3d698d174e2ef440e46c1be4b716",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/reference/__pycache__/guard_both_bind_hinge.cpython-311.pyc",
+      "bytes": 8863,
+      "sha256": "38b2d98290d446f3809f65ae1d4214c9f69dc8b6cec2c78c539105ff2550f4ff",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/reference/__pycache__/native_both_arm_solver.cpython-311.pyc",
+      "bytes": 10201,
+      "sha256": "0c928d8a0a2113ff79f51fe95c9a4a73943094b7252b77b0814f0395f38af936",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/reference/__pycache__/native_both_motion_interior_solver.cpython-311.pyc",
+      "bytes": 4205,
+      "sha256": "4b46b17a55919055b0c88401dd33f734c8897413a41b9ab942a84b51781759a2",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/reference/__pycache__/native_both_motion_solver.cpython-311.pyc",
+      "bytes": 7569,
+      "sha256": "14b8bdd23e1294ca567c3244a37b50bd95003f6a184570fe438b141de343ee55",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/reference/__pycache__/native_left_arm_solver.cpython-311.pyc",
+      "bytes": 51233,
+      "sha256": "f6738fd947196ec437f8e58006834c1b1000bd2f7d200f2d9df05590ac68714a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/__pycache__/assemble_review.cpython-312.pyc",
+      "bytes": 29243,
+      "sha256": "8826cbe1b7a610f50565beb33112db3f96b3be6fa0cb71812cc36d1aaf451a6d",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/__pycache__/motion_controller.cpython-311.pyc",
+      "bytes": 24576,
+      "sha256": "fcf9c279207ea50d3d53988cd03eea1946691edbe24ae138c10eb7863d97c9b7",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/__pycache__/publish_review.cpython-312.pyc",
+      "bytes": 28688,
+      "sha256": "8bb821a3a5c38b9605f2962427739032f5d2bef107f7889a2913667c65ee2c7e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37/__pycache__/render_motion.cpython-312.pyc",
+      "bytes": 31062,
+      "sha256": "cd7ecf628fc39b73098185d96b20194f9507bcc51e419125f4ecbe0969762349",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_back_fix_r1/out/hoplite_dig_back_fix_r1.blend1",
+      "bytes": 18720318,
+      "sha256": "a1d13db459b3e57f40fce7e328fe9ae0dfc6211d8bbfc8273f1e96373c1d9da6",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/build_cycle.cpython-312.pyc",
+      "bytes": 13439,
+      "sha256": "cb856aa359510ea6c40536e8d36d2a8964b8fa2677ce5df0cf584a69e2b9cb1e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/build_reference.cpython-312.pyc",
+      "bytes": 9235,
+      "sha256": "69fae74912756754ae719e8dbd06850efc51406ecd8649b414437a2330a4b280",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/check_seed.cpython-312.pyc",
+      "bytes": 4311,
+      "sha256": "559ae99d8e8b1e95251967c041a67621c051d18890e69e3a270d15b3e9506f0c",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/compose_preview.cpython-312.pyc",
+      "bytes": 3607,
+      "sha256": "3034e6d50f90e5f35da76066a8bbfc3942b3a5eb528c8c51f2309f59738015fb",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/contact_guard.cpython-311.pyc",
+      "bytes": 15397,
+      "sha256": "5619d6c64b7b7e3eb7fdf8d0df130a7e0dc35a8b6c6c1e25469fe17b1ac41913",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/contact_guard.cpython-312.pyc",
+      "bytes": 13881,
+      "sha256": "2c52c239ee2adec37ab784a9ca26e02b1eb92748b39d5c03bc71967d431bb722",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/equipment.cpython-311.pyc",
+      "bytes": 10229,
+      "sha256": "398fb8f44a8ad02cf772eda9c2ef16aa6b7def131ee9c061020f5426bb86c8f9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/equipment.cpython-312.pyc",
+      "bytes": 10413,
+      "sha256": "7268c793ef9acc1c8a873364e334962622941d948b6defe90a6375c5853fc0d4",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/finalize_review.cpython-312.pyc",
+      "bytes": 15754,
+      "sha256": "6b55ab11f9c7bf0c1dc2fa6b83aaafaf52786d8b4378fdb1403a42f44dc46603",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/fit_contact_seed.cpython-312.pyc",
+      "bytes": 3703,
+      "sha256": "3bddfbb6cc6993a5d9deead7b00a90d5706c034dc1a977c7211739a6f5f563ce",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/fit_fist_channel.cpython-312.pyc",
+      "bytes": 8721,
+      "sha256": "e8e045f82624628bf2d91eb9043659efd92392526d73e708d0c1917ffd8baad8",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/guard_r13.cpython-311.pyc",
+      "bytes": 30318,
+      "sha256": "d276dadd010d3f3cf842beb4d822239a23681c6f47bd9bb5a1b3417a099b83e0",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/guard_r13.cpython-312.pyc",
+      "bytes": 26493,
+      "sha256": "fed035ffeb32c22f3b57a6e5205063ae4c3d3cc7c5e9eb5e63912aa1eac6becf",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/inspect_equipped.cpython-312.pyc",
+      "bytes": 3714,
+      "sha256": "9abc0d7d28cd548f0532f2eb3923849be2064262d4ab52039ca5fda737ade51b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/inspect_materials.cpython-312.pyc",
+      "bytes": 2142,
+      "sha256": "973acb787291017bb0b1a058fbaa36a2659aac7917f4ecc2a925b39516902320",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/inspect_props.cpython-312.pyc",
+      "bytes": 2875,
+      "sha256": "ee8cc78de2c17fb0c306942a1bf76b0b99f238d11a7cc0e72be2d2ee81325f12",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/inspect_shoulders.cpython-312.pyc",
+      "bytes": 3844,
+      "sha256": "38b96afff6f6f636814f330419efdf66ad7f928b450f7eb15566b22c5cbfa91a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/measure_grasp.cpython-312.pyc",
+      "bytes": 4819,
+      "sha256": "a563adc6a491d395f0587e4e71f1291f86102d65df10ccb209dfd003ba259ddd",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/optimize.cpython-312.pyc",
+      "bytes": 8453,
+      "sha256": "27e8b5c8bd6feefb5ecc41043f9de9e1bf9b5c96aeccdbc9283d52f51e689884",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/refit_cylinder.cpython-312.pyc",
+      "bytes": 4381,
+      "sha256": "6f3f8a0bc4aed00e5fba685fc57308ae786b296406b9707f32c53a34e9499408",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/render_cycle.cpython-312.pyc",
+      "bytes": 3813,
+      "sha256": "629181374dc4c333e0e9084c1504053eb2904dd4f844ea72de3bfa345fdd068a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/search.cpython-312.pyc",
+      "bytes": 4659,
+      "sha256": "4e87f8e3664a778b3eea70df5310dc35a8452e9b09c942a10f03bcbc20011074",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/session_r13.cpython-311.pyc",
+      "bytes": 4991,
+      "sha256": "59776ed8bf758e3bc67a7882c40fd84720e91a760539c37cf8f7eae2e6355d3a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/session_r13.cpython-312.pyc",
+      "bytes": 4772,
+      "sha256": "360d16856c0e3b3469bb9eb529f9e8759e521bdbc7c7b38fa272fabf33d4b3c3",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/test_refusal.cpython-312.pyc",
+      "bytes": 12219,
+      "sha256": "d464b3994cd45e2a77ae25b031cb7a1e201ce28604d4756795bf758fd1d90dd9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13/__pycache__/verify_export.cpython-312.pyc",
+      "bytes": 18674,
+      "sha256": "0067c95cc6597c0e89030644743608d0b7f27a88d32ceac967096fbd7b422632",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/__pycache__/guard_both_bind_hinge.cpython-311.pyc",
+      "bytes": 8868,
+      "sha256": "9ca2e32df68195b6d682d95d0281a3a36b8907bf1e69f4c9458ee222fcfab736",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/__pycache__/guard_both_bind_hinge.cpython-312.pyc",
+      "bytes": 7490,
+      "sha256": "246b366173c77d8da050b4a8fdc3cac7b19221094d5019b5ff61c1911959f715",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/__pycache__/native_both_arm_solver.cpython-311.pyc",
+      "bytes": 10206,
+      "sha256": "f1a47cfcf787baf5b21e0892da7d11a500f4e2e0bc2aee929115275245db234e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/__pycache__/native_both_arm_solver.cpython-312.pyc",
+      "bytes": 9297,
+      "sha256": "8acb6eb6b75a7b44fd39fb6c8b2d516e03476c15bac2b985afc864ef13a4ba66",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/__pycache__/native_both_motion_interior_solver.cpython-311.pyc",
+      "bytes": 4210,
+      "sha256": "8ab9768e44ab5a318d177d69d54c53d4d52c5c4521ead94a2722be5dc078231a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/__pycache__/native_both_motion_solver.cpython-311.pyc",
+      "bytes": 7574,
+      "sha256": "a8c366a9c314c2efcfa4a67ccb97ec90830c23b336d7079bab6f2ec515afa014",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/__pycache__/native_both_motion_solver.cpython-312.pyc",
+      "bytes": 6783,
+      "sha256": "8d643fc907e42ea869ff61131493db58dd3a253eb9d739a8329452cd956c44c9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/__pycache__/native_left_arm_solver.cpython-311.pyc",
+      "bytes": 51238,
+      "sha256": "984969d310d26b63b4532c2f3a87cfe8f8fe21809f8455865bdc6ea709fe66a1",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/__pycache__/build_cycle.cpython-311.pyc",
+      "bytes": 26579,
+      "sha256": "86e791eea9ac1fb3c759d1e7c45c3e3c56b1c253c4848dc35166c625c337f5bd",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/__pycache__/inspect_saved_motion.cpython-311.pyc",
+      "bytes": 101630,
+      "sha256": "163cd029f8b3ac553b9680b320052ae0d2be8397f3867469d94bc9d8eacb963f",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/__pycache__/merge_render_shards.cpython-312.pyc",
+      "bytes": 24920,
+      "sha256": "70688d77ba891635d5e42630bca9a91be9e9d6126359c5ce94657ad19712e510",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/__pycache__/motion_controller.cpython-311.pyc",
+      "bytes": 16991,
+      "sha256": "651141871dda531c499168dd85d06dceed4abe2cc642289f8b8e50e404cc86ea",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/__pycache__/publish_review.cpython-312.pyc",
+      "bytes": 28703,
+      "sha256": "6260e2f314348214e1abc03dec666e48bf2885387e4217ef588d18576df98cda",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/__pycache__/render_motion.cpython-311.pyc",
+      "bytes": 32936,
+      "sha256": "4d9e050f8b20447956548cfa2a070b8bdd5d9854cd40e732e4ac0d4e06b5b960",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/__pycache__/render_motion.cpython-312.pyc",
+      "bytes": 29522,
+      "sha256": "d0e428aa28cf480253c2b4b41617b9918129088d80f06ddb308e8026371cca2b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/__pycache__/update_authority.cpython-312.pyc",
+      "bytes": 12534,
+      "sha256": "ece3296067c0e9ea87dd8f44fbb5d34d5ce705705fa26672bb964d4920b287b0",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_deep_drive_r23/__pycache__/arm_solver.cpython-311.pyc",
+      "bytes": 39510,
+      "sha256": "cfcf4ff07e3e3a0f4c6271ef70f70526394dacfb93ed4005a561389d9259b046",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_deep_drive_r23/__pycache__/build_cycle.cpython-311.pyc",
+      "bytes": 36264,
+      "sha256": "eb66d9f2e13835021271ebb6010b581b64da1e7cae162c3ba399b8fc8a884ef7",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_deep_drive_r23/__pycache__/package_review.cpython-312.pyc",
+      "bytes": 15602,
+      "sha256": "4d032ddfbbf60940c34dab59f8b07ded77b0640f0805f851bc9c11db52eaefc5",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_deep_drive_r23/__pycache__/validate_cycle.cpython-311.pyc",
+      "bytes": 50114,
+      "sha256": "fdf845fe8bee6775ebd20fc78ba86e629b03eb2de86daee3b0768dd7ed959cae",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/__pycache__/commit_review.cpython-312.pyc",
+      "bytes": 17260,
+      "sha256": "d54207cd15952f47b62a9b7888ebe8f0f95d5055079023ae1abe39ebb9ffd4a5",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_r15/__pycache__/contact_guard_r15.cpython-311.pyc",
+      "bytes": 15753,
+      "sha256": "b4be073706b062be545cbf4c3225af5f093072e959127a6c1769917d8b3356b5",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_r16/__pycache__/contact_guard_r16.cpython-311.pyc",
+      "bytes": 15753,
+      "sha256": "38635c3a718fd35206f7b4a858dc7be5ddd76de2ee1b1fdd63db6ea1317f4365",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r29/reference/__pycache__/inspect_static.cpython-311.pyc",
+      "bytes": 37784,
+      "sha256": "d5d9fdb5887826e2636176d410972f5421d56dc41ada1c0ed1832994f9e0a813",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_search_sol_2026_10_06/__pycache__/diagnose_corrected.cpython-312.pyc",
+      "bytes": 6644,
+      "sha256": "2c3d95856e4387361e8330371c99ebc69fdb49041d4c48b113721028259f9295",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_search_sol_2026_10_06/__pycache__/scan_corrected_pitch.cpython-312.pyc",
+      "bytes": 15395,
+      "sha256": "e764fc4840b2b76abd4ea057e97f99e978ebcb7234695eea8f5c01b0c3365d84",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_search_sol_2026_10_06/__pycache__/scan_grip_stations.cpython-312.pyc",
+      "bytes": 7588,
+      "sha256": "85c3d56ef83e128c29f17b3a9b9792050d50b8678eb738b4ef156c7ef7a4f1b0",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_search_sol_2026_10_06/__pycache__/search_ready.cpython-313.pyc",
+      "bytes": 8951,
+      "sha256": "f7bdcb6f41e3bc59e93da74663277223f3fcd8bb28aafe67b427bde8cc1d7d5e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_sol_2026_10_06/__pycache__/classify_preservation.cpython-313.pyc",
+      "bytes": 2789,
+      "sha256": "09bccaf0c456ff6601cb692df5272d055c841c2ca37e4175bfa16839cbca8bd1",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_sol_2026_10_06/__pycache__/independent_audit.cpython-312.pyc",
+      "bytes": 29079,
+      "sha256": "19c80000338fd37a239e69407f3a1f10a1b3f9ac0d42f343a213de73862c252b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_sol_2026_10_06/__pycache__/independent_audit.cpython-313.pyc",
+      "bytes": 29342,
+      "sha256": "b9db33b1dd3c4ea2f593252ca61614667ffe0543d0deb87d8a30d89bcd028e90",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_visual_ik_sol_2026_10_06/cast_a.blend1",
+      "bytes": 18905738,
+      "sha256": "84de4c2ecd3d6d26c3e16e1b907f60d440d2457ead246a3be3c57327cafa1b93",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_visual_ik_sol_2026_10_06/full_15.blend1",
+      "bytes": 18917931,
+      "sha256": "28653b3b9b72180edf40a8e032d79b6d57af636912c5c90a275e51277ee6cf54",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_visual_ik_sol_2026_10_06/preview_7_key.blend1",
+      "bytes": 18904249,
+      "sha256": "80d6d228b3aa28b3f3586236187331557ab206fbc28b36f78b4511560b7c07f9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_visual_ik_sol_2026_10_06/sweep_g.blend1",
+      "bytes": 18907391,
+      "sha256": "eceaf6edd37595393f8bb9a0eccf760006fff76cdecc40557e63af1b5cdfe6f5",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_visual_ik_sol_2026_10_06/sweep_k.blend1",
+      "bytes": 18908432,
+      "sha256": "ce6ffc60b3a8f3c66661922e7cfdac6e78f7cf59124860308917a136ce3609c0",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_grip_r14/__pycache__/contact_guard_r14.cpython-311.pyc",
+      "bytes": 15752,
+      "sha256": "e5580bb28abced5f8f9501b94741c654b5c9b35ecdee1a240d899c8449645edc",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_grip_r3/out/hoplite_dig_grip_r3.blend1",
+      "bytes": 18727917,
+      "sha256": "bba8549c1503a52831608a547b457a2baa77f14de77e38adac2c8b64e9f878e7",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_feasibility_probe_2026_10_06/__pycache__/probe_joined_best.cpython-311.pyc",
+      "bytes": 9607,
+      "sha256": "931370c25c957a908dbb7a471a555b7fcabdea0331bdbbd3b0e098ade099f3e2",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_feasibility_probe_2026_10_06/__pycache__/probe_seeds.cpython-311.pyc",
+      "bytes": 13763,
+      "sha256": "69e8d36c1a1f7c06e56017e79d37246948f1043650f2fd8738a8efe7ffaa3618",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/analytic.cpython-312.pyc",
+      "bytes": 28327,
+      "sha256": "0005c0a01140e76af6d116dc90250107761214bf88b561811fbe54960554a6e6",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/assemble_cycle.cpython-312.pyc",
+      "bytes": 7175,
+      "sha256": "3939353640e85e34ec08e19f1ade56a2138726634e474f9f8bad8fd83329e258",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/calibrate.cpython-312.pyc",
+      "bytes": 18717,
+      "sha256": "74d8194abbfac83854822a809f911b958578f49d5f28e46dfab93ee87a838fa0",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/check_saved.cpython-312.pyc",
+      "bytes": 15669,
+      "sha256": "6978646f819dd0d110cc021539b076eb987c3f74fd18ddd35e1ac80dadd6c215",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/compose.cpython-312.pyc",
+      "bytes": 4384,
+      "sha256": "b2c1fd93596ba2123123cf79f6b932bd3cb714bee7cc467da7d3d9bdf87db10c",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/export_native_bank.cpython-312.pyc",
+      "bytes": 6371,
+      "sha256": "bdf8672160f325ae8741a76253494d4352f9e1bfd728bd35cc17093608c44dc7",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/kinematics.cpython-312.pyc",
+      "bytes": 4849,
+      "sha256": "eed43febfbbe7088874bc5f93155622bb9489d1601387cba9c6c211868382792",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/native_controls.cpython-311.pyc",
+      "bytes": 21824,
+      "sha256": "57525fdfdde7d0eed9c5721a3c7b967dc517eb0a023ca7f72af4fa21f5624c4d",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/native_controls.cpython-312.pyc",
+      "bytes": 19108,
+      "sha256": "eca8356892578af3a24da6abc272b654117b6a7d2d6410653b80061cc7e36c20",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/probe_knuckles.cpython-312.pyc",
+      "bytes": 2296,
+      "sha256": "69974b85b59cf28f2c7a5b23b6aea2bcd31ee5d7d245b10a4f7d6ae39298d875",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/review.cpython-312.pyc",
+      "bytes": 17636,
+      "sha256": "257a1f6bc69501e43bf51735491d3440ac65ed0a33536cd7a3e830be7ae0a88e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/solve.cpython-311.pyc",
+      "bytes": 39562,
+      "sha256": "9ff17ceff38bd59e302a78c5f7769f0b88ccd3bc61219a6989e61e998e53c016",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5/__pycache__/solve.cpython-312.pyc",
+      "bytes": 33940,
+      "sha256": "93d7429a88919695d3b2d8f9f051b37ed296628bd8ffa6e5f6d7d9062c7fea10",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_human_r12/__pycache__/guard_r12.cpython-311.pyc",
+      "bytes": 30315,
+      "sha256": "e6f3ac41c58dcc35bdae25c784b436d928c29e09517b79a1a77a5a22c8aae5f4",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_human_r12/__pycache__/session_r12.cpython-311.pyc",
+      "bytes": 4433,
+      "sha256": "b76e0623deeed01308269fd3431ee6f7e8495125049146f96cc072bd1163cf7e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/__pycache__/initial_workspace_audit.cpython-311.pyc",
+      "bytes": 27790,
+      "sha256": "dfafbef0915f3be6d516208835255e60c3981aac83eaa1a723758a926f881e3a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/__pycache__/inspect_initial_pose.cpython-311.pyc",
+      "bytes": 29902,
+      "sha256": "8007b3642486a11b9088038a1771f64709a264acfab1664e34296251482f5ccc",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/__pycache__/render_static.cpython-311.pyc",
+      "bytes": 23366,
+      "sha256": "cb7284c3c5f4860ea7cba2356c7ce58c0250cafe4bef57d463867ddbd8435f8f",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_left_hinge_r35/__pycache__/guard_left_bind_hinge.cpython-311.pyc",
+      "bytes": 7451,
+      "sha256": "222a6b1e946c4712ee3c0db9024d9e889edab901df89177ea045485e11de8077",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/__pycache__/arm_solver.cpython-311.pyc",
+      "bytes": 40263,
+      "sha256": "efb593a318c0f479b79f4132b234e445682574fc853c43e5bd65755f2b56497d",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/__pycache__/build_cycle.cpython-311.pyc",
+      "bytes": 40196,
+      "sha256": "cb1835b91c3e48630b3092d5e6cbbe1967bb37c6cf95f78977de1877c4213c5c",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/__pycache__/package_review.cpython-312.pyc",
+      "bytes": 12152,
+      "sha256": "b2263f66680f6413dbc14292195c2f60c4490f9924353cbbf66be8de55df825b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/__pycache__/validate_cycle.cpython-311.pyc",
+      "bytes": 50109,
+      "sha256": "407ea11218df66b0b5f43cfb18b7d83c67ebc10a2b07826d6b498624449713cd",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_mixed_grip_r8/__pycache__/analytic.cpython-312.pyc",
+      "bytes": 29866,
+      "sha256": "e68c9923dc5f35e724b599d7b5f92a320fa92defdb05af8251646264c05e5591",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_mixed_grip_r8/__pycache__/kinematics.cpython-312.pyc",
+      "bytes": 5158,
+      "sha256": "6ae930cf0e98d857946848da6470d51bb40e01cfe3734eb3acd5c7da3f5b7ad9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_mixed_grip_r8/__pycache__/native_controls.cpython-311.pyc",
+      "bytes": 24698,
+      "sha256": "bb6335591996a0fd6571a89ad4d89ba69f155947d09c05eff493f57d58757e60",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/out/hoplite_dig_r21.blend1",
+      "bytes": 19109121,
+      "sha256": "8a7a30027356b50e31de12063803c113023bdebe86d4c15855ecaffa080921aa",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/__pycache__/apply_body_bank.cpython-312.pyc",
+      "bytes": 8849,
+      "sha256": "a4bb05476f3d9a696c4d7d34dead507d7196fc50d48099805c1037995a53ebb7",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/__pycache__/arm_solver.cpython-311.pyc",
+      "bytes": 39506,
+      "sha256": "49657280e8b5882b68d0593e027ec9be44d2991f72e7155454c5de351d72a7ed",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/__pycache__/arm_solver.cpython-312.pyc",
+      "bytes": 35807,
+      "sha256": "7b611cd6926ad2ef4e0d595f834ccd57c3ec1c42e1f07f73a41175a9b095575b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/__pycache__/assemble_review.cpython-312.pyc",
+      "bytes": 14092,
+      "sha256": "cda2a44c93f796327d0175505d0c07b1e60916c4f285b61909d5341f1d5c824f",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/__pycache__/build_cycle.cpython-311.pyc",
+      "bytes": 36226,
+      "sha256": "46d16c0f1b54a7e22bd41d945ac3891571e3e478442e7c95318d49e0ead83293",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/__pycache__/export_body_bank.cpython-312.pyc",
+      "bytes": 6683,
+      "sha256": "8035068c58b1bc7d0ff5373e5e14cd212913a3db59da17da34f6803a73539820",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/__pycache__/render_review.cpython-312.pyc",
+      "bytes": 18298,
+      "sha256": "eae3ddacaff7ddccfebdfe60cf544eeb8410b58e822a2586df11d8a81aec3b6a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/__pycache__/validate_cycle.cpython-311.pyc",
+      "bytes": 50110,
+      "sha256": "81056d72c9e2e162a29a3da09db06ce090f5ea6db550033ad1684341074d2ced",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/reference/__pycache__/guard_both_bind_hinge.cpython-311.pyc",
+      "bytes": 8865,
+      "sha256": "0148227af210ed560c6a0d565739d45302560591cb0b27c704be8a52e8deff59",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/reference/__pycache__/native_both_arm_solver.cpython-311.pyc",
+      "bytes": 10203,
+      "sha256": "87260f6d11b049c9e5042609783067118060afaefb13e7737b5290da45ae7c70",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/reference/__pycache__/native_both_motion_solver.cpython-311.pyc",
+      "bytes": 7571,
+      "sha256": "9fe0bc2cb76444790e3fae4707fd6c1921f33c5586ffeb53372d6080dfe9d6f9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/reference/__pycache__/native_left_arm_solver.cpython-311.pyc",
+      "bytes": 51235,
+      "sha256": "3e28d69e0be4704da997fbf727f6becd92d07058fb1d56c57c990851e2be1135",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/reference/__pycache__/previous_tool_geometry.cpython-311.pyc",
+      "bytes": 17003,
+      "sha256": "5e19cedde5aef6d787b7dcfc7fd26570341ab0058e83da4997346785c8ce8c7f",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/__pycache__/commit_review.cpython-312.pyc",
+      "bytes": 25133,
+      "sha256": "7f19850c292dd8a85ca16b4a7a29650411aad8e60232c345b85216d019dbcfc8",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/__pycache__/inspect_motion.cpython-311.pyc",
+      "bytes": 126992,
+      "sha256": "cf5efe3c2523518d378d6b11f45489289920cf81d778d55d43f86638884c4ae9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/__pycache__/inspect_motion_stow_reference.cpython-311.pyc",
+      "bytes": 149468,
+      "sha256": "e789cbb105aeeab2a3b98f69e60b1d83f6ece5567b060b63394b2596c68954df",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/__pycache__/motion_controller.cpython-311.pyc",
+      "bytes": 7217,
+      "sha256": "2b4f30d621fcda9a7156c1b01e0b706033e5cf1557be5966cdbfae44f13dab8a",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38/__pycache__/motion_controller_w.cpython-311.pyc",
+      "bytes": 7419,
+      "sha256": "e71d6081bfdbd617455539e10698f5ecac8e9dad12574e91e7afa8b1078f53cf",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/reference/__pycache__/inspect_static_pair.cpython-311.pyc",
+      "bytes": 44076,
+      "sha256": "e677e53e7e5217277cc03d00b3b2429037591ea60e7cb3343f0d2aee7bbb1e0f",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r32/reference/__pycache__/inspect_static_pair.cpython-311.pyc",
+      "bytes": 26360,
+      "sha256": "de85a12fdd7f84293711c08aff7520f901eef0b80526483aa43d843a4e0dcbeb",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r17/__pycache__/contact_guard_r17.cpython-311.pyc",
+      "bytes": 5340,
+      "sha256": "376efa76fbda54d600bddd519d1fc0787c5a01466a6de1b53e5c9497d06c353f",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r17/__pycache__/fit_pose.cpython-311.pyc",
+      "bytes": 35170,
+      "sha256": "a57e7ffc8248110ceb4680af568162a4561e23d7bcd602bc61c1ba237910fa4e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r17/__pycache__/fit_pose.cpython-312.pyc",
+      "bytes": 29284,
+      "sha256": "2f3cd9f77e19b33461fda448f0b1c6fa458251d71b8f30bca00c0af4c8e7402c",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r17/__pycache__/fit_pose.cpython-313.pyc",
+      "bytes": 29255,
+      "sha256": "dcb1cfb110c9f3d5c2b79eddfcc643fe1237e07ce97c18dcdab3a57254fb8ca8",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r18/__pycache__/build_motion.cpython-311.pyc",
+      "bytes": 15601,
+      "sha256": "12be9f82b716503b5e02ef544b6c2f6b1c9e168fb2d13f26b31b2ecc9cfe8ec8",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r18/__pycache__/build_motion_rigid.cpython-311.pyc",
+      "bytes": 18013,
+      "sha256": "1eb0cd14da72e0f2ac7d23784e3074241632fefac5c03f2449ca76a86e6d5948",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r19/__pycache__/build_motion.cpython-311.pyc",
+      "bytes": 27356,
+      "sha256": "4360c8662c844df2d567a0e9e8e31803c188f7a49cb3456571c126779041a32e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r19/__pycache__/build_motion.cpython-313.pyc",
+      "bytes": 23285,
+      "sha256": "0c22c19a6cb1a86fa52e79fe225557f4f967058c1fba3c177ba39faefddebe22",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r19/__pycache__/clearance.cpython-311.pyc",
+      "bytes": 3283,
+      "sha256": "b4bacd91a5b18aa9173cf990ec3ed8d8ad9552e44de05073462698bf8f240857",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r19/__pycache__/clearance.cpython-312.pyc",
+      "bytes": 2943,
+      "sha256": "e37fca5079b7c1fe2686c5b4258e33882e1183c69b2fb7154cbf89243e5845ee",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r19/__pycache__/clearance.cpython-313.pyc",
+      "bytes": 2905,
+      "sha256": "7f68b9a182030e59ad48c46acc26f77afcb77a1453c76a9393504efdfac8972f",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r20/__pycache__/arm_r20.cpython-311.pyc",
+      "bytes": 5687,
+      "sha256": "4240ef8c10aaee8a4a8144f01def5423fc5e4520adae1d40ffa955ef432416bc",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_r20/__pycache__/fit_key.cpython-311.pyc",
+      "bytes": 21748,
+      "sha256": "050a5ca7712505315c65a64131c11084776e2e8ea36eaff1f9905beea627f048",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_rebuild_r11/__pycache__/legs.cpython-311.pyc",
+      "bytes": 11096,
+      "sha256": "8c2ea1f8921d00e5510099c905ded0156cec28adb12fd9ca3919869faf21a3b1",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_rebuild_r11/__pycache__/legs.cpython-312.pyc",
+      "bytes": 10298,
+      "sha256": "0c53d5ddf75475268d3454f0d836d48b7df02e2416440d6efa3a2d6256b75818",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_rebuild_r11/__pycache__/legs.cpython-313.pyc",
+      "bytes": 10363,
+      "sha256": "a7129133178f6ec20404e2aa03010b14679d212041b0e7fe1d45ec7bca446ae7",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_rebuild_r11/__pycache__/solve.cpython-311.pyc",
+      "bytes": 36364,
+      "sha256": "2e1d0944336da22c8ff6d0a34812d7e6a751a55930939bc27a7f9509911cef27",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_rebuild_r11/__pycache__/solve.cpython-312.pyc",
+      "bytes": 31869,
+      "sha256": "e45794b64c7b9c2ac6c082146df39d1067231df56d8d9021093226c5af6081f9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_rebuild_r11/__pycache__/solve.cpython-313.pyc",
+      "bytes": 31990,
+      "sha256": "bf8e902927ba32244b332efc5638687e5c87a7cab4f661736458666ebc26fe6c",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/__pycache__/prepare_packet.cpython-312.pyc",
+      "bytes": 15623,
+      "sha256": "b3baa2c6aa81a3e450b6317a82376fb62564f4aed8d9c0c47ac5527c44e434c1",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/__pycache__/wood_contact_symmetry.cpython-311.pyc",
+      "bytes": 37640,
+      "sha256": "9b8ea62393304510e510c0e8cbe2c9ce7a5069200921546f28fc05ba41988103",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/__pycache__/guard_upper_body.cpython-311.pyc",
+      "bytes": 49895,
+      "sha256": "770efc8e0f9c4bd27e4464e1f8d9b1ebf1a010fcb662dedb4b8345865dc79995",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/__pycache__/guard_upper_body.cpython-312.pyc",
+      "bytes": 42103,
+      "sha256": "d12e35400d2a9785fd6003268f97c2b26a594da397d9ec95a9af1139613a40cd",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/__pycache__/inspect_initial.cpython-311.pyc",
+      "bytes": 147401,
+      "sha256": "81a088c6e39034dd86ac03698e17cd9dd01cff850a5e7be0da350046f0c382d9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/__pycache__/assemble_author_directions.cpython-312.pyc",
+      "bytes": 9424,
+      "sha256": "12b72146f84957fbff889e5e547f529a7a76fb49a7a20d8e32af599ab0e8e369",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/__pycache__/assemble_initial_review.cpython-312.pyc",
+      "bytes": 4544,
+      "sha256": "40cb760fd110c1a0ce0c067cbc2a746bd631d6f51469cf4948278486de9ceb94",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/__pycache__/render_static.cpython-311.pyc",
+      "bytes": 23368,
+      "sha256": "1ded7155fac11b6fab9646a89ae0a8df22976c92be8df1edfdec6d435de77db7",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_safety_r10/__pycache__/fingerprints.cpython-311.pyc",
+      "bytes": 3004,
+      "sha256": "f11d9a23460e702d41e1a2691ee592899311bc94a5c166a2d27567dacb9316d9",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_safety_r10/__pycache__/guard.cpython-311.pyc",
+      "bytes": 29961,
+      "sha256": "f1988b637971bbdbabdb6e19a00694b7b7d0b637986b5e953ad495a1e29e7dce",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_safety_r10/__pycache__/session.cpython-311.pyc",
+      "bytes": 4416,
+      "sha256": "c2b714f11bcf525600ab1735cfec2c423150e1c6eac2dd59b041e70969481a73",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_shovel_r6/__pycache__/native_controls.cpython-311.pyc",
+      "bytes": 21825,
+      "sha256": "a5f8b3ae7f903f3e70783c8c0592619675c64b01bf9f247ba58912b7a53be63b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_shove_lift_r9/__pycache__/analytic.cpython-311.pyc",
+      "bytes": 36254,
+      "sha256": "9a2419cf6e43c4f8af1e953a004f25e02261a13d2817beda24735d62bf2ebcb8",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_shove_lift_r9/__pycache__/analytic.cpython-312.pyc",
+      "bytes": 31392,
+      "sha256": "4d66d02be7ea03bce3c540b61dcbb0cd41fb8671ec9e1b33c4b7536e1dde47ed",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_shove_lift_r9/__pycache__/fit_motion.cpython-312.pyc",
+      "bytes": 11571,
+      "sha256": "be3a4eb59701cf845f219c194fb7ed3bbe6993acab5599e0920a11526d1e5b61",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_shove_lift_r9/__pycache__/kinematics.cpython-311.pyc",
+      "bytes": 6168,
+      "sha256": "4ae1631c4e90b57072c836b9f8b9fddcf99cb6b65691fa1080f0f4d59c0568e4",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_shove_lift_r9/__pycache__/kinematics.cpython-312.pyc",
+      "bytes": 5158,
+      "sha256": "79940d33345aec437a8119f6cef2110c4fec1f48150f39f2dd3e0c14e60ce5b5",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_shove_lift_r9/__pycache__/native_controls.cpython-311.pyc",
+      "bytes": 24698,
+      "sha256": "0269b073cbad8fc0d7a7390b201b216a43d8ff985e5371679177e01ff5b56ca1",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_straight_down_r39/__pycache__/static_fine_arm_selection.cpython-311.pyc",
+      "bytes": 7582,
+      "sha256": "f43e3534780501d8074f39222e19af4c4fb79ccb16109073c15f95df7a4d79f6",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_straight_down_r39/__pycache__/vertical_controller.cpython-311.pyc",
+      "bytes": 3276,
+      "sha256": "5c93402e30f3dbb2f4cae92eec44a2c208626b3adb65a67f0c60298892d6ef31",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r25/__pycache__/arm_solver.cpython-311.pyc",
+      "bytes": 40264,
+      "sha256": "f72d08aa803b79c4d6385006fc6aeb496dbb8c5df23a40d063b3000f4ab1cc7e",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r25/__pycache__/build_cycle.cpython-311.pyc",
+      "bytes": 42123,
+      "sha256": "d3ba7a6992de991dd692b64c53dbd7572391587248933275ad336a9410742bda",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r25/__pycache__/validate_cycle.cpython-311.pyc",
+      "bytes": 50110,
+      "sha256": "c5ae624b54fb9af3b0894f6d62d4bd140a7cacd6344a050f5174fbdada10db73",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r30/reference/__pycache__/inspect_motion.cpython-311.pyc",
+      "bytes": 54322,
+      "sha256": "6ade0c13c0b300ba63ddc7928433bcd45029f67b58a1a1afa3eddba315689612",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_underhand_r7/__pycache__/analytic.cpython-312.pyc",
+      "bytes": 28470,
+      "sha256": "068cf149b436647ab3ac6d9c794bc8b85e3b6c7cf1c8fe3c800c42c7c80850a3",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_underhand_r7/__pycache__/kinematics.cpython-312.pyc",
+      "bytes": 5051,
+      "sha256": "16bbc53f201c4cd3166158570e343957139e2766064be9ad99da8fa463831c0b",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    },
+    {
+      "path": "art/hoplite/actions/dig_underhand_r7/__pycache__/native_controls.cpython-311.pyc",
+      "bytes": 24505,
+      "sha256": "fa97ee163c74797d04cb4abe59ec5d29d68255e4ae9b34fef38ed6419860e120",
+      "reason": "Untracked automatic Blender backup or compiled Python cache; editable source/checkpoints retained."
+    }
+  ],
+  "removed_bytes": 154961592,
+  "free_bytes_before": 222877184000,
+  "free_bytes_after": 223032512512,
+  "directory_inventory": [
+    {
+      "path": "art/hoplite/actions/dig_r20",
+      "bytes": 916453552
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_visual_ik_sol_2026_10_06",
+      "bytes": 759451959
+    },
+    {
+      "path": "art/hoplite/actions/dig_natural_arms_r38",
+      "bytes": 656483128
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion",
+      "bytes": 616567953
+    },
+    {
+      "path": "art/hoplite/actions/dig_wrist_r4",
+      "bytes": 583688967
+    },
+    {
+      "path": "art/hoplite/actions/dig_grip_r3",
+      "bytes": 571004926
+    },
+    {
+      "path": "art/hoplite/actions/dig_back_fix_r1",
+      "bytes": 565905080
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r13",
+      "bytes": 340260316
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_r5",
+      "bytes": 334581078
+    },
+    {
+      "path": "art/hoplite/actions/dig_shove_lift_r9",
+      "bytes": 327833922
+    },
+    {
+      "path": "art/hoplite/actions/dig_mixed_grip_r8",
+      "bytes": 326263535
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24",
+      "bytes": 324915305
+    },
+    {
+      "path": "art/hoplite/actions/dig_underhand_r7",
+      "bytes": 318102394
+    },
+    {
+      "path": "art/hoplite/actions/dig_shovel_r6",
+      "bytes": 298830239
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34",
+      "bytes": 250395873
+    },
+    {
+      "path": "art/hoplite/review/dig_complete_r36_motion",
+      "bytes": 230517288
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r25",
+      "bytes": 197023866
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26",
+      "bytes": 181075521
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_thrust_r37",
+      "bytes": 171614408
+    },
+    {
+      "path": "art/hoplite/actions/dig_r17",
+      "bytes": 163036913
+    },
+    {
+      "path": "art/hoplite/review/dig_natural_arms_r38",
+      "bytes": 162968656
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21",
+      "bytes": 114703182
+    },
+    {
+      "path": "art/hoplite/actions/dig_left_hinge_r35",
+      "bytes": 113576873
+    },
+    {
+      "path": "art/hoplite/review/dig_arm_thrust_r37",
+      "bytes": 109866997
+    },
+    {
+      "path": "art/hoplite/actions/dig_r19",
+      "bytes": 100526842
+    },
+    {
+      "path": "art/hoplite/actions/dig_deep_drive_r23",
+      "bytes": 96374770
+    },
+    {
+      "path": "art/hoplite/actions/dig_standing_hold_r41",
+      "bytes": 86261909
+    },
+    {
+      "path": "art/hoplite/actions/dig_straight_down_r39",
+      "bytes": 80835127
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r28",
+      "bytes": 78051682
+    },
+    {
+      "path": "art/hoplite/actions/dig_r18",
+      "bytes": 69939652
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22",
+      "bytes": 69072321
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r30",
+      "bytes": 62749299
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31",
+      "bytes": 58996253
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_sol_2026_10_06",
+      "bytes": 54731750
+    },
+    {
+      "path": "art/hoplite/actions/dig_ref_cmu",
+      "bytes": 46590157
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r29",
+      "bytes": 40351345
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_kaykit_sol_2026_10_06",
+      "bytes": 35753753
+    },
+    {
+      "path": "art/hoplite/actions/dig_back_fix_r2",
+      "bytes": 35732571
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_r14_sol_2026_10_06",
+      "bytes": 30695665
+    },
+    {
+      "path": "art/hoplite/actions/dig_rebuild_r11",
+      "bytes": 29061162
+    },
+    {
+      "path": "art/hoplite/review/dig_thrust_r30",
+      "bytes": 27289003
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36",
+      "bytes": 25661471
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r32",
+      "bytes": 21867695
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27",
+      "bytes": 21597046
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33",
+      "bytes": 21404436
+    },
+    {
+      "path": "art/hoplite/actions/dig_grip_r14",
+      "bytes": 20834359
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_r16",
+      "bytes": 20820125
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_r15",
+      "bytes": 20751343
+    },
+    {
+      "path": "art/hoplite/actions/dig_human_r12",
+      "bytes": 20383013
+    },
+    {
+      "path": "art/hoplite/actions/dig_upright_start_r40",
+      "bytes": 20007073
+    },
+    {
+      "path": "art/hoplite/actions/dig_safety_r10",
+      "bytes": 19681505
+    },
+    {
+      "path": "art/hoplite/review/dig_wrist_r4_2026-10-03",
+      "bytes": 10690667
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21",
+      "bytes": 10256116
+    },
+    {
+      "path": "art/hoplite/review/dig_lever_r24",
+      "bytes": 9914577
+    },
+    {
+      "path": "art/hoplite/review/dig_reset_r34",
+      "bytes": 9761447
+    },
+    {
+      "path": "art/hoplite/review/dig_thrust_r25",
+      "bytes": 5834916
+    },
+    {
+      "path": "art/hoplite/review/dig_deep_drive_r23",
+      "bytes": 5752333
+    },
+    {
+      "path": "art/hoplite/review/dig_arm_push_r26",
+      "bytes": 5244054
+    },
+    {
+      "path": "art/hoplite/review/dig_primed_r20_v14_2026-10-07",
+      "bytes": 4717538
+    },
+    {
+      "path": "art/hoplite/review/dig_arm_drive_r22",
+      "bytes": 4605810
+    },
+    {
+      "path": "art/hoplite/review/dig_left_hinge_r35",
+      "bytes": 4529175
+    },
+    {
+      "path": "art/hoplite/review/dig_elbow_outward_r36",
+      "bytes": 4394983
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31",
+      "bytes": 3501258
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r29",
+      "bytes": 2179370
+    },
+    {
+      "path": "art/hoplite/review/dig_grip_r3_2026-10-03",
+      "bytes": 1917165
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r28",
+      "bytes": 1853897
+    },
+    {
+      "path": "art/hoplite/review/dig_back_fix_r1_2026-10-03",
+      "bytes": 1788560
+    },
+    {
+      "path": "art/hoplite/review/dig_back_fix_r2_2026-10-03",
+      "bytes": 1772955
+    },
+    {
+      "path": "art/hoplite/actions/dig_reference_kaykit",
+      "bytes": 1691388
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r32",
+      "bytes": 1667841
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27",
+      "bytes": 1629806
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33",
+      "bytes": 1417173
+    },
+    {
+      "path": "art/hoplite/actions/dig_guard_feasibility_probe_2026_10_06",
+      "bytes": 536380
+    },
+    {
+      "path": "art/hoplite/actions/dig_experiment_guarded_search_sol_2026_10_06",
+      "bytes": 489441
+    },
+    {
+      "path": "art/hoplite/actions/dig_support_r42",
+      "bytes": 34632
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "hoplite_r43_static_diagnostic/1",
+  "status": "UNAPPROVED_POSE_DIAGNOSTIC_CONTACTS_OPEN",
+  "motion_scope": "checkpoint",
+  "fps": 60,
+  "duration": 0,
+  "phase_times": {
+    "start": 0
+  },
+  "static_validation_receipt": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/saved_u_pose_checks.json",
+    "sha256": "4c4d2a16fc940cd339d28ce000c4696fcf1c810484ae489c0cc3fec4d0b9d89f"
+  },
+  "limitations": [
+    "Costume intersections open",
+    "Actual fingers on new tool not verified",
+    "No animation or game promotion"
+  ]
+}

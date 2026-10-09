@@ -1,0 +1,707 @@
+{
+  "schema": "hoplite_r43_fresh_static/1",
+  "saved": false,
+  "trials": [
+    {
+      "toolroll": 0,
+      "lean": 35,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.3,
+      "arms": {
+        "r": {
+          "fit": {
+            "supination": -33.37568562718162,
+            "extension": -4.35852996343955,
+            "deviation_radial": -8.137132554825806,
+            "palm_up": -0.7562072277069092,
+            "thumb_to_blade": 0.9786862264736556,
+            "side": "r",
+            "elbow": [
+              -0.1959993541240692,
+              -0.08855898678302765,
+              1.21951425075531
+            ],
+            "shoulder": [
+              -0.02066250890493393,
+              -0.21597103774547577,
+              1.2867019176483154
+            ],
+            "wrist": [
+              -0.1238669902086258,
+              -0.2757357060909271,
+              1.0932937860488892
+            ],
+            "elbow_flexion": 121.39488688340458,
+            "swivel_delta_deg": -65.2825,
+            "cost": 207.21009934020083,
+            "upperarm_quaternion": [
+              0.1166178286075592,
+              0.4113042950630188,
+              -0.8758694529533386,
+              0.2237897515296936
+            ],
+            "upperarm_rotation_delta_quaternion": null,
+            "upperarm_rotation_step_deg": 76.85213987791055,
+            "upperarm_rotation_prediction_error_deg": null,
+            "cost_components": {
+              "guide": 5.26723121292889,
+              "continuity": 1.1303203975984224,
+              "clearance": 0.0,
+              "upper_rotation": 200.81254772967353,
+              "wrist_boundary_margin": 0.0
+            },
+            "candidate_count": 64,
+            "full_circle_fallback": false,
+            "rejections": {
+              "supination": 18,
+              "native_wrist_ellipse": 1,
+              "deviation_radial": 1,
+              "extension": 1
+            },
+            "clearance_m": {
+              "elbow_below_shoulder": 0.03718766689300537,
+              "outward_elbow": 0.14033684521913528
+            },
+            "clearance_status": "checked",
+            "reach_error_m": 0.0,
+            "elbow_step_m": null,
+            "target_hand_matrix": [
+              [
+                -0.14392802119255066,
+                0.1118965744972229,
+                0.9832414388656616,
+                -0.1238669902086258
+              ],
+              [
+                -0.5978474617004395,
+                -0.8016011118888855,
+                0.0037116212770342827,
+                -0.2757357060909271
+              ],
+              [
+                0.7885829210281372,
+                -0.5872942805290222,
+                0.18226997554302216,
+                1.0932937860488892
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_physical": {
+              "supination": -33.37568562718162,
+              "extension": -4.35852996343955,
+              "deviation_radial": -8.137132554825806,
+              "wrist_ellipse": 0.49020684111033963,
+              "native_lowerarm_axial_deg": -10.48593079247148,
+              "native_hand_axial_deg": -10.48593153819461,
+              "native_split_twist_sum_deg": -20.97186233066609,
+              "native_split_twist_difference_deg": 7.457231276930543e-07,
+              "humerus_elevation_from_torso_down_deg": 38.694534535023394,
+              "humerus_neutral_transported_roll_deg": -17.689244194351573,
+              "clavicle_elevation_excursion_from_native_rest_deg": 6.317256197184481,
+              "clavicle_protraction_excursion_from_native_rest_deg": -15.231228727195798,
+              "clavicle_source_relative_rotation_deg": 8.811492168985572e-06,
+              "finger_axis_along_forearm_dot": 0.9870107099413872,
+              "signed_wrist_swing_deg": 9.244885981420435
+            },
+            "motion_review": {},
+            "unwrapped_total_twist_deg": -20.971862187392993,
+            "world_quaternions": {
+              "upperarm_r": [
+                0.1166178286075592,
+                0.4113042950630188,
+                -0.8758694529533386,
+                0.2237897515296936
+              ],
+              "lowerarm_r": [
+                0.2887761890888214,
+                -0.5181735754013062,
+                0.147388756275177,
+                -0.7914423942565918
+              ],
+              "hand_r": [
+                0.24328002333641052,
+                -0.6073309183120728,
+                0.20003549754619598,
+                -0.72934889793396
+              ]
+            },
+            "native_basis_quaternions": {
+              "upperarm_r": [
+                0.87477707862854,
+                -0.1640639752149582,
+                -0.44474878907203674,
+                -0.10023300349712372
+              ],
+              "lowerarm_r": [
+                0.8478566408157349,
+                0.499970942735672,
+                -0.07780181616544724,
+                -0.15847741067409515
+              ],
+              "hand_r": [
+                0.9746458530426025,
+                -0.20378868281841278,
+                -0.08020203560590744,
+                -0.045862358063459396
+              ]
+            },
+            "rotation_delta_quaternions": {},
+            "source_hinge": "original_bent_R_rest_plane",
+            "guard_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "elbow_guide": [
+              -0.11066251248121262,
+              -0.2259710431098938,
+              1.056701898574829
+            ]
+          },
+          "orbit": 30,
+          "S": [
+            -0.02066250890493393,
+            -0.21597103774547577,
+            1.2867019176483154
+          ],
+          "E": [
+            -0.1959993541240692,
+            -0.08855898678302765,
+            1.21951425075531
+          ],
+          "W": [
+            -0.1238669902086258,
+            -0.2757357060909271,
+            1.0932937860488892
+          ],
+          "palm_z": -0.7562072277069092
+        }
+      },
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 18, 'clearance_elbow_below_shoulder': 2, 'deviation_radial': 11}",
+          "S": [
+            -0.02066250890493393,
+            -0.21597103774547577,
+            1.2867019176483154
+          ],
+          "W": [
+            -0.12353155016899109,
+            -0.3286586105823517,
+            1.1108392477035522
+          ]
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'native_wrist_ellipse': 1, 'extension': 17, 'deviation_radial': 12}",
+          "S": [
+            -0.02066250890493393,
+            -0.21597103774547577,
+            1.2867019176483154
+          ],
+          "W": [
+            -0.12444604933261871,
+            -0.3010706305503845,
+            1.1054788827896118
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 90,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 26}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            -0.024318259209394455,
+            -0.3369760811328888,
+            0.7443073391914368
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 105,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 27}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            -0.0014169327914714813,
+            -0.33115285634994507,
+            0.7472549080848694
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 120,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 27}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.02183520421385765,
+            -0.3311365842819214,
+            0.7523936033248901
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 135,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 25, 'extension': 3}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.04385355859994888,
+            -0.3369283378124237,
+            0.7593733072280884
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 150,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 23, 'extension': 4}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.06313760578632355,
+            -0.3481334447860718,
+            0.7677183747291565
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 165,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 24, 'extension': 4}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.07837319374084473,
+            -0.36398831009864807,
+            0.7768599987030029
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 180,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 24, 'extension': 4}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.08852201700210571,
+            -0.3834123909473419,
+            0.7861752510070801
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 195,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 23, 'extension': 5}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.09289246052503586,
+            -0.40508201718330383,
+            0.79502934217453
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 210,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 24, 'extension': 5}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.09118668735027313,
+            -0.4275204539299011,
+            0.8028188347816467
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No protected l grasp"
+    },
+    {
+      "toolroll": 0,
+      "lean": 35,
+      "pitch": 70,
+      "sidepitch": 12,
+      "station": 0.34,
+      "arms": {
+        "r": {
+          "fit": {
+            "supination": -33.37568562718162,
+            "extension": -4.35852996343955,
+            "deviation_radial": -8.137132554825806,
+            "palm_up": -0.7562072277069092,
+            "thumb_to_blade": 0.9786862264736556,
+            "side": "r",
+            "elbow": [
+              -0.1959993541240692,
+              -0.08855898678302765,
+              1.21951425075531
+            ],
+            "shoulder": [
+              -0.02066250890493393,
+              -0.21597103774547577,
+              1.2867019176483154
+            ],
+            "wrist": [
+              -0.1238669902086258,
+              -0.2757357060909271,
+              1.0932937860488892
+            ],
+            "elbow_flexion": 121.39488688340458,
+            "swivel_delta_deg": -65.2825,
+            "cost": 207.21009934020083,
+            "upperarm_quaternion": [
+              0.1166178286075592,
+              0.4113042950630188,
+              -0.8758694529533386,
+              0.2237897515296936
+            ],
+            "upperarm_rotation_delta_quaternion": null,
+            "upperarm_rotation_step_deg": 76.85213987791055,
+            "upperarm_rotation_prediction_error_deg": null,
+            "cost_components": {
+              "guide": 5.26723121292889,
+              "continuity": 1.1303203975984224,
+              "clearance": 0.0,
+              "upper_rotation": 200.81254772967353,
+              "wrist_boundary_margin": 0.0
+            },
+            "candidate_count": 64,
+            "full_circle_fallback": false,
+            "rejections": {
+              "supination": 18,
+              "native_wrist_ellipse": 1,
+              "deviation_radial": 1,
+              "extension": 1
+            },
+            "clearance_m": {
+              "elbow_below_shoulder": 0.03718766689300537,
+              "outward_elbow": 0.14033684521913528
+            },
+            "clearance_status": "checked",
+            "reach_error_m": 0.0,
+            "elbow_step_m": null,
+            "target_hand_matrix": [
+              [
+                -0.14392802119255066,
+                0.1118965744972229,
+                0.9832414388656616,
+                -0.1238669902086258
+              ],
+              [
+                -0.5978474617004395,
+                -0.8016011118888855,
+                0.0037116212770342827,
+                -0.2757357060909271
+              ],
+              [
+                0.7885829210281372,
+                -0.5872942805290222,
+                0.18226997554302216,
+                1.0932937860488892
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "native_physical": {
+              "supination": -33.37568562718162,
+              "extension": -4.35852996343955,
+              "deviation_radial": -8.137132554825806,
+              "wrist_ellipse": 0.49020684111033963,
+              "native_lowerarm_axial_deg": -10.48593079247148,
+              "native_hand_axial_deg": -10.48593153819461,
+              "native_split_twist_sum_deg": -20.97186233066609,
+              "native_split_twist_difference_deg": 7.457231276930543e-07,
+              "humerus_elevation_from_torso_down_deg": 38.694534535023394,
+              "humerus_neutral_transported_roll_deg": -17.689244194351573,
+              "clavicle_elevation_excursion_from_native_rest_deg": 6.317256197184481,
+              "clavicle_protraction_excursion_from_native_rest_deg": -15.231228727195798,
+              "clavicle_source_relative_rotation_deg": 8.811492168985572e-06,
+              "finger_axis_along_forearm_dot": 0.9870107099413872,
+              "signed_wrist_swing_deg": 9.244885981420435
+            },
+            "motion_review": {},
+            "unwrapped_total_twist_deg": -20.971862187392993,
+            "world_quaternions": {
+              "upperarm_r": [
+                0.1166178286075592,
+                0.4113042950630188,
+                -0.8758694529533386,
+                0.2237897515296936
+              ],
+              "lowerarm_r": [
+                0.2887761890888214,
+                -0.5181735754013062,
+                0.147388756275177,
+                -0.7914423942565918
+              ],
+              "hand_r": [
+                0.24328002333641052,
+                -0.6073309183120728,
+                0.20003549754619598,
+                -0.72934889793396
+              ]
+            },
+            "native_basis_quaternions": {
+              "upperarm_r": [
+                0.87477707862854,
+                -0.1640639752149582,
+                -0.44474878907203674,
+                -0.10023300349712372
+              ],
+              "lowerarm_r": [
+                0.8478566408157349,
+                0.499970942735672,
+                -0.07780181616544724,
+                -0.15847741067409515
+              ],
+              "hand_r": [
+                0.9746458530426025,
+                -0.20378868281841278,
+                -0.08020203560590744,
+                -0.045862358063459396
+              ]
+            },
+            "rotation_delta_quaternions": {},
+            "source_hinge": "original_bent_R_rest_plane",
+            "guard_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+            "elbow_guide": [
+              -0.11066251248121262,
+              -0.2259710431098938,
+              1.056701898574829
+            ]
+          },
+          "orbit": 30,
+          "S": [
+            -0.02066250890493393,
+            -0.21597103774547577,
+            1.2867019176483154
+          ],
+          "E": [
+            -0.1959993541240692,
+            -0.08855898678302765,
+            1.21951425075531
+          ],
+          "W": [
+            -0.1238669902086258,
+            -0.2757357060909271,
+            1.0932937860488892
+          ],
+          "palm_z": -0.7562072277069092
+        }
+      },
+      "refusals": [
+        {
+          "side": "r",
+          "orbit": 0,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 41, 'extension': 18, 'clearance_elbow_below_shoulder': 2, 'deviation_radial': 11}",
+          "S": [
+            -0.02066250890493393,
+            -0.21597103774547577,
+            1.2867019176483154
+          ],
+          "W": [
+            -0.12353155016899109,
+            -0.3286586105823517,
+            1.1108392477035522
+          ]
+        },
+        {
+          "side": "r",
+          "orbit": 15,
+          "reason": "r: no anatomical continuous elbow; rejected {'supination': 43, 'native_wrist_ellipse': 1, 'extension': 17, 'deviation_radial': 12}",
+          "S": [
+            -0.02066250890493393,
+            -0.21597103774547577,
+            1.2867019176483154
+          ],
+          "W": [
+            -0.12444604933261871,
+            -0.3010706305503845,
+            1.1054788827896118
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 90,
+          "reason": "l arm target unreachable: 0.490204 m, lengths 0.241561 + 0.240248",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            -0.01617591828107834,
+            -0.3503704369068146,
+            0.7075065970420837
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 105,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 26}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.006725408136844635,
+            -0.34454721212387085,
+            0.7104541659355164
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 120,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 26}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.029977545142173767,
+            -0.34453094005584717,
+            0.7155929207801819
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 135,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 24, 'extension': 3}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.051995899528265,
+            -0.3503226935863495,
+            0.7225726246833801
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 150,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 23, 'extension': 4}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.07127995043992996,
+            -0.36152783036231995,
+            0.7309176325798035
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 165,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 25, 'extension': 2}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.08651553094387054,
+            -0.37738266587257385,
+            0.7400592565536499
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 180,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 45, 'deviation_radial': 26, 'extension': 1}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.09666435420513153,
+            -0.3968067467212677,
+            0.749374508857727
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 195,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 44, 'deviation_radial': 23, 'extension': 5}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.10103480517864227,
+            -0.418476402759552,
+            0.758228600025177
+          ]
+        },
+        {
+          "side": "l",
+          "orbit": 210,
+          "reason": "l: no anatomical continuous elbow; rejected {'supination': 46, 'deviation_radial': 22, 'extension': 5}",
+          "S": [
+            0.28916046023368835,
+            -0.2845408022403717,
+            1.0853111743927002
+          ],
+          "W": [
+            0.09932902455329895,
+            -0.4409148097038269,
+            0.7660180926322937
+          ]
+        }
+      ],
+      "passed": false,
+      "error": "No protected l grasp"
+    }
+  ],
+  "author_approved": false,
+  "installed": false,
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "scope": "Fresh native body; one static reference stance with new end-grip shovel. No old pose or action transferred."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "hoplite_r43_static_diagnostic/1",
+  "status": "UNAPPROVED_REFERENCE_POSE_GRASP_AND_COSTUME_CONTACTS_OPEN",
+  "motion_scope": "checkpoint",
+  "fps": 60,
+  "duration": 0,
+  "phase_times": {
+    "start": 0
+  },
+  "static_validation_receipt": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/saved_aj_pose_checks.json",
+    "sha256": "da1994d9ea339359e7789a8699d5f6930779307fb1fd10b6e92231205ec3192d"
+  },
+  "limitations": [
+    "Finger/tool surface fit open",
+    "RIGHT costume intersections remain open",
+    "No animation or promotion"
+  ]
+}

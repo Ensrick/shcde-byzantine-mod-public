@@ -1,0 +1,120 @@
+{
+  "schema": "hoplite_r43_new_shovel_static_review/1",
+  "status": "UNAPPROVED_STATIC_POSE_DRAFT_GRASP_AND_COSTUME_FIT_OPEN",
+  "scope": "ONE fresh starting-pose draft only. No accepted animation, end pose, dig/fill bank, sprite export or installation.",
+  "source_model": "Author supplied shovel-low-poly.zip; actual FBX has a T crossbar, not a D loop. PCA normalization is uniform 1.12m.",
+  "new_shovel": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/model/shovel/Shovel.fbx",
+    "sha256": "f46333898e4dfc051130d05b48d850fe44bf6aef8acfd9c0970a157627a3cb4e",
+    "bytes": 104528
+  },
+  "author_reference": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/author_markers.json",
+    "sha256": "0c643cfae82c3295c3f733214784ec269c31bc42be853ddb1007f263b86ea29d",
+    "bytes": 6881
+  },
+  "reference_mapping": "1 LEFT profile; 2 diagonal front slightly from RIGHT; 3 RIGHT profile. Green LEFT heel/knee/hip, yellow LEFT hand/elbow/shoulder, blue RIGHT hand/elbow/shoulder, red RIGHT heel/knee/hip. Hidden landmarks are author estimates.",
+  "reference_provenance": "Three author-provided generated blank-background views, derived from garden photograph; not calibrated simultaneous photographic cameras.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_end_grip_aj.blend",
+    "sha256": "1d784445081875c6437e4f215ed6f5c84f267c3f24dc8bc67fbf3c868fc54139",
+    "bytes": 34024015
+  },
+  "recipe": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_end_grip_aj.json",
+    "sha256": "b4c2cb8bf10ad49b84dbfd8aaed6a465f05189fb7d9b6b8b11a2f60d7bd7cd58",
+    "bytes": 56296
+  },
+  "builder": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/build_pose.py",
+    "sha256": "7d14b441275dfa020d4cbf12f09fe6becb467131a40bbf62d9c8bcdba6d18c6e",
+    "bytes": 13411
+  },
+  "saved_pose_check": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/saved_aj_pose_checks.json",
+    "sha256": "da1994d9ea339359e7789a8699d5f6930779307fb1fd10b6e92231205ec3192d",
+    "bytes": 19460
+  },
+  "checker": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/check_saved_aj.py",
+    "sha256": "beafe2f7a91178cc3509a730b07a3f3cdce22b505a9682101b2313d8820fb132",
+    "bytes": 5121
+  },
+  "preview": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_stance_4view_aj.png",
+    "sha256": "380db304331bba96e72bb3959094f5c562c8bdcf39f03180042d04a01f28e667",
+    "bytes": 389205
+  },
+  "preview_receipt": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_stance_4view_aj.json",
+    "sha256": "b9a74ba3c6b40de4409ddc9a72f93212ffc55a5c7d43244bc57bf4cd7c9537f4",
+    "bytes": 1785
+  },
+  "unobstructed_preview": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/arms_4view_aj.png",
+    "sha256": "96b8156cefec21d9512c3786b719a0c88d80ef3646db327fa46428855a743577",
+    "bytes": 345925
+  },
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/review_aj/render_manifest.json",
+    "sha256": "cee2ee71819477c4c1568c5b5e183e560db76d40ada7b5eeb80c8de21745fc70",
+    "bytes": 10674
+  },
+  "unobstructed_render_manifest": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/unobstructed_aj/render_manifest.json",
+    "sha256": "5868e3bc51b1a08fb4082892c582f7e42e06536363db7e9bccdc98ca41fdbac1",
+    "bytes": 10940
+  },
+  "grip_render_manifest": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/grips_aj/render_manifest.json",
+    "sha256": "0bd1072c248000593eddc0984e91aa3cd28d882888ef387ad93149f3bd916a3a",
+    "bytes": 8306
+  },
+  "native_mechanical_passed": true,
+  "equipped_geometry_passed": false,
+  "actual_grasp_surface_verified": false,
+  "measured_grasp_axis_errors_deg": {
+    "left_tube_angle_deg": 17.513878919092242,
+    "right_crossbar_angle_deg": 10.109461872629248,
+    "left_station": 0.5161507046177263
+  },
+  "geometry_summary": {
+    "l": {
+      "new_distal_skin_faces": 2,
+      "selected_sleeve_coat_crossing_pairs": 138,
+      "selected_full_arm_shield_crossing_pairs": 0
+    },
+    "r": {
+      "new_distal_skin_faces": 48,
+      "selected_sleeve_coat_crossing_pairs": 517,
+      "selected_full_arm_shield_crossing_pairs": 0
+    }
+  },
+  "blade_bottom_z_m": 0.03210772946476936,
+  "preserved": "Original character geometry/rests/UVs/weights, native limb lengths and translations/scales, 40 closed fingers, frozen BOTH arm limits, source-relative clavicle caps and spine-relative shield mount.",
+  "added_protection": "Explicit positive hand-finger-axis/forearm dot >=cos(30deg), checked before save and after reopen. Original asin wrist projections alone can accept a backward hand; original policy files are unchanged.",
+  "same_agent_second_pass": true,
+  "independent_review": false,
+  "pixel_review": "Root opened four equipped native cardinal views, four shield-hidden views, diagonal front/right and grip closeups. Native pixels only; boards add label margins without scaling.",
+  "remaining": [
+    "LEFT selected distal skin/coat2 new face identities and138 sleeve/coat crossing pairs, plus RIGHT48 new identities and517 pairs, remain refused. No equipment acceptance.",
+    "Actual tube/finger contact remains open: declared socket equality and 17.51deg LEFT / 10.11deg RIGHT axis fits do not certify contact.",
+    "Side-profile shovel pitch remains steeper than supplied reference; alternate AK reaches forward but leaves blade17.3cm high and is not current.",
+    "Do not infer safe moving arcs from static near-cap wrist/supination values. Finish pose/refit first, then arm-led insertion, lever, loaded lift, toss and recovery.",
+    "Joint verification is scoped to the original arm policy, declared soles and forward soft knees; hip/ankle clinical ranges and exact 3D reconstruction are not certified."
+  ],
+  "author_approved": false,
+  "installed": false,
+  "current_motion": null,
+  "accepted_shared_bank": null,
+  "direction_refusal_check": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/wrist_direction_refusal.json",
+    "sha256": "59271cb247a93c49ddad1f9fbb3a49833fe44a331b167a7cae8c4a2aa077cbf1",
+    "bytes": 2217
+  },
+  "standalone_recipe_check": {
+    "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/recipe_reproduction_check.json",
+    "sha256": "17c0daf435d1b18e6c3e7740ea3b40f1340d21b1666926388666ff4ca5e64ecc",
+    "bytes": 415
+  }
+}

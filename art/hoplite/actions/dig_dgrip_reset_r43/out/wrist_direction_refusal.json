@@ -1,0 +1,67 @@
+{
+  "schema": "hoplite_r43_wrist_projection_refusal/1",
+  "passed": true,
+  "scope": "Geometric wrist projection check only, not a claim that every frozen native guard accepts this mutated hand. No scene mutation/save.",
+  "rows": [
+    {
+      "side": "l",
+      "case": "saved",
+      "legacy_geometric_wrist": {
+        "supination": 63.246357514773536,
+        "extension": 9.690921624050462,
+        "deviation_radial": -10.15106010366066,
+        "palm_up": 0.15698382258415222,
+        "thumb_to_blade": null
+      },
+      "old_ellipse": 0.8658458198284931,
+      "forward_dot": 0.9698463985696435,
+      "new_direction_accepted": true,
+      "old_geometric_intervals_accept": true
+    },
+    {
+      "side": "l",
+      "case": "reversed_finger_axis",
+      "legacy_geometric_wrist": {
+        "supination": 63.24635285936319,
+        "extension": -9.69092075791723,
+        "deviation_radial": 10.151065741440348,
+        "palm_up": 0.15698382258415222,
+        "thumb_to_blade": null
+      },
+      "old_ellipse": 0.8658465878224412,
+      "forward_dot": -0.9698463510721922,
+      "new_direction_accepted": false,
+      "old_geometric_intervals_accept": true
+    },
+    {
+      "side": "r",
+      "case": "saved",
+      "legacy_geometric_wrist": {
+        "supination": -30.00003927146468,
+        "extension": 4.909198465947265e-05,
+        "deviation_radial": -1.024528375501918e-05,
+        "palm_up": -0.819240927696228,
+        "thumb_to_blade": null
+      },
+      "old_ellipse": 4.5849661715231864e-12,
+      "forward_dot": 0.9999999441206455,
+      "new_direction_accepted": true,
+      "old_geometric_intervals_accept": true
+    },
+    {
+      "side": "r",
+      "case": "reversed_finger_axis",
+      "legacy_geometric_wrist": {
+        "supination": -30.000039496120245,
+        "extension": -4.29021257241466e-05,
+        "deviation_radial": 5.976415523761168e-06,
+        "palm_up": -0.8192410469055176,
+        "thumb_to_blade": null
+      },
+      "old_ellipse": 3.1929863163119746e-12,
+      "forward_dot": -0.9999999217689037,
+      "new_direction_accepted": false,
+      "old_geometric_intervals_accept": true
+    }
+  ]
+}

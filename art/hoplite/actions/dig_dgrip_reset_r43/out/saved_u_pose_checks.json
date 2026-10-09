@@ -1,0 +1,1299 @@
+{
+  "schema": "hoplite_r43_saved_pose_only/1",
+  "passed": true,
+  "failures": [],
+  "scope": "Native arm policy, signed forward-wrist cone, source character/fingers, declared sockets, planted soft knees and shield mount ONLY. Costume intersections and actual new finger/tool grip fit remain OPEN; no completed/equipped/action approval. Same-agent second pass.",
+  "sha256": "c4542453638b3f1b170dbff6c7cb1c1c49f9c1ffd0386394f672ff26ba846ed3",
+  "scene": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_end_grip_u.blend",
+  "native_guard": {
+    "schema": "hoplite_r36_both_bind_hinge_upper_body_check/1",
+    "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+    "passed": true,
+    "strict_candidate_passed": true,
+    "historical_exact_source_exception": false,
+    "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+    "source_calibration_sha256": "c5dc0c5909d30f54fc86e5fe31dcbf6c232488f973210b26b12d196785f47adb",
+    "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+    "arms": {
+      "l": {
+        "S_world_m": [
+          0.28916043043136597,
+          -0.28454089164733887,
+          1.0853111743927002
+        ],
+        "E_world_m": [
+          0.14172318577766418,
+          -0.24024204909801483,
+          0.8991612195968628
+        ],
+        "W_world_m": [
+          0.0766918882727623,
+          -0.34215325117111206,
+          0.6915463209152222
+        ],
+        "wrist": {
+          "supination": 64.99771130582648,
+          "extension": -1.1032803341230644,
+          "deviation_radial": -8.774472483759768,
+          "palm_up": 0.37987369298934937,
+          "thumb_to_blade": null
+        },
+        "wrist_ellipse": 0.5366098373837359,
+        "elbow_flexion_deg": 41.11761085111536,
+        "native_lowerarm_axial_deg": -10.851145290615078,
+        "native_hand_axial_deg": -10.851122999492002,
+        "native_split_twist_sum_deg": -21.702268290107078,
+        "native_split_twist_difference_deg": -2.2291123087825326e-05,
+        "humerus_direction_in_torso_frame": [
+          -0.2635617256164551,
+          -0.5527704358100891,
+          -0.790556788444519
+        ],
+        "humerus_elevation_from_torso_down_deg": 37.762425449180924,
+        "humerus_neutral_transported_roll_deg": -25.48713268337092,
+        "native_hinge_plane_error_deg": 0.0,
+        "clavicle_direction_in_torso_frame": [
+          0.9213347434997559,
+          0.2856155335903168,
+          -0.26375383138656616
+        ],
+        "clavicle_outward_component": 0.9213347434997559,
+        "clavicle_elevation_deg": -15.29291840401369,
+        "clavicle_protraction_deg": -17.223536221770818,
+        "clavicle_elevation_excursion_from_native_rest_deg": 2.1695489196010342,
+        "clavicle_protraction_excursion_from_native_rest_deg": 11.990973967988879,
+        "clavicle_source_relative_rotation_deg": 0.0,
+        "native_proper_rotation_deg": {
+          "upperarm_l": 112.15663184274194,
+          "lowerarm_l": 23.431875969312976,
+          "hand_l": 120.55406721588983
+        },
+        "actual_arm_head_lengths_m": [
+          0.24156144868435642,
+          0.24024759620633476
+        ],
+        "minimum_margin_deg": {
+          "native_lowerarm_axial_deg": 29.14885470938492,
+          "native_hand_axial_deg": 29.148877000507998,
+          "native_split_twist_sum_deg": 58.29773170989292,
+          "native_split_twist_difference_deg": 2.999977708876912,
+          "humerus_elevation_from_torso_down_deg": 82.23757455081908,
+          "humerus_neutral_transported_roll_deg": 49.512867316629084,
+          "native_hinge_plane_error_deg": 2.0,
+          "clavicle_elevation_excursion_from_native_rest_deg": 17.830451080398966,
+          "clavicle_protraction_excursion_from_native_rest_deg": 18.00902603201112,
+          "clavicle_source_relative_rotation_deg": 8.0,
+          "physical_forearm_supination": 0.0022886941735151822
+        }
+      },
+      "r": {
+        "S_world_m": [
+          -0.02066246047616005,
+          -0.21597105264663696,
+          1.2867019176483154
+        ],
+        "E_world_m": [
+          -0.021439552307128906,
+          -0.003499796614050865,
+          1.2070380449295044
+        ],
+        "W_world_m": [
+          -0.049391139298677444,
+          -0.21821480989456177,
+          1.110674262046814
+        ],
+        "wrist": {
+          "supination": -51.69789997669658,
+          "extension": -18.376651517558724,
+          "deviation_radial": -8.135981392338332,
+          "palm_up": -0.6336963772773743,
+          "thumb_to_blade": null
+        },
+        "wrist_ellipse": 1.0000040109331052,
+        "elbow_flexion_deg": 134.84121050993645,
+        "native_lowerarm_axial_deg": -21.097652112960162,
+        "native_hand_axial_deg": -21.09765110458604,
+        "native_split_twist_sum_deg": -42.1953032175462,
+        "native_split_twist_difference_deg": -1.008374113098398e-06,
+        "humerus_direction_in_torso_frame": [
+          0.07924214005470276,
+          0.43862152099609375,
+          -0.8951714038848877
+        ],
+        "humerus_elevation_from_torso_down_deg": 26.469546062285456,
+        "humerus_neutral_transported_roll_deg": -12.440889633123177,
+        "native_hinge_plane_error_deg": 0.0,
+        "clavicle_direction_in_torso_frame": [
+          -0.6725797057151794,
+          0.7103655934333801,
+          -0.2074059247970581
+        ],
+        "clavicle_outward_component": 0.6725797057151794,
+        "clavicle_elevation_deg": -11.97037597657527,
+        "clavicle_protraction_deg": -46.5650896623568,
+        "clavicle_elevation_excursion_from_native_rest_deg": 6.3172588154394695,
+        "clavicle_protraction_excursion_from_native_rest_deg": -15.231238597570325,
+        "clavicle_source_relative_rotation_deg": 9.93945260233386e-06,
+        "native_proper_rotation_deg": {
+          "upperarm_r": 72.46225015624685,
+          "lowerarm_r": 79.12897327224972,
+          "hand_r": 32.36822405059134
+        },
+        "actual_arm_head_lengths_m": [
+          0.22691622490381932,
+          0.23700170653488853
+        ],
+        "minimum_margin_deg": {
+          "native_lowerarm_axial_deg": 18.902347887039838,
+          "native_hand_axial_deg": 18.90234889541396,
+          "native_split_twist_sum_deg": 37.8046967824538,
+          "native_split_twist_difference_deg": 2.999998991625887,
+          "humerus_elevation_from_torso_down_deg": 93.53045393771454,
+          "humerus_neutral_transported_roll_deg": 62.55911036687682,
+          "native_hinge_plane_error_deg": 2.0,
+          "clavicle_elevation_excursion_from_native_rest_deg": 13.68274118456053,
+          "clavicle_protraction_excursion_from_native_rest_deg": 14.768761402429675,
+          "clavicle_source_relative_rotation_deg": 7.999990060547398,
+          "physical_forearm_supination": 13.302100023303417
+        }
+      }
+    },
+    "moving_torso_frame_columns_left_back_up": [
+      [
+        0.9155046939849854,
+        0.3211953938007355,
+        0.24224896728992462
+      ],
+      [
+        -0.061112526804208755,
+        0.706192672252655,
+        -0.705377459526062
+      ],
+      [
+        -0.3976384103298187,
+        0.6309720873832703,
+        0.666151762008667
+      ]
+    ],
+    "structural_maxima": {
+      "scale_error": 5.960464477539062e-07,
+      "finger_basis_error": 1.7881393432617188e-07,
+      "joint_location_error_m": 2.735489569706592e-07,
+      "native_orthogonality_error": 5.6141288951039314e-08
+    },
+    "strict_candidate_failures": [],
+    "failures": [],
+    "protected_finger_count": 40,
+    "scene_saved": false,
+    "guard_script": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+      "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+    },
+    "both_source_hinge_correction": {
+      "arms": {
+        "l": {
+          "corrected_hinge_local": [
+            -0.5621134042739868,
+            -3.315508081414009e-07,
+            0.8270601034164429
+          ],
+          "historical_hinge_local": [
+            -0.3111875057220459,
+            2.3283060812673284e-08,
+            0.9503484964370728
+          ],
+          "original_rest_hinge_cross_magnitude_m2": 0.051201819654136206,
+          "original_rest_hinge_world": [
+            0.3454970419406891,
+            -0.5242022275924683,
+            0.7783596515655518
+          ],
+          "source_axis_discrepancy_deg": 16.071274607594507
+        },
+        "r": {
+          "corrected_hinge_local": [
+            -0.9887166023254395,
+            6.370246978804062e-07,
+            0.14979805052280426
+          ],
+          "historical_hinge_local": [
+            -0.46702948212623596,
+            2.607703493140434e-07,
+            -0.8842418193817139
+          ],
+          "original_rest_hinge_cross_magnitude_m2": 0.04567096624902773,
+          "original_rest_hinge_world": [
+            0.9544973373413086,
+            -0.2904370129108429,
+            -0.0676836147904396
+          ],
+          "source_axis_discrepancy_deg": 70.77358006640421
+        }
+      },
+      "corrected_guard_script": {
+        "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+        "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+      },
+      "derivation": "Immutable ORIGINAL native rest heads: normalize((S-E) cross (W-E)), converted by ORIGINAL upper-arm rest rotation. No fitted pose or clinical cap inferred.",
+      "historical_r34_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+      "physical_caps_changed": false,
+      "source_key_rest_fingers_changed": false
+    }
+  },
+  "arms": {
+    "l": {
+      "S": [
+        0.28916043043136597,
+        -0.28454089164733887,
+        1.0853111743927002
+      ],
+      "E": [
+        0.14172318577766418,
+        -0.24024204909801483,
+        0.8991612195968628
+      ],
+      "W": [
+        0.0766918882727623,
+        -0.34215325117111206,
+        0.6915463209152222
+      ],
+      "positive_wrist_dot": 0.9881088361144066,
+      "wrist_swing_deg": 8.844659321618657,
+      "elbow_flex_deg": 41.11761244497711,
+      "declared_socket_error": 2.384185791015625e-07,
+      "palm_up_dot": 0.37987369298934937
+    },
+    "r": {
+      "S": [
+        -0.02066246047616005,
+        -0.21597105264663696,
+        1.2867019176483154
+      ],
+      "E": [
+        -0.021439552307128906,
+        -0.003499796614050865,
+        1.2070380449295044
+      ],
+      "W": [
+        -0.049391139298677444,
+        -0.21821480989456177,
+        1.110674262046814
+      ],
+      "positive_wrist_dot": 0.9383927788585424,
+      "wrist_swing_deg": 20.216627044044674,
+      "elbow_flex_deg": 134.8412121037982,
+      "declared_socket_error": 1.3783574104309082e-07,
+      "palm_up_dot": -0.6336963176727295
+    }
+  },
+  "legs": {
+    "l": {
+      "hip": [
+        0.09059999138116837,
+        -0.002142501762136817,
+        0.852277934551239
+      ],
+      "knee": [
+        0.12363964319229126,
+        -0.11158012598752975,
+        0.4836631119251251
+      ],
+      "ankle": [
+        0.1599999964237213,
+        -0.04000001400709152,
+        0.0780000314116478
+      ],
+      "knee_flex_deg": 26.440929277210397,
+      "feet_error": 1.1920928955078125e-07
+    },
+    "r": {
+      "hip": [
+        -0.09059998393058777,
+        -0.0021424000151455402,
+        0.8522778153419495
+      ],
+      "knee": [
+        -0.1243220716714859,
+        -0.08126360177993774,
+        0.4760495722293854
+      ],
+      "ankle": [
+        -0.15999998152256012,
+        0.02500000409781933,
+        0.07800000160932541
+      ],
+      "knee_flex_deg": 26.720336948229985,
+      "feet_error": 1.7881393432617188e-07
+    }
+  },
+  "source_wrist_dots": {
+    "l": 0.8719840198755264,
+    "r": 0.8082254296168685
+  },
+  "actual_geometry": {
+    "shield_cuirass": {
+      "narrow_phase": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "selected_shield_triangles": 2506,
+      "selected_coat_triangles": 1344
+    },
+    "l": {
+      "new_skin_faces_vs_original": [
+        [
+          10,
+          77,
+          87
+        ],
+        [
+          10,
+          87,
+          57
+        ],
+        [
+          14,
+          79,
+          89
+        ],
+        [
+          14,
+          89,
+          69
+        ],
+        [
+          15,
+          110,
+          115
+        ],
+        [
+          15,
+          115,
+          60
+        ],
+        [
+          17,
+          105,
+          182
+        ],
+        [
+          17,
+          182,
+          181
+        ],
+        [
+          23,
+          98,
+          176
+        ],
+        [
+          23,
+          176,
+          171
+        ],
+        [
+          54,
+          85,
+          202
+        ],
+        [
+          54,
+          202,
+          192
+        ],
+        [
+          56,
+          91,
+          19
+        ],
+        [
+          56,
+          94,
+          91
+        ],
+        [
+          57,
+          87,
+          81
+        ],
+        [
+          58,
+          105,
+          17
+        ],
+        [
+          58,
+          108,
+          105
+        ],
+        [
+          60,
+          112,
+          21
+        ],
+        [
+          60,
+          115,
+          112
+        ],
+        [
+          62,
+          44,
+          26
+        ],
+        [
+          62,
+          65,
+          44
+        ],
+        [
+          65,
+          19,
+          44
+        ],
+        [
+          65,
+          56,
+          19
+        ],
+        [
+          69,
+          77,
+          10
+        ],
+        [
+          69,
+          89,
+          77
+        ],
+        [
+          76,
+          24,
+          62
+        ],
+        [
+          76,
+          62,
+          86
+        ],
+        [
+          86,
+          26,
+          80
+        ],
+        [
+          86,
+          62,
+          26
+        ],
+        [
+          88,
+          24,
+          76
+        ],
+        [
+          91,
+          23,
+          171
+        ],
+        [
+          94,
+          23,
+          91
+        ],
+        [
+          98,
+          17,
+          181
+        ],
+        [
+          98,
+          181,
+          176
+        ],
+        [
+          105,
+          21,
+          183
+        ],
+        [
+          105,
+          183,
+          182
+        ],
+        [
+          108,
+          21,
+          105
+        ],
+        [
+          108,
+          60,
+          21
+        ],
+        [
+          110,
+          9,
+          59
+        ],
+        [
+          110,
+          59,
+          115
+        ],
+        [
+          111,
+          12,
+          67
+        ],
+        [
+          111,
+          67,
+          116
+        ],
+        [
+          116,
+          9,
+          110
+        ],
+        [
+          116,
+          67,
+          9
+        ],
+        [
+          118,
+          14,
+          69
+        ],
+        [
+          118,
+          69,
+          123
+        ],
+        [
+          121,
+          54,
+          192
+        ],
+        [
+          123,
+          69,
+          10
+        ],
+        [
+          192,
+          79,
+          14
+        ],
+        [
+          192,
+          202,
+          79
+        ],
+        [
+          196,
+          12,
+          111
+        ],
+        [
+          196,
+          191,
+          12
+        ],
+        [
+          818,
+          901,
+          902
+        ],
+        [
+          818,
+          902,
+          828
+        ],
+        [
+          823,
+          895,
+          896
+        ],
+        [
+          823,
+          896,
+          848
+        ],
+        [
+          868,
+          889,
+          820
+        ],
+        [
+          868,
+          894,
+          889
+        ],
+        [
+          869,
+          888,
+          879
+        ],
+        [
+          870,
+          901,
+          818
+        ],
+        [
+          870,
+          907,
+          901
+        ],
+        [
+          872,
+          908,
+          822
+        ],
+        [
+          872,
+          914,
+          908
+        ],
+        [
+          874,
+          827,
+          824
+        ],
+        [
+          874,
+          877,
+          827
+        ],
+        [
+          877,
+          820,
+          827
+        ],
+        [
+          877,
+          868,
+          820
+        ],
+        [
+          887,
+          824,
+          878
+        ],
+        [
+          887,
+          874,
+          824
+        ],
+        [
+          889,
+          823,
+          848
+        ],
+        [
+          894,
+          823,
+          889
+        ],
+        [
+          895,
+          818,
+          828
+        ],
+        [
+          895,
+          828,
+          896
+        ],
+        [
+          900,
+          818,
+          895
+        ],
+        [
+          900,
+          870,
+          818
+        ],
+        [
+          907,
+          822,
+          901
+        ],
+        [
+          907,
+          872,
+          822
+        ]
+      ],
+      "new_skin_faces_vs_refused_seed": null,
+      "coat": {
+        "crossing": 505,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "shield": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "full_arm_shield": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "full_arm_shield_selection": {
+        "objects": [
+          {
+            "object": "Male_Peasant_Arms",
+            "evaluated_vertices": 3315,
+            "selected_triangles": 934
+          },
+          {
+            "object": "Byzantine_Padded_Sleeve_L",
+            "evaluated_vertices": 1664,
+            "selected_triangles": 3328
+          }
+        ],
+        "selected_triangles": 4262,
+        "selected_vertices": 2235,
+        "distal_filter": false,
+        "dominant_side_arm_weight_exclusive": 0.8,
+        "required_native_groups": [
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l"
+        ],
+        "boundary_exclusion": "All three triangle vertices require summed side upperarm/lowerarm/hand weight >0.8. Opposite side, low/mixed arm-weight torso attachments and mixed-boundary triangles remain outside this selection. No proximal65percent crop."
+      },
+      "skin_selected_triangles": 757,
+      "equipped_selected_triangles": 3395
+    },
+    "r": {
+      "new_skin_faces_vs_original": [
+        [
+          461,
+          612,
+          641
+        ],
+        [
+          461,
+          641,
+          637
+        ],
+        [
+          530,
+          601,
+          463
+        ],
+        [
+          530,
+          604,
+          601
+        ],
+        [
+          546,
+          563,
+          650
+        ],
+        [
+          546,
+          650,
+          649
+        ],
+        [
+          548,
+          565,
+          573
+        ],
+        [
+          548,
+          573,
+          556
+        ],
+        [
+          554,
+          564,
+          547
+        ],
+        [
+          554,
+          571,
+          564
+        ],
+        [
+          561,
+          565,
+          548
+        ],
+        [
+          563,
+          672,
+          650
+        ],
+        [
+          565,
+          657,
+          665
+        ],
+        [
+          565,
+          665,
+          573
+        ],
+        [
+          568,
+          660,
+          663
+        ],
+        [
+          568,
+          663,
+          571
+        ],
+        [
+          569,
+          661,
+          671
+        ],
+        [
+          569,
+          671,
+          639
+        ],
+        [
+          570,
+          661,
+          569
+        ],
+        [
+          570,
+          662,
+          661
+        ],
+        [
+          571,
+          656,
+          564
+        ],
+        [
+          571,
+          663,
+          656
+        ],
+        [
+          572,
+          660,
+          568
+        ],
+        [
+          572,
+          664,
+          660
+        ],
+        [
+          578,
+          657,
+          565
+        ],
+        [
+          578,
+          670,
+          657
+        ],
+        [
+          596,
+          438,
+          612
+        ],
+        [
+          596,
+          439,
+          438
+        ],
+        [
+          612,
+          438,
+          632
+        ],
+        [
+          612,
+          632,
+          641
+        ],
+        [
+          614,
+          548,
+          556
+        ],
+        [
+          614,
+          556,
+          620
+        ],
+        [
+          618,
+          552,
+          629
+        ],
+        [
+          618,
+          553,
+          552
+        ],
+        [
+          619,
+          551,
+          628
+        ],
+        [
+          619,
+          555,
+          551
+        ],
+        [
+          622,
+          548,
+          614
+        ],
+        [
+          622,
+          561,
+          548
+        ],
+        [
+          625,
+          554,
+          547
+        ],
+        [
+          628,
+          551,
+          554
+        ],
+        [
+          628,
+          554,
+          625
+        ],
+        [
+          629,
+          552,
+          638
+        ],
+        [
+          629,
+          638,
+          642
+        ],
+        [
+          637,
+          604,
+          530
+        ],
+        [
+          637,
+          641,
+          604
+        ],
+        [
+          639,
+          670,
+          578
+        ],
+        [
+          639,
+          671,
+          670
+        ],
+        [
+          642,
+          561,
+          622
+        ],
+        [
+          642,
+          638,
+          561
+        ],
+        [
+          649,
+          570,
+          553
+        ],
+        [
+          649,
+          650,
+          570
+        ],
+        [
+          650,
+          662,
+          570
+        ],
+        [
+          650,
+          672,
+          662
+        ],
+        [
+          652,
+          439,
+          596
+        ],
+        [
+          653,
+          553,
+          618
+        ],
+        [
+          653,
+          649,
+          553
+        ],
+        [
+          2039,
+          2056,
+          2080
+        ],
+        [
+          2039,
+          2080,
+          2049
+        ],
+        [
+          2041,
+          2071,
+          2107
+        ],
+        [
+          2041,
+          2107,
+          2105
+        ],
+        [
+          2048,
+          2084,
+          2146
+        ],
+        [
+          2048,
+          2146,
+          2145
+        ],
+        [
+          2049,
+          2080,
+          2084
+        ],
+        [
+          2049,
+          2084,
+          2048
+        ],
+        [
+          2052,
+          2053,
+          2131
+        ],
+        [
+          2052,
+          2131,
+          2130
+        ],
+        [
+          2056,
+          2057,
+          2081
+        ],
+        [
+          2056,
+          2081,
+          2080
+        ],
+        [
+          2060,
+          2061,
+          2139
+        ],
+        [
+          2060,
+          2139,
+          2138
+        ],
+        [
+          2067,
+          2066,
+          2117
+        ],
+        [
+          2067,
+          2117,
+          2116
+        ],
+        [
+          2072,
+          2073,
+          2124
+        ],
+        [
+          2072,
+          2124,
+          2123
+        ],
+        [
+          2076,
+          2077,
+          2089
+        ],
+        [
+          2076,
+          2089,
+          2088
+        ],
+        [
+          2080,
+          2081,
+          2085
+        ],
+        [
+          2080,
+          2085,
+          2084
+        ],
+        [
+          2088,
+          2066,
+          2067
+        ],
+        [
+          2088,
+          2089,
+          2066
+        ],
+        [
+          2104,
+          2106,
+          2076
+        ],
+        [
+          2106,
+          2077,
+          2076
+        ],
+        [
+          2116,
+          2073,
+          2072
+        ],
+        [
+          2116,
+          2117,
+          2073
+        ],
+        [
+          2123,
+          2053,
+          2052
+        ],
+        [
+          2123,
+          2124,
+          2053
+        ],
+        [
+          2130,
+          2061,
+          2060
+        ],
+        [
+          2130,
+          2131,
+          2061
+        ],
+        [
+          2138,
+          2057,
+          2056
+        ],
+        [
+          2138,
+          2139,
+          2057
+        ],
+        [
+          2145,
+          2071,
+          2041
+        ],
+        [
+          2145,
+          2146,
+          2071
+        ]
+      ],
+      "new_skin_faces_vs_refused_seed": null,
+      "coat": {
+        "crossing": 663,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "shield": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "full_arm_shield": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "full_arm_shield_selection": {
+        "objects": [
+          {
+            "object": "Male_Peasant_Arms",
+            "evaluated_vertices": 3315,
+            "selected_triangles": 976
+          },
+          {
+            "object": "Byzantine_Padded_Sleeve_R",
+            "evaluated_vertices": 1664,
+            "selected_triangles": 3328
+          }
+        ],
+        "selected_triangles": 4304,
+        "selected_vertices": 2258,
+        "distal_filter": false,
+        "dominant_side_arm_weight_exclusive": 0.8,
+        "required_native_groups": [
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r"
+        ],
+        "boundary_exclusion": "All three triangle vertices require summed side upperarm/lowerarm/hand weight >0.8. Opposite side, low/mixed arm-weight torso attachments and mixed-boundary triangles remain outside this selection. No proximal65percent crop."
+      },
+      "skin_selected_triangles": 799,
+      "equipped_selected_triangles": 3478
+    }
+  },
+  "equipped_geometry_passed": false,
+  "actual_new_grasp_contact_verified": false,
+  "author_approved": false,
+  "installed": false
+}
