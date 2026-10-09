@@ -50,7 +50,7 @@ not evidence that previous AI cloth work succeeded. No independent review or
 author approval is inferred. Final actual coverage belongs in the batch's
 `visual_review.json` and final-result paragraph here.
 
-## Selected fitting candidate, full review in progress
+## Selected fitting candidate and regression evidence
 
 R25: `review/sword_climb_cloak_fit_r1/r25/Varangian_Sword_Climb_Fitted_Cloak_R25.blend`,
 SHA256 `8052b68d13b91d7fc0a7ea13d27dfcc733c557531d4cbf01d036d8f6681ca8a8`.
@@ -80,3 +80,36 @@ irregular hem remain visible for author appearance judgment. Original asset
 and complete native motion preservation gates pass. Full-action contact checks,
 complete moving banks and their visual inspection remain required; targeted
 regression is not a replacement. Author review remains pending.
+
+## Completed native visual and contact review
+
+Selected R25 reopened native checks have zero equipment, back-shield and cloth
+intersection rows across all145 integer frames. Root-normalized rendered shell
+endpoint residuals: shoulder wrap1.402micrometres, back mantle0.1641mm; base-point
+position/velocity residuals under0.25micrometre, within unchanged2mm gates.
+Original74 meshes,56 materials,33 decoded image snapshots, rest/skin/action data,
+all65 native bone tracks and40 fingers are preserved. Two unpacked/generated
+petals image pixel snapshots are unsupported and explicitly listed in the asset
+report. The shield's additional20mm rigid clearance is the recorded amendment.
+
+All435 native400px game/quarter/side frames inspected in18 ordered banks,
+with additional individual game0/1/2/4/138/142/143/144 and side0/1/2/142/143/144
+inspection around the repaired seam. All20 native600px outfit/hilt views inspected.
+The body visibly ascends0.519615m with30-degree lean; four limbs cycle, the sword
+stays sheathed, shield stays mounted, collar/clasp remains seated and no gross
+garment detachment, obvious seam-frame jump or ground shadow was observed.
+Angular shoulder folds and irregular hem remain for author appearance judgment.
+Only the labeled rear-cloak still hides the shield in memory; source/render clips
+retain it. Outfit stills omit the preview ladder; native motion views retain it.
+
+Native constant30fps videos are packaged from145 ordered samples per view; their
+exact container timing/sample/hash results are in `r25/video_checks.json`.
+`r25/visual_review.json` records every inspected bank and native-image hash.
+This is self-inspection, not independent review, continuous playback certification,
+author approval or live game acceptance. BVH checks do not certify containment,
+penetration depth, self-contact or subframes. Hand-head ladder distances do not
+certify palm/rung grip or joint limits. Camera bounds and native images were
+inspected; the preview ladder intentionally extends past frame, and no separate
+automated alpha-bounds claim is made. Raw R10 physics and all failed revision
+evidence remain preserved. No source approval is revoked, no sprite export,
+runtime edit, installation, game launch or desktop interaction occurred.
