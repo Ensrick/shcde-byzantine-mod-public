@@ -31,3 +31,12 @@ boss state. Every later pattern independently recomputes all eight facings at
 the first, middle and last source sample and compares projected points,
 triangles and bounds exactly. Beauty and 3D-mask pixels are always rendered
 separately for every pattern. A discrepancy aborts the export.
+
+Finishing delegates to the original production finisher with one replacement:
+preconvert projected vertex tuples once before the identical Pillow triangle
+union, and cache that coverage by SHA-256 of coordinates/topology/size and
+supersample. Cache images have separate verified content hashes. Forty-eight
+real walking frames cover both kits, three phases and all facings; original,
+optimized and cached coverages must be pixel-identical before this path runs.
+Completed raw banks are verified and reused on a restart; partial banks resume.
+No beauty, alpha, team-mask or postprocessing change is introduced.
