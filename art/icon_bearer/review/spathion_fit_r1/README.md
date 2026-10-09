@@ -1,7 +1,9 @@
 # Icon Bearer: shared spathion fit — current R3
 
-**State: PROPOSED 3D fitting, pending author review.** No sprites or game files
-changed. The accepted shared R11 shape is being fitted to the Icon Bearer first.
+**State: 3D-APPROVED equipped fit, 2026-10-09.** Author: “Good good!, approved”,
+after the eight on-model angles and two attachment closeups. The frozen R3
+geometry and fit are accepted; see `APPROVAL.json`. No sprites or game files
+changed. The accepted shared R11 shape is fitted to the Icon Bearer first.
 This is separate from approval of the current installed attacks and cloth.
 R1's hand fit was sound, but its opening measurement selected the belt strap;
 see `OPENING_REVIEW.md`. R2 remains the fit checkpoint in `r2/`. R3 responds to
@@ -70,7 +72,7 @@ palette appearance for review; it is not a screenshot or in-game color verdict.
 
 ## Promotion still required
 
-First review the static fit. Then apply this mapping to each approved action
+The static equipped fit is approved. Next apply this mapping to each approved action
 and check the complete idle, walk/run, both attacks, cheer and both deaths.
 The longer/wider blade and changed suspension fittings need fresh body, ground
 and cloak clearance checks. Adapt and verify draw/sheath/drop visibility and
@@ -78,5 +80,7 @@ native render handlers before sprite export. Do not run a production exporter
 on this review scene: existing exporters still target the old gear names and
 may change their visibility independently of the new child objects.
 
-No source approval, completed-action approval, exported-bank or installed-game
-state is inferred from this static proposal. `U-ICO-01` remains in QA.
+This approval covers the equipped R3 look. Complete-action integration,
+exported-bank and installed-game states are not inferred from it. `U-ICO-01`
+remains in QA. Original build/review receipts retain their pre-verdict states;
+`APPROVAL.json` and `CURRENT.json` record the later author verdict.

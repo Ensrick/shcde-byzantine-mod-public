@@ -41,5 +41,7 @@ The receipt verifies all mesh/UV/shape-key and action data, rig rest/pose,
 non-camera object basis transforms, object render visibility and source bytes
 before/after this static review. Whole-action clearance, cloth around the new
 gear, draw/drop visibility and native sprite/game behavior remain pending.
-**State: PROPOSED; equipped-fit author approval pending.** No game render or
-installation is authorized by favorable feedback on the isolated source views.
+**State: 3D-APPROVED equipped fit, 2026-10-09.** After these on-model views, the
+author says: “Good good!, approved”. See `../APPROVAL.json` for the frozen scene
+and review commits. The original receipt retains its pre-verdict state. Whole
+action/cloth/visibility integration still precedes the new sprite render.

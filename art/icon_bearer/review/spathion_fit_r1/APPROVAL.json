@@ -1,0 +1,23 @@
+{
+  "state": "3D-APPROVED",
+  "date": "2026-10-09",
+  "unit": "icon_bearer",
+  "revision": "R3",
+  "author_words": "Good good!, approved",
+  "scope": "Equipped sword and supplied matching sheath, including the smaller unit-local hilt, geometry/materials and static hand/belt fit shown in the multi-angle on-model review.",
+  "source_scene": "icon_bearer_spathion_fit_r3_LOCAL.blend",
+  "source_sha256": "fe55a37b749c3b716c58f981bceaa99165f54244251cfe3bf55419b8e4e9b425",
+  "source_pointer": "CURRENT.json",
+  "geometry_review_commit": "c458e521e0",
+  "equipped_review_commit": "0a79bca088",
+  "equipped_review_receipt": "on_model_r3/receipt.json",
+  "frame": 265,
+  "pending": [
+    "Apply approved local gear to each unchanged approved action source",
+    "Verify full action/body/ground/cloak clearance and original cloth coverage",
+    "Route held/sheath/dropped gear visibility through native render freezing",
+    "Freeze export inputs, render all required actions/facings/masks",
+    "Install from committed output and obtain author live verdict"
+  ],
+  "game_changed": false
+}

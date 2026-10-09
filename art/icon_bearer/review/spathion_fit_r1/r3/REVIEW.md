@@ -52,6 +52,8 @@ The complete builder also uses that fresh-input save path. To finalize existing
 previews without rendering them again, use `finalize_fit_r3.py` instead of the
 builder above; it likewise refuses to overwrite an existing candidate.
 
-**State: PROPOSED, author review pending.** Complete animation/clearance checks,
-visibility routing, sprite export and game installation remain pending. The
+**Later verdict: 3D-APPROVED equipped fit, 2026-10-09.** After the additional
+on-model review, the author says: “Good good!, approved”. `../APPROVAL.json`
+freezes this exact R3 scene; the original receipt retains its pre-verdict state.
+Complete animation/clearance checks, visibility routing, sprite export and game installation remain pending. The
 existing accepted action and installed-game records remain unchanged.

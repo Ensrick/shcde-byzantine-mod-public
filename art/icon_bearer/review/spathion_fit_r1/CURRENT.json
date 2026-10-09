@@ -1,5 +1,5 @@
 {
-  "state": "PROPOSED",
+  "state": "3D-APPROVED",
   "revision": "R3",
   "unit": "icon_bearer",
   "work_item": "U-ICO-01",
@@ -20,7 +20,7 @@
   "protected_actions": 358,
   "protected_bones": 65,
   "mounts_exactly_preserved": true,
-  "author_review": "pending",
+  "author_review": "approved equipped fit",
   "full_action_contacts_and_visibility": "pending",
   "sprite_export": "not started",
   "game_installation": "unchanged",
@@ -28,5 +28,9 @@
   "equipped_front_sides": "on_model_r3/equipped_front_sides.png",
   "equipped_back_sides": "on_model_r3/equipped_back_sides.png",
   "equipped_attachment_closeups": "on_model_r3/equipped_attachment_closeups.png",
-  "equipped_review_recipe": "render_on_model_r3.py"
+  "equipped_review_recipe": "render_on_model_r3.py",
+  "author_words": "Good good!, approved",
+  "approval_date": "2026-10-09",
+  "approval": "APPROVAL.json",
+  "approval_scope": "Equipped sword and supplied matching sheath, including the smaller unit-local hilt, geometry/materials and static hand/belt fit shown in the multi-angle on-model review."
 }
