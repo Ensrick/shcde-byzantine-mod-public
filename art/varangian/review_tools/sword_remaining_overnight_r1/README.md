@@ -16,7 +16,10 @@ Workers run hidden, below normal priority, with two Blender threads.
    Same approved weighted fall, immediate frame2 arrow, dropped sword.
    Coarse entry search is followed by actual per-frame arrow/body surface tests.
    This is a derivative attempt, not a new independent physics solve.
-3. Ladder: use `climb_r2` and `progress_climb_r2.json`; the `climb` R1 folder is a
+3. Ladder: inspect preserved `climb_r2` and fitted `climb_r3`, with their respective
+   progress files. R2 has a cloth endpoint jump; R3 has remaining body/shield cloth
+   contacts and a pinned velocity residual, so neither is automatically selected.
+   The `climb` R1 folder is a
    preserved failed attempt, not the morning selection. Original R7 sword model and fingers, Vanguard R94 checkpoint movement,
    30 degree lean, sword carried in right hand, shield on back, left arm and legs climb.
    Three continuous cycles are authored for fresh native cloth; the settled final
@@ -172,3 +175,23 @@ layer, not a new physical solve or full smooth-loop pass. Its own native contact
 tail stills and complete game/quarter/side banks remain required before selection.
 common routes each revision to its own output folder; new receipts cannot be mixed
 with R2. No approved source, author verdict, game or installed sprites changed.
+
+R3 full145-frame checks now record zero prop/body/ladder issues and5.8micrometre
+maximum rendered-thickness position seam. They also record816 cloth contact rows:
+unpinning the endpoint fit raises torso intersection pairs from194354 to276016;
+one new inter-layer overlap is recorded. The guard baseline has no mantle/torso
+intersection at original frame25; these R3 contacts cannot be waived as approved
+source behavior. No penetration-depth test or complete visual review exists yet.
+All27 tail diagnostic stills (nine per game/side/back) were self-inspected. Sword
+grasp, shield backing and shown ascent remain readable, but the shield occludes
+much of the mantle. Native visible_transport_audit verifies actual head mesh rises
+0.519613m and follows neck movement at seven phases; skeleton movement alone was
+not used as visual ascent proof. Full native banks must resolve visible clipping.
+
+`launch.py --climb-r3` queues the isolated loop_revision_runner behind the already
+owned main/climb/arrow runners; it refuses a duplicate R3 runner. The queue starts
+no concurrent render, reuses only exact-hash full diagnostics, and stops starting
+stages at08:00 Chicago. Assets/cameras/full-render/package/video gates remain
+pending. Complete rendering is evidence gathering, not cloth clearance or approval.
+The next heartbeat should inspect final R2 and R3 banks, specifically mantle/torso
+and shield contacts, before choosing or repairing the climbing candidate.
