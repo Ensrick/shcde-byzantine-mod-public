@@ -134,3 +134,7 @@ match exactly. The full clips include the sampled endpoint hold.
 This is a complete reviewable proposal for the first mace assembly. It is not
 author-approved or installed. Lance cheer and other shield/coat/gold
 combinations, native carrier timing and sprite/game review remain separate.
+
+## Author verdict, 2026-10-09
+
+The displayed complete mace cheer is **3D-APPROVED**: “Good enough! Next? If that's everything get it in the game”. See `author_approval.json` for the exact scene/candidate and shown-loadout scope. The author then requested the lance variant before export. The original proposal and inspection receipts above are retained unchanged; `../lance_cheer_r74/` is a separate candidate. No installation occurred.

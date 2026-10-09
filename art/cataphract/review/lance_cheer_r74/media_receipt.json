@@ -1,0 +1,58 @@
+{
+  "native_scene_sha256": "20c6cfe5cea59f36037c74c12b2c8a0cf0d7c5a3aab2daf3ef28e34fc5287c26",
+  "media": [
+    {
+      "path": "quarter.gif",
+      "sha256": "4adcfcb677845d6aba77d598f123b2907d14e663cd69c6cda23f4402b565e4cf",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "quarter.mp4",
+      "sha256": "693f30427ec92274355ce24a468af8b15bdbe93d97eb24c4e889d1f3f7b74d7d",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "right.gif",
+      "sha256": "18475d1fc3c1f4a86cf7b4f06c389a4bf22a45829746d023f69fd68d17579014",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "right.mp4",
+      "sha256": "0ec6f631078329a2abaeb3785c5812c8e3675a4d072899ffe23b36aead7f4cc9",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "rear_quarter.gif",
+      "sha256": "2b79ce14b17d2e04fccffceb987141a36a1a4cc62499d32e17d9511f99448b2c",
+      "frames": 46,
+      "fps": 10,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "rear_quarter.mp4",
+      "sha256": "b22ed5b75b1508071cf4db68a3470651090a2ab58b05eb268eb3d3840d06c1a0",
+      "frames": 46,
+      "fps": 10,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "angles.jpg",
+      "sha256": "8f231b75787eb72b749e8f71998164c244704cbe998200a0903e4245a4373d63",
+      "scope": "Five camera angles over eight phases; nearest sampled phase labeled explicitly."
+    },
+    {
+      "path": "grip.jpg",
+      "sha256": "293233744dbe01854b19298d95ce3a59216a9d99253f3d248024d36d381730e7",
+      "scope": "Four native640x640 palm/weapon close-ups; background/title only."
+    }
+  ],
+  "processing": "Native render alpha composited over dark gray; titles, gallery resize and lossy video encoding only. No generated/postpainted model details."
+}

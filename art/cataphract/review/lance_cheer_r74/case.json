@@ -1,0 +1,21 @@
+{
+  "status": "PROPOSED complete lance cheer; native checks and multiview self-review complete; author review pending",
+  "source": "art/cataphract/review/cheer_r73/_work/Cataphract_Cheer_R73_Review.blend",
+  "sha256": "8266df665c62e3884d7e1d8dfdd207cdc3231bc6d8181a5479d9ac8fd018ff17",
+  "mount": "art/cataphract/review/border_lance_r66/keys.json",
+  "mount_sha256": "1c949688cef1dc76d645d645832eb126dcd1234db3e1ec156054846f07d303a2",
+  "allowed_changes": [
+    "show original lance / hide original mace",
+    "use approved R66 original lance palm mount",
+    "review camera framing"
+  ],
+  "protected": [
+    "all motion and native constraints",
+    "finger basis and actual palm socket",
+    "all mesh/materials, shield and baked cape/plume",
+    "source R73 retained"
+  ],
+  "reference": "R73 inspected human-authored KayKit Knight Cheer CC0; complete action inherited unchanged",
+  "source_approval_quote": "Good enough! Next? If that's everything get it in the game",
+  "scope": "Only shown R73 mace assembly accepted; lance cheer author review remains pending."
+}

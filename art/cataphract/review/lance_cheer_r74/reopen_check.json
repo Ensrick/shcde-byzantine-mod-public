@@ -1,0 +1,1860 @@
+{
+  "scene_sha256": "20c6cfe5cea59f36037c74c12b2c8a0cf0d7c5a3aab2daf3ef28e34fc5287c26",
+  "source_sha256": "8266df665c62e3884d7e1d8dfdd207cdc3231bc6d8181a5479d9ac8fd018ff17",
+  "integer_and_half_samples": 361,
+  "protected_motion_and_cloth_vertex_max_error": 0.0,
+  "finger_basis_max_error": 0.0,
+  "grip_station_m": 1.375,
+  "grip_max_error_m": 2.5288109106536417e-07,
+  "source_grip_triangle_pairs": 134,
+  "native_guard_failures": [],
+  "endpoint_max_error": 0.0,
+  "fingerprints_identical": true,
+  "checked_body_meshes": [
+    "CC0_Eyebrows",
+    "CC0_Eyes",
+    "CC0_Head_Only",
+    "Byzantine_Mail_Front_Slit_Liner",
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Kenchoo_Sphere",
+    "Kenchoo_Sphere.001",
+    "Cataphract_Helmet",
+    "Cataphract_Plume",
+    "Cataphract_Cloak_Brooch",
+    "Cataphract_Varangian_Torso_R1",
+    "Cataphract_Native_Cloth_Cloak_R1",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R6_Original_Straps_Stirrups",
+    "Cataphract_R6_Team_Saddle_Blanket",
+    "Cataphract_R6_Curved_Saddle_Seat",
+    "Cataphract_R6_Curved_Pommel",
+    "Cataphract_R6_Curved_Cantle",
+    "Cataphract_R6_Curved_Leather_Flap_R",
+    "Cataphract_R6_Curved_Leather_Flap_L",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R8_Fitted_Throat_Neck_Armor",
+    "Cataphract_R9_Joined_Poll_Face_Armor",
+    "Cataphract_R10_Eye_Blinder_L",
+    "Cataphract_R10_Eye_Blinder_R",
+    "Cataphract_R10_Team_Leather_Bridle",
+    "Cataphract_R10_Leather_Reins",
+    "Cataphract_R10_Hind_Leather_Hem",
+    "Cataphract_R12_Leather_Tail_Parting_Edges",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+    "Cataphract_R13_Arched_Tail_Opening_Leather",
+    "Cataphract_R15_Split_Front_Leather_Hem",
+    "Cataphract_R15_Open_Front_Seam_Leather",
+    "Cataphract_Round_flower_border_board_R40",
+    "Cataphract_Round_flower_border_rim_R40",
+    "Cataphract_Round_flower_border_grip_R40"
+  ],
+  "samples": [
+    {
+      "frame": 0.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 0.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 1.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 1.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 2.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 2.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 3.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 3.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 4.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 4.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 5.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 5.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 6.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 6.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 7.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 7.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 8.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 8.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 9.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 9.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 10.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 10.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 11.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 11.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 12.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 12.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 13.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 13.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 14.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 14.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 15.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 15.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 16.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 16.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 17.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 17.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 18.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 18.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 19.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 19.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 20.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 20.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 21.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 21.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 22.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 22.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 23.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 23.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 24.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 24.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 25.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 25.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 26.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 26.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 27.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 27.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 28.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 28.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 29.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 29.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 30.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 30.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 31.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 31.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 32.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 32.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 33.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 33.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 34.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 34.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 35.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 35.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 36.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 36.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 37.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 37.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 38.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 38.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 39.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 39.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 40.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 40.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 41.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 41.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 42.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 42.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 43.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 43.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 44.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 44.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 45.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 45.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 46.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 46.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 47.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 47.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 48.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 48.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 49.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 49.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 50.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 50.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 51.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 51.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 52.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 52.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 53.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 53.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 54.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 54.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 55.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 55.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 56.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 56.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 57.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 57.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 58.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 58.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 59.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 59.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 60.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 60.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 61.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 61.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 62.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 62.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 63.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 63.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 64.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 64.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 65.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 65.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 66.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 66.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 67.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 67.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 68.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 68.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 69.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 69.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 70.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 70.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 71.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 71.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 72.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 72.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 73.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 73.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 74.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 74.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 75.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 75.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 76.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 76.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 77.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 77.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 78.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 78.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 79.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 79.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 80.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 80.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 81.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 81.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 82.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 82.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 83.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 83.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 84.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 84.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 85.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 85.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 86.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 86.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 87.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 87.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 88.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 88.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 89.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 89.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 90.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 90.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 91.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 91.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 92.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 92.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 93.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 93.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 94.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 94.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 95.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 95.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 96.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 96.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 97.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 97.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 98.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 98.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 99.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 99.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 100.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 100.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 101.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 101.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 102.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 102.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 103.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 103.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 104.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 104.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 105.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 105.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 106.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 106.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 107.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 107.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 108.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 108.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 109.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 109.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 110.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 110.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 111.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 111.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 112.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 112.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 113.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 113.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 114.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 114.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 115.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 115.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 116.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 116.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 117.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 117.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 118.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 118.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 119.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 119.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 120.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 120.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 121.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 121.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 122.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 122.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 123.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 123.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 124.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 124.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 125.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 125.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 126.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 126.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 127.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 127.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 128.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 128.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 129.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 129.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 130.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 130.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 131.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 131.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 132.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 132.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 133.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 133.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 134.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 134.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 135.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 135.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 136.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 136.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 137.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 137.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 138.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 138.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 139.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 139.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 140.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 140.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 141.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 141.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 142.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 142.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 143.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 143.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 144.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 144.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 145.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 145.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 146.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 146.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 147.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 147.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 148.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 148.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 149.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 149.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 150.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 150.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 151.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 151.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 152.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 152.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 153.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 153.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 154.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 154.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 155.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 155.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 156.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 156.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 157.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 157.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 158.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 158.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 159.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 159.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 160.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 160.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 161.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 161.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 162.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 162.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 163.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 163.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 164.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 164.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 165.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 165.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 166.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 166.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 167.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 167.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 168.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 168.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 169.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 169.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 170.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 170.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 171.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 171.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 172.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 172.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 173.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 173.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 174.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 174.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 175.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 175.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 176.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 176.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 177.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 177.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 178.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 178.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 179.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 179.5,
+      "contacts": {},
+      "grip_ids_changed": false
+    },
+    {
+      "frame": 180.0,
+      "contacts": {},
+      "grip_ids_changed": false
+    }
+  ],
+  "scope": "All 361 integer/half phases: original motion and cape/plume surfaces, native controls, fixed palm/fingers and lance intersections against all visible mesh surfaces. Original intentional closed-glove overlap IDs retained. Not continuous collision or all-loadout/game certification."
+}
