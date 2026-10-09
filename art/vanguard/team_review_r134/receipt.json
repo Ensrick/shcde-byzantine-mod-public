@@ -1,0 +1,264 @@
+{
+  "state": "PROPOSED reduced team brightness, no export/install",
+  "brightness_changes": [
+    {
+      "original": "Vanguard_Look2_Skirt_Team_R125",
+      "candidate": "Vanguard_Look2_Skirt_Team_R125_R134",
+      "linear_gain": 0.8,
+      "region": "whole team material",
+      "mask_strength": 0.94
+    },
+    {
+      "original": "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team_R125",
+      "candidate": "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team_R125_R134",
+      "linear_gain": 0.8,
+      "region": "whole team material",
+      "mask_strength": 0.94
+    },
+    {
+      "original": "Vanguard_Look2_Linen_Team_R125",
+      "candidate": "Vanguard_Look2_Linen_Team_R125_R134",
+      "linear_gain": 0.8,
+      "region": "whole team material",
+      "mask_strength": 0.94
+    },
+    {
+      "original": "Kite_Shield_Back_R125",
+      "candidate": "Kite_Shield_Back_R125_R134",
+      "linear_gain": 0.8,
+      "region": "whole team material",
+      "mask_strength": 0.94
+    },
+    {
+      "original": "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team_R125",
+      "candidate": "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team_R125_R134",
+      "linear_gain": 0.8,
+      "region": "whole team material",
+      "mask_strength": 0.94
+    },
+    {
+      "original": "Kite_Shield_Leather_R125",
+      "candidate": "Kite_Shield_Leather_R125_R134",
+      "linear_gain": 0.8,
+      "region": "R125_TeamRegion",
+      "mask_strength": 0.94
+    },
+    {
+      "original": "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team_R125",
+      "candidate": "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team_R125_R134",
+      "linear_gain": 0.8,
+      "region": "whole team material",
+      "mask_strength": 0.94
+    },
+    {
+      "original": "Kite_Shield_Straps_R125",
+      "candidate": "Kite_Shield_Straps_R125_R134",
+      "linear_gain": 0.8,
+      "region": "whole team material",
+      "mask_strength": 0.94
+    },
+    {
+      "original": "Kite_Shield_Pad_R125",
+      "candidate": "Kite_Shield_Pad_R125_R134",
+      "linear_gain": 0.8,
+      "region": "whole team material",
+      "mask_strength": 0.94
+    }
+  ],
+  "original_materials_preserved": true,
+  "source": {
+    "kit": "rest_javelin",
+    "path": "C:\\CodexArtReviews\\vanguard-r129\\rest_javelin_spathion_r129.blend",
+    "sha256": "56dfb3766c6c37bdc4781527f89bbf4256c4591387dc22bf1099ffebadc6f830"
+  },
+  "attachment": {
+    "root": "SPATHION_SHEATHED__mouth_grip_origin",
+    "outward_m": 0.03,
+    "tilt_degrees": 7,
+    "pivot_world": [
+      0.1811140775680542,
+      0.06601057946681976,
+      0.9229699969291687
+    ],
+    "before": [
+      [
+        0.2181256264448166,
+        0.9678630232810974,
+        0.12514878809452057,
+        0.16909979283809662
+      ],
+      [
+        0.9209938645362854,
+        -0.2465638816356659,
+        0.30162370204925537,
+        0.03705470636487007
+      ],
+      [
+        0.3227877914905548,
+        0.049469370394945145,
+        -0.9451773166656494,
+        1.0137070417404175
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "after": [
+      [
+        0.25583764910697937,
+        0.9666774272918701,
+        0.009027756750583649,
+        0.21024739742279053
+      ],
+      [
+        0.9209938049316406,
+        -0.2465638667345047,
+        0.30162373185157776,
+        0.03705473616719246
+      ],
+      [
+        0.29379895329475403,
+        -0.06885218620300293,
+        -0.9533839821815491,
+        1.014494776725769
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "pattern": "flower_border",
+  "lighting": "hoplite-b",
+  "native_camera": {
+    "elevation_deg": 30.0,
+    "looks_from": "-Y",
+    "distance_m": 30.0
+  },
+  "native_ppm": 57.37,
+  "team_materials": [
+    {
+      "name": "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team_R125_R134",
+      "strength": 0.94,
+      "region": "whole material"
+    },
+    {
+      "name": "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team_R125_R134",
+      "strength": 0.94,
+      "region": "whole material"
+    },
+    {
+      "name": "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team_R125_R134",
+      "strength": 0.94,
+      "region": "whole material"
+    },
+    {
+      "name": "Kite_Shield_Leather_R125_R134",
+      "strength": 0.94,
+      "region": "R125_TeamRegion"
+    },
+    {
+      "name": "Kite_Shield_Straps_R125_R134",
+      "strength": 0.94,
+      "region": "whole material"
+    },
+    {
+      "name": "Kite_Shield_Back_R125_R134",
+      "strength": 0.94,
+      "region": "whole material"
+    },
+    {
+      "name": "Kite_Shield_Pad_R125_R134",
+      "strength": 0.94,
+      "region": "whole material"
+    }
+  ],
+  "mask_index_roundtrip": "pass",
+  "body_meshes_rigs_source_bytes_preserved": true,
+  "images": [
+    {
+      "name": "close_neutral.png",
+      "sha256": "d00d05e5d44082a25d5fb1c7c12e635ad1f35ae9c123f1e542b144a0197703de"
+    },
+    {
+      "name": "close_mask.png",
+      "sha256": "e7bfe7e2af5c40ea2c9b8897a5df6329eb58634e926a0ee0b04d36e457b7e220"
+    },
+    {
+      "name": "native_neutral.png",
+      "sha256": "271a9ded31eec6f3e226c1b7bcbcf060930ac7481099d26e05d10c0b86da1dce"
+    },
+    {
+      "name": "native_mask.png",
+      "sha256": "649abe63e803751cb91c79d9a63755bcb9d50e9d25789f32ae1578c5df4e051e"
+    }
+  ],
+  "palette": {
+    "Red": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "Blue": [
+      0.058,
+      0.572,
+      0.831
+    ],
+    "Yellow": [
+      1,
+      0.823,
+      0.137
+    ],
+    "Green": [
+      0.301,
+      0.831,
+      0.129
+    ]
+  },
+  "palette_source": "art/hoplite/sprites/candidates/archer_colour/make_comparison.py: PALETTE (extracted game colors)",
+  "formula": "mainRGB*((1-maskR)+maskR*paletteRGB), sRGB output-domain; same local game shader equation as archer comparison",
+  "metrics": [
+    {
+      "team": "Red",
+      "team_pixels": 898,
+      "median_luma": 36.5214,
+      "p95_luma": 53.535999999999994
+    },
+    {
+      "team": "Blue",
+      "team_pixels": 898,
+      "median_luma": 59.97559999999999,
+      "p95_luma": 82.38023999999997
+    },
+    {
+      "team": "Yellow",
+      "team_pixels": 898,
+      "median_luma": 96.55219999999998,
+      "p95_luma": 118.58958999999994
+    },
+    {
+      "team": "Green",
+      "team_pixels": 898,
+      "median_luma": 80.10979999999999,
+      "p95_luma": 105.34747
+    }
+  ],
+  "review_sheet_sha256": "049d5234884b9abb76c2866628ea189c24109e5214e6dae0ae31353a1cdbe536",
+  "limits": "Preview of current source materials and actual exported 3D masks, not an installed atlas or in-game acceptance. Fixed rest/frame and four palette entries only. No complete animation export.",
+  "baseline_mask_checks": [
+    {
+      "view": "close",
+      "mask_pixels_identical_to_R133": true
+    },
+    {
+      "view": "native",
+      "mask_pixels_identical_to_R133": true
+    }
+  ],
+  "before_after_sha256": "6211c980d9243165517f5024aaf265380750b10c23ab6cd49cd10811dd1f5eb5"
+}
