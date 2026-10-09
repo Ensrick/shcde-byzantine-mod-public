@@ -1,0 +1,1948 @@
+{
+  "schema": "medium_armor_storage_audit/1",
+  "date": "2026-10-09",
+  "source_head_at_audit": "ace4b0a18b90f1c559eb5256f86406cd514cd1d4",
+  "request": "Find outdated useless assets we no longer need to make the medium armor. My drive is getting full",
+  "state": "AUDITED; NO ASSETS DELETED OR MOVED",
+  "inventory": {
+    "path": "art/medium_armor",
+    "logical_bytes": 307806526,
+    "files": 3986
+  },
+  "proposed_cleanup": {
+    "logical_bytes": 139724259,
+    "files": 12,
+    "category_bytes": {
+      "superseded_gui_scenes": 84624535,
+      "blender_autosaves": 34357430,
+      "regenerable_extraction": 20742294
+    },
+    "candidates": [
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r1.blend",
+        "bytes": 14529047,
+        "sha256": "bf5e328fff79adb1cd72cd5a731d49bfdf04e4bf0888dfe4795078d435c85751",
+        "category": "superseded_gui_scenes",
+        "reason": "Earlier GUI experiment or unchosen R10 camera; current package uses the approved normal_50mm scene. Historical scripts/receipts still reference some of these files.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r2.blend",
+        "bytes": 10014440,
+        "sha256": "600c7fd1e86dc48959f12f2ccc5bf3a2c2ec126b77bb36852f8d11d25805c365",
+        "category": "superseded_gui_scenes",
+        "reason": "Earlier GUI experiment or unchosen R10 camera; current package uses the approved normal_50mm scene. Historical scripts/receipts still reference some of these files.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r4.blend",
+        "bytes": 10013508,
+        "sha256": "363d875de96bc88d8dbebc99d9f87c7d0af15c927772ee27703ff720850afdad",
+        "category": "superseded_gui_scenes",
+        "reason": "Earlier GUI experiment or unchosen R10 camera; current package uses the approved normal_50mm scene. Historical scripts/receipts still reference some of these files.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r5.blend",
+        "bytes": 10013508,
+        "sha256": "c79975f41c1436a10137909d09532e4f702b5f06fafdb4d8fbfa728c40bd0b27",
+        "category": "superseded_gui_scenes",
+        "reason": "Earlier GUI experiment or unchosen R10 camera; current package uses the approved normal_50mm scene. Historical scripts/receipts still reference some of these files.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r6.blend",
+        "bytes": 10013508,
+        "sha256": "21e4cecb0598e129948c13618143c3eeafe0bc2d140351d092f1d300d5414ce0",
+        "category": "superseded_gui_scenes",
+        "reason": "Earlier GUI experiment or unchosen R10 camera; current package uses the approved normal_50mm scene. Historical scripts/receipts still reference some of these files.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r7.blend",
+        "bytes": 10013508,
+        "sha256": "725a7b765016c3814e7e63201884bec37766e76ddfb13cc1046d2a0b6664a246",
+        "category": "superseded_gui_scenes",
+        "reason": "Earlier GUI experiment or unchosen R10 camera; current package uses the approved normal_50mm scene. Historical scripts/receipts still reference some of these files.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r10_orthographic.blend",
+        "bytes": 10013508,
+        "sha256": "89c7fa561f73845becafaa66eb72649b29bfe7b20d3ede97b477ca335761534f",
+        "category": "superseded_gui_scenes",
+        "reason": "Earlier GUI experiment or unchosen R10 camera; current package uses the approved normal_50mm scene. Historical scripts/receipts still reference some of these files.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r10_vertical_90.blend",
+        "bytes": 10013508,
+        "sha256": "254f75011e40f89ad880ff0950a14285bcde6fcf365d0c41f1b7f180a28524b8",
+        "category": "superseded_gui_scenes",
+        "reason": "Earlier GUI experiment or unchosen R10 camera; current package uses the approved normal_50mm scene. Historical scripts/receipts still reference some of these files.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_gui_r4.blend1",
+        "bytes": 10013508,
+        "sha256": "f1242e6d2d0dfeca3f942d46b7d458bf822169e12009bf239ae9f456d8c53fdc",
+        "category": "blender_autosaves",
+        "reason": "Previous-save backup, not a current build input. Distinct hash from the main scene: this is superseded recovery state, not an exact duplicate. Current main scene retained.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_rack_r1.blend1",
+        "bytes": 9764726,
+        "sha256": "e3322fe300c827b4b4083a6021f1e1129b11454566ee89a50b48765e5abd95d6",
+        "category": "blender_autosaves",
+        "reason": "Previous-save backup, not a current build input. Distinct hash from the main scene: this is superseded recovery state, not an exact duplicate. Current main scene retained.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/local_blends/medium_rack_r2.blend1",
+        "bytes": 14579196,
+        "sha256": "14f86dcd54323a1d2a8ffb931cab2bb7abe1c02240d4afc22e1d393d90946b81",
+        "category": "blender_autosaves",
+        "reason": "Previous-save backup, not a current build input. Distinct hash from the main scene: this is superseded recovery state, not an exact duplicate. Current main scene retained.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      },
+      {
+        "path": "art/medium_armor/_native/body2_mask.png",
+        "bytes": 20742294,
+        "sha256": "a379a7dbb25075071ae70a700815269c0aaa23190cac3fca746059ab36a562f7",
+        "category": "regenerable_extraction",
+        "reason": "Full atlas diagnostic extraction written by probe_mask.py; no read reference found in art/medium_armor or runtime/economy. Carry masks are extracted directly from the game asset by extract_carry_masks.py.",
+        "decision": "PROPOSED ONLY; NOT DELETED"
+      }
+    ]
+  },
+  "coverage": {
+    "recorded_source_hash_assertions": 304,
+    "current_installed_art_hash_checks": 28,
+    "protected_files": 301,
+    "candidate_protected_intersection": 0
+  },
+  "protected": [
+    {
+      "path": "art/medium_armor/gui/medium_armor_normal.png",
+      "bytes": 14088,
+      "sha256": "21c7a3cdf9128dae7bbc3079e13a436bb503fcc3fb6fd2839c2608c4efe2535c",
+      "reason": "R3 approval checkpoint used by current package assertions"
+    },
+    {
+      "path": "art/medium_armor/review/gui_r3/medium_armor_normal.png",
+      "bytes": 14088,
+      "sha256": "21c7a3cdf9128dae7bbc3079e13a436bb503fcc3fb6fd2839c2608c4efe2535c",
+      "reason": "R3 approved review image checked by current package assertions"
+    },
+    {
+      "path": "art/medium_armor/gui/medium_armor_normal_50.png",
+      "bytes": 4060,
+      "sha256": "51167f38d7a027c100acd6838f95da4c50912a015de6af58e531cd15f91d9ea6",
+      "reason": "R3 approval checkpoint used by current package assertions"
+    },
+    {
+      "path": "art/medium_armor/review/gui_r3/medium_armor_normal_50.png",
+      "bytes": 4060,
+      "sha256": "51167f38d7a027c100acd6838f95da4c50912a015de6af58e531cd15f91d9ea6",
+      "reason": "R3 approved review image checked by current package assertions"
+    },
+    {
+      "path": "art/medium_armor/gui/medium_armor_hover.png",
+      "bytes": 14369,
+      "sha256": "1c5a27fdcf6928ea7cf0c1836e0f1529ce6b92aa70e3c4705e8a6a2b90d7d4f7",
+      "reason": "R3 approval checkpoint used by current package assertions"
+    },
+    {
+      "path": "art/medium_armor/review/gui_r3/medium_armor_hover.png",
+      "bytes": 14369,
+      "sha256": "1c5a27fdcf6928ea7cf0c1836e0f1529ce6b92aa70e3c4705e8a6a2b90d7d4f7",
+      "reason": "R3 approved review image checked by current package assertions"
+    },
+    {
+      "path": "art/medium_armor/gui/medium_armor_hover_50.png",
+      "bytes": 4155,
+      "sha256": "28229bbe681bd0cd5fbcf565c6f658271108b32db61c66af505c559b44f7426d",
+      "reason": "R3 approval checkpoint used by current package assertions"
+    },
+    {
+      "path": "art/medium_armor/review/gui_r3/medium_armor_hover_50.png",
+      "bytes": 4155,
+      "sha256": "28229bbe681bd0cd5fbcf565c6f658271108b32db61c66af505c559b44f7426d",
+      "reason": "R3 approved review image checked by current package assertions"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r3.blend",
+      "bytes": 10013508,
+      "sha256": "1d69d78499d48ffd1b62e751114af12a1e3dbe17ac2fa2ace316e61cfb15fc79",
+      "reason": "R3 approved source checkpoint"
+    },
+    {
+      "path": "art/medium_armor/gui/r10/medium_armor_normal.png",
+      "bytes": 14944,
+      "sha256": "edc6b0d5ddf520c1a0043b2a1c320513e2d2444e9433dc7dd12bd35b563c5150",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/gui/r10/medium_armor_hover.png",
+      "bytes": 15344,
+      "sha256": "21324158e31a1ff1ad2eaa99201bac49e89b1ca16445ac7c792779590ff9a2b7",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/gui/r11/medium_armor_selected.png",
+      "bytes": 15624,
+      "sha256": "b140af659ed5f19e99895ab883fe9dc41a1663070601f6da6bc396083192d45a",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/gui_r10/approved/medium_button_normal.png",
+      "bytes": 28875,
+      "sha256": "0c79206f98da054bc150b678926eb4dd0d0f0c4be0565e3a289b725d4ebcc23f",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/gui_r10/approved/medium_button_hover.png",
+      "bytes": 28875,
+      "sha256": "0c79206f98da054bc150b678926eb4dd0d0f0c4be0565e3a289b725d4ebcc23f",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/gui_r11/medium_button_selected.png",
+      "bytes": 28919,
+      "sha256": "81d09d1da11ee2b93cac7d3ec2dd0b93c4d35e127dfced54b5591eef72a9fbcf",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/gui_r10/approved/heavy_button_normal.png",
+      "bytes": 26944,
+      "sha256": "0c10aaba3bc9237270e0b6b62e649f7875479abbaadb6d3d4bd6a6681cdba246",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/gui_r10/approved/heavy_button_hover.png",
+      "bytes": 26944,
+      "sha256": "0c10aaba3bc9237270e0b6b62e649f7875479abbaadb6d3d4bd6a6681cdba246",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/gui_r10/approved/heavy_button_selected.png",
+      "bytes": 27284,
+      "sha256": "219d84d46b49584601ba4dba0b96c96f640c380b35abbc2521abf1673c2e5dd6",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/gui/r13/medium_armor_market.png",
+      "bytes": 14794,
+      "sha256": "9d6c7c8d99c8ccb934603f4380c9f983322de73cfb188aa91b186c969416859c",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r10_normal_50mm.blend",
+      "bytes": 10013508,
+      "sha256": "ece8f8d824632c6fb4c65e40bf5a17ac542866370cd55cfc3da0b8e94ac35cb4",
+      "reason": "Approved R10 normal 50mm scene; current package hashes this scene"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/128.png",
+      "bytes": 7116,
+      "sha256": "ed4f3d2908c2aa941a7fc2c8fbe909fd0b32167fa311bfbfafda7bf58df550a3",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/129.png",
+      "bytes": 5925,
+      "sha256": "c4ff3813e79573588b8209b7eff4f27f03f900e9191886740d63fe050afb201d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/130.png",
+      "bytes": 7379,
+      "sha256": "947c80d72d9743b5b3e6f0f27d9e8e93d23a0d3bd603af1f49c28577317c1f55",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/131.png",
+      "bytes": 7312,
+      "sha256": "652a1fbfabd404f0d6dca5d42acba2d7b85e557bf9d0350f38f396503de013a8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/132.png",
+      "bytes": 6789,
+      "sha256": "757825865f2fc2b9c8500d2270aa1838d7f3e9f821e069e613c7648343bef02d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/133.png",
+      "bytes": 5686,
+      "sha256": "c8267fdf5fa162a86f36f58492e601812fd24bfa9875630d2e6e030c541d4c16",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/134.png",
+      "bytes": 7030,
+      "sha256": "183a25bb172d7249bc509c742e7d0a41647b8808dd544b2edd99e23ff2055c4a",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/135.png",
+      "bytes": 7464,
+      "sha256": "150942defdfdf3e0be3310d597a676a1c643112bdfe2a5d9c3e19721119aebd4",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/128x.png",
+      "bytes": 6966,
+      "sha256": "d9dedb1f1a8c358a0d3d95e4e47204ecebcddc144766ca68215d7e3902a62d0f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/129x.png",
+      "bytes": 6004,
+      "sha256": "3c7ed550e86c8a2615ba9809cf9f20eb150534dac6e480f3eb054ec963fc511c",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/130x.png",
+      "bytes": 7448,
+      "sha256": "95494ace1a7c0929a84e513da116dc997651e5fd84dbc7967175bdfd629a605a",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/131x.png",
+      "bytes": 7151,
+      "sha256": "b064119d151bf3e0f6dbdb1edbda05f8061cafcdd28db228ca3cc1b75b3ce185",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/132x.png",
+      "bytes": 6788,
+      "sha256": "a2633a8967dc53fe18d1e9c1627d7ce2be6b723794edd2efe342a92281221c0e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/133x.png",
+      "bytes": 5789,
+      "sha256": "ed8be7c9d0f1de52551b2a9ab312ab1e0510b70be4908e5bc695f367d3c0f481",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/134x.png",
+      "bytes": 6987,
+      "sha256": "15875d4da021999298ecc8e720cc2da88d0e3680ed1b1864752955f90880c2eb",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/135x.png",
+      "bytes": 7491,
+      "sha256": "bb437335bee81e1e053667c1d17927dc538d08979bab448a462cee5d1dfd69aa",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/136.png",
+      "bytes": 7113,
+      "sha256": "9e7293baf5fc8d3a07f1e32a21758a4b046045cde14824b4e8fb70c8dd53edfd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/137.png",
+      "bytes": 6053,
+      "sha256": "d060f549e8854fbb914d407c733a02c6ee38b9432458d761c351e05d4179cfdd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/138.png",
+      "bytes": 7546,
+      "sha256": "ae358699ae17cb735da7dcabeed9fa0fb3479085cbdccc9d3680acc64d65b518",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/139.png",
+      "bytes": 7384,
+      "sha256": "d962d2503bf602f08be0c0080ac5b8e9ec569ecd53910966d9d8aaee3f7ec6cc",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/140.png",
+      "bytes": 6808,
+      "sha256": "552df410d51bbca21908c60f78ad9f0568517b2e8b7d4361dd7d11eb7f2be89e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/141.png",
+      "bytes": 5931,
+      "sha256": "25401e03afcc7c04975693ab66868dcb92324adbd6d9177bca9bffdc006a54fd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/142.png",
+      "bytes": 7095,
+      "sha256": "37f4463f22477559d13e40d702deb029c17b884c87b6e81bbf53033b1b33e47b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/143.png",
+      "bytes": 7603,
+      "sha256": "77e6acb8403d1452194380c95bdf6754ee6077eb6eae3357fa10b7d619d4c056",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/136x.png",
+      "bytes": 7043,
+      "sha256": "779cfe8be9eb13f88cc1f84b855017b978f59817a0b7ac7758d7509cb38f9cf1",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/137x.png",
+      "bytes": 6305,
+      "sha256": "82153c9ea34314b723b646e0d665090932915c22c2fc614e7559b63b5133e4a0",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/138x.png",
+      "bytes": 7544,
+      "sha256": "a3d81a08500381c4bcbd770bb41e5e8573553490ea7b985997895c7679037c5f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/139x.png",
+      "bytes": 7325,
+      "sha256": "f692860c63a2dfd399b3bd36e5d682c30bb2c59629b1e87455bc9c30b0cfd169",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/140x.png",
+      "bytes": 6739,
+      "sha256": "0b91dd80a91d8841a48bfb937b85aa5260e6dc0150fb527b23302df74b65d2fa",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/141x.png",
+      "bytes": 6169,
+      "sha256": "376e9e107438f281c447f755108f8e629addae063d9e0a3ff564f1ecd8885ded",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/142x.png",
+      "bytes": 7226,
+      "sha256": "ebdb7e3c8c043825905b0ff13f013ff950c835e1895ebbcea4cd90756b251364",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/143x.png",
+      "bytes": 7715,
+      "sha256": "2ee4e6f51b17e0f0bd73d8c675787b31cee25d997153d2949602054f45e4a346",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/144.png",
+      "bytes": 7116,
+      "sha256": "e08ca56e9a1c7847c7ee58a1bbe5b4bf8447c0080e5b00de9effa6f1b5d8ded8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/145.png",
+      "bytes": 6257,
+      "sha256": "fa9099a692f16cc9260c250895ea5108d0ae261d13e1d2e5ff2eb67482a64220",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/146.png",
+      "bytes": 7718,
+      "sha256": "2a70a562d182864b1b2b37fe624b2dc8fde1fc7f7c2abd1192f03daf04f3d3a2",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/147.png",
+      "bytes": 7225,
+      "sha256": "2a9c5657e95c562c87342f168491f4f1b8733a74e336bea139d865325e6a6b3b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/148.png",
+      "bytes": 6861,
+      "sha256": "327e88c7ef7ea2a5191d010f56909feb44e8a11b2041d6d2d20e21c5a130b9aa",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/149.png",
+      "bytes": 6259,
+      "sha256": "6258f0de2cab33755a515f38ca43619d5ab24b0a86d1899b4653e423ce2a714d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/150.png",
+      "bytes": 7424,
+      "sha256": "eea3ca75751db874edaa4ef0423d890b115e9055b95c236ef45e45ffd0a4c2e8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/151.png",
+      "bytes": 7582,
+      "sha256": "35ebdd533acc8bb54aaf1fc591ae87e0f01bc54de1373c9d27e4aaa52983e91d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/144x.png",
+      "bytes": 7311,
+      "sha256": "dd502738e349c9d72ed655adccd9e1333a911e8341388bfeae9473441bf05db6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/145x.png",
+      "bytes": 6373,
+      "sha256": "fded8f16dba5badaffb03b97e76ebc408e14d0b5f745d91a7bc6a98a8267f61f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/146x.png",
+      "bytes": 7823,
+      "sha256": "a9c336fb17625ca69ee761db955d148671056870510d85230801426feb267aa1",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/147x.png",
+      "bytes": 7421,
+      "sha256": "d5fac45a82df7364bcc7fd7789d70393a29ac9d8ae174785ec65de24312f6b07",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/148x.png",
+      "bytes": 6764,
+      "sha256": "cb7ff4f85df0d08f7560577be765e526a15325ac34fd1f50cf958ce2eb704755",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/149x.png",
+      "bytes": 6438,
+      "sha256": "876cc0fa5095fc009a82c41cc263ffd2caded97504687d44e825769af48f9049",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/150x.png",
+      "bytes": 7524,
+      "sha256": "02fb4d493a2933b28cd4f5c98403ba082dd8a8ae351d90e01db3e2fd826b458a",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/151x.png",
+      "bytes": 7651,
+      "sha256": "5baa7ada0325e33b18d4be36f80d808c0cc3694882cc8b71329ce8127966dd86",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/152.png",
+      "bytes": 7363,
+      "sha256": "cbc5cafaabac1fbd13bf320afd719ad5f4b171df07cbf44fb8a39e6aa7662b39",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/153.png",
+      "bytes": 6431,
+      "sha256": "d26100d6c55eedec3606557d25af5a8520c171d13b2c590415cbe77a37d9e071",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/154.png",
+      "bytes": 7703,
+      "sha256": "0c26d07c9a9df2564c9bcf2fe5d65b701f02e9f6f68fcabfdba1836d0e13ed4c",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/155.png",
+      "bytes": 7389,
+      "sha256": "7cdf29f31525d1687af149580c1b0532f5a9b250c5fc74f4739105dc01cc1319",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/156.png",
+      "bytes": 6870,
+      "sha256": "53592d991b07525759bc58bb964ffd509aadcec0a0d9be0ab6203b41e301babb",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/157.png",
+      "bytes": 6511,
+      "sha256": "b2cfb16342a4a8cfa3b111d6a83db7d4d92ab578604b0ad79db09da87fd393e9",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/158.png",
+      "bytes": 7438,
+      "sha256": "55d94e764025f7e6cf853b0945f22e47ff422ec1dc93a07de3300ace0a57503c",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/159.png",
+      "bytes": 7683,
+      "sha256": "7f29b25d32f8852f55d746ee7d8e5fb650f9d2ddeeaf8c927c71544cb69fd32d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/152x.png",
+      "bytes": 7297,
+      "sha256": "56d0d85a517c46ca880cecaece4bcac3377c5a37fce1ebf8c148857be6678d92",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/153x.png",
+      "bytes": 6257,
+      "sha256": "47172879e5b16bd91560ddc145e91897ebd2601f3fb1f6314739fc7635ed541b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/154x.png",
+      "bytes": 7738,
+      "sha256": "a523fde00b61f4afa4f4b7999e622fe910e606d5dcfdac64db6b90dbdb9f05d6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/155x.png",
+      "bytes": 7494,
+      "sha256": "2348f4f8287eda814dcd6a75b89ab478c4cd7a61eca8f16595283ffa811a7938",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/156x.png",
+      "bytes": 6955,
+      "sha256": "7944e54dfdaa34b06db753c6ce59f74772497aed9346e466203fcdd0411a0b98",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/157x.png",
+      "bytes": 6528,
+      "sha256": "a296a9dfa333ad66e4341bb55382b631dd032b5ba50f4416bbeeec2ec4c71732",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/158x.png",
+      "bytes": 7371,
+      "sha256": "3d8e933c811abd6a5b12675663e7380b64ce1df32e0db523285abb37cf475275",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/159x.png",
+      "bytes": 7631,
+      "sha256": "63a9a943f9a236753c0643473ff949f16ec0b668aeb79ec469283a147a7e18f2",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/160.png",
+      "bytes": 7349,
+      "sha256": "10dba780f987faf3552bd05d0536dab2d3ac01fe81babde3b02dbcfa0da33de0",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/161.png",
+      "bytes": 6416,
+      "sha256": "aed9414ada3675824169ad5ed6b5863a587b770af09e29fd58bdb61a08e5d530",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/162.png",
+      "bytes": 7673,
+      "sha256": "f6df604545b50b8d150bd0a2246df24efe342b1d9339f031c679dc7fa48b65d1",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/163.png",
+      "bytes": 7364,
+      "sha256": "34f874f86c1e4ca7d76c7566bef98c786dd6a8b68043ddfe62a875089ab60d9e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/164.png",
+      "bytes": 7010,
+      "sha256": "7faf04273ffb4d9581e1dde2d291141db998e6a36cdc932e7ad2e47e0b9861f9",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/165.png",
+      "bytes": 6586,
+      "sha256": "a30a07ddd7802b3a3aea24b1f3b72814870efa5ef4d6bea32b90a4e90eecd940",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/166.png",
+      "bytes": 7479,
+      "sha256": "b47c30f9ad688b4dec67fffb43063d64cadaa6f6b93c850e8171a7714dafc84a",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/167.png",
+      "bytes": 7657,
+      "sha256": "ba9d85017d9cb56d37225c5809c49e4a270c953c957e75cef7643ec337195a36",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/160x.png",
+      "bytes": 7400,
+      "sha256": "38fad1770017b1a6421647c657cd37c466739a1c786471bf9972de0401bda97b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/161x.png",
+      "bytes": 6271,
+      "sha256": "c33fb900b302af7055446e3ec415b8810afd4704cfce1940a7b2ee17ba854b96",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/162x.png",
+      "bytes": 7834,
+      "sha256": "f2b798025a0dd4b834ae03c3f53dbebfcf8b9c6e2155414166bad49376502a86",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/163x.png",
+      "bytes": 7398,
+      "sha256": "ab44c36aceb4bf5288f77f3b05ec13fbd44374ec08437785986501e10fe36287",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/164x.png",
+      "bytes": 7055,
+      "sha256": "7ec84a9f1d287e7955c09343aa490d00579652701476e9ad4f25fe48448361c6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/165x.png",
+      "bytes": 6395,
+      "sha256": "edea99e94b3b8891ba653ed4f1d0b3e7b84097ca142cf43ec4f6789480c465d1",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/166x.png",
+      "bytes": 7502,
+      "sha256": "46623793e419102ea245237c00d74a6bbfeb3d586a07a90d1e7ee39129a493da",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/167x.png",
+      "bytes": 7634,
+      "sha256": "9e9ed1724560006959d26fe657d65c6f3d286a4920f754d0f030a04c93571759",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/168.png",
+      "bytes": 7195,
+      "sha256": "cee2e3f5ab7c99a13d2a49b5e22f39e22b983af5c8c6632855628596f3624df1",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/169.png",
+      "bytes": 6252,
+      "sha256": "8d89e6ffc529d549bfb6b54105fc593edb7d35cb6f9f277e96bbb1d72cded587",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/170.png",
+      "bytes": 7721,
+      "sha256": "7641df658ff326a0e11601ca7b6c742b4e613ea55509401404815736d416b8f0",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/171.png",
+      "bytes": 7452,
+      "sha256": "7e6cb842215dae91c6e6e8e94fa0d98a089cbad80235428731afb86304ba11ad",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/172.png",
+      "bytes": 6978,
+      "sha256": "4f258604e2d21cbb756dd5408f2f8f7db012d8ac4f3574dd981f97343992edfd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/173.png",
+      "bytes": 6384,
+      "sha256": "645f1f5ba0cd4a532cec4bef541ad493891ab53715b2c1eecf1c7b8af912e504",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/174.png",
+      "bytes": 7397,
+      "sha256": "5aa20dc50434bf449e28cade84ad3225203a00d76bdf08038e7d24f90c6fd768",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/175.png",
+      "bytes": 7460,
+      "sha256": "7a2b376ec2d42c267af64d3eca049d42004e0d36fb45041831a81849d3ec45fb",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/168x.png",
+      "bytes": 7023,
+      "sha256": "a59f13e3c72361474ee02450e177c8b636aea4d3b0a57c26830491b38f471a0e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/169x.png",
+      "bytes": 6280,
+      "sha256": "3e04c9b76f2e54a04c7eb4ae3771bedcf74f979785dd20510d7fd24ea159eceb",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/170x.png",
+      "bytes": 7748,
+      "sha256": "6c063b4c79b9e5a316cc262bb54311d04c1df2dcc7d3568c84324937a3cb0d96",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/171x.png",
+      "bytes": 7244,
+      "sha256": "ef2232c61d6d206faf8a6db31b7bfaf0582855d50081a81032abfd8430a2c429",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/172x.png",
+      "bytes": 6963,
+      "sha256": "37f11f18494fc15971601ca899478f741b82d6fd5a49c1d2e6414cc4cfabc446",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/173x.png",
+      "bytes": 6059,
+      "sha256": "e85d2090bde834f42d3bc02a42fc124e7019910bc6d05f6fb91b1067d6aac6d8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/174x.png",
+      "bytes": 7163,
+      "sha256": "339fbd8ee7383d45d8a03b0d5f1e0ccdeb1fa0a7e2d1306b9e50e63073127b16",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/175x.png",
+      "bytes": 7587,
+      "sha256": "6f5339f951ebc8f4b5d830a159aeba1ec1e31b502a57e26888d85703248917a3",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/176.png",
+      "bytes": 7095,
+      "sha256": "279803366aff9ef4ca8a3977784c58f5a66271e36ffb95bcaf8111c7ef33304f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/177.png",
+      "bytes": 6216,
+      "sha256": "3b09f06592fc8948942c48b5425cf902bfab208ab59e95ad3a25c41cb960b84e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/178.png",
+      "bytes": 7544,
+      "sha256": "286c865b368524ca9edcea71e2881e7a2695e208dcc167317eb13c712fa77be4",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/179.png",
+      "bytes": 7415,
+      "sha256": "c86862f157dbf7dac373693ddbf8b196c3a8a45c574570151183177ec8499a8e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/180.png",
+      "bytes": 7018,
+      "sha256": "ebed2951aa62e10cbac4059b795b81b2a30d432455017e133b42ef395cc7fbef",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/181.png",
+      "bytes": 5733,
+      "sha256": "de2c61f791519e2f2d931fa74be43cb34dc1a224408971a2b6756db5bda3d5ca",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/182.png",
+      "bytes": 7256,
+      "sha256": "5686221f202be5551a0685c34cfb845f2539335d1ffaf9b1f34dae04c1ccc273",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/183.png",
+      "bytes": 7342,
+      "sha256": "fc22fbcb1d9d3231d88e7a4dc160d271aa42d644203b5130bfde6b8ff15bbb06",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/176x.png",
+      "bytes": 7009,
+      "sha256": "1e08d55b8f1380e67140fdbfc74d8360870417ad66a997fb276510476d53b7cc",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/177x.png",
+      "bytes": 5990,
+      "sha256": "20b869cf6ce974f0ce956580d6324997fb9cfc5de80ee66410e58859e1ca9dfa",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/178x.png",
+      "bytes": 7619,
+      "sha256": "1a7792764d42477377be42d9c3918988755203255c6481312449be09e08ebf2e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/179x.png",
+      "bytes": 7193,
+      "sha256": "0033f69c5fe285293b2e9eba2c9cca97d236a833caceeb60c4697dcbc903ff75",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/180x.png",
+      "bytes": 6958,
+      "sha256": "9f8373899e95c602d78ff71567219e4019a752deeeeab81081af17d223bb2a14",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/181x.png",
+      "bytes": 5495,
+      "sha256": "bd1a8d4c69e75c8aa03d7e30e6c79caada08c7317513d6818755e62cea538ebf",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/182x.png",
+      "bytes": 7011,
+      "sha256": "b8cb9e89077ce68e2af27f04c228e9b047fa6fbf3f4c5eb6cc74859eb4c932e6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/183x.png",
+      "bytes": 7440,
+      "sha256": "c0b08770a1270d694b6d7a234165186f3455acb063cf67700d2b721783647341",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/184.png",
+      "bytes": 6897,
+      "sha256": "f8ac9c85d7e4c1f5f6e4e97fe31f70396246f875a8e27257c71bec2fd1039c3b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/185.png",
+      "bytes": 5707,
+      "sha256": "b14f4a36904a3a614e95ddd03f28e00621df3019dad26bfdd010ba9f9868bb05",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/186.png",
+      "bytes": 7398,
+      "sha256": "f07960ee06aa5029ea4fbbd39b2b3d09582b77a092733a37675a78a84ff080c9",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/187.png",
+      "bytes": 7234,
+      "sha256": "f468bd9c629045642885b4d0a51f688eb836a1184e953b15a6ce99a90a1454dd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/188.png",
+      "bytes": 6534,
+      "sha256": "9f98607a50cb320ab068db7fb5edfb4f033caf88bcd41d0cc02a525f7fe9a230",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/189.png",
+      "bytes": 5296,
+      "sha256": "033976a91c8eac886574b76fca50c49ee489eede2ec5c8e6cfc35e9fd7b64e2e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/190.png",
+      "bytes": 6941,
+      "sha256": "6466a1dbd61f8357a513152df736ee9be3f35be46b4b631502a134c26524f7d0",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/191.png",
+      "bytes": 7467,
+      "sha256": "ae207a3298fcac25204d61dd45a538abdab74dc8d360b5c7acf4955ae3d4925b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/184x.png",
+      "bytes": 6986,
+      "sha256": "dc2f8546f305063ef6d046c4ab76be7829263bb936ca40ff8f3d8d14decbeb9e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/185x.png",
+      "bytes": 5448,
+      "sha256": "e6ed29454444b78021fc93c8e640521010310851f1da0b3a5fc29f9ce24a7d30",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/186x.png",
+      "bytes": 7302,
+      "sha256": "609364e0bb1e6104c41f941384e92e139228a394eab5b0f6595bcffcdeb648c0",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/187x.png",
+      "bytes": 7176,
+      "sha256": "a05c1d4b3102c4cb24332eee27d9764be075280c8b7d06f3b7d6cb2089443958",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/188x.png",
+      "bytes": 6736,
+      "sha256": "eef427d46f02a042ab1bd37e1dcb161537119473a4baff9f41438204f9c61408",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/189x.png",
+      "bytes": 5435,
+      "sha256": "ea22f005a1b8263d54b9014026d7dc190125842981e7f77a635d1b3f3c878a2f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/190x.png",
+      "bytes": 7007,
+      "sha256": "cb43f82d998818db4b40660686ba33f580d5304d7d391fe2baa8d4279d17305d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/191x.png",
+      "bytes": 7339,
+      "sha256": "8d323d8f9ef11d758a7595d2af5583a4e41c05bad19f2882a2d91b9d7f4094c1",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/192.png",
+      "bytes": 6790,
+      "sha256": "24e16cbb1241fab2e5bfaa2417182bfa6bb2cc77f15436dc3195a356dfeb507a",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/193.png",
+      "bytes": 5737,
+      "sha256": "cd3e355f651e78fbd4fb03a59d768c24d8a222c6afd8a1b01d1d5092aa621295",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/194.png",
+      "bytes": 7370,
+      "sha256": "d73722b6833b0263cf3c2bdd190eccc38a371e01b83844c71c78a2fd2bc542fd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/195.png",
+      "bytes": 7199,
+      "sha256": "1692ee8c0f6f90d195f1e0e8089c03f75f7bb5101112241c626c8f3de962c13f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/196.png",
+      "bytes": 6491,
+      "sha256": "77522ad14086a0ff9f5cbb686f91084187c4a23f6176f052778789aefcc749ff",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/197.png",
+      "bytes": 5433,
+      "sha256": "c27a99e0adc993b74a5fa443ae7099eb1131e57073b2c8d06f38b31d61826428",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/198.png",
+      "bytes": 7031,
+      "sha256": "2d162cbb11e391c3662bd7353e1070ebf37dcbb0fea6b7dfefce7c9c67368d34",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/199.png",
+      "bytes": 7422,
+      "sha256": "55d8c33dd400fcf1e8eceba9c9775b26c24a5e7f6234a3c8d00b2330fac48100",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/192x.png",
+      "bytes": 6760,
+      "sha256": "5e1199deb1da6b0c3e8f42fa059be3a24200baa34c88f669ea912be38d617ca4",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/193x.png",
+      "bytes": 5865,
+      "sha256": "e0aa002b68449b8a4deec37994c19cf2c6a461bf1d8ffdc7ed0e82677679fb8e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/194x.png",
+      "bytes": 7390,
+      "sha256": "f5b22667efe2b8583f8945e0ffb143a652414746b13f3067579fcab85b5ea096",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/195x.png",
+      "bytes": 7308,
+      "sha256": "a00008c60e37e797154262d38ab89bdf7a3ebc13699e285d24ce2c34627c5893",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/196x.png",
+      "bytes": 6756,
+      "sha256": "8f187e747fb5af12c91eeb3235ff8cfbc9dc47c456ad3d39cb72619ef7952fb5",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/197x.png",
+      "bytes": 5588,
+      "sha256": "cb93f7b7a01bbe5666dab35b0ff9a01a2134a14b661e25081c6c499b06aea0d2",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/198x.png",
+      "bytes": 7170,
+      "sha256": "3ac6327011c31f7b8ef8b73a39a0ea7e59b999869cfa80eb30354d432c98dbac",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/199x.png",
+      "bytes": 7337,
+      "sha256": "fb2837306c3d6dd0af412747d994df491f162a74f13e0f1f35278fb81427bb83",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/200.png",
+      "bytes": 6887,
+      "sha256": "dfc32adcb5a4c7fa02bb6daec360cff38ac4b9dbe6e1e6d718b9c04025406d63",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/201.png",
+      "bytes": 5878,
+      "sha256": "7d55404ece8b405274c570e1c8074cd01e41be16ba1ca8e18b171e29890c7d0c",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/202.png",
+      "bytes": 7439,
+      "sha256": "b31d820cc32b61c6199d405380c9c51b06423bd05773e39381d3e533a223ba9c",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/203.png",
+      "bytes": 7303,
+      "sha256": "be632475614386fd231e3899fea0dd30a22c572a2b9fdbe4fe5ed05b754c36b8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/204.png",
+      "bytes": 6631,
+      "sha256": "34f4e37c6a0382e7643ba88c404575ebc6e4d2139af77241b81f4f6a3d070917",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/205.png",
+      "bytes": 5720,
+      "sha256": "49e827ab74e2392ce63abd11b54749dd153cc98b8a850f2296291b53ff4df57f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/206.png",
+      "bytes": 7029,
+      "sha256": "c1cce5e55ffe3480a85e238ea0a58dc951b662ec9bbd81158d0749e5048bf3bc",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/207.png",
+      "bytes": 7384,
+      "sha256": "810c95ff7b18476b2b8c83cc22d63767108778cea69cddff6bfbf934c65c7266",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/200x.png",
+      "bytes": 6902,
+      "sha256": "485ef555272ef7569eb30f3aaf51b0fead3e556e51d583372958dd41e36f528e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/201x.png",
+      "bytes": 5991,
+      "sha256": "1ea7c06076cf4480fdcc98cc4bd145048b5373745751a0ace95863cd1df3fd83",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/202x.png",
+      "bytes": 7460,
+      "sha256": "77c2eeef121b727f25c0b7ab5778a0ec93f4ed2de83e43790798cc4356b4d8c2",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/203x.png",
+      "bytes": 7396,
+      "sha256": "fe0a8287f5ae2e60f746024a50196812a7369c996031856606a593a270d15c10",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/204x.png",
+      "bytes": 6586,
+      "sha256": "fce08f56a9b64749ae72ab33ca27684d3693b7af4b994a63aaa773decf9c1d57",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/205x.png",
+      "bytes": 6034,
+      "sha256": "d4dd5b36d4001debac87b23bf398c6c31c387e9da6205e7dc4e39dde059802f8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/206x.png",
+      "bytes": 7048,
+      "sha256": "fcfacb2646fffadc1e86a49377bed2cb1d4bdd4173601cf49da1d1da68a766fd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/207x.png",
+      "bytes": 7521,
+      "sha256": "f5f6550bc705cd5ca46a7a38cd0ac6fe3abcc57327d3e805d0807b5b8d72ddbe",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/208.png",
+      "bytes": 7017,
+      "sha256": "5f4565a2fb4fc8635388c619d4704b241d3df783f9e262cd949a38683deb14ac",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/209.png",
+      "bytes": 6070,
+      "sha256": "2d3a5121d76f611e6af83f111de5ae59b172a1d8e88c3dd6a53a6d0339967f4d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/210.png",
+      "bytes": 7339,
+      "sha256": "14daf42d0cb442d1d861e4269fe295f763f01893d2ee0d81a306a17fcb1511b1",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/211.png",
+      "bytes": 7382,
+      "sha256": "120f78a650d754c49859ea031d049eb706e4e4fad7c36d419d5d86b09acc089d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/212.png",
+      "bytes": 6588,
+      "sha256": "33fbd3a1653916100e73f24254c4a09a3fb0bab950b610aa0ec04b8d094a85de",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/213.png",
+      "bytes": 5831,
+      "sha256": "28850e1c25de773d7effec7ef5d8da7b1460494e28b38ab1d81be9f9009aa2f3",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/214.png",
+      "bytes": 7214,
+      "sha256": "910f6259c093c5ab120c56e2263fb12d264964868c7c4287dce41a3b5b15867b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/215.png",
+      "bytes": 7448,
+      "sha256": "38d282e59899a51fee777d36ab21ea74d2b5462a4661a7baacd0aa515cc4f297",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/208x.png",
+      "bytes": 7133,
+      "sha256": "3d3818cceb2a059c8f75adb5c9e65cdb2e797bdd7b7a88a12a27285e6b34bbc9",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/209x.png",
+      "bytes": 6100,
+      "sha256": "5a99fadc668b9a0251a5586e10283d268034122785cef7f0bc890c27492e6ba4",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/210x.png",
+      "bytes": 7323,
+      "sha256": "d75e43804a2bd9d36a48fe58b8a19a94688a7be1f20774932390f2998227d9f7",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/211x.png",
+      "bytes": 7226,
+      "sha256": "feaabd8dee2d302ffa592f55d20a7bc2d20690622af66a1a8a5f641fb4bf9a5d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/212x.png",
+      "bytes": 6673,
+      "sha256": "310458a43d4b56bca0226a009e5892804e8877064ee6a5414e5adcc119d042fd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/213x.png",
+      "bytes": 5947,
+      "sha256": "bf3e7bdb371093e80a8bd816fe6043c450fec155358a8c3167ada6d7e0c1e9c6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/214x.png",
+      "bytes": 7252,
+      "sha256": "e62051957ea52ed4e0c1fb9e199939377455caa3de452acd2fc3df320a8627e8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/215x.png",
+      "bytes": 7527,
+      "sha256": "83d6d5ef221221ddecbe2b9aacdbc186c3bce33ae4a2008a743c9a1b06ceb59a",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/216.png",
+      "bytes": 7308,
+      "sha256": "75319134e5235277c85a0b89b94bfc9528140c5f3bcffacbfd8dc5035ddfdad8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/217.png",
+      "bytes": 6452,
+      "sha256": "c07c524146da38b2275f1d7299b9940038e60319518b8816d42620a101b96886",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/218.png",
+      "bytes": 7359,
+      "sha256": "1db4cbb42682c7cd15211c5e2aa24bcbe5a7e3926ee7356bc09f89c174ce3a1d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/219.png",
+      "bytes": 7161,
+      "sha256": "f21feb66358306a75aee4205dcff4bddb96cd383978cd39fd33226d58a8fddbf",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/220.png",
+      "bytes": 6620,
+      "sha256": "49a974fdf01ad550e67a93617617ab18a8d9dd3d1a9e92c131270b34938fd805",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/221.png",
+      "bytes": 5948,
+      "sha256": "0465f9ee34f4b87f0178c657814702a7d2bfc1efd66f7db261d68cba25263e30",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/222.png",
+      "bytes": 7267,
+      "sha256": "f205371e649fc4bf9c886ce2d035517ead09dd6a78847d748d417edf46a6c6cb",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/223.png",
+      "bytes": 7461,
+      "sha256": "1a7ab39ae5ee6abf2b0e141c1e0e61f7dbc630678fb830644e7631ef84d72b9a",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/216x.png",
+      "bytes": 7269,
+      "sha256": "5cd61e962d915ef303111e5f3e5fd3e3059fdc7cee9ae38f23fd992d1ff654f7",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/217x.png",
+      "bytes": 6320,
+      "sha256": "dea93e16682e9faec2a9ce72fd03ea6f2541c11a0aeeab86a5e51d3777f76b0d",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/218x.png",
+      "bytes": 7564,
+      "sha256": "63b0d4cd7aff98c0a7cc5fb54463718a2f70220efc315e97b30f31bc3206c154",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/219x.png",
+      "bytes": 7141,
+      "sha256": "d42b5b30057010beb2e1a6110af8106ad3c17969f959b84f49e07acad6d94aff",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/220x.png",
+      "bytes": 6644,
+      "sha256": "ef94ccd9a83c0e36192c57d17297e83436f8ab0ee98b24841203f3a72fe099b3",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/221x.png",
+      "bytes": 6002,
+      "sha256": "5b67e7633e5701bb0374c7f15d94025aad6341f7d0efd2b9275f588c8d33db9b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/222x.png",
+      "bytes": 7309,
+      "sha256": "331b893970d1755cecf99a50829bdbcdcea3621425014dc0f0642cdb6f3d18c5",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/223x.png",
+      "bytes": 7624,
+      "sha256": "d18ef492aa7ffb6b85b9b28a4463c0a1737f55be26794311cb02a124871d3edf",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/224.png",
+      "bytes": 7157,
+      "sha256": "a759c7938cbeb6183515d6aac5874c8cc8403be77433fe918db37f99cff775fc",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/225.png",
+      "bytes": 6297,
+      "sha256": "b5f3ff0e004e348abe2d41c1b30c809b063dd45f6e7d25e95ea72243f3c26505",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/226.png",
+      "bytes": 7531,
+      "sha256": "b9abb716097f61da6b38ad1306eb534577f6b675afcc988d9b5226fa3cdccfc7",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/227.png",
+      "bytes": 7193,
+      "sha256": "c7325480c6fac6a8e9840684df9c7a719c820011703cb2b0db1ced62bd313ef7",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/228.png",
+      "bytes": 6559,
+      "sha256": "76ff5f11fd6723fadf3ac60b262e58192b3b3b9079688579516a5264176cfc78",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/229.png",
+      "bytes": 6031,
+      "sha256": "803891fa51f5a16ad49134c6fcf377192290b764b3785292a550d74cdb0134c6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/230.png",
+      "bytes": 7453,
+      "sha256": "42a51bb3b7c5de2ff7ddb671920989acca70a61cf39890b8f417b7bd8d5d6745",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/231.png",
+      "bytes": 7600,
+      "sha256": "1e869f286a5d1e34bd5ad5ae3f4078530c13d20ce17c00fc5fc2b228ec627c39",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/224x.png",
+      "bytes": 7255,
+      "sha256": "dfcee2d10592fd5beea7c3a486a7e6cb01c214e9884cf3f12a40b28ea3613fd0",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/225x.png",
+      "bytes": 6265,
+      "sha256": "d5cdd6f3b5126ca15bc7673c1eac3e41ccd343bc393b6c6ca434d23c0dd8aaba",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/226x.png",
+      "bytes": 7497,
+      "sha256": "327ade71264249b0326114a5582745ba3720158ab7625af07bc4bc9e69af9468",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/227x.png",
+      "bytes": 7189,
+      "sha256": "d291fb0f71623ab7f05043ae53ea6ef3da0699b1fa941280717474eed7c0d362",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/228x.png",
+      "bytes": 6595,
+      "sha256": "da661460e7a3e7412952b0445f56c3dca1c2d222aa526a9cfd3480b45e47a25b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/229x.png",
+      "bytes": 5990,
+      "sha256": "2ccd1ccfe2f8d263e72174bb52d2ba9657d0b61cc366f24af9ffd4d4414736da",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/230x.png",
+      "bytes": 7411,
+      "sha256": "e94e998b4917b93bb394b9ae91502caf4ed5bcde0b48892e5930a12a409f77f8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/231x.png",
+      "bytes": 7554,
+      "sha256": "fcf38b965b8583f26e27cf367844c99dd1cf89ef92fa26bdafe49b5a579f3409",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/232.png",
+      "bytes": 7103,
+      "sha256": "217e8d1df2584c24c94e3ee82a458deb29ab67e4754a20b06ecd669f26ffce37",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/233.png",
+      "bytes": 6211,
+      "sha256": "c2bec5fa50360150a0b805aa5c4ffd4f067afa47895e7ec5e12acaa77b887fa7",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/234.png",
+      "bytes": 7610,
+      "sha256": "a3b77874f2d30d4e39e137874b3be30670be0689167bb486f34aad9719881fb7",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/235.png",
+      "bytes": 7218,
+      "sha256": "a00028327d2d8e26c27b141182842549a6e52e86dd3c397f5638ac9a7e55e25e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/236.png",
+      "bytes": 6494,
+      "sha256": "8f264f7ed03cdf3f7f8629fb6b8ae169cfb8a3424929b1d1e63eb0f8eee7f17e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/237.png",
+      "bytes": 6107,
+      "sha256": "a21fa253402208dce606e9e468825ec9d635f811f569a2cff075b66881c6b3a4",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/238.png",
+      "bytes": 7516,
+      "sha256": "f11cdd0f43204fbd8a9a03dfec3aaa0500a6ca8d64498e9f6a963070c6db41c4",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/239.png",
+      "bytes": 7459,
+      "sha256": "3b142c5314ef92bae418bf6028573d3a885e69b914075cbcd754579b2e9a7792",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/232x.png",
+      "bytes": 6938,
+      "sha256": "9db0fe12cd993cbe43fd0b6a7205a0a35d6d15e5d69e22cbacb3c86d22dfe431",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/233x.png",
+      "bytes": 6177,
+      "sha256": "b725996504d6121e540cf4f437a78c1421fe61c926b2a5192333846f8e83b331",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/234x.png",
+      "bytes": 7732,
+      "sha256": "9ba5eb9355deb2287305ad6e2e87ac9820d0fd3d65f20fb62b1e9ca3f487be2e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/235x.png",
+      "bytes": 7108,
+      "sha256": "32b5ed38f9acbe500a9f809597a99d5714cb839e3b7ca23eb13590d969056bd6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/236x.png",
+      "bytes": 6556,
+      "sha256": "f2e23ab8bfdd83c1a60c0d012ca423db4a61234b8574b8a08f4a601306fb6b59",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/237x.png",
+      "bytes": 5989,
+      "sha256": "5f5661e31f96100f3e664ea10091d1a6738d549912373ec40eae5dc30e6c052e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/238x.png",
+      "bytes": 7446,
+      "sha256": "74e1ad24d30a21c03b2ad9bde8200b1dbdd4ffa06788b3a93146bacd82ac7197",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/239x.png",
+      "bytes": 7594,
+      "sha256": "6c6232697e5739fbb1504888b44e7228b59fd2e95f47299db36fa97f06aa00d6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/240.png",
+      "bytes": 6872,
+      "sha256": "9216f2d1e708b767c4a09b02979928246b0fd1e060ffa5cd1b1e439eead36f12",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/241.png",
+      "bytes": 5906,
+      "sha256": "2276cf1f5de155fb0e05d60076930ebe78772d6cfceb55fac87c68cb9f39882c",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/242.png",
+      "bytes": 7704,
+      "sha256": "b643a749bd3b59368c5acf0b7beddeb931d3f71e6f31f7c82fe894ec177afb3b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/243.png",
+      "bytes": 7053,
+      "sha256": "dd85ca5ae0a7088d1507d697447c3b7f46efc179cb0e4be99a0db4df22466732",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/244.png",
+      "bytes": 6686,
+      "sha256": "4d5a92717d5400206180960c7652f5dcd52aff851ee71b7529e9751ba7ea9e0f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/245.png",
+      "bytes": 5909,
+      "sha256": "90d141c439cce9ca6f6661fc82ccd080befacc7ab431c6cd9221905507861e94",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/246.png",
+      "bytes": 7317,
+      "sha256": "4d3798ee69b73e6e480f042a453c63e6ebcabb58f4c7310742cf8daf719f586b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/247.png",
+      "bytes": 7654,
+      "sha256": "b287b67940a9da15a281193b27ef6a2b5f658197a13806637949ac646b1236f3",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/240x.png",
+      "bytes": 6825,
+      "sha256": "419d50929e9854421567a4d615b1ca672a04b2268d375f1cd2bd674d036983c0",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/241x.png",
+      "bytes": 5852,
+      "sha256": "933c9378d939a7797944cf21340191cf9292f697db2a8f8d7236d071a0c3c88b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/242x.png",
+      "bytes": 7510,
+      "sha256": "5a7190c34b04ba166a386da3424fab2491cd0223b1de83d7358f1282ea826cde",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/243x.png",
+      "bytes": 7179,
+      "sha256": "653c7d6699bd88e821d8862b1296a9c381fc29800ddcdca632f9136374805e8f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/244x.png",
+      "bytes": 6446,
+      "sha256": "06999b4f5a26d248e5111c99811caebf8f3f68b8aa2c6ff7aed36c98497e60c6",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/245x.png",
+      "bytes": 5877,
+      "sha256": "ee6f842ad04bf3973d4228577ca7e60f5571d3dffda558de8bf5d4ed5dc0234e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/246x.png",
+      "bytes": 7273,
+      "sha256": "0ad6c3e8bfd2bde773faf651ba49c8ab21ecba657aca452eb28baa5b2c810ad8",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/247x.png",
+      "bytes": 7563,
+      "sha256": "68a2096b84341ad7669fa7c62f9e01fb6a49acf47b3f6996f3ede754b325b213",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/248.png",
+      "bytes": 6873,
+      "sha256": "ffaa5e15f4a36196cd2d0c6d5058b9a6dcce520b63e35045de0a402c8b167e61",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/249.png",
+      "bytes": 5951,
+      "sha256": "ad5ca7caa7a141ad174a2e5a3ea770fed14a5ced979b14ad5b58fb1d11506ecb",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/250.png",
+      "bytes": 7697,
+      "sha256": "1b5f970b0caccd0c572bab6829568c61e94c5b78656da144cbeeebbb9ba16f8a",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/251.png",
+      "bytes": 7116,
+      "sha256": "4e701c7d0e17e18616655ce7034c08f663266a4f476bbcdfe191d38820982111",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/252.png",
+      "bytes": 6498,
+      "sha256": "28da2e6c7b221d5313186997251295449e809bdea80cab605c368b370ca4a06e",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/253.png",
+      "bytes": 5669,
+      "sha256": "5d5e495cc3a61f4d2bd9d5063c4e7339d1f8b67cb6fc0612101a9c1a3785a525",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/254.png",
+      "bytes": 7385,
+      "sha256": "098806b5748f6fe264f98797979f21e897555493f2d97e14cabe0cc90e244e71",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/255.png",
+      "bytes": 7565,
+      "sha256": "baa11e1955983df11424a929a3e676232c702e49ff0ae6293ef2b0379cd7a1b7",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/248x.png",
+      "bytes": 6879,
+      "sha256": "68615a2d0efdb4abd0afd562acb2872bd9b3eb526c2521c91a7ed828d4778a0f",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/249x.png",
+      "bytes": 5756,
+      "sha256": "2f848174e6e2ee054972e41dfc32865b4a7460fce2778d8b51e16fc8b51d7580",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/250x.png",
+      "bytes": 7434,
+      "sha256": "6c05953adb55f77cd955c19647008bb38eadcf87cb1eeddb689545e07677b12b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/251x.png",
+      "bytes": 7190,
+      "sha256": "68b8f53fece70adac3074a0c071f82d94b644c99b2369a44ea5d8df9ac18d45b",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/252x.png",
+      "bytes": 6635,
+      "sha256": "b3d61e28d96ff8bb337ec63c41dd66e58c62a05ac7a0bf641eb51589de3b74bd",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/253x.png",
+      "bytes": 5545,
+      "sha256": "f862c67bea0233a4d68bc17bb3f15df0af6a1605899dfb83a636e9425d8d54b3",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/254x.png",
+      "bytes": 7126,
+      "sha256": "01edbfa6e05d20731130a805505c1f2c71186074177e2d1ab51143eb8ffcc861",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/255x.png",
+      "bytes": 7458,
+      "sha256": "525b603b7cc2237baf871a0d8f6e6eb1d43b54c6a91b28bef8249af7137c0f22",
+      "reason": "Current package verifies all 256 carry frames"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/carry.png",
+      "bytes": 1588749,
+      "sha256": "442cee78f88d28c2dceaf4fed44c079ec2c3fabd8e11cae4491140e66342f900",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/carry_walk_r4/carry_m.png",
+      "bytes": 830861,
+      "sha256": "0233d5f27b36964490da983eef3022bce61e8aefa27970b81eb0a2d662d7dd90",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_01.png",
+      "bytes": 18731,
+      "sha256": "bbecd64d001323fee54d70241dfeeedf73a11d6384535c4cab77817727bdf11c",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_02.png",
+      "bytes": 18646,
+      "sha256": "c4cee5807d5ab409368c2df43d6f46fba99a9eaa1ba6683e5ef8a96d2f6e37d4",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_03.png",
+      "bytes": 18157,
+      "sha256": "cf920352cba241c4d964e3c0cf066aaf156b2a8c277fb09d693d4369c2263242",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_04.png",
+      "bytes": 17653,
+      "sha256": "4204cd92cdce2721e14537b30ff58231e81ee5fec35499f856621584b29ff1f6",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_05.png",
+      "bytes": 17312,
+      "sha256": "ccc53ff3bcfd1addeb27a50ca13ceb08d0345d8107f276935b9d44ce0b8d0e4d",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_06.png",
+      "bytes": 16613,
+      "sha256": "9f47e13881fb264703edf71d9c7a57cad01d5218ba8d886b8a1a1c059280135e",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_07.png",
+      "bytes": 15881,
+      "sha256": "9337619a74a86959d72661f244c15ea50c0b01c763f0e8c67bb7cffa3e2ba8c5",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_08.png",
+      "bytes": 15168,
+      "sha256": "ba55ff5c0f01d5e650ca3a6df7287a71ffbea1c072797019fb1f21a0932239c1",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_09.png",
+      "bytes": 15337,
+      "sha256": "4ef6da8007ab92fb09b10a50094586d16cbed7dcc589146ffbe9fb0a983eb946",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_10.png",
+      "bytes": 15307,
+      "sha256": "528fdd421d361374c3434aa38af8a9d16b37d8b4096504bba9dbccc1bb5cb280",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_11.png",
+      "bytes": 15279,
+      "sha256": "1703cf75cae238854b2920808b745fe82d1a408b975904c848416abbc0d6e63d",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_12.png",
+      "bytes": 15099,
+      "sha256": "b75b7d38d8239eb90b6ef91d3bfc14883468c4815db37a1eed6bd1e66502c963",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_13.png",
+      "bytes": 14946,
+      "sha256": "83ae874f027f3da6f3c0463f1ccfe1b31d7b25236e60697c62b8f0112d8111fb",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_14.png",
+      "bytes": 14791,
+      "sha256": "b65ec78087956b34a23bfa2e9c7f34a414f762f894e7dd99eaf488acdf8617d9",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_15.png",
+      "bytes": 14824,
+      "sha256": "0b3b2f9c859af1f2b088b7b3bdc934f027b398d6dee6d1ed6247c1cd44752f47",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/_native/rack_r4/lamellar_rack_stage_16.png",
+      "bytes": 14955,
+      "sha256": "2a7f11f73773f6e4956fa45901805f3a090c7e36c3bdef9fa80abf2ee63d34bf",
+      "reason": "Installed Armorer source art"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_carry_r3.blend",
+      "bytes": 9764726,
+      "sha256": "9ab6b67bba0011e4312c84acf159d26fbabca035852cbdb12af4fb6d0ebfde9a",
+      "reason": "Current carry/rack or R10 regeneration predecessor"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_chest_r1.blend",
+      "bytes": 5094096,
+      "sha256": "068046dcac2888cf9e28eed067a5873b05ff12d1a9b823a84ad4566780ee3df9",
+      "reason": "Current carry/rack or R10 regeneration predecessor"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_chest_shoulders_r2.blend",
+      "bytes": 9753934,
+      "sha256": "354b372154ea244d1fcb8a1641b763b0c55e4743344cd8824f754d2d5290226e",
+      "reason": "Current carry/rack or R10 regeneration predecessor"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_rack_r1.blend",
+      "bytes": 9764726,
+      "sha256": "3e0cb93de9e2ee632ff0a9c19b7bb463623e0412422a9200b45e1031d56f54bb",
+      "reason": "Current carry/rack or R10 regeneration predecessor"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_rack_r2.blend",
+      "bytes": 14579356,
+      "sha256": "2b4158b45f33457e6db7f0a2eebb12bf8cb186d6cbd23fab630a54606d80f7fb",
+      "reason": "Current carry/rack or R10 regeneration predecessor"
+    },
+    {
+      "path": "art/medium_armor/local_blends/medium_gui_r8.blend",
+      "bytes": 10013508,
+      "sha256": "0d6ed4093303a843168be9e02d6ea7fe8784f182ca10dc8938f0b4b3f65f1b85",
+      "reason": "Current carry/rack or R10 regeneration predecessor"
+    },
+    {
+      "path": "art/varangian/gear/_source/prepared/varangian_armour.blend",
+      "bytes": 9504541,
+      "sha256": "cd989efeaa02505c8d46a3909f7a2f85dfe4257814af3900a295b18d99b92c96",
+      "reason": "Shared immutable Viking armor donor"
+    }
+  ],
+  "retain_families": [
+    "All approved review images, all scripts, JSON receipts and license/provenance records",
+    "All current GUI assets and R3 approval checkpoints; current carry R4 and rack R4 outputs",
+    "Current donor textures/model and source archives: Viking lamellar is shared by other units",
+    "Native worker crops/masks and rack reconstruction inputs; full carry regeneration uses these",
+    "Existing runtime backups/rollback receipts and failed-install evidence under _work/medium-goods-58",
+    "Other armor downloads, including medieval-guard and fantasy-scaled-armor, have cross-unit references and are outside this cleanup"
+  ],
+  "limitations": [
+    "Find-only task. This is a proposed exact-file list, not permission or an executable removal script.",
+    "Superseded GUI scene removal preserves current production inputs but removes convenient direct replay of older rounds; their regeneration scripts and rendered review evidence remain.",
+    "Logical bytes are measured, not promised filesystem free space; allocated/compressed/hardlinked storage can differ.",
+    "No Blender/game launch, no rebuild, and no broad drive-wide cleanup performed.",
+    "Other chats own simultaneous Hoplite/Icon Bearer/Vanguard cleanup; their directories were not changed."
+  ]
+}
