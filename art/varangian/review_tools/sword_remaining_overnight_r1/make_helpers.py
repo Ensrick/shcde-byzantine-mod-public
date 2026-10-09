@@ -56,7 +56,7 @@ tail=tail[:tail.index("candidate=OUT/'Varangian_Sword_Disease_R5.blend'")]+'''
 bodycopy=OUT/'Varangian_Sword_Climb_Body_Overnight_R1.blend'
 if not bodycopy.exists():bodycopy.write_bytes(BODY.read_bytes())
 record('cloth_receipt.json',dict(simulated_frames=[0,432],displayed_final_cycle=[288,432],frozen_frames=[0,144],root_travel_removed=list(Vector(setup['travel_world'])*2),pin_counts={x['name']:len(x['pins']) for x in setup['source_cloth']},method='Fresh continuous native Blender Cloth, original guard topology/materials, sewn neck pins and body/shield/sword contacts; final cycle frozen. Loop seam and actual cloak/body contacts require visual review.'))
-finish(GUARD,GUARD_SHA,144,manifest_record['method'],dict(cloth='fresh continuous native solve; final cycle frozen',body_candidate=bodycopy.name,body_candidate_sha256=sha(bodycopy),ground_shadow=False,preview_only_ladder='Overnight ladder preview only'))
+finish(GUARD,GUARD_SHA,144,manifest_record['method'],dict(cloth='fresh continuous native solve; final cycle frozen',body_candidate=bodycopy.name,body_candidate_sha256=sha(bodycopy),ground_shadow=False,preview_only_ladder='Overnight ladder preview only',shield_back_mount_fit=manifest_record.get('shield_back_mount_fit'),upright_carry_upperarm_xy_deg=manifest_record.get('lower_carry_upperarm_xy_deg')))
 '''
 (H/'climb_cloth.py').write_text(preamble+loop+tail,encoding='utf-8')
 print('Scoped helper adapters written')

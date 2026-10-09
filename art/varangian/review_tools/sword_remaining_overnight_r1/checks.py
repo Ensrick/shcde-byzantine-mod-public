@@ -59,3 +59,6 @@ for f in range(r['frames'][1]+1):
 assert maxfinger<1e-5,'Climb original finger basis changed'
 record('native_checks.json',dict(candidate_sha256=r['candidate_sha256'],frames=r['frames'],frame_count=r['frames'][1]+1,original_bone_count=65,original_finger_count=40,bone_lengths_unchanged=True,max_finger_basis_error=maxfinger if ACTION=='climb' else None,equipment_actual_surface_test=True,body_meshes=list(surfaces),approved_hidden_body_empties=source_empties,approved_hidden_body_bind_masks_identical=True,minimum_prop_z=mins,issues=issues,geometry_clear=not issues,author_review='pending',limits='Per-frame evaluated prop triangles/body surfaces plus finite bones. Actual clothed torso and legs are in Armour BG/Torso surfaces. Intentional arm/grasp and arrow-torso embedding excluded. Does not certify anatomy, cloth intersections, source intent or loop continuity. Original death body/cloth inherited only by complete curve preservation receipt.'))
 print('CHECKS_RECORDED',len(issues),flush=True)
+if ACTION=='climb' and r.get('cloth')!='pending':
+    import runpy
+    runpy.run_path(str(H/'cloth_checks.py'),run_name='__main__')

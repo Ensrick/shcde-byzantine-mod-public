@@ -96,14 +96,23 @@ hand behind the shoulder. A natural upright sword carry preserves the wrist, elb
 bend,40 finger bases and hand-relative weapon, rotating only the right upper arm.
 The first -60/30degree X/Y trial had four actual ladder contacts at62/63/134/135,
 preserved under `climb_r2/failures/four_ladder_contact_frames`. The -60/35 trial includes
-those phases in its regression; full145-frame checks and fresh-cloth full visual review
-remain mandatory. Precloth scene SHA starts43586f3e; fresh cloth/cameras will change
+those phases in its regression. All145 precloth native frames now clear sword/shield
+against selected body/head/helmet and actual ladder triangles, with40 unchanged finger
+bases. All12 game/side/back proof stills were inspected, cloak explicitly hidden.
+See `precloth_native_checks.json` and `precloth_visual_review.json`. Fresh-cloth full
+checks and complete visual review remain mandatory. Precloth scene SHA starts43586f3e; fresh cloth/cameras will change
 the candidate hash. Always use final manifest/render receipts, never mix old proof
 images with new banks. Proof filenames include their exact candidate SHA prefix.
 
 Next heartbeat: read both progress files and stage logs; inspect arrow complete banks;
 run arrow original asset/source-contact audits if absent; inspect R2 all three complete
 native banks, actual cloth contact/seam/ascent/centering/shadow and original appearance.
+Final R2 `checks.py` also runs `cloth_checks.py`: all rendered-thickness native cloth
+triangles vs body/helmet/props/ladder and between layers, plus root-normalized endpoint
+closure. Pinned and other contacts are reported separately, never silently waived.
+The helper does not measure penetration depth or velocities; numeric reports require
+full bank review and may trigger a preserved corrective cloth attempt.
+
 The current main runner was loaded before the assets stage was added, so its deaths
 need explicit asset checks (melee done, arrow pending). R2 pipeline includes assets.
 Do not re-author approved R5's body/cloth to remove inherited attachment contacts.
