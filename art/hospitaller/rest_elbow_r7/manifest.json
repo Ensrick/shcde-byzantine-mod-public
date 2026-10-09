@@ -1,0 +1,2543 @@
+{
+  "status": "PROPOSED static right-elbow correction; author pending; X-ORDERS-03 OPEN",
+  "issue": "X-ORDERS-03",
+  "failed_r6_commit": "3d3cd48807",
+  "failed_r6_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+  "candidate_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+  "source_inventory": {
+    "source_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+    "current_action": "Foot R6 | reviewed upright rest static",
+    "rig_constraints": [],
+    "pose_constraint_count": 4,
+    "bones": {
+      "RightShoulder": {
+        "quaternion": [
+          0.9671753644943237,
+          -0.16194051504135132,
+          0.13082316517829895,
+          -0.14571279287338257
+        ],
+        "local_euler_xyz_degrees": [
+          -21.042849776136315,
+          11.880099778145434,
+          -19.349381211059814
+        ],
+        "pose_matrix": [
+          [
+            -2.3096799850463867e-07,
+            -0.9999999403953552,
+            8.940696716308594e-08,
+            -0.14484478533267975
+          ],
+          [
+            -0.9510011076927185,
+            3.7066638469696045e-07,
+            -0.30918705463409424,
+            0.2906537652015686
+          ],
+          [
+            0.30918705463409424,
+            -1.4901161193847656e-07,
+            -0.9510013461112976,
+            3.7714831829071045
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rest_matrix": [
+          [
+            -0.010265748016536236,
+            -0.9321706295013428,
+            0.3618735373020172,
+            -0.17125947773456573
+          ],
+          [
+            -0.998578667640686,
+            -0.009369295090436935,
+            -0.05246324464678764,
+            0.1817755401134491
+          ],
+          [
+            0.05229515582323074,
+            -0.36189788579940796,
+            -0.9307498335838318,
+            3.7925660610198975
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "head": [
+          -0.14484478533267975,
+          0.37106165289878845,
+          3.7125449180603027
+        ],
+        "tail": [
+          -0.5082622170448303,
+          0.3710618019104004,
+          3.7125449180603027
+        ],
+        "rotation_mode": "QUATERNION",
+        "constraints": [],
+        "ik_properties": {
+          "lock_ik_x": false,
+          "lock_ik_y": false,
+          "lock_ik_z": false,
+          "use_ik_limit_x": false,
+          "use_ik_limit_y": false,
+          "use_ik_limit_z": false,
+          "use_ik_rotation_control": false,
+          "use_ik_linear_control": false,
+          "ik_min_x": -3.1415927410125732,
+          "ik_max_x": 3.1415927410125732,
+          "ik_min_y": -3.1415927410125732,
+          "ik_max_y": 3.1415927410125732,
+          "ik_min_z": -3.1415927410125732,
+          "ik_max_z": 3.1415927410125732,
+          "ik_stiffness_x": 0.0,
+          "ik_stiffness_y": 0.0,
+          "ik_stiffness_z": 0.0,
+          "ik_stretch": 0.0,
+          "ik_rotation_weight": 0.0,
+          "ik_linear_weight": 0.0,
+          "lock_rotation": [
+            false,
+            false,
+            false
+          ],
+          "lock_rotation_w": false,
+          "lock_rotations_4d": true
+        }
+      },
+      "RightArm": {
+        "quaternion": [
+          -0.3533947169780731,
+          0.25689470767974854,
+          0.8435949087142944,
+          0.3121940493583679
+        ],
+        "local_euler_xyz_degrees": [
+          -31.864283893308112,
+          -130.83060698543676,
+          -18.991662006111444
+        ],
+        "pose_matrix": [
+          [
+            0.20950810611248016,
+            -0.39731365442276,
+            -0.8934473395347595,
+            -0.5082622170448303
+          ],
+          [
+            0.5189659595489502,
+            -0.7292290925979614,
+            0.4459807872772217,
+            0.29065391421318054
+          ],
+          [
+            -0.8287222385406494,
+            -0.5571056604385376,
+            0.05341288447380066,
+            3.7714831829071045
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rest_matrix": [
+          [
+            0.05802679806947708,
+            -0.612708568572998,
+            0.7881758213043213,
+            -0.5100265741348267
+          ],
+          [
+            -0.9906065464019775,
+            0.0625821128487587,
+            0.12157972157001495,
+            0.17837058007717133
+          ],
+          [
+            -0.1238187700510025,
+            -0.7878273129463196,
+            -0.6033217906951904,
+            3.661046028137207
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "head": [
+          -0.5082622170448303,
+          0.3710618019104004,
+          3.7125449180603027
+        ],
+        "tail": [
+          -0.7530844211578369,
+          -0.07828473299741745,
+          3.369259834289551
+        ],
+        "rotation_mode": "QUATERNION",
+        "constraints": [],
+        "ik_properties": {
+          "lock_ik_x": false,
+          "lock_ik_y": false,
+          "lock_ik_z": false,
+          "use_ik_limit_x": false,
+          "use_ik_limit_y": false,
+          "use_ik_limit_z": false,
+          "use_ik_rotation_control": false,
+          "use_ik_linear_control": false,
+          "ik_min_x": -3.1415927410125732,
+          "ik_max_x": 3.1415927410125732,
+          "ik_min_y": -3.1415927410125732,
+          "ik_max_y": 3.1415927410125732,
+          "ik_min_z": -3.1415927410125732,
+          "ik_max_z": 3.1415927410125732,
+          "ik_stiffness_x": 0.0,
+          "ik_stiffness_y": 0.0,
+          "ik_stiffness_z": 0.0,
+          "ik_stretch": 0.0,
+          "ik_rotation_weight": 0.0,
+          "ik_linear_weight": 0.0,
+          "lock_rotation": [
+            false,
+            false,
+            false
+          ],
+          "lock_rotation_w": false,
+          "lock_rotations_4d": true
+        }
+      },
+      "RightForeArm": {
+        "quaternion": [
+          0.6078760623931885,
+          0.32201534509658813,
+          0.7063372731208801,
+          -0.16697339713573456
+        ],
+        "local_euler_xyz_degrees": [
+          -37.17282302945791,
+          104.92420489757698,
+          -77.99097949065415
+        ],
+        "pose_matrix": [
+          [
+            0.7894791960716248,
+            -0.045786529779434204,
+            0.6120673418045044,
+            -0.7530844211578369
+          ],
+          [
+            -0.5500715970993042,
+            0.3896196484565735,
+            0.7386594414710999,
+            -0.15869256854057312
+          ],
+          [
+            -0.27229413390159607,
+            -0.9198371171951294,
+            0.28241094946861267,
+            3.4281980991363525
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rest_matrix": [
+          [
+            0.39577528834342957,
+            -0.4723992645740509,
+            0.787528395652771,
+            -0.8875738382339478
+          ],
+          [
+            -0.8569977879524231,
+            -0.49816280603408813,
+            0.13186407089233398,
+            0.21693329513072968
+          ],
+          [
+            0.3300248980522156,
+            -0.7270989418029785,
+            -0.6020057201385498,
+            3.1755917072296143
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "head": [
+          -0.7530844211578369,
+          -0.07828473299741745,
+          3.369259834289551
+        ],
+        "tail": [
+          -0.7882624268531799,
+          0.22106175124645233,
+          2.6625447273254395
+        ],
+        "rotation_mode": "QUATERNION",
+        "constraints": [],
+        "ik_properties": {
+          "lock_ik_x": false,
+          "lock_ik_y": false,
+          "lock_ik_z": false,
+          "use_ik_limit_x": false,
+          "use_ik_limit_y": false,
+          "use_ik_limit_z": false,
+          "use_ik_rotation_control": false,
+          "use_ik_linear_control": false,
+          "ik_min_x": -3.1415927410125732,
+          "ik_max_x": 3.1415927410125732,
+          "ik_min_y": -3.1415927410125732,
+          "ik_max_y": 3.1415927410125732,
+          "ik_min_z": -3.1415927410125732,
+          "ik_max_z": 3.1415927410125732,
+          "ik_stiffness_x": 0.0,
+          "ik_stiffness_y": 0.0,
+          "ik_stiffness_z": 0.0,
+          "ik_stretch": 0.0,
+          "ik_rotation_weight": 0.0,
+          "ik_linear_weight": 0.0,
+          "lock_rotation": [
+            false,
+            false,
+            false
+          ],
+          "lock_rotation_w": false,
+          "lock_rotations_4d": true
+        }
+      },
+      "RightHand": {
+        "quaternion": [
+          0.9083696603775024,
+          -0.018406599760055542,
+          0.41605836153030396,
+          0.037703268229961395
+        ],
+        "local_euler_xyz_degrees": [
+          -0.18128522676403883,
+          49.223004763220416,
+          4.670526470023855
+        ],
+        "pose_matrix": [
+          [
+            -0.3175765573978424,
+            -0.039213087409734726,
+            0.947421669960022,
+            -0.7882624268531799
+          ],
+          [
+            -0.7551741600036621,
+            0.6147098541259766,
+            -0.2276928424835205,
+            0.14065402746200562
+          ],
+          [
+            -0.5734609961509705,
+            -0.7877780199050903,
+            -0.22483012080192566,
+            2.721482992172241
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rest_matrix": [
+          [
+            0.026789486408233643,
+            -0.3510623574256897,
+            0.935968816280365,
+            -1.2505204677581787
+          ],
+          [
+            -0.9085051417350769,
+            -0.39914238452911377,
+            -0.12370669841766357,
+            -0.16580753028392792
+          ],
+          [
+            0.41701364517211914,
+            -0.8470187187194824,
+            -0.32963478565216064,
+            2.6169581413269043
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "head": [
+          -0.7882624268531799,
+          0.22106175124645233,
+          2.6625447273254395
+        ],
+        "tail": [
+          -0.7993848323822021,
+          0.395417720079422,
+          2.4390997886657715
+        ],
+        "rotation_mode": "QUATERNION",
+        "constraints": [
+          {
+            "name": "Two-handed Norman sword grip",
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "space_subtarget": "",
+            "mute": true,
+            "enabled": false,
+            "show_expanded": true,
+            "active": true,
+            "influence": 1.0,
+            "subtarget": "",
+            "iterations": 200,
+            "pole_subtarget": "",
+            "pole_angle": 0.0,
+            "weight": 1.0,
+            "orient_weight": 1.0,
+            "chain_count": 3,
+            "use_tail": true,
+            "reference_axis": "BONE",
+            "use_location": true,
+            "lock_location_x": true,
+            "lock_location_y": true,
+            "lock_location_z": true,
+            "use_rotation": true,
+            "lock_rotation_x": true,
+            "lock_rotation_y": true,
+            "lock_rotation_z": true,
+            "use_stretch": false,
+            "ik_type": "COPY_POSE",
+            "limit_mode": "LIMITDIST_INSIDE",
+            "distance": 1.0,
+            "type": "IK"
+          }
+        ],
+        "ik_properties": {
+          "lock_ik_x": false,
+          "lock_ik_y": false,
+          "lock_ik_z": false,
+          "use_ik_limit_x": false,
+          "use_ik_limit_y": false,
+          "use_ik_limit_z": false,
+          "use_ik_rotation_control": false,
+          "use_ik_linear_control": false,
+          "ik_min_x": -3.1415927410125732,
+          "ik_max_x": 3.1415927410125732,
+          "ik_min_y": -3.1415927410125732,
+          "ik_max_y": 3.1415927410125732,
+          "ik_min_z": -3.1415927410125732,
+          "ik_max_z": 3.1415927410125732,
+          "ik_stiffness_x": 0.0,
+          "ik_stiffness_y": 0.0,
+          "ik_stiffness_z": 0.0,
+          "ik_stretch": 0.0,
+          "ik_rotation_weight": 0.0,
+          "ik_linear_weight": 0.0,
+          "lock_rotation": [
+            false,
+            false,
+            false
+          ],
+          "lock_rotation_w": false,
+          "lock_rotations_4d": true
+        }
+      },
+      "LeftShoulder": {
+        "quaternion": [
+          -0.9801015853881836,
+          0.08759474754333496,
+          0.1561896800994873,
+          0.08563271164894104
+        ],
+        "local_euler_xyz_degrees": [
+          -8.804437420358365,
+          -18.73342279887702,
+          -8.531553433769785
+        ],
+        "pose_matrix": [
+          [
+            -0.054702937602996826,
+            0.9766445755958557,
+            -0.20778146386146545,
+            0.18931154906749725
+          ],
+          [
+            0.967047393321991,
+            -1.2014061212539673e-07,
+            -0.25459644198417664,
+            0.21535205841064453
+          ],
+          [
+            -0.24865013360977173,
+            -0.21486173570156097,
+            -0.9444617033004761,
+            3.7716612815856934
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rest_matrix": [
+          [
+            -0.030285123735666275,
+            0.9321706295013428,
+            -0.3607502281665802,
+            0.17125947773456573
+          ],
+          [
+            0.9981791973114014,
+            0.00936928577721119,
+            -0.05958740413188934,
+            0.18518048524856567
+          ],
+          [
+            -0.05216556042432785,
+            -0.3618980050086975,
+            -0.9307570457458496,
+            3.7925660610198975
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "head": [
+          0.18931154906749725,
+          0.2957599461078644,
+          3.7127230167388916
+        ],
+        "tail": [
+          0.5442411303520203,
+          0.2957598865032196,
+          3.634638547897339
+        ],
+        "rotation_mode": "QUATERNION",
+        "constraints": [],
+        "ik_properties": {
+          "lock_ik_x": false,
+          "lock_ik_y": false,
+          "lock_ik_z": false,
+          "use_ik_limit_x": false,
+          "use_ik_limit_y": false,
+          "use_ik_limit_z": false,
+          "use_ik_rotation_control": false,
+          "use_ik_linear_control": false,
+          "ik_min_x": -3.1415927410125732,
+          "ik_max_x": 3.1415927410125732,
+          "ik_min_y": -3.1415927410125732,
+          "ik_max_y": 3.1415927410125732,
+          "ik_min_z": -3.1415927410125732,
+          "ik_max_z": 3.1415927410125732,
+          "ik_stiffness_x": 0.0,
+          "ik_stiffness_y": 0.0,
+          "ik_stiffness_z": 0.0,
+          "ik_stretch": 0.0,
+          "ik_rotation_weight": 0.0,
+          "ik_linear_weight": 0.0,
+          "lock_rotation": [
+            false,
+            false,
+            false
+          ],
+          "lock_rotation_w": false,
+          "lock_rotations_4d": true
+        }
+      },
+      "LeftArm": {
+        "quaternion": [
+          -0.8704109191894531,
+          -0.06685040891170502,
+          -0.48774009943008423,
+          0.005046099424362183
+        ],
+        "local_euler_xyz_degrees": [
+          12.204730131659677,
+          58.18375874669734,
+          6.144248639594003
+        ],
+        "pose_matrix": [
+          [
+            0.6098560690879822,
+            0.6427876949310303,
+            -0.46357297897338867,
+            0.5442411303520203
+          ],
+          [
+            0.6051514148712158,
+            -6.984919309616089e-08,
+            0.7961103916168213,
+            0.21535201370716095
+          ],
+          [
+            0.5117300152778625,
+            -0.7660447359085083,
+            -0.38898375630378723,
+            3.6935768127441406
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rest_matrix": [
+          [
+            0.018845735117793083,
+            0.613227367401123,
+            -0.7896815538406372,
+            0.5100264549255371
+          ],
+          [
+            0.9970537424087524,
+            0.047211579978466034,
+            0.06045689806342125,
+            0.18858544528484344
+          ],
+          [
+            0.07435604929924011,
+            -0.788494348526001,
+            -0.6105309128761292,
+            3.661046028137207
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "head": [
+          0.5442411303520203,
+          0.2957598865032196,
+          3.634638547897339
+        ],
+        "tail": [
+          0.9399880766868591,
+          0.29575976729393005,
+          3.1630055904388428
+        ],
+        "rotation_mode": "QUATERNION",
+        "constraints": [],
+        "ik_properties": {
+          "lock_ik_x": false,
+          "lock_ik_y": false,
+          "lock_ik_z": false,
+          "use_ik_limit_x": false,
+          "use_ik_limit_y": false,
+          "use_ik_limit_z": false,
+          "use_ik_rotation_control": false,
+          "use_ik_linear_control": false,
+          "ik_min_x": -3.1415927410125732,
+          "ik_max_x": 3.1415927410125732,
+          "ik_min_y": -3.1415927410125732,
+          "ik_max_y": 3.1415927410125732,
+          "ik_min_z": -3.1415927410125732,
+          "ik_max_z": 3.1415927410125732,
+          "ik_stiffness_x": 0.0,
+          "ik_stiffness_y": 0.0,
+          "ik_stiffness_z": 0.0,
+          "ik_stretch": 0.0,
+          "ik_rotation_weight": 0.0,
+          "ik_linear_weight": 0.0,
+          "lock_rotation": [
+            false,
+            false,
+            false
+          ],
+          "lock_rotation_w": false,
+          "lock_rotations_4d": true
+        }
+      },
+      "LeftForeArm": {
+        "quaternion": [
+          0.8747450113296509,
+          0.018032781779766083,
+          -0.1452176868915558,
+          0.46196097135543823
+        ],
+        "local_euler_xyz_degrees": [
+          -6.1194883500790604,
+          -15.706979638022707,
+          56.522769438671546
+        ],
+        "pose_matrix": [
+          [
+            0.507256269454956,
+            -0.5752488970756531,
+            -0.641700804233551,
+            0.9399880766868591
+          ],
+          [
+            0.22825168073177338,
+            -0.6283389329910278,
+            0.7437010407447815,
+            0.21535196900367737
+          ],
+          [
+            -0.8310190439224243,
+            -0.523716390132904,
+            -0.18742713332176208,
+            3.2219438552856445
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rest_matrix": [
+          [
+            0.40076008439064026,
+            0.4703969955444336,
+            -0.7862047553062439,
+            0.8875739574432373
+          ],
+          [
+            0.8531033992767334,
+            -0.5045025944709778,
+            0.1330103576183319,
+            0.2176523357629776
+          ],
+          [
+            -0.33407464623451233,
+            -0.7240193486213684,
+            -0.6034817695617676,
+            3.175591468811035
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "head": [
+          0.9399880766868591,
+          0.29575976729393005,
+          3.1630055904388428
+        ],
+        "tail": [
+          0.4961407780647278,
+          -0.18905052542686462,
+          2.7589197158813477
+        ],
+        "rotation_mode": "QUATERNION",
+        "constraints": [],
+        "ik_properties": {
+          "lock_ik_x": false,
+          "lock_ik_y": false,
+          "lock_ik_z": false,
+          "use_ik_limit_x": false,
+          "use_ik_limit_y": false,
+          "use_ik_limit_z": false,
+          "use_ik_rotation_control": false,
+          "use_ik_linear_control": false,
+          "ik_min_x": -3.1415927410125732,
+          "ik_max_x": 3.1415927410125732,
+          "ik_min_y": -3.1415927410125732,
+          "ik_max_y": 3.1415927410125732,
+          "ik_min_z": -3.1415927410125732,
+          "ik_max_z": 3.1415927410125732,
+          "ik_stiffness_x": 0.0,
+          "ik_stiffness_y": 0.0,
+          "ik_stiffness_z": 0.0,
+          "ik_stretch": 0.0,
+          "ik_rotation_weight": 0.0,
+          "ik_linear_weight": 0.0,
+          "lock_rotation": [
+            false,
+            false,
+            false
+          ],
+          "lock_rotation_w": false,
+          "lock_rotations_4d": true
+        }
+      },
+      "LeftHand": {
+        "quaternion": [
+          0.9351119995117188,
+          -0.018618032336235046,
+          0.08192047476768494,
+          0.344249963760376
+        ],
+        "local_euler_xyz_degrees": [
+          1.2540817487176381,
+          9.55696717254286,
+          40.52596438359769
+        ],
+        "pose_matrix": [
+          [
+            -0.09363646805286407,
+            -0.6750024557113647,
+            -0.7318498492240906,
+            0.4961407780647278
+          ],
+          [
+            0.12271681427955627,
+            -0.7372987866401672,
+            0.6643274426460266,
+            -0.26945826411247253
+          ],
+          [
+            -0.9880147576332092,
+            -0.02760501392185688,
+            0.151872456073761,
+            2.8178577423095703
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rest_matrix": [
+          [
+            -0.1040070652961731,
+            0.3297492265701294,
+            -0.9383218288421631,
+            1.2505202293395996
+          ],
+          [
+            0.9019213914871216,
+            -0.36636605858802795,
+            -0.22872216999530792,
+            -0.17160893976688385
+          ],
+          [
+            -0.4191901683807373,
+            -0.8700814247131348,
+            -0.25930318236351013,
+            2.6169567108154297
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "head": [
+          0.4961407780647278,
+          -0.18905052542686462,
+          2.7589197158813477
+        ],
+        "tail": [
+          0.29415953159332275,
+          -0.40967270731925964,
+          2.750659465789795
+        ],
+        "rotation_mode": "QUATERNION",
+        "constraints": [
+          {
+            "name": "Two-handed Norman sword grip",
+            "owner_space": "WORLD",
+            "target_space": "WORLD",
+            "space_subtarget": "",
+            "mute": true,
+            "enabled": false,
+            "show_expanded": true,
+            "active": true,
+            "influence": 1.0,
+            "subtarget": "",
+            "iterations": 200,
+            "pole_subtarget": "",
+            "pole_angle": 0.0,
+            "weight": 1.0,
+            "orient_weight": 1.0,
+            "chain_count": 3,
+            "use_tail": true,
+            "reference_axis": "BONE",
+            "use_location": true,
+            "lock_location_x": true,
+            "lock_location_y": true,
+            "lock_location_z": true,
+            "use_rotation": true,
+            "lock_rotation_x": true,
+            "lock_rotation_y": true,
+            "lock_rotation_z": true,
+            "use_stretch": false,
+            "ik_type": "COPY_POSE",
+            "limit_mode": "LIMITDIST_INSIDE",
+            "distance": 1.0,
+            "type": "IK"
+          }
+        ],
+        "ik_properties": {
+          "lock_ik_x": false,
+          "lock_ik_y": false,
+          "lock_ik_z": false,
+          "use_ik_limit_x": false,
+          "use_ik_limit_y": false,
+          "use_ik_limit_z": false,
+          "use_ik_rotation_control": false,
+          "use_ik_linear_control": false,
+          "ik_min_x": -3.1415927410125732,
+          "ik_max_x": 3.1415927410125732,
+          "ik_min_y": -3.1415927410125732,
+          "ik_max_y": 3.1415927410125732,
+          "ik_min_z": -3.1415927410125732,
+          "ik_max_z": 3.1415927410125732,
+          "ik_stiffness_x": 0.0,
+          "ik_stiffness_y": 0.0,
+          "ik_stiffness_z": 0.0,
+          "ik_stretch": 0.0,
+          "ik_rotation_weight": 0.0,
+          "ik_linear_weight": 0.0,
+          "lock_rotation": [
+            false,
+            false,
+            false
+          ],
+          "lock_rotation_w": false,
+          "lock_rotations_4d": true
+        }
+      }
+    },
+    "actions": [
+      "A_TPose",
+      "Crouch_Fwd_Loop",
+      "Crouch_Idle_Loop",
+      "Dance_Loop",
+      "Death01",
+      "Driving_Loop",
+      "Fixing_Kneeling",
+      "Foot R1 | clean mounted heater | physical hand mount",
+      "Foot R1 | clean mounted heater | rigid original grip",
+      "Foot R1 | heater fixed palm grip | physical hand mount",
+      "Foot R1 | heater fixed palm grip | rigid original grip",
+      "Foot R1 | heater forearm enarme | physical hand mount",
+      "Foot R1 | heater forearm enarme | rigid original grip",
+      "Foot R1 | heater grip return 0 | physical hand mount",
+      "Foot R1 | heater grip return 0 | rigid original grip",
+      "Foot R1 | heater grip return 1 | physical hand mount",
+      "Foot R1 | heater grip return 1 | rigid original grip",
+      "Foot R1 | one-handed sword | rigid original grip",
+      "Foot R1 | sword and shield ready idle",
+      "Foot R2 | Type XIV | Box056 | physical hand mount",
+      "Foot R2 | Type XIV | Cylinder018 | physical hand mount",
+      "Foot R2 | Type XIV | Cylinder019 | physical hand mount",
+      "Foot R2 | Type XIV | blade015 | physical hand mount",
+      "Foot R2 | Type XIV | leather grip | physical hand mount",
+      "Foot R2 | ready idle | coupled forearm roll",
+      "Foot R3 | Type XIV | Box056 | original fist physical mount",
+      "Foot R3 | Type XIV | Cylinder018 | original fist physical mount",
+      "Foot R3 | Type XIV | Cylinder019 | original fist physical mount",
+      "Foot R3 | Type XIV | blade015 | original fist physical mount",
+      "Foot R3 | Type XIV | leather grip | original fist physical mount",
+      "Foot R4 | Blade_low | original physical hand mount",
+      "Foot R4 | Guard_low | original physical hand mount",
+      "Foot R4 | Hild_low | original physical hand mount",
+      "Foot R4 | R4 | Arming Sword D octagonal pommel | original physical hand mount",
+      "Foot R5 | Blade_low | unchanged physical hand",
+      "Foot R5 | Guard_low | unchanged physical hand",
+      "Foot R5 | Hild_low | unchanged physical hand",
+      "Foot R5 | R4 | Arming Sword D octagonal pommel | unchanged physical hand",
+      "Foot R6 | relaxed sword-down pose review",
+      "Foot R6 | reviewed upright rest static",
+      "Hit_Chest",
+      "Hit_Head",
+      "Hospitaller back cape mesh.002Action",
+      "Hospitaller shoulder mantle mesh.002Action",
+      "Hospitaller standing | casual look R6",
+      "Hospitaller_RelaxedIdle_R1",
+      "Hospitaller_RelaxedIdle_Upright_R2",
+      "Hospitaller_Sprint_Carry_R1",
+      "Hospitaller_Sprint_Carry_R3",
+      "Idle_Loop",
+      "Idle_Loop | clothed review timeline.001",
+      "Idle_Talking_Loop",
+      "Idle_Torch_Loop",
+      "Interact",
+      "Jog_Fwd_Loop",
+      "Jump_Land",
+      "Jump_Loop",
+      "Jump_Start",
+      "Left planted foot targetAction | clothed review timeline.001",
+      "PickUp_Table",
+      "Pistol_Aim_Down",
+      "Pistol_Aim_Neutral",
+      "Pistol_Aim_Up",
+      "Pistol_Idle_Loop",
+      "Pistol_Reload",
+      "Pistol_Shoot",
+      "Punch_Cross",
+      "Punch_Jab",
+      "Push_Loop",
+      "R4 shield | templar_heater | Handle | original physical hand mount",
+      "R4 shield | templar_heater | Shield_Main | original physical hand mount",
+      "R4 shield | templar_heater | Strap | original physical hand mount",
+      "R4 shield | templar_heater | Studs | original physical hand mount",
+      "R4 shield | templar_heater | Studs_Middle | original physical hand mount",
+      "R5 shield | stand-off Handle 0 | unchanged physical hand",
+      "R5 shield | stand-off Handle 1 | unchanged physical hand",
+      "R5 shield | stand-off Strap 0 | unchanged physical hand",
+      "R5 shield | stand-off Strap 1 | unchanged physical hand",
+      "R5 shield | templar_heater | Handle | unchanged physical hand",
+      "R5 shield | templar_heater | Shield_Main | unchanged physical hand",
+      "R5 shield | templar_heater | Strap | unchanged physical hand",
+      "R5 shield | templar_heater | Studs | unchanged physical hand",
+      "R5 shield | templar_heater | Studs_Middle | unchanged physical hand",
+      "Right planted foot targetAction | clothed review timeline.001",
+      "Right sword grip targetAction | clothed review timeline.001",
+      "Roll",
+      "Sitting_Enter",
+      "Sitting_Exit",
+      "Sitting_Idle_Loop",
+      "Sitting_Talking_Loop",
+      "Spell_Simple_Enter",
+      "Spell_Simple_Exit",
+      "Spell_Simple_Idle_Loop",
+      "Spell_Simple_Shoot",
+      "Sprint_Loop",
+      "Standing R6 | low smooth breezeAction",
+      "Swim_Fwd_Loop",
+      "Swim_Idle_Loop",
+      "Sword_Attack",
+      "Sword_Idle",
+      "TemplarAction.001",
+      "Walk_Formal_Loop",
+      "Walk_Loop"
+    ]
+  },
+  "author_report": "I thought we had some IK/FK constraints, angle limits and degrees of freedom restrictions to not allow the elbow to become inverted like it is on the right arm. Other than that, the model is looking ok at fist glance",
+  "fit": {
+    "status": "Static relaxed pose candidate; author review pending",
+    "source_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+    "candidate_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+    "reference": {
+      "asset": "UAL1_Standard.glb",
+      "clip": "Idle_Loop",
+      "frame": 0,
+      "license": "CC0",
+      "transfer": "semantic rest-aware body pose; separately fitted native arms",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+    },
+    "whole_sword_factor_from_r5": 1.1,
+    "gear": [
+      {
+        "object": "Foot R6 | Blade_low",
+        "source": "Foot R5 | Blade_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00037760811392217875,
+            3.176032259943895e-05,
+            5.26060612173751e-05,
+            1.0966323614120483
+          ],
+          [
+            -5.354792665457353e-05,
+            -9.401562238053884e-06,
+            -0.00037869278457947075,
+            0.412890762090683
+          ],
+          [
+            -3.014522917510476e-05,
+            -0.00038113887421786785,
+            1.3724888049182482e-05,
+            0.13536639511585236
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R6 | Guard_low",
+        "source": "Foot R5 | Guard_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00037760811392217875,
+            3.176032259943895e-05,
+            5.26060612173751e-05,
+            0.352133572101593
+          ],
+          [
+            -5.354792665457353e-05,
+            -9.401562238053884e-06,
+            -0.00037869278457947075,
+            0.3073146641254425
+          ],
+          [
+            -3.014522917510476e-05,
+            -0.00038113887421786785,
+            1.3724888049182482e-05,
+            0.07593151181936264
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R6 | Hild_low",
+        "source": "Foot R5 | Hild_low",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.00037760811392217875,
+            3.176032259943895e-05,
+            5.26060612173751e-05,
+            0.2630508542060852
+          ],
+          [
+            -5.354792665457353e-05,
+            -9.401562238053884e-06,
+            -0.00037869278457947075,
+            0.29468196630477905
+          ],
+          [
+            -3.014522917510476e-05,
+            -0.00038113887421786785,
+            1.3724888049182482e-05,
+            0.06881986558437347
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R6 | R4 | Arming Sword D octagonal pommel",
+        "source": "Foot R5 | R4 | Arming Sword D octagonal pommel",
+        "bone": "RightHand",
+        "mount": [
+          [
+            0.004015387035906315,
+            -0.00046405193279497325,
+            -0.00033548963256180286,
+            0.11908059567213058
+          ],
+          [
+            0.0005694155697710812,
+            0.003332823747768998,
+            8.385628461837769e-05,
+            0.2742658257484436
+          ],
+          [
+            0.0003205566026736051,
+            -0.00010735520481830463,
+            0.004053486045449972,
+            0.05732569098472595
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Shield_Main",
+        "source": "R5 shield | templar_heater | Shield_Main",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            -0.026490796357393265
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.22957494854927063
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.18216803669929504
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Handle",
+        "source": "R5 shield | templar_heater | Handle",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -0.9984371662139893,
+            -1.0982728004455566,
+            -8.888035774230957,
+            -0.018673919141292572
+          ],
+          [
+            8.944218635559082,
+            0.329123854637146,
+            -1.0454168319702148,
+            0.24232809245586395
+          ],
+          [
+            0.45204418897628784,
+            -8.937881469726562,
+            1.0536502599716187,
+            -0.05341202765703201
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Strap",
+        "source": "R5 shield | templar_heater | Strap",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.1097084283828735,
+            -8.80391788482666,
+            1.5683916807174683,
+            0.07060697674751282
+          ],
+          [
+            8.934126853942871,
+            -1.0229889154434204,
+            0.5789127945899963,
+            -0.4809492230415344
+          ],
+          [
+            -0.3875488340854645,
+            1.6262820959091187,
+            8.85467529296875,
+            -0.07339280098676682
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Studs",
+        "source": "R5 shield | templar_heater | Studs",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            -0.17637257277965546
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.8865036964416504
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.2660820186138153
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | templar_heater | Studs_Middle",
+        "source": "R5 shield | templar_heater | Studs_Middle",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            -1.393122911453247,
+            -3.4864308834075928,
+            -8.191720962524414,
+            0.3408827781677246
+          ],
+          [
+            -0.373178631067276,
+            -8.261249542236328,
+            3.5794875621795654,
+            -0.4122214913368225
+          ],
+          [
+            -8.894952774047852,
+            0.8926340341567993,
+            1.1328082084655762,
+            -0.4177529811859131
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | stand-off Handle 0",
+        "source": "R5 shield | stand-off Handle 0",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.32273733615875244,
+            -0.47275835275650024
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.09247596561908722,
+            0.18400195240974426
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -2.116394519805908,
+            -0.08996020257472992
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | stand-off Handle 1",
+        "source": "R5 shield | stand-off Handle 1",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.32273733615875244,
+            0.407989501953125
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.09247596561908722,
+            0.287596195936203
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -2.116394519805908,
+            -0.194370299577713
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | stand-off Strap 0",
+        "source": "R5 shield | stand-off Strap 0",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.32273733615875244,
+            -0.30886563658714294
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.09247596561908722,
+            -0.5262717604637146
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -2.116394519805908,
+            -0.10170868039131165
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "R6 shield | stand-off Strap 1",
+        "source": "R5 shield | stand-off Strap 1",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.24368682503700256,
+            -0.958088219165802,
+            -0.32273733615875244,
+            0.42089396715164185
+          ],
+          [
+            -0.9698399305343628,
+            -0.23989173769950867,
+            -0.09247596561908722,
+            -0.44147610664367676
+          ],
+          [
+            0.005216408986598253,
+            0.15658459067344666,
+            -2.116394519805908,
+            -0.23651181161403656
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "original_actions": [
+      "A_TPose",
+      "Crouch_Fwd_Loop",
+      "Crouch_Idle_Loop",
+      "Dance_Loop",
+      "Death01",
+      "Driving_Loop",
+      "Fixing_Kneeling",
+      "Foot R1 | clean mounted heater | physical hand mount",
+      "Foot R1 | clean mounted heater | rigid original grip",
+      "Foot R1 | heater fixed palm grip | physical hand mount",
+      "Foot R1 | heater fixed palm grip | rigid original grip",
+      "Foot R1 | heater forearm enarme | physical hand mount",
+      "Foot R1 | heater forearm enarme | rigid original grip",
+      "Foot R1 | heater grip return 0 | physical hand mount",
+      "Foot R1 | heater grip return 0 | rigid original grip",
+      "Foot R1 | heater grip return 1 | physical hand mount",
+      "Foot R1 | heater grip return 1 | rigid original grip",
+      "Foot R1 | one-handed sword | rigid original grip",
+      "Foot R1 | sword and shield ready idle",
+      "Foot R2 | ready idle | coupled forearm roll",
+      "Foot R2 | Type XIV | blade015 | physical hand mount",
+      "Foot R2 | Type XIV | Box056 | physical hand mount",
+      "Foot R2 | Type XIV | Cylinder018 | physical hand mount",
+      "Foot R2 | Type XIV | Cylinder019 | physical hand mount",
+      "Foot R2 | Type XIV | leather grip | physical hand mount",
+      "Foot R3 | Type XIV | blade015 | original fist physical mount",
+      "Foot R3 | Type XIV | Box056 | original fist physical mount",
+      "Foot R3 | Type XIV | Cylinder018 | original fist physical mount",
+      "Foot R3 | Type XIV | Cylinder019 | original fist physical mount",
+      "Foot R3 | Type XIV | leather grip | original fist physical mount",
+      "Foot R4 | Blade_low | original physical hand mount",
+      "Foot R4 | Guard_low | original physical hand mount",
+      "Foot R4 | Hild_low | original physical hand mount",
+      "Foot R4 | R4 | Arming Sword D octagonal pommel | original physical hand mount",
+      "Foot R5 | Blade_low | unchanged physical hand",
+      "Foot R5 | Guard_low | unchanged physical hand",
+      "Foot R5 | Hild_low | unchanged physical hand",
+      "Foot R5 | R4 | Arming Sword D octagonal pommel | unchanged physical hand",
+      "Hit_Chest",
+      "Hit_Head",
+      "Hospitaller back cape mesh.002Action",
+      "Hospitaller shoulder mantle mesh.002Action",
+      "Hospitaller standing | casual look R6",
+      "Hospitaller_RelaxedIdle_R1",
+      "Hospitaller_RelaxedIdle_Upright_R2",
+      "Hospitaller_Sprint_Carry_R1",
+      "Hospitaller_Sprint_Carry_R3",
+      "Idle_Loop",
+      "Idle_Loop | clothed review timeline.001",
+      "Idle_Talking_Loop",
+      "Idle_Torch_Loop",
+      "Interact",
+      "Jog_Fwd_Loop",
+      "Jump_Land",
+      "Jump_Loop",
+      "Jump_Start",
+      "Left planted foot targetAction | clothed review timeline.001",
+      "PickUp_Table",
+      "Pistol_Aim_Down",
+      "Pistol_Aim_Neutral",
+      "Pistol_Aim_Up",
+      "Pistol_Idle_Loop",
+      "Pistol_Reload",
+      "Pistol_Shoot",
+      "Punch_Cross",
+      "Punch_Jab",
+      "Push_Loop",
+      "R4 shield | templar_heater | Handle | original physical hand mount",
+      "R4 shield | templar_heater | Shield_Main | original physical hand mount",
+      "R4 shield | templar_heater | Strap | original physical hand mount",
+      "R4 shield | templar_heater | Studs | original physical hand mount",
+      "R4 shield | templar_heater | Studs_Middle | original physical hand mount",
+      "R5 shield | stand-off Handle 0 | unchanged physical hand",
+      "R5 shield | stand-off Handle 1 | unchanged physical hand",
+      "R5 shield | stand-off Strap 0 | unchanged physical hand",
+      "R5 shield | stand-off Strap 1 | unchanged physical hand",
+      "R5 shield | templar_heater | Handle | unchanged physical hand",
+      "R5 shield | templar_heater | Shield_Main | unchanged physical hand",
+      "R5 shield | templar_heater | Strap | unchanged physical hand",
+      "R5 shield | templar_heater | Studs | unchanged physical hand",
+      "R5 shield | templar_heater | Studs_Middle | unchanged physical hand",
+      "Right planted foot targetAction | clothed review timeline.001",
+      "Right sword grip targetAction | clothed review timeline.001",
+      "Roll",
+      "Sitting_Enter",
+      "Sitting_Exit",
+      "Sitting_Idle_Loop",
+      "Sitting_Talking_Loop",
+      "Spell_Simple_Enter",
+      "Spell_Simple_Exit",
+      "Spell_Simple_Idle_Loop",
+      "Spell_Simple_Shoot",
+      "Sprint_Loop",
+      "Standing R6 | low smooth breezeAction",
+      "Swim_Fwd_Loop",
+      "Swim_Idle_Loop",
+      "Sword_Attack",
+      "Sword_Idle",
+      "TemplarAction.001",
+      "Walk_Formal_Loop",
+      "Walk_Loop"
+    ],
+    "finger_quaternions": {
+      "mixamorig:LeftHandThumb1": [
+        1.0,
+        4.00468671557519e-08,
+        -2.8449107958294917e-08,
+        -5.064469732474208e-08
+      ],
+      "mixamorig:LeftHandThumb2": [
+        0.9890612959861755,
+        -0.12796351313591003,
+        0.06279495358467102,
+        -0.03794579952955246
+      ],
+      "mixamorig:LeftHandThumb3": [
+        1.0,
+        -5.215402154590265e-08,
+        1.5046111911942717e-08,
+        -5.8847692940844354e-08
+      ],
+      "mixamorig:LeftHandThumb4": [
+        1.0,
+        4.365552364049563e-09,
+        -6.752098880014046e-09,
+        -5.523907731230793e-08
+      ],
+      "mixamorig:LeftHandThumb4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:LeftHandIndex1": [
+        0.9789835214614868,
+        0.1782640814781189,
+        -0.07475403696298599,
+        -0.06500022858381271
+      ],
+      "mixamorig:LeftHandIndex2": [
+        0.8137394189834595,
+        0.5668705105781555,
+        0.04256719723343849,
+        -0.12113641947507858
+      ],
+      "mixamorig:LeftHandIndex3": [
+        1.0,
+        -2.328435222409553e-10,
+        -1.909575608749492e-08,
+        -1.0721615817388397e-09
+      ],
+      "mixamorig:LeftHandIndex4": [
+        1.0,
+        -7.450584149637507e-09,
+        1.3969865264584769e-08,
+        -9.778883480748846e-09
+      ],
+      "mixamorig:LeftHandIndex4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:LeftHandMiddle1": [
+        0.9936498999595642,
+        0.06018410250544548,
+        0.08044125884771347,
+        0.05052107945084572
+      ],
+      "mixamorig:LeftHandMiddle2": [
+        0.8122437596321106,
+        0.5831936597824097,
+        0.007895108312368393,
+        0.009108086116611958
+      ],
+      "mixamorig:LeftHandMiddle3": [
+        1.0,
+        -2.607703031287656e-08,
+        1.724379861123282e-09,
+        -1.9418465058151924e-08
+      ],
+      "mixamorig:LeftHandMiddle4": [
+        1.0,
+        -1.6299299687716484e-09,
+        -2.7939832669687803e-09,
+        9.313185778125899e-09
+      ],
+      "mixamorig:LeftHandMiddle4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:LeftHandRing1": [
+        0.9368497133255005,
+        0.3387284278869629,
+        -0.05552971735596657,
+        0.06702298671007156
+      ],
+      "mixamorig:LeftHandRing2": [
+        1.0,
+        7.45060546591958e-09,
+        2.3799962889370363e-08,
+        -2.2499175855728026e-09
+      ],
+      "mixamorig:LeftHandRing3": [
+        1.0,
+        2.2351732908987287e-08,
+        2.544819643901519e-08,
+        1.4232295342253565e-08
+      ],
+      "mixamorig:LeftHandRing4": [
+        1.0,
+        -1.3971539480905903e-09,
+        2.0954700197250986e-09,
+        -1.3969844836481116e-08
+      ],
+      "mixamorig:LeftHandRing4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:LeftHandPinky1": [
+        0.9848642349243164,
+        0.05968259274959564,
+        0.08746298402547836,
+        0.1372167468070984
+      ],
+      "mixamorig:LeftHandPinky2": [
+        1.0,
+        -2.2351738238057806e-08,
+        1.7933569296246787e-08,
+        1.7439445443301338e-08
+      ],
+      "mixamorig:LeftHandPinky3": [
+        1.0,
+        1.1175870895385742e-08,
+        2.7739851304886542e-08,
+        -1.3461159298344683e-08
+      ],
+      "mixamorig:LeftHandPinky4": [
+        1.0,
+        -4.970961953176811e-08,
+        1.5366786954018608e-08,
+        -6.402784968884134e-10
+      ],
+      "mixamorig:LeftHandPinky4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandThumb1": [
+        1.0,
+        -3.725287633926655e-09,
+        -1.4071105169932707e-08,
+        -4.900716987776832e-08
+      ],
+      "mixamorig:RightHandThumb2": [
+        0.9662179946899414,
+        -0.2017645686864853,
+        -0.14057563245296478,
+        0.07715149223804474
+      ],
+      "mixamorig:RightHandThumb3": [
+        0.9717575907707214,
+        0.06643915176391602,
+        -0.09258314222097397,
+        0.2066432237625122
+      ],
+      "mixamorig:RightHandThumb4": [
+        1.0,
+        -5.005872605323702e-09,
+        -5.587970086651239e-09,
+        -2.1507762681949316e-08
+      ],
+      "mixamorig:RightHandThumb4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandIndex1": [
+        0.9638832807540894,
+        0.21435177326202393,
+        -0.15504173934459686,
+        0.030731456354260445
+      ],
+      "mixamorig:RightHandIndex2": [
+        0.8656968474388123,
+        0.4685080945491791,
+        0.08781744539737701,
+        -0.1528308093547821
+      ],
+      "mixamorig:RightHandIndex3": [
+        0.7717124223709106,
+        0.5986400842666626,
+        0.15323898196220398,
+        0.15035861730575562
+      ],
+      "mixamorig:RightHandIndex4": [
+        1.0,
+        5.50799894583065e-09,
+        2.2555489920250693e-08,
+        -4.6267757625173545e-08
+      ],
+      "mixamorig:RightHandIndex4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandMiddle1": [
+        0.9679888486862183,
+        0.2233944684267044,
+        -0.10416733473539352,
+        -0.047346021980047226
+      ],
+      "mixamorig:RightHandMiddle2": [
+        0.8359774351119995,
+        0.5402664542198181,
+        -0.007827318273484707,
+        -0.09587796032428741
+      ],
+      "mixamorig:RightHandMiddle3": [
+        0.8990136384963989,
+        0.43749672174453735,
+        0.017780521884560585,
+        0.007378033362329006
+      ],
+      "mixamorig:RightHandMiddle4": [
+        1.0,
+        -9.545945367506192e-09,
+        -1.8626437281454855e-08,
+        1.862603848934441e-09
+      ],
+      "mixamorig:RightHandMiddle4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandRing1": [
+        0.9325060844421387,
+        0.3157249391078949,
+        -0.12982282042503357,
+        -0.1178821548819542
+      ],
+      "mixamorig:RightHandRing2": [
+        0.9919712543487549,
+        -0.02230106107890606,
+        0.011170096695423126,
+        -0.12397950887680054
+      ],
+      "mixamorig:RightHandRing3": [
+        0.8022785186767578,
+        0.590803861618042,
+        -0.05849364399909973,
+        -0.06227533891797066
+      ],
+      "mixamorig:RightHandRing4": [
+        1.0,
+        9.126960520688954e-08,
+        -1.8626407083388585e-09,
+        6.51925802230835e-09
+      ],
+      "mixamorig:RightHandRing4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mixamorig:RightHandPinky1": [
+        0.9724798202514648,
+        0.1250266432762146,
+        0.08623463660478592,
+        -0.1766773909330368
+      ],
+      "mixamorig:RightHandPinky2": [
+        1.0,
+        8.195635814445268e-08,
+        -1.3863853176587781e-08,
+        -2.874436688671267e-09
+      ],
+      "mixamorig:RightHandPinky3": [
+        0.9362907409667969,
+        0.3350408375263214,
+        0.01749262586236,
+        0.10392937809228897
+      ],
+      "mixamorig:RightHandPinky4": [
+        1.0,
+        -6.51925802230835e-09,
+        1.5832483768463135e-08,
+        9.313222193441106e-09
+      ],
+      "mixamorig:RightHandPinky4_end": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "limb_checks": {
+      "Right": {
+        "target": [
+          -0.7882622480392456,
+          0.2210617959499359,
+          2.6625449657440186
+        ],
+        "elbow_or_knee": [
+          -0.7530844211578369,
+          -0.07828473299741745,
+          3.369259834289551
+        ],
+        "endpoint_error_m": 3.01357335092972e-07,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.6161938164655488,
+          0.7683046829828986
+        ],
+        "distal_axis_angle_degrees": 0.0
+      },
+      "Left": {
+        "target": [
+          0.49614062905311584,
+          -0.18905046582221985,
+          2.7589197158813477
+        ],
+        "elbow_or_knee": [
+          0.9399880766868591,
+          0.29575976729393005,
+          3.1630055904388428
+        ],
+        "endpoint_error_m": 1.6049041769309353e-07,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.615673078315236,
+          0.7715743290089824
+        ],
+        "distal_axis_angle_degrees": 29.999994004636886
+      }
+    },
+    "shield_pose_search": {
+      "yaw": 50,
+      "roll": 25,
+      "outward": 40,
+      "forward": 0,
+      "wrist_axis_angle": 30,
+      "projected_head_gaps": [
+        0.5479846387295291,
+        0.1668790001525553
+      ],
+      "top": 3.9655000470590114,
+      "extra_board_stand_off": 0.12
+    },
+    "extra_board_stand_off": 0.12,
+    "shield_up_method": "normalized authored board +Z mapped through unchanged mesh transform; painted face normal",
+    "cloth_status": "Standing-derived hanging shapes frozen in actual new Spine2 frame; no new live simulation",
+    "complete_animation": false,
+    "pre_ground_fit_sha256": "2b1fe65bd7ced80c7926b785132b25bc11ea69ef5e5ce5605d7d1e31aec0732c",
+    "ground_fit": [
+      {
+        "wrist_bend_reduced_degrees": 0,
+        "sword_lowest_z": -0.2142723798751831,
+        "metal_body_crossings": {
+          "Foot R6 | Blade_low": 0,
+          "Foot R6 | Guard_low": 0,
+          "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "wrist_bend_reduced_degrees": 5,
+        "sword_lowest_z": -0.05967676639556885,
+        "metal_body_crossings": {
+          "Foot R6 | Blade_low": 0,
+          "Foot R6 | Guard_low": 0,
+          "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      },
+      {
+        "wrist_bend_reduced_degrees": 10,
+        "sword_lowest_z": 0.11588561534881592,
+        "metal_body_crossings": {
+          "Foot R6 | Blade_low": 0,
+          "Foot R6 | Guard_low": 0,
+          "Foot R6 | R4 | Arming Sword D octagonal pommel": 0
+        }
+      }
+    ],
+    "prepared_sha256": "c092e5201921a0a645d6283191aeed36c62117980e7a455e2fe178a0a227ee77",
+    "static_cloth": [
+      {
+        "role": "mantle",
+        "seed": "Foot R1 | mantle",
+        "vertices": 377,
+        "source_bone_frame": "mixamorig:Spine2",
+        "live_physics": false,
+        "native_solver": false,
+        "new_vertex_edits": 120,
+        "board_fit": {
+          "before": 128,
+          "after": 0,
+          "iterations": 86,
+          "step_m": 0.006,
+          "direction": [
+            -0.7660444378852844,
+            0.6427876353263855,
+            0.0
+          ]
+        },
+        "evaluated_shield_crossings": 0,
+        "final_mesh": "R6 | fitted static mantle",
+        "scope": "Frozen standing-derived seed in new static spine frame; localized fit behind held board, not motion approval"
+      },
+      {
+        "role": "cloak",
+        "seed": "Foot R1 | cloak",
+        "vertices": 1353,
+        "source_bone_frame": "mixamorig:Spine2",
+        "live_physics": false,
+        "native_solver": false,
+        "new_vertex_edits": 282,
+        "board_fit": {
+          "before": 346,
+          "after": 0,
+          "iterations": 76,
+          "step_m": 0.006,
+          "direction": [
+            -0.7660444378852844,
+            0.6427876353263855,
+            0.0
+          ]
+        },
+        "evaluated_shield_crossings": 0,
+        "final_mesh": "R6 | fitted static cloak",
+        "scope": "Frozen standing-derived seed in new static spine frame; localized fit behind held board, not motion approval"
+      }
+    ],
+    "r7_source_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+    "r7_baseline": {
+      "signed_flex": 75.54874725584189,
+      "hinge_error": 8.952500867442133,
+      "forearm_off_axis_error": 5.249307308780627,
+      "upper_twist": -134.5409023463711,
+      "forearm_twist": 103.76454122934636,
+      "wrist_bend": 15.000015785338661,
+      "wrist_twist": 49.218172404382635,
+      "socket_gap": 0.0
+    },
+    "r7_baseline_rejection": "off-hinge elbow rotation; upper-arm axial twist; forearm axial twist: {'signed_flex': 75.54874725584189, 'hinge_error': 8.952500867442133, 'forearm_off_axis_error': 5.249307308780627, 'upper_twist': -134.5409023463711, 'forearm_twist': 103.76454122934636, 'wrist_bend': 15.000015785338661, 'wrist_twist': 49.218172404382635, 'socket_gap': 0.0}",
+    "r7_anatomy": {
+      "signed_flex": 71.56545838485826,
+      "hinge_error": 5.762972112198269e-06,
+      "forearm_off_axis_error": 0.0,
+      "upper_twist": -74.31926786834123,
+      "forearm_twist": -60.000001669652114,
+      "wrist_bend": 19.999980635165624,
+      "wrist_twist": -74.20030646356712,
+      "socket_gap": 0.0
+    },
+    "r7_limits": {
+      "flex_min": 5,
+      "flex_max": 140,
+      "hinge_error_max": 8,
+      "upper_twist_max": 75,
+      "forearm_twist_max": 70,
+      "wrist_bend_max": 35,
+      "wrist_twist_max": 75
+    },
+    "r7_guide": [
+      -0.65,
+      0.08,
+      -0.5
+    ],
+    "r7_wrist_offset": [
+      -0.1,
+      0.0,
+      0.0
+    ],
+    "r7_negative_tests": [
+      {
+        "case": "forearm excessive twist",
+        "rejected": true,
+        "reason": "forearm axial twist: {'signed_flex': 71.56545838485826, 'hinge_error': 5.762972112198269e-06, 'forearm_off_axis_error': 0.0, 'upper_twist': -74.31926786834123, 'forearm_twist': -160.00000900586508, 'wrist_bend': 19.99999088044938, 'wrist_twist': -74.20030646356712, 'socket_gap': 0.0}",
+        "exact_rollback": true
+      },
+      {
+        "case": "off-hinge rotation",
+        "rejected": true,
+        "reason": "off-hinge elbow rotation: {'signed_flex': 15.255442271248972, 'hinge_error': 25.658614049146095, 'forearm_off_axis_error': 14.626815956636456, 'upper_twist': -74.31926786834123, 'forearm_twist': -65.67036324689417, 'wrist_bend': 19.99997038988187, 'wrist_twist': -74.20030646356712, 'socket_gap': 0.0}",
+        "exact_rollback": true
+      }
+    ],
+    "r7_pre_seal_sha256": "b47682304c670e904177c9bf6c5a2f8a0281c1a432bb216603e3be3a7f2ae54d",
+    "r7_native_profile": {
+      "type": "LIMIT_ROTATION",
+      "mute": false,
+      "influence": 1.0,
+      "owner_space": "LOCAL",
+      "euler_order": "XYZ",
+      "use_transform_limit": true,
+      "use_limit_x": true,
+      "min_x": -0.13962634015954636,
+      "max_x": 0.13962634015954636,
+      "use_limit_y": true,
+      "min_y": -1.2217304763960306,
+      "max_y": 1.2217304763960306,
+      "use_limit_z": true,
+      "min_z": -1.8537389154766926,
+      "max_z": 0.5024555747156523
+    },
+    "r7_native_clamp_delta": 4.76837158203125e-07,
+    "r7_sealed_anatomy": {
+      "signed_flex": 71.56545838484867,
+      "hinge_error": 7.683962816264368e-06,
+      "forearm_off_axis_error": 0.0,
+      "upper_twist": -74.31926786834123,
+      "forearm_twist": -60.000001669652114,
+      "wrist_bend": 19.99997038988187,
+      "wrist_twist": -74.20030646356712,
+      "socket_gap": 0.0
+    },
+    "r7_native_negative_tests": [
+      {
+        "case": "excessive pronation",
+        "rejections": 8,
+        "exact_rollback": true
+      },
+      {
+        "case": "reversed elbow flexion",
+        "rejections": 8,
+        "exact_rollback": true
+      },
+      {
+        "case": "widen limits then reinitialize",
+        "rejected": true
+      }
+    ]
+  },
+  "preservation": {
+    "baseline_sha256": "7ffa7d6dba4d97ab0e6cb83669ee2174199b5a1039a059ac16fab6bb1f21602d",
+    "candidate_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+    "preserved_meshes_and_weights": 102,
+    "preserved_rest_bones": 78,
+    "preserved_action_curve_sets": 103,
+    "changed_pose_bones": [
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand"
+    ],
+    "baseline_RED": "off-hinge elbow rotation; upper-arm axial twist; forearm axial twist: {'signed_flex': 75.54874725584189, 'hinge_error': 8.952500867442133, 'forearm_off_axis_error': 5.249307308780627, 'upper_twist': -134.5409023463711, 'forearm_twist': 103.76454122934636, 'wrist_bend': 15.000015785338661, 'wrist_twist': 49.218172404382635, 'socket_gap': 0.0}",
+    "native_profile": {
+      "type": "LIMIT_ROTATION",
+      "mute": false,
+      "influence": 1.0,
+      "owner_space": "LOCAL",
+      "euler_order": "XYZ",
+      "use_transform_limit": true,
+      "use_limit_x": true,
+      "min_x": -0.13962634015954636,
+      "max_x": 0.13962634015954636,
+      "use_limit_y": true,
+      "min_y": -1.2217304763960306,
+      "max_y": 1.2217304763960306,
+      "use_limit_z": true,
+      "min_z": -1.8537389154766926,
+      "max_z": 0.5024555747156523
+    },
+    "constant_pose_samples": [
+      {
+        "frame": 1,
+        "signed_flex": 71.56545838484867,
+        "hinge_error": 7.683962816264368e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -74.31926786834123,
+        "forearm_twist": -60.000001669652114,
+        "wrist_bend": 19.99997038988187,
+        "wrist_twist": -74.20030646356712,
+        "socket_gap": 0.0
+      },
+      {
+        "frame": 60.5,
+        "signed_flex": 71.56545838484867,
+        "hinge_error": 7.683962816264368e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -74.31926786834123,
+        "forearm_twist": -60.000001669652114,
+        "wrist_bend": 19.99997038988187,
+        "wrist_twist": -74.20030646356712,
+        "socket_gap": 0.0
+      },
+      {
+        "frame": 135,
+        "signed_flex": 71.56545838484867,
+        "hinge_error": 7.683962816264368e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -74.31926786834123,
+        "forearm_twist": -60.000001669652114,
+        "wrist_bend": 19.99997038988187,
+        "wrist_twist": -74.20030646356712,
+        "socket_gap": 0.0
+      },
+      {
+        "frame": 269.5,
+        "signed_flex": 71.56545838484867,
+        "hinge_error": 7.683962816264368e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -74.31926786834123,
+        "forearm_twist": -60.000001669652114,
+        "wrist_bend": 19.99997038988187,
+        "wrist_twist": -74.20030646356712,
+        "socket_gap": 0.0
+      },
+      {
+        "frame": 270,
+        "signed_flex": 71.56545838484867,
+        "hinge_error": 7.683962816264368e-06,
+        "forearm_off_axis_error": 0.0,
+        "upper_twist": -74.31926786834123,
+        "forearm_twist": -60.000001669652114,
+        "wrist_bend": 19.99997038988187,
+        "wrist_twist": -74.20030646356712,
+        "socket_gap": 0.0
+      }
+    ],
+    "rigid_hand_region": {
+      "vertices": 112,
+      "edges": 318,
+      "max_edge_strain_from_r6": 2.5700077312840186e-05
+    },
+    "limitations": [
+      "Static rest only, not complete actions or clinical joint ROM",
+      "Rigid hand region excludes wrist-weight transition and sleeve",
+      "Garment/body contact cleanup remains open; no game installation"
+    ]
+  },
+  "contacts": {
+    "baseline_sha256": "9f45bd22b658e626cdd15c4ea7a9dc3167de96f746221b9d7fa34a8bd92daee9",
+    "candidate_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+    "protected_meshes": 87,
+    "protected_rest_bones": 78,
+    "preserved_finger_bones": 50,
+    "preserved_source_actions": 101,
+    "rigid_mount_max_error": 2.4139881134033203e-06,
+    "whole_sword_scale_from_r5": 1.1,
+    "right_glove_selector": {
+      "vertices": 123,
+      "triangles": 206
+    },
+    "actual_entire_sword_scale_ratios": {
+      "Foot R6 | Blade_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | Guard_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | Hild_low": [
+        1.1000001255211744,
+        1.099999966527684,
+        1.1000001255211744
+      ],
+      "Foot R6 | R4 | Arming Sword D octagonal pommel": [
+        1.0999999622270575,
+        1.0999999695708362,
+        1.1000000629548885
+      ]
+    },
+    "baseline_helmet_coverage": {
+      "projected_gaps": [
+        -1.2353579998016357,
+        -0.7123528626409713
+      ],
+      "actual_crossings": 0
+    },
+    "contacts": {
+      "shield_helmet": 0,
+      "shield_body": 0,
+      "shield_vertex_to_helmet_min": 0.6268260478973389,
+      "shield_top_z": 3.965500593185425,
+      "helmet_bottom_z": 3.8253982067108154,
+      "front_and_game_oblique_high_shield_gaps": [
+        0.639910101890564,
+        0.17733797014661257
+      ]
+    },
+    "sword_contacts": {
+      "Foot R6 | Blade_low": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      },
+      "Foot R6 | Guard_low": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      },
+      "Foot R6 | Hild_low": {
+        "body": 96,
+        "glove": 59,
+        "grip_expected": true
+      },
+      "Foot R6 | R4 | Arming Sword D octagonal pommel": {
+        "body": 0,
+        "glove": 0,
+        "grip_expected": false
+      }
+    },
+    "sword_lowest_z": 0.07321560382843018,
+    "limbs": {
+      "Right": {
+        "socket_gap": 0.0,
+        "wrist_axis_angle": 19.99997038988187,
+        "shoulder": [
+          -0.5082622170448303,
+          0.3710618019104004,
+          3.7125449180603027
+        ],
+        "elbow": [
+          -1.0226848125457764,
+          0.45156434178352356,
+          3.3830246925354004
+        ],
+        "wrist": [
+          -0.8882625699043274,
+          0.22106164693832397,
+          2.6625447273254395
+        ]
+      },
+      "Left": {
+        "socket_gap": 0.0,
+        "wrist_axis_angle": 30.000000834826057,
+        "shoulder": [
+          0.5442411303520203,
+          0.2957598865032196,
+          3.634638547897339
+        ],
+        "elbow": [
+          0.9399880766868591,
+          0.29575976729393005,
+          3.1630055904388428
+        ],
+        "wrist": [
+          0.4961407780647278,
+          -0.18905052542686462,
+          2.7589197158813477
+        ]
+      }
+    },
+    "forearm_torso_selectors": {
+      "Right": {
+        "vertices": 55,
+        "triangles": 87,
+        "torso_triangles": 201,
+        "forearm_torso_crossings": 0
+      },
+      "Left": {
+        "vertices": 68,
+        "triangles": 113,
+        "torso_triangles": 201,
+        "forearm_torso_crossings": 0
+      }
+    },
+    "garment_surfaces": {
+      "mantle": {
+        "vertices": 2850,
+        "triangles": 5696,
+        "body_crossings": 780,
+        "helmet_crossings": 36,
+        "shield_crossings": 0,
+        "live_cloth": false
+      },
+      "cloak": {
+        "vertices": 10530,
+        "triangles": 21056,
+        "body_crossings": 1353,
+        "helmet_crossings": 0,
+        "shield_crossings": 0,
+        "live_cloth": false
+      }
+    },
+    "scope": "one static rest pose, not motion, all-shield variants, sprite export or author acceptance"
+  },
+  "renders": [
+    {
+      "source_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+      "frame": 270,
+      "renderer": "CYCLES",
+      "samples": 32,
+      "lighting": "hoplite-b",
+      "native_mask": true,
+      "views": [
+        "front",
+        "right",
+        "front_left",
+        "left",
+        "back"
+      ],
+      "dimensions": [
+        520,
+        620
+      ],
+      "material_edits": false,
+      "diagnostic": false,
+      "complete_action": false
+    },
+    {
+      "source_sha256": "8b9c6429aee686b77e919936a77d393d3f47dfd86fa24aa8d63df8ffdd7474fd",
+      "frame": 270,
+      "renderer": "CYCLES",
+      "samples": 32,
+      "lighting": "hoplite-b",
+      "native_mask": true,
+      "views": [
+        "front",
+        "right",
+        "oblique"
+      ],
+      "dimensions": [
+        520,
+        620
+      ],
+      "material_edits": false,
+      "diagnostic": true,
+      "complete_action": false
+    }
+  ],
+  "publication": {
+    "native_red_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "panels": [
+      {
+        "folder": "views_g",
+        "view": "front",
+        "margin": 110,
+        "nonblank_pixels": 58072,
+        "neutral_sha256": "6fcd8ca67efc0d898893a9a088eb58476e63ec0969dbc2ebff3ffdafd17480ce",
+        "mask_sha256": "b2697b1418cb5d09132842f5de20deb0a2fd896bb36c28a1885e0aa0cbcec832",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_g",
+        "view": "right",
+        "margin": 71,
+        "nonblank_pixels": 47234,
+        "neutral_sha256": "7d67556f48d0debb7b4fb84999671d8b5b6e65a797e07fc52af5b4337c3c613c",
+        "mask_sha256": "2205d0db03b63ab2f331856fbe3ec465177937a79afb126d556e3cd0e06cea1a",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_g",
+        "view": "front_left",
+        "margin": 111,
+        "nonblank_pixels": 49366,
+        "neutral_sha256": "d2d03a7b4f1abfe8958d83b7419fe47598782d8dcd190bfdbe42570818fbab87",
+        "mask_sha256": "24b0a1339fcee3871c7b0ee5414751504c2d60eb66f33de8460220b2e605ea0e",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_g",
+        "view": "front",
+        "margin": 110,
+        "nonblank_pixels": 58072,
+        "neutral_sha256": "6fcd8ca67efc0d898893a9a088eb58476e63ec0969dbc2ebff3ffdafd17480ce",
+        "mask_sha256": "b2697b1418cb5d09132842f5de20deb0a2fd896bb36c28a1885e0aa0cbcec832",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_g",
+        "view": "right",
+        "margin": 71,
+        "nonblank_pixels": 47234,
+        "neutral_sha256": "7d67556f48d0debb7b4fb84999671d8b5b6e65a797e07fc52af5b4337c3c613c",
+        "mask_sha256": "2205d0db03b63ab2f331856fbe3ec465177937a79afb126d556e3cd0e06cea1a",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_g",
+        "view": "front_left",
+        "margin": 111,
+        "nonblank_pixels": 49366,
+        "neutral_sha256": "d2d03a7b4f1abfe8958d83b7419fe47598782d8dcd190bfdbe42570818fbab87",
+        "mask_sha256": "24b0a1339fcee3871c7b0ee5414751504c2d60eb66f33de8460220b2e605ea0e",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_g",
+        "view": "left",
+        "margin": 71,
+        "nonblank_pixels": 48778,
+        "neutral_sha256": "85abdb80b35698e39a4edbd80f7025ef619f7d7f66263fd753aaf6427f5c173c",
+        "mask_sha256": "c154f40ab94dffafe4e640d3d41ed8363b55c059d1277364ef1252a8fdf85ece",
+        "alpha_identical": true
+      },
+      {
+        "folder": "views_g",
+        "view": "back",
+        "margin": 107,
+        "nonblank_pixels": 60851,
+        "neutral_sha256": "5a6ee61b4e5ef65040678852848f1d8de71216a238aa803f4ae067f8e5c135b2",
+        "mask_sha256": "9ca7803f31f8e9885c2cc7fc32b88c0ade841241d26df383bd850ae13aa98608",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_g",
+        "view": "front",
+        "margin": 110,
+        "nonblank_pixels": 39273,
+        "neutral_sha256": "4bf5e5d184b5a0f0f01680a0438616c36a0defe52bf1f8b57dab023ffdd2a3c3",
+        "mask_sha256": "a43c64652278d582414e928b55fa4fa5c6ea892bc80b3a237c96724cc38656e9",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_g",
+        "view": "right",
+        "margin": 71,
+        "nonblank_pixels": 33429,
+        "neutral_sha256": "a9976dfb48d411e972cc0d3e78456211081f4c9f931e055424169463f020f26c",
+        "mask_sha256": "35c579b971a24a81c5081ceef273e91e7325731df5ad26523b680c1b7a90ce80",
+        "alpha_identical": true
+      },
+      {
+        "folder": "diagnostic_g",
+        "view": "oblique",
+        "margin": 42,
+        "nonblank_pixels": 39994,
+        "neutral_sha256": "c37e9421edfd8dba6a5319962a3bdca2138bae54a62ce5affc22e1a54eb2fd6c",
+        "mask_sha256": "eebebdbfd916f3fc25ddc048e40332742fd717dc4fc7a559109d861f79dc0d5d",
+        "alpha_identical": true
+      }
+    ],
+    "published": [
+      {
+        "name": "Crusader_Rest_Elbow_All_Angles_R7.png",
+        "sha256": "448b00121e1c4cf59cf5e22ad59e1f9e6597097816c1b537cd2665451fe30d05",
+        "dimensions": [
+          1590,
+          1390
+        ]
+      },
+      {
+        "name": "Crusader_Rest_Elbow_Arms_R7.png",
+        "sha256": "01681cc5700cf75743d093f7735c6c03dd8bc455190849d0155358f6e5762e51",
+        "dimensions": [
+          1590,
+          740
+        ]
+      },
+      {
+        "name": "Crusader_Rest_Elbow_R7.png",
+        "sha256": "7c092af02745bd21bef4b1e41dd6362d4f6af1bfada6204eb5ed7a8e81bfb577",
+        "dimensions": [
+          1590,
+          740
+        ]
+      }
+    ]
+  },
+  "source_recipe_hashes": {
+    "audit.py": "a821f7760cba4c5e2ab4bac2398c3da52d81f804d346e0fbdbdd5f7f1b3d9a4f",
+    "build.py": "562876347648b08f0eccf9d16d36510d73c91eafb1026ff84f029ecfb56bfbfe",
+    "compose.py": "32d086792f67ade0b0985958f89cedf6afca70a3b695f643616e61b6eead353b",
+    "guard.py": "b95310264f9c573743406746fce6e2fb00de01ffa7b96e6c007c3629a643aaed",
+    "prepare_commit.py": "a41026357e5a9e0559c1a64117cda5a8fad1f364b4a1a3d9a482fe22b67af029",
+    "probe.py": "944341c22f44d4f26836635dced46316e70eed790318b39d5988d6d91af7f0d2",
+    "record.py": "a46de58c7960f12d22e3b0e4add61c49d3794a49424086880b7b75f3a4ee7b08",
+    "seal.py": "daae4f5c13d649a60ad0e89cc3da99a4c01f72eb9dfee1d3e8738a3870895489",
+    "test_record.py": "b3ba0778730bd8025211ac84e02cbd591802dee43ae419fe1cc7be0c15e01897"
+  },
+  "reused_r6_recipe_hashes": {
+    "audit.py": "0d6735e80ae2cceb704847495473376410dc8f4daeef31db1636a29cb4eb6491",
+    "render.py": "41739662cf56372009d03f10922dc8aadbee5a62fd04b0037c42e1302a4f30cf"
+  },
+  "limitations": [
+    "No new garment physics or clean garment/body claim",
+    "Static conservative limits, not clinical ROM or full-action acceptance",
+    "No source material/size/action change, sprites, runtime, install, game or desktop use"
+  ]
+}
