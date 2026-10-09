@@ -4,7 +4,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 import sys
 sys.path.insert(0,str(Path(__file__).absolute().parent))
-from common import ROOT,OUT,ACTION
+from common import ROOT,OUT,ACTION,review_device
 r=json.loads((OUT/'manifest.json').read_text(encoding='utf-8'));candidate=OUT/r['candidate'];END=r['frames'][1];SAMPLES=2*END+1
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(candidate)==r['candidate_sha256']
@@ -16,9 +16,9 @@ if True:
     comp.setup_camera(400,6);
     if ACTION=='climb':
         bpy.data.objects['Ground'].hide_render=True
-    sc.cycles.device='CPU';sc.render.use_motion_blur=False;sc.render.use_persistent_data=True
+    device=review_device(sc);sc.render.use_motion_blur=False;sc.render.use_persistent_data=True
     comp.rs.set_view(sc,comp.CFG['render']['view_transform'],comp.CFG['render']['look'])
-    dependencies=[Path(comp.__file__),Path(comp.rs.__file__),ROOT/'art/hoplite/sprites/sprite_config.json',Path(__file__).absolute()]
+    dependencies=[Path(comp.__file__),Path(comp.rs.__file__),ROOT/'art/hoplite/sprites/sprite_config.json',Path(__file__).absolute(),Path(__file__).absolute().parent/'common.py']
     before={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in dependencies}
     bank={}
     fit=json.loads((OUT/'camera_fit.json').read_text(encoding='utf-8')) if (OUT/'camera_fit.json').exists() else None
@@ -56,5 +56,5 @@ if True:
     (OUT/('final_proof_cameras.json' if 'final_proof' in sys.argv else ('proof_cameras.json' if 'proof' in sys.argv else 'cameras.json'))).write_text(json.dumps(bank,indent=2))
     after={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in dependencies}
     assert before==after,'Production renderer dependencies changed during capture'
-    (OUT/'render_receipt.json').write_text(json.dumps({'candidate_sha256':r['candidate_sha256'],'renderer_dependencies':before,'dependencies_unchanged':True,'views':bank,'frames':[0,END],'native_frame_count_per_complete_view':END+1,'fps':30,'resolution':[sc.render.resolution_x,sc.render.resolution_y],'samples':sc.cycles.samples,'motion_blur':sc.render.use_motion_blur,'device':sc.cycles.device,'author_review':'pending'},indent=2))
+    (OUT/'render_receipt.json').write_text(json.dumps({'candidate_sha256':r['candidate_sha256'],'renderer_dependencies':before,'dependencies_unchanged':True,'views':bank,'frames':[0,END],'native_frame_count_per_complete_view':END+1,'fps':30,'resolution':[sc.render.resolution_x,sc.render.resolution_y],'samples':sc.cycles.samples,'motion_blur':sc.render.use_motion_blur,'device':device,'author_review':'pending'},indent=2))
     print('DEATH_RENDER_READY',flush=True)

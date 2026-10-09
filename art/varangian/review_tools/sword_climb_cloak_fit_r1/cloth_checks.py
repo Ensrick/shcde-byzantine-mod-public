@@ -36,6 +36,7 @@ for f in range(r['frames'][1]+1):
  if f in (0,r['frames'][1]):ends[f]={n:x['v'] for n,x in garments.items()};roots[f]=(rig.matrix_world@rig.pose.bones['root'].matrix).translation.copy()
  for n,a in garments.items():
   minimum_z[n]=min(minimum_z[n],a['lo'][2])
+  if a['lo'][2]<0:issues.append(dict(frame=f,garment=n,body='floor_z0',minimum_z_m=a['lo'][2],floor_contact=True))
   for body,b in surfaces.items():
    pairs=contacts(a,b)
    if pairs:
