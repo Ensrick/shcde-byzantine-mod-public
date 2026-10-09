@@ -1,0 +1,45 @@
+{
+  "scene_sha256": "9bd2201b07d1c1c0eceb9ce4c8cd599d848d66440d01e935ab563dd473544634",
+  "reviewer": "Sol, authoring agent self-review",
+  "date": "2026-10-09",
+  "self_review_status": "ready for author native review",
+  "author_arrow_verdict": "pending",
+  "inspected": "All15 timestamped contact sheets:97 newly rendered native fall/settle phases per view,3 views,291 native frames. Also original-size frame1 in game/right, frame41 in game/right, and final193 in all3 views. Final GIF first frame/layout inspected separately; real-time playback not observed.",
+  "inspection_sheets": [
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_game_1.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_game_2.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_game_3.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_game_4.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_game_5.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_right_1.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_right_2.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_right_3.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_right_4.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_right_5.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_opposite_1.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_opposite_2.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_opposite_3.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_opposite_4.jpg",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r71\\inspect_opposite_5.jpg"
+  ],
+  "native_views": [
+    "game",
+    "right",
+    "opposite"
+  ],
+  "complete_fall_frames_per_view": 97,
+  "observations": [
+    "Original armor, wrap, shield, patterned cloth and equipment retain the approved R70 appearance; no visible texture/material loss in these views.",
+    "Arrow starts embedded in front horse barding; follows its entry through the roll rather than drifting as a separate prop.",
+    "Actual shaft orientation is initially foreshortened in the true side view. Game/oblique roll and grounded views show the tail/shaft; no new enlargement or unnatural floating mount introduced.",
+    "Native final193 images show the same fallen horse/rider and original released props; arrow remains planted. Exact one-second whole-arrow hold is checked numerically and represented by repeated native193 PNGs.",
+    "No obvious arrow teleports, reins catches, geometry explosions or detached body parts introduced in the inspected phase sequence."
+  ],
+  "limits": [
+    "The existing right view foreshortens the rider corpse and can appear seated; the approved R70 geometry/motion is exactly preserved. Game/opposite show the fall and corpse more clearly.",
+    "The original blood pool is subtle and partly covered; no new blood placement or size change was requested.",
+    "Still-sheet inspection and numeric checks do not establish real-time motion naturalness or continuous clearance. Author native verdict remains pending.",
+    "Only the shown saber/Seljuk-shield armor/team palette. Ordinary lance death, other appearances and game translation remain separate."
+  ],
+  "installed": false
+}

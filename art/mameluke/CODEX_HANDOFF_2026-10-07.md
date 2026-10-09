@@ -409,6 +409,17 @@ Large outputs live in `D:\CodexArt\shcde-mameluke-design\design_rNN\`.
 
 ## Where things stand
 
+**Latest action override, 2026-10-09:** shown R70 ordinary saber/Seljuk-shield
+death is author-approved ("Excellent! Next arrow!"). Exact current scene/GIF
+hashes and approval scope are in `design_r70/AUTHOR_APPROVAL_2026-10-09.json`.
+R71 separately adds the original-sized Border Rider horse arrow to the actual
+front barding surface. Preserve the entire approved ordinary fall, gear/cloth,
+fists, original appearance and corpse hold. New output is C: only, per its
+intake receipt; D: source drive is full. No sprite/runtime/install work. Older
+pending R70 and gallop descriptions below are historical; current tracker and
+later action receipts take precedence. Ordinary lance death coverage is still
+separate; arrow candidate needs its own complete native review.
+
 - **Approved:** armour finishes with gold/silver trim (team colour on cloth only,
   armour keeps its finishes, trim varies at recruitment); rare fire-gilded
   armour (R45); lance pennons, swallow-tail and streamer, with cloth physics
@@ -503,3 +514,7 @@ time, and Claude Code can stop background jobs when memory runs low.
 - Suggested next steps for the author to choose from: fix the tail-edge
   fragment (fasten R12 to the rigid top rather than the cloth), then decide
   whether the rump should bridge over the thigh bulge.
+
+## R71 arrow review handoff (2026-10-09)
+
+R70 shown ordinary saber/shield death is author-approved. R71 same fall plus horse arrow is native-review-ready; use `design_r71/case.json`, `scene_receipt.json`, `visual_review.json`, full GIF and verified Downloads checkpoint. Current arrow scene is the separately saved Outward review, not the earlier rejected candidate. Preserve both source and actual failure evidence. Await the author arrow verdict before any export; ordinary lance death still needs separate equipment/prop-drop coverage. No game/install/runtime changes.

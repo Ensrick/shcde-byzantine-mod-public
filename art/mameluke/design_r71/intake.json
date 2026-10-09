@@ -1,0 +1,1179 @@
+{
+  "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r70\\Mameluke_R70_Ordinary_Death_Sabre_Complete_Kit_Floor_Review.blend",
+  "source_sha256": "c786bd90c9008f12b4794107a059b8d8e91e55947e3a2fcbab6076c1822de88a",
+  "source_private_commit": "bcd9bb20",
+  "source_approval": {
+    "date": "2026-10-09",
+    "author_quote": "Excellent! Next arrow!",
+    "scope": "Shown R70 saber/Seljuk-shield native three-view death; not export or game acceptance"
+  },
+  "arrow_donor": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\arrow_size_spear_settle_r56\\_work\\Border_Rider_Arrow_Death_Settled_Spear_R56_DRAFT.blend",
+  "arrow_donor_sha256": "60427f7da571d6e2d586ec862003280301719cbed582bb3a3a64e8ffbcf6a99b",
+  "arrow_object": "BR_R55_Arrow_Horse_Front_Flank",
+  "arrow_geometry_source_scene_sha256": "60427f7da571d6e2d586ec862003280301719cbed582bb3a3a64e8ffbcf6a99b",
+  "arrow_local_min": [
+    -0.014850000850856304,
+    -0.025720955803990364,
+    -0.09350000321865082
+  ],
+  "arrow_local_max": [
+    0.02970000170171261,
+    0.025720955803990364,
+    0.5885000228881836
+  ],
+  "inventory": [
+    {
+      "name": "CC0_Eyebrows",
+      "type": "MESH",
+      "dimensions": [
+        0.12254473567008972,
+        0.05020970106124878,
+        0.029209613800048828
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "CC0_Eyes",
+      "type": "MESH",
+      "dimensions": [
+        0.09634001553058624,
+        0.042192280292510986,
+        0.02853083610534668
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "CC0_Head_Only",
+      "type": "MESH",
+      "dimensions": [
+        0.511737585067749,
+        0.2504432201385498,
+        0.2986462116241455
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Hide_scalp_covered_by_helmet_R26",
+          "MASK",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Byzantine_Mail_Front_Slit_Liner",
+      "type": "MESH",
+      "dimensions": [
+        0.03739999979734421,
+        0.03299999237060547,
+        0.2290109395980835
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Shared humanoid skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Hide_mail_covered_by_waist_sash_R26",
+          "MASK",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "type": "MESH",
+      "dimensions": [
+        0.5340695381164551,
+        2.0970354080200195,
+        1.9090601205825806
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere",
+      "type": "MESH",
+      "dimensions": [
+        0.037208765745162964,
+        0.037139058113098145,
+        0.0372014045715332
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere.001",
+      "type": "MESH",
+      "dimensions": [
+        0.03714241087436676,
+        0.037163496017456055,
+        0.03705883026123047
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "type": "MESH",
+      "dimensions": [
+        0.9349915981292725,
+        0.45581433176994324,
+        1.504393458366394
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Cataphract_native_shared_rig_R2",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_Varangian_Gloved_Hands_R2",
+      "type": "MESH",
+      "dimensions": [
+        0.6316890716552734,
+        0.4201701283454895,
+        0.8049521446228027
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Varangian_Armour_Shown_Only",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Cataphract_native_shared_rig_R2",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Front_Quarter_Armor",
+      "type": "MESH",
+      "dimensions": [
+        0.539515495300293,
+        1.0409510135650635,
+        1.2290420532226562
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Original_Straps_Stirrups",
+      "type": "MESH",
+      "dimensions": [
+        0.9362331628799438,
+        0.05688169598579407,
+        0.5381479263305664
+      ],
+      "location": [
+        -3.637978807091713e-12,
+        0.0,
+        0.010160448960959911
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_R6_Team_Saddle_Blanket",
+      "type": "MESH",
+      "dimensions": [
+        0.5819793343544006,
+        0.644602358341217,
+        0.375341534614563
+      ],
+      "location": [
+        -3.637978807091713e-12,
+        0.0,
+        0.010160448960959911
+      ],
+      "modifiers": [
+        [
+          "Blanket_Padded_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Saddle_Seat",
+      "type": "MESH",
+      "dimensions": [
+        0.30000001192092896,
+        0.4599999785423279,
+        0.07599997520446777
+      ],
+      "location": [
+        -3.637978807091713e-12,
+        0.0,
+        0.010160448960959911
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Pommel",
+      "type": "MESH",
+      "dimensions": [
+        0.23999999463558197,
+        0.05767136812210083,
+        0.08999991416931152
+      ],
+      "location": [
+        -3.637978807091713e-12,
+        0.0,
+        0.010160448960959911
+      ],
+      "modifiers": [
+        [
+          "Rounded_Leather_Edges",
+          "BEVEL",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Cantle",
+      "type": "MESH",
+      "dimensions": [
+        0.30000001192092896,
+        0.05773426592350006,
+        0.11000001430511475
+      ],
+      "location": [
+        -3.637978807091713e-12,
+        0.0,
+        0.010160448960959911
+      ],
+      "modifiers": [
+        [
+          "Rounded_Leather_Edges",
+          "BEVEL",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Leather_Flap_R",
+      "type": "MESH",
+      "dimensions": [
+        0.0989999920129776,
+        0.3400000035762787,
+        0.24000000953674316
+      ],
+      "location": [
+        -3.637978807091713e-12,
+        0.0,
+        0.010160448960959911
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Leather_Flap_L",
+      "type": "MESH",
+      "dimensions": [
+        0.0989999920129776,
+        0.3400000035762787,
+        0.24000000953674316
+      ],
+      "location": [
+        -3.637978807091713e-12,
+        0.0,
+        0.010160448960959911
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "type": "MESH",
+      "dimensions": [
+        0.6000939607620239,
+        0.845054030418396,
+        0.8400493860244751
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "type": "MESH",
+      "dimensions": [
+        0.42431169748306274,
+        1.0170618295669556,
+        0.7625458240509033
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Dense_neck_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Evaluated_neck_surface_fit",
+          "SHRINKWRAP",
+          true,
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "type": "MESH",
+      "dimensions": [
+        0.32005608081817627,
+        0.39060086011886597,
+        0.417339563369751
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Original_Horse_Head_Weights",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Dense_skin_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Steel_shell_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Eye_Blinder_L",
+      "type": "MESH",
+      "dimensions": [
+        0.027547471225261688,
+        0.05942261219024658,
+        0.06809401512145996
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Rigid_Horse_Head_Binding",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Blinder_Steel_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Eye_Blinder_R",
+      "type": "MESH",
+      "dimensions": [
+        0.02758175879716873,
+        0.05943751335144043,
+        0.06810462474822998
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Rigid_Horse_Head_Binding",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Blinder_Steel_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Team_Leather_Bridle",
+      "type": "MESH",
+      "dimensions": [
+        0.3430476784706116,
+        0.4059002995491028,
+        0.46245276927948
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Native_Horse_Head_Binding",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Leather_Reins",
+      "type": "MESH",
+      "dimensions": [
+        0.7542498707771301,
+        0.7834858894348145,
+        0.4008220434188843
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Follow_Kenchoo_Body_CC0_Gaits_PROOF",
+          "SURFACE_DEFORM",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Hind_Leather_Hem",
+      "type": "MESH",
+      "dimensions": [
+        0.5964040160179138,
+        0.8495963215827942,
+        0.02699965238571167
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "type": "MESH",
+      "dimensions": [
+        0.18822935223579407,
+        0.08458602428436279,
+        0.6348585486412048
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "R13_Upper_Binding_Replaced_By_Arch",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "type": "MESH",
+      "dimensions": [
+        0.16208575665950775,
+        0.4757194221019745,
+        0.21260595321655273
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "type": "MESH",
+      "dimensions": [
+        0.1521950662136078,
+        0.005891978740692139,
+        0.08000016212463379
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R15_Split_Front_Leather_Hem",
+      "type": "MESH",
+      "dimensions": [
+        0.5261368751525879,
+        0.5105158090591431,
+        0.02628391981124878
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R15_Open_Front_Seam_Leather",
+      "type": "MESH",
+      "dimensions": [
+        0.04585443437099457,
+        0.01360929012298584,
+        0.5270892381668091
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.010160430334508419
+      ],
+      "modifiers": [
+        [
+          "Follow_Cataphract_R15_Unthickened_Front_Driver",
+          "SURFACE_DEFORM",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Mameluke_Fitted_Tapered_Sash_R4",
+      "type": "MESH",
+      "dimensions": [
+        0.48909711837768555,
+        0.38418036699295044,
+        0.18565082550048828
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Pelvis_Attachment",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Cloth_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Mameluke_Dark_Metal_Lamellar_R8",
+      "type": "MESH",
+      "dimensions": [
+        0.881562352180481,
+        0.4660760164260864,
+        1.384042501449585
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Cataphract_shared_skeleton",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Replace_waist_belt_with_cloth_wrap",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Remove_Front_Back_Shoulder_Belt_And_Fittings_R5",
+          "MASK",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Mameluke_Sabre_Roll_Corrected_R10",
+      "type": "MESH",
+      "dimensions": [
+        0.9474769234657288,
+        0.024645982310175896,
+        0.181916743516922
+      ],
+      "location": [
+        -0.1878095418214798,
+        -0.31887897849082947,
+        2.32434344291687
+      ],
+      "modifiers": [
+        [
+          "Mameluke_Stowed_Blade_R42",
+          "NODES",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "Mameluke_CC0_Black_Beard_R11",
+      "type": "MESH",
+      "dimensions": [
+        0.1585695445537567,
+        0.12529170513153076,
+        0.14775753021240234
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        [
+          "Hoplite head follow",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Mameluke_Lower_Helmet_R14",
+      "type": "MESH",
+      "dimensions": [
+        0.23926326632499695,
+        0.24047239124774933,
+        0.5182231068611145
+      ],
+      "location": [
+        0.0007674071239307523,
+        -0.3491932153701782,
+        2.2246384620666504
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_Original_Round_VikingShieldHandle_R16",
+      "type": "MESH",
+      "dimensions": [
+        0.03195006027817726,
+        0.03391014039516449,
+        0.41043275594711304
+      ],
+      "location": [
+        0.26547771692276,
+        -0.6290738582611084,
+        1.6209744215011597
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_Folded_Helmet_Rim_Wrap_R24",
+      "type": "MESH",
+      "dimensions": [
+        0.23823443055152893,
+        0.23800300061702728,
+        0.08999989181756973
+      ],
+      "location": [
+        -0.0002918672398664057,
+        -0.32680708169937134,
+        2.1061851978302
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_Seljuk_Eagle_Shield_R28",
+      "type": "MESH",
+      "dimensions": [
+        0.519999623298645,
+        0.10490377247333527,
+        0.5199996829032898
+      ],
+      "location": [
+        0.3611338138580322,
+        -0.5191325545310974,
+        1.681758165359497
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_BR_Braced_Bowstring",
+      "type": "CURVE",
+      "dimensions": [
+        0.005000001285225153,
+        0.035037800669670105,
+        1.0384321212768555
+      ],
+      "location": [
+        0.4150000214576721,
+        0.020000062882900238,
+        1.3799999952316284
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_BR_Cavalry_Bow",
+      "type": "MESH",
+      "dimensions": [
+        0.03400000184774399,
+        0.1508539915084839,
+        1.1692852973937988
+      ],
+      "location": [
+        0.4150000214576721,
+        0.020000062882900238,
+        1.3799999952316284
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_BR_Riding_Quiver",
+      "type": "MESH",
+      "dimensions": [
+        0.09600001573562622,
+        0.17000000178813934,
+        0.5061381459236145
+      ],
+      "location": [
+        -0.315000057220459,
+        -0.1499999463558197,
+        1.540000081062317
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Bow_Case_Rolled_Lip",
+      "type": "CURVE",
+      "dimensions": [
+        0.06499959528446198,
+        0.2229999452829361,
+        0.0047552804462611675
+      ],
+      "location": [
+        0.4150000214576721,
+        0.020000062882900238,
+        1.3799999952316284
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Curved_Leather_Bow_Case",
+      "type": "MESH",
+      "dimensions": [
+        0.06400000303983688,
+        0.22199995815753937,
+        0.5099999308586121
+      ],
+      "location": [
+        0.4150000214576721,
+        0.020000062882900238,
+        1.3799999952316284
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_1",
+      "type": "CURVE",
+      "dimensions": [
+        0.1436150223016739,
+        0.0968720018863678,
+        0.03454339876770973
+      ],
+      "location": [
+        -2.1316282072803006e-14,
+        2.9802322387695312e-08,
+        -1.1920928955078125e-07
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_2",
+      "type": "CURVE",
+      "dimensions": [
+        0.21190156042575836,
+        0.14976193010807037,
+        0.22886255383491516
+      ],
+      "location": [
+        -2.1316282072803006e-14,
+        2.9802322387695312e-08,
+        -1.1920928955078125e-07
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_3",
+      "type": "CURVE",
+      "dimensions": [
+        0.22040940821170807,
+        0.12155351042747498,
+        0.3212743103504181
+      ],
+      "location": [
+        -2.1316282072803006e-14,
+        2.9802322387695312e-08,
+        -1.1920928955078125e-07
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_4",
+      "type": "CURVE",
+      "dimensions": [
+        0.08987559378147125,
+        0.023897036910057068,
+        0.07077110558748245
+      ],
+      "location": [
+        -2.1316282072803006e-14,
+        2.9802322387695312e-08,
+        -1.1920928955078125e-07
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_5",
+      "type": "CURVE",
+      "dimensions": [
+        0.09417088329792023,
+        0.052803508937358856,
+        0.09963919222354889
+      ],
+      "location": [
+        -2.1316282072803006e-14,
+        2.9802322387695312e-08,
+        -1.1920928955078125e-07
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Matching_Sabre_Scabbard",
+      "type": "MESH",
+      "dimensions": [
+        0.8338953852653503,
+        0.014379042200744152,
+        0.15761998295783997
+      ],
+      "location": [
+        0.37499988079071045,
+        -0.30999988317489624,
+        1.5999997854232788
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+      "type": "MESH",
+      "dimensions": [
+        0.026879986748099327,
+        0.0033255377784371376,
+        0.026879943907260895
+      ],
+      "location": [
+        0.3749999403953552,
+        -0.30999985337257385,
+        1.5999997854232788
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+      "type": "MESH",
+      "dimensions": [
+        0.026879986748099327,
+        0.0033255377784371376,
+        0.026879943907260895
+      ],
+      "location": [
+        0.3749999403953552,
+        -0.30999985337257385,
+        1.5999997854232788
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Mameluke_R70_Falling_Saddle_Underlap",
+      "type": "MESH",
+      "dimensions": [
+        0.5485048294067383,
+        0.524254322052002,
+        0.24176430702209473
+      ],
+      "location": [
+        -9.874517870045452e-12,
+        -8.362922798710315e-09,
+        0.010160454548895359
+      ],
+      "modifiers": [
+        [
+          "Matching outward armor thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Mameluke_R70_Death_Ground_Blood",
+      "type": "MESH",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        1.9806269407272339,
+        -0.1964794099330902,
+        0.006000000052154064
+      ],
+      "modifiers": []
+    }
+  ],
+  "frames": [
+    1,
+    233
+  ],
+  "fps": 40,
+  "hold_from": 193,
+  "allowed_changes": "One embedded arrow following actual horse-front barding surface. All existing body, props, physics, cloth, blood, materials and timing unchanged.",
+  "output": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r71",
+  "status": "PROPOSED native arrow death; no export/install"
+}

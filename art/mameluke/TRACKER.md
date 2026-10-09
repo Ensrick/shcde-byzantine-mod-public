@@ -31,3 +31,16 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 | Shorter downward ending / upward preparation and shared saber hesitation | R69 author-approved in shown native 3D on2026-10-08: "Ok, I think that's good, what's next?" Original files and historical approvals preserved. Synchronized whole-action clocks; downward1.80→1.50s, upward1.30→1.00s. Both shared low setups shortened without skipping source poses. Down145/up97 procedural checks and121/81 actual saved/reopened matrix and geometry phases pass;18 source-equivalent probes;100 native saved-scene render frames/two views inspected. Exact source/media hashes in AUTHOR_APPROVAL_2026-10-08.json. No in-game acceptance/export/deployment; next ordinary mounted death then arrow death | R69 |
 | Mounted ordinary and arrow deaths | R70 ordinary saber/Seljuk-shield candidate READY FOR AUTHOR 3D REVIEW: full fall, independent prop release/settle and1s corpse hold. Actual approved R72 donor and current R69 appearance frozen;70 common rest bones, original fists/native guards/material bindings preserved. Current body385 reopened samples; equipped465 floor/contact/hold phases and render-only bow465 phases pass. All291 native fall frames/three views inspected;117-frame timed GIF5.85s. Failed physical launches, lost bindings and nine dense equipped failures retained and corrected. Whole-rider kit clearance peaks348mm around40 and remains an author-review motion concern; numerical pass does not establish naturalness. Source approvals unchanged; lance and arrow coverage separate, palettes/game acceptance pending. D: full; new scenes/renders only C: owned art folder. No export/deployment | R70 |
 | Sprites, runtime, recruitment, in-game test | Not started | - |
+
+## Latest native review (2026-10-09)
+
+The author approves the shown R70 ordinary saber/Seljuk-shield death:
+"Excellent! Next arrow!" Exact scene and GIF hashes are bound in
+`design_r70/AUTHOR_APPROVAL_2026-10-09.json`. The earlier pending R70 row is
+historical; this verdict approves the shown native action, not other loadouts,
+palettes or game acceptance. R71 arrow death is now being prepared separately,
+adding the existing native-sized Border Rider horse arrow to the protected
+ordinary fall. Source/action/material/cloth/equipment preservation and actual
+arrow attachment/contact checks precede full native review. No deployment.
+
+R71 arrow candidate is **READY FOR AUTHOR NATIVE REVIEW**: same approved R70 fall with native-sized donor arrow embedded in horse front barding. 465 protected actual source/candidate phases; 929 quarter-phase arrow contact/attachment/floor/hold checks; 465 actual render-only bow checks;97 native phases across each of3 views. Exact scene/media hashes, failed-fitting/classification evidence and causal reins RED/GREEN retained in design_r71. Shown palette/loadout only; no author arrow verdict, ordinary lance death coverage, sprites or installation inferred.

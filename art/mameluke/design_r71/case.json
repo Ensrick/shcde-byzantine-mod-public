@@ -1,0 +1,36 @@
+{
+  "author_request": "Excellent! Next arrow!",
+  "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r70\\Mameluke_R70_Ordinary_Death_Sabre_Complete_Kit_Floor_Review.blend",
+  "source_sha256": "c786bd90c9008f12b4794107a059b8d8e91e55947e3a2fcbab6076c1822de88a",
+  "source_approval": {
+    "date": "2026-10-09",
+    "author_quote": "Excellent! Next arrow!",
+    "scope": "Shown R70 saber/Seljuk-shield native three-view death; not export or game acceptance"
+  },
+  "candidate": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r71\\Mameluke_R71_Arrow_Death_Sabre_Outward_Review.blend",
+  "candidate_sha256": "9bd2201b07d1c1c0eceb9ce4c8cd599d848d66440d01e935ab563dd473544634",
+  "allowed_changes": "One embedded arrow following actual horse-front barding surface. All existing body, props, physics, cloth, blood, materials and timing unchanged.",
+  "action": {
+    "frames": [
+      1,
+      233
+    ],
+    "fps": 40,
+    "corpse_hold_from": 193
+  },
+  "coverage": {
+    "protected_native_half_phases_per_scene": 465,
+    "arrow_quarter_phases": 929,
+    "whole_rigid_arrow_floor_phases": 929,
+    "render_only_bow_phases": 465,
+    "complete_native_fall_views": 3,
+    "native_rendered_phases_per_view": 97
+  },
+  "visual_review": "visual_review.json",
+  "protected_source_unchanged": true,
+  "readiness": "Native 3D review ready; author arrow verdict pending",
+  "ordinary_lance_death": "separate pending coverage",
+  "sprite_export": false,
+  "installed": false,
+  "game_acceptance": false
+}
