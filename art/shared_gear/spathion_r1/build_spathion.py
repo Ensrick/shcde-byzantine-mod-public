@@ -175,10 +175,10 @@ def continuous_hilt(parent, prefix):
         (-.149,.0195,.0125), (-.137,.0200,.0127),
         (-.116,.0190,.0124), (-.096,.0176,.0119),
         (-.082,.0167,.0115), (-.061,.0173,.0120),
-        (-.020,.0180,.0127), (.013,.0178,.0126),
-        (.041,.0166,.0118), (.053,.0157,.0112),
-        (.062,.0157,.0112), (.069,.0148,.0098),
-        (.076,.0130,.0070)
+        (-.020,.0180,.0127), (.013,.0183,.0127),
+        (.041,.0186,.0125), (.053,.0186,.0125),
+        (.062,.0183,.0120), (.069,.0176,.0108),
+        (.076,.0155,.0078)
     ]
     profile = smooth_profile(controls)
     sides = 16
@@ -274,8 +274,11 @@ def blade(root_ob, prefix):
     # edge to the centre ridge. The front and back are exact mirror bevels,
     # with no broad planar strip down the middle of either face.
     sections = []
-    straight_end = .795
-    straight_end_width = .0105
+    # A gentle triangular taper retains width through most of the blade.
+    # The final 155 mm curves inward more strongly to a sharp fighting tip;
+    # the photographed replica's slightly blunt point is not copied.
+    straight_end = .720
+    straight_end_width = .0195
     for k in range(9):
         t = k/8
         z = BLADE_BASE + (straight_end-BLADE_BASE)*t
@@ -288,9 +291,9 @@ def blade(root_ob, prefix):
     for k in range(1,7):
         t = k/6
         z = straight_end + tip_distance*t
-        half_width = cubic_hermite(straight_end_width,.0025,
-                                   straight_slope,0,tip_distance,t)
-        thickness = cubic_hermite(.0017,.00025,-.0018,0,tip_distance,t)
+        half_width = cubic_hermite(straight_end_width,.00035,
+                                   straight_slope,-.18,tip_distance,t)
+        thickness = cubic_hermite(.0017,.00010,-.0018,-.012,tip_distance,t)
         sections.append((z, [(-half_width, 0), (0, -thickness),
                              (half_width, 0), (0, thickness)]))
     return loft(prefix + "_Straight_double_edged_blade", sections, steel, root_ob)
@@ -337,7 +340,7 @@ def scabbard(parent, prefix):
     # Cross-sections account for the steel and thin wood/leather walls; near-tip
     # taper preserves a snug fit and an oval mouth rather than a round tube.
     stations = [(.094,.035,.010), (.19,.0325,.010), (.32,.0285,.0095),
-                (.50,.0235,.0085), (.67,.0185,.007), (.795,.0145,.006),
+                (.50,.0265,.0085), (.67,.0230,.007), (.795,.0155,.006),
                 (.86,.008,.004), (.89,.004,.0025)]
     loft(prefix + "_Leather_over_wood_core",
          [(z, flat_oval(w,d)) for z,w,d in stations], leather, parent, smooth=True)
@@ -347,7 +350,7 @@ def scabbard(parent, prefix):
         (.898, flat_oval(.004,.0028))
     ], brass, parent, smooth=True)
     # Two modest suspension mounts; the upper one carries the baldric loop.
-    for label, z, width in [("Upper", .183, .032), ("Lower", .596, .022)]:
+    for label, z, width in [("Upper", .183, .032), ("Lower", .596, .026)]:
         loft(prefix + f"_{label}_brass_suspension_band", [
             (z-.011, flat_oval(width + .002,.012)),
             (z+.011, flat_oval(width + .002,.012))
@@ -382,8 +385,13 @@ def camera(name, loc, target, ortho):
     return cam
 
 
-def render(name, loc, target, ortho=1.29, resolution=(1200,1200), samples=48):
+def render(name, loc, target, ortho=1.29, resolution=(1200,1200), samples=48,
+           hidden_parent=None):
     cam = camera("Camera_" + name, loc, target, ortho)
+    hidden = [(ob, ob.hide_render) for ob in bpy.data.objects
+              if ob.parent == hidden_parent] if hidden_parent else []
+    for ob, _ in hidden:
+        ob.hide_render = True
     scene = bpy.context.scene
     bpy.context.scene.camera = cam
     scene.render.resolution_x, scene.render.resolution_y = resolution
@@ -391,6 +399,8 @@ def render(name, loc, target, ortho=1.29, resolution=(1200,1200), samples=48):
     scene.cycles.samples = samples
     scene.render.filepath = str(REVIEW / (name + ".png"))
     bpy.ops.render.render(write_still=True)
+    for ob, was_hidden in hidden:
+        ob.hide_render = was_hidden
     bpy.data.objects.remove(cam, do_unlink=True)
 
 
@@ -420,6 +430,9 @@ def main():
     render("front", (0,-3,.34), (0,0,.34))
     render("three_quarter", (1.6,-2.8,.65), (0,0,.36))
     render("profile", (3,-.01,.34), (0,0,.34))
+    render("drawn_side_90", (3,0,.34), (-.20,0,.34), hidden_parent=sheathed)
+    render("drawn_side_hilt_90", (1.6,0,-.005), (-.20,0,-.005), .43,
+           resolution=(1000,1200), samples=64, hidden_parent=sheathed)
     render("hilt_and_cuff", (.18,-1.6,.05), (-.20,0,-.005), .43,
            resolution=(1000,1200), samples=64)
     render("sheathed_lid", (.58,-1.6,.09), (.20,0,.045), .46,
