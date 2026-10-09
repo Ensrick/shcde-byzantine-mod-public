@@ -1,5 +1,5 @@
 {
-  "state": "3D-APPROVED",
+  "state": "INSTALLED",
   "revision": "R3",
   "unit": "icon_bearer",
   "work_item": "U-ICO-01",
@@ -21,9 +21,9 @@
   "protected_bones": 65,
   "mounts_exactly_preserved": true,
   "author_review": "approved equipped fit",
-  "full_action_contacts_and_visibility": "pending",
-  "sprite_export": "not started",
-  "game_installation": "unchanged",
+  "full_action_contacts_and_visibility": "Immutable original action/visibility integration and representative finished-sprite review complete; author in-game fit/cloth/drop acceptance pending",
+  "sprite_export": "3712 frames: base1600, attacks1024, Cheer1088; all current phases/eight facings",
+  "game_installation": "IconBearer0.1.7; exact previous compiled gameplay retained",
   "equipped_review": "on_model_r3/receipt.json",
   "equipped_front_sides": "on_model_r3/equipped_front_sides.png",
   "equipped_back_sides": "on_model_r3/equipped_back_sides.png",
@@ -32,5 +32,9 @@
   "author_words": "Good good!, approved",
   "approval_date": "2026-10-09",
   "approval": "APPROVAL.json",
-  "approval_scope": "Equipped sword and supplied matching sheath, including the smaller unit-local hilt, geometry/materials and static hand/belt fit shown in the multi-angle on-model review."
+  "approval_scope": "Equipped sword and supplied matching sheath, including the smaller unit-local hilt, geometry/materials and static hand/belt fit shown in the multi-angle on-model review.",
+  "export_proof": "../spathion_install_r1/FINAL.json",
+  "installation_receipt": "../spathion_install_r1/INSTALL_VERIFICATION.json",
+  "installed_source_commit": "599eb013b7adc9634907380aa6201805d062afb1",
+  "live_acceptance": "pending; author tests; game not launched"
 }
