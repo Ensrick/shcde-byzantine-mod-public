@@ -1,0 +1,37 @@
+{
+  "rows": [
+    {
+      "view": "quarter",
+      "decoded_frames": 91,
+      "decoded_fps": 20.0,
+      "minimum_psnr_db": 39.67773858557879,
+      "mean_psnr_db": 40.52041898206801,
+      "native_start_end_pixel_max_difference": 0,
+      "native_start_end_pixel_mean_difference": 0.0,
+      "video_sha256": "59394e57163d5f4023628cecf614032451117997cc27150340cbb1fa09948910",
+      "scope": "Codec integrity and rendered endpoint comparison only; decoded sheets require visual inspection."
+    },
+    {
+      "view": "right",
+      "decoded_frames": 91,
+      "decoded_fps": 20.0,
+      "minimum_psnr_db": 38.89304021569713,
+      "mean_psnr_db": 40.05358625068118,
+      "native_start_end_pixel_max_difference": 0,
+      "native_start_end_pixel_mean_difference": 0.0,
+      "video_sha256": "731fb988c699a89bbe72770972ab8ff4bc0696ccd150c6b6f04e8db8ffb6ba9b",
+      "scope": "Codec integrity and rendered endpoint comparison only; decoded sheets require visual inspection."
+    },
+    {
+      "view": "rear_quarter",
+      "decoded_frames": 46,
+      "decoded_fps": 10.0,
+      "minimum_psnr_db": 41.13386758548495,
+      "mean_psnr_db": 41.79997257611354,
+      "native_start_end_pixel_max_difference": 0,
+      "native_start_end_pixel_mean_difference": 0.0,
+      "video_sha256": "e74922a039da33c1f4d51929ec8692e9f115e5bbbb05ce7b765ab14d5e2788df",
+      "scope": "Codec integrity and rendered endpoint comparison only; decoded sheets require visual inspection."
+    }
+  ]
+}

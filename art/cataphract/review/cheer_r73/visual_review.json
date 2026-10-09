@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-09",
+  "status": "SELF-REVIEW complete; PROPOSED for author, no sprite export or installation",
+  "reviewer": "Sol (ChatGPT Codex); self-review, not independent",
+  "scene_sha256": "8266df665c62e3884d7e1d8dfdd207cdc3231bc6d8181a5479d9ac8fd018ff17",
+  "media": [
+    {
+      "path": "quarter.gif",
+      "sha256": "7120c6250ba08873e6007494ee85473f9dc417f3da6a8b68ceff17c1f0099a05",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "quarter.mp4",
+      "sha256": "59394e57163d5f4023628cecf614032451117997cc27150340cbb1fa09948910",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "right.gif",
+      "sha256": "511353e9209672cef907948b6387495fee0e9927a6cf3e9449812f3e85b8399c",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "right.mp4",
+      "sha256": "731fb988c699a89bbe72770972ab8ff4bc0696ccd150c6b6f04e8db8ffb6ba9b",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "rear_quarter.gif",
+      "sha256": "51b14e994503e006cee49b18ca6ca3dc246df8d61bb5bf34107d8fda744a96d1",
+      "frames": 46,
+      "fps": 10,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "rear_quarter.mp4",
+      "sha256": "e74922a039da33c1f4d51929ec8692e9f115e5bbbb05ce7b765ab14d5e2788df",
+      "frames": 46,
+      "fps": 10,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "angles.jpg",
+      "sha256": "5bca4285efc4cba20b0a8c6dcb2158ddb832325bea9f637fa24463e1e3473140",
+      "scope": "Five camera angles over eight phases; nearest sampled phase labeled explicitly."
+    }
+  ],
+  "inspection": {
+    "native_pngs": 244,
+    "decoded_full_action_frames": 228,
+    "decoded_timeline_sheets": [
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/quarter_00.jpg",
+        "sha256": "976cf0f921a0ce125ccf5452ea07754dc7367527f4275badd77c2279c4a54422"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/quarter_01.jpg",
+        "sha256": "317d942386648ab5538d9b563ec5aa5439fc97c867dfacd0f6e71e99e26bcb25"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/quarter_02.jpg",
+        "sha256": "b5f8216724ce3ad314385ea84587c3a2138d5e48f84594f8d2c1b9eb82032d6a"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/quarter_03.jpg",
+        "sha256": "e67282781eb185b4d05d484640455c24db8eed66136f635e8bbeee5dc96669ab"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/rear_quarter_00.jpg",
+        "sha256": "42e316860a9017cf793aa9944343f60d662cc3eb523e97fc28bff6b463586066"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/rear_quarter_01.jpg",
+        "sha256": "2120e698f7bc8ab9fa6b7148d983f57441cf212c0edd1433e19395903160b59d"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/right_00.jpg",
+        "sha256": "15927d2c3518a55fe5ae2bd836be302c203634cae3772bd76fe771d865dc3ac0"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/right_01.jpg",
+        "sha256": "42d296154a12794bcde9e84d6c7d8973131852473862a867dbbbb91abd26165a"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/right_02.jpg",
+        "sha256": "458dc7e1587d6aa6db0dd7facf82e7b6dd4b963c592d3c9c21c461814cb3545a"
+      },
+      {
+        "path": "art/cataphract/review/cheer_r73/_work/audit/right_03.jpg",
+        "sha256": "bb820ff36caedbb2f9f8bbb1ecfbcd1bfde14e0668d919f619f75de2d63c92f8"
+      }
+    ],
+    "additional_views": "Five-angle native gallery over eight labeled phases, front and opposite side included",
+    "method": "All decoded timeline contact sheets and current five-angle gallery inspected; three native full-size spot views inspected. Not claimed real-time desktop playback."
+  },
+  "observations": [
+    "Original weapon stays attached; the complete raise/gestures/recovery are visible without the rejected early repeat.",
+    "Rider remains seated and the shield follows its original left arm; equipment finish and fists are retained.",
+    "Rear view shows flexible cape trailing behind the shoulders; plume remains attached and trails back.",
+    "Original rest recovery closes in native rig/prop matrices and all three rendered start/end image pairs."
+  ],
+  "remaining_observed_defects": [],
+  "coverage_limits": [
+    "Author timing/style verdict pending.",
+    "Only steel/mace/small-round floral/darker-Black assembly reviewed.",
+    "Other weapons, shields, coat/gilded combinations, complete cloth/body continuous contacts and native carrier/export/game remain open."
+  ],
+  "failed_timing_evidence": "art/cataphract/review/cheer_r73/TIMING_INCIDENT.md"
+}

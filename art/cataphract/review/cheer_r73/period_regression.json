@@ -1,0 +1,18 @@
+{
+  "production_helper_sha256": "3ffa36af4150a0d5f500021fd5e5f2b8114fc7a5ac20134afc6a324cb0c39476",
+  "scope": "Actual extracted production interpolation function with failed/correct global period; not Blender mesh or appearance validation.",
+  "rows": [
+    {
+      "helper_global_period": 72,
+      "endpoint_control_error_deg": 75.01609488730954,
+      "source_key_max_error_deg": 75.01609488730954,
+      "verdict": "RED"
+    },
+    {
+      "helper_global_period": 180,
+      "endpoint_control_error_deg": 0.0,
+      "source_key_max_error_deg": 0.0,
+      "verdict": "GREEN"
+    }
+  ]
+}

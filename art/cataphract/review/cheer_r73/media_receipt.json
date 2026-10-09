@@ -1,0 +1,53 @@
+{
+  "native_scene_sha256": "8266df665c62e3884d7e1d8dfdd207cdc3231bc6d8181a5479d9ac8fd018ff17",
+  "media": [
+    {
+      "path": "quarter.gif",
+      "sha256": "7120c6250ba08873e6007494ee85473f9dc417f3da6a8b68ceff17c1f0099a05",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "quarter.mp4",
+      "sha256": "59394e57163d5f4023628cecf614032451117997cc27150340cbb1fa09948910",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "right.gif",
+      "sha256": "511353e9209672cef907948b6387495fee0e9927a6cf3e9449812f3e85b8399c",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "right.mp4",
+      "sha256": "731fb988c699a89bbe72770972ab8ff4bc0696ccd150c6b6f04e8db8ffb6ba9b",
+      "frames": 91,
+      "fps": 20,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "rear_quarter.gif",
+      "sha256": "51b14e994503e006cee49b18ca6ca3dc246df8d61bb5bf34107d8fda744a96d1",
+      "frames": 46,
+      "fps": 10,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "rear_quarter.mp4",
+      "sha256": "e74922a039da33c1f4d51929ec8692e9f115e5bbbb05ce7b765ab14d5e2788df",
+      "frames": 46,
+      "fps": 10,
+      "includes": "Complete raise, gestures, recovery and exact native pose endpoint."
+    },
+    {
+      "path": "angles.jpg",
+      "sha256": "5bca4285efc4cba20b0a8c6dcb2158ddb832325bea9f637fa24463e1e3473140",
+      "scope": "Five camera angles over eight phases; nearest sampled phase labeled explicitly."
+    }
+  ],
+  "processing": "Native render alpha composited over dark gray; titles, gallery resize and lossy video encoding only. No generated/postpainted model details."
+}

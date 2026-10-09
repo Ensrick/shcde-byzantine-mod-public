@@ -1,0 +1,131 @@
+{
+  "status": "PROPOSED: fresh cape/plume simulations, explicit smoothstep closure only in final recovery; not an exact physical orbit",
+  "raw_seam_mm": {
+    "cape": 4.7301657495017424e-11,
+    "plume": 0.005739621015317015
+  },
+  "closure_adjustment_max_mm": {
+    "cape": 4.7301657495017424e-11,
+    "plume": 0.005739621015317015
+  },
+  "cache_sha256": "77f54cb455ef07600998091b940dbf80aa8acba6303b3ae97ab5fcc6b788308c",
+  "period_frames": 180,
+  "fps": 40,
+  "amplitude_gain_or_temporal_filter": null,
+  "raw_metrics": {
+    "cape": {
+      "config": {
+        "tag": "cape",
+        "wind_speed": 1.5,
+        "drag": 5.0,
+        "pressure": 1.0,
+        "gust": 0.15,
+        "yaw_deg": 3.0,
+        "flutter_deg": 5.0,
+        "flutter_period": 60,
+        "stretch": 1.0,
+        "shear": 0.5,
+        "bend": 0.001,
+        "iters": 32,
+        "substeps": 10,
+        "damp": 0.1,
+        "margin": 0.055,
+        "back_margin": 0.03,
+        "cycles": 10,
+        "top_window": 0.06,
+        "friction": 0.2,
+        "goal": 0.0003,
+        "goal_frame": -1,
+        "goal_rows": 0,
+        "bend_compress": 0.1,
+        "inputs": "art/cataphract/review/cheer_r73/_work"
+      },
+      "seam_mm": 4.7301657495017424e-11,
+      "root_error_m": 0.0,
+      "extent_m": {
+        "rest": 1.1113478874992926,
+        "min": 1.1619371459433605,
+        "max": 1.1710801160911797
+      },
+      "hem_angle_from_vertical_deg": {
+        "rest": 39.0783837726045,
+        "mean": 40.13370946635814,
+        "min": 39.60251300835322,
+        "max": 41.14896125280602
+      },
+      "hem_lateral_deg": {
+        "min": 4.975361285154317,
+        "max": 7.7730287559012
+      },
+      "step_rms_mm": 1.1944338026436647,
+      "second_difference_rms_mm": 0.4144266388061192,
+      "edge_stretch": {
+        "min": 0.8297837732401327,
+        "p95": 1.0086515901072777,
+        "max": 1.1826974557515488,
+        "worst_edge_rows": [
+          0,
+          1,
+          15,
+          16,
+          17
+        ],
+        "horizontal_max": 1.1826974557515488,
+        "vertical_max": 1.0781079295474798
+      },
+      "height_above_lamellar_field_mm": {
+        "min": 54.999999999999936,
+        "vertex_frames_below_0": 0
+      },
+      "contacts_substep_vertices": {
+        "top": 442314,
+        "back": 20074,
+        "side": 111148
+      }
+    },
+    "plume": {
+      "config": {
+        "tag": "plume",
+        "wind_speed": 1.5,
+        "drag_rate": 4.5,
+        "gust": 0.1,
+        "yaw_deg": 2.0,
+        "tilt_deg": 0.0,
+        "flutter_deg": 3.0,
+        "flutter_period": 60,
+        "bend_root": 0.08,
+        "bend_tip": 0.01,
+        "margin": 0.006,
+        "substeps": 12,
+        "cycles": 8,
+        "collide": 1,
+        "inputs": "art/cataphract/review/cheer_r73/_work",
+        "damp": 0.0
+      },
+      "seam_mm": 0.005739621015317015,
+      "root_error_m": 2.8062721657562406e-07,
+      "pitch_deg": {
+        "mean": -41.24842868836463,
+        "min": -44.58105344022867,
+        "max": -33.77190465803854
+      },
+      "lateral_deg": {
+        "mean": -2.2749429054060073,
+        "min": -16.313309129896094,
+        "max": 8.341176615940809
+      },
+      "points_back_all_frames": true,
+      "rest_pitch_deg": -36.69010529515316,
+      "spine_length_m": {
+        "rest": 0.31999997825714876,
+        "min": 0.31806788016412557,
+        "max": 0.32291082850923286
+      },
+      "tip_range_mm": 121.76332254466712,
+      "second_difference_rms_mm": 18.883290186862194,
+      "rigid_plume_second_difference_rms_mm": 0.15281052050376717,
+      "helmet_contact_substeps": 32959,
+      "helmet_contact_frames_in_loop": 181
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-09T04:30:19.440584+00:00",
+  "unit": "cataphract",
+  "request": "Attempt a complete mounted cheer and return to rest with current equipment; preserve all approved actions.",
+  "action_family": "mace_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/horse/kenchoo_coats/darker_black_r43/_work/Cataphract_Darker_Black_R43.blend",
+    "sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+    "reason": "Approved corrected appearance used by R48 resting idle and R58 mace action; R72 fall stays protected separately. Donor Cheer inspected for coordination, not direct rig assignment."
+  },
+  "reference": {
+    "id": "kaykit_knight",
+    "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+    "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "license": "CC0-1.0",
+    "actions": [
+      "Cheer"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "Overview and sampled complete raise/recovery inspected; missing mounted support and mace/lance equipment require adaptation.",
+    "evidence": [
+      "art/cataphract/review/cheer_r73/donor_overview.jpg",
+      "art/cataphract/review/cheer_r73/donor_targets.json"
+    ]
+  },
+  "allowed_changes": [
+    "Complete new cheer: coordinated torso/head and native right-arm targets, shield/seat following, action-specific cape/plume bake."
+  ],
+  "protected_details": [
+    "Original fists/finger poses, bind matrices and native joint limits",
+    "Accepted equipment geometry, colors, UVs and team material values",
+    "All approved action source files and game install"
+  ],
+  "candidate": {
+    "path": "art/cataphract/review/cheer_r73/_work/Cataphract_Cheer_R73_Review.blend",
+    "sha256": "8266df665c62e3884d7e1d8dfdd207cdc3231bc6d8181a5479d9ac8fd018ff17"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear_quarter",
+    "quarter"
+  ],
+  "required_phases": [
+    "rest",
+    "raise",
+    "raised gesture",
+    "lowered gesture",
+    "final recovery",
+    "return to original rest"
+  ],
+  "evidence": [
+    "art/cataphract/review/cheer_r73/visual_review.json",
+    "art/cataphract/review/cheer_r73/media_receipt.json",
+    "art/cataphract/review/cheer_r73/render_receipt.json",
+    "art/cataphract/review/cheer_r73/scene_receipt.json",
+    "art/cataphract/review/cheer_r73/cloth_receipt.json",
+    "art/cataphract/review/cheer_r73/video_decode_check.json"
+  ],
+  "measurements": [
+    "art/cataphract/review/cheer_r73/preflight.json",
+    "art/cataphract/review/cheer_r73/period_regression.json",
+    "art/cataphract/review/cheer_r73/capture_clock_comparison.json",
+    "art/cataphract/review/cheer_r73/reopen_check.json",
+    "art/cataphract/review/cheer_r73/cloth_receipt.json"
+  ],
+  "visual_review": {
+    "status": "self_review_complete",
+    "candidate_sha256": "8266df665c62e3884d7e1d8dfdd207cdc3231bc6d8181a5479d9ac8fd018ff17",
+    "reviewer": "Sol (ChatGPT Codex); self-review, not independent",
+    "observations": [
+      "Original weapon stays attached; the complete raise/gestures/recovery are visible without the rejected early repeat.",
+      "Rider remains seated and the shield follows its original left arm; equipment finish and fists are retained.",
+      "Rear view shows flexible cape trailing behind the shoulders; plume remains attached and trails back.",
+      "Original rest recovery closes in native rig/prop matrices and all three rendered start/end image pairs."
+    ],
+    "remaining_defects": [],
+    "coverage_limits": [
+      "Author timing/style verdict pending.",
+      "Only steel/mace/small-round floral/darker-Black assembly reviewed.",
+      "Other weapons, shields, coat/gilded combinations, complete cloth/body continuous contacts and native carrier/export/game remain open."
+    ]
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "8266df665c62e3884d7e1d8dfdd207cdc3231bc6d8181a5479d9ac8fd018ff17",
+    "evidence": null
+  },
+  "helpers": {
+    "art/cataphract/review/mace_swing_r55/melee.py": "3ffa36af4150a0d5f500021fd5e5f2b8114fc7a5ac20134afc6a324cb0c39476",
+    "art/cataphract/candidates/right_arm_guard_r1/controls.py": "71b6a505d685777c09663d352be7ea033575d8481d5d8d358f30f8448405e82f",
+    "art/cataphract/candidates/right_arm_guard_r1/safe_pose.py": "af41d4ac68248cca12a1bc395c965db8079beaf2811d641bcc9c268f9f726fc5",
+    "art/cataphract/candidates/right_arm_guard_r1/guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba"
+  }
+}

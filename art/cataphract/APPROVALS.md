@@ -49,3 +49,8 @@ In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the
 barding, the gold helmets, the cloak and the shield (2026-09-28).
 
 | Shared shield death | 3D-APPROVED shown R72 previews, 2026-10-08 | review/shared_shield_drop_r72/author_approval.json; candidate248138ce; exact video/gallery hashes | Author: Excellent. Shown complete round/white-chevron teardrop shared fall includes inherited horse arrow, rider blood and spear drop;16 mounted appearances. One original carrier and common round-family ground fit | Other action/loadout combinations, cheer/export/game pending; R69/R71 approvals unchanged |
+
+
+| Item | State | Accepted or installed version | Evidence | Deferred |
+|---|---|---|---|---|
+| Mounted cheer R73 | PROPOSED, 2026-10-09; self-review complete | review/cheer_r73; scene8266df66 | Complete human-source-guided4.5-second mace raise/gestures/recovery; fresh cape/plume;181 native poses,361 reopened guard phases,244 native renders and three full decoded views. Original grips/limits/materials and exact rest recovery preserved. Timing RED/GREEN and rejected first preview retained | Author verdict, lance/other shield/coat/gold combinations, native carrier/sprites/export/game pending; no install |
