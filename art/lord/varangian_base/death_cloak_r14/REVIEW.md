@@ -434,3 +434,32 @@ gear, retained helmet guard and floor. Native physics may start only after that
 gate. Full cloth/preservation/visual review is still required; safe targets alone
 are not a working garment. The failed original probe and normal/single-helmet
 trials remain reproducible and explicitly rejected.
+
+Shoulder V1 actual saved120-target audit passes649 samples, minimum5.691031mm
+body/guard distance and0.102 micrometre integer surface-binding error; the saved
+120-target guard check also passes. Native standing/clasp is clear, but helmet
+contacts140/160/170/180 and body/armour190 remain; stopped and rejected. No full
+replay or movie. The skin-neckline preflight yields3 safe candidates with the
+6cm skin-proximity condition, so no replacement uniform skin collar is built.
+42 points clear distance/floor alone with longer offsets; these are not promoted
+as anatomical neck attachments.
+
+Actual rest spacing has72 collar pairs within2mm,12 not directly joined by an
+edge. The0/735 seam coordinates differ0.428mm;0/1470 and735/1470 are even closer.
+The whole-rest topology audit's absence of exact duplicates did not rule out
+this small-scale proximity. Blender4.4 ignores self pairs sharing vertices or
+when both triangles are pinned.18 junction pairs remain eligible, with a
+distance upper bound below4mm. This is a reproduced eligibility condition, not
+proof that it caused the full native failure. Source:
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/collision.cc
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/makesrna/intern/rna_cloth.cc
+
+The seam-self trial changes only internal self contact on12 junction vertices,
+13 triangles. Body-collision exclusions remain empty; all actual whole-cloth
+checks are retained. Every120 target coordinate at444 keys, fixed rest, static
+world matrix, mass weights and full linear controller matches a frozen fixture
+whose saved targets passed649 times on the same immutable body source. Thus the
+pre-solve gate uses exact target equivalence, explicitly recording zero repeated
+distance samples; it does not claim to rerun649 distances. Fresh saved target
+and full native garment/preservation/visual review remain required before a
+proposal. No original body, hands, materials, action or visible gear changes.

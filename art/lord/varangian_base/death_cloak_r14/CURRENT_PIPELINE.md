@@ -5,7 +5,18 @@ and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.
 No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
-**Latest state:** `shoulder_v1` is an unapproved native experiment. Four
+**Latest state:** `seam_self_v1` is an unapproved native experiment. Only13
+triangles at a12-vertex sewn back-collar junction receive an internal cloth
+self-contact exception. All body/equipment/floor collision remains enabled,
+and the object-collision exclusion group remains empty. Rest geometry/controller
+and every444-frame120-point target coordinate match the already649-time audited
+shoulder fixture exactly; this derives target clearance by bitwise equivalence,
+not a second649-distance run. A fresh saved target audit and full simulated
+garment/preservation/visual/transport gates remain required. No full review yet.
+
+`shoulder_v1` is REJECTED: its complete actual120 target and guard audits pass,
+and its standing clasp is clear, but native helmet contacts140/160/170/180 and
+body/armour190 fail. It is stopped with raw phases retained. Four
 unchanged source mantle points367/375/1098/1102 follow actual animated shoulder
 skin triangles, preserving their original surface offsets. The read-only
 649-time preflight finds85 safe candidates; selected supports have minimum
@@ -15,6 +26,17 @@ must pass649 body/gear/guard/z0-floor samples and original surface binding error
 The existing116 supports, original action/body/gear, physics settings and
 collision responses remain. Complete native garment, preservation, visual and
 transport gates remain required. No full review candidate yet.
+
+The read-only skin-neckline probe finds only3 nearby (within6cm of donor skin)
+safe candidates, so it is not used.42 points pass geometric distance/floor
+criteria without that proximity condition, but most offsets are much longer;
+no uniform skin-neckline target recipe or physical correction is claimed.
+Rest spacing finds72 collar pairs within2mm,12 without a direct mesh edge;
+former aliases0/735 are0.428mm apart. A source-rule probe identifies18 potential
+self-collision triangle pairs around that sewn junction: no shared vertex and
+not both fully pinned. Their distance upper bound is below4mm. That establishes
+eligible rest contacts, not causation of the full fall failure. The local seam
+test keeps every original visible surface and all complete-body acceptance gates.
 
 Historical: `unified_helmet_normal_v1` is REJECTED and stopped,
 not a complete candidate. It changed normal response on only the actual
