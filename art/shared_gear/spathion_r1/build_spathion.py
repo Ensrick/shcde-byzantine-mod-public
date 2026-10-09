@@ -136,8 +136,9 @@ def root(name, location):
 
 
 def blade(root_ob, prefix):
-    # Six vertices per station: sharp edges, subtly convex/lenticular face and
-    # a narrow centre. No excessive fuller geometry at game sprite size.
+    # Four vertices per station: each face rises uninterrupted from a cutting
+    # edge to the centre ridge. The front and back are exact mirror bevels,
+    # with no broad planar strip down the middle of either face.
     sections = []
     for z, half_width, thickness in [
         (BLADE_BASE, .027, .0042), (.17, .027, .0041),
@@ -145,22 +146,17 @@ def blade(root_ob, prefix):
         (.825, .017, .0022), (.858, .010, .0015),
         (BLADE_TIP, .0035, .0007)
     ]:
-        sections.append((z, [(-half_width, 0), (-half_width * .32, -thickness),
-                             (half_width * .32, -thickness), (half_width, 0),
-                             (half_width * .32, thickness),
-                             (-half_width * .32, thickness)]))
+        sections.append((z, [(-half_width, 0), (0, -thickness),
+                             (half_width, 0), (0, thickness)]))
     return loft(prefix + "_Straight_double_edged_blade", sections, steel, root_ob)
 
 
 def guard_and_hilt(parent, prefix):
-    # Low cruciform quillons are better attested for the late 11th/12th century
-    # than the much longer earlier Byzantine cast sleeve guards. The collar here
-    # is a restrained visual adaptation of the provided reference.
-    # Quillons sweep gently toward the blade and taper toward capped finials.
-    # Four-sided controls give an intentional forged, not ruler-straight, profile.
-    quillon_stations = [(-.092,.101,.0045),(-.075,.088,.0055),
-                        (-.045,.075,.0075),(0,.074,.011),
-                        (.045,.075,.0075),(.075,.088,.0055),(.092,.101,.0045)]
+    # A compact straight crossbar, with a slight thickness taper but no upward
+    # sweep. The small finials sit level with the centre.
+    quillon_stations = [(-.075,.075,.005),(-.055,.075,.006),
+                        (-.030,.075,.0075),(0,.075,.009),
+                        (.030,.075,.0075),(.055,.075,.006),(.075,.075,.005)]
     vertices = []
     for x, zc, radius in quillon_stations:
         for k in range(8):
@@ -172,20 +168,16 @@ def guard_and_hilt(parent, prefix):
         for k in range(8):
             faces.append((i*8+k,i*8+(k+1)%8,(i+1)*8+(k+1)%8,(i+1)*8+k))
     faces.append(tuple((len(quillon_stations)-1)*8+k for k in range(8)))
-    guard = new_mesh(prefix + "_Short_swept_quillons", vertices, faces, brass, parent)
+    guard = new_mesh(prefix + "_Short_straight_quillons", vertices, faces, brass, parent)
     for side in (-1, 1):
-        cylinder(prefix + ("_Left" if side < 0 else "_Right") + "_quillon_finial",
-                 .0055, .010, (side*.096,0,.103), brass_highlight, parent, 10)
-    # A shallow brass cuff shelters the blade's shoulders and seats the mouth.
+        cube(prefix + ("_Left" if side < 0 else "_Right") + "_quillon_finial",
+             (.008,.014,.013), (side*.077,0,.075),
+             brass_highlight, parent, .002)
+    # A narrow flat blade-base cuff; the broad triangular block/yoke is gone.
     loft(prefix + "_Blade_base_cuff", [
-        (.083, flat_oval(.026, .0075)),
-        (.105, flat_oval(.025, .007)),
-        (.118, flat_oval(.020, .005))
+        (.085, flat_oval(.027, .006)),
+        (.100, flat_oval(.026, .006))
     ], brass_highlight, parent)
-    for y in (-.012,.012):
-        new_mesh(prefix + ("_Front" if y < 0 else "_Back") + "_guard_yoke",
-                 [(-.021,y,.071),(.021,y,.071),(0,y,.045)],
-                 [(0,1,2)], brass, parent)
     # Rigid one-hand wooden grip, 11.5 cm, oval rather than cylindrical.
     loft(prefix + "_Oval_wood_grip", [
         (GRIP_BOTTOM, flat_oval(.012, .010)),
@@ -215,10 +207,9 @@ def scabbard(parent, prefix):
                 (.77,.022,.007), (.86,.015,.005), (.89,.009,.004)]
     loft(prefix + "_Leather_over_wood_core",
          [(z, flat_oval(w,d)) for z,w,d in stations], leather, parent)
-    # Locket and chape are real encircling caps, not decal strips.
+    # A narrow, nearly flush scabbard mouth cuff and a separate end chape.
     loft(prefix + "_Brass_mouth_cuff_locket", [
-        (.086, flat_oval(.035,.012)), (.098, flat_oval(.035,.012)),
-        (.140, flat_oval(.034,.011))
+        (.087, flat_oval(.034,.011)), (.107, flat_oval(.034,.011))
     ], brass_highlight, parent)
     loft(prefix + "_Brass_chape", [
         (.858, flat_oval(.017,.007)), (.883, flat_oval(.012,.005)),
@@ -236,30 +227,6 @@ def scabbard(parent, prefix):
     # Small leather hanger from the upper locket; may be removed for unit belts.
     cube(prefix + "_Upper_leather_hanger", (.009,.004,.052),
          (.041,0,.153), dark_leather, parent, .001)
-    # The two loose S-appliques are visible on the photographic scabbard. Keep
-    # them separate so an individual unit can omit them at low sprite resolution.
-    for n, (z0,z1) in enumerate(((.236,.520),(.625,.818)), start=1):
-        crv = bpy.data.curves.new(f"{prefix}_Optional_S_applique_{n}_curve", "CURVE")
-        crv.dimensions = "3D"
-        crv.resolution_u = 8
-        crv.bevel_resolution = 2
-        crv.bevel_depth = .0017
-        path = crv.splines.new("BEZIER")
-        # Start with a lower open hook, cross the centre, finish with an upper
-        # counter-curled hook, following the reference's two opposing volutes.
-        controls = [(-.011,.085),(-.015,.050),(-.007,.020),
-                    (.010,.021),(.015,.048),(.004,.100),
-                    (-.013,.53),(-.015,.70),(.006,.96),
-                    (.014,.97),(.014,.88)]
-        path.bezier_points.add(len(controls)-1)
-        for pt, (x,t) in zip(path.bezier_points, controls):
-            pt.co = (x, -.0115, z0 + (z1-z0)*t)
-            pt.handle_left_type = "AUTO"
-            pt.handle_right_type = "AUTO"
-        obj = bpy.data.objects.new(f"{prefix}_Optional_S_applique_{n}", crv)
-        bpy.context.collection.objects.link(obj)
-        obj.data.materials.append(brass)
-        obj.parent = parent
 
 
 def area(name, location, power, color, size):
@@ -332,7 +299,7 @@ def main():
         "overall_length_m": BLADE_TIP - POMMEL_BOTTOM,
         "blade_exposed_length_m": BLADE_TIP - BLADE_BASE,
         "blade_base_width_m": BLADE_WIDTH,
-        "guard_span_m": .192,
+        "guard_span_m": .158,
         "scabbard_length_m": SCABBARD_TIP - SCABBARD_MOUTH,
         "object_count": len([o for o in bpy.data.objects if o.type == "MESH"]),
         "triangle_count": sum(len(p.vertices)-2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons),
