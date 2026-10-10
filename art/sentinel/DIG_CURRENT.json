@@ -1,0 +1,26 @@
+{
+  "schema": "sentinel_current_dig_review/1",
+  "date": "2026-10-09",
+  "state": "proposed_author_review_pending",
+  "request": "No need to show the bow, his shield is floating",
+  "body_motion_authority": "art/shared_motions/banks/dig_r47_approved.json",
+  "body_motion_author_approved": true,
+  "receiver_equipment_author_approved": false,
+  "case": "art/sentinel/review/dig_back_shield_r79/case.json",
+  "candidate": {
+    "path": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
+    "sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
+  },
+  "review": "art/sentinel/review/dig_back_shield_r79/README.md",
+  "preview": "art/sentinel/review/dig_back_shield_r79/out/sentinel_dig_back_shield_r79.gif",
+  "saved_checks": "art/sentinel/review/dig_back_shield_r79/out/saved_checks.json",
+  "contact_regression": "art/sentinel/review/dig_back_shield_r79/out/contact_regression.json",
+  "preserved_motion_samples": 769,
+  "installed": false,
+  "remaining": [
+    "Author equipment appearance verdict",
+    "Reverse fill review",
+    "Other shield variants and eight sprite facings",
+    "Native phase mapping/export/guarded installation"
+  ]
+}

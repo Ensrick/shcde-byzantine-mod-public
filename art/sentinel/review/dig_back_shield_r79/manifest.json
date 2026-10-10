@@ -1,0 +1,153 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "unit": "sentinel",
+  "round": "dig_back_shield_r79",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "date": "2026-10-09",
+  "base_commit": "998afbbf3104be41c21c63d860b13a6bea5bcfbb",
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_dig_trial3.blend",
+      "sha256": "77c5f3f4d9fe7e6b59e29786472fc0e82c1fe9a1dacb490bbe961c2e31614bde"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
+      "sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
+    },
+    {
+      "path": "art/shared_motions/banks/dig_r47_approved.json",
+      "sha256": "8a8f3eda9c7826b0abf7d3d31815f861dd9e4dee37be41441fac261bcd3e7012"
+    },
+    {
+      "path": "art/hoplite/actions/dig_r20/prod_render.py",
+      "sha256": "743fd6cdb488449a6488526927f45f69fe3c20ce7671368328d128af464d3cb1"
+    },
+    {
+      "path": "art/hoplite/sprites/candidates/sleeve_match/sprite_config.candidate.json",
+      "sha256": "9d64b4449e1a4a34f9242a90c001d210d8f6e6d22cd9dcf62c8793c2d62caed9"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/cycle.json",
+      "sha256": "9406849bc6d4f9c421b91f6001fed2d1d94a7f9ce4d4e56cf6af5a8025d3c0bf"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/render_review.py",
+      "sha256": "0d792d7d8946454656f415846102a041a80a1c6bc5750af662db17873b45d53c"
+    },
+    {
+      "path": "art/sentinel/game_ready_r66/render.py",
+      "sha256": "a53428e3c038e12875cb1128b0f1cf1be9427daa374ab6672664e171337ebeb4"
+    }
+  ],
+  "tools": {
+    "blender": "4.4.0",
+    "scripts": [
+      {
+        "path": "art/sentinel/review/dig_back_shield_r79/build_fit.py",
+        "sha256": "6406c10dd85c91b0029853df5a434487ae0e10cdfab1e5288fd1c62ddb82a5dc"
+      },
+      {
+        "path": "art/sentinel/review/dig_back_shield_r79/verify_saved.py",
+        "sha256": "de3232e4dabc233064403f6c0a601996036c650e416b645f929e9923b3ba2d26"
+      },
+      {
+        "path": "art/sentinel/review/dig_back_shield_r79/contact_regression.py",
+        "sha256": "8e62a9cff5d17618ce35cab2416c85c6fc79d2e073b52e210683b0dc621e4b21"
+      },
+      {
+        "path": "art/sentinel/review/dig_back_shield_r79/render_review.py",
+        "sha256": "0d792d7d8946454656f415846102a041a80a1c6bc5750af662db17873b45d53c"
+      },
+      {
+        "path": "art/sentinel/review/dig_back_shield_r79/assemble_review.py",
+        "sha256": "f13d0169a86e719d16a1e0b88080f97b01de9254d482c5131b054141b3c446b7"
+      },
+      {
+        "path": "art/sentinel/review/dig_back_shield_r79/finish_review.py",
+        "sha256": "a870b8ea6067f5fededd31e68a13b6380d7124b0fd5122a8366802049bc8328a"
+      }
+    ]
+  },
+  "gates": {
+    "approved_motion_preserved": {
+      "samples": 769,
+      "bones": 65,
+      "body_error_max": 0,
+      "shovel_dirt_error_max": 0,
+      "passed": true
+    },
+    "all_mesh_uv_material_slots_weights_preserved": {
+      "passed": true
+    },
+    "equipped_shield_crossings": {
+      "samples": 97,
+      "maximum": 0,
+      "passed": true
+    },
+    "actual_back_contact": {
+      "baseline_red": true,
+      "candidate_maximum_m": 0.008162001147866249,
+      "tolerance_m": 0.01,
+      "passed": true
+    },
+    "complete_native_review": {
+      "sampled_times": 97,
+      "views": 3,
+      "native_images": 291,
+      "gif_frames": 96,
+      "duration_s": 3.2,
+      "agent_pixel_review": true,
+      "author_approved": false
+    }
+  },
+  "media": [
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/sentinel_dig_back_shield_r79.gif",
+      "sha256": "75e07bf1a7810dab43dbcca19c06c6b0408a0ccd554a171a916e39267586e3bd"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/sentinel_dig_game_r79.gif",
+      "sha256": "f298aff8f5c401e7da2c85fd5c42e3d0961fb9e8535efa6f0fd783b71a368eef"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/before_after.png",
+      "sha256": "5228da1e1c830d2e1664240707d857a7fdbf2e9c8d3f97d41939fb72913fd08f"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/close_fit/close_board.png",
+      "sha256": "66109688274deb9f1a21b33033f21164d452c4f657a5d586738eb7a1b4bcd13d"
+    }
+  ],
+  "checks": [
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/fit_checks.json",
+      "sha256": "0c7a5490682d9c2d2de820a0edfa16d8c473d28d60da5df8636f0d8106581af1"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/saved_checks.json",
+      "sha256": "e4a39c432d64568bd8be569bb4ebc7568211fed3463977a9936de331ecf0e584"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/contact_regression.json",
+      "sha256": "1b39ca13edb5e98b8838ec9d0519ea99104c9bfcba70b7f7256cb70c7a0b3fa4"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/visual_review.json",
+      "sha256": "66cf1b0972510a9e74347a0893e12b224461b8cdf414396650b4751897fbef2e"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/review_media.json",
+      "sha256": "9461fb86a7bb8c22b194eac7352e13925b322870c6f8f2e488f49f901dc2c1ab"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/loop/render_manifest.json",
+      "sha256": "46784ae1846608e7b80631c63e9148d209ced26bbbd1021b7699734973d9846e"
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "verdict": null,
+  "installed": false,
+  "scope": "Existing shield rigid mount and dig bow visibility only; R47 body motion unchanged. Reverse fill, variant/facing banks, export and game QA remain open."
+}

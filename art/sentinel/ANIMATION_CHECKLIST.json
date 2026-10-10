@@ -195,11 +195,14 @@
       "id": "dig_moat",
       "label": "Dig moat",
       "slots": "1048-1175",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "status": "current_equipped_3d_review_pending",
       "historical_action": null,
       "historical_evidence": "art/shared_motions/HUMAN_MOTION_HANDOFF.md",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit.",
-      "sprite_stage": "R66 visible stationary placeholder installed; final motion pending"
+      "note": "Author-approved R47 shared motion preserved. R48 floating shield rejected; R79 hides bow/string and seats the original round shield on actual back. Complete Sentinel equipment review awaits author; shared body approval does not approve this fit.",
+      "sprite_stage": "R66 visible stationary placeholder installed; final motion pending",
+      "review": "review/dig_back_shield_r79",
+      "candidate": "review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
+      "candidate_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
     },
     {
       "id": "fill_moat",

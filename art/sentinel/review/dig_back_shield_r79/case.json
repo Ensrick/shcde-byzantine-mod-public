@@ -1,0 +1,17 @@
+{
+  "request": "No need to show the bow, his shield is floating",
+  "source": "art\\hoplite\\actions\\dig_equipped_shared_r48\\out\\sentinel_dig_trial3.blend",
+  "source_sha256": "77c5f3f4d9fe7e6b59e29786472fc0e82c1fe9a1dacb490bbe961c2e31614bde",
+  "allowed": [
+    "Hide Sentinel_Bow and Sentinel_B3_String for this dig only",
+    "Rigid fit of existing visible round shield against actual Sentinel back"
+  ],
+  "protected": [
+    "Approved R47 3.2-second/385-frame body, full fists, shovel and14 dirt grains",
+    "Original mesh/UV/material/shield dimensions and paint",
+    "Quiver, axe, body and all other actions",
+    "Original R48 scene and evidence"
+  ],
+  "author_approved": false,
+  "installed": false
+}

@@ -1,0 +1,113 @@
+{
+  "baseline": {
+    "scene_sha256": "77c5f3f4d9fe7e6b59e29786472fc0e82c1fe9a1dacb490bbe961c2e31614bde",
+    "rows": [
+      {
+        "frame": 1,
+        "actual_handle_to_armor_m": 0.18455618619918823
+      },
+      {
+        "frame": 49,
+        "actual_handle_to_armor_m": 0.1845560073852539
+      },
+      {
+        "frame": 97,
+        "actual_handle_to_armor_m": 0.18455606698989868
+      },
+      {
+        "frame": 129,
+        "actual_handle_to_armor_m": 0.18455614149570465
+      },
+      {
+        "frame": 161,
+        "actual_handle_to_armor_m": 0.18455597758293152
+      },
+      {
+        "frame": 193,
+        "actual_handle_to_armor_m": 0.1845562905073166
+      },
+      {
+        "frame": 225,
+        "actual_handle_to_armor_m": 0.18455620110034943
+      },
+      {
+        "frame": 257,
+        "actual_handle_to_armor_m": 0.18455606698989868
+      },
+      {
+        "frame": 289,
+        "actual_handle_to_armor_m": 0.18455612659454346
+      },
+      {
+        "frame": 321,
+        "actual_handle_to_armor_m": 0.18455615639686584
+      },
+      {
+        "frame": 353,
+        "actual_handle_to_armor_m": 0.18455623090267181
+      },
+      {
+        "frame": 385,
+        "actual_handle_to_armor_m": 0.18455618619918823
+      }
+    ],
+    "close_back_contact": false,
+    "maximum_m": 0.1845562905073166
+  },
+  "candidate": {
+    "scene_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+    "rows": [
+      {
+        "frame": 1,
+        "actual_handle_to_armor_m": 0.008162001147866249
+      },
+      {
+        "frame": 49,
+        "actual_handle_to_armor_m": 0.00816185399889946
+      },
+      {
+        "frame": 97,
+        "actual_handle_to_armor_m": 0.008161856792867184
+      },
+      {
+        "frame": 129,
+        "actual_handle_to_armor_m": 0.008161520585417747
+      },
+      {
+        "frame": 161,
+        "actual_handle_to_armor_m": 0.008161603473126888
+      },
+      {
+        "frame": 193,
+        "actual_handle_to_armor_m": 0.00816170684993267
+      },
+      {
+        "frame": 225,
+        "actual_handle_to_armor_m": 0.00816196110099554
+      },
+      {
+        "frame": 257,
+        "actual_handle_to_armor_m": 0.008161836303770542
+      },
+      {
+        "frame": 289,
+        "actual_handle_to_armor_m": 0.008161881007254124
+      },
+      {
+        "frame": 321,
+        "actual_handle_to_armor_m": 0.008161937817931175
+      },
+      {
+        "frame": 353,
+        "actual_handle_to_armor_m": 0.00816170871257782
+      },
+      {
+        "frame": 385,
+        "actual_handle_to_armor_m": 0.008162001147866249
+      }
+    ],
+    "close_back_contact": true,
+    "maximum_m": 0.008162001147866249
+  },
+  "scope": "12 actual evaluated armor surfaces versus inner handle anchor. Only back-contact distance; visual review and separate97-time full equipped crossing check remain required."
+}

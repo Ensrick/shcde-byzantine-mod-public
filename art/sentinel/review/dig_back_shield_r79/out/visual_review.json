@@ -1,0 +1,89 @@
+{
+  "reviewer": "Sol self-review; not independent",
+  "date": "2026-10-09",
+  "complete_loop_inspected": true,
+  "native_views": [
+    "right",
+    "back",
+    "game"
+  ],
+  "sampled_times": 97,
+  "all_time_sheets_inspected": [
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_01.png",
+      "sha256": "5b80a365e719961a3ea5bdb0871c8ca54d32b260470a5496484abfe0ddf32786"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_02.png",
+      "sha256": "485be1de961507df23b018d91e435bc727bf5ca63a3e96c43ee52096586cc054"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_03.png",
+      "sha256": "01b7316f0d6d12f06d383d7c76bb31f50c7fd5482794ec8f7e779325b52f2209"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_04.png",
+      "sha256": "9a3fcf6da697c8b9d6a669fdd27873622bf18044ff6d471812162e085cc00371"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_05.png",
+      "sha256": "7de55d9fa6a2c0392377e98d87b383de222fabc6ee34dbd4d32bc1087763af43"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_06.png",
+      "sha256": "b5a4e3d0ec4fc598fb9212fcd6a2896ec466762dfc890be6e3865007d83bc786"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_07.png",
+      "sha256": "7711ff5703b10e66630ec737a98982b0bb893e45022918e483193a0bae5ac5c0"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_08.png",
+      "sha256": "8de74f30741baab9b170c0f85c7d778921ffd4c7a784f0c2ba14f9c08d8fec23"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_09.png",
+      "sha256": "e69fb7bfa31ead1213d25195dfae83164f949cc07f010cb356411d65003185fb"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_10.png",
+      "sha256": "4944263924bb8fa08e2ae083cc0ae5ebb77d2c3f7df59fd92ccb471ec1347634"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_11.png",
+      "sha256": "5e7dba07c78d7ab9a276d9f20f3bdbf86a406595bd9f2dc44fa1130ab1f579b4"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_12.png",
+      "sha256": "8997f375298631ddd010a3566df8d9e108d1c52538113e9ee800ae73e60bcc12"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/all_time_sheets/all_times_13.png",
+      "sha256": "87247c042304b32b02929b514afed1230e66bb61405bdae8a462e39b2ca8abb5"
+    }
+  ],
+  "additional_native_proofs": [
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/proof/proof_board.png",
+      "sha256": "64f656c6909a96f8c0268ecda60298fa5e325afc4132de78190bcfc8ee873248"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/close_fit/close_board.png",
+      "sha256": "66109688274deb9f1a21b33033f21164d452c4f657a5d586738eb7a1b4bcd13d"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/out/before_after.png",
+      "sha256": "5228da1e1c830d2e1664240707d857a7fdbf2e9c8d3f97d41939fb72913fd08f"
+    }
+  ],
+  "observations": [
+    "Bow/string absent throughout digging.",
+    "Existing shield rests against upper back rather than floating below and behind it.",
+    "Shield follows torso smoothly during press, lever, lift, toss and recovery; no visible detach or clipping at sampled times.",
+    "Quiver, belt axe and existing shield paint retained.",
+    "Full approved body/tool/dirt movement preserved, including exact recovery endpoint."
+  ],
+  "scope": "Agent inspected native Cycles pixels at all97 sampled times plus close side/rear proof and identical-camera baseline. Mathematical crossing coverage97 times; preservation769 times. Author visual approval remains pending.",
+  "author_approved": false,
+  "installed": false
+}

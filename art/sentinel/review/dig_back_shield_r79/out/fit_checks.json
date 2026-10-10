@@ -1,0 +1,536 @@
+{
+  "schema": "sentinel_dig_back_shield_r79/1",
+  "source": "art\\hoplite\\actions\\dig_equipped_shared_r48\\out\\sentinel_dig_trial3.blend",
+  "source_sha256": "77c5f3f4d9fe7e6b59e29786472fc0e82c1fe9a1dacb490bbe961c2e31614bde",
+  "hidden": [
+    "Sentinel_Bow",
+    "Sentinel_B3_String"
+  ],
+  "shield_parts": [
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003",
+    "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+    "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009"
+  ],
+  "spine_mounts": {
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": [
+      [
+        -0.6406264901161194,
+        -0.002531514037400484,
+        0.0001313563552685082,
+        7.650408952031285e-05
+      ],
+      [
+        -0.0025338721461594105,
+        0.6385416388511658,
+        -0.05164341256022453,
+        0.2110670804977417
+      ],
+      [
+        7.321534212678671e-05,
+        -0.05164342373609543,
+        -0.6385465264320374,
+        -0.20054101943969727
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": [
+      [
+        -0.6406264901161194,
+        -0.002531514037400484,
+        0.0001313563552685082,
+        7.650408952031285e-05
+      ],
+      [
+        -0.0025338721461594105,
+        0.6385416388511658,
+        -0.05164341256022453,
+        0.2110670804977417
+      ],
+      [
+        7.321534212678671e-05,
+        -0.05164342373609543,
+        -0.6385465264320374,
+        -0.20054101943969727
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": [
+      [
+        -0.6406264901161194,
+        -0.002531514037400484,
+        0.0001313563552685082,
+        7.650408952031285e-05
+      ],
+      [
+        -0.0025338721461594105,
+        0.6385416388511658,
+        -0.05164341256022453,
+        0.2110670804977417
+      ],
+      [
+        7.321534212678671e-05,
+        -0.05164342373609543,
+        -0.6385465264320374,
+        -0.20054101943969727
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "rig": "Shared_Humanoid_CC0_Rig",
+  "best_fit": {
+    "translation_spine_m": [
+      0.0,
+      0.30000001192092896,
+      0.09000000357627869
+    ],
+    "anchor_gap_m": [
+      0.00820029154419899,
+      0.0082001443952322,
+      0.008200133219361305,
+      0.008199903182685375,
+      0.008199915289878845,
+      0.008200111798942089,
+      0.008200246840715408,
+      0.008200140669941902,
+      0.008200245909392834,
+      0.00820031575858593,
+      0.00820009596645832,
+      0.00820029154419899
+    ],
+    "crossings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "score": 0.009700153009966015
+  },
+  "preservation_samples": 769,
+  "body_pose_error_max": 0.0,
+  "shovel_dirt_error_max": 0.0,
+  "mount_error_max": 4.5299530029296875e-06,
+  "body_geometry_uv_weights_unchanged": true,
+  "protected_action_assignments_unchanged": true,
+  "surface_samples": [
+    {
+      "frame": 1.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 5.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 9.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 13.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 17.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 21.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 25.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 29.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 33.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 37.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 41.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 45.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 49.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 53.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 57.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 61.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 65.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 69.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 73.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 77.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 81.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 85.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 89.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 93.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 97.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 101.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 105.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 109.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 113.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 117.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 121.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 125.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 129.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 133.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 137.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 141.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 145.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 149.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 153.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 157.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 161.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 165.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 169.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 173.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 177.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 181.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 185.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 189.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 193.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 197.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 201.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 205.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 209.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 213.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 217.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 221.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 225.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 229.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 233.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 237.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 241.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 245.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 249.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 253.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 257.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 261.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 265.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 269.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 273.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 277.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 281.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 285.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 289.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 293.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 297.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 301.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 305.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 309.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 313.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 317.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 321.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 325.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 329.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 333.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 337.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 341.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 345.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 349.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 353.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 357.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 361.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 365.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 369.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 373.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 377.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 381.0,
+      "shield_equipped_crossings": 0
+    },
+    {
+      "frame": 385.0,
+      "shield_equipped_crossings": 0
+    }
+  ],
+  "surface_passed": true,
+  "author_approved": false,
+  "installed": false,
+  "candidate": {
+    "path": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
+    "sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
+  },
+  "trial_count": 120,
+  "search_report": "out/fit_search.json"
+}
