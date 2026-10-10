@@ -44,8 +44,8 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Celebration | Author-approved in 3D | celebrate R54 (fit2) |
 | Ladder climb up | Author-approved in 3D | ladder R56 (Hoplite method, bow in hand, 30 deg lean) |
 | Ladder climb down | Not required (author: "They only go up") | - |
-| Dig moat | Current Sentinel review pending | art/shared_motions/HUMAN_MOTION_HANDOFF.md |
-| Fill moat (reverse dig) | Current Sentinel review pending | art/shared_motions/HUMAN_MOTION_HANDOFF.md |
+| Dig moat | R79 source approved; R80 installed, game QA pending | game_ready_r80/install_receipt.json |
+| Fill moat (reverse dig) | R80 native reverse installed, game QA pending | game_ready_r80/install_receipt.json |
 | Arrow death | Author-approved in 3D | deaths R57 (bow in hand, Hoplite R2) |
 | Melee death | Author-approved in 3D | deaths R57 (axe and shield in hand, Hoplite R4) |
 
