@@ -44,7 +44,9 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);game,stage,args,before=self.fixture(root);original=t.shutil.copy2
             def fail(src,dst,*a,**kw):
-                if Path(src)==stage/'ByzantineCombatAudio.cfg':raise OSError('injected config write failure')
+                if Path(src)==stage/'ByzantineCombatAudio.cfg':
+                    Path(dst).write_bytes(b'partial write')
+                    raise OSError('injected config write failure')
                 return original(src,dst,*a,**kw)
             with self.guards()[0],self.guards()[1],self.guards()[2],self.guards()[3],self.guards()[4],patch.object(t.shutil,'copy2',side_effect=fail):
                 with self.assertRaisesRegex(OSError,'injected'):t.install(args,root,game)

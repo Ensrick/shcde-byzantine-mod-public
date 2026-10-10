@@ -157,10 +157,12 @@ def install(a,repo,game):
         for rel,row in plan['files'].items():
             guard.game_closed();target=within(game,rel)
             if sha(target)!=row['before']:raise RuntimeError('Target changed before write.')
+            # Include the attempted file in rollback even if copy2 fails after
+            # truncating/writing its destination; backups already passed hashes.
+            done.append(rel)
             if row['operation']=='archive':
                 moved=within(backup,'withdrawn/'+rel);moved.parent.mkdir(parents=True,exist_ok=True);target.replace(moved)
             else:shutil.copy2(stage/('ByzantineCombatAudio.cfg' if rel==CONFIG else Path(rel).name),target)
-            done.append(rel)
         after=inventory(game)
         protected={k:v for k,v in now.items() if k not in OWNED}
         if {k:v for k,v in after.items() if k not in OWNED}!=protected:raise RuntimeError('Unrelated plugin/config changed.')
