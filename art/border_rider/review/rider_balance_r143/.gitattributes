@@ -1,0 +1,6 @@
+# Review receipts/recipes must hash identically after Windows checkout.
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.gif -text
+*.jpg -text
