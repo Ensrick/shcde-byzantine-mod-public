@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-10",
+  "author_quote": "I said the FULL scale model, not a copy of the Vanguard's variant",
+  "rejected_review": "art/cataphract/review/vanguard_scale_r82/README.md",
+  "rejected_commit": "add86a9401d294afff27d07fa21c76b8359b9f4b",
+  "cause": "R82 copied eight Vanguard-fitted meshes instead of inspecting and preserving the entire original Nordwar armor asset.",
+  "correction": "Inspect the entire original model: Torso, boots, Helm. Preserve every original component and its texture maps; prepare a separate complete-original asset and mounted fitting candidate.",
+  "protected_source": "art/cataphract/review/shield_elbow_r81/_work/Cataphract_Shield_Elbow_R81_Static.blend",
+  "source_status": "R81 static shield pose approved. R82 armor selection rejected. Neither is complete-action or in-game acceptance.",
+  "evidence": "R82 native file, scripts, receipts and images remain intact. No game installation occurred, so there are no changed installed bytes or launch logs to preserve."
+}

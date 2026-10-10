@@ -1,0 +1,157 @@
+{
+  "source": "art/fire_siphoner/_source/fantasy_scaled_armor/source/model/model/model.dae",
+  "source_sha256": "06536b6e720813767393fde84b096718cf3a69cfd976cb71126e0d7bc128dc5f",
+  "scene": "art/cataphract/review/full_scale_r83/_work/Nordwar_Full_Original_Scale_Armor.blend",
+  "scene_sha256": "2b686145d4298c33398e37de59b13a96a02d6cb746a9a5b372284a74fadb6e82",
+  "parts": [
+    {
+      "object": "boots",
+      "vertices": 5686,
+      "faces": 7520,
+      "matrix": [
+        [
+          -1.0,
+          -6.600235732034856e-15,
+          8.742277657347586e-08,
+          0.0
+        ],
+        [
+          8.742277657347586e-08,
+          -7.549789415861596e-08,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          7.549789415861596e-08,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "textures": {
+        "albedo": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/boots_albedo.jpeg",
+          "sha256": "0759daea5ae19dd2b15483bc369f1286c3133ec24580b84dc3f85ae5d099329f"
+        },
+        "metallic": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/boots_metallic.jpeg",
+          "sha256": "e5b6fa2405f1899bf91f82078e5283ead185c8e8a04e4e6844de1f25f074ed7a"
+        },
+        "roughness": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/boots_roughness.jpeg",
+          "sha256": "5ac2b39e478367478a7f2b1994dc21af7c974ce3440a4776ed7f891b1b50a94a"
+        },
+        "normal": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/boots_normal.png",
+          "sha256": "5734c4c3c42f9a11e79da9b47b4cd0eec3177c3fc203a54bf725fd011bc51b83"
+        }
+      }
+    },
+    {
+      "object": "Helm",
+      "vertices": 1935,
+      "faces": 2578,
+      "matrix": [
+        [
+          -1.0,
+          -6.600235732034856e-15,
+          8.742277657347586e-08,
+          0.0
+        ],
+        [
+          8.742277657347586e-08,
+          -7.549789415861596e-08,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          7.549789415861596e-08,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "textures": {
+        "albedo": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Box002_albedo.jpeg",
+          "sha256": "f7cec68e6bad810605d6ace1cc4b2ce7e0f538bbf49f90703cf79232ae7917c1"
+        },
+        "metallic": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Box002_metallic.jpeg",
+          "sha256": "dc7ba73a04ac4c0dd3c4f0fb0f051f172184ac2676865b0b4970409dad315cee"
+        },
+        "roughness": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Box002_roughness.jpeg",
+          "sha256": "bcfbb7c81294b577d66ab16dbbaba62c34f161ffad3e08b5c21ca65c46afbc08"
+        },
+        "normal": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Box002_normal.png",
+          "sha256": "b30f1fca04cb2387086e9a9a820da6d70f81670ebc59432deb000f36c99abb00"
+        }
+      }
+    },
+    {
+      "object": "Torso",
+      "vertices": 5994,
+      "faces": 8187,
+      "matrix": [
+        [
+          -1.0,
+          -6.600235732034856e-15,
+          8.742277657347586e-08,
+          0.0
+        ],
+        [
+          8.742277657347586e-08,
+          -7.549789415861596e-08,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          7.549789415861596e-08,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "textures": {
+        "albedo": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Armor001_albedo.jpeg",
+          "sha256": "559ba69faced8bfff5172cc264d03489a73dacbf361280c521b5088515f285b0"
+        },
+        "metallic": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Armor001_metallic.jpeg",
+          "sha256": "15db010492ef5fcacb38da8cd66da5107ea7f46da9fd26793f8781cf34af1af5"
+        },
+        "roughness": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Armor001_roughness.jpeg",
+          "sha256": "85443ed0bd03ff92a3c9d881a5cae278d4f0eeb7cf468d374c4f73cc2357ef76"
+        },
+        "normal": {
+          "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Armor001_normal.png",
+          "sha256": "639c5fa1ecbcade25ad6f33008b845cd27ed120c117be1d52eaa0d5d4958c163"
+        }
+      }
+    }
+  ],
+  "coverage": "All three original meshes and all components retained. Only object unit scale, orientation, translation and PBR texture wiring changed; vertex coordinates/faces/UV remain original. No Vanguard geometry used.",
+  "status": "Original source review, not mounted fit or animation"
+}

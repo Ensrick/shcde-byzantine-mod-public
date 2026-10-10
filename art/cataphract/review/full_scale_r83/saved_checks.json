@@ -1,0 +1,35 @@
+{
+  "status": "PASS reopened static preservation and original full-asset topology/UV/material checks",
+  "source_rig_and_fists_unchanged": true,
+  "original_actor_meshes_preserved": 136,
+  "original_actor_materials_preserved": 230,
+  "full_original_armor": [
+    {
+      "part": "Torso",
+      "vertices": 5994,
+      "faces": 8187,
+      "edges_faces_uv_materials_original": true
+    },
+    {
+      "part": "boots",
+      "vertices": 5686,
+      "faces": 7520,
+      "edges_faces_uv_materials_original": true
+    },
+    {
+      "part": "Helm",
+      "vertices": 1935,
+      "faces": 2578,
+      "edges_faces_uv_materials_original": true
+    }
+  ],
+  "all_original_source_components_retained": true,
+  "rendered_glove_substitution": [
+    {
+      "object": "Cataphract_R83_Full_Original_boots",
+      "source_glove_vertices_hidden_only": 1978,
+      "reason": "Original open-finger donor gloves are incompatible with approved weapon/shield fists. Mesh, UV and all source components retained; approved Cataphract fists remain visible."
+    }
+  ],
+  "limits": "Static prototype. No motion/cloth/contact certification or game installation; mounted skirt/cuff fitting needs visual review."
+}

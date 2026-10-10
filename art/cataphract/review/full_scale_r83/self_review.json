@@ -1,0 +1,26 @@
+{
+  "status": "PROPOSED full-original static model; author verdict pending",
+  "date": "2026-10-10",
+  "reviewer": "Sol (ChatGPT Codex, Cataphract chat)",
+  "scene_sha256": "c5d6c19b29829c6ff1cdb5e679b61251e2569f4af26f021a56f7a8097e0c6a14",
+  "native_images_inspected": [
+    "original_front.png",
+    "original_back.png",
+    "original_side.png",
+    "original_threequarter.png",
+    "front.png",
+    "side.png",
+    "back.png",
+    "threequarter.png",
+    "mounted.png"
+  ],
+  "observations": [
+    "Complete original original torso/shoulders/arm scales/greaves/boots/helmet present, with original texture detail. No Vanguard outfit geometry used.",
+    "Mounted chest and leg armor follow the receiving seated pose; original open gloves are masked while approved original gripping fists remain unchanged.",
+    "Full original standalone model retains open donor gloves and every component. Reopened mounted topology/UV/packed-texture shader-content and original actor preservation checks pass.",
+    "Existing cloak opening sample is visibly bunched around the upper back in the rear view. Its previously approved separate action cloth is not replaced; this candidate needs a new outfit-specific static/animated drape before final assembly.",
+    "No fresh cloth solve, team material adaptation, motion contacts, appearance selector or sprite/game export is certified."
+  ],
+  "checks": "saved_checks.json and render_receipt.json",
+  "limits": "Original complete asset and initial static mounted fit only. Stored original gloves hidden in mounted fit, not deleted. Author review, cloak refit, every action and runtime/export/install remain open."
+}
