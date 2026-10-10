@@ -7,7 +7,9 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def mod(name,path):
  s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 p=argparse.ArgumentParser();p.add_argument('--pattern',required=True);p.add_argument('--beard',choices=('clean','black'),required=True);p.add_argument('--smoke',action='store_true');a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
-frozen=json.loads((H/'inputs.json').read_bytes());out=Path(frozen['external_out'])/('smoke' if a.smoke else 'render')/a.pattern/a.beard/'raw/dig_private';out.mkdir(parents=True,exist_ok=True)
+frozen=json.loads((H/'inputs.json').read_bytes())
+for p,h in frozen['inputs'].items():assert sha(ROOT/p)==h,p
+out=Path(frozen['external_out'])/('smoke' if a.smoke else 'render')/a.pattern/a.beard/'raw/dig_private';out.mkdir(parents=True,exist_ok=True)
 source=ROOT/frozen['approved_dig_scene']['path'];assert sha(source)==frozen['approved_dig_scene']['sha256'];bpy.ops.wm.open_mainfile(filepath=str(source));scene=bpy.context.scene;scene.frame_set(1)
 board=bpy.data.objects['Byzantine_Left_Forearm_Shield'];spec=frozen['patterns'][a.pattern];paint=ROOT/spec['scene'];assert sha(paint)==spec['sha256']
 if a.pattern!='chi_rho':

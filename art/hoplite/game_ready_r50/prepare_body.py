@@ -1,5 +1,5 @@
 """Freeze existing approved action poses for the shield/sleeve appearance export."""
-import json,hashlib
+import json,hashlib,os
 from pathlib import Path
 H=Path(__file__).resolve().parent;ROOT=H.parents[2];HOP=H.parent
 def read(p):return json.loads(p.read_bytes())
@@ -20,4 +20,7 @@ for folder in ('actions','gear'):
  paths.update((HOP/folder).glob('*.py'))
 paths.update((HOP/'sprites').glob('*.py'));paths.add(HOP/'sleeve_join_r1/sleeve_colour_r2.py')
 paths.update((HOP/'shield_icon_candidate/round2').glob('*.py'));paths.update((HOP/'shield_icon_candidate/patterns_round4').glob('*.py'))
-inputs['inputs']={p.resolve().relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths) if p.exists()};(H/'inputs.json').write_text(json.dumps(inputs,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print('Frozen action blocks',len(cfg['blocks']),'source/recipe files',len(inputs['inputs']))
+paths.add(HOP/'sprites/candidates/sleeve_match/sprite_config.candidate.json')
+paths.update(ROOT/v['scene'] for v in inputs['patterns'].values())
+paths.update((ROOT/v['scene']).parent/'sprite_config.candidate.json' for v in inputs['patterns'].values())
+inputs['inputs']={Path(os.path.abspath(p)).relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths) if p.exists()};(H/'inputs.json').write_text(json.dumps(inputs,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print('Frozen action blocks',len(cfg['blocks']),'source/recipe files',len(inputs['inputs']))
