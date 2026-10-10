@@ -40,7 +40,8 @@ if a.pattern:
  with table.open('w',newline='',encoding='utf-8') as f:writer=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(rows)
  manifest=read(ladder/'manifest.json');manifest['framesSha256']=sha(table).upper();manifest['spriteScale']=.9
  for k in ('ladderR3','ladderAlignmentR4','ladderShadowR5'):manifest[k]=baseline[k]
- manifest['ladderShadowR5']['method']='Native Cycles RGBA; separate shadow layer omitted during R50 finishing';(ladder/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+ manifest['ladderShadowR5'].update(method='Native R50 Cycles RGBA; separate shadow layer omitted during finishing',repacked=True,all_frame_table_fields_identical=False,body_reference='current R50 native raw render; new shields and sleeve joins included')
+ (ladder/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
  target=UNIT/'variants'/f'{pattern}_{beard}';assert not target.exists();target.parent.mkdir(parents=True,exist_ok=True);shutil.copytree(packed,target);print('PACKED',pattern,beard,flush=True)
 if a.finalize:
  expected=[f'{p}_{b}' for p in ('plain',*data['patterns']) for b in data['beards']]
