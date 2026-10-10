@@ -1,0 +1,121 @@
+{
+  "failed_native_sha256": "48d30b8f79639111415f57b4760ed92e34aabd7498f4ecb7b59d7f20eece73e2",
+  "corrected_native_sha256": "152297f5d3453c724f2e107bb452150a634efba847f0471701c926b705bcbefb",
+  "actual_cycles_material_mask_samples": {
+    "failed": [
+      {
+        "name": "front_top",
+        "uv": [
+          0.19,
+          0.975
+        ],
+        "expected": 1,
+        "actual": 0.0
+      },
+      {
+        "name": "front_side",
+        "uv": [
+          0.04,
+          0.82
+        ],
+        "expected": 1,
+        "actual": 0.0
+      },
+      {
+        "name": "back_top",
+        "uv": [
+          0.54,
+          0.975
+        ],
+        "expected": 1,
+        "actual": 0.0
+      },
+      {
+        "name": "back_side",
+        "uv": [
+          0.402,
+          0.82
+        ],
+        "expected": 1,
+        "actual": 0.003921568859368563
+      },
+      {
+        "name": "front_scale",
+        "uv": [
+          0.19,
+          0.82
+        ],
+        "expected": 0,
+        "actual": 0.0
+      },
+      {
+        "name": "back_scale",
+        "uv": [
+          0.54,
+          0.82
+        ],
+        "expected": 0,
+        "actual": 0.0
+      }
+    ],
+    "corrected": [
+      {
+        "name": "front_top",
+        "uv": [
+          0.19,
+          0.975
+        ],
+        "expected": 1,
+        "actual": 1.0
+      },
+      {
+        "name": "front_side",
+        "uv": [
+          0.04,
+          0.82
+        ],
+        "expected": 1,
+        "actual": 1.0
+      },
+      {
+        "name": "back_top",
+        "uv": [
+          0.54,
+          0.975
+        ],
+        "expected": 1,
+        "actual": 1.0
+      },
+      {
+        "name": "back_side",
+        "uv": [
+          0.402,
+          0.82
+        ],
+        "expected": 1,
+        "actual": 1.0
+      },
+      {
+        "name": "front_scale",
+        "uv": [
+          0.19,
+          0.82
+        ],
+        "expected": 0,
+        "actual": 0.0
+      },
+      {
+        "name": "back_scale",
+        "uv": [
+          0.54,
+          0.82
+        ],
+        "expected": 0,
+        "actual": 0.0
+      }
+    ]
+  },
+  "red_lost_perimeter_reproduced": true,
+  "green_selected_perimeter_and_scale_interior_pass": true,
+  "scope": "Actual Cycles compilation of both material fac branches on a UV plane. This isolates shader coverage; native whole-body visual comparison remains required."
+}

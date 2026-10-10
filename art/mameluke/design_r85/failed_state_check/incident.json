@@ -1,0 +1,9 @@
+{
+  "trigger": "Original saber object-state equality failed before save",
+  "exact_failure": "AssertionError: Mameluke_Sabre_Roll_Corrected_R10",
+  "saved_candidate": false,
+  "game_touched": false,
+  "hypothesis": "State at source frame1 was compared after sampling frame73; keyed saber endpoint differs in floating-point coordinates. Need matched-frame source regression before correction.",
+  "source_sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+  "script_sha256": "df2686cc5e35b5b07d641a75e7b04f0c257a3e9b0351a799e647773d27f4f76d"
+}

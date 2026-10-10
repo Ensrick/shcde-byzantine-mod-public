@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r85\build.py", line 89, in <module>
+    checks=verify();bpy.context.scene.frame_set(1);bpy.ops.file.pack_all();dest=O/'Mameluke_R85_Scale_Mail_Ruddy_Gold_Review.blend';bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
+           ^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r85\build.py", line 87, in verify
+    assert now==v,name
+           ^^^^^^
+AssertionError: Mameluke_Sabre_Roll_Corrected_R10
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r85/build.py', exiting.
