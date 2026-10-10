@@ -1,0 +1,1152 @@
+{
+  "status": "WIP - visual review required",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\loop_v4\\Lord_Idle_Cloak_R18_POSITION_CLOSED.blend",
+  "candidate_sha256": "8c0221ba856f0ce71d53eb33532099bb0debb223e0cff44fc4c4fa69ddcd7fc6",
+  "source_sha256": "68d7d26878dc8403acedd355b2e8d1c3803426d9ef7018e42d16518dbf83daa8",
+  "reference_frames": [
+    660,
+    840
+  ],
+  "replay_error_m": 6.188917057900187e-08,
+  "maximum_review_movement_m": 0.014430791579955918,
+  "maximum_display_step_m": 0.008502647209143446,
+  "loop_position_gap_m": 0.0,
+  "declared_position_loop_closure": {
+    "status": "PROPOSED loop derivation; saved contacts/visual review pending",
+    "source_candidate": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\native_v4\\Lord_Idle_Cloak_R18_NATIVE.blend",
+    "source_candidate_sha256": "79f6971460471db8b9fdb50f820058ae7134d2fc00d3c7d8e53a0b0621f75758",
+    "raw_native_archive": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\native_v4\\native_samples.npz",
+    "raw_native_sha256": "04e4081ca210d004284a73372d7895645e5e3ddaea7078a22b9c5e512a61c276",
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\loop_v4\\Lord_Idle_Cloak_R18_POSITION_CLOSED.blend",
+    "candidate_sha256": "8c0221ba856f0ce71d53eb33532099bb0debb223e0cff44fc4c4fa69ddcd7fc6",
+    "maximum_correction_m": 0.005999723870367389,
+    "original_pin_endpoint_gap_m": 0.0,
+    "final_loop_position_gap_m": 0.0,
+    "frames_preserved": [
+      660,
+      804
+    ],
+    "correction_frames": [
+      804,
+      840
+    ],
+    "pins_unchanged": true,
+    "scope": "Explicit derived display geometry, not unaltered native simulation. Original body/actions/materials unchanged; native raw arrays preserved. Position-only closure, not global velocity/C1 closure. No sprites/install."
+  },
+  "body_equipment_preserved_at_frames": [
+    660,
+    690,
+    720,
+    750,
+    780,
+    810,
+    840
+  ],
+  "original_actions_preserved": 182,
+  "contact_samples": [
+    {
+      "frame": 660,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      },
+      "nonadjacent_base_self_pairs": 2
+    },
+    {
+      "frame": 661,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 662,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 663,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 664,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 665,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 666,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 667,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 668,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 669,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 670,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 671,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 672,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 673,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      }
+    },
+    {
+      "frame": 674,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      }
+    },
+    {
+      "frame": 675,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      },
+      "nonadjacent_base_self_pairs": 2
+    },
+    {
+      "frame": 676,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 677,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 678,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 679,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      }
+    },
+    {
+      "frame": 680,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 681,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 682,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 683,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 684,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 685,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 686,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 687,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 688,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 689,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 690,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      },
+      "nonadjacent_base_self_pairs": 1
+    },
+    {
+      "frame": 691,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 692,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 693,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 694,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 695,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 696,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 697,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 698,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 699,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 700,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 701,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 702,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 703,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 704,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 705,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      },
+      "nonadjacent_base_self_pairs": 1
+    },
+    {
+      "frame": 706,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 707,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 708,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 709,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 710,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 711,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 712,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 713,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 714,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 715,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 716,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 717,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 718,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 719,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 720,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      },
+      "nonadjacent_base_self_pairs": 1
+    },
+    {
+      "frame": 721,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 722,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 723,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 724,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 725,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 726,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 727,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 728,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 729,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 730,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 731,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 732,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 733,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      }
+    },
+    {
+      "frame": 734,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 735,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      },
+      "nonadjacent_base_self_pairs": 3
+    },
+    {
+      "frame": 736,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 737,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 738,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      }
+    },
+    {
+      "frame": 739,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 740,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 741,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 742,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 743,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 744,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 745,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 746,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 747,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 748,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 30
+      }
+    },
+    {
+      "frame": 749,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 750,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      },
+      "nonadjacent_base_self_pairs": 3
+    },
+    {
+      "frame": 751,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 752,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 753,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 754,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 755,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 756,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 757,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 758,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 759,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 760,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 761,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 762,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 763,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 764,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 765,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      },
+      "nonadjacent_base_self_pairs": 1
+    },
+    {
+      "frame": 766,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 767,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 768,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 769,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 770,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 771,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 772,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 773,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 774,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 775,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 776,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 777,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 778,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 779,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 780,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      },
+      "nonadjacent_base_self_pairs": 1
+    },
+    {
+      "frame": 781,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 782,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 783,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 784,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 785,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 786,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 787,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 788,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 789,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 32
+      }
+    },
+    {
+      "frame": 790,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 791,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 792,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 793,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 794,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 795,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      },
+      "nonadjacent_base_self_pairs": 3
+    },
+    {
+      "frame": 796,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 797,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 798,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 799,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 800,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 801,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 802,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 803,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 804,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 805,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 806,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 807,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 34
+      }
+    },
+    {
+      "frame": 808,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 809,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 810,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      },
+      "nonadjacent_base_self_pairs": 1
+    },
+    {
+      "frame": 811,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 812,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 813,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 814,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 815,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 816,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 817,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 818,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 819,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 820,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 821,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 822,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 823,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 824,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 825,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      },
+      "nonadjacent_base_self_pairs": 2
+    },
+    {
+      "frame": 826,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      }
+    },
+    {
+      "frame": 827,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 828,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 829,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 44
+      }
+    },
+    {
+      "frame": 830,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 42
+      }
+    },
+    {
+      "frame": 831,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 832,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 833,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 834,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 835,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 836,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 837,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 36
+      }
+    },
+    {
+      "frame": 838,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 839,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      }
+    },
+    {
+      "frame": 840,
+      "contacts": {
+        "Lord_Helmet_Cylinder.001": 38
+      },
+      "nonadjacent_base_self_pairs": 2
+    }
+  ],
+  "limitations": [
+    "Whole-frame contact observations, not continuous-time certification.",
+    "Untouched native archive retained; declared display closure is separate where applicable.",
+    "Full-body source actions preserved, no new Lord posing. No sprite export or install."
+  ]
+}

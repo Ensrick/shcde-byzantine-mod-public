@@ -1,0 +1,126 @@
+{
+  "status": "WIP needs saved contacts/visual review",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\neck_guard_r17\\v2\\Lord_Neck_Guard_R17.blend",
+  "source_sha256": "68d7d26878dc8403acedd355b2e8d1c3803426d9ef7018e42d16518dbf83daa8",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\native_v4\\Lord_Idle_Cloak_R18_NATIVE.blend",
+  "candidate_sha256": "79f6971460471db8b9fdb50f820058ae7134d2fc00d3c7d8e53a0b0621f75758",
+  "frames": [
+    660,
+    840
+  ],
+  "fps": 60,
+  "native_steps": 361,
+  "warmup_frames": 180,
+  "colliders": [
+    "Male_Peasant_Body",
+    "Male_Peasant_Arms",
+    "Male_Peasant_Legs",
+    "Varangian_Armour_Torso",
+    "Varangian_Armour_BG",
+    "CC0_Head_Only",
+    "Varangian_Armour_Throat",
+    "Lord_R14_Lamellar_Torso",
+    "Lord_R14_Belt",
+    "Lord_R14_Waist_Cushion",
+    "Lord_R12_Articulated_Lamellar_Skirt",
+    "Lord_R17_Neck_and_Upper_Chest_Guard",
+    "Lord_Helmet_Cylinder.001"
+  ],
+  "cloth_vertices": 1073,
+  "neck_pins": 37,
+  "observations": [
+    {
+      "frame": 480,
+      "maximum_step_m": 0.0,
+      "change_from_start_m": 0.0,
+      "back_extent_m": 0.2396007776260376,
+      "hem_z_m": 0.2874422073364258
+    },
+    {
+      "frame": 510,
+      "maximum_step_m": 0.012886278450869029,
+      "change_from_start_m": 0.04982608874624816,
+      "back_extent_m": 0.23993541300296783,
+      "hem_z_m": 0.3066093921661377
+    },
+    {
+      "frame": 540,
+      "maximum_step_m": 0.0022728718361971754,
+      "change_from_start_m": 0.04931615516033186,
+      "back_extent_m": 0.23839353024959564,
+      "hem_z_m": 0.30554720759391785
+    },
+    {
+      "frame": 570,
+      "maximum_step_m": 0.002536182960339421,
+      "change_from_start_m": 0.048657171565619925,
+      "back_extent_m": 0.23829931020736694,
+      "hem_z_m": 0.30518820881843567
+    },
+    {
+      "frame": 600,
+      "maximum_step_m": 0.0007534998726175472,
+      "change_from_start_m": 0.052562640600098354,
+      "back_extent_m": 0.23866233229637146,
+      "hem_z_m": 0.3053387403488159
+    },
+    {
+      "frame": 630,
+      "maximum_step_m": 0.0017697133851657476,
+      "change_from_start_m": 0.048754186004913325,
+      "back_extent_m": 0.23853044211864471,
+      "hem_z_m": 0.30494263768196106
+    },
+    {
+      "frame": 660,
+      "maximum_step_m": 0.0023363596295349173,
+      "change_from_start_m": 0.04826718641262704,
+      "back_extent_m": 0.23835447430610657,
+      "hem_z_m": 0.3049814701080322
+    },
+    {
+      "frame": 690,
+      "maximum_step_m": 0.001467805615566997,
+      "change_from_start_m": 0.05377652578356665,
+      "back_extent_m": 0.23882609605789185,
+      "hem_z_m": 0.3050147593021393
+    },
+    {
+      "frame": 720,
+      "maximum_step_m": 0.0022686126937932964,
+      "change_from_start_m": 0.04886974600267411,
+      "back_extent_m": 0.23854637145996094,
+      "hem_z_m": 0.3052375316619873
+    },
+    {
+      "frame": 750,
+      "maximum_step_m": 0.0013112834326809697,
+      "change_from_start_m": 0.048280565868485247,
+      "back_extent_m": 0.23844708502292633,
+      "hem_z_m": 0.3045174479484558
+    },
+    {
+      "frame": 780,
+      "maximum_step_m": 0.0015022307302684924,
+      "change_from_start_m": 0.05236357209530692,
+      "back_extent_m": 0.23897942900657654,
+      "hem_z_m": 0.30514270067214966
+    },
+    {
+      "frame": 810,
+      "maximum_step_m": 0.0011467983053499648,
+      "change_from_start_m": 0.048818859705685176,
+      "back_extent_m": 0.23850877583026886,
+      "hem_z_m": 0.30489209294319153
+    },
+    {
+      "frame": 840,
+      "maximum_step_m": 0.0013001289786983806,
+      "change_from_start_m": 0.048179399167719274,
+      "back_extent_m": 0.23841820657253265,
+      "hem_z_m": 0.3047466278076172
+    }
+  ],
+  "wind_noise": false,
+  "scope": "Actual animated original colliders; original body/rig/actions unchanged. New native cloak only; loop/contacts/author review still pending. No sprites/install."
+}

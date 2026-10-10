@@ -1,0 +1,46 @@
+{
+  "status": "PROPOSED - author motion review pending",
+  "date": "2026-10-10",
+  "author_verdict": null,
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\loop_v4\\Lord_Idle_Cloak_R18_POSITION_CLOSED.blend",
+  "candidate_sha256": "8c0221ba856f0ce71d53eb33532099bb0debb223e0cff44fc4c4fa69ddcd7fc6",
+  "source_sha256": "68d7d26878dc8403acedd355b2e8d1c3803426d9ef7018e42d16518dbf83daa8",
+  "physics_setup": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\native_v4\\Native_Setup.blend",
+  "physics_setup_sha256": "a39f8e5392780cfbfba4568df35e0a8a69cceb3531ae47309e70b08b0c805b28",
+  "actions_preserved": 182,
+  "preservation_frames": [
+    660,
+    690,
+    720,
+    750,
+    780,
+    810,
+    840
+  ],
+  "contact_maximum_pairs": {
+    "Lord_Helmet_Cylinder.001": 44
+  },
+  "sampled_self_maximum_pairs": 3,
+  "replay_error_m": 6.188917057900187e-08,
+  "maximum_display_step_m": 0.008502647209143446,
+  "loop_position_gap_m": 0.0,
+  "position_only_closure_m": 0.005999723870367389,
+  "preview_files": {
+    "front_left.png": "6694fb00c035fd363420652a3fdb3ffc321730e52c264804ffdd1cbe85a8243b",
+    "Lord_Idle_R18_front_left.gif": "b25c470cca4f6f57e0e7f82920f990d0036a39ffe0d4b7e69cb243fd322746ba",
+    "Lord_Idle_R18_front_left.mp4": "f99765000198d53ff4562eff9614daf9b56c1c465316197b2171e475eff8ea1f",
+    "Lord_Idle_R18_rear_left.gif": "b88963a40f8a7fc238087da509f75738e667ebff356be03a71dc648ef18197ae",
+    "Lord_Idle_R18_rear_left.mp4": "4df0d6a926f4fa5aface998a7e0bd406571ecb387d191168b2c994222da1819c",
+    "rear_left.png": "2d208605a001b0748d579e8d058f23bc270231caf780edbbdd0929ab5d717d92",
+    "Review.json": "c923578265c82599c7291ebe149de20c1b2262cc1e023f926b360ece184042d3"
+  },
+  "limitations": [
+    "One idle action only; helmet-edge covered seam and sampled self contacts remain open.",
+    "Final display is baked native cloth with disclosed final0.6s position-only closure; no velocity/C1 claim.",
+    "Original body, fingers, grip, equipment, actions and source material graphs preserved.",
+    "No author approval, sprite export, installation or game/desktop control."
+  ],
+  "visual_review": "All ten contact pages inspected; subtle idle movement, complete actor/weapon framing. Small upper-left free-edge flap remains visible for author judgment.",
+  "renderer_handoff": "Complete front view retained; original renderer intentionally stopped after front receipt while independent exact-candidate rear view finished.",
+  "encoder_retry": "Initial encoder import of PIL unavailable in Blender; replaced with native bpy image dimensions, retry succeeded without installs."
+}

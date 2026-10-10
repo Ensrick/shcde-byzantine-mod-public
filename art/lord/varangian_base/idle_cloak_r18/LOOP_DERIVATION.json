@@ -1,0 +1,22 @@
+{
+  "status": "PROPOSED loop derivation; saved contacts/visual review pending",
+  "source_candidate": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\native_v4\\Lord_Idle_Cloak_R18_NATIVE.blend",
+  "source_candidate_sha256": "79f6971460471db8b9fdb50f820058ae7134d2fc00d3c7d8e53a0b0621f75758",
+  "raw_native_archive": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\native_v4\\native_samples.npz",
+  "raw_native_sha256": "04e4081ca210d004284a73372d7895645e5e3ddaea7078a22b9c5e512a61c276",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\loop_v4\\Lord_Idle_Cloak_R18_POSITION_CLOSED.blend",
+  "candidate_sha256": "8c0221ba856f0ce71d53eb33532099bb0debb223e0cff44fc4c4fa69ddcd7fc6",
+  "maximum_correction_m": 0.005999723870367389,
+  "original_pin_endpoint_gap_m": 0.0,
+  "final_loop_position_gap_m": 0.0,
+  "frames_preserved": [
+    660,
+    804
+  ],
+  "correction_frames": [
+    804,
+    840
+  ],
+  "pins_unchanged": true,
+  "scope": "Explicit derived display geometry, not unaltered native simulation. Original body/actions/materials unchanged; native raw arrays preserved. Position-only closure, not global velocity/C1 closure. No sprites/install."
+}
