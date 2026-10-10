@@ -1,11 +1,11 @@
-# R135: export and installation held by author
+# R135: author resumed export and installation
 
-The author said “Hold off” and redirected this chat to the approved Hoplite
+Historical hold: the author said “Hold off” and redirected this chat to the approved Hoplite
 moat-digging transfer and an additional triangular Vanguard shield shape. No
 R135 game files have been written. The previous idle owned exporter
 (session70883/PID54396) was stopped only after checking its command line and
 confirming it had no child process. All50 complete banks and source inputs are
-retained. Do not restart export or installation until the author resumes it.
+retained. Author resumed on2026-10-10: “Excellent. I think that covers everything now. Shall we get it in-game?” Exporter session24412/PID55128 is verifying/reusing retained banks and waiting at the unchanged20GiB commit reserve. New R137 integrates approved R136 digging and triangular shield. No game write has occurred.
 
 Staging and plan remain at `C:/CodexArtWork/vanguard-game-r135/`. The previous
 20GiB system-commit reserve remains unchanged for a future bulk-export resume;

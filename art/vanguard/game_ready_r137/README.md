@@ -1,0 +1,79 @@
+# Vanguard resumed installation — R137
+
+Author2026-10-10: “Excellent. I think that covers everything now. Shall we get
+it in-game?” The R136 complete receiving dig and static original Cataphract
+white-chevron triangular shield are approved; the hold on export/installation
+is lifted. The separate exact source/media approval receipt is
+`../dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json`. Historical proposal and
+failure receipts remain unchanged.
+
+## Actual state
+
+**NOT INSTALLED.** The existing R135 exporter resumed from50/108 finished banks.
+It waits at its unchanged20GiB Windows commit reserve, stable for three reads.
+Other apps, other Blender jobs and system settings are untouched. A source
+approval, pending worker or successful offline check is not a new game version.
+Current owned worker IDs and byte/build state belong in `STATUS.json`.
+
+`prepare_dig.py` freezes the exact receiving R136 fit2 scene. It retains all65
+body bones and15 shovel/dirt actions and the already prepared R132/R134 look.
+It samples15 poses across frames1–385 inclusive for native slots768–887, all
+eight directions; the native fill route reverses that same bank. Source3.2-second
+motion duration is recorded, not a claim about observed native-game cadence.
+`render_dig.py` uses a hash-pinned copy of the original production renderer,
+selects the receiving rig's actual active action and skips repeated appearance
+installation. It does not apply the0.80 gain twice or alter hands/body keys.
+
+`resume_dig.py` reuses the same verified single-pattern exporter, finisher and
+resource thresholds. `after_r135.py` follows only our captured predecessor
+process handle, requires exit0 and all108 receipts, then serializes digging after
+it. No competing render worker or automatic game installation is introduced.
+Any unexpected error stops; incomplete inputs are not promoted.
+
+`pack.py` is a pinned extension of the original packer. It reads retained R135
+frames plus the separate dig frames, requires every original source receipt to
+match its declared group, and replaces exactly all120 dig slots. All other
+legacy rows/pages remain retained. It is only the original nine-paint portion
+of the eventual package; **it is not sufficient for the18-bank shape runtime**.
+
+The proposed runtime sources under`src/` add a separate two-card shape bag to
+the existing nine-card paint bag. Both are per-player, keyed by exact global
+unit identity, without repeated draws until their own pool is empty. Save keys
+are separate; old paint saves remain compatible, missing shape state defaults
+to the existing kite. Stock unit identity/behavior is unchanged by this source
+proposal. `checks/` executes both actual state classes, including duplicate
+receipts, independent cycling, persistence, corrupt/wrong-axis rejection and
+reset/removal:6657 cases pass. Native callbacks/loading still need verification.
+
+`build_candidate.py` exports committed own sources and the frozen actual
+installed-source baseline, compiles only the three appearance/identity types
+plus the two new state classes, reapplies the committed quiet-UI/audio recipe,
+and compares all non-owned compiled methods/layouts. It also guards exact live
+Units bytes, bow-only reopening and other absent sound packs. Its candidate is
+explicitly not promotion-ready. Do not build/install from the shared dirty
+runtime sources or restore withdrawn sounds.
+
+## Remaining before game writes
+
+1. Finish R135 and serialized original-shape digging exports; inspect actual
+   masks, shadows, pivots, native alpha and packed production atlas coverage.
+2. Complete the triangular shield across equipped/stowed actions and paint
+   layouts without distortion. Only its white-chevron static fit has been shown
+   and approved. Preserve the original forearm pads/straps and body/grips. The
+   eighteen same-coverage shape/paint banks must exist before activating the
+   proposed18-bank runtime. The current nine-bank fallback must not be called a
+   completed triangular option. Other unexported current-model actions remain
+   separate tracked work, not silently accepted.
+3. Native candidate and whole-install ABI, fresh official complete dependency
+   bundle/currency, actual source/scope and quarantine checks. Rebase if another
+   chat changes the actual Units DLL or Vanguard art; never overwrite that work.
+4. Commit source and package provenance. Guarded closed-game transaction under
+   the shared install lock, verified backups/rollback, protected plugin/config
+   fingerprints and full native ABI after every game write. Never launch game
+   or desktop. Update owned U-VAN rows/receipt with actual installed hashes.
+5. Author tests current installed digging/fill/facings, colors/paint/steel,
+   sword/sheath, shape cycling and save/load. Game acceptance stays pending.
+
+`check_recipes.py` checks actual pinned provider adaptations, intentional changed
+provider refusals, reviewed native source hashes and exact120 dig/fill slots.
+These are source/recipe checks; no rendered or installed result is inferred.
