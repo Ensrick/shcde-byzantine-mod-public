@@ -1,0 +1,35 @@
+{
+  "candidate_sha256": "32538dd2658fad7ddfe30900e8806b10313f1cd86539d2fa129ce95db63d6d6c",
+  "source_sha256": "f90f1a07750bc22236711af14c0357b00ba19ee58e8bb63c5aef551e08f074d0",
+  "render_receipt_sha256": "af31991107d826f4a7d882c5d438ac6032ee6148cb5ba87e8a6ef449b4f12fa1",
+  "comparisons": [
+    {
+      "file": "front_oblique_comparison_b.jpg",
+      "sha256": "b003874bd6d09f2d66f97b3246eca957163c66cc57c36af8549258135ef5b4ed",
+      "view": "front_oblique",
+      "size": [
+        1536,
+        776
+      ]
+    },
+    {
+      "file": "back_oblique_comparison_b.jpg",
+      "sha256": "eacf40767c17bce6de7400ae6d73c6140882ce58a054e0fce424df9061592b03",
+      "view": "back_oblique",
+      "size": [
+        1536,
+        776
+      ]
+    },
+    {
+      "file": "side_comparison_b.jpg",
+      "sha256": "11d7ca4f419ce23f4561afe1fea51d4eb3b9f64a079cbd650fb661b704a83f83",
+      "view": "side",
+      "size": [
+        1536,
+        776
+      ]
+    }
+  ],
+  "processing": "Original native PNG alpha on charcoal, labels only; no pose/pixel warping or filtering."
+}

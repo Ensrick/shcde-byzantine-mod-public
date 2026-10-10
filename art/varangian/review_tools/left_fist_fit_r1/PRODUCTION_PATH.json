@@ -1,0 +1,9 @@
+{
+  "read_only_generator": "art/varangian/gear/armour.py",
+  "generator_sha256": "11cc9fb566d3c81c871923279a8aeb09ee2654fab3090efc9e532149847b401f",
+  "observed_stage": "Saved MASK Varangian_Armour_Shown_Only / group Varangian_Armour_Shown removes194 left hand vertices. Restore saved group causes full original skin to return.",
+  "generator_finding": "shown_mask first marks owned hand vertices, then through-removal loop can delete owned points. Direct historical194 generator reproduction not performed.",
+  "regression_boundary": "Actual saved modifier count, source/candidate mesh invariants and rendered comparisons; not an end-to-end shared gear rebuild test.",
+  "promotion_guard": "Do not regenerate wear mask during future export and assume corrected hand persists; freeze current candidate/mask or apply restoration after gear rebuild and read back.",
+  "shared_recipe_changed": false
+}

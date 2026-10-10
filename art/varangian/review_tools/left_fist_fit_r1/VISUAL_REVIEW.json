@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-10",
+  "reviewer": "Sol (Codex)",
+  "state": "STATIC_LEFT_FIST_PREVIEW_AUTHOR_PENDING",
+  "opened_and_inspected": [
+    {
+      "file": "front_oblique_comparison_b.jpg",
+      "sha256": "b003874bd6d09f2d66f97b3246eca957163c66cc57c36af8549258135ef5b4ed",
+      "view": "front_oblique",
+      "size": [
+        1536,
+        776
+      ]
+    },
+    {
+      "file": "back_oblique_comparison_b.jpg",
+      "sha256": "eacf40767c17bce6de7400ae6d73c6140882ce58a054e0fce424df9061592b03",
+      "view": "back_oblique",
+      "size": [
+        1536,
+        776
+      ]
+    },
+    {
+      "file": "side_comparison_b.jpg",
+      "sha256": "11d7ca4f419ce23f4561afe1fea51d4eb3b9f64a079cbd650fb661b704a83f83",
+      "view": "side",
+      "size": [
+        1536,
+        776
+      ]
+    }
+  ],
+  "coverage": "All three matched original/B comparison images, six native pose-zero closeups. No complete motion inspection claimed.",
+  "observations": [
+    "Original glove has missing surfaces and folds back into bracer.",
+    "B has continuous visible glove/fingers; original finger curl retained.",
+    "B fist follows forearm at cuff without the original folded-back appearance or visible bracer cutting through fist.",
+    "Opposite bracer at edge of side diagnostic belongs to unchanged existing outfit.",
+    "Shield hidden for these static fist diagnostics; support fitting remains unresolved."
+  ],
+  "author_verdict": "PENDING",
+  "candidate_sha256": "32538dd2658fad7ddfe30900e8806b10313f1cd86539d2fa129ce95db63d6d6c"
+}
