@@ -6,8 +6,12 @@ hidden if supplied. Do not alter the model to satisfy an exporter assumption.
 
 R135108 banks completed. Corrected original-shape digging and117 triangular
 shield banks are exported by `export_bounded.py`, with at most2 independent owned
-Blender children,10GiB bounds per child and3GiB remaining system commit. Starts
-reserve12GiB for the first or22GiB when another child is active. It never touches foreign
+Blender children,8GiB initial bounds (10GiB retry for a retained cap interruption)
+and3GiB remaining system commit. Full dig and full movement native runs measured
+less than6GiB private memory. Starts reserve the new child's cap,3GiB system
+headroom and the unallocated portion of each existing owned child's cap.
+Fresh watchdog telemetry prevents double-counting already allocated memory;
+missing/stale telemetry reserves the entire cap. It never touches foreign
 processes. Completed sources/frames/shadows are verified before reuse. Resource
 interruptions preserve partial outputs; unexpected failures stop for review.
 

@@ -7,6 +7,7 @@ import argparse,ast,datetime,hashlib,json,subprocess,sys,time
 import concurrent.futures,threading
 from pathlib import Path
 from PIL import Image
+import commit_budget
 H=Path(__file__).resolve().parent;R=H.parents[2]
 sys.path.insert(0,str(H.parent/'game_ready_r135'));import resources
 ap=argparse.ArgumentParser();ap.add_argument('--plan',type=Path,required=True)
@@ -20,39 +21,38 @@ exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,ast.FunctionD
 assert json.loads((O/'native_facing.json').read_text())['passed']
 proof=json.loads(Path('C:/CodexArtWork/vanguard-r138-dig-original-full-watchdog/run.json').read_text())
 assert proof['exit']==0 and proof['stoppedReason'] is None and proof['peakPrivateBytes']<10*2**30
-gate=threading.Lock();active=0;stop=threading.Event()
-def acquire_budget():
- global active
+gate=threading.Lock();active={};stop=threading.Event()
+def acquire_budget(job,cap):
  while True:
   if stop.is_set():raise RuntimeError('Export stopped after a retained unexpected failure')
   with gate:
    state=resources.snapshot(O)
-   # Reserve another whole10GiB capped child before a second concurrent start.
-   # First start12GiB; overlapping second22GiB. Both retain the live3GiB watchdog.
-   if state['availableCommitBytes']>=(12+10*active)*2**30 and state['diskFreeBytes']>=8*2**30:
-    active+=1;return
+   if state['availableCommitBytes']>=commit_budget.required(cap,active,time.monotonic()) and state['diskFreeBytes']>=8*2**30:
+    active[job]=cap;return
   time.sleep(15)
 def export(group,pattern):
- global active
  inputs(group)
  key=pattern['key'];raw=O/'raw'/key/group['name'];done=O/'frames'/key/group['name']
  if complete(done,group,True):print('REUSED',group['name'],key,flush=True);return
+ cap_gib=8
  while not complete(raw,group):
   for f in raw.glob('*.png'):
    with Image.open(f) as im:im.verify()
-  acquire_budget()
+  stamp=datetime.datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+  job=O/'bounded_jobs'/f"{group['name']}_{key}_{stamp}"
+  acquire_budget(job,cap_gib*2**30)
   try:
-   inputs(group);stamp=datetime.datetime.now().strftime('%Y%m%d_%H%M%S_%f')
-   job=O/'bounded_jobs'/f"{group['name']}_{key}_{stamp}"
+   inputs(group)
    renderer=H/('render_triangle.py' if a.triangle else 'render_dig_optional.py')
    print('START',group['name'],key,flush=True)
-   command=[sys.executable,'-X','utf8',str(H/'bounded_blender.py'),'--private-gib','10','--out',str(job),'--script',str(renderer),'--','--plan',str(a.plan),'--group',group['name'],'--patterns',key]
+   command=[sys.executable,'-X','utf8',str(H/'bounded_blender.py'),'--private-gib',str(cap_gib),'--out',str(job),'--script',str(renderer),'--','--plan',str(a.plan),'--group',group['name'],'--patterns',key]
    result=subprocess.run(command,cwd=R)
   finally:
-   with gate:active-=1
+   with gate:del active[job]
   if result.returncode:
    rec=json.loads((job/'run.json').read_text());tail=(job/'native.log').read_text(errors='replace')[-16000:]
-   assert rec['stoppedReason']=='Remaining commit reserve' or 'RuntimeError: RESOURCE GATE refuses new work:' in tail,('Unexpected failure retained; stop',job)
+   if rec['stoppedReason']=='Owned child private-memory cap' and cap_gib==8:cap_gib=10
+   else:assert rec['stoppedReason']=='Remaining commit reserve' or 'RuntimeError: RESOURCE GATE refuses new work:' in tail,('Unexpected failure retained; stop',job)
    print('RESOURCE retry; owned partial files/log retained',job,flush=True);continue
   assert complete(raw,group)
  result=subprocess.run([sys.executable,'-X','utf8',str(H.parent/'game_ready_r135/finish.py'),'--raw',str(raw.parent),'--out',str(done.parent),'--groups',group['name']],cwd=R)
