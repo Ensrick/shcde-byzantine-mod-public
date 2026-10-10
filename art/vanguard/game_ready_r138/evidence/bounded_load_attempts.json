@@ -1,0 +1,98 @@
+{
+  "actualCompleteLoads": 0,
+  "productionActivated": false,
+  "attempts": [
+    {
+      "command": [
+        "C:/Program Files/Blender Foundation/Blender 4.4/blender.exe",
+        "--factory-startup",
+        "-b",
+        "-t",
+        "2",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\game_ready_r138\\probe_scene_load.py",
+        "--",
+        "C:/CodexArtWork/vanguard-game-r137-dig/scene_load_r138.json"
+      ],
+      "ownedChildPID": 38248,
+      "exit": 1,
+      "peakPrivateBytes": 415940608,
+      "minimumAvailableCommitBytes": 11810164736,
+      "stoppedReason": null,
+      "scope": "Only this subprocess handle may be stopped. No other process/game/desktop/source mutation.",
+      "directory": "C:\\CodexArtWork\\vanguard-r138-scene-load-probe",
+      "nativeLogSHA256": "1f4cb2ad769140d8e157359c69ceadff3d49b9b9e8e18b098ebb0842ace45856"
+    },
+    {
+      "command": [
+        "C:/Program Files/Blender Foundation/Blender 4.4/blender.exe",
+        "--factory-startup",
+        "-b",
+        "-t",
+        "2",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\game_ready_r138\\probe_scene_load.py",
+        "--",
+        "C:/CodexArtWork/vanguard-game-r137-dig/scene_load_r138_v2.json"
+      ],
+      "ownedChildPID": 33984,
+      "exit": 1,
+      "peakPrivateBytes": 2229026816,
+      "minimumAvailableCommitBytes": 3181191168,
+      "stoppedReason": "Remaining commit reserve",
+      "scope": "Only this subprocess handle may be stopped. No other process/game/desktop/source mutation.",
+      "directory": "C:\\CodexArtWork\\vanguard-r138-scene-load-probe_v2",
+      "nativeLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "C:/Program Files/Blender Foundation/Blender 4.4/blender.exe",
+        "--factory-startup",
+        "-b",
+        "-t",
+        "2",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\game_ready_r138\\probe_scene_load.py",
+        "--",
+        "C:/CodexArtWork/vanguard-r138-scene-load-probe_v3/scene.json"
+      ],
+      "ownedChildPID": 53580,
+      "exit": 1,
+      "peakPrivateBytes": 146264064,
+      "minimumAvailableCommitBytes": 7133024256,
+      "stoppedReason": null,
+      "scope": "Only this subprocess handle may be stopped. No other process/game/desktop/source mutation.",
+      "directory": "C:\\CodexArtWork\\vanguard-r138-scene-load-probe_v3",
+      "nativeLogSHA256": "c67e4dacedab440c8a8f790d11acfa9f5953cdcb4efefbb0f318027226406b22"
+    },
+    {
+      "command": [
+        "C:/Program Files/Blender Foundation/Blender 4.4/blender.exe",
+        "--factory-startup",
+        "-b",
+        "-t",
+        "2",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\game_ready_r138\\probe_scene_load.py",
+        "--",
+        "C:/CodexArtWork/vanguard-r138-scene-load-probe_v4/scene.json"
+      ],
+      "ownedChildPID": 42780,
+      "exit": 1,
+      "peakPrivateBytes": 147005440,
+      "minimumAvailableCommitBytes": 7484760064,
+      "stoppedReason": null,
+      "scope": "Only this subprocess handle may be stopped. No other process/game/desktop/source mutation.",
+      "directory": "C:\\CodexArtWork\\vanguard-r138-scene-load-probe_v4",
+      "nativeLogSHA256": "a25a3b4f0753a45ff2b51cf3659e21afeaeeb76c9a62e49ce0cdcb153be7a62e"
+    }
+  ]
+}

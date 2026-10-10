@@ -2,10 +2,10 @@
   "schema": "vanguard-r137-current/1",
   "state": "AUTHOR APPROVED / RESOURCE-GATED EXPORT QUEUE ACTIVE; NOT INSTALLED",
   "authorApproval": "art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json",
-  "finishedR135Banks": 50,
+  "finishedR135Banks": 96,
   "expectedR135Banks": 108,
-  "R135Session": 24412,
-  "R135ControllerPID": 55128,
+  "R135Session": 70051,
+  "R135ControllerPID": 46632,
   "digPrepared": true,
   "digExportStarted": false,
   "runtimeProposalVersion": "0.1.66",
@@ -13,13 +13,9 @@
   "shapePaintStateChecks": 6657,
   "recipeChecksPassed": true,
   "availableResources": {
-    "availableCommitBytes": 15090089984,
-    "availablePhysicalBytes": 8397230080,
-    "diskFreeBytes": 187431403520,
-    "ownProcessId": 46812,
-    "ownPrivateBytes": 10952704,
-    "ownPeakCommitBytes": 10952704,
-    "ownWorkingSetBytes": 20705280
+    "lastObservedAvailableCommitBytes": 7994712064,
+    "observedIn": "C:/CodexArtWork/vanguard-r138-scene-load-probe_v4/native.log",
+    "meaning": "Fluctuating concurrent pressure; original20GiB production reserve retained."
   },
   "triangularState": "Shown static white-chevron fit approved; complete-action paint bank/native export remains open.",
   "gameWrites": false,
@@ -42,14 +38,15 @@
     "existingWarnings": 5
   },
   "nativeFacingPreflight": "First audit stopped at10.49GiB; bounded relevant-action hash correction prepared. Native retry waits behind R135 and unchanged20GiB reserve; no native PASS yet.",
-  "serializedDigQueue": "Corrected committed queue active; PID47212; Wait R135 exit0/108 receipts, then stable20GiB native facing preflight; only after PASS render dig. No automatic installation.",
+  "serializedDigQueue": "Session96763 waits captured R135 PID46632 exit0 and108 complete receipts, then unchanged stable20GiB native-facing audit and9 digging banks. No automatic installation.",
   "promotionReady": false,
-  "digQueuePID": 47212,
-  "nativeTriangleLibraryInspection": "Isolated three-object long-kite donor structural inspection PASS; all actor action/paint/facing exports and native review remain pending.",
-  "nativeTriangleLibraries": "Seven actual isolated libraries pass uniform approved mount, alpha shader/material-index restore and changed-fit/unprepared-layout refusals. Adapter not yet activated; actor/actions/render/native coverage untested.",
+  "digQueuePID": null,
+  "nativeTriangleLibraryInspection": "Actual projected front geometry inspected:180 team faces/137 boundary edges/76-point exterior. Alpha-preserving red review inspected for7 paintings. Isolated gear only; not actor fit or in-game acceptance.",
+  "nativeTriangleLibraries": "Seven actual isolated donor paintings have21 valid beauty/mask views. Two border shaders prepared; native renders/full actor-action exports still pending. Original failed empty-scene renders preserved and excluded.",
   "currentLiveDLLSHA256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
   "currentLiveVersion": "0.1.60.3",
   "runtimeCandidateCurrent": true,
   "runtimeRebase": "Offline exact Sentinel R80 ArtSlot carryover PASS.888 other prior candidate methods/layouts preserved; live825 foreign methods preserved/22 scoped changes. Five corruption refusals and production Sentinel sequence/pipeline/melee checks pass. Candidate whole26-assembly native ABI0errors/5existingwarnings. Not installed; full graphics/promotion checks remain open.",
-  "runtimeRebaseSource": "3132995fe58c6879d65f24795ea324fa53df60c8"
+  "runtimeRebaseSource": "3132995fe58c6879d65f24795ea324fa53df60c8",
+  "sceneLoadExperiment": "Experimental exact-native-scene library load remains unproven. Multi-scene ambiguity corrected using actual production scene name; owned4GiB/remaining3GiB watchdog stopped retry under concurrent memory pressure. Two subsequent retries refused at initial8GiB gate; no completed load or equivalence claim."
 }
