@@ -1,6 +1,6 @@
 {
   "schema": "vanguard-r137-current/1",
-  "state": "AUTHOR APPROVED / EXPORT QUEUED; NOT INSTALLED",
+  "state": "AUTHOR APPROVED / RESOURCE-GATED EXPORT QUEUE ACTIVE; NOT INSTALLED",
   "authorApproval": "art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json",
   "finishedR135Banks": 50,
   "expectedR135Banks": 108,
@@ -44,5 +44,6 @@
   "nativeFacingPreflight": "First audit stopped at10.49GiB; bounded relevant-action hash correction prepared. Native retry waits behind R135 and unchanged20GiB reserve; no native PASS yet.",
   "serializedDigQueue": "Corrected committed queue active; PID47212; Wait R135 exit0/108 receipts, then stable20GiB native facing preflight; only after PASS render dig. No automatic installation.",
   "promotionReady": false,
-  "digQueuePID": 47212
+  "digQueuePID": 47212,
+  "nativeTriangleLibraryInspection": "Isolated three-object long-kite donor structural inspection PASS; all actor action/paint/facing exports and native review remain pending."
 }

@@ -1,0 +1,1246 @@
+{
+  "entry": {
+    "key": "long_kite/cross_bs_gold",
+    "shape": "long_kite",
+    "pattern": "cross_bs",
+    "paint_color": "gold",
+    "boss_removed": true,
+    "source_scene": "art\\cataphract\\review\\shield_cross_border_r23\\_work\\cataphract_long_kite_cross_bs_r23.blend",
+    "source_scene_sha256": "3ec76715399275ab00bae9c0f2b8016a261ef40da3354399d3d9f824856163f1",
+    "geometry_checks": "art\\cataphract\\review\\shield_cross_border_r23\\saved_checks.json",
+    "library": "art\\cataphract\\shields\\_work\\long_kite\\cross_bs_gold.blend",
+    "library_sha256": "854b1a433b9c7b6d24a80e777589b16396ff5f6d8dd50d805574ee4f3663ef34",
+    "objects": {
+      "anchor": "Cataphract_Shield_Anchor",
+      "board": "Cataphract_Variant_Board",
+      "paint": "Cataphract_Variant_Paint"
+    },
+    "meshes": {
+      "Cataphract_Variant_Board": "69b080d69e5e9a1c33aa95b565c49e7b9db10fcb9622625134e751a26d98b717",
+      "Cataphract_Variant_Paint": "b3d823b93cd68ce57986d9d799658924e7dd3ab0090ca1c8c02bc81ee77e1e34"
+    },
+    "materials": {
+      "CatShield_Cataphract_Shield_Team.001_No_Boss_R20": "22da597cc5c1bb3f1f4104ddc654f629694c973858c58885d798abd95e37832f",
+      "CatShield_Cataphract_Shield_Steel": "24e619cb5a7593301b18b7422e52020161238df692fe30b9ee18c16e0223846d",
+      "CatShield_Cataphract_Shield_Leather": "cc93a4a28ccf0c05f76f52fbce8d773cb744cdeb4639e60c8fed361abddedcb4",
+      "CatShield_Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R": "58e991fc0facee6bb14aff58922ba68668a727b9357e8fdd90b7e815773a3b6b"
+    },
+    "author_review": "R23 B cross accepted; preserve unchanged (2026-10-03)",
+    "atlas_exported": false,
+    "installed": false
+  },
+  "boardBounds": [
+    [
+      0.2430526316165924,
+      0.7376682162284851
+    ],
+    [
+      -0.07204171270132065,
+      0.039192091673612595
+    ],
+    [
+      -0.5023440718650818,
+      0.5023440718650818
+    ]
+  ],
+  "materials": [
+    {
+      "index": 0,
+      "name": "CatShield_Cataphract_Shield_Team.001_No_Boss_R20",
+      "tags": {
+        "gear_model": "sheffrator_shield",
+        "team_colour": "1.0"
+      },
+      "faces": 180,
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": [
+            {
+              "name": "Base Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "tint",
+                  "Result"
+                ]
+              ]
+            },
+            {
+              "name": "Metallic",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Roughness",
+              "default": "0.6000000238418579",
+              "links": []
+            },
+            {
+              "name": "IOR",
+              "default": "1.5",
+              "links": []
+            },
+            {
+              "name": "Alpha",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "Normal",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "Normal Map",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Diffuse Roughness",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Subsurface Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Subsurface Radius",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Subsurface Scale",
+              "default": "0.05000000074505806",
+              "links": []
+            },
+            {
+              "name": "Subsurface IOR",
+              "default": "1.399999976158142",
+              "links": []
+            },
+            {
+              "name": "Subsurface Anisotropy",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Specular IOR Level",
+              "default": "0.5",
+              "links": []
+            },
+            {
+              "name": "Specular Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Anisotropic",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Anisotropic Rotation",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Tangent",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Transmission Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Coat Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Coat Roughness",
+              "default": "0.029999999329447746",
+              "links": []
+            },
+            {
+              "name": "Coat IOR",
+              "default": "1.5",
+              "links": []
+            },
+            {
+              "name": "Coat Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Coat Normal",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Sheen Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Sheen Roughness",
+              "default": "0.5",
+              "links": []
+            },
+            {
+              "name": "Sheen Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Emission Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Emission Strength",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Thin Film Thickness",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Thin Film IOR",
+              "default": "1.3300000429153442",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": [
+            {
+              "name": "Surface",
+              "default": "None",
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF"
+                ]
+              ]
+            },
+            {
+              "name": "Volume",
+              "default": "None",
+              "links": []
+            },
+            {
+              "name": "Displacement",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Thickness",
+              "default": "0.0",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": [
+            {
+              "name": "Strength",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "R20_Repair_Image Texture.001",
+                  "Color"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tint",
+          "type": "MIX",
+          "inputs": [
+            {
+              "name": "Factor",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "Factor",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "A",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "B",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "A",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "B",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "A",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "R20_Repair_Image Texture",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "B",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "A",
+              "default": "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>",
+              "links": []
+            },
+            {
+              "name": "B",
+              "default": "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "R20_Original_Board_Coordinates",
+          "type": "TEX_COORD",
+          "inputs": []
+        },
+        {
+          "name": "Vector Math",
+          "type": "VECT_MATH",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "R20_Original_Board_Coordinates",
+                  "Object"
+                ]
+              ]
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Scale",
+              "default": "1.0",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Vector Math.001",
+          "type": "VECT_MATH",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "Vector Math",
+                  "Vector"
+                ]
+              ]
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Scale",
+              "default": "1.0",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Vector Math.002",
+          "type": "VECT_MATH",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "Vector Math.001",
+                  "Vector"
+                ]
+              ]
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Scale",
+              "default": "1.0",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "R20_Boss_Shadow_Repair_Only",
+          "type": "MAP_RANGE",
+          "inputs": [
+            {
+              "name": "Value",
+              "default": "1.0",
+              "links": [
+                [
+                  "Vector Math.002",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "From Min",
+              "default": "0.06400000303983688",
+              "links": []
+            },
+            {
+              "name": "From Max",
+              "default": "0.07999999821186066",
+              "links": []
+            },
+            {
+              "name": "To Min",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "To Max",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Steps",
+              "default": "4.0",
+              "links": []
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "From Min",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "From Max",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "To Min",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "To Max",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Steps",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "UV Map",
+          "type": "UVMAP",
+          "inputs": []
+        },
+        {
+          "name": "Vector Math.003",
+          "type": "VECT_MATH",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "UV Map",
+                  "UV"
+                ]
+              ]
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Scale",
+              "default": "1.0",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "R20_Clear_Adjacent_Surface_Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "Vector Math.003",
+                  "Vector"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "R20_Repair_Image Texture",
+          "type": "MIX_RGB",
+          "inputs": [
+            {
+              "name": "Fac",
+              "default": "0.5",
+              "links": [
+                [
+                  "R20_Boss_Shadow_Repair_Only",
+                  "Result"
+                ]
+              ]
+            },
+            {
+              "name": "Color1",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "Image Texture",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Color2",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "R20_Clear_Adjacent_Surface_Image Texture",
+                  "Color"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "R20_Clear_Adjacent_Surface_Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "Vector Math.003",
+                  "Vector"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "R20_Repair_Image Texture.001",
+          "type": "MIX_RGB",
+          "inputs": [
+            {
+              "name": "Fac",
+              "default": "0.5",
+              "links": [
+                [
+                  "R20_Boss_Shadow_Repair_Only",
+                  "Result"
+                ]
+              ]
+            },
+            {
+              "name": "Color1",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Color2",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "R20_Clear_Adjacent_Surface_Image Texture.001",
+                  "Color"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "CatShield_Cataphract_Shield_Steel",
+      "tags": {
+        "gear_model": "sheffrator_shield"
+      },
+      "faces": 1415,
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": [
+            {
+              "name": "Base Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "tone",
+                  "Result"
+                ]
+              ]
+            },
+            {
+              "name": "Metallic",
+              "default": "0.8999999761581421",
+              "links": []
+            },
+            {
+              "name": "Roughness",
+              "default": "0.30000001192092896",
+              "links": []
+            },
+            {
+              "name": "IOR",
+              "default": "1.5",
+              "links": []
+            },
+            {
+              "name": "Alpha",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "Normal",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "Normal Map",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Diffuse Roughness",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Subsurface Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Subsurface Radius",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Subsurface Scale",
+              "default": "0.05000000074505806",
+              "links": []
+            },
+            {
+              "name": "Subsurface IOR",
+              "default": "1.399999976158142",
+              "links": []
+            },
+            {
+              "name": "Subsurface Anisotropy",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Specular IOR Level",
+              "default": "0.5",
+              "links": []
+            },
+            {
+              "name": "Specular Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Anisotropic",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Anisotropic Rotation",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Tangent",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Transmission Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Coat Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Coat Roughness",
+              "default": "0.029999999329447746",
+              "links": []
+            },
+            {
+              "name": "Coat IOR",
+              "default": "1.5",
+              "links": []
+            },
+            {
+              "name": "Coat Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Coat Normal",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Sheen Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Sheen Roughness",
+              "default": "0.5",
+              "links": []
+            },
+            {
+              "name": "Sheen Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Emission Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Emission Strength",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Thin Film Thickness",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Thin Film IOR",
+              "default": "1.3300000429153442",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": [
+            {
+              "name": "Surface",
+              "default": "None",
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF"
+                ]
+              ]
+            },
+            {
+              "name": "Volume",
+              "default": "None",
+              "links": []
+            },
+            {
+              "name": "Displacement",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Thickness",
+              "default": "0.0",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": [
+            {
+              "name": "Strength",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tone",
+          "type": "MIX",
+          "inputs": [
+            {
+              "name": "Factor",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "Factor",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "A",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "B",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "A",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "B",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "A",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "Image Texture",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "B",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "A",
+              "default": "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>",
+              "links": []
+            },
+            {
+              "name": "B",
+              "default": "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>",
+              "links": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "CatShield_Cataphract_Shield_Leather",
+      "tags": {
+        "gear_model": "sheffrator_shield"
+      },
+      "faces": 536,
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": [
+            {
+              "name": "Base Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "Image Texture",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Metallic",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Roughness",
+              "default": "0.800000011920929",
+              "links": []
+            },
+            {
+              "name": "IOR",
+              "default": "1.5",
+              "links": []
+            },
+            {
+              "name": "Alpha",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "Normal",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": [
+                [
+                  "Normal Map",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Diffuse Roughness",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Subsurface Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Subsurface Radius",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Subsurface Scale",
+              "default": "0.05000000074505806",
+              "links": []
+            },
+            {
+              "name": "Subsurface IOR",
+              "default": "1.399999976158142",
+              "links": []
+            },
+            {
+              "name": "Subsurface Anisotropy",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Specular IOR Level",
+              "default": "0.5",
+              "links": []
+            },
+            {
+              "name": "Specular Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Anisotropic",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Anisotropic Rotation",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Tangent",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Transmission Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Coat Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Coat Roughness",
+              "default": "0.029999999329447746",
+              "links": []
+            },
+            {
+              "name": "Coat IOR",
+              "default": "1.5",
+              "links": []
+            },
+            {
+              "name": "Coat Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Coat Normal",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Sheen Weight",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Sheen Roughness",
+              "default": "0.5",
+              "links": []
+            },
+            {
+              "name": "Sheen Tint",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Emission Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": []
+            },
+            {
+              "name": "Emission Strength",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Thin Film Thickness",
+              "default": "0.0",
+              "links": []
+            },
+            {
+              "name": "Thin Film IOR",
+              "default": "1.3300000429153442",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": [
+            {
+              "name": "Surface",
+              "default": "None",
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF"
+                ]
+              ]
+            },
+            {
+              "name": "Volume",
+              "default": "None",
+              "links": []
+            },
+            {
+              "name": "Displacement",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            },
+            {
+              "name": "Thickness",
+              "default": "0.0",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            {
+              "name": "Vector",
+              "default": "<bpy_float[3], NodeSocketVector.default_value>",
+              "links": []
+            }
+          ]
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": [
+            {
+              "name": "Strength",
+              "default": "1.0",
+              "links": []
+            },
+            {
+              "name": "Color",
+              "default": "<bpy_float[4], NodeSocketColor.default_value>",
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "objectCount": 3
+}

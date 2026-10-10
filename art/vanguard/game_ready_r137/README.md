@@ -90,3 +90,8 @@ missing/mismatched audit; the corrected queue runs it before any dig rendering.
 `check_recipes.py` checks actual pinned provider adaptations, intentional changed
 provider refusals, reviewed native source hashes and exact120 dig/fill slots.
 These are source/recipe checks; no rendered or installed result is inferred.
+
+`evidence/triangle_library_probe.json` records actual isolated three-object
+original triangular donor bounds, face material counts, shader links and tags.
+This small source-only probe loaded no actor and used no GPU. It does not
+certify the full Vanguard action fit or the other painting layouts.
