@@ -1,0 +1,34 @@
+{
+  "schema": "byzantine_editor_spear_recipe/1",
+  "assetBundleVersion": "2026.10.10.1",
+  "before": {
+    "BepInEx/plugins/ByzantineUnits/assets/tab_normal.png": "92dd1e960560007a959349db14fc1217ba00d776d94aea60f9baa676d30863ec",
+    "BepInEx/plugins/ByzantineUnits/assets/tab_hover.png": "44f6af1efcd692a65e8cf65e0088d06efb51107bcea02e9cecd1199d8b7c73f3",
+    "BepInEx/plugins/ByzantineUnits/assets/tab_active.png": "0ecc571bc6325f918b32c6f03aead6f8bc689beac850ecacab35497f062a24a9",
+    "BepInEx/plugins/ByzantineUnits/assets/tab_disabled.png": "f7ae1bfdc93d56ace55c9190dab486a43b387713549fd108f0543298db660dc8"
+  },
+  "protected": {
+    "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+    "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+    "BepInEx/config/ByzantineCombatAudio.cfg": "3a17b73b2aad0f51cc9fe4501d4019deef4a94a98849638beab18851cdca1416",
+    "BepInEx/plugins/ByzantineUnits/info.json": "0eeb086eadc5ea0dee981939339567db9dc748c3c80e42a07ed00bffc6627264",
+    "BepInEx/plugins/000shcdese/SHCDESE.dll": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+    "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+    "BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/HUD_Main.xaml": "b84c40b60ac4b790f9ecb5ae712234664ddedb3c73a69988dd5a8b8187a4ab74",
+    "BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/BTN_RADIO_Image.xaml": "fe118b88611804da657db5c19a27b056dd0c7f1913530faf65742b5be62a559d",
+    "BepInEx/plugins/000shcdese/Override/Assets/GUI/Sprites/UI-MasterAtlas.xaml": "b4092a81bdef00449f65b37d3988c432c1862f409d085ff84c039a71007cfb88",
+    "Stronghold Crusader Definitive Edition_Data/globalgamemanagers.assets": "ace9a4ecfa52d2c5ed364e2a03dbca370d9e88a3a43a8b6ef82a3869adf40167",
+    "BepInEx/plugins/ByzantineCombatAudio/BowShots.dat": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb",
+    "BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839"
+  },
+  "remainAbsent": [
+    "BepInEx/plugins/ByzantineCombatAudio/ShieldHits.dat",
+    "BepInEx/plugins/ByzantineUnits/ArmorOrders.dat",
+    "BepInEx/plugins/ByzantinePreview/SpearAudio/SpearImpacts.dat"
+  ],
+  "pluginVersionsPreserved": {
+    "Units": "0.1.60.3",
+    "Garrison": "0.5.5.3",
+    "SE": "2.14.1"
+  }
+}

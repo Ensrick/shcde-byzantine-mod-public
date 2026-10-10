@@ -89,56 +89,16 @@ def unit_button(spec: Idle) -> None:
 
 
 def tab_art() -> None:
-    """Fit the author's spear to the stock scale, then tint interaction states."""
+    """Fit the author's spear, then use the corrected native-style state renderer."""
+    import importlib.util
+    renderer_path = REPO / "runtime/editor-spear-20261010/render_states.py"
+    spec = importlib.util.spec_from_file_location("byzantine_tab_states", renderer_path)
+    renderer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(renderer)
     normal = polished_shield()
     normal.save(POLISHED_SHIELD)
-    normal.save(OUT / "tab_normal.png")
-
-    width, height = normal.size
-    pixels = [normal.getpixel((x, y)) for y in range(height) for x in range(width)]
-    opaque = [p[3] > 64 for p in pixels]
-
-    def transformed(name: str) -> Image.Image:
-        result = []
-        for index, (red, green, blue, alpha) in enumerate(pixels):
-            x, y = index % width, index // width
-            if alpha == 0:
-                result.append((red, green, blue, alpha))
-                continue
-            # The gold spear follows a narrow lower-left to upper-right axis.
-            # Keep the user's metal/wood pixels intact while colouring the shield.
-            on_spear = (red > 100 and green > 70 and green - blue > 24 and
-                        abs(x + y - 60) <= (13 if y < 30 else 7))
-            if name == "disabled":
-                if on_spear:
-                    colour = (round(red * .54), round(green * .54), round(blue * .54))
-                else:
-                    grey = round((.30 * red + .59 * green + .11 * blue) * .57)
-                    colour = (grey, grey, grey)
-            elif on_spear:
-                glow = 1.13 if name == "hover" else 1.09
-                colour = tuple(min(255, round(c * glow)) for c in (red, green, blue))
-            elif name == "hover":
-                colour = (min(255, round(red * 1.03)), round(green * .74),
-                          min(255, round(blue * 1.25)))
-            else:  # selected: clearly red wood, as on the native troop tabs.
-                colour = (min(255, round(red * 1.30 + 8)), round(green * .34),
-                          round(blue * .50))
-
-            if name in ("hover", "active") and alpha > 64:
-                near = ((x == 0 or not opaque[index - 1]) or
-                        (x == width - 1 or not opaque[index + 1]) or
-                        (y == 0 or not opaque[index - width]) or
-                        (y == height - 1 or not opaque[index + width]))
-                if near:
-                    colour = (213, 202, 157) if name == "hover" else (228, 205, 145)
-            result.append((*colour, alpha))
-        output = Image.new("RGBA", normal.size)
-        output.putdata(result)
-        return output
-
-    for name in ("hover", "active", "disabled"):
-        transformed(name).save(OUT / f"tab_{name}.png")
+    for state, icon in renderer.render_states(normal).items():
+        icon.save(OUT / f"tab_{state}.png")
 
 
 def main() -> None:

@@ -93,6 +93,18 @@ def fill_wood(source: np.ndarray, erase: np.ndarray) -> np.ndarray:
     return result
 
 
+def polished_spear(original: Image.Image, gold: np.ndarray) -> Image.Image:
+    """Complete softened spear layer, including its antialiased tip."""
+    spear_alpha = Image.fromarray(gold.astype("uint8") * 255, "L")
+    spear_alpha = spear_alpha.filter(ImageFilter.MaxFilter(3))
+    spear_alpha = spear_alpha.filter(ImageFilter.GaussianBlur(.25))
+    spear = original.copy()
+    spear.putalpha(spear_alpha)
+    spear = spear.resize((45, 53), Image.Resampling.BOX)
+    spear = spear.resize(SIZE, Image.Resampling.BILINEAR)
+    return spear.resize((51, 60), Image.Resampling.BICUBIC)
+
+
 def polished_shield() -> Image.Image:
     with Image.open(SOURCE) as file:
         original = file.convert("RGBA").resize(SIZE, Image.Resampling.LANCZOS)
@@ -108,14 +120,7 @@ def polished_shield() -> Image.Image:
 
     # The original is more finely rendered than the three stock troop tabs.
     # Reducing detail before placement gives its metal a similar soft raster.
-    spear_alpha = Image.fromarray(gold.astype("uint8") * 255, "L")
-    spear_alpha = spear_alpha.filter(ImageFilter.MaxFilter(3))
-    spear_alpha = spear_alpha.filter(ImageFilter.GaussianBlur(.25))
-    spear = original.copy()
-    spear.putalpha(spear_alpha)
-    spear = spear.resize((45, 53), Image.Resampling.BOX)
-    spear = spear.resize(SIZE, Image.Resampling.BILINEAR)
-    spear = spear.resize((51, 60), Image.Resampling.BICUBIC)
+    spear = polished_spear(original, gold)
 
     # Shrink about the spear's center: the tip gains room from the top/right
     # rim and the shaft end gains room from the lower-left bevel.
