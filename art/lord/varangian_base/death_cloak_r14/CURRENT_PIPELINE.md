@@ -18,7 +18,9 @@ free-mantle3D rest fit clears the entire actual2mm initial shell while keeping
 on its rebuilt garment. That fixed-attachment trial is REJECTED at140:
 102 actual helmet pairs. Elastic weights .999 reduce this to8 pairs, but
 also fail at140; clasp drift24.014mm, no full candidate. A quality-only48-step
-elastic retry is running in `soft_resolution_v1`; it is not a passed result.
+elastic retry in `soft_resolution_v1` is REJECTED: actual2mm shell has8
+helmet pairs at150, raw cloth later reaches head/helmet at180. A3mm private
+head/helmet-buffer trial is running in `head_margin_v1`; not a passed result.
 No raw/display projection or source model/action change. See `RESUMED_REPAIR.md`.
 No completed or approved candidate.
 
@@ -28,7 +30,10 @@ elastic replay, use the full saved shell/floor/structure/preservation and
 complete two-angle review gates, plus actual attachment-drift inspection.
 Rigid-weight target audits cannot certify .999 physical attachments. Reopened
 `audit_soft_resolution_setup_v1.py` and `audit_soft_resolution_targets_v1.py`
-check the new actual setup. A source-preserving initial fit is not a full fall.
+check the rejected48-step setup. `native_head_margin_v1.py` keeps48 steps and
+adds only1mm to those two private outer collision margins, plus actual2mm
+shell checks during bake. Nominal targets pass a stricter6.5mm input-clearance
+preflight at649 times. A source-preserving initial fit is not a full fall.
 
 **Latest state:** no review-ready death-cloak candidate. `single_outward_v2`
 was stopped and REJECTED: helmet contacts at140 and head/helmet contacts at210

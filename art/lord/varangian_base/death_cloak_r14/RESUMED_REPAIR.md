@@ -206,3 +206,40 @@ No complete death candidate, author proposal, sprite export or installation.
 Primary source for the classification (read against Blender4.4, not latest):
 https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/cloth.cc
 https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/BKE_cloth.hh
+
+## Rendered thickness regression and target-safe buffer trial
+
+The48-step trial passes raw checkpoints through170, but does not pass the
+whole action. Actual2mm shell at150 has8 helmet pairs. At180 raw cloth reaches
+head10 and helmet4 pairs; the native gate exits nonzero and no full replay
+exists. `soft_resolution_v1/rejection.json` and all samples/logs remain.
+
+`audit_native_checkpoint_shell_v1.py` initially includes the editable simulated
+cloth itself in the displayed protected list, producing false self-pairs.
+V2 explicitly excludes both old and new garments, retaining every source
+body/equipment part; it independently reproduces8 real helmet pairs at150.
+The false-selection receipt is retained separately. Do not certify a starting
+setup's visible-object list as the protected source list without exclusions.
+
+`audit_head_goal_volume_v1.py` checks actual nominal targets against actual
+head skin at649 times, rather than a rejected convex envelope. Minimum head
+distance12.648842mm, no inside winding witnesses; welded head remains open
+(128 boundary edges). Thus no closed-volume proof is claimed. This does not
+prove attachment paths are safe inside an inferred head volume or cause the
+cloth failure, but it supplies an actual surface-margin measurement.
+
+`preflight_head_helmet_margin_v2.py` requires6.5mm on all120 nominal targets
+against both actual sources at649 times:3mm proposed private outer margin,
+2mm cloth distance,1mm half-shell,.5mm spare. Minimum head12.648842mm and
+helmet6.619194mm; no unsafe samples. This strengthens the5mm baseline input
+criterion. It does not certify actual elastic attachment drift or cloth faces.
+
+`native_head_margin_v1.py` retains the fitted rest,120 .999 supports,48 steps,
+all other solver/material/source/body/contact settings. Only private head and
+helmet outer margins2 to3mm change. It also evaluates an actual2mm shell at
+retained checkpoints, includes all protected source body/equipment/floor, and
+fails closed if any contact or floor failure occurs. Diagnostic evaluation
+must leave native points bitwise unchanged. Shell checks are sampled, not
+continuous or half-frame coverage; complete saved audits/review remain required.
+No cloth exclusion, scene/model hiding, projection, wind/noise or source edits.
+Current private trial is running; no author-ready death movie or installation.
