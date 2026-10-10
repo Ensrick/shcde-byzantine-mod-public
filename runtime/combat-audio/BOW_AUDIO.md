@@ -1,4 +1,15 @@
 # Bow release sounds — 2026-10-03
+## Bow-only reopening — 2026-10-09
+
+Author: "Ok, get the bow sound working". [The current scoped activation](bow-reactivation/README.md)
+restores the exact four-recording bank and the existing four-custom/four-native
+rotation in the installed0.2.0 plugin; no DLL rebuild or new sound producer.
+Only the bow setting changes. Hurt10%, all179 dialogue recordings and the other
+quarantined families stay protected. Actual installed constructor/parser/shuffle
+checks pass90030 assertions, including disabled RED/restored GREEN; live hook
+attachment and listening remain author QA. Historical approvals/receipts below
+retain their original scope.
+
 
 ## 0.1.3 installed — 2026-10-04
 

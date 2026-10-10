@@ -1,4 +1,12 @@
 # Combat audio
+## Bow-only reopening — 2026-10-09
+
+The author explicitly reopened bow release sounds: "Ok, get the bow sound working".
+The [bow-only activation](bow-reactivation/README.md) restores the existing four
+custom/four native rotation without changing any DLL. Keep10% hurt filtering,
+all troop dialogue and every other withdrawn effect unchanged. The hurt-only
+section below records the prior quarantine; only its bow restriction is superseded.
+
 ## Hurt-only sound quarantine — 2026-10-09
 
 All mod non-dialogue sound changes are withdrawn except **10% ordinary nonfatal

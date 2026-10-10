@@ -1,4 +1,9 @@
 # Hurt-only sound quarantine — 2026-10-09
+**Bow-only exception reopened2026-10-09:** author: "Ok, get the bow sound working".
+[The scoped bow release](../bow-reactivation/README.md) restores only BowShots.dat
+and BowCustomRotation. All other quarantine instructions below remain current.
+The original receipts remain history; the bow receipt records the later state.
+
 
 The author corrected the scope: “I thought I asked for all removed from the game
 till we figure things out”, then “Only the hurt cries for melee and projectiles
