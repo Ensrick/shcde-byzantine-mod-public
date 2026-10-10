@@ -1,0 +1,4 @@
+# Receipts bind exact scene, recipe and media bytes, including frozen failures.
+# Keep this review's evidence byte-identical across commit/archive/checkout;
+# newline conversion otherwise invalidates the recorded SHA-256 bindings.
+* -text
