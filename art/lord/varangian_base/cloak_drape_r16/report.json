@@ -1,0 +1,125 @@
+{
+  "status": "PROPOSED",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\head_fit_r15\\v4\\Lord_Head_Fit_R15.blend",
+  "source_sha256": "a0f2bc2a275054f3b9ad5a2afb2c1b047ba3d7bc2673615c1ec5c3b1e72dc96a",
+  "candidate_sha256": "02d463f36682b28093e7bd7fbee6f7f5786b5c8e6570574ad57627d066acdd18",
+  "vertices": 1073,
+  "faces": 1008,
+  "neckline_pins": 37,
+  "initial_body_fitted_vertices": 104,
+  "native_frames": 100,
+  "static_gravity_only": true,
+  "wind_noise": false,
+  "collision_parts": {
+    "Male_Peasant_Arms": 2840,
+    "Male_Peasant_Body": 1391,
+    "Male_Peasant_Legs": 1112,
+    "CC0_Eyebrows": 984,
+    "CC0_Eyes": 768,
+    "CC0_Head_Only": 2654,
+    "Varangian_Armour_Torso": 345,
+    "Varangian_Armour_BG": 6235,
+    "Varangian_Armour_Throat": 100,
+    "Lord_Helmet_Circle": 2688,
+    "Lord_Helmet_Cylinder": 593,
+    "Lord_Helmet_Cylinder.001": 1616,
+    "Lord_Helmet_Lips_Jan_27": 39996,
+    "Lord_Helmet_Plane": 2687,
+    "Lord_Helmet_Sphere": 2177,
+    "Lord_Helmet_Sphere.001": 768,
+    "Lord_Helmet_Sphere.002": 416,
+    "Lord_R14_Lamellar_Torso": 2788,
+    "Lord_R14_Belt": 628,
+    "Lord_R14_Buckle": 320,
+    "Lord_R14_Waist_Cushion": 804,
+    "Lord_R12_Articulated_Lamellar_Skirt": 2648
+  },
+  "observations": [
+    {
+      "frame": 10,
+      "body_triangle_pairs": 148,
+      "back_y_max_m": 0.24558472633361816,
+      "hem_z_m": 0.28366145491600037
+    },
+    {
+      "frame": 20,
+      "body_triangle_pairs": 127,
+      "back_y_max_m": 0.23406744003295898,
+      "hem_z_m": 0.2865619659423828
+    },
+    {
+      "frame": 30,
+      "body_triangle_pairs": 29,
+      "back_y_max_m": 0.23429997265338898,
+      "hem_z_m": 0.2871103584766388
+    },
+    {
+      "frame": 40,
+      "body_triangle_pairs": 32,
+      "back_y_max_m": 0.2375902682542801,
+      "hem_z_m": 0.2920380234718323
+    },
+    {
+      "frame": 50,
+      "body_triangle_pairs": 41,
+      "back_y_max_m": 0.24284875392913818,
+      "hem_z_m": 0.2968689203262329
+    },
+    {
+      "frame": 60,
+      "body_triangle_pairs": 29,
+      "back_y_max_m": 0.24363721907138824,
+      "hem_z_m": 0.2927144169807434
+    },
+    {
+      "frame": 70,
+      "body_triangle_pairs": 17,
+      "back_y_max_m": 0.24084150791168213,
+      "hem_z_m": 0.28962141275405884
+    },
+    {
+      "frame": 80,
+      "body_triangle_pairs": 17,
+      "back_y_max_m": 0.23989640176296234,
+      "hem_z_m": 0.2883177697658539
+    },
+    {
+      "frame": 90,
+      "body_triangle_pairs": 31,
+      "back_y_max_m": 0.23967178165912628,
+      "hem_z_m": 0.2870553433895111
+    },
+    {
+      "frame": 100,
+      "body_triangle_pairs": 21,
+      "back_y_max_m": 0.23960059881210327,
+      "hem_z_m": 0.2874422073364258
+    }
+  ],
+  "protected_actor_world_surface_hashes": {
+    "Male_Peasant_Arms": "38d33bd3cec0ed01d2fd513249501d1ea7d9d15eb5439f83cdf501ef588e7de5",
+    "Male_Peasant_Body": "eccfdd429ef86334da6479231690a70bd4e1d130a64ddae38359811731e151ad",
+    "Male_Peasant_Legs": "1fdd9420b92b7f0242e025bcfa5045a2af0919ced84b22c6eb0428207e6a903f",
+    "CC0_Eyebrows": "689e432c7c07807e993d2d99740edf7f863784bbf3b77f89aa2a07fdc8fe00d0",
+    "CC0_Eyes": "0b9b51fb950758da4dae7d078d6c1785bbf9e085010e21a3430445644f846dfe",
+    "CC0_Head_Only": "aea912ee99ec5a021166233508ee0f874615fc1c994ef79c5f6c1aa9a3abdd24",
+    "Varangian_Armour_Torso": "69deeed96b8cb5d53766823f6baef4d42a6acf0a74907ad54df8cb718fa02645",
+    "Varangian_Armour_BG": "08c99513ed2846b925a1d3bb9318b816cd12b5dfb404cfb7257f028e04b142da",
+    "Varangian_Armour_Throat": "e91c90f494251b50d23ee6e2013ca24609e7233db1897220c5545856bfaa3f34",
+    "Lord_Helmet_Circle": "84557f6218535804fe1b5a6e8a64ef86c9b93f26bedb4ce8065dca8b4b5f5b1b",
+    "Lord_Helmet_Cylinder": "84798551c44cb53319c36ea28578f68adfe00b0fe348ea67a80aa1c258af1d13",
+    "Lord_Helmet_Cylinder.001": "9a25e8e6b732b3177e592d25e4da5c54c20c38d2f31020a739e046c22411946e",
+    "Lord_Helmet_Lips_Jan_27": "e8789db9450a080d812c2a5b0bd9ac3d9f9b706b2b1ad6a54992d840d7f4e913",
+    "Lord_Helmet_Plane": "3634010323b6048835ff3b959e5af0249fe7eacfa27c57ad7543a72c970d7d40",
+    "Lord_Helmet_Sphere": "aa896478007ca9da0eb2bb24b97e843f8f419b49f1c44c80babfa70d7b7ab097",
+    "Lord_Helmet_Sphere.001": "6aac9b0ef1ed74159917738b3b499872d91f8ae63c97f46362fb3d11c36356e8",
+    "Lord_Helmet_Sphere.002": "4ba15683c9ea2595fcc3be2f8a0f61230fec6a5ccf6431a3c6b109fa41b51bbf",
+    "Lord_R14_Lamellar_Torso": "2da3005d5d7e738be852cd1d2e0842795451a6a16b2b1cc6ec1bbe6bdf23cc6e",
+    "Lord_R14_Belt": "f7798b7f2390169b96272d45b0dc5f308e8a809c0f22c35f8fcd5492269436c4",
+    "Lord_R14_Buckle": "53da2e9905010713289b6a1e4d0e629bc078d3c3ebf02d88a1d13d2bbbded89d",
+    "Lord_R14_Waist_Cushion": "01bdbcc08ffd73f4cfc68ca19f94871f3da756afe69152b323927aba0ce3dfb7",
+    "Lord_R12_Articulated_Lamellar_Skirt": "761b3ce204bc63edab162c93223a0c3c8d1e69d8e58306b7519a003a2f7f8954"
+  },
+  "maximum_pin_error_m": 0.0,
+  "scope": "Static garment remake and actual native gravity settle. Original body/head/equipment/clasp/actions retained by reopening approved source. No moving-action cloth bake, sprites or install."
+}

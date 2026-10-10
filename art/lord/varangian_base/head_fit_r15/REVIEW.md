@@ -74,3 +74,9 @@ still has 46 upper-head triangle pairs; garment/cuirass pairs reduce from 595/21
 to 430/126. The front/side previews clear the reported exposed protrusions, but
 these remaining intersections are explicitly unresolved rather than certified
 invisible through every action. Full-motion clearance and author review remain open.
+
+## Later author verdict (2026-10-10)
+
+The author said 'Excellent!' after the R15 front/side close-ups and requested
+a cloak remake next. Head/helmet fitting is now 3D-APPROVED within that shown
+scope; see APPROVED_REVIEW.json. Full-motion clearance remains unapproved.

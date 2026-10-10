@@ -1,0 +1,26 @@
+{
+  "status": "PROPOSED",
+  "source_sha256": "a0f2bc2a275054f3b9ad5a2afb2c1b047ba3d7bc2673615c1ec5c3b1e72dc96a",
+  "candidate_sha256": "02d463f36682b28093e7bd7fbee6f7f5786b5c8e6570574ad57627d066acdd18",
+  "protected_actor_parts": 22,
+  "clasp_parts_preserved": 3,
+  "maximum_saved_native_replay_error_m": 2.7549939140679844e-07,
+  "nonadjacent_raw_self_pairs": 0,
+  "raw_self_pairs": [],
+  "actual_two_mm_shell_body_pairs": {
+    "Male_Peasant_Body": 8,
+    "Varangian_Armour_Torso": 3,
+    "Lord_Helmet_Cylinder.001": 54
+  },
+  "old_back_extent_m": 0.3218611776828766,
+  "new_back_extent_m": 0.240596848580995,
+  "boundary_edges": 128,
+  "cloth_vertices": 1073,
+  "cloth_faces": 1008,
+  "limitations": [
+    "One static pose and gravity settle only.",
+    "Remaining surface pairs explicitly recorded; not an all-action collision pass.",
+    "New moving-action cloth bakes required; body animations are not changed.",
+    "No sprites or installation; author shape review pending."
+  ]
+}
