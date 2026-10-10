@@ -1,0 +1,144 @@
+{
+  "status": "Diagnostic views only; author review open",
+  "source_scene": "art/cataphract/review/scale_tone_r88/_work/Cataphract_Full_Scale_Dark_Steel_R88.blend",
+  "source_sha256": "655ac4b03ab8bc5e8bbae08016fb62d5bb3682d98aea0163b0baf4e5ae32658f",
+  "method": "Unchanged R88 native scale model/pose/materials, hoplite-b lighting; camera changes only; no native save, sprites or installation",
+  "rows": [
+    {
+      "view": "front",
+      "angle_degrees": 0,
+      "path": "front.png",
+      "sha256": "c51ca7ee267ab3d12df202fdfd2dd08fb8d41d478d44573315acd38ff573d297",
+      "target": [
+        0,
+        -0.3,
+        1.94
+      ],
+      "direction": [
+        -0.0,
+        1.0,
+        -0.07
+      ],
+      "ortho": 1.25
+    },
+    {
+      "view": "front_left",
+      "angle_degrees": 45,
+      "path": "front_left.png",
+      "sha256": "c1454684a45676ddf4e4eabe71e2ddee93f0846f63d53f4abe9213b36569a913",
+      "target": [
+        0,
+        -0.3,
+        1.94
+      ],
+      "direction": [
+        -0.7071067811865476,
+        0.7071067811865476,
+        -0.07
+      ],
+      "ortho": 1.25
+    },
+    {
+      "view": "left",
+      "angle_degrees": 90,
+      "path": "left.png",
+      "sha256": "d472eb34968004d175345342dfd417e78620b7ae12ef0237991e676b64a98057",
+      "target": [
+        0,
+        -0.3,
+        1.94
+      ],
+      "direction": [
+        -1.0,
+        6.123233995736766e-17,
+        -0.07
+      ],
+      "ortho": 1.25
+    },
+    {
+      "view": "rear_left",
+      "angle_degrees": 135,
+      "path": "rear_left.png",
+      "sha256": "30e6197e0b24e3f45b49231d7ee4d780e97f6ea035a6be0814b8277395c15bf8",
+      "target": [
+        0,
+        -0.3,
+        1.94
+      ],
+      "direction": [
+        -0.7071067811865476,
+        -0.7071067811865475,
+        -0.07
+      ],
+      "ortho": 1.25
+    },
+    {
+      "view": "rear",
+      "angle_degrees": 180,
+      "path": "rear.png",
+      "sha256": "df1c2f32ca868703ce5937028655796c2647627e4ecd7f30b99118660aa8583c",
+      "target": [
+        0,
+        -0.3,
+        1.94
+      ],
+      "direction": [
+        -1.2246467991473532e-16,
+        -1.0,
+        -0.07
+      ],
+      "ortho": 1.25
+    },
+    {
+      "view": "rear_right",
+      "angle_degrees": 225,
+      "path": "rear_right.png",
+      "sha256": "0bbbfe9ff67dafb4c98268341d6f0bded0eae171146f798430f4cf1729ac176b",
+      "target": [
+        0,
+        -0.3,
+        1.94
+      ],
+      "direction": [
+        0.7071067811865475,
+        -0.7071067811865477,
+        -0.07
+      ],
+      "ortho": 1.25
+    },
+    {
+      "view": "right",
+      "angle_degrees": 270,
+      "path": "right.png",
+      "sha256": "ba315105306919a753b9f226cdaa966db70cabfb6e1c4c87e46bdb7c84bf006a",
+      "target": [
+        0,
+        -0.3,
+        1.94
+      ],
+      "direction": [
+        1.0,
+        -1.8369701987210297e-16,
+        -0.07
+      ],
+      "ortho": 1.25
+    },
+    {
+      "view": "front_right",
+      "angle_degrees": 315,
+      "path": "front_right.png",
+      "sha256": "312c538e1faa452717f19042c65c320596d329fc6b1b21b3e25b51b3310630b9",
+      "target": [
+        0,
+        -0.3,
+        1.94
+      ],
+      "direction": [
+        0.7071067811865477,
+        0.7071067811865474,
+        -0.07
+      ],
+      "ortho": 1.25
+    }
+  ]
+}
