@@ -4,6 +4,11 @@ Author: “Ok, get the bow sound working”. This explicitly reopens only bow
 release sounds after the broad withdrawal. Preserve10% nonfatal melee/projectile
 hurt filtering, all179 voice recordings and every other quarantined effect.
 
+**INSTALLED2026-10-09 at21:46 America/Chicago**, source`db1d3d0c1c60268de042b6a135fb026436dfca8b`.
+[Current receipt](../BOW_SOUND_INSTALL_2026-10-09.json): exact bow bank/config,
+4435 other plugin/config files preserved, whole ABI PASS26/5 and rollback dry-run
+PASS. No game launch/playback; startup/listening acceptance remains pending.
+
 The actual installed CombatAudio0.2.0 DLL is unchanged. Its startup selects
 `BowShots.dat` only with `BowCustomRotation=true`; the removed bank plus false
 setting currently give `HasWork=false`. Restore the exact hash-pinned archived

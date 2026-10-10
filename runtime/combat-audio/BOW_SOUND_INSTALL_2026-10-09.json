@@ -1,0 +1,68 @@
+{
+  "schema": "byzantine_bow_reactivation_install/1",
+  "state": "INSTALLED; author startup/listening pending",
+  "installedAt": "2026-10-09T21:46:43.497845-05:00",
+  "sourceCommit": "db1d3d0c1c60268de042b6a135fb026436dfca8b",
+  "bundleVersion": "2026.10.09.1",
+  "pluginVersionUnchanged": "0.2.0",
+  "pluginSHA256Unchanged": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839",
+  "files": {
+    "BepInEx/config/ByzantineCombatAudio.cfg": {
+      "before": "453b768284c97c70c8398560a0d4f4de664657e1c4c76257a6fb2ab25f931717",
+      "after": "3a17b73b2aad0f51cc9fe4501d4019deef4a94a98849638beab18851cdca1416"
+    },
+    "BepInEx/plugins/ByzantineCombatAudio/BowShots.dat": {
+      "before": null,
+      "after": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb"
+    }
+  },
+  "backup": "BepInEx/plugins_archive/bow-reactivation-20261009-214613",
+  "protectedFiles": 4435,
+  "dependencyCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-10T02:46:08.8869532+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "beforeABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "afterABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "probe": [
+    "PASS: 90030 installed-production bow constructor/parser/rotation/scope checks; RED disabled, GREEN restored. No hook or playback invoked.",
+    "Limits: Unity clip creation, live hook attachment/coexistence and physical audio require author launch/listening."
+  ],
+  "hurtPercent": 10,
+  "swordImpactCustomPercent": 0,
+  "otherEffectsQuarantined": true,
+  "allDialoguePreserved": true,
+  "gameStartedOrControlled": false,
+  "rollback": "transaction.py rollback --game <game> --receipt <receipt> --dry-run first; archives restored bow bank and returns only config to previous bytes",
+  "authorRequest": "Ok, get the bow sound working",
+  "priorQuarantineReceipt": "runtime/combat-audio/SOUND_QUARANTINE_CURRENT_2026-10-09.json",
+  "rollbackDryRun": "PASS: exact two-file outputs and previous config; no restoration performed",
+  "fileTransactionChecks": "PASS: four committed-export checks, including partial-copy and post-write rejection restoration",
+  "review": "Single-agent technical self-review; no independent review or live sound acceptance claimed",
+  "voiceBankSHA256": {
+    "BepInEx/plugins/ByzantinePreview/HopliteAudio/HopliteVoices.dat": "2475c74215506d871100b2a1057082bd1bd2188b8cc695e0ae32104791c7cf50",
+    "BepInEx/plugins/ByzantineUnits/SentinelVoices.dat": "03f66948e66226a0d8acbc0c22979fbed1ee1759906e95f4d4502d901f00e660",
+    "BepInEx/plugins/ByzantineUnits/VanguardVoices.dat": "5daaf15db575a3707b603461b36af2794b13df8ad8adb7524188acf236e8b0f3",
+    "BepInEx/plugins/ByzantineUnits/VarangianVoices.dat": "f4b733ee93c7b6f96eab870c3609166fe7fd411bd9bca4554f9aa8a03a422da8",
+    "BepInEx/plugins/ByzantineUnits/IconBearerVoices.dat": "d8ab51756009d38fa3685fb701650bc22afcc2a6a80c8c71bf69896c9f00b190",
+    "BepInEx/plugins/ByzantinePreview/BorderRiderVoices.dat": "e1b49b15d8fb2d7e460b65d5a4a6681f8441dd20993f4689607e22b8c0ea33ed",
+    "BepInEx/plugins/ByzantineUnits/FireSiphonerVoices.dat": "69cd86ffbdfa9aae3ce080ca0ee04cc92d8c9ba35c4947bc7ffa7363243d714b",
+    "BepInEx/plugins/ByzantineUnits/CataphractVoices.dat": "c19548d4d43186e8819cf2301552bac9d535ff74b8b09e2c221411dbf5f96522"
+  },
+  "voiceClipsPreserved": 179
+}
