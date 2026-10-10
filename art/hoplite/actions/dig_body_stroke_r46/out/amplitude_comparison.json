@@ -1,0 +1,69 @@
+{
+  "r45": {
+    "l": {
+      "elbow_flex_range_deg": [
+        11.318910945369677,
+        41.204912507853635
+      ],
+      "elbow_flex_excursion_deg": 29.88600156248396,
+      "max_hand_excursion_relative_shoulder_m": 0.10548087945270661,
+      "elbow_preparation_to_press_m": 0.13638287698649149
+    },
+    "r": {
+      "elbow_flex_range_deg": [
+        70.36831079200151,
+        119.47668790547618
+      ],
+      "elbow_flex_excursion_deg": 49.108377113474674,
+      "max_hand_excursion_relative_shoulder_m": 0.22412512669044832,
+      "elbow_preparation_to_press_m": 0.2210840891093199
+    },
+    "blade_range_m": [
+      -0.15592408180236816,
+      0.33338695764541626
+    ],
+    "blade_excursion_m": 0.4893110394477844
+  },
+  "r46": {
+    "l": {
+      "elbow_flex_range_deg": [
+        8.649176121466574,
+        107.23561604479016
+      ],
+      "elbow_flex_excursion_deg": 98.58643992332358,
+      "max_hand_excursion_relative_shoulder_m": 0.24925596674761535,
+      "elbow_preparation_to_press_m": 0.278953246614352,
+      "knee_flex_range_deg": [
+        18.696222173562543,
+        55.96168988892251
+      ]
+    },
+    "r": {
+      "elbow_flex_range_deg": [
+        89.90239910123869,
+        116.08466569948611
+      ],
+      "elbow_flex_excursion_deg": 26.182266598247423,
+      "max_hand_excursion_relative_shoulder_m": 0.27134076577518557,
+      "elbow_preparation_to_press_m": 0.42471667250789885,
+      "knee_flex_range_deg": [
+        19.113855797910265,
+        56.06912534947222
+      ]
+    },
+    "blade_range_m": [
+      -0.23201599717140198,
+      0.5882192850112915
+    ],
+    "blade_excursion_m": 0.8202352821826935
+  },
+  "checks": {
+    "left_arm_excursion_greater": true,
+    "right_arm_excursion_greater": true,
+    "knees_bend_more": true,
+    "blade_travel_greater": true,
+    "blade_enters_ground": true
+  },
+  "passed": true,
+  "scope": "Native joint measurements; does not establish author style or actual equipment contact acceptance."
+}

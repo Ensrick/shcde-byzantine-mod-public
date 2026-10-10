@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-09: R44 style looks good but barely moves; increase amplitude preserving correct grips and level T bar.",
-  "dig_motion_status": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
+  "latest_request": "2026-10-09: Correct inverted shovel scoop; bend knees more, lean over and move arms more.",
+  "dig_motion_status": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,58 +23,58 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
-    "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
-    "bytes": 1244755
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
+    "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
+    "bytes": 1474670
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_tgrip_amplitude_r45/README.md",
+  "current_review_notes": "art/hoplite/actions/dig_body_stroke_r46/README.md",
   "manifest": {
-    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/manifest.json",
-    "sha256": "dfe2edf5d85c381dc87cde663585a6be0ced7f7ee48b5afcd47e080d031c819a",
-    "bytes": 5282
+    "path": "art/hoplite/actions/dig_body_stroke_r46/manifest.json",
+    "sha256": "779661047c3b1c5268a03fab870afbcad140becacd065d793a43ec5cf472d920",
+    "bytes": 6260
   },
   "current_dig_candidate": {
-    "revision": "R45 larger T-grip stroke",
-    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
+    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
+    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
-      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
-      "bytes": 1244755
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
+      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
+      "bytes": 1474670
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
-      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
-      "bytes": 4721343
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
+      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
+      "bytes": 3999607
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
-      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
-      "bytes": 219910
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
+      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
+      "bytes": 220239
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
+    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
   },
   "current_shared_dig_candidate": {
     "state": "UNAPPROVED_REVIEW_BANK_EQUIPPED_CLEARANCE_OPEN",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
     "body_bank": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/shared_human_body_bank.json",
-      "sha256": "905babdc8b0db7ec71ffc7a28648db50b62c188bfee3108f438ad0aa250f6c7e",
-      "bytes": 3290470
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/shared_human_body_bank.json",
+      "sha256": "4e1e8cefb19ae96499ffce9fd833c5a42b60a81b361da4b6145d7dcb07d4ba50",
+      "bytes": 3299068
     },
     "fps": 60,
     "duration": 4.8,
@@ -82,25 +82,26 @@
     "frames": 289,
     "author_approved": false,
     "receiver_validation_required": true,
-    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
+    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
   },
   "preview": {
-    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
-    "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
-    "bytes": 4721343
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
+    "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
+    "bytes": 3999607
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Author larger-motion review; actual costume/grasp cleanup, dirt load/deposit, reverse fill and final game timing before accepted bank/sprite export.",
+  "next_work": "Author motion review; actual outfit/grasp cleanup, dirt load/deposit, reverse fill and final game timing before bank acceptance/export.",
   "current_direction_review": {
-    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
-    "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
-    "bytes": 219910
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
+    "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
+    "bytes": 220239
   },
   "limitations": [
-    "Actual costume crossings and actual finger/tool surfaces remain open; numeric center/role checks are limited evidence.",
-    "Empty shovel trial only; dirt load/deposit, reverse fill and final game timing remain open.",
-    "Reusable65-bone source is unapproved; each receiver needs anatomy, grip and costume review."
+    "Sampled actual costume crossings remain: LEFT coat589 crossing pairs/new skin faces112 maximum, RIGHT672/86; numeric native pass does not certify clothing or actual finger/tool surfaces.",
+    "Hip/ankle comfort is visually sampled; no new clinical complete-body limit certificate.",
+    "Empty shovel motion trial; dirt load/deposit, reverse fill and final game timing remain open.",
+    "Shared65-bone bank is unapproved; receiver anatomy/grips/costume review required."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -119,18 +120,21 @@
   "quarantine_retained": true,
   "author_feedback": {
     "date": "2026-10-09",
-    "on": "R44 native empty stroke",
-    "quote": "That's actually really good, but there's barely any motion.",
-    "verdict": "Positive style feedback; amplitude incomplete; R45 verdict pending."
+    "on": "R45 native empty stroke",
+    "quotes": [
+      "I just realized he's holding the shovel upside the animation needs more motion",
+      "Bend the knees more lean over, move the arms more"
+    ],
+    "verdict": "Correction requested; R46 verdict pending. R44 earlier positive style feedback retained in history."
   },
   "current_grip_study": {
     "state": "LEVEL_T_GRASP_ROLES_CHECKED_ACTUAL_SURFACES_OPEN",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
-    "scope": "LEFT underhand with8cm maximum axial change; RIGHT overhand fixed end-bar center; original40 fingers. Wrist tilt/turn within original caps."
+    "scope": "LEFT underhand/RIGHT overhand fixed bar center; original40 fingers. Native bounded wrist tilt/turn, max8cm LH axial travel; actual blade rolled independently."
   },
   "previous_grip_study": {
     "scene": {
@@ -194,7 +198,7 @@
       "author_quote": "You have the right elbow twisted to point up, visible from the side. The elbow should be nearing locked out"
     }
   ],
-  "accepted_detail_to_preserve": "Author likes R44 style. Preserve starting pose, correct underhand LEFT/overhand RIGHT grips, level T bar, non-dig approvals and original anatomy/fingers. R45 larger motion remains unapproved.",
+  "accepted_detail_to_preserve": "Original anatomy and source fingers, LEFT underhand/RIGHT overhand, level T bar and planted feet. Fixed hips/shallow knees superseded by latest more-knee/lean/arm direction. Non-dig approvals preserved; R46 pending review.",
   "sleeve_join": {
     "notes": "art/hoplite/sleeve_join_r1/README.md",
     "script": {
@@ -227,34 +231,34 @@
     "scope": "Model repair (master + installed patterns + dig branch); installed sprites unchanged until an approved export"
   },
   "current_motion": {
-    "revision": "R45 larger T-grip stroke",
-    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
+    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
+    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
-      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
-      "bytes": 1244755
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
+      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
+      "bytes": 1474670
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
-      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
-      "bytes": 4721343
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
+      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
+      "bytes": 3999607
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
-      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
-      "bytes": 219910
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
+      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
+      "bytes": 220239
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
+    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
   },
   "previous_motion": {
     "scene": {
@@ -492,34 +496,34 @@
     }
   },
   "current_arm_drive_study": {
-    "revision": "R45 larger T-grip stroke",
-    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
+    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
+    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
-      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
-      "bytes": 1244755
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
+      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
+      "bytes": 1474670
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
-      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
-      "bytes": 4721343
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
+      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
+      "bytes": 3999607
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
-      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
-      "bytes": 219910
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
+      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
+      "bytes": 220239
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
+    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
   },
   "historical_motion_r22": {
     "state": "SUPERSEDED; general direction acknowledged, stronger amplitude requested",
@@ -2415,34 +2419,34 @@
     "scope_confirmation": "We're just focusing on correcting the initial pose"
   },
   "current_static_initial_pose": {
-    "revision": "R45 larger T-grip stroke",
-    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
+    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
+    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
-      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
-      "bytes": 1244755
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
+      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
+      "bytes": 1474670
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
-      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
-      "bytes": 4721343
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
+      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
+      "bytes": 3999607
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
-      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
-      "bytes": 219910
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
+      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
+      "bytes": 220239
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Exact R44 corrected horizontal-T starting pose embedded in larger native trial.",
+    "scope": "Exact original character starting pose; actual corrected cup-side prop embedded in larger body/arm trial.",
     "frame": 1
   },
   "previous_author_feedback_r33": {
@@ -2578,11 +2582,11 @@
   },
   "current_static_initial_pose_r36": null,
   "active_full_motion_development": {
-    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
+    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
     "full_empty_stroke": true,
     "complete_loaded_dig_fill": false
@@ -2713,14 +2717,14 @@
   "unapproved_reusable_body_source": {
     "state": "UNAPPROVED_REVIEW_BANK_EQUIPPED_CLEARANCE_OPEN",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
     "body_bank": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/shared_human_body_bank.json",
-      "sha256": "905babdc8b0db7ec71ffc7a28648db50b62c188bfee3108f438ad0aa250f6c7e",
-      "bytes": 3290470
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/shared_human_body_bank.json",
+      "sha256": "4e1e8cefb19ae96499ffce9fd833c5a42b60a81b361da4b6145d7dcb07d4ba50",
+      "bytes": 3299068
     },
     "fps": 60,
     "duration": 4.8,
@@ -2728,7 +2732,7 @@
     "frames": 289,
     "author_approved": false,
     "receiver_validation_required": true,
-    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
+    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
   },
   "historical_static_limitations_r34_r36": [
     "New guard is conservative task protection, not clinical anatomy or visual approval. Historical source-only exception is never used for the candidate.",
@@ -2744,11 +2748,14 @@
   ],
   "latest_author_dig_correction": {
     "date": "2026-10-09",
-    "type": "R44_STYLE_GOOD_AMPLITUDE_TOO_SMALL",
-    "quote": "That's actually really good, but there's barely any motion.",
-    "scope": "Preserve style/grips, increase arm-driven movement."
+    "type": "INVERTED_SHOVEL_MORE_KNEES_LEAN_ARMS",
+    "quotes": [
+      "I just realized he's holding the shovel upside the animation needs more motion",
+      "Bend the knees more lean over, move the arms more"
+    ],
+    "scope": "Correct tool scoop and enlarge complete native body/arm action."
   },
-  "unapproved_reusable_body_source_motion_verdict": "R44 style positively reviewed; R45 larger amplitude proposed, no full action/equipment/game acceptance.",
+  "unapproved_reusable_body_source_motion_verdict": "R45 correction requested: tool inverted and motion too small; R46 body/arm motion pending verdict.",
   "previous_r36_ao_author_rejected_arm_thrust": {
     "state": "AUTHOR_REJECTED_ARM_THRUST",
     "scene": {
@@ -3296,34 +3303,34 @@
     }
   },
   "current_static_study": {
-    "revision": "R45 larger T-grip stroke",
-    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
+    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
+    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
-      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
-      "bytes": 34535524
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
-      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
-      "bytes": 1244755
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
+      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
+      "bytes": 1474670
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
-      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
-      "bytes": 4721343
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
+      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
+      "bytes": 3999607
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
-      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
-      "bytes": 219910
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
+      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
+      "bytes": 220239
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Exact R44 corrected horizontal-T starting pose embedded in larger native trial.",
+    "scope": "Exact original character starting pose; actual corrected cup-side prop embedded in larger body/arm trial.",
     "frame": 1
   },
   "r39_prior_current_metadata": {

@@ -1,0 +1,105 @@
+{
+  "source_revision": "d3d3c388873abcc284b37ad7915d6407817bf29c",
+  "feedback": [
+    "I just realized he's holding the shovel upside the animation needs more motion",
+    "Bend the knees more lean over, move the arms more"
+  ],
+  "interpretation": "Original fixed-hips/shallow-body task style superseded. Increase knees, body hinge and arm motion; fix actual tool cup orientation, protect original arm limits, native anatomy, planted feet and grasp roles.",
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
+    },
+    {
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_native.json",
+      "sha256": "7f316b0b621645a7a0e379496bfe663e113b15fc44b33af907006a3c2fc883a1",
+      "bytes": 948457
+    },
+    {
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
+      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
+      "bytes": 1244755
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/out/fresh_end_grip_aj.blend",
+      "sha256": "1d784445081875c6437e4f215ed6f5c84f267c3f24dc8bc67fbf3c868fc54139",
+      "bytes": 34024015
+    },
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "bytes": 18491498
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "bytes": 13778
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/native_both_arm_solver.py",
+      "sha256": "9fa46a5a05062cfee79ee86c99a65891a3e6e894e2d78ebf4f2dbe0ce3c5baa5",
+      "bytes": 4875
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/native_left_arm_solver.py",
+      "sha256": "b0e382bf2c168bdcb04ce5949dea09272fd7ac6bf9625dfb0cb6d12b94dd15c5",
+      "bytes": 32139
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+      "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755",
+      "bytes": 4238
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/author_marked_1_left.png",
+      "sha256": "35b3d6077692ac0cfa703ee4d8a2788d88e1481ad55c08ab8e73e6e008718dc7",
+      "bytes": 983884
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/author_marked_2_diagonal_front_right.png",
+      "sha256": "68ac025c86532b0c516d7314072c9f837b6bde232026a6b5d749c805c12886d0",
+      "bytes": 915770
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/author_marked_3_right.png",
+      "sha256": "8b43fdd2ad3b0d9e42e07f9a27a71fae61e8d0f621dd6f82aa240955b74f15dd",
+      "bytes": 1012294
+    },
+    {
+      "path": "art/hoplite/actions/dig_dgrip_reset_r43/source/model/shovel/Shovel.fbx",
+      "sha256": "f46333898e4dfc051130d05b48d850fe44bf6aef8acfd9c0970a157627a3cb4e",
+      "bytes": 104528
+    },
+    {
+      "path": "art/hoplite/actions/dig_reference_kaykit/donor_body_only/Dig_overview.jpg",
+      "sha256": "71f08eec22a5ca90be75580de6b613773671a8aa7b051f4587b41413fb344e90",
+      "bytes": 79791
+    },
+    {
+      "path": "art/hoplite/actions/dig_body_stroke_r46/native.py",
+      "sha256": "615a3c20f1ab4634cd54a12c02a70b21e2507b7f690e63ebef4b64978f473068",
+      "bytes": 2400
+    },
+    {
+      "path": "art/hoplite/actions/dig_body_stroke_r46/body.py",
+      "sha256": "28c3ff030e80bd358b62edd289a0b9046f5869d09c6f7c624e86e7bdd3f67c60",
+      "bytes": 2204
+    },
+    {
+      "path": "art/hoplite/actions/dig_body_stroke_r46/connected_contact.py",
+      "sha256": "366bded9ccb823104e185dd9dbe2126761939f1873c3b7b795ae9ef094e1fb3d",
+      "bytes": 1336
+    },
+    {
+      "path": "art/hoplite/actions/dig_body_stroke_r46/knots.json",
+      "sha256": "fabee6e39053beb5db6721c6ae7016cc060c02282e1eab30bce18346d6789283",
+      "bytes": 973
+    },
+    {
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/prop_orientation_before.json",
+      "sha256": "5e08b1b57dfedd5b9ce61131d50418e0d1d78e64da45438fde11590be22fa5c5",
+      "bytes": 2264
+    }
+  ]
+}

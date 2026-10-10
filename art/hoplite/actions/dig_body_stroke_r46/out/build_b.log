@@ -1,0 +1,11 @@
+MOTION_REFUSED [{"frame": 27, "t": 0.43333333333333335, "params": [-0.046221125096450606, 5.777640637056326, -2.888820318528163, 0.0, 0.0, 5.777640637056326, -5.777640637056326, -8.666460955584489, 11.555281274112652, 0.0, -0.005777640637056326, -1.1555281274112652, 0.0], "error": "Fixed grasp line/center fit refused r {'raised_elbow': 55, 'wrist_ellipse': 55}"}]
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Traceback (most recent call last):
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_r20\out\key\p14.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_dgrip_reset_r43\out\fresh_end_grip_aj.blend"
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_body_stroke_r46\build_motion.py", line 89, in <module>
+    (H/'out/motion_refusal.json').write_text(json.dumps({'knots':KNOTS,'frames_completed':len(rows),'refused':refused},indent=2)+'\n',encoding='utf-8');print('MOTION_REFUSED',json.dumps(refused),flush=True);raise RuntimeError('Motion original guard refusal')
+                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Motion original guard refusal
+
+Blender quit

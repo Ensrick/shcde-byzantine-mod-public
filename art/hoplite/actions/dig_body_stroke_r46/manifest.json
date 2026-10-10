@@ -1,0 +1,136 @@
+{
+  "schema": "hoplite_r46_body_arm_motion_review/1",
+  "status": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
+  "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open.",
+  "author_feedback": [
+    "I just realized he's holding the shovel upside the animation needs more motion",
+    "Bend the knees more lean over, move the arms more"
+  ],
+  "feedback_on": "R45 blade inversion and inadequate body/arm amplitude; no full action approval.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+    "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+    "bytes": 34670999
+  },
+  "baseline": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+    "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+    "bytes": 34535524
+  },
+  "inputs": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/inputs.json",
+    "sha256": "4d87ab848fefd57dd5734c72e3200e668c9fc646054be0eec56ae50094f4da2d",
+    "bytes": 4428
+  },
+  "preservation": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/preservation.json",
+    "sha256": "b9921d6cf5ec15d2c0672a7346b2d856dc7a8ab2925c52d8df41aa196f3ff65d",
+    "bytes": 2789
+  },
+  "saved_check": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
+    "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
+    "bytes": 1474670
+  },
+  "scoop_check": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/scoop_checks.json",
+    "sha256": "011668ef1c4def437e6cd8fb12a767abba9df7a7642e6c929515dd48150e5b7a",
+    "bytes": 5121
+  },
+  "amplitude_comparison": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/amplitude_comparison.json",
+    "sha256": "b19f153f1aad3a3373edb6f8b30867c7c01a16b52ae144db0d8f5549049f2f48",
+    "bytes": 2045
+  },
+  "preview": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
+    "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
+    "bytes": 3999607
+  },
+  "game_preview": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/game_loop.gif",
+    "sha256": "ae72a75dfb2dfb716844cd292e185dfbf82337ccdccf1917fcd4c41fa7c4d1d9",
+    "bytes": 3373291
+  },
+  "video": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.mp4",
+    "sha256": "2dcd7856183f00061afa642c552bc02dbcd70fd4d2610f35b5b04cf6dd2a5dd2",
+    "bytes": 570322
+  },
+  "video_receipt": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/video_receipt.json",
+    "sha256": "a2d826a0ed24129af9ff3d8e2938e0f826e799a6ef3e3b1e8220a5fe69f98302",
+    "bytes": 16480
+  },
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
+    "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
+    "bytes": 220239
+  },
+  "key_render_manifest": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/key_review/render_manifest.json",
+    "sha256": "ba7c1ff603c31bfd0e957ab74f0a797edf61cdbcfc5ec21b412c49591c18784e",
+    "bytes": 21360
+  },
+  "grip_render_manifest": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/grip_review/render_manifest.json",
+    "sha256": "16ee9218e5254c2290399d354fd8ff28b76b59da6402a8cbfad8760455b71a9f",
+    "bytes": 12076
+  },
+  "equipped_render_manifest": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/equipped_review/render_manifest.json",
+    "sha256": "49dfb378a677cc0807f2b9b6b0d3fef31243aaa29d290b6c15a10c37604c4ec9",
+    "bytes": 15448
+  },
+  "review_bank": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/out/shared_human_body_bank.json",
+    "sha256": "4e1e8cefb19ae96499ffce9fd833c5a42b60a81b361da4b6145d7dcb07d4ba50",
+    "bytes": 3299068
+  },
+  "timing": {
+    "fps": 60,
+    "duration_s": 4.8,
+    "frames": 289
+  },
+  "protected": "Character geometry/rests/weights and original40 fingers unchanged; original native arm limits retained. LEFT underhand with at most8cm axial accommodation, RIGHT overhand fixed end-bar center, level T crossbar, planted soles and spine-relative back shield. Original beginning/end pose preserved; actual tool geometry rigidly rolled180degrees about shaft to correct scoop side.",
+  "superseded_style": "Fixed pelvis/knees and shallow upper-body movement replaced per author direction, without altering original anatomical hard arm limits.",
+  "same_agent_second_pass": true,
+  "independent_review": false,
+  "native_mechanical_passed": true,
+  "native_samples": 577,
+  "loop_error": 1.8477439880371094e-06,
+  "equipped_geometry_passed": false,
+  "actual_grasp_surface_verified": false,
+  "geometry_summary": {
+    "l": {
+      "coat": 589,
+      "shield": 0,
+      "full_arm_shield": 0,
+      "maximum_new_skin_faces_vs_original": 112
+    },
+    "r": {
+      "coat": 672,
+      "shield": 0,
+      "full_arm_shield": 0,
+      "maximum_new_skin_faces_vs_original": 86
+    },
+    "shield_coat_crossing": 0,
+    "sample_count": 25,
+    "equipped_geometry_passed": false
+  },
+  "mesh_sample_count": 25,
+  "visual_review": {
+    "path": "art/hoplite/actions/dig_body_stroke_r46/VISUAL_REVIEW.md",
+    "sha256": "e4c8c89bcf1e55066ae18a6c4c4a7dea2ee287f922e9f9aa11ff161158f61bb2",
+    "bytes": 2555
+  },
+  "known_remaining": [
+    "Sampled actual costume crossings remain: LEFT coat589 crossing pairs/new skin faces112 maximum, RIGHT672/86; numeric native pass does not certify clothing or actual finger/tool surfaces.",
+    "Hip/ankle comfort is visually sampled; no new clinical complete-body limit certificate.",
+    "Empty shovel motion trial; dirt load/deposit, reverse fill and final game timing remain open.",
+    "Shared65-bone bank is unapproved; receiver anatomy/grips/costume review required."
+  ],
+  "author_approved": false,
+  "installed": false,
+  "installed_dig_fill": "B4 unchanged"
+}

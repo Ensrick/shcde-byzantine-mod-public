@@ -1,0 +1,11 @@
+MOTION_REFUSED [{"frame": 71, "t": 1.1666666666666667, "params": [0.07200493706597223, 12.111179681471835, 1.3335390444155095, -0.03377887490354938, -0.025334156177662038, 14.222359362943672, -18.444718725887345, -23.444718725887345, 9.444101592640818, 0.0, 0.02377887490354938, 2.2223593629436724, 0.0], "error": "l: no anatomical continuous elbow; rejected {'native_wrist_ellipse': 10, 'deviation_radial': 8, 'supination': 18, 'swivel_jump': 35, 'native_humerus_neutral_transported_roll_deg': 2}; bounded connected .25-degree rescue also refused {'native_wrist_ellipse': 72, 'supination': 10}"}]
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_r20\out\key\p14.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_dgrip_reset_r43\out\fresh_end_grip_aj.blend"
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_body_stroke_r46\build_motion.py", line 85, in <module>
+    (H/'out/motion_refusal.json').write_text(json.dumps({'knots':KNOTS,'frames_completed':len(rows),'refused':refused},indent=2)+'\n',encoding='utf-8');print('MOTION_REFUSED',json.dumps(refused),flush=True);raise RuntimeError('Motion original guard refusal')
+                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Motion original guard refusal
+
+Blender quit
