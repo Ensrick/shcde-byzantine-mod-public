@@ -1,0 +1,127 @@
+{
+  "schema": "border-rider-current-six-coat-review/1",
+  "source": "art/border_rider/review/upright_relaxed_cape_r137/_work/segmented/idle_loop_fit.blend",
+  "source_sha256": "ed2dd6841af89bd61cb87a744b489a04164df290748f57feddfeb3e79d7e10c3",
+  "action": "spear_relaxed",
+  "frame": 1691.0,
+  "coats": [
+    "Bay",
+    "Black",
+    "IronGrey",
+    "Chestnut",
+    "Palomino",
+    "White"
+  ],
+  "render_script_sha256": "80ac4c9d011767c9f9711a1cec154ea2873879361758bf666805105364dc2704",
+  "material_recipe_sha256": "cbc686f1bce5aa36c2e3f0193735e673aa94a147d2953f5c7a316cc8086efe4b",
+  "four_coat_recipe_sha256": "4b470b0ae39a40aa9d140c01cefdf1a506daa3ff9d31a83dd5d4fa053946efdc",
+  "texture_files_sha256": {
+    "kenchoo_bay.png": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1",
+    "kenchoo_black.png": "3def557c5f624ef84a1b584479350d39d2c6727b6b00f1c1fd6c8fad2c74d411",
+    "kenchoo_chestnut.png": "30fa0a2bf6fa5755dfe548b04e8a7d07f88e944c1ef8e6b040f579f5cb545a65",
+    "kenchoo_irongrey.png": "7bfe0b02e6ccf8e7422da39f1585f6a8ee1bd1f12904f6be3898c69000345f3b",
+    "kenchoo_source_packed.png": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1",
+    "semantic_uv_mask.png": "252d2edd7dceb13b336b94735d5aaffee233e8f72ae8979f0c91c877a4256212"
+  },
+  "views": {
+    "front_flank": 55.0,
+    "rear_flank": -125.0
+  },
+  "camera_elevation_degrees": 30,
+  "orthographic_scale_m": 5.3,
+  "camera_target_m": [
+    0,
+    0,
+    1.65
+  ],
+  "lighting": "hoplite-b",
+  "render_samples": 64,
+  "resolution": [
+    800,
+    800
+  ],
+  "protected_meshes": 98,
+  "protected_mesh_state_sha256": "e80ae51f1156165a30b5eb70f3142861f26c1dbee6b3fc55b66a912fe5341830",
+  "rest_display_topology_uv_weights_match": true,
+  "all_other_material_slots_unchanged": true,
+  "normal_roughness_metallic_specular_tint_unchanged": true,
+  "source_textures_unchanged": true,
+  "source_scene_unchanged": true,
+  "frames": [
+    {
+      "coat": "Bay",
+      "view": "front_flank",
+      "file": "frames/Bay_front_flank.png",
+      "sha256": "fde59258ca45c64fe0e8980d7b7383bf1618cfaba2daa47c3c4b8764cfbfd170"
+    },
+    {
+      "coat": "Bay",
+      "view": "rear_flank",
+      "file": "frames/Bay_rear_flank.png",
+      "sha256": "e33226b85c6320466948d6e2bb7843ffde5d45db81fdcb3d563def9a4451009e"
+    },
+    {
+      "coat": "Black",
+      "view": "front_flank",
+      "file": "frames/Black_front_flank.png",
+      "sha256": "effd401aa960044dac887fef6db758b48f1459d61c59bd945eab938666676207"
+    },
+    {
+      "coat": "Black",
+      "view": "rear_flank",
+      "file": "frames/Black_rear_flank.png",
+      "sha256": "a4b107431fe1e6c27024fca6a3ff01d6d36d9da18ad5810fe06bfa8c6a0fab74"
+    },
+    {
+      "coat": "IronGrey",
+      "view": "front_flank",
+      "file": "frames/IronGrey_front_flank.png",
+      "sha256": "cc10e805f93ca626859d8a69152774d78b14a90a5436718590555219c61e6010"
+    },
+    {
+      "coat": "IronGrey",
+      "view": "rear_flank",
+      "file": "frames/IronGrey_rear_flank.png",
+      "sha256": "5f8be407cb3f2640495c5868f1b3bd75dcd12b58d45bda29be3af75fb91731a1"
+    },
+    {
+      "coat": "Chestnut",
+      "view": "front_flank",
+      "file": "frames/Chestnut_front_flank.png",
+      "sha256": "1f8652d1faa7fbaa5ec6480dce334890f435cb96a7692446b455f73728461037"
+    },
+    {
+      "coat": "Chestnut",
+      "view": "rear_flank",
+      "file": "frames/Chestnut_rear_flank.png",
+      "sha256": "0098dcc74eb90e3e7e3c2f10ff9531aec947a05eff1d1ba74d87f632420007aa"
+    },
+    {
+      "coat": "Palomino",
+      "view": "front_flank",
+      "file": "frames/Palomino_front_flank.png",
+      "sha256": "4d7bde7932bc97e1998176ac469f7694366261a8d225c4c4a14cf083aedf3464"
+    },
+    {
+      "coat": "Palomino",
+      "view": "rear_flank",
+      "file": "frames/Palomino_rear_flank.png",
+      "sha256": "0b914b9de14d933ee394f41f97de38b58913b0f6ad2ba196345e5e1bd895a764"
+    },
+    {
+      "coat": "White",
+      "view": "front_flank",
+      "file": "frames/White_front_flank.png",
+      "sha256": "f76e38379a69222e04f315861d33ac29a7c2f394eee6adec1ab04e1a44cf56be"
+    },
+    {
+      "coat": "White",
+      "view": "rear_flank",
+      "file": "frames/White_rear_flank.png",
+      "sha256": "f0090bfd2ed06c601beb779e5891f47d54b31650289b8559656e965ea82a82b4"
+    }
+  ],
+  "scope": "Material-only static appearance review on current equipped model; no animation, sprites, runtime pool or installation changes",
+  "author_review": "pending",
+  "installed": false
+}
