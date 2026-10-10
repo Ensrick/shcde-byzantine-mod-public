@@ -7,7 +7,9 @@
   guarded named HUD field; the game assembly is unchanged.
 - Units0.1.60.2 / Garrison0.5.5.2,32 production-helper transition cases and exact
   compiled-scope/corruption checks. Keep hurt10%, all179 voices and four archived
-  packs unchanged. Installation and author QA recorded separately.
+  packs unchanged. Installed at2026-10-09T21:16:26-05:00 fromff3cefd2fbc7;
+  current receipt records the final versions and original seven-file backups.
+  Whole-install ABI passes26/5; author listening/rendering remains pending.
 
 ## 2026.10.09.1 (2026-10-09)
 

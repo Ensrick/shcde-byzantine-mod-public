@@ -39,7 +39,10 @@ inlines it into our two assemblies and validates the private **named** Int32
 `HUD_Main.scrollPosition` contract against the pinned actual managed game DLL.
 No game assembly is modified.32 actual-helper transition cases compare against
 the inspected native logic; HUD/Noesis output is modeled, not live acceptance.
-The correction preserves all other quarantine inputs and is installed separately.
+The correction is installed from ff3cefd2fbc71ee4a5cf9b24dcd6a1b5501f4619 at
+2026-10-09T21:16:26-05:00 and preserves all other quarantine inputs. The current
+seven-file state and original rollback backups are recorded in
+`../SOUND_QUARANTINE_CURRENT_2026-10-09.json`; the initial receipt remains history.
 
 ## Build, install and rollback
 
@@ -54,8 +57,10 @@ plugin scanning, never deleted. Every upgrade/config also has a verified backup.
 
 `transaction.py rollback --game <game> --receipt <receipt.json> --dry-run` verifies
 the current/backup hashes without restoring anything. Actual rollback reenables
-the withdrawn effects and requires explicit author direction. The generic ABI
-rollback's `newFiles` route is not used for these upgrades.
+the withdrawn effects and requires explicit author direction. The current
+receipt covers all seven original inputs, including the final two DLL versions.
+Its seven-file rollback dry-run and the separate quiet-UI two-file rollback
+dry-run pass; no rollback was performed.
 
 Every later install must preserve this quarantine: do not restore the four
 archived packs, set bow/shield percentages back on, undo the six compiled removals,
