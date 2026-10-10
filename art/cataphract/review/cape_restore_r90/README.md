@@ -31,3 +31,6 @@ The third flat-pattern trial still bunched with separate layered colliders and f
 
 
 Final seventh trial keeps the stable rider/mount exterior fields including the tail closure, and adds the actual curved saddle cantle as a separate rigid collider. Native output has no closure/cantle crossings; all-visible native audit reports only the same sewn shoulder-fold contacts. Source/extent/settle/contact/signature guards remain unchanged. Unstable sixth setup/recipe/raw remain under _work/exterior_full_saddle_unstable. Complete incident chronology and local process findings are in INCIDENT.md and PROCESS_REVIEW.md.
+
+
+Author verdict2026-10-10:3D-APPROVED shown static cape/clasp correction ("Much better, that is fixed"). Exact native/source/quote at author_approval.json. Earlier proposed descriptions remain history; full-action cloth fitting/other appearance combinations/export/game are not accepted by this verdict.

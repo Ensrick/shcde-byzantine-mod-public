@@ -1,0 +1,16 @@
+{
+  "status": "PASS reopened horse material-only scope",
+  "scene_sha256": "d471a063f66e3bc8c7ba5f8ff01db0bf049b658db9c9fdfc9874e50ed276c291",
+  "all_geometry_shape_keys_uvs_weights_poses_attachments_and_original_materials_preserved": true,
+  "r90_approved_cloth_and_clasp_preserved": true,
+  "changed_material_objects": [
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R8_Fitted_Throat_Neck_Armor",
+    "Cataphract_R9_Joined_Poll_Face_Armor",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure"
+  ],
+  "mesh_objects_checked": 139,
+  "materials_checked": 235,
+  "coverage": "Static appearance only; not all motions/variant wiring/export/game acceptance"
+}

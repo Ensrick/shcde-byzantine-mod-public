@@ -1312,3 +1312,8 @@ Keep the shown R16 colour pass: author "Ok, that's good." Native red gain1.40 an
 
 2026-10-10 Hoplite R49 approval direction: Author approves equipped Hoplite: "It's good, did we ever wire things up proper in-game". Preserve approved motion/back shield. Old B4 remains installed; native mapping/sprites/install and live acceptance of new dig are pending, separate from this3D approval.
 2026-10-10 author R149 correction: It can't be pointing that high up, and it can't be magically floating like 14 inches away from his back, it has to naturally rest. Go back, and follow the previous instructions more closely. Preserve earlier left-shoulder/back carry requirement; direct support contact and lower pole projection must be reviewed, not inferred from collision tests.
+
+
+## Cataphract matching scale barding (2026-10-10)
+
+The full scale-mail rider variant must use matching scale-mail horse armor. Lamellar riders keep their lamellar horse armor. Preserve the current horse armor coverage, leather-lined seams, saddle opening and team-colored tack. Source: author request2026-10-10; native appearance candidate at art/cataphract/review/horse_scale_r91/.

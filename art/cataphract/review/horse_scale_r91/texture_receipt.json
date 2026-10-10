@@ -1,0 +1,62 @@
+{
+  "method": "Identical untouched crop from original rider PBR maps; choose complete roughly four-scale/two-row repeat by edge mismatch search. No generated/repainted scales.",
+  "crop_pixels_top_left": [
+    544,
+    868,
+    876,
+    988
+  ],
+  "edge_mismatch_mse_sum": 0.021320054793054058,
+  "sources": {
+    "albedo": {
+      "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Armor001_albedo.jpeg",
+      "sha256": "559ba69faced8bfff5172cc264d03489a73dacbf361280c521b5088515f285b0"
+    },
+    "metallic": {
+      "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Armor001_metallic.jpeg",
+      "sha256": "15db010492ef5fcacb38da8cd66da5107ea7f46da9fd26793f8781cf34af1af5"
+    },
+    "roughness": {
+      "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Armor001_roughness.jpeg",
+      "sha256": "85443ed0bd03ff92a3c9d881a5cae278d4f0eeb7cf468d374c4f73cc2357ef76"
+    },
+    "normal": {
+      "path": "art/fire_siphoner/_source/fantasy_scaled_armor/textures/Armor001_normal.png",
+      "sha256": "639c5fa1ecbcade25ad6f33008b845cd27ed120c117be1d52eaa0d5d4958c163"
+    }
+  },
+  "tiles": {
+    "albedo": {
+      "path": "art/cataphract/review/horse_scale_r91/textures/albedo.png",
+      "sha256": "fd622682c61826d1d74ffe678406125aaf4dd0550d066dd893b6759dd03371ba",
+      "pixels": [
+        332,
+        120
+      ]
+    },
+    "metallic": {
+      "path": "art/cataphract/review/horse_scale_r91/textures/metallic.png",
+      "sha256": "f26caee6c464e17a2abc0e440955ea8c5868cb193086b3fa6d9bc37dd1b7f583",
+      "pixels": [
+        332,
+        120
+      ]
+    },
+    "roughness": {
+      "path": "art/cataphract/review/horse_scale_r91/textures/roughness.png",
+      "sha256": "9143e755ce8828598bcdc88c137fcb121b075857ec0fd1df2d39acdfe6aaa2f2",
+      "pixels": [
+        332,
+        120
+      ]
+    },
+    "normal": {
+      "path": "art/cataphract/review/horse_scale_r91/textures/normal.png",
+      "sha256": "979333827c64ab3d761322b11e11de57d666d23efe48d4a02c6b04563a22630b",
+      "pixels": [
+        332,
+        120
+      ]
+    }
+  }
+}

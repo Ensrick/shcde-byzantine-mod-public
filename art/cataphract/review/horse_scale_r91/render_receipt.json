@@ -1,0 +1,107 @@
+{
+  "method": "Actual saved-native Cycles, fixed hoplite-b lighting and original steel/team shaders; no raster repaint",
+  "rows": [
+    {
+      "path": "before_mounted.png",
+      "sha256": "e56a9c36b9a0327349ec811b26e5cfc1ce6815239a1cabfb8bd35faa0712430b",
+      "phase": "before",
+      "view": "mounted",
+      "target": [
+        0,
+        -0.3,
+        1.13
+      ],
+      "direction": [
+        -0.7,
+        1,
+        -0.28
+      ],
+      "ortho": 3.3
+    },
+    {
+      "path": "after_mounted.png",
+      "sha256": "08444f3eab220a16f079919c1278e741ae1d7d6ec958962ec21a997888ee4a27",
+      "phase": "after",
+      "view": "mounted",
+      "target": [
+        0,
+        -0.3,
+        1.13
+      ],
+      "direction": [
+        -0.7,
+        1,
+        -0.28
+      ],
+      "ortho": 3.3
+    },
+    {
+      "path": "after_front.png",
+      "sha256": "4f9df82e95747df7e36acaef9bf684fb19b6ac5eea1f75019437190834507c66",
+      "phase": "after",
+      "view": "front",
+      "target": [
+        0,
+        -0.3,
+        1.13
+      ],
+      "direction": [
+        0,
+        1,
+        -0.16
+      ],
+      "ortho": 3.3
+    },
+    {
+      "path": "after_side.png",
+      "sha256": "b861209906fb586ea9a793b47a169d5a073194e58e623c768f4975d78bcc4a50",
+      "phase": "after",
+      "view": "side",
+      "target": [
+        0,
+        -0.3,
+        1.13
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.12
+      ],
+      "ortho": 3.3
+    },
+    {
+      "path": "after_rear.png",
+      "sha256": "c9e3463cb74fb2e223be15573c550b5fafe6aca788b0149968307f2d15910fba",
+      "phase": "after",
+      "view": "rear",
+      "target": [
+        0,
+        -0.3,
+        1.13
+      ],
+      "direction": [
+        0,
+        -1,
+        -0.16
+      ],
+      "ortho": 3.3
+    },
+    {
+      "path": "after_detail.png",
+      "sha256": "10135c73a98ceeb7bf16b7e28a9522ea84c9d5f629bc32b4575412d38455d572",
+      "phase": "after",
+      "view": "detail",
+      "target": [
+        0,
+        -0.67,
+        1.5
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.12
+      ],
+      "ortho": 1.75
+    }
+  ]
+}

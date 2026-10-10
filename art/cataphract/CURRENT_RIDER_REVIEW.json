@@ -109,10 +109,10 @@
   "shield_elbow_status": "R81 shown static elbow pose 3D-APPROVED 2026-10-10: author Much better, what do we need to do next? Scene 0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1. Next: fit shield handle/straps to original fist/forearm, carry the accepted coupled elbow calibration into affected animations and review full actions. Restore triangular shield catalog before sprite export. No export/install/game acceptance. Latest equipped/cutaway static shield previews also accepted 2026-10-10, author Looks good; existing handle offset remains documented, not positive-contact certification.",
   "shield_elbow_author_approval": "art/cataphract/review/shield_elbow_r81/author_approval.json",
   "equipped_shield_author_approval": "art/cataphract/review/shield_elbow_r81/equipped_shield_approval.json",
-  "scale_outfit_review": "art/cataphract/review/cape_restore_r90/README.md",
-  "scale_outfit_scene": "art/cataphract/review/cape_restore_r90/_work/Cataphract_Scale_Restored_Cape_Clasp_R90.blend",
-  "scale_outfit_scene_sha256": "a2bfe01f54508bdfc95d6b143ec20c3668961c032de8eef95a4b437b9e08fd6a",
-  "scale_outfit_status": "PROPOSED R90 static scale cape/clasp restoration,2026-10-10: recovered earlier draped cape with original topology/UV/material, fitted sewn shoulder edge and seated unchanged gold disk. Native Cloth with flat tailoring and exterior fields against current rider/horse/saddle including separate tail closure; no output pushout. Final source and actual settling/contact diagnostics in scene_receipt.json/contact_locations.json. Reopened original body/rig/fist/armor tone/helmet/horse/material signatures retained. Eight native before/after/close/context views self-reviewed; failed native trials preserved. Shoulder sewn-fold contacts documented, no collision-free claim. Static author verdict/full-motion rebakes/other appearances/sprites/export/game OPEN; no install. art/cataphract/review/cape_restore_r90/README.md",
+  "scale_outfit_review": "art/cataphract/review/horse_scale_r91/README.md",
+  "scale_outfit_scene": "art/cataphract/review/horse_scale_r91/_work/Cataphract_Matching_Scale_Horse_R91.blend",
+  "scale_outfit_scene_sha256": "d471a063f66e3bc8c7ba5f8ff01db0bf049b658db9c9fdfc9874e50ed276c291",
+  "scale_outfit_status": "PROPOSED R91 matching horse scale material,2026-10-10: all five active horse armor shells use original rider scale PBR crop and exact R88 dark-steel graph. Existing UVs mapped at rider-calibrated tile156.97x53.51mm. All geometry/shape keys/UVs/weights/rigs/poses/attachments/original shaders and R90 approved cape/clasp preserved on reopened native. Six fixed native before/after/front/side/rear/detail renders self-reviewed. Static author verdict/full-action combinations/gold/variant wiring/export/game remain OPEN; no install. art/cataphract/review/horse_scale_r91/README.md",
   "scale_outfit_rejected_r82": {
     "review": "art/cataphract/review/vanguard_scale_r82/README.md",
     "status": "REVISE author explicitly wants FULL original scale model, not Vanguard variant",
@@ -159,12 +159,16 @@
   "scale_tone_receipt": "art/cataphract/review/scale_tone_r88/scene_receipt.json",
   "scale_helmet_fit_inherited": "Exact R87 geometry/placement preserved; helmet fitting author review remains pending.",
   "scale_cape_review": "art/cataphract/review/cape_restore_r90/README.md",
-  "scale_cape_status": "PROPOSED R90 static scale cape/clasp restoration,2026-10-10: recovered earlier draped cape with original topology/UV/material, fitted sewn shoulder edge and seated unchanged gold disk. Native Cloth with flat tailoring and exterior fields against current rider/horse/saddle including separate tail closure; no output pushout. Final source and actual settling/contact diagnostics in scene_receipt.json/contact_locations.json. Reopened original body/rig/fist/armor tone/helmet/horse/material signatures retained. Eight native before/after/close/context views self-reviewed; failed native trials preserved. Shoulder sewn-fold contacts documented, no collision-free claim. Static author verdict/full-motion rebakes/other appearances/sprites/export/game OPEN; no install. art/cataphract/review/cape_restore_r90/README.md",
+  "scale_cape_status": "R90 shown static cape/clasp3D-APPROVED2026-10-10, author Much better, that is fixed. Exact source756e929e and nativea2bfe01f; scope limited to shown cape/clasp. Full actions/export/game remain open. art/cataphract/review/cape_restore_r90/author_approval.json",
   "scale_cape_receipt": "art/cataphract/review/cape_restore_r90/scene_receipt.json",
   "scale_tone_r88_preserved": {
     "review": "art/cataphract/review/scale_tone_r88/README.md",
     "scene": "art/cataphract/review/scale_tone_r88/_work/Cataphract_Full_Scale_Dark_Steel_R88.blend",
     "sha256": "655ac4b03ab8bc5e8bbae08016fb62d5bb3682d98aea0163b0baf4e5ae32658f",
     "status": "R88 tone and R87 helmet preserved; earlier approvals/status separate."
-  }
+  },
+  "scale_cape_author_approval": "art/cataphract/review/cape_restore_r90/author_approval.json",
+  "scale_horse_armor_review": "art/cataphract/review/horse_scale_r91/README.md",
+  "scale_horse_armor_receipt": "art/cataphract/review/horse_scale_r91/scene_receipt.json",
+  "scale_horse_armor_rule": "Full scale rider pairs with matching scale horse armor; lamellar rider retains original lamellar horse armor. R91 static proposal only; runtime pool not yet changed."
 }
