@@ -11,7 +11,7 @@ import commit_budget
 H=Path(__file__).resolve().parent;R=H.parents[2]
 sys.path.insert(0,str(H.parent/'game_ready_r135'));import resources
 ap=argparse.ArgumentParser();ap.add_argument('--plan',type=Path,required=True)
-ap.add_argument('--triangle',action='store_true');ap.add_argument('--workers',type=int,choices=[1,2],default=2);a=ap.parse_args()
+ap.add_argument('--triangle',action='store_true');ap.add_argument('--workers',type=int,choices=[1,2,4],default=4);a=ap.parse_args()
 plan=json.loads(a.plan.read_text());O=Path(plan['output'])
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 provider=H.parent/'game_ready_r135/resume_pattern_banks.py'
@@ -27,7 +27,7 @@ def acquire_budget(job,cap):
   if stop.is_set():raise RuntimeError('Export stopped after a retained unexpected failure')
   with gate:
    state=resources.snapshot(O)
-   if state['availableCommitBytes']>=commit_budget.required(cap,active,time.monotonic()) and state['diskFreeBytes']>=8*2**30:
+   if len(active)<2 and state['availableCommitBytes']>=commit_budget.required(cap,active,time.monotonic()) and state['diskFreeBytes']>=8*2**30:
     active[job]=cap;return
   time.sleep(15)
 def export(group,pattern):

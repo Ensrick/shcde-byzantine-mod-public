@@ -12,7 +12,9 @@ less than6GiB private memory. Starts reserve the new child's cap,3GiB system
 headroom and the unallocated portion of each existing owned child's cap.
 Fresh watchdog telemetry prevents double-counting already allocated memory;
 missing/stale telemetry reserves the entire cap. It never touches foreign
-processes. Completed sources/frames/shadows are verified before reuse. Resource
+processes. Four bank workers overlap the unchanged CPU finisher with rendering;
+the serialized allocation gate permits at most two Blender children. Completed
+sources/frames/shadows are verified before reuse. Resource
 interruptions preserve partial outputs; unexpected failures stop for review.
 
 After all234 finished banks, commit this delivery code and run:

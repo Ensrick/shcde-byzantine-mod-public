@@ -18,7 +18,7 @@ dig,tri=map(read,[a.dig_plan,a.triangle_plan]);nd,nt=count(dig),count(tri)
 status=read(H.parent/'game_ready_r137/STATUS.json')
 status.update(state='R135 COMPLETE / CURRENT DIG AND TRIANGLE EXPORT ACTIVE; NOT INSTALLED',finishedR135Banks=108,
  R135Session=None,R135ControllerPID=None,digExportStarted=True,finishedDigBanks=nd,expectedDigBanks=9,finishedTriangleBanks=nt,expectedTriangleBanks=117,
- serializedDigQueue='R138 bounded controller, at most2 own children,10GiB per-child cap and3GiB remaining commit watchdog. No automatic install.',
+ serializedDigQueue='R138 bounded controller: at most2 own Blender children,8GiB initial/10GiB retry cap and3GiB remaining commit watchdog. CPU finishers overlap rendering. No automatic install.',
  nativeFacingPreflight='Actual corrected receiving-source RED/GREEN120 complete poses PASS; actions unchanged.',
  availableResources={'meaning':'Author closed SHCDE; no desktop/game/foreign process mutation. Actual bounded child receipts retained.'},
  currentDelivery='art/vanguard/game_ready_r138/DELIVERY.md',digQueuePID=None,promotionReady=False,gameWrites=False)
