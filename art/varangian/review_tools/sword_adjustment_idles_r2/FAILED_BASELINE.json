@@ -1,0 +1,16 @@
+{
+  "author_report": "No, not like that, a little more jerky, like he's adjusting. Slightly bigger more jerky human motion. Two separate ones. one for the shield and one for the sword",
+  "failed_candidate": "art\\varangian\\review\\sword_fidget_idle_r1\\candidate.blend",
+  "candidate_sha256": "04b5cc48d8877ef2d7b6babf88ae2f3c1a585c27097a6be96165be4fd4a2e0fb",
+  "preservation": "All previous native scenes/media/logs/helpers retained in original folders, no overwrites. No installed version changed.",
+  "prior_commit": "fc422bbf72",
+  "frozen_files": {
+    "art\\varangian\\review\\sword_fidget_idle_r1\\candidate.blend": "04b5cc48d8877ef2d7b6babf88ae2f3c1a585c27097a6be96165be4fd4a2e0fb",
+    "art\\varangian\\review\\sword_fidget_idle_r1\\manifest.json": "1c8d3468d01164d2676aaef1bc67945e7b84fb0e0049c93dd5d08a93f57cb967",
+    "art\\varangian\\review\\sword_fidget_idle_r1\\build_receipt.json": "37d906e92b1a4d6a0d627a0c6bb43c2881953d51ec91ad4b9b266018cd123b85",
+    "art\\varangian\\review\\sword_fidget_idle_r1\\idle_game.mp4": "4bb6f23dbdc24e5b7fa38ba7fb365c92d14f1594eaf9f779e4171ea3e5ea21d2",
+    "art\\varangian\\review\\sword_fidget_idle_r1\\idle_quarter.mp4": "f4115997d333a7dd5a5d730578576edc7b3b9d1fd44ff543b725b9d749267e31",
+    "art\\varangian\\review\\sword_fidget_idle_r1\\idle_side.mp4": "94a8743bc676f17c8892f58ffb4c3965a39455472600fbcd040defd190453146"
+  },
+  "audit": "Observed author rejection of combined smooth envelopes; builder sin^4 windows 58 and56 frames produces gradual movement. Prior checks validated preservation/contacts but did not enforce separate events or sudden adjustment timing. Hypothesis: short asymmetric lift/check/settle timing with larger elbow excursion will read as adjusting; author verdict required."
+}

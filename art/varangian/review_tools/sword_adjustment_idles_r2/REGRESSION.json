@@ -1,0 +1,66 @@
+{
+  "baseline_sha256": "04b5cc48d8877ef2d7b6babf88ae2f3c1a585c27097a6be96165be4fd4a2e0fb",
+  "baseline_rejected_smooth_combined": {
+    "shield": {
+      "max_local_excursion_deg": 6.000009832070759,
+      "max_half_frame_speed_deg_per_s": 12.678107657491328
+    },
+    "sword": {
+      "max_local_excursion_deg": 5.9999944749769005,
+      "max_half_frame_speed_deg_per_s": 13.140011337521392
+    }
+  },
+  "red": "Baseline has one combined action; its smaller/slow forearm movement fails requested two-action/larger/quick-adjustment contract.",
+  "candidates": {
+    "shield": {
+      "candidate_sha256": "2d719adb2788e69e3d64007c26739f660e1ab69c0529a075a1f9e1ed4cb7f183",
+      "actual_active_forearm": {
+        "max_local_excursion_deg": 19.44000632014947,
+        "max_half_frame_speed_deg_per_s": 86.17583400451693
+      },
+      "other_arm_local_excursion_deg": 2.9415723724276325e-05,
+      "actual_sampled_cloak_triangle_max": 0,
+      "actual_equipment_contact_maxima": {
+        "weapon": {
+          "Varangian_Armour_Torso": 0,
+          "Varangian_Armour_BG": 24,
+          "CC0_Head_Only": 0,
+          "Male_Peasant_Arms": 497
+        },
+        "shield": {
+          "Varangian_Armour_Torso": 57,
+          "Varangian_Armour_BG": 144,
+          "CC0_Head_Only": 0,
+          "Male_Peasant_Arms": 0
+        }
+      },
+      "samples": 181
+    },
+    "sword": {
+      "candidate_sha256": "5472bda454bed2eca729f23ccfdba5968a83416afca5b8532e0b65ed264c7770",
+      "actual_active_forearm": {
+        "max_local_excursion_deg": 23.760016643183913,
+        "max_half_frame_speed_deg_per_s": 105.91784230783425
+      },
+      "other_arm_local_excursion_deg": 1.4021216093481723e-05,
+      "actual_sampled_cloak_triangle_max": 0,
+      "actual_equipment_contact_maxima": {
+        "weapon": {
+          "Varangian_Armour_Torso": 0,
+          "Varangian_Armour_BG": 24,
+          "CC0_Head_Only": 0,
+          "Male_Peasant_Arms": 497
+        },
+        "shield": {
+          "Varangian_Armour_Torso": 57,
+          "Varangian_Armour_BG": 144,
+          "CC0_Head_Only": 0,
+          "Male_Peasant_Arms": 0
+        }
+      },
+      "samples": 181
+    }
+  },
+  "status": "QUANTITATIVE_TIMING_SEPARATION_AND_SAMPLE_CONTACT_GATES_PASS_AUTHOR_PENDING",
+  "limits": "Larger/faster local excursions and separate arms are measurable; human naturalness/jerkiness remains a visual author verdict. Kinematic cloak; inherited pommel/shield contacts remain open. No containment or continuous collision proof."
+}
