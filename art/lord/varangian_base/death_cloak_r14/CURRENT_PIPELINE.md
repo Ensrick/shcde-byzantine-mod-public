@@ -5,6 +5,13 @@ helmet intersections). No complete new death replay or author-review proposal
 exists. See RESUMED_REPAIR.md and REJECTED_REFINED_SPRING_V1.json. The separate
 helmet-only convex-core study is input diagnostics; no successful solve claimed.
 
+Later checkpoint: collision_quality_v1 is also REJECTED140 (82 helmet pairs).
+Rigid120 input crosses a helmet piece on39 fully fixed polygons at49 poses.
+The current separate `feasible_shoulders_v1` releases77 neck supports and fixes
+43 original shoulder/back/clasp supports. Original target data, body/action,
+safe V5 rest and actual full-shell/body/floor gates retained; complete native
+and visual review pending. See the latest section of RESUMED_REPAIR.md.
+
 This supersedes the static join/fit route in REPRODUCE.md. All earlier recipes
 and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.

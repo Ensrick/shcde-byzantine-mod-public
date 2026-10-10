@@ -1,0 +1,50 @@
+{
+  "state": "REJECTED",
+  "failure": {
+    "state": "REJECTED",
+    "frame": 140,
+    "crossings": {
+      "Lord_Helmet_Cylinder.001": 82
+    },
+    "minimum_z_m": 0.21451802551746368,
+    "reason": "Actual2mm display shell fails body/gear/floor during native bake"
+  },
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "artifacts": {
+    "contact_quality_setup_audit.json": "fe09b1f08291fc2c9c35cf673d7be0f07b076ea3efef5bce54f24565234feaac",
+    "effective_recipe.py": "056b7164375d919bc9f00e1c2f4843b46235d5be48ed960b9730e8ae2ddc4b46",
+    "evaluated_attachment_targets_full_v3.json": "7b823d705acde2474e6b3b132a7768e62a427690013e73ffce1c3d99c81fdd0e",
+    "guard_only_scene_audit.json": "3004d8b91ff5ec7831a2892bf91d216b5af06f18509e0ce119ba9420a05fd54a",
+    "initial_fitted_rest_gate.json": "2aba182e8da8b32190e32d3fa3e9b377df763d21ed1a00b63bbaf562f14ea01a",
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "401568c88938215338b7b35097547afd22af4f4932856c4537441d02b934623d",
+    "native_shell_checkpoints.json": "86baa1757e043227ff0c7b13aceed771edffe17b24b895ef54e0cf316b495490",
+    "outer_guard_saved_audit.json": "a530d0411480c5139782e5fd0f095e3772ff079b97a9da47ea9f2de6dd8425c8",
+    "preview_120.json": "4d739be9d4f80ca7f3b16eb8314efa079a4623fc304a3a699cad00ee28eb6ad9",
+    "preview_120.npz": "6b045924ab683b584d983a0c80d00eb8a083773cb0052d9b6d5e21fb4f4f51a9",
+    "preview_130.json": "c0a47f385bb5f517850f367a622e94f52ada4dfd5d7905f6cd681bbc92533ab7",
+    "preview_130.npz": "04cda7ad575f35200ae1f17b3648a03d1c073768385d68753c0ca21297e4c027",
+    "preview_140.json": "6244e9aa52496db4ec72aeaa76bea064fbcd41c95bdbe235ac4f9a4b071cd52a",
+    "preview_140.npz": "2146aae7ecf376c0c39ea01e9b7b568454ab616ccc3146ad434876ca1a51a3a6",
+    "progress.json": "55121935c86d1d70bb79d423b1547a07dd64d1a274266fcc33eb2e3471ea8bf5",
+    "protected_sources_recheck.json": "7156a94f55853fb24a594e89b340a45a6942d36216de41260d6488e556f105d5",
+    "refined_initial_structure.json": "56acb7f300e6d760b2113ebbb1aaf908d55c17f8c12a2aa048b1c368c601f646",
+    "refined_patch_setup.json": "7c740edee13cb5fca71d453df88224e5d89d456b804ff55172d3095821dbe834",
+    "refined_physical_input.npz": "6d2aa6c78de0dcb647fb82870be1e8497b7c7d6c72e4df00549b44b0b74fedb5",
+    "rejection.json": "201714a8bb5e382b74d81bf93352ab930f86c456299bc92069ec75b615ad821f",
+    "shoulder_target_audit.json": "af9107d11308236759f6547007b0402be38d577037920d0d6515846fbb330298",
+    "soft_goal_setup.json": "3e8f9bc5ea7c235e6a09ec8e6103ed07514e5fa43f5e02b07ecd9c15eb95e867"
+  },
+  "native_logs": {
+    "lord_death_r14_collision_quality_v1.log": "97bbb59b7b6d03c11aa43d1e6c37b1569794ce731c862ece77f6e3864004ddfc",
+    "lord_death_r14_collision_quality_v1.err": "7c9d54929221c4765e7304eb2fe06f02e68eeede5b54149a5a16afe73f8783d9"
+  },
+  "collector_error": {
+    "script": "record_contact_phase_regression_v1.py",
+    "sha256": "b0c192a749a29f444933b780134520449f02a23b3b84aa39746bf49747c03e6e",
+    "error": "KeyError: crossings; actual native-shell receipt uses contacts. No phase receipt was written."
+  },
+  "finding": "Collision iterations12->48 clear earlier frame130 but still fail frame140. No complete action or correction established.",
+  "next_investigation": "Fully pinned collar-face safety and exact original attachment following, preserving original source body and all target trajectories.",
+  "scope": "Private failed cloak only; no sprites/export/install or author review proposal."
+}

@@ -433,3 +433,32 @@ input/seam and saved810-vertex envelope audits pass. Actual evaluated targets
 at768 times also pass, maximum error0.146micrometres. This is still a native
 trial, not a review-ready repair. Complete action/contact/floor and visual gates
 remain mandatory, with a60-minute hidden/two-thread process limit.
+
+The trial is now REJECTED at140:82 actual helmet intersections. It clears130
+only; no complete repair. REJECTED_CONTACT_QUALITY_V1.json freezes final evidence
+and the failed partial-phase collector (wrong JSON field, no receipt written).
+
+## Feasible shoulder/back/clasp attachments
+
+Rigidly fixing all120 old supports is unsafe. `preflight_fixed_collar_faces_v1.py`
+finds49 unsafe poses, then V2 repeats using complete original polygons (avoiding
+triangles whose fourth quad corner could remain free).39 wholly fixed polygons
+still cross Lord_Helmet_Sphere.001 at49 poses, starting181.5. This is a reproduced
+input overconstraint; it does not by itself prove the earlier140 failure's cause.
+The point-only minimum-distance gate did not protect complete fixed surfaces.
+
+`native_feasible_shoulders_v1.py` releases77 neck-bone supports and holds43
+shoulder/back/clasp points exactly. Their original trajectories, all120 stored
+target keys, V5 initial rest, refined layout, body/action/gear and collision
+geometry/settings stay unchanged. The43-mask has no wholly pinned polygons;
+that removes this particular rigid span, not a physical-clearance certificate.
+New setup audits check both actual membership/weights and unchanged complete
+input/controller/settings. Original body/shell/floor rejection gates remain.
+All444 actual physical attachment positions are measured after a completed solve.
+
+This differs from the earlier43-support probe: the older probe used the unfitted
+start and old helmet response; it failed140 and remains rejected. Current input
+has a separately verified complete2mm-shell-clear V5 rest, exact sole outer
+helmet envelope, local physical refinement and actual-body collider audits.
+No rejected core or extra six-point binding is used. It is still a private
+trial, with no complete review candidate, sprite export or installation.
