@@ -1,0 +1,781 @@
+{
+  "recorded_utc": "2026-10-10T17:44:36.587183+00:00",
+  "user_request": "Rotate THE WEAPON in his grip about it's long axis",
+  "state": "DIAGNOSTIC_ANGLE_ONLY_CONTACTS_PENDING",
+  "author_review": "pending",
+  "interpretation": "Apply earlier two30degree inward requests to weapon alone,60degrees inward from restored90degree blade checkpoint, total30degree axial roll from source. No change to hand/wrist.",
+  "checks": {
+    "hand_restored_from_original_source": true,
+    "hand_basis_error": 5.960464477539063e-08,
+    "hand_world_error": 2.384185791015625e-07,
+    "actual_hand_vertex_count": 1005,
+    "hand_skin_max_displacement_m": 0.0,
+    "right_arm_and_fingers_basis_unchanged": true,
+    "wrist_roll_degrees": 0,
+    "blade_carry": "Weapon alone rolled about its own long localZ axis with origin and blade direction fixed; cumulative60degree inward target from restored90degree checkpoint",
+    "physical_clearance_passed": false,
+    "state": "DIAGNOSTIC_ANGLE_ONLY_CONTACTS_PENDING",
+    "author_review": "pending",
+    "source": "art/varangian/review/onehand_walk_r2/Varangian_OneHand_Walk_R2_sword.blend",
+    "source_sha256": "300906a0923ebd5f13c51bfb8727ef399c69c87ede2657a16c107fbbc08c96b3",
+    "prior_shield_report_sha256": "9725b657e2a2addcd4512840137353f626cdecc4a5e87d6b7e24ece7bd4e4858",
+    "prior_appearance": "Original hand/wrist restoration retained; apply blade-angle request to weapon only, no bones or meshes adjusted",
+    "frame": 15,
+    "roll_degrees": 30,
+    "relative_to_restored_checkpoint_degrees": -60,
+    "sword_matrix_before": [
+      [
+        0.10218203812837601,
+        0.9607913494110107,
+        0.2577572464942932,
+        -0.38990551233291626
+      ],
+      [
+        0.5919514894485474,
+        0.1495150625705719,
+        -0.7919844388961792,
+        0.07916168123483658
+      ],
+      [
+        -0.7994715571403503,
+        0.23350627720355988,
+        -0.5534635186195374,
+        0.8533850312232971
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "sword_matrix_after": [
+      [
+        0.5688884854316711,
+        0.7809789776802063,
+        0.2577570080757141,
+        -0.38990551233291626
+      ],
+      [
+        0.5874022245407104,
+        -0.1664915829896927,
+        -0.7919846773147583,
+        0.07916168123483658
+      ],
+      [
+        -0.5756092071533203,
+        0.6019578576087952,
+        -0.553463339805603,
+        0.8533850312232971
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "axis_before": [
+      0.2577572464942932,
+      -0.7919844388961792,
+      -0.5534635186195374
+    ],
+    "axis_after": [
+      0.2577570080757141,
+      -0.7919846773147583,
+      -0.553463339805603
+    ],
+    "broad_face_normal_before": [
+      0.10184063762426376,
+      0.5929308533668518,
+      -0.7987874150276184
+    ],
+    "broad_face_normal_after": [
+      0.5685504078865051,
+      0.5883888006210327,
+      -0.5749339461326599
+    ],
+    "origin_error_m": 0.0,
+    "axis_error": 3.816559456248789e-07,
+    "source_weapon_geometry_sha256": "fdad95ac18f6a5668577034aa8a2d53a83966b0afc42dbccbda0feef754ab785",
+    "geometry_unchanged": true,
+    "unrelated_bone_basis_max_error": 2.384185791015625e-07,
+    "original_finger_pose_unchanged": true,
+    "before_contacts": {
+      "Varangian_Armour_Torso": 0,
+      "Varangian_Armour_BG": 0,
+      "Male_Peasant_Arms": 565,
+      "CC0_Head_Only": 0,
+      "Varangian_Core_sword_shield_Shield": 0
+    },
+    "after_contacts": {
+      "Varangian_Armour_Torso": 0,
+      "Varangian_Armour_BG": 24,
+      "Male_Peasant_Arms": 497,
+      "CC0_Head_Only": 0,
+      "Varangian_Core_sword_shield_Shield": 0
+    },
+    "before_grip_classification": {
+      "intentional_handle_pairs": 565,
+      "intentional_pommel_rim_pairs": 0,
+      "unexpected_pairs": 0
+    },
+    "after_grip_classification": {
+      "intentional_handle_pairs": 497,
+      "intentional_pommel_rim_pairs": 0,
+      "unexpected_pairs": 0
+    },
+    "minimum_weapon_z_before_m": 0.36319851875305176,
+    "minimum_weapon_z_after_m": 0.36330267786979675,
+    "limits": [
+      "One pose only, no walk-loop authoring or fresh cloak bake.",
+      "Axial grip line preserved; not a full palm/handle pressure or clinical anatomy test.",
+      "Named mesh triangle contacts do not establish full containment or all-frame clearance.",
+      "Proposed shield setting retained; source walk cloak sampled at frame15, no transfer of the later fitted death cloak.",
+      "No sprite export/install/game/desktop changes or automatic author approval."
+    ],
+    "images": {
+      "weapon_only_front.png": "661b03ada7cd22bca55a81c32df241a742b37877beb1b7b4c6447c59ca8af059",
+      "weapon_only_grip.png": "2c9c6aa343704156daf9f3093919849df9d2b4143b79d2a030f25aa67438cfed",
+      "weapon_only_quarter.png": "af46778113ba4368c8ea5638925964d8985a0a0aa0050716fceb22283ff02b03",
+      "weapon_only_side.png": "14bf4be604192d56f94fde327cafec4ec48876431ea18df84183f7ce5e346b89"
+    },
+    "renderer_sha256": "4522a44052e0b57282f46d1844276b7e64ffd7e75609515693fba226b350e070",
+    "helper_sha256": "e9d2fa9b1561f0bde01cbd68bf7a3630032c16e2a4acf508b2e09b1c77dc0d33",
+    "source_unchanged": true,
+    "shield_matrix_preserved": [
+      [
+        -0.4662347137928009,
+        0.6332638263702393,
+        -0.6177417039871216,
+        0.40232276916503906
+      ],
+      [
+        -0.2702507972717285,
+        -0.766854465007782,
+        -0.5821526646614075,
+        -0.09440693259239197
+      ],
+      [
+        -0.8423730134963989,
+        -0.10447457432746887,
+        0.5286729335784912,
+        1.0566078424453735
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "kit_contact_audit": {
+    "Varangian_Armour_Torso": [],
+    "Varangian_Armour_BG": [
+      {
+        "weapon_triangle": 7574,
+        "target_triangle": 6176,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06833624839782715,
+          -0.06683385372161865
+        ],
+        "world_z": [
+          0.9128164052963257,
+          0.9151751399040222
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7574,
+        "target_triangle": 5909,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06833624839782715,
+          -0.06683385372161865
+        ],
+        "world_z": [
+          0.9128164052963257,
+          0.9151751399040222
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7574,
+        "target_triangle": 6177,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06833624839782715,
+          -0.06683385372161865
+        ],
+        "world_z": [
+          0.9128164052963257,
+          0.9151751399040222
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8244,
+        "target_triangle": 5909,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06566575169563293,
+          -0.06347420811653137
+        ],
+        "world_z": [
+          0.9123554825782776,
+          0.9133288264274597
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8244,
+        "target_triangle": 5910,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06566575169563293,
+          -0.06347420811653137
+        ],
+        "world_z": [
+          0.9123554825782776,
+          0.9133288264274597
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7573,
+        "target_triangle": 5909,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06700095534324646,
+          -0.06566575169563293
+        ],
+        "world_z": [
+          0.9125882983207703,
+          0.9139001965522766
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8245,
+        "target_triangle": 5909,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06566575169563293,
+          -0.06347420811653137
+        ],
+        "world_z": [
+          0.9125882983207703,
+          0.9136582016944885
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7572,
+        "target_triangle": 5909,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06683385372161865,
+          -0.06542450189590454
+        ],
+        "world_z": [
+          0.9125882983207703,
+          0.9139001965522766
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8243,
+        "target_triangle": 5910,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06377530097961426,
+          -0.06090053915977478
+        ],
+        "world_z": [
+          0.9123319983482361,
+          0.9133288264274597
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7569,
+        "target_triangle": 6177,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06833624839782715,
+          -0.06683385372161865
+        ],
+        "world_z": [
+          0.9139001965522766,
+          0.9151806235313416
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7568,
+        "target_triangle": 6177,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06790187954902649,
+          -0.06679502129554749
+        ],
+        "world_z": [
+          0.9139001965522766,
+          0.9151806235313416
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7566,
+        "target_triangle": 6177,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06749355792999268,
+          -0.06655958294868469
+        ],
+        "world_z": [
+          0.9149937629699707,
+          0.9153427481651306
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7566,
+        "target_triangle": 5925,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06749355792999268,
+          -0.06655958294868469
+        ],
+        "world_z": [
+          0.9149937629699707,
+          0.9153427481651306
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7567,
+        "target_triangle": 6177,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06790187954902649,
+          -0.06679502129554749
+        ],
+        "world_z": [
+          0.9149937629699707,
+          0.9151806235313416
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7561,
+        "target_triangle": 5925,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06749355792999268,
+          -0.06655958294868469
+        ],
+        "world_z": [
+          0.9139938354492188,
+          0.9153427481651306
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7560,
+        "target_triangle": 5925,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06704065203666687,
+          -0.06602808833122253
+        ],
+        "world_z": [
+          0.9139938354492188,
+          0.9153427481651306
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7560,
+        "target_triangle": 5926,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06704065203666687,
+          -0.06602808833122253
+        ],
+        "world_z": [
+          0.9139938354492188,
+          0.9153427481651306
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8662,
+        "target_triangle": 5926,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06613954901695251,
+          -0.06519263982772827
+        ],
+        "world_z": [
+          0.9112668633460999,
+          0.9142168164253235
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8662,
+        "target_triangle": 5958,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06613954901695251,
+          -0.06519263982772827
+        ],
+        "world_z": [
+          0.9112668633460999,
+          0.9142168164253235
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8661,
+        "target_triangle": 5959,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06602808833122253,
+          -0.06389719247817993
+        ],
+        "world_z": [
+          0.9112668633460999,
+          0.9142168164253235
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8661,
+        "target_triangle": 5958,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06602808833122253,
+          -0.06389719247817993
+        ],
+        "world_z": [
+          0.9112668633460999,
+          0.9142168164253235
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8663,
+        "target_triangle": 5926,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06704065203666687,
+          -0.06602808833122253
+        ],
+        "world_z": [
+          0.9112907648086548,
+          0.9142168164253235
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 7765,
+        "target_triangle": 5959,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06389719247817993,
+          -0.061296939849853516
+        ],
+        "world_z": [
+          0.9101579189300537,
+          0.9125790596008301
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      },
+      {
+        "weapon_triangle": 8660,
+        "target_triangle": 5959,
+        "weapon_material": "varangian_sword_gold_restored",
+        "weapon_local_z": [
+          -0.06519263982772827,
+          -0.06316587328910828
+        ],
+        "world_z": [
+          0.9101579189300537,
+          0.9125790596008301
+        ],
+        "target_weights": [
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          },
+          {
+            "lowerarm_r": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_sha256": {
+    "art/varangian/review/sword_walk_weapon_only_r1/audit.log": "1d1d1b8513fb600b6466301a6fbb410acc7b4a735ee4d5acdc51798301a4b2d6",
+    "art/varangian/review/sword_walk_weapon_only_r1/audit_worker.json": "2ec788d4dc0c8086e019a652a0efbbcd0a95eec04730ae5992004009120bd696",
+    "art/varangian/review/sword_walk_weapon_only_r1/render.log": "575167a339f351735faeaaf15f9f2e2dd28007c9545d8d0192986ad5d9d1aa48",
+    "art/varangian/review/sword_walk_weapon_only_r1/worker.json": "68fb1e9410981c8cbd131589891f534f36c7f62fc6587bd823f1eec7cfac4777",
+    "art/varangian/review/sword_walk_weapon_only_r1/candidate/contact_classification.json": "0f9fcc3e9eaad9ff559bb085ad4b90cbc99eabfcec79230a473b47d11aadcea6",
+    "art/varangian/review/sword_walk_weapon_only_r1/candidate/fit_checks.json": "ff0967b26aa12c743c6daad114015aa4000955e5d0cae552ee8cf8905549b05b",
+    "art/varangian/review/sword_walk_weapon_only_r1/candidate/kit_contact_audit.json": "26c180f9b43dcb78aa8a03eaa7d212109dda70c8acd86bb47082b45e1512f18f",
+    "art/varangian/review/sword_walk_weapon_only_r1/candidate/report.json": "03baaaba162bc25b3e1674c5b2ea793278853d4d7a39bf3f2f0b8c5965ff382a",
+    "art/varangian/review/sword_walk_weapon_only_r1/candidate/weapon_only_front.png": "661b03ada7cd22bca55a81c32df241a742b37877beb1b7b4c6447c59ca8af059",
+    "art/varangian/review/sword_walk_weapon_only_r1/candidate/weapon_only_grip.png": "2c9c6aa343704156daf9f3093919849df9d2b4143b79d2a030f25aa67438cfed",
+    "art/varangian/review/sword_walk_weapon_only_r1/candidate/weapon_only_quarter.png": "af46778113ba4368c8ea5638925964d8985a0a0aa0050716fceb22283ff02b03",
+    "art/varangian/review/sword_walk_weapon_only_r1/candidate/weapon_only_side.png": "14bf4be604192d56f94fde327cafec4ec48876431ea18df84183f7ce5e346b89"
+  },
+  "visual_inspection": {
+    "reviewer": "Sol/Codex self-review, not independent",
+    "views": [
+      "front",
+      "side",
+      "quarter",
+      "grip"
+    ],
+    "observations": "Weapon broad face/guard rotated longitudinally in original fixed fist; hand shape matches restoration. Full-body views include entire boots/blade. Small gold pommel against forearm backing recorded as failed clearance, angle-only diagnostic. No new anatomy or fitting correction."
+  },
+  "approval_count": "7/9 unchanged",
+  "source_modified": false,
+  "game_changes": false
+}
