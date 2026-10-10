@@ -11,7 +11,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
   for pair in sorted(pending):
    if len(active)>=2:break
    p,b=pair;raw=OUT/'render'/p/b/'raw'
-   if all((raw/g/'frames.json').exists() for g in blocks):
+   if (raw.parent/'body_export_complete.json').exists() and all((raw/g/'frames.json').exists() for g in blocks):
     # Canonical native probes were archived; the final exporter must finish.
     if p=='scalloped_star' and not (OUT/f'canonical_final_dig_{b}.log').exists():continue
     pending.remove(pair);active[pool.submit(job,pair)]=pair;print('FINISH/PACK START',p,b,flush=True)

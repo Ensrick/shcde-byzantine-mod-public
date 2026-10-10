@@ -51,3 +51,4 @@ if raw.exists() and LADDER_EXPORT:
   r['ladder_r3']={**LADDER_EXPORT[0].records[(r['phase'],r['facing'])],'native_rung_delta_px':[[4,30],[6,30],[4,30],[0,30],[-4,30],[-6,30],[-4,30],[0,30]][r['facing']]}
  doc['ladder_recipe']='approved rigid30degree tilt; native screen-step compensation; shadow-free R5'
  raw.write_text(json.dumps(doc,indent=1)+'\n')
+(out/'body_export_complete.json').write_text(json.dumps({'pattern':args.pattern,'beard':args.beard,'source_sha256':spec['sha256'],'renderer_sha256':sha(Path(__file__)),'ladder_metadata_finalized':True})+'\n')

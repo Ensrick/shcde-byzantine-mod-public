@@ -1,5 +1,5 @@
 """Expose proven-identical canonical geometry to the established paint cache."""
-import hashlib, json
+import hashlib, json, sys
 from pathlib import Path
 H=Path(__file__).resolve().parent;ROOT=H.parents[2]
 data=json.loads((H/'inputs.json').read_bytes());OUT=Path(data['external_out'])
@@ -10,6 +10,7 @@ count=0
 for beard in data['beards']:
     for group in groups:
         folder=OUT/'render/scalloped_star'/beard/'raw'/group
+        if '--partial' in sys.argv and not (folder/'frames.json').exists():continue
         doc=json.loads((folder/'frames.json').read_bytes())
         assert doc['base_sha256']==data['patterns']['scalloped_star']['sha256']
         for row in doc['frames']:

@@ -11,6 +11,7 @@ def run(cmd,log):
 ap=argparse.ArgumentParser();ap.add_argument('--pattern');ap.add_argument('--beard');ap.add_argument('--finalize',action='store_true');a=ap.parse_args()
 if a.pattern:
  pattern=a.pattern;beard=a.beard;work=OUT/'render'/pattern/beard;raw=work/'raw';groups=list(read(H/'sprite_config.json')['blocks'])+['dig_private']
+ assert read(work/'body_export_complete.json')['ladder_metadata_finalized']
  for name in groups:
   doc=read(raw/name/'frames.json');assert not doc.get('smoke',False)
   if name=='dig_private':assert len(doc['frames'])==480 and doc['base_sha256']==data['approved_dig_scene']['sha256']
