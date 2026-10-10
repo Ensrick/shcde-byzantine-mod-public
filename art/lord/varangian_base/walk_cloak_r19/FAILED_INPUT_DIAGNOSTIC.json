@@ -1,0 +1,259 @@
+{
+  "source": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r19\\native_v2\\Native_Setup.blend",
+  "source_sha256": "867b4c9a28d453bd6cfa8f1e8ced1c065255b9ded0a1dc1083d8eb73585aca8e",
+  "status": "DIAGNOSTIC after rejected raw native V1/V2",
+  "body_clock_error": 0.007894843816757202,
+  "physics": {
+    "rest_key": "Fixed fitted Basis",
+    "dynamic_mesh": false,
+    "quality": 20,
+    "mass": 0.03500000014901161,
+    "pin_stiffness": 1.0,
+    "goal_default": 0.0,
+    "goal_min": 0.0,
+    "goal_max": 1.0,
+    "goal_spring": 1.0,
+    "goal_friction": 0.0,
+    "pin_vertex_count": 37,
+    "free_weight_max": 0
+  },
+  "checks": [
+    {
+      "frame": 0,
+      "pin_error_m": 1.2128666487410446e-07,
+      "collider_error_m": {
+        "Male_Peasant_Body": 0.0,
+        "Male_Peasant_Arms": 0.0,
+        "Male_Peasant_Legs": 0.0,
+        "Varangian_Armour_Torso": 0.0,
+        "Varangian_Armour_BG": 0.0,
+        "CC0_Head_Only": 0.0,
+        "Varangian_Armour_Throat": 0.0,
+        "Lord_R14_Lamellar_Torso": 0.0,
+        "Lord_R14_Belt": 0.0,
+        "Lord_R14_Waist_Cushion": 0.0,
+        "Lord_R12_Articulated_Lamellar_Skirt": 0.0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0.0,
+        "Lord_Helmet_Cylinder.001": 0.0
+      },
+      "presim_pattern_contacts": {
+        "Male_Peasant_Legs": 97,
+        "Varangian_Armour_BG": 95,
+        "Lord_R12_Articulated_Lamellar_Skirt": 69,
+        "Lord_Helmet_Cylinder.001": 18
+      }
+    },
+    {
+      "frame": 1,
+      "pin_error_m": 1.2128666487410446e-07,
+      "collider_error_m": {
+        "Male_Peasant_Body": 0.0,
+        "Male_Peasant_Arms": 0.0,
+        "Male_Peasant_Legs": 0.0,
+        "Varangian_Armour_Torso": 0.0,
+        "Varangian_Armour_BG": 0.0,
+        "CC0_Head_Only": 0.0,
+        "Varangian_Armour_Throat": 0.0,
+        "Lord_R14_Lamellar_Torso": 0.0,
+        "Lord_R14_Belt": 0.0,
+        "Lord_R14_Waist_Cushion": 0.0,
+        "Lord_R12_Articulated_Lamellar_Skirt": 0.0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0.0,
+        "Lord_Helmet_Cylinder.001": 0.0
+      },
+      "presim_pattern_contacts": {
+        "Male_Peasant_Legs": 100,
+        "Varangian_Armour_BG": 94,
+        "Lord_R12_Articulated_Lamellar_Skirt": 66,
+        "Lord_Helmet_Cylinder.001": 20
+      }
+    },
+    {
+      "frame": 2,
+      "pin_error_m": 1.2128666487410446e-07,
+      "collider_error_m": {
+        "Male_Peasant_Body": 0.0,
+        "Male_Peasant_Arms": 0.0,
+        "Male_Peasant_Legs": 0.0,
+        "Varangian_Armour_Torso": 0.0,
+        "Varangian_Armour_BG": 0.0,
+        "CC0_Head_Only": 0.0,
+        "Varangian_Armour_Throat": 0.0,
+        "Lord_R14_Lamellar_Torso": 0.0,
+        "Lord_R14_Belt": 0.0,
+        "Lord_R14_Waist_Cushion": 0.0,
+        "Lord_R12_Articulated_Lamellar_Skirt": 0.0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0.0,
+        "Lord_Helmet_Cylinder.001": 0.0
+      },
+      "presim_pattern_contacts": {
+        "Male_Peasant_Legs": 83,
+        "Varangian_Armour_BG": 108,
+        "Lord_R12_Articulated_Lamellar_Skirt": 64,
+        "Lord_Helmet_Cylinder.001": 19
+      }
+    },
+    {
+      "frame": 10,
+      "pin_error_m": 1.2065570608304177e-07,
+      "collider_error_m": {
+        "Male_Peasant_Body": 0.0,
+        "Male_Peasant_Arms": 0.0,
+        "Male_Peasant_Legs": 0.0,
+        "Varangian_Armour_Torso": 0.0,
+        "Varangian_Armour_BG": 0.0,
+        "CC0_Head_Only": 0.0,
+        "Varangian_Armour_Throat": 0.0,
+        "Lord_R14_Lamellar_Torso": 0.0,
+        "Lord_R14_Belt": 0.0,
+        "Lord_R14_Waist_Cushion": 0.0,
+        "Lord_R12_Articulated_Lamellar_Skirt": 0.0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0.0,
+        "Lord_Helmet_Cylinder.001": 0.0
+      },
+      "presim_pattern_contacts": {
+        "Male_Peasant_Body": 114,
+        "Male_Peasant_Legs": 4,
+        "Varangian_Armour_Torso": 2,
+        "Varangian_Armour_BG": 158,
+        "Lord_R12_Articulated_Lamellar_Skirt": 6,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 166,
+        "Lord_Helmet_Cylinder.001": 99
+      }
+    },
+    {
+      "frame": 15,
+      "pin_error_m": 1.2036781326982014e-07,
+      "collider_error_m": {
+        "Male_Peasant_Body": 0.0,
+        "Male_Peasant_Arms": 0.0,
+        "Male_Peasant_Legs": 0.0,
+        "Varangian_Armour_Torso": 0.0,
+        "Varangian_Armour_BG": 0.0,
+        "CC0_Head_Only": 0.0,
+        "Varangian_Armour_Throat": 0.0,
+        "Lord_R14_Lamellar_Torso": 0.0,
+        "Lord_R14_Belt": 0.0,
+        "Lord_R14_Waist_Cushion": 0.0,
+        "Lord_R12_Articulated_Lamellar_Skirt": 0.0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0.0,
+        "Lord_Helmet_Cylinder.001": 0.0
+      },
+      "presim_pattern_contacts": {
+        "Male_Peasant_Body": 217,
+        "Varangian_Armour_Torso": 14,
+        "Varangian_Armour_BG": 137,
+        "Lord_R14_Lamellar_Torso": 124,
+        "Lord_R12_Articulated_Lamellar_Skirt": 30,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 475,
+        "Lord_Helmet_Cylinder.001": 104
+      }
+    },
+    {
+      "frame": 30,
+      "pin_error_m": 1.221986075256521e-07,
+      "collider_error_m": {
+        "Male_Peasant_Body": 0.0,
+        "Male_Peasant_Arms": 0.0,
+        "Male_Peasant_Legs": 0.0,
+        "Varangian_Armour_Torso": 0.0,
+        "Varangian_Armour_BG": 0.0,
+        "CC0_Head_Only": 0.0,
+        "Varangian_Armour_Throat": 0.0,
+        "Lord_R14_Lamellar_Torso": 0.0,
+        "Lord_R14_Belt": 0.0,
+        "Lord_R14_Waist_Cushion": 0.0,
+        "Lord_R12_Articulated_Lamellar_Skirt": 0.0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0.0,
+        "Lord_Helmet_Cylinder.001": 0.0
+      },
+      "presim_pattern_contacts": {
+        "Male_Peasant_Body": 314,
+        "Varangian_Armour_Torso": 101,
+        "Varangian_Armour_BG": 36,
+        "Lord_R14_Lamellar_Torso": 222,
+        "Lord_R14_Belt": 36,
+        "Lord_R14_Waist_Cushion": 8,
+        "Lord_R12_Articulated_Lamellar_Skirt": 43,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 562,
+        "Lord_Helmet_Cylinder.001": 40
+      }
+    },
+    {
+      "frame": 60,
+      "pin_error_m": 1.228781230931777e-07,
+      "collider_error_m": {
+        "Male_Peasant_Body": 0.0,
+        "Male_Peasant_Arms": 0.0,
+        "Male_Peasant_Legs": 0.0,
+        "Varangian_Armour_Torso": 0.0,
+        "Varangian_Armour_BG": 0.0,
+        "CC0_Head_Only": 0.0,
+        "Varangian_Armour_Throat": 0.0,
+        "Lord_R14_Lamellar_Torso": 0.0,
+        "Lord_R14_Belt": 0.0,
+        "Lord_R14_Waist_Cushion": 0.0,
+        "Lord_R12_Articulated_Lamellar_Skirt": 0.0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0.0,
+        "Lord_Helmet_Cylinder.001": 0.0
+      },
+      "presim_pattern_contacts": {
+        "Male_Peasant_Body": 242,
+        "Male_Peasant_Legs": 70,
+        "Varangian_Armour_Torso": 19,
+        "Varangian_Armour_BG": 103,
+        "Lord_R14_Lamellar_Torso": 61,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 272,
+        "Lord_Helmet_Cylinder.001": 16
+      }
+    },
+    {
+      "frame": 120,
+      "pin_error_m": 1.2128666487410446e-07,
+      "collider_error_m": {
+        "Male_Peasant_Body": 0.0,
+        "Male_Peasant_Arms": 0.0,
+        "Male_Peasant_Legs": 0.0,
+        "Varangian_Armour_Torso": 0.0,
+        "Varangian_Armour_BG": 0.0,
+        "CC0_Head_Only": 0.0,
+        "Varangian_Armour_Throat": 0.0,
+        "Lord_R14_Lamellar_Torso": 0.0,
+        "Lord_R14_Belt": 0.0,
+        "Lord_R14_Waist_Cushion": 0.0,
+        "Lord_R12_Articulated_Lamellar_Skirt": 0.0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0.0,
+        "Lord_Helmet_Cylinder.001": 0.0
+      },
+      "presim_pattern_contacts": {
+        "Male_Peasant_Legs": 98,
+        "Varangian_Armour_BG": 95,
+        "Lord_R12_Articulated_Lamellar_Skirt": 65,
+        "Lord_Helmet_Cylinder.001": 18
+      }
+    }
+  ],
+  "raw_edge_ratio_percentiles": [
+    0.21562758848889615,
+    0.46275301333497826,
+    0.773853747215786,
+    1.0008933951209569,
+    1.6159030215509471,
+    2.48631165886562,
+    6.193514944576237
+  ],
+  "raw_position_min": [
+    -0.29384106397628784,
+    -0.10404974222183228,
+    0.44948217272758484
+  ],
+  "raw_position_max": [
+    0.3351297676563263,
+    0.2790282070636749,
+    1.4220587015151978
+  ],
+  "limits": [
+    "Triangle crossing and vertex spring lengths, not all containment/contact resolution or a completed action.",
+    "No source or pose/physics edits saved."
+  ]
+}

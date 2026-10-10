@@ -1,0 +1,20 @@
+{
+  "status": "REJECTED native physics/visual failure",
+  "source_commit": "73c8ecd1",
+  "candidate_saved": false,
+  "reason": "Native stopped at60 after118.306mm60Hz step. Exact native diagnostic shows cloak bunched/raced up behind shoulders, hem raised from260mm to573mm. Not a complete walk.",
+  "input": "../prepared_v3/Lord_Armed_Walk_R19_PREPARED.blend",
+  "headwind_strength": 600,
+  "retained": {
+    "effective_initial.npz": "106ff877621a8dff542d399a60fa7541e6a3fb7e441998d2c94991489c41f796",
+    "latest.npz": "cfd4114ccad42d95ca49e7b490a0605ff7276c7f9614a062fcebcd9ee4024845",
+    "Native_Setup.blend": "8db56f47c5f10c5a690e403b094a13df112d6b80d81356f5f03fcda3fc3d7c50",
+    "progress.json": "b27454522a2b4b57e27791f6ed1b2db0cfe58df52741b5bcdeafa7cd50b952d3"
+  },
+  "logs": [
+    "art/varangian/_scratch/logs/Lord_Walk_R19_native_v1.log",
+    "art/varangian/_scratch/logs/Lord_Walk_R19_native_v1.err"
+  ],
+  "diagnostic": "../proof_v1",
+  "hypothesis": "Transferred wind preset is too strong for current whole mantle. Actual numerical/root cause not independently isolated. Lower-force native comparison required; no geometry/joint/body edits."
+}

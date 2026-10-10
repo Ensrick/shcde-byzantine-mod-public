@@ -1,0 +1,136 @@
+{
+  "status": "WIP needs saved contacts/visual review",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r19\\fitted_seed_smoothed_v1\\Lord_Walk_R19_FITTED_SEED.blend",
+  "source_sha256": "549c6becb14adb07357e33aa9c24c58de96193bda822a2df0e3bd862624fa2f7",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r19\\native_v3\\Lord_Armed_Walk_R19_NATIVE.blend",
+  "candidate_sha256": "ae7a44738220798b51bd359db57e656ac61bb7b2d0a46800d69f5ad574a25b2a",
+  "frames": [
+    240,
+    360
+  ],
+  "fps": 60,
+  "native_steps": 361,
+  "warmup_frames": 240,
+  "colliders": [
+    "Male_Peasant_Body",
+    "Male_Peasant_Arms",
+    "Male_Peasant_Legs",
+    "Varangian_Armour_Torso",
+    "Varangian_Armour_BG",
+    "CC0_Head_Only",
+    "Varangian_Armour_Throat",
+    "Lord_R14_Lamellar_Torso",
+    "Lord_R14_Belt",
+    "Lord_R14_Waist_Cushion",
+    "Lord_R12_Articulated_Lamellar_Skirt",
+    "Lord_R17_Neck_and_Upper_Chest_Guard",
+    "Lord_Helmet_Cylinder.001"
+  ],
+  "cloth_vertices": 1073,
+  "neck_pins": 37,
+  "observations": [
+    {
+      "frame": 0,
+      "maximum_step_m": 0.0,
+      "change_from_start_m": 0.0,
+      "back_extent_m": 0.5905472636222839,
+      "hem_z_m": 0.26046791672706604
+    },
+    {
+      "frame": 30,
+      "maximum_step_m": 0.008272574868151425,
+      "change_from_start_m": 0.18545891377501428,
+      "back_extent_m": 0.5264195799827576,
+      "hem_z_m": 0.3078075349330902
+    },
+    {
+      "frame": 60,
+      "maximum_step_m": 0.010209121414429635,
+      "change_from_start_m": 0.21707227997200498,
+      "back_extent_m": 0.4953981935977936,
+      "hem_z_m": 0.23347723484039307
+    },
+    {
+      "frame": 90,
+      "maximum_step_m": 0.008275485702511045,
+      "change_from_start_m": 0.1993714281669813,
+      "back_extent_m": 0.5382429957389832,
+      "hem_z_m": 0.3128260672092438
+    },
+    {
+      "frame": 120,
+      "maximum_step_m": 0.018716920820434975,
+      "change_from_start_m": 0.1708633087796936,
+      "back_extent_m": 0.5180336236953735,
+      "hem_z_m": 0.254339337348938
+    },
+    {
+      "frame": 150,
+      "maximum_step_m": 0.007373101595057794,
+      "change_from_start_m": 0.22056898183720458,
+      "back_extent_m": 0.48646673560142517,
+      "hem_z_m": 0.28825369477272034
+    },
+    {
+      "frame": 180,
+      "maximum_step_m": 0.010444812986206722,
+      "change_from_start_m": 0.23743366945882358,
+      "back_extent_m": 0.4836637079715729,
+      "hem_z_m": 0.2293553203344345
+    },
+    {
+      "frame": 210,
+      "maximum_step_m": 0.007206070587802453,
+      "change_from_start_m": 0.21207798324765229,
+      "back_extent_m": 0.5383702516555786,
+      "hem_z_m": 0.31197094917297363
+    },
+    {
+      "frame": 240,
+      "maximum_step_m": 0.021304577105921523,
+      "change_from_start_m": 0.18192211777125344,
+      "back_extent_m": 0.5080371499061584,
+      "hem_z_m": 0.25103333592414856
+    },
+    {
+      "frame": 270,
+      "maximum_step_m": 0.008063529621187872,
+      "change_from_start_m": 0.2156663620280934,
+      "back_extent_m": 0.5103488564491272,
+      "hem_z_m": 0.3030723035335541
+    },
+    {
+      "frame": 300,
+      "maximum_step_m": 0.012102835838567796,
+      "change_from_start_m": 0.2473758465009994,
+      "back_extent_m": 0.48630285263061523,
+      "hem_z_m": 0.2263035923242569
+    },
+    {
+      "frame": 330,
+      "maximum_step_m": 0.007552717231225618,
+      "change_from_start_m": 0.2141136147011759,
+      "back_extent_m": 0.5300701260566711,
+      "hem_z_m": 0.3098408281803131
+    },
+    {
+      "frame": 360,
+      "maximum_step_m": 0.016548052237548457,
+      "change_from_start_m": 0.18040814209898273,
+      "back_extent_m": 0.5089636445045471,
+      "hem_z_m": 0.2549043595790863
+    }
+  ],
+  "wind_noise": false,
+  "headwind": {
+    "strength": 30,
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "noise": 0,
+    "isolated": true
+  },
+  "scope": "Actual animated original colliders; original body/rig/actions unchanged. New native cloak only; loop/contacts/author review still pending. No sprites/install."
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED diagnostic; native walking cape pending",
+  "current_source": "C:\\CodexArtBackups\\lord-varangian\\idle_cloak_r18\\loop_v4\\Lord_Idle_Cloak_R18_POSITION_CLOSED.blend",
+  "current_sha256": "8c0221ba856f0ce71d53eb33532099bb0debb223e0cff44fc4c4fa69ddcd7fc6",
+  "walk_source": "D:\\CodexArtBackups\\lord-varangian\\cloaked_r9\\Lord_Walk.blend",
+  "walk_sha256": "c41f0733dd575f0219eaa89114f5d6d015146a406b7b23c7e2ad84110737e18e",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r19\\prepared_v3\\Lord_Armed_Walk_R19_PREPARED.blend",
+  "candidate_sha256": "87ed774d20cfe52ef141786a280fbec422a1da0825cadcaca537f8ba37c27608",
+  "samples": 121,
+  "source_times": [
+    0,
+    60
+  ],
+  "fps": 30,
+  "action_name": "Lord R19 protected armed walk",
+  "preservation_error": {
+    "bones": 0.0,
+    "arms": 0.0,
+    "mace": 5.6773728085255345e-06
+  },
+  "original_actions_preserved": 183,
+  "notes": [
+    "Whole original walk action and native constraint/rest structure retained. No finger/body/joint/mesh edits.",
+    "Newer equipment kept; existing fitted accepted drape is a pattern, not a moving-cloth result. Mace difference reported, not silently fitted."
+  ]
+}
