@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-10",
+  "author_verbatim": "Good! next?",
+  "status": "3D-APPROVED",
+  "scope": "Shown complete R143 entry/gallop/stop action with steadier upper body and fresh cape. Does not approve other actions, arbitrary cloth/gait joins, sprite export or game behavior.",
+  "review_manifest_sha256": "ec8c61050c7c6ab18640552672a4ca7a417a20212e73c2efedd5ecabfa58d677",
+  "scenes": {
+    "art/border_rider/review/rider_balance_r143/_work/Border_Rider_entry_gallop_stop_R143_Native.blend": "ea9e4017e3fc8d64e6d21e72f2f665b3a656a1f4cdb998b76e238dd33832e13e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\rider_balance_r143\\_work\\segmented\\balance_full_cycles6.blend": "8918e2ebf6d96d65cab7ddbed0ba3f1ad292f9aa9c2ba0aa66a3b82c546dfe95"
+  },
+  "shown_media": {
+    "upper_body_before_after.gif": "084cc8b89377f96b59471cbbfed341b7a20ff744af4b16fdf3eb052c996d6992",
+    "balanced_three_angles.gif": "c61b9f62d1c02d95b09d0dfd5e92ab7e323a20142525698a8d962ad65c579006"
+  },
+  "installed": false,
+  "remaining": [
+    "Arbitrary cape/gait phase joins and interruption coverage",
+    "Shared runtime transition clock and cancellation tests",
+    "All required facings/coats/shields export and game acceptance",
+    "Separate installed shooting duplication/back-spear correction"
+  ],
+  "next": "Correct the back-carried spear penetrating the horse during standing and moving bow fire, preserving approved shot poses."
+}

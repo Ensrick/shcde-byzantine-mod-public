@@ -1286,7 +1286,7 @@
   "rider_balance_r143": {
   "date": "2026-10-10",
   "review": "art/border_rider/review/rider_balance_r143",
-  "state": "PROPOSED - complete native motion awaiting author verdict",
+  "state": "3D-APPROVED shown complete balanced mounted action",
   "active": false,
   "manifest": "art/border_rider/review/rider_balance_r143/review_manifest.json",
   "movement_preview": "art/border_rider/review/rider_balance_r143/balanced_three_angles.gif",
@@ -1303,7 +1303,9 @@
   "runtime_changes": false,
   "sprites_exported": false,
   "installed": false,
-  "remaining": "Author full-action verdict; arbitrary cape/gait joins; native transition routing/interrupts; complete facings/coats/shields export/install/live acceptance; separate shooting duplication/back-spear faults."
+  "remaining": "Author full-action verdict; arbitrary cape/gait joins; native transition routing/interrupts; complete facings/coats/shields export/install/live acceptance; separate shooting duplication/back-spear faults.",
+  "approval": "art/border_rider/review/rider_balance_r143/approval.json",
+  "approval_sha256": "464df4acffd0d47931a4cf43c62b07122aca6799bbc6fb1316bcac9467fc41ab"
 },
   "directional_export_r138": {
     "review": "art/border_rider/game_ready_r138/README.md",
