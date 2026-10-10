@@ -27,7 +27,7 @@ def missing(jobs):
  for k,p,b in jobs:
   if k=='dig' and p=='scalloped_star':continue # separate final canonical exporter owns these paths
   raw=OUT/'render'/p/b/'raw';groups=['dig_private'] if k=='dig' else list(json.loads((H/'sprite_config.json').read_bytes())['blocks'])
-  if not all((raw/g/'frames.json').exists() for g in groups):yield k,p,b
+  if (k=='body' and not (raw.parent/'body_export_complete.json').exists()) or not all((raw/g/'frames.json').exists() for g in groups):yield k,p,b
 proof=OUT/'geometry_equivalence.json'
 if proof.exists() and json.loads(proof.read_bytes())['passed']:
  import sys
