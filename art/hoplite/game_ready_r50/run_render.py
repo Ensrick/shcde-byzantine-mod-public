@@ -29,5 +29,9 @@ def missing(jobs):
   raw=OUT/'render'/p/b/'raw';groups=['dig_private'] if k=='dig' else list(json.loads((H/'sprite_config.json').read_bytes())['blocks'])
   if not all((raw/g/'frames.json').exists() for g in groups):yield k,p,b
 batch(list(missing([('body','scalloped_star',b) for b in data['beards']]+[('dig','scalloped_star',b) for b in data['beards']])))
+proof=OUT/'geometry_equivalence.json'
+if proof.exists() and json.loads(proof.read_bytes())['passed']:
+ import sys
+ subprocess.run([sys.executable,str(H/'prepare_geometry_cache.py')],cwd=ROOT,check=True,creationflags=subprocess.CREATE_NO_WINDOW)
 batch(list(missing([(k,p,b) for p in data['patterns'] if p!='scalloped_star' for b in data['beards'] for k in ('body','dig')])))
 record['complete']=True;(OUT/'render_progress.json').write_text(json.dumps(record,indent=2)+'\n');print('ALL NATIVE EXPORTS COMPLETE',flush=True)
