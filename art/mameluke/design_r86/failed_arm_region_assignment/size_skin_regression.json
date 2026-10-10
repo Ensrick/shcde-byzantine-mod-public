@@ -1,0 +1,105 @@
+{
+  "actual_saved_native_rows": [
+    {
+      "kind": "failed",
+      "scene_sha256": "b427ac1a9b337da9bfcf8ea27db19fceb68319244712180133e57ebf56123995",
+      "rows": [
+        {
+          "object": "Mameluke_R86_Full_Scale_Coat_Sleeves_Trousers",
+          "bind_absmax": 56.3039665222168,
+          "bind_size_pass": false,
+          "bounds": [
+            [
+              -42.72462463378906,
+              -36.19849395751953,
+              -34.06572723388672
+            ],
+            [
+              36.45042419433594,
+              49.14250564575195,
+              46.45292663574219
+            ]
+          ],
+          "vertices": 5994,
+          "triangles": 8187,
+          "finite": true
+        },
+        {
+          "object": "Mameluke_R86_Full_Scale_Gauntlets_Greaves_Boots",
+          "bind_absmax": 66.61506652832031,
+          "bind_size_pass": false,
+          "bounds": [
+            [
+              -56.32163619995117,
+              -64.12458038330078,
+              -34.929283142089844
+            ],
+            [
+              56.32169723510742,
+              36.76969909667969,
+              54.090187072753906
+            ]
+          ],
+          "vertices": 4676,
+          "triangles": 5884,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "kind": "corrected",
+      "scene_sha256": "f70f941b6c7c9bb085b3eb6fe4116e9370c217e5d43525cfe771bb9d2225c127",
+      "rows": [
+        {
+          "object": "Mameluke_R86_Full_Scale_Coat_Sleeves_Trousers",
+          "bind_absmax": 1.4027900695800781,
+          "bind_size_pass": true,
+          "bounds": [
+            [
+              -0.4183475077152252,
+              -0.6700272560119629,
+              0.9002393484115601
+            ],
+            [
+              0.544029176235199,
+              -0.1489272564649582,
+              2.041889190673828
+            ]
+          ],
+          "vertices": 4251,
+          "triangles": 6327,
+          "finite": true,
+          "skin_sum_max_error": 4.470348358154297e-08,
+          "uv_finite": true,
+          "mask_live": true
+        },
+        {
+          "object": "Mameluke_R86_Full_Scale_Gauntlets_Greaves_Boots",
+          "bind_absmax": 1.2235678434371948,
+          "bind_size_pass": true,
+          "bounds": [
+            [
+              -0.4421742558479309,
+              -0.5430105924606323,
+              0.760818362236023
+            ],
+            [
+              0.4421749413013458,
+              -0.12174121290445328,
+              1.8223017454147339
+            ]
+          ],
+          "vertices": 5154,
+          "triangles": 6576,
+          "finite": true,
+          "skin_sum_max_error": 2.9802322387695312e-08,
+          "uv_finite": true,
+          "mask_live": true
+        }
+      ]
+    }
+  ],
+  "red_oversize_reproduced": true,
+  "green_scale_uv_weights_packed_maps": true,
+  "scope": "Fitted full-outfit saved-native size/finite geometry/UV/skin and source-armor visibility. Original pose/geometry/material/action preservation checked separately in corrected_scene_receipt. This is not an all-action intersection or author-approval certificate."
+}
