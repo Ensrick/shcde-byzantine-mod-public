@@ -13,6 +13,7 @@ import anim_cookbook as ac,render_sprites as rs
 def mod(name,path):
  s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 paint=mod('paint135',H.parent/'appearance_r132/pattern_adapter.py');spat=mod('spat135',H.parent/'spathion_r129/adapter.py');fitter=mod('fit135',H.parent/'spathion_r131/fit.py');brightness=mod('brightness135',H.parent/'team_review_r134/materials.py')
+resources=mod('resources135',H/'resources.py')
 bpy.ops.wm.open_mainfile(filepath=g['scene']);scene=bpy.context.scene;action=bpy.data.actions[g['action']]
 rigs=[o for o in scene.objects if o.type=='ARMATURE' and o.animation_data and o.animation_data.action==action]
 if not rigs:rigs=[o for o in scene.objects if o.type=='ARMATURE' and any(m.type=='ARMATURE' and m.object==o for ob in scene.objects if ob.type=='MESH' and not ob.hide_render for m in ob.modifiers)]
@@ -40,6 +41,7 @@ for pattern in patterns:
  geo=ActiveGeometry(cfg,cam,());visible,_=geo.meshes();out=O/'raw'/pattern['key']/g['name'];out.mkdir(parents=True,exist_ok=True)
  indices={o.data:tuple(f.material_index for f in o.data.polygons) for o in visible};rows=[]
  for phase,frame in enumerate(samples):
+  resources.require(O,minimum_commit=2*2**30,minimum_disk=2**30)
   scene.frame_set(math.floor(frame),subframe=frame%1)
   for facing in range(8):
    table.rotation_euler.z=math.radians((3-facing)*45);bpy.context.view_layer.update();key=f'p{phase:03d}_d{facing}'

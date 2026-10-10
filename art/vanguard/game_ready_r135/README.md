@@ -40,3 +40,8 @@ real walking frames cover both kits, three phases and all facings; original,
 optimized and cached coverages must be pixel-identical before this path runs.
 Completed raw banks are verified and reused on a restart; partial banks resume.
 No beauty, alpha, team-mask or postprocessing change is introduced.
+
+After Windows1450 interrupted two sprint jobs, the runner uses one worker with
+commit-memory/disk gates and immediate failure stop. Completed raw/finished
+banks are verified and reused. See RESOURCE_AND_FIT_REVIEW_2026-10-09.md;
+equipment contacts there remain an explicit open review item.
