@@ -20,7 +20,7 @@ def adapted():
         ("bpy.ops.wm.open_mainfile(filepath=g['scene']);scene=bpy.context.scene;action=bpy.data.actions[g['action']]",
          "bpy.ops.wm.open_mainfile(filepath=g['scene']);scene=bpy.context.scene;rig=bpy.data.objects[g['rig']];action=rig.animation_data.action;assert action is not None"),
         ("paint.install(patterns[0]);spat.fit();fitter.apply();brightness.apply();paint.set_team(None)",
-         "assert g['appearance_prepared'];assert any(brightness.NODE in m.node_tree.nodes for m in bpy.data.materials if m.node_tree and m.get('team_colour'));paint.set_pattern(patterns[0]);paint.set_team(None)")
+         "assert g['appearance_prepared'];check=json.loads((O/'native_facing.json').read_text());assert check['passed'] and check['sourceSha256']==g['sha256'] and check['planSha256']==sha(a.plan) and check['facingScriptSha256']==sha(R/'art/vanguard/game_ready_r137/facing.py') and check['auditScriptSha256']==sha(R/'art/vanguard/game_ready_r137/check_native_facing.py');assert any(brightness.NODE in m.node_tree.nodes for m in bpy.data.materials if m.node_tree and m.get('team_colour'));paint.set_pattern(patterns[0]);paint.set_team(None);facing=mod('dig_facing137',R/'art/vanguard/game_ready_r137/facing.py');facing.bind(table)")
     ]
     for old, new in edits:
         assert text.count(old) == 1, ('changed provider contract', old)

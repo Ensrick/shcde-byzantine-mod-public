@@ -9,7 +9,7 @@
   "digPrepared": true,
   "digExportStarted": false,
   "runtimeProposalVersion": "0.1.66",
-  "runtimeBuilt": false,
+  "runtimeBuilt": true,
   "shapePaintStateChecks": 6657,
   "recipeChecksPassed": true,
   "availableResources": {
@@ -23,5 +23,25 @@
   },
   "triangularState": "Shown static white-chevron fit approved; complete-action paint bank/native export remains open.",
   "gameWrites": false,
-  "authorGameAcceptance": "pending"
+  "authorGameAcceptance": "pending",
+  "runtimeBuildSource": "940052eb19",
+  "runtimeCandidateSHA256": "6e80b9c7b623d1861ea2c465f009c0b1b2f7f0e894c50a2330e70f1b02be2d68",
+  "compiledPreservation": {
+    "unchangedMethods": 825,
+    "scopedChangedMethods": 22,
+    "unexpectedDifferences": 0
+  },
+  "candidateABI": {
+    "assemblies": 1,
+    "errors": 0,
+    "existingWarnings": 2
+  },
+  "wholeBindingABI": {
+    "assemblies": 26,
+    "errors": 0,
+    "existingWarnings": 5
+  },
+  "nativeFacingPreflight": "First audit stopped at10.49GiB; bounded relevant-action hash correction prepared. Native retry waits behind R135 and unchanged20GiB reserve; no native PASS yet.",
+  "serializedDigQueue": "Old waiting process44164/session61727 stopped with no children; corrected committed queue restart pending.",
+  "promotionReady": false
 }

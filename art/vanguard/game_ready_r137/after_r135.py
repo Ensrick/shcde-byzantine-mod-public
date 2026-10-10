@@ -44,7 +44,21 @@ def main():
             assert record['source'] == group
             assert len(record['frames']) == len(group['samples'])*8
             assert json.loads((folder/'clipping.json').read_text()) == []
-    print('R135108 receipts complete; starting serialized approved digging export', flush=True)
+    sys.path.insert(0,str(H.parent/'game_ready_r135'));import resources
+    dig=json.loads(a.dig_plan.read_text());dig_out=Path(dig['output'])
+    stable=0
+    while stable<3:
+        state=resources.snapshot(dig_out)
+        stable=stable+1 if state['availableCommitBytes']>=20*2**30 and state['diskFreeBytes']>=4*2**30 else 0
+        if stable<3:time.sleep(10 if stable else 30)
+    # Actual RED/GREEN transform audit must pass before rendering any new facing.
+    with (dig_out/'logs/native_facing_retry.log').open('w',encoding='utf-8') as log:
+        result=subprocess.run([a.blender,'--factory-startup','-b','-t','2','--python-exit-code','1',
+                               '--python',str(H/'check_native_facing.py'),'--','--plan',str(a.dig_plan)],
+                               cwd=R,stdout=log,stderr=subprocess.STDOUT)
+    assert result.returncode==0,'native facing preflight failed; preserve evidence, no dig export'
+    assert json.loads((dig_out/'native_facing.json').read_text())['passed']
+    print('R135108 receipts/native facing preflight complete; starting serialized approved digging export', flush=True)
     result = subprocess.run([sys.executable,'-X','utf8',str(H/'resume_dig.py'),
                              '--plan',str(a.dig_plan),'--blender',a.blender],cwd=R)
     assert result.returncode == 0, 'dig exporter failed; preserve log and partial frames'

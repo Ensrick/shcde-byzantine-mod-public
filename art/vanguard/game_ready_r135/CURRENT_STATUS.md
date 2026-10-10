@@ -30,7 +30,13 @@ methods/22 scoped appearance-routing changes, production quarantine mutation
 checks,32 helper cases and candidate/whole binding gates pass. Dependency stack
 checked current at2026-10-10T02:25:41Z; refresh immediately before installation.
 
-Remaining sequence, using the existing committed tools:
+Historical R135-only sequence below is insufficient for resumed R137 scope.
+Do not install the nine-bank R135 release alone: approved receiving dig and
+additional triangular shield now belong to this handoff. Use
+`../game_ready_r137/README.md` and its explicit incomplete18-bank graphics gate.
+No automatic install worker is active.
+
+Remaining original-shape sequence, using the existing committed tools:
 
 1. Finish all108 banks with `resume_pattern_banks.py`; original source/provider
    hashes and sample counts/eight facings remain pinned in the plan.

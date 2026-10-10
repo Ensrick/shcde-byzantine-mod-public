@@ -53,6 +53,19 @@ Units bytes, bow-only reopening and other absent sound packs. Its candidate is
 explicitly not promotion-ready. Do not build/install from the shared dirty
 runtime sources or restore withdrawn sounds.
 
+The offline0.1.66 candidate built from940052eb19, SHA256
+`6e80b9c7b623d1861ea2c465f009c0b1b2f7f0e894c50a2330e70f1b02be2d68`,
+preserves825 compiled methods with22 scoped routing changes and no unexpected
+deltas. Candidate native ABI1/2existing warnings and whole binding ABI26/5
+existing warnings pass with zero errors. Quarantine production negative controls
+pass; bow pack/config hashes match the separate authorized receipt. None of
+these results establishes new graphics, startup or in-game behavior.
+
+The first native-facing preflight was stopped for excessive own memory. See
+`NATIVE_FACING_PREFLIGHT.md`; the bounded corrected audit and source-facing
+adapter are prepared, but native retry is still pending. The renderer refuses a
+missing/mismatched audit; the corrected queue runs it before any dig rendering.
+
 ## Remaining before game writes
 
 1. Finish R135 and serialized original-shape digging exports; inspect actual

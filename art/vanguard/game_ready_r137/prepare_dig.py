@@ -43,6 +43,8 @@ def main():
         'art/vanguard/game_ready_r135/finish.py',
         'art/vanguard/game_ready_r135/resources.py',
         'art/vanguard/game_ready_r137/render_dig.py',
+        'art/vanguard/game_ready_r137/facing.py',
+        'art/vanguard/game_ready_r137/check_native_facing.py',
         'art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json'
     ]
     plan['script_hashes'].update({p: sha(R/p) for p in providers})
