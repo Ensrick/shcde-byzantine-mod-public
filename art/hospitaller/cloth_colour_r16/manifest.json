@@ -1,0 +1,944 @@
+{
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED; author colour verdict pending",
+  "date": "2026-10-10",
+  "request": "Darker background and slightly brighter colour.",
+  "source_commit": "7cfc5998ac",
+  "material": {
+    "status": "PROPOSED material-only",
+    "source": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\quiet_b\\cloth_colour_r15.blend",
+    "source_sha256": "7b2446208b217ed02d859daf2e6bfb7477d2e7f6177c9e2f80e6f295fa867d10",
+    "candidate": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\quiet_a\\cloth_colour_r16.blend",
+    "candidate_sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6",
+    "targets": {
+      "Foot R1 | body": {
+        "role": "coat",
+        "slot": 0,
+        "original": "Foot R15 | coat | R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail",
+        "candidate": "Foot R16 | coat | lighter native red"
+      },
+      "R12 | frozen native mantle": {
+        "role": "mantle",
+        "slot": 0,
+        "original": "Foot R15 | mantle | R16 clean cloth | hospitaller/white_on_team | fitted shoulder mantle",
+        "candidate": "Foot R16 | mantle | lighter native red"
+      },
+      "R12 | frozen native cloak": {
+        "role": "cloak",
+        "slot": 0,
+        "original": "Foot R15 | cloak | R16 clean cloth | hospitaller/white_on_team | fitted back cape",
+        "candidate": "Foot R16 | cloak | lighter native red"
+      },
+      "R9 board | templar_heater": {
+        "role": "shield",
+        "slot": 5,
+        "original": "Foot R15 | shield | R4 paint | hospitaller/white_on_team",
+        "candidate": "Foot R16 | shield | lighter native red"
+      }
+    },
+    "red_gain_before": 1.25,
+    "red_gain_after": 1.4,
+    "outer_gain_unchanged": 1.12,
+    "protected_counts": {
+      "meshes": 143,
+      "actions": 138,
+      "objects": 144,
+      "drivers": 6,
+      "images": 82,
+      "materials": 41
+    },
+    "protected_digest": "d2cd7dda61ea45516b1286394a80129c7507c60e557de1c076b94d192ea77224",
+    "source_material_hashes": {
+      "Foot R15 | coat | R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail": "6c04a88daa0fa10e486d9dfce60028c5602cf0def2aa6e996947b21316fae360",
+      "Foot R15 | mantle | R16 clean cloth | hospitaller/white_on_team | fitted shoulder mantle": "8250963886d03a122e390244b9ecc9e6c830c130d653a82ccd18707811143b82",
+      "Foot R15 | cloak | R16 clean cloth | hospitaller/white_on_team | fitted back cape": "eec133045d113695ec5cf30bfd1bf1280a4ff3ac366bddcce9101c8786edce62",
+      "Foot R15 | shield | R4 paint | hospitaller/white_on_team": "4b7863b845a6fc46a5af9709cc7cebf73076c34700c5a3ad3287540af21fd97e"
+    },
+    "saved_protection_exact": true,
+    "only_gain_socket_changed": true,
+    "original_materials_retained": true,
+    "live_physics": 0,
+    "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321"
+  },
+  "render_receipt_sha256": "9aec55424715f03c38026e2149fdfba5f7ed54f11ee1882730e070e7b4fb0539",
+  "render_files": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_clothed_neutral_front.png",
+      "sha256": "5557304e42df763f092d02c14daed8c9477f9ee4bc86932dfd867c676ec491a9"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_clothed_neutral_right.png",
+      "sha256": "af648377e518eec216d50a4129313d6f79e3530a84ba52eba2365e33134f634e"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_clothed_neutral_quarter.png",
+      "sha256": "061525dd52127ea07f9d4698fefa2f0139075a99965cdcb37e293e0ac264112a"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_clothed_neutral_rear.png",
+      "sha256": "cf5857963a34730a499345a610e315af9aa5de3a4623f62c295481f375b741bb"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_clothed_neutral_game.png",
+      "sha256": "6d31001cacb6957797595252aca2fb7bfcd700a76bfc177ee0e8ad1f499bdb98"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_bare_neutral_front.png",
+      "sha256": "0a4b1d0d454f689d3235289063201df9ca6341392638e685dcd81e2d87aaa929"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_bare_neutral_right.png",
+      "sha256": "3b68322de5e954198e26c8a72ac9cc9f0963ff2fc05d9a4dd4eaec6fad8ec420"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_bare_neutral_quarter.png",
+      "sha256": "2726fcae044eb4dd9a0fd495aff0ac43015eb92c25f92fce1e4dd592d949ab5a"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_bare_neutral_rear.png",
+      "sha256": "c120ec835f92d0573a9648e2aa19b90dbc8117b6ee69146f7333ff7b82186b80"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\before_bare_neutral_game.png",
+      "sha256": "cc7d37fb0cfc1952bd8ebea477f3a3d7c41ab8c03263ac85884aaba6e84b8443"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_neutral_front.png",
+      "sha256": "84e3130ff7769bca4c61c3328a35acb31ff669a68bcdb30b2fd338cfa5d59123"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_neutral_right.png",
+      "sha256": "d93b3d32a966b3c1aaae672434fe5c2fa4b8c6d522cbf02e3887efd3aadfe303"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_neutral_quarter.png",
+      "sha256": "ecd4aa3406000a0dabb38ed30efa84a2b0f90dff088d2efbb6064c1875631f37"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_neutral_rear.png",
+      "sha256": "e35b1c2345a74093124d9a7084be01fd3ee7ec9671bfbe9fb33445832b8310a7"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_neutral_game.png",
+      "sha256": "d63602e77a689eb4fc66a0bffe05e7131603b24eb823f6828d856c9304382b4e"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_mask_front.png",
+      "sha256": "23fdd8fa25594b1ce6444442ed3b53bfda00a3b4db8d8e2ab1f133272633ee8b"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_mask_right.png",
+      "sha256": "27c08cdc3b0244a77c29bc8b5e8e522f54d5a3a2fa7533aa4a2960b83ee09fce"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_mask_quarter.png",
+      "sha256": "e632189d29c888d1995c3dde82eabd08119525faf20743aeafd995198bfe3746"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_mask_rear.png",
+      "sha256": "018761c624fe5da6eeff4df898d4079b3c1096b8318dc8e1ade47be600ea7135"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_mask_game.png",
+      "sha256": "cbadf29f914c9de8be669a5e5c175c81eb4cc4cfd9b6e123d40eb8d2acb3647b"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_roles_front.png",
+      "sha256": "9773d9e76352d2baee6205f849772e100c64a5773877301e06d77a6aacb47ff1"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_roles_right.png",
+      "sha256": "d67998a7abc0dea47a90cbf75d4f659e2c2f2123391325d8a7ad3c7b33221318"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_roles_quarter.png",
+      "sha256": "dea32bc204eee14ae3f535538e4b8715ae3afe0e475fe3f4100f371e7007eb60"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_roles_rear.png",
+      "sha256": "cfabc501ccfa09afc7490572db52247e06f3d68382ee14d417ba12dbfafa382d"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_clothed_roles_game.png",
+      "sha256": "c1c1626697d778753ac28e1dadf3414ce1fae48840abad706772cec9ef5dc688"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_neutral_front.png",
+      "sha256": "1387f78068c2aca2e67b19b0b4ba4920b4e26cc52f5484d1491947d6065e5df8"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_neutral_right.png",
+      "sha256": "0253185f041d2077ed20fcca5b237d3ffef06934bc4ed30a191ed0b67a8f167e"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_neutral_quarter.png",
+      "sha256": "25a5d6fe78ff33073362a039a65aa62fe291978d71a83c9b36417b60699fde61"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_neutral_rear.png",
+      "sha256": "4ef612bbc8ea76db1f06bb268722242ac9675b97d66f301b66b627673e041256"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_neutral_game.png",
+      "sha256": "1d289147165091a41c82c76040165aacecfabf8a9788288ef07b90e289eba892"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_mask_front.png",
+      "sha256": "956b2efebc60fec1f07d5f53f2f4416c36adab589a959d9442f0ad07d79dfad4"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_mask_right.png",
+      "sha256": "4e40fc13755a64d9573c9e16fbac05eb31252258c6642f3f062b4b45a5b318ca"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_mask_quarter.png",
+      "sha256": "ce78002b9367c051ee65dc56c3ef512b78d8e2932196eb2b1cc3bcadaa41bf99"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_mask_rear.png",
+      "sha256": "1b8c9de366e2f44a0a6c3182e5111cec274e8b1314dc0095b222415d9a856540"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_mask_game.png",
+      "sha256": "8237114a031e62f88eff4fafecac58ed613591f448697cef16875e8b77e18e62"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_roles_front.png",
+      "sha256": "e846ef4d73ee561ed530b2ca09c1500c35ad63adb842bb2cb485c57b2d00fecb"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_roles_right.png",
+      "sha256": "668d992ae73f9102313ac1ada6f76aa9c4e04adac8400d1956dd0ce5b450b725"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_roles_quarter.png",
+      "sha256": "2865373c8897da06c12feea37144fdbf20c7fafef211a5f5a0baf16cc0c6b0fb"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_roles_rear.png",
+      "sha256": "e9817214684c332487ed26186dbeb2b54e945c5b941b545d24913cd57d5f179d"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\after_bare_roles_game.png",
+      "sha256": "bdfe243397a29aefb3cf01ffbf37bea8230d5dcef1c558b8590c4bccf0dc9522"
+    }
+  ],
+  "native_renders": 40,
+  "actual_rgb_profile_checks": [
+    {
+      "index": 0,
+      "role": "coat",
+      "gain": 1.0
+    },
+    {
+      "index": 0,
+      "role": "mantle",
+      "gain": 1.0
+    },
+    {
+      "index": 0,
+      "role": "cloak",
+      "gain": 1.0
+    },
+    {
+      "index": 0,
+      "role": "shield",
+      "gain": 1.0
+    },
+    {
+      "index": 1,
+      "role": "coat",
+      "gain": 1.399999976158142
+    },
+    {
+      "index": 1,
+      "role": "mantle",
+      "gain": 1.399999976158142
+    },
+    {
+      "index": 1,
+      "role": "cloak",
+      "gain": 1.399999976158142
+    },
+    {
+      "index": 1,
+      "role": "shield",
+      "gain": 1.399999976158142
+    },
+    {
+      "index": 2,
+      "role": "coat",
+      "gain": 1.0
+    },
+    {
+      "index": 2,
+      "role": "mantle",
+      "gain": 1.0
+    },
+    {
+      "index": 2,
+      "role": "cloak",
+      "gain": 1.0
+    },
+    {
+      "index": 2,
+      "role": "shield",
+      "gain": 1.0
+    },
+    {
+      "index": 3,
+      "role": "coat",
+      "gain": 1.0
+    },
+    {
+      "index": 3,
+      "role": "mantle",
+      "gain": 1.0
+    },
+    {
+      "index": 3,
+      "role": "cloak",
+      "gain": 1.0
+    },
+    {
+      "index": 3,
+      "role": "shield",
+      "gain": 1.0
+    },
+    {
+      "index": 4,
+      "role": "coat",
+      "gain": 1.0
+    },
+    {
+      "index": 4,
+      "role": "mantle",
+      "gain": 1.0
+    },
+    {
+      "index": 4,
+      "role": "cloak",
+      "gain": 1.0
+    },
+    {
+      "index": 4,
+      "role": "shield",
+      "gain": 1.0
+    },
+    {
+      "index": 5,
+      "role": "coat",
+      "gain": 1.0
+    },
+    {
+      "index": 5,
+      "role": "mantle",
+      "gain": 1.0
+    },
+    {
+      "index": 5,
+      "role": "cloak",
+      "gain": 1.0
+    },
+    {
+      "index": 5,
+      "role": "shield",
+      "gain": 1.0
+    },
+    {
+      "index": 6,
+      "role": "coat",
+      "gain": 0.18345819413661957
+    },
+    {
+      "index": 6,
+      "role": "mantle",
+      "gain": 0.18345819413661957
+    },
+    {
+      "index": 6,
+      "role": "cloak",
+      "gain": 0.18345819413661957
+    },
+    {
+      "index": 6,
+      "role": "shield",
+      "gain": 0.18345819413661957
+    },
+    {
+      "index": 7,
+      "role": "coat",
+      "gain": 1.0
+    },
+    {
+      "index": 7,
+      "role": "mantle",
+      "gain": 1.0
+    },
+    {
+      "index": 7,
+      "role": "cloak",
+      "gain": 1.0
+    },
+    {
+      "index": 7,
+      "role": "shield",
+      "gain": 1.0
+    },
+    {
+      "index": 8,
+      "role": "coat",
+      "gain": 1.0
+    },
+    {
+      "index": 8,
+      "role": "mantle",
+      "gain": 1.0
+    },
+    {
+      "index": 8,
+      "role": "cloak",
+      "gain": 1.0
+    },
+    {
+      "index": 8,
+      "role": "shield",
+      "gain": 1.0
+    },
+    {
+      "index": 9,
+      "role": "coat",
+      "gain": 0.18345819413661957
+    },
+    {
+      "index": 9,
+      "role": "mantle",
+      "gain": 0.18345819413661957
+    },
+    {
+      "index": 9,
+      "role": "cloak",
+      "gain": 0.18345819413661957
+    },
+    {
+      "index": 9,
+      "role": "shield",
+      "gain": 0.18345819413661957
+    }
+  ],
+  "preview_background": [
+    36,
+    40,
+    42
+  ],
+  "background_changes_lighting": false,
+  "comparison": "Actual R15/R16 same saved pose, cameras and native lighting; ON/OFF.",
+  "masks_roles_alpha_exact": true,
+  "zero_mask_tint_exact": true,
+  "baseline_cache_deltas": [
+    {
+      "state": "clothed",
+      "view": "front",
+      "max_channel_delta": 0
+    },
+    {
+      "state": "clothed",
+      "view": "right",
+      "max_channel_delta": 1
+    },
+    {
+      "state": "clothed",
+      "view": "quarter",
+      "max_channel_delta": 1
+    },
+    {
+      "state": "clothed",
+      "view": "rear",
+      "max_channel_delta": 1
+    },
+    {
+      "state": "clothed",
+      "view": "game",
+      "max_channel_delta": 1
+    },
+    {
+      "state": "bare",
+      "view": "front",
+      "max_channel_delta": 1
+    },
+    {
+      "state": "bare",
+      "view": "right",
+      "max_channel_delta": 1
+    },
+    {
+      "state": "bare",
+      "view": "quarter",
+      "max_channel_delta": 1
+    },
+    {
+      "state": "bare",
+      "view": "rear",
+      "max_channel_delta": 1
+    },
+    {
+      "state": "bare",
+      "view": "game",
+      "max_channel_delta": 1
+    }
+  ],
+  "nonred": "Unchanged R15 native shaders/profiles/renders, hash verified and recomposited on charcoal.",
+  "measured_regions": [
+    {
+      "variant": "before",
+      "view": "front",
+      "regions": {
+        "coat": {
+          "pixels": 8024,
+          "measured": true,
+          "mean_rgb": [
+            71.90179461615155,
+            9.853315054835493,
+            19.69740777666999
+          ]
+        },
+        "cloak": {
+          "pixels": 6396,
+          "measured": true,
+          "mean_rgb": [
+            57.21091307066917,
+            7.812695434646654,
+            15.669324577861163
+          ]
+        },
+        "mantle": {
+          "pixels": 3104,
+          "measured": true,
+          "mean_rgb": [
+            79.31024484536083,
+            10.83569587628866,
+            21.681378865979383
+          ]
+        }
+      }
+    },
+    {
+      "variant": "after",
+      "view": "front",
+      "regions": {
+        "coat": {
+          "pixels": 8024,
+          "measured": true,
+          "mean_rgb": [
+            75.71460618145564,
+            10.360917248255234,
+            20.758599202392823
+          ]
+        },
+        "cloak": {
+          "pixels": 6396,
+          "measured": true,
+          "mean_rgb": [
+            60.39180737961226,
+            8.228736710444027,
+            16.5281425891182
+          ]
+        },
+        "mantle": {
+          "pixels": 3104,
+          "measured": true,
+          "mean_rgb": [
+            83.44265463917526,
+            11.429768041237113,
+            22.835051546391753
+          ]
+        }
+      }
+    },
+    {
+      "variant": "before",
+      "view": "right",
+      "regions": {
+        "coat": {
+          "pixels": 1838,
+          "measured": true,
+          "mean_rgb": [
+            66.65016322089227,
+            9.173014145810663,
+            18.25027203482046
+          ]
+        },
+        "cloak": {
+          "pixels": 9175,
+          "measured": true,
+          "mean_rgb": [
+            55.17351498637602,
+            7.549100817438692,
+            15.114550408719346
+          ]
+        },
+        "mantle": {
+          "pixels": 5529,
+          "measured": true,
+          "mean_rgb": [
+            67.40043407487792,
+            9.221016458672453,
+            18.440586001085187
+          ]
+        }
+      }
+    },
+    {
+      "variant": "after",
+      "view": "right",
+      "regions": {
+        "coat": {
+          "pixels": 1838,
+          "measured": true,
+          "mean_rgb": [
+            70.0892274211099,
+            9.591947769314473,
+            19.21980413492927
+          ]
+        },
+        "cloak": {
+          "pixels": 9175,
+          "measured": true,
+          "mean_rgb": [
+            58.23237057220708,
+            7.970899182561308,
+            15.958365122615804
+          ]
+        },
+        "mantle": {
+          "pixels": 5529,
+          "measured": true,
+          "mean_rgb": [
+            70.99385060589618,
+            9.71984083921143,
+            19.436787845903417
+          ]
+        }
+      }
+    },
+    {
+      "variant": "before",
+      "view": "quarter",
+      "regions": {
+        "coat": {
+          "pixels": 2357,
+          "measured": true,
+          "mean_rgb": [
+            66.67670767925328,
+            9.13576580398812,
+            18.2651675859143
+          ]
+        },
+        "cloak": {
+          "pixels": 3853,
+          "measured": true,
+          "mean_rgb": [
+            38.116532572021804,
+            5.1933558266286015,
+            10.437062029587334
+          ]
+        },
+        "mantle": {
+          "pixels": 1788,
+          "measured": true,
+          "mean_rgb": [
+            53.23098434004474,
+            7.282997762863535,
+            14.57158836689038
+          ]
+        }
+      }
+    },
+    {
+      "variant": "after",
+      "view": "quarter",
+      "regions": {
+        "coat": {
+          "pixels": 2357,
+          "measured": true,
+          "mean_rgb": [
+            70.2044972422571,
+            9.624522698345354,
+            19.254136614340265
+          ]
+        },
+        "cloak": {
+          "pixels": 3853,
+          "measured": true,
+          "mean_rgb": [
+            40.43290942123021,
+            5.535426940046717,
+            11.079159096807683
+          ]
+        },
+        "mantle": {
+          "pixels": 1788,
+          "measured": true,
+          "mean_rgb": [
+            56.05480984340045,
+            7.684004474272931,
+            15.35123042505593
+          ]
+        }
+      }
+    },
+    {
+      "variant": "before",
+      "view": "rear",
+      "regions": {
+        "coat": {
+          "pixels": 0,
+          "measured": false,
+          "mean_rgb": null
+        },
+        "cloak": {
+          "pixels": 22347,
+          "measured": true,
+          "mean_rgb": [
+            27.599946301516983,
+            3.6575379245536315,
+            7.526603123461762
+          ]
+        },
+        "mantle": {
+          "pixels": 9442,
+          "measured": true,
+          "mean_rgb": [
+            33.05253124338064,
+            4.327261173480195,
+            9.104321118407118
+          ]
+        }
+      }
+    },
+    {
+      "variant": "after",
+      "view": "rear",
+      "regions": {
+        "coat": {
+          "pixels": 0,
+          "measured": false,
+          "mean_rgb": null
+        },
+        "cloak": {
+          "pixels": 22347,
+          "measured": true,
+          "mean_rgb": [
+            29.26325681299503,
+            4.127175907280619,
+            7.96997359824585
+          ]
+        },
+        "mantle": {
+          "pixels": 9442,
+          "measured": true,
+          "mean_rgb": [
+            34.856598178352044,
+            4.830226646896844,
+            9.47680576149121
+          ]
+        }
+      }
+    },
+    {
+      "variant": "before",
+      "view": "game",
+      "regions": {
+        "coat": {
+          "pixels": 7153,
+          "measured": true,
+          "mean_rgb": [
+            70.42471690199916,
+            9.647141059695233,
+            19.288130854187056
+          ]
+        },
+        "cloak": {
+          "pixels": 5991,
+          "measured": true,
+          "mean_rgb": [
+            63.97646469704557,
+            8.752462026372893,
+            17.531296945418127
+          ]
+        },
+        "mantle": {
+          "pixels": 5291,
+          "measured": true,
+          "mean_rgb": [
+            78.26932526932526,
+            10.676620676620677,
+            21.38971838971839
+          ]
+        }
+      }
+    },
+    {
+      "variant": "after",
+      "view": "game",
+      "regions": {
+        "coat": {
+          "pixels": 7153,
+          "measured": true,
+          "mean_rgb": [
+            74.18621557388508,
+            10.145113938207745,
+            20.34237382916259
+          ]
+        },
+        "cloak": {
+          "pixels": 5991,
+          "measured": true,
+          "mean_rgb": [
+            67.44466700050076,
+            9.250041729260557,
+            18.489233850776163
+          ]
+        },
+        "mantle": {
+          "pixels": 5291,
+          "measured": true,
+          "mean_rgb": [
+            82.37743337743338,
+            11.277074277074277,
+            22.52749952749953
+          ]
+        }
+      }
+    }
+  ],
+  "measured_changes": [
+    {
+      "view": "front",
+      "mean_brightness_ratio": {
+        "coat": 1.0530455558899583,
+        "cloak": 1.0552186347149457,
+        "mantle": 1.052582451773491
+      }
+    },
+    {
+      "view": "right",
+      "mean_brightness_ratio": {
+        "coat": 1.051316603723389,
+        "cloak": 1.0555578893126991,
+        "mantle": 1.053527600942165
+      }
+    },
+    {
+      "view": "quarter",
+      "mean_brightness_ratio": {
+        "coat": 1.0532062180652204,
+        "cloak": 1.0614089730403162,
+        "mantle": 1.0533321415536339
+      }
+    },
+    {
+      "view": "rear",
+      "mean_brightness_ratio": {
+        "cloak": 1.0664272165481337,
+        "mantle": 1.0576437162653252
+      }
+    },
+    {
+      "view": "game",
+      "mean_brightness_ratio": {
+        "coat": 1.0534794195198687,
+        "cloak": 1.0545502626911931,
+        "mantle": 1.052986882179429
+      }
+    }
+  ],
+  "media": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\media_a\\Crusader_Cloth_Colour_R16_Dark_Comparison.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R16_Dark_Comparison.png",
+      "sha256": "1e9674e7ddbedefc5f5b2db3556eea864cc4696670650dcc40958acb97a4a22c",
+      "dimensions": [
+        1960,
+        1302
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\media_a\\Crusader_Cloth_Colour_R16_Dark_Angles.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R16_Dark_Angles.png",
+      "sha256": "534279a757d924c2d84c27e21a850012661d2d37ac5ecf0f5dbfaad2ed62df59",
+      "dimensions": [
+        1960,
+        1302
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\media_a\\Crusader_Cloth_Colour_R16_Dark_Teams.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R16_Dark_Teams.png",
+      "sha256": "8cb90b58ab6a63cdec8cad0d105dd1125db9d7dacf776ce0c33d771c9111b08f",
+      "dimensions": [
+        1960,
+        2534
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\media_a\\Crusader_Cloth_Colour_R16_Dark_Readability.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R16_Dark_Readability.png",
+      "sha256": "7af249a16772a7044b5d64aece3bd8dfdd0c417492754b36ddba0d448c947f42",
+      "dimensions": [
+        1000,
+        550
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\quiet_a\\material.json",
+      "sha256": "0cf62815a3c49d27cf01ec3e8bb9d71fa7a9c81d1b79f23f67b5eed018679685"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\quiet_a\\bake.json",
+      "sha256": "19edce0f92391e4f1e51ad80f5c888de947759311e0d7a9103d2e57ba98055ef"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a\\render.json",
+      "sha256": "9aec55424715f03c38026e2149fdfba5f7ed54f11ee1882730e070e7b4fb0539"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\views_b\\render.json",
+      "sha256": "e1de43aee7913054de1e4c3e6ab96a2f499433705a7599e4b9c5734f35f404ee"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\cloth_colour_r15\\manifest.json",
+      "sha256": "78748fdcb3bd3b7296aed428b9601826d74ab432498d966bf7e9dccd329d0ba6"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\cloth_colour_r16\\build.py",
+      "sha256": "c812da7ce64c86593bfa0a5e527ad31878eed1d2aa5d65d5210cc3517efd5481"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\cloth_colour_r16\\render.py",
+      "sha256": "b9a0d57c699adeddef667ade61c7ee511d1f6036ebf3fc3740a15772e6c3e8a9"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hospitaller\\cloth_colour_r16\\compose.py",
+      "sha256": "271135080f72b44163713c92cbe33f755bc0d85d36d8a6abfbaf72a7693b6e9d"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\views_a.log",
+      "sha256": "35947454e226e4ec14a0f0088a199332d84ceb89af605793afd3224b257a94a6"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-build-a.log",
+      "sha256": "cd0db7f7b5d21b454f0b816403721313f24476c43b8bb851f6ed74fa369f43bc"
+    }
+  ],
+  "action_scope": "Quiet scene material proposal only; R15 inspection scene and old GIFs unchanged.",
+  "installation": "NONE; no sprites/runtime/config/install/game/desktop",
+  "remaining": [
+    "Author colour verdict",
+    "All other actions/material combinations and export",
+    "Existing cloth/loop debt",
+    "Game acceptance"
+  ]
+}
