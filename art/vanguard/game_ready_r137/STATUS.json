@@ -1,21 +1,19 @@
 {
   "schema": "vanguard-r137-current/1",
-  "state": "AUTHOR APPROVED / MEASURED R135 SUCCESSOR ACTIVE; DIG QUEUED; NOT INSTALLED",
+  "state": "R135 COMPLETE / CURRENT DIG AND TRIANGLE EXPORT ACTIVE; NOT INSTALLED",
   "authorApproval": "art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json",
-  "finishedR135Banks": 100,
+  "finishedR135Banks": 108,
   "expectedR135Banks": 108,
-  "R135Session": 77713,
-  "R135ControllerPID": 46020,
+  "R135Session": null,
+  "R135ControllerPID": null,
   "digPrepared": true,
-  "digExportStarted": false,
+  "digExportStarted": true,
   "runtimeProposalVersion": "0.1.66",
   "runtimeBuilt": true,
   "shapePaintStateChecks": 6657,
   "recipeChecksPassed": true,
   "availableResources": {
-    "lastObservedAvailableCommitBytes": 7994712064,
-    "observedIn": "C:/CodexArtWork/vanguard-r138-scene-load-probe_v4/native.log",
-    "meaning": "Fluctuating concurrent pressure; original20GiB production reserve retained."
+    "meaning": "Author closed SHCDE; no desktop/game/foreign process mutation. Actual bounded child receipts retained."
   },
   "triangularState": "Shown static white-chevron fit approved; complete-action paint bank/native export remains open.",
   "gameWrites": false,
@@ -37,10 +35,10 @@
     "errors": 0,
     "existingWarnings": 5
   },
-  "nativeFacingPreflight": "First audit stopped at10.49GiB; bounded relevant-action hash correction prepared. Native retry waits behind R135 and unchanged20GiB reserve; no native PASS yet.",
-  "serializedDigQueue": "Session73126 waits owned measured successor46020 exit0 and108 finished receipts; then unchanged stable20GiB native-facing gate and9 digging banks. No automatic install.",
+  "nativeFacingPreflight": "Actual corrected receiving-source RED/GREEN120 complete poses PASS; actions unchanged.",
+  "serializedDigQueue": "R138 bounded controller, at most2 own children,10GiB per-child cap and3GiB remaining commit watchdog. No automatic install.",
   "promotionReady": false,
-  "digQueuePID": 44232,
+  "digQueuePID": null,
   "nativeTriangleLibraryInspection": "Actual projected front geometry inspected:180 team faces/137 boundary edges/76-point exterior. Alpha-preserving red review inspected for7 paintings. Isolated gear only; not actor fit or in-game acceptance.",
   "nativeTriangleLibraries": "All9 native triangular paints27 isolated views checked and inspected. Actual uniformly mounted first alert-javelin actor pose8facings finishes with model masks/shadows and0edge clipping. Full13-action9-paint exports remain pending.",
   "currentLiveDLLSHA256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
@@ -48,5 +46,10 @@
   "runtimeCandidateCurrent": true,
   "runtimeRebase": "Offline exact Sentinel R80 ArtSlot carryover PASS.888 other prior candidate methods/layouts preserved; live825 foreign methods preserved/22 scoped changes. Five corruption refusals and production Sentinel sequence/pipeline/melee checks pass. Candidate whole26-assembly native ABI0errors/5existingwarnings. Not installed; full graphics/promotion checks remain open.",
   "runtimeRebaseSource": "3132995fe58c6879d65f24795ea324fa53df60c8",
-  "sceneLoadExperiment": "Full passing-cut128 pairs: masks/alpha/geometry/metadata exact;3RGB channels differ1/255 under explicit8-channel/max1 bound. Peak5.28GiB. Unchanged original cheer224pairs completes5.60GiB. Measured successor uses only these2 sources; original20GiB controller unchanged."
+  "sceneLoadExperiment": "Full passing-cut128 pairs: masks/alpha/geometry/metadata exact;3RGB channels differ1/255 under explicit8-channel/max1 bound. Peak5.28GiB. Unchanged original cheer224pairs completes5.60GiB. Measured successor uses only these2 sources; original20GiB controller unchanged.",
+  "finishedDigBanks": 7,
+  "expectedDigBanks": 9,
+  "finishedTriangleBanks": 0,
+  "expectedTriangleBanks": 117,
+  "currentDelivery": "art/vanguard/game_ready_r138/DELIVERY.md"
 }
