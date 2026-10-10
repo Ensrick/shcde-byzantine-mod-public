@@ -1,0 +1,317 @@
+{
+  "schema": "border-rider-current-seven-shield-review/1",
+  "source": "art/border_rider/review/upright_relaxed_cape_r137/_work/segmented/idle_loop_fit.blend",
+  "source_sha256": "ed2dd6841af89bd61cb87a744b489a04164df290748f57feddfeb3e79d7e10c3",
+  "action": "spear_relaxed",
+  "frame": 1691.0,
+  "registry": "art/sentinel/shield_patterns_r15/APPROVED_PATTERNS.json",
+  "registry_sha256": "94bf2ee7f94e786c2c0a6fbadd9533ac93703f128f9f65f3ed93cac8253bba9e",
+  "recipes": {
+    "render_preview.py": "3732dc09b6707ba06fd8654a83f527507e9c47d9071c970403809a4eef8861ff",
+    "material_variants.py": "52cc60001395b443db824582b96fc2c48c18698516f97e822c13115bd728dbbb"
+  },
+  "patterns": [
+    {
+      "pattern": "chi_rho",
+      "donor": "art/sentinel/shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+      "donor_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "receiving_board": "BR_R89_Display_R133_VikingShieldWood",
+      "painted_faces": 178,
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "original_surface_uv": "UVMap",
+      "original_surface_uv_unchanged": true,
+      "topology_and_face_assignments_unchanged": true,
+      "original_timber_metal_wear_material_slots_unchanged": true,
+      "sprite_team_mask_node": "Sprite_Team_Mask_R11: sprite_team face mask times (1-fixed-art-alpha)",
+      "team_rgba": [
+        0.45559999346733093,
+        0.03685000166296959,
+        0.026799999177455902,
+        1.0
+      ]
+    },
+    {
+      "pattern": "flower_border",
+      "donor": "art/sentinel/shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
+      "donor_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+      "receiving_board": "BR_R89_Display_R133_VikingShieldWood",
+      "painted_faces": 178,
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "original_surface_uv": "UVMap",
+      "original_surface_uv_unchanged": true,
+      "topology_and_face_assignments_unchanged": true,
+      "original_timber_metal_wear_material_slots_unchanged": true,
+      "sprite_team_mask_node": "Sprite_Team_Mask_R11: sprite_team face mask times (1-fixed-art-alpha)",
+      "team_rgba": [
+        0.45559999346733093,
+        0.03685000166296959,
+        0.026799999177455902,
+        1.0
+      ]
+    },
+    {
+      "pattern": "crescent_star",
+      "donor": "art/sentinel/shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+      "donor_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "receiving_board": "BR_R89_Display_R133_VikingShieldWood",
+      "painted_faces": 178,
+      "pattern_uv": "Sentinel_Round_Pattern_R12",
+      "original_surface_uv": "UVMap",
+      "original_surface_uv_unchanged": true,
+      "topology_and_face_assignments_unchanged": true,
+      "original_timber_metal_wear_material_slots_unchanged": true,
+      "sprite_team_mask_node": "Sprite_Team_Mask_R12: sprite_team face mask times (1-fixed-art-alpha)",
+      "team_rgba": [
+        0.45559999346733093,
+        0.03685000166296959,
+        0.026799999177455902,
+        1.0
+      ]
+    },
+    {
+      "pattern": "tetragrammatic_cross",
+      "donor": "art/sentinel/shield_patterns_r12/tetragrammatic_cross/Sentinel_tetragrammatic_cross_R12.blend",
+      "donor_sha256": "5ac379ce2f5e028f9e41614b3159a69ae8ab78392a3f0c17f7eff4633beb3841",
+      "receiving_board": "BR_R89_Display_R133_VikingShieldWood",
+      "painted_faces": 178,
+      "pattern_uv": "Sentinel_Round_Pattern_R12",
+      "original_surface_uv": "UVMap",
+      "original_surface_uv_unchanged": true,
+      "topology_and_face_assignments_unchanged": true,
+      "original_timber_metal_wear_material_slots_unchanged": true,
+      "sprite_team_mask_node": "Sprite_Team_Mask_R12: sprite_team face mask times (1-fixed-art-alpha)",
+      "team_rgba": [
+        0.45559999346733093,
+        0.03685000166296959,
+        0.026799999177455902,
+        1.0
+      ]
+    },
+    {
+      "pattern": "four_discs_cross",
+      "donor": "art/sentinel/shield_patterns_r12/four_discs_cross/Sentinel_four_discs_cross_R12.blend",
+      "donor_sha256": "4bb95d914841cd2af3c25d9fb37f9b89079a7e81d2a1a3fa094ae0f85289c5a0",
+      "receiving_board": "BR_R89_Display_R133_VikingShieldWood",
+      "painted_faces": 178,
+      "pattern_uv": "Sentinel_Round_Pattern_R12",
+      "original_surface_uv": "UVMap",
+      "original_surface_uv_unchanged": true,
+      "topology_and_face_assignments_unchanged": true,
+      "original_timber_metal_wear_material_slots_unchanged": true,
+      "sprite_team_mask_node": "Sprite_Team_Mask_R12: sprite_team face mask times (1-fixed-art-alpha)",
+      "team_rgba": [
+        0.45559999346733093,
+        0.03685000166296959,
+        0.026799999177455902,
+        1.0
+      ]
+    },
+    {
+      "pattern": "scalloped_star",
+      "donor": "art/sentinel/shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+      "donor_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "receiving_board": "BR_R89_Display_R133_VikingShieldWood",
+      "painted_faces": 178,
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "original_surface_uv": "UVMap",
+      "original_surface_uv_unchanged": true,
+      "topology_and_face_assignments_unchanged": true,
+      "original_timber_metal_wear_material_slots_unchanged": true,
+      "sprite_team_mask_node": "Sprite_Team_Mask_R11: sprite_team face mask times (1-fixed-art-alpha)",
+      "team_rgba": [
+        0.45559999346733093,
+        0.03685000166296959,
+        0.026799999177455902,
+        1.0
+      ]
+    },
+    {
+      "pattern": "diamond_ring",
+      "donor": "art/sentinel/shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
+      "donor_sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
+      "receiving_board": "BR_R89_Display_R133_VikingShieldWood",
+      "painted_faces": 178,
+      "pattern_uv": "Sentinel_Round_Pattern_R15",
+      "original_surface_uv": "UVMap",
+      "original_surface_uv_unchanged": true,
+      "topology_and_face_assignments_unchanged": true,
+      "original_timber_metal_wear_material_slots_unchanged": true,
+      "sprite_team_mask_node": "Sprite_Team_Mask_R15: sprite_team face mask times (1-fixed-art-alpha)",
+      "team_rgba": [
+        0.45559999346733093,
+        0.03685000166296959,
+        0.026799999177455902,
+        1.0
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "pattern": "chi_rho",
+      "view": "rider_red",
+      "file": "frames/chi_rho_rider_red.png",
+      "sha256": "6f7830ea7ef14d6a9d680d2fc080d9dfc522d336f83dde1c06a966836e749998"
+    },
+    {
+      "pattern": "chi_rho",
+      "view": "shield_red",
+      "file": "frames/chi_rho_shield_red.png",
+      "sha256": "49a085d1eb7d731d50367e2432260e6bde1d7824dd777fbde45895d07a2fd5dc"
+    },
+    {
+      "pattern": "chi_rho",
+      "view": "shield_blue",
+      "file": "frames/chi_rho_shield_blue.png",
+      "sha256": "a5aa384849eff0410c21e80a13beff8708e1f3bb52babaf9d025e8cb252a18ed"
+    },
+    {
+      "pattern": "flower_border",
+      "view": "rider_red",
+      "file": "frames/flower_border_rider_red.png",
+      "sha256": "b00f2bcb33289d705266f1546b43522daf66359b01e8c8b8777d6938ef4689af"
+    },
+    {
+      "pattern": "flower_border",
+      "view": "shield_red",
+      "file": "frames/flower_border_shield_red.png",
+      "sha256": "4fd0cebdf0c67f32be49ae37a7d0f562c8ee37142ed546bf1fbae626b5419f72"
+    },
+    {
+      "pattern": "flower_border",
+      "view": "shield_blue",
+      "file": "frames/flower_border_shield_blue.png",
+      "sha256": "2a2f840e945f9005e5da1623c11b49797427080dabcea36f192a5b317cb4b400"
+    },
+    {
+      "pattern": "crescent_star",
+      "view": "rider_red",
+      "file": "frames/crescent_star_rider_red.png",
+      "sha256": "e3401d596f7ff111c0c368460874fe57e09313264ba2482804829882f16b6990"
+    },
+    {
+      "pattern": "crescent_star",
+      "view": "shield_red",
+      "file": "frames/crescent_star_shield_red.png",
+      "sha256": "8400bb17202fd3c56d60c67d57540d848e2c96bbc4e330a8251c8e4aadd96593"
+    },
+    {
+      "pattern": "crescent_star",
+      "view": "shield_blue",
+      "file": "frames/crescent_star_shield_blue.png",
+      "sha256": "01064dfdfd65efbf9e90e21b463285a90620fdbe110c5c0a1f83c8cb3d3f87f2"
+    },
+    {
+      "pattern": "tetragrammatic_cross",
+      "view": "rider_red",
+      "file": "frames/tetragrammatic_cross_rider_red.png",
+      "sha256": "63be151a0f33aa5d62daf244f1e64b04e4d04ad3991e14c1e1d3e38d42e12c95"
+    },
+    {
+      "pattern": "tetragrammatic_cross",
+      "view": "shield_red",
+      "file": "frames/tetragrammatic_cross_shield_red.png",
+      "sha256": "38e6653c8fd4890c9a46137df1a4553ccfc81280c825177523045ea299c62166"
+    },
+    {
+      "pattern": "tetragrammatic_cross",
+      "view": "shield_blue",
+      "file": "frames/tetragrammatic_cross_shield_blue.png",
+      "sha256": "80bc5618bdc4545bdc59d08cb70b3800e613e0c9dca09ea3a260b64062cc4e74"
+    },
+    {
+      "pattern": "four_discs_cross",
+      "view": "rider_red",
+      "file": "frames/four_discs_cross_rider_red.png",
+      "sha256": "0cafd4a74f4c928e63e714d725fd8aaf44b93122d3cc76b352a145b86529595a"
+    },
+    {
+      "pattern": "four_discs_cross",
+      "view": "shield_red",
+      "file": "frames/four_discs_cross_shield_red.png",
+      "sha256": "c43ebbaae38dfb40ee0c6e432d4f2ceee406c3c13a0b49f1c93e456632b89860"
+    },
+    {
+      "pattern": "four_discs_cross",
+      "view": "shield_blue",
+      "file": "frames/four_discs_cross_shield_blue.png",
+      "sha256": "18bb943483e65037f0629396e83748af30f9792dd6aca6d743d24c8ab1bbe89b"
+    },
+    {
+      "pattern": "scalloped_star",
+      "view": "rider_red",
+      "file": "frames/scalloped_star_rider_red.png",
+      "sha256": "2c1c3119a99df89ac837bf12ad090370fc55f93f35172b052725c4063f830be1"
+    },
+    {
+      "pattern": "scalloped_star",
+      "view": "shield_red",
+      "file": "frames/scalloped_star_shield_red.png",
+      "sha256": "a421e99bdf0b238f162bbcf964a190942d47b00edf2900127474dafc740d81e3"
+    },
+    {
+      "pattern": "scalloped_star",
+      "view": "shield_blue",
+      "file": "frames/scalloped_star_shield_blue.png",
+      "sha256": "48d9cb6edfe51d31cbeda2cabe8185d8caa3ca155e0160cc2adc82094aab13c3"
+    },
+    {
+      "pattern": "diamond_ring",
+      "view": "rider_red",
+      "file": "frames/diamond_ring_rider_red.png",
+      "sha256": "1c8f5fb96e38b55c9928c229c1e5fc86f56cce61c63a81b621df868309d07caa"
+    },
+    {
+      "pattern": "diamond_ring",
+      "view": "shield_red",
+      "file": "frames/diamond_ring_shield_red.png",
+      "sha256": "863ccbf38db07faaa046838003df89e45c86a705e339002e09b31ccfd3a7ce06"
+    },
+    {
+      "pattern": "diamond_ring",
+      "view": "shield_blue",
+      "file": "frames/diamond_ring_shield_blue.png",
+      "sha256": "fd9ef0d98cb97f84f0632316b617eeb98871b5d55761f17fbb1b87f1a79e0423"
+    }
+  ],
+  "protected_meshes": 98,
+  "protected_rigs": 2,
+  "protected_state_sha256": "5db3401d098eeaf5692b20aa60ed0db62d309cc1bfacdf02f035b1a5bee94aa2",
+  "original_team_rgba": [
+    0.45559999346733093,
+    0.03685000166296959,
+    0.026799999177455902,
+    1.0
+  ],
+  "lighting": "hoplite-b",
+  "render_samples": 64,
+  "rider_camera": {
+    "azimuth": -125,
+    "elevation": 30,
+    "ortho_scale": 5.3,
+    "target": [
+      0,
+      0,
+      1.65
+    ]
+  },
+  "detail_camera": {
+    "centre": [
+      0.4584173262119293,
+      -0.4037066698074341,
+      1.7212077379226685
+    ],
+    "outward_normal": [
+      0.9125310182571411,
+      0.3835050165653229,
+      0.1421658992767334
+    ],
+    "ortho_scale": 0.72
+  },
+  "original_render_uv": "UVMap",
+  "original_source_scene_and_all_donors_unchanged": true,
+  "all_original_geometry_uvs_pose_gear_and_materials_restored": true,
+  "scope": "Static native paint variants only; current mounted geometry, hands, shield fit, horse and action unchanged.",
+  "author_review": "pending",
+  "installed": false,
+  "animation_transition": "Tracked separately in spear_movement_transition_r142/BRIEF.md; not changed here."
+}
