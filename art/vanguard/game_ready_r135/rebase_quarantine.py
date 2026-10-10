@@ -23,6 +23,9 @@ def main():
     ap.add_argument('--quarantine-commit', required=True)
     ap.add_argument('--installed-receipt', type=Path, required=True)
     a = ap.parse_args()
+    tool_ref = subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', str(H.relative_to(R) / Path(__file__).name)], cwd=R, text=True).strip()
+    committed = subprocess.check_output(['git', 'show', tool_ref + ':' + (H.relative_to(R) / Path(__file__).name).as_posix()], cwd=R)
+    assert committed.replace(b'\r\n', b'\n') == Path(__file__).read_bytes().replace(b'\r\n', b'\n'), 'uncommitted rebase tool'
     plan = read(a.plan); O = Path(plan['output']); game = Path(plan['game'])
     build = read(O / 'build.json'); original = Path(build['dll'])
     assert sha(original) == build['dllSha256']
@@ -73,6 +76,7 @@ def main():
     config = game / 'BepInEx/config/ByzantineCombatAudio.cfg'
     assert all(v in config.read_bytes() for v in (b'BowCustomRotation = false', b'SwordImpactCustomPercent = 0', b'NonfatalMeleeHurtPercent = 10'))
     build.update(dll=str(candidate), dllSha256=sha(candidate), baselineDllSha256=sha(live),
+                 appearanceSourceCommit=build['sourceCommit'], sourceCommit=tool_ref,
                  quarantineSourceCommit=ref, originalBuildRecord=str(Q / 'original_build.json'),
                  quarantineRecipe=str(recipe_path), quarantineHelperSha256=sha(helper),
                  actualBaselineReceipt=str(a.installed_receipt.resolve()))

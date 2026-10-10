@@ -14,6 +14,9 @@ appearance is not certified by this release. Carrying-pose sheath surface
 contacts remain open under U-VAN-13; attachment checks do not prove clearance.
 
 Runtime binary is built from commit 909b2b6828713c12091057768dfd75c037b8df1d.
+Before deployment, the committed quiet-UI/audio quarantine at ff3cefd2 is
+applied to that binary and compared against installed0.1.60.2. All withdrawn
+sound effects remain absent; see QUARANTINE_REBASE.md for component provenance.
 Installation requires complete production atlas verification, fresh official
 dependency checks, the shared guarded installer, unchanged protected files,
 whole-install ABI verification and an exact rollback. Author game QA remains

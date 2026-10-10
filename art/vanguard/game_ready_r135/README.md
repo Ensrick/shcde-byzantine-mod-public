@@ -60,3 +60,7 @@ gate exit can wait/retry, with the log/hash/resources retained; other failures
 stop. Partial PNGs are verified before reuse. This scheduler does not alter the
 renderer, finisher, model, masks, poses or game. The actual single-pattern Chi-Rho
 resume completed256 frames and its finished native-colour sheet was inspected.
+
+During export, another owner installed the author's sound quarantine0.1.60.2.
+Use the rebased candidate and actual quiet baseline, never the original active
+audio binary. See QUARANTINE_REBASE.md for exact provenance and checked scope.
