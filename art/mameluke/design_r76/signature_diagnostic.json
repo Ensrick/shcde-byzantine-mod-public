@@ -1,0 +1,374 @@
+{
+  "source_scene_sha256": "48dfc06c6f5378c7ea4896958b5a115ee7fae0b1a76bfefc068cad2c0f0bd6d5",
+  "candidate_scene_sha256": "9e6493ee6d1261ab2608907bb3e732ae2cb4e191f098be3cf6c6a2f98414a171",
+  "exact_signature_differences": [
+    {
+      "bone": "spine_01",
+      "field": "length",
+      "source": 0.09583048522472382,
+      "candidate": 0.09583047032356262
+    },
+    {
+      "bone": "spine_02",
+      "field": "length",
+      "source": 0.11989414691925049,
+      "candidate": 0.11989403516054153
+    },
+    {
+      "bone": "spine_03",
+      "field": "length",
+      "source": 0.17035973072052002,
+      "candidate": 0.17035971581935883
+    },
+    {
+      "bone": "neck_01",
+      "field": "length",
+      "source": 0.07492593675851822,
+      "candidate": 0.07492606341838837
+    },
+    {
+      "bone": "Head",
+      "field": "length",
+      "source": 0.07457603514194489,
+      "candidate": 0.07457591593265533
+    },
+    {
+      "bone": "clavicle_l",
+      "field": "length",
+      "source": 0.19262947142124176,
+      "candidate": 0.19262948632240295
+    },
+    {
+      "bone": "MAM_R19_ARM_L_Proximal",
+      "field": "length",
+      "source": 0.11999998986721039,
+      "candidate": 0.11999999731779099
+    },
+    {
+      "bone": "upperarm_l",
+      "field": "length",
+      "source": 0.24156129360198975,
+      "candidate": 0.24156127870082855
+    },
+    {
+      "bone": "MAM_R19_ARM_L_Hinge",
+      "field": "length",
+      "source": 0.11999992281198502,
+      "candidate": 0.11999990791082382
+    },
+    {
+      "bone": "lowerarm_l",
+      "field": "length",
+      "source": 0.240247443318367,
+      "candidate": 0.24024739861488342
+    },
+    {
+      "bone": "hand_l",
+      "field": "length",
+      "source": 0.04445226117968559,
+      "candidate": 0.044452305883169174
+    },
+    {
+      "bone": "index_01_l",
+      "field": "length",
+      "source": 0.03232673555612564,
+      "candidate": 0.032326724380254745
+    },
+    {
+      "bone": "index_02_l",
+      "field": "length",
+      "source": 0.02788267657160759,
+      "candidate": 0.027882691472768784
+    },
+    {
+      "bone": "index_03_l",
+      "field": "length",
+      "source": 0.02395779825747013,
+      "candidate": 0.023957764729857445
+    },
+    {
+      "bone": "index_04_leaf_l",
+      "field": "length",
+      "source": 0.02395777776837349,
+      "candidate": 0.0239577516913414
+    },
+    {
+      "bone": "middle_01_l",
+      "field": "length",
+      "source": 0.03719336539506912,
+      "candidate": 0.037193357944488525
+    },
+    {
+      "bone": "middle_02_l",
+      "field": "length",
+      "source": 0.030091065913438797,
+      "candidate": 0.0300910584628582
+    },
+    {
+      "bone": "middle_03_l",
+      "field": "length",
+      "source": 0.03032599948346615,
+      "candidate": 0.03032599575817585
+    },
+    {
+      "bone": "middle_04_leaf_l",
+      "field": "length",
+      "source": 0.030325980857014656,
+      "candidate": 0.030325982719659805
+    },
+    {
+      "bone": "pinky_01_l",
+      "field": "length",
+      "source": 0.03150978311896324,
+      "candidate": 0.03150977939367294
+    },
+    {
+      "bone": "pinky_02_l",
+      "field": "length",
+      "source": 0.02741289883852005,
+      "candidate": 0.027412939816713333
+    },
+    {
+      "bone": "pinky_03_l",
+      "field": "length",
+      "source": 0.021466029807925224,
+      "candidate": 0.02146599069237709
+    },
+    {
+      "bone": "pinky_04_leaf_l",
+      "field": "length",
+      "source": 0.02146599441766739,
+      "candidate": 0.02146599069237709
+    },
+    {
+      "bone": "ring_01_l",
+      "field": "length",
+      "source": 0.035694051533937454,
+      "candidate": 0.035694073885679245
+    },
+    {
+      "bone": "ring_02_l",
+      "field": "length",
+      "source": 0.028261810541152954,
+      "candidate": 0.028261832892894745
+    },
+    {
+      "bone": "ring_03_l",
+      "field": "length",
+      "source": 0.028942150995135307,
+      "candidate": 0.028942128643393517
+    },
+    {
+      "bone": "ring_04_leaf_l",
+      "field": "length",
+      "source": 0.028942111879587173,
+      "candidate": 0.028942128643393517
+    },
+    {
+      "bone": "thumb_01_l",
+      "field": "length",
+      "source": 0.03956262394785881,
+      "candidate": 0.03956263139843941
+    },
+    {
+      "bone": "thumb_02_l",
+      "field": "length",
+      "source": 0.0386928953230381,
+      "candidate": 0.03869292885065079
+    },
+    {
+      "bone": "thumb_03_l",
+      "field": "length",
+      "source": 0.03196573629975319,
+      "candidate": 0.031965818256139755
+    },
+    {
+      "bone": "thumb_04_leaf_l",
+      "field": "length",
+      "source": 0.03196562081575394,
+      "candidate": 0.031965695321559906
+    },
+    {
+      "bone": "MAM_R19_ARM_L_Twist",
+      "field": "length",
+      "source": 0.2402474582195282,
+      "candidate": 0.2402474284172058
+    },
+    {
+      "bone": "MAM_R19_ARM_L_End",
+      "field": "length",
+      "source": 0.09999994188547134,
+      "candidate": 0.09999993443489075
+    },
+    {
+      "bone": "clavicle_r",
+      "field": "length",
+      "source": 0.1926572322845459,
+      "candidate": 0.1926572024822235
+    },
+    {
+      "bone": "CAT_R1_ARM_R_Proximal",
+      "field": "length",
+      "source": 0.11999999731779099,
+      "candidate": 0.12000001221895218
+    },
+    {
+      "bone": "upperarm_r",
+      "field": "length",
+      "source": 0.22691576182842255,
+      "candidate": 0.22691573202610016
+    },
+    {
+      "bone": "CAT_R1_ARM_R_Hinge",
+      "field": "length",
+      "source": 0.1199999749660492,
+      "candidate": 0.11999998986721039
+    },
+    {
+      "bone": "lowerarm_r",
+      "field": "length",
+      "source": 0.23700159788131714,
+      "candidate": 0.23700161278247833
+    },
+    {
+      "bone": "hand_r",
+      "field": "length",
+      "source": 0.04426811635494232,
+      "candidate": 0.04426814988255501
+    },
+    {
+      "bone": "index_01_r",
+      "field": "length",
+      "source": 0.03234155476093292,
+      "candidate": 0.03234148770570755
+    },
+    {
+      "bone": "index_02_r",
+      "field": "length",
+      "source": 0.027881164103746414,
+      "candidate": 0.027881180867552757
+    },
+    {
+      "bone": "index_03_r",
+      "field": "length",
+      "source": 0.023838164284825325,
+      "candidate": 0.023838143795728683
+    },
+    {
+      "bone": "index_04_leaf_r",
+      "field": "length",
+      "source": 0.023838160559535027,
+      "candidate": 0.023838238790631294
+    },
+    {
+      "bone": "middle_01_r",
+      "field": "length",
+      "source": 0.037210553884506226,
+      "candidate": 0.037210531532764435
+    },
+    {
+      "bone": "middle_02_r",
+      "field": "length",
+      "source": 0.03007807582616806,
+      "candidate": 0.030078062787652016
+    },
+    {
+      "bone": "middle_03_r",
+      "field": "length",
+      "source": 0.030174273997545242,
+      "candidate": 0.030174246057868004
+    },
+    {
+      "bone": "middle_04_leaf_r",
+      "field": "length",
+      "source": 0.030174273997545242,
+      "candidate": 0.030174246057868004
+    },
+    {
+      "bone": "pinky_01_r",
+      "field": "length",
+      "source": 0.03154095634818077,
+      "candidate": 0.03154091536998749
+    },
+    {
+      "bone": "pinky_02_r",
+      "field": "length",
+      "source": 0.027385860681533813,
+      "candidate": 0.027385888621211052
+    },
+    {
+      "bone": "pinky_03_r",
+      "field": "length",
+      "source": 0.02141016721725464,
+      "candidate": 0.02141008898615837
+    },
+    {
+      "bone": "pinky_04_leaf_r",
+      "field": "length",
+      "source": 0.021410183981060982,
+      "candidate": 0.021410198882222176
+    },
+    {
+      "bone": "ring_01_r",
+      "field": "length",
+      "source": 0.03571007773280144,
+      "candidate": 0.03571002930402756
+    },
+    {
+      "bone": "ring_02_r",
+      "field": "length",
+      "source": 0.028277693316340446,
+      "candidate": 0.028277700766921043
+    },
+    {
+      "bone": "ring_03_r",
+      "field": "length",
+      "source": 0.028805993497371674,
+      "candidate": 0.028805939480662346
+    },
+    {
+      "bone": "ring_04_leaf_r",
+      "field": "length",
+      "source": 0.028806008398532867,
+      "candidate": 0.028805959969758987
+    },
+    {
+      "bone": "thumb_01_r",
+      "field": "length",
+      "source": 0.03953204303979874,
+      "candidate": 0.039532117545604706
+    },
+    {
+      "bone": "thumb_02_r",
+      "field": "length",
+      "source": 0.038261134177446365,
+      "candidate": 0.03826111927628517
+    },
+    {
+      "bone": "thumb_03_r",
+      "field": "length",
+      "source": 0.03200661391019821,
+      "candidate": 0.032006531953811646
+    },
+    {
+      "bone": "thumb_04_leaf_r",
+      "field": "length",
+      "source": 0.03200661018490791,
+      "candidate": 0.0320066399872303
+    },
+    {
+      "bone": "CAT_R1_ARM_R_End",
+      "field": "length",
+      "source": 0.10000000894069672,
+      "candidate": 0.09999990463256836
+    },
+    {
+      "bone": "CAT_R1_ARM_R_EndDriver",
+      "field": "length",
+      "source": 0.08999993652105331,
+      "candidate": 0.09000001102685928
+    }
+  ],
+  "maximum_bind_length_error": 0.0,
+  "all_differences_are_posed_length_roundoff": true
+}

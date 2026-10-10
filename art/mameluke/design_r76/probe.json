@@ -1,0 +1,524 @@
+{
+  "checks": [
+    {
+      "phase": 0.0,
+      "counter_pitch_deg": -5.1880165057645256,
+      "head_position": [
+        0.016932295635342598,
+        -0.3823862671852112,
+        2.0931622982025146
+      ],
+      "head_pitch_deg": 97.13030596936716,
+      "source_head_position": [
+        0.0169322919100523,
+        -0.41087284684181213,
+        2.0888357162475586
+      ],
+      "source_head_pitch_deg": 101.64387259203055,
+      "hip_error": 1.1920928955078125e-07,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 6.48200511932373e-07,
+      "equipped": {
+        "frame": 0.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 674,
+          "elbow_outward_m": 0.15144160238924087,
+          "elbow_below_shoulder_m": 0.14147818088531494,
+          "elbow_sleeve_clearance_m": 0.10295201063156129,
+          "forearm_capsule_clearance_m": 0.11295201063156128,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.13994894921779633
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10081920772790909
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.01299975160509348,
+          -0.9994162321090698,
+          -0.031592655926942825
+        ],
+        "forward_alignment": 0.9994162321090698,
+        "floor_m": 1.5202157497406006,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "phase": 4.0,
+      "counter_pitch_deg": -3.657666599928712,
+      "head_position": [
+        0.016932295635342598,
+        -0.3574822247028351,
+        2.11401104927063
+      ],
+      "head_pitch_deg": 96.93136462152646,
+      "source_head_position": [
+        0.01693229377269745,
+        -0.37761732935905457,
+        2.111309051513672
+      ],
+      "source_head_pitch_deg": 100.11352374288823,
+      "hip_error": 1.862645149230957e-09,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 7.674098014831543e-07,
+      "equipped": {
+        "frame": 4.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 682,
+          "elbow_outward_m": 0.1514415558995097,
+          "elbow_below_shoulder_m": 0.14211225509643555,
+          "elbow_sleeve_clearance_m": 0.10295299410820008,
+          "forearm_capsule_clearance_m": 0.11295299410820007,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.1399463564157486
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10077718645334244
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.013000283390283585,
+          -0.9996049404144287,
+          -0.024918459355831146
+        ],
+        "forward_alignment": 0.9996049404144287,
+        "floor_m": 1.5509724617004395,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "phase": 8.0,
+      "counter_pitch_deg": 0.11501467279406835,
+      "head_position": [
+        0.016932284459471703,
+        -0.3045136332511902,
+        2.079512357711792
+      ],
+      "head_pitch_deg": 96.44089690411981,
+      "source_head_position": [
+        0.016932286322116852,
+        -0.3038773834705353,
+        2.0795702934265137
+      ],
+      "source_head_pitch_deg": 96.34084163161577,
+      "hip_error": 5.960464477539063e-08,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 8.028000593185425e-07,
+      "equipped": {
+        "frame": 8.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 689,
+          "elbow_outward_m": 0.15144158832845278,
+          "elbow_below_shoulder_m": 0.14364957809448242,
+          "elbow_sleeve_clearance_m": 0.10295530378818513,
+          "forearm_capsule_clearance_m": 0.11295530378818512,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.13993984460830688
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10067954659461975
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.013000279664993286,
+          -0.9998796582221985,
+          -0.008460788056254387
+        ],
+        "forward_alignment": 0.9998796582221985,
+        "floor_m": 1.5396159887313843,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "phase": 12.0,
+      "counter_pitch_deg": 3.481756367265666,
+      "head_position": [
+        0.015126577578485012,
+        -0.27865439653396606,
+        2.0677084922790527
+      ],
+      "head_pitch_deg": 96.00322138862153,
+      "source_head_position": [
+        0.015126576647162437,
+        -0.2593441903591156,
+        2.06872296333313
+      ],
+      "source_head_pitch_deg": 92.97409986212328,
+      "hip_error": 1.1920928955078125e-07,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 8.642673492431641e-07,
+      "equipped": {
+        "frame": 12.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 704,
+          "elbow_outward_m": 0.1514415734272916,
+          "elbow_below_shoulder_m": 0.1449885368347168,
+          "elbow_sleeve_clearance_m": 0.10295752406120301,
+          "forearm_capsule_clearance_m": 0.112957524061203,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.1399342268705368
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10059797018766403
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.012998946942389011,
+          -0.9998961687088013,
+          0.006229344755411148
+        ],
+        "forward_alignment": 0.9998961687088013,
+        "floor_m": 1.5359007120132446,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "phase": 16.0,
+      "counter_pitch_deg": 7.027220769134897,
+      "head_position": [
+        -0.0029755556024610996,
+        -0.26536262035369873,
+        2.0764858722686768
+      ],
+      "head_pitch_deg": 95.5423316072227,
+      "source_head_position": [
+        -0.0029755516443401575,
+        -0.22634996473789215,
+        2.076965570449829
+      ],
+      "source_head_pitch_deg": 89.42863668666115,
+      "hip_error": 1.4901161193847656e-08,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 5.066394805908203e-07,
+      "equipped": {
+        "frame": 16.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 697,
+          "elbow_outward_m": 0.15144172140571754,
+          "elbow_below_shoulder_m": 0.14636528491973877,
+          "elbow_sleeve_clearance_m": 0.10296031057834626,
+          "forearm_capsule_clearance_m": 0.11296031057834625,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.1399289071559906
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10051935166120529
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.01299923937767744,
+          -0.9996801614761353,
+          0.021695496514439583
+        ],
+        "forward_alignment": 0.9996801614761353,
+        "floor_m": 1.5246715545654297,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "phase": 20.0,
+      "counter_pitch_deg": 4.987514435456692,
+      "head_position": [
+        0.0022671788465231657,
+        -0.3289308249950409,
+        2.099911689758301
+      ],
+      "head_pitch_deg": 95.8074704324648,
+      "source_head_position": [
+        0.002267179312184453,
+        -0.301251620054245,
+        2.1008923053741455
+      ],
+      "source_head_pitch_deg": 91.4683418706285,
+      "hip_error": 0.0,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 8.195638656616211e-07,
+      "equipped": {
+        "frame": 20.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 705,
+          "elbow_outward_m": 0.15144182254152838,
+          "elbow_below_shoulder_m": 0.145577073097229,
+          "elbow_sleeve_clearance_m": 0.10295917809009553,
+          "forearm_capsule_clearance_m": 0.11295917809009552,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.1399323046207428
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10056424885988235
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.012999501079320908,
+          -0.9998335838317871,
+          0.012798121199011803
+        ],
+        "forward_alignment": 0.9998335838317871,
+        "floor_m": 1.5595935583114624,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "phase": 24.0,
+      "counter_pitch_deg": -1.9882468031101341,
+      "head_position": [
+        0.016932288184762,
+        -0.4589402377605438,
+        2.100606679916382
+      ],
+      "head_pitch_deg": 96.71434905541534,
+      "source_head_position": [
+        0.01693229004740715,
+        -0.46991148591041565,
+        2.0993452072143555
+      ],
+      "source_head_pitch_deg": 98.44410346241628,
+      "hip_error": 2.9802322387695312e-08,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 5.066394805908203e-07,
+      "equipped": {
+        "frame": 24.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 683,
+          "elbow_outward_m": 0.15144146876991726,
+          "elbow_below_shoulder_m": 0.14279770851135254,
+          "elbow_sleeve_clearance_m": 0.10295369446277619,
+          "forearm_capsule_clearance_m": 0.11295369446277619,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.13994313776493073
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10073301941156387
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.012999757193028927,
+          -0.9997600317001343,
+          -0.017636198550462723
+        ],
+        "forward_alignment": 0.9997600317001343,
+        "floor_m": 1.548399567604065,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "phase": 28.0,
+      "counter_pitch_deg": -4.663986420153672,
+      "head_position": [
+        0.016932295635342598,
+        -0.4266437590122223,
+        2.064929246902466
+      ],
+      "head_pitch_deg": 97.06218753023002,
+      "source_head_position": [
+        0.01693229377269745,
+        -0.4522763192653656,
+        2.061192035675049
+      ],
+      "source_head_pitch_deg": 101.11984186795459,
+      "hip_error": 1.1920928955078125e-07,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 5.327165126800537e-07,
+      "equipped": {
+        "frame": 28.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 681,
+          "elbow_outward_m": 0.15144172209693352,
+          "elbow_below_shoulder_m": 0.14169526100158691,
+          "elbow_sleeve_clearance_m": 0.10295251727104188,
+          "forearm_capsule_clearance_m": 0.11295251727104187,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.1399478316307068
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10080432891845703
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.01300022378563881,
+          -0.9994858503341675,
+          -0.02930722013115883
+        ],
+        "forward_alignment": 0.9994858503341675,
+        "floor_m": 1.495376467704773,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "phase": 32.0,
+      "counter_pitch_deg": -5.1880165057645256,
+      "head_position": [
+        0.016932295635342598,
+        -0.3823862671852112,
+        2.0931622982025146
+      ],
+      "head_pitch_deg": 97.13030596936716,
+      "source_head_position": [
+        0.0169322919100523,
+        -0.41087284684181213,
+        2.0888357162475586
+      ],
+      "source_head_pitch_deg": 101.64387259203055,
+      "hip_error": 1.1920928955078125e-07,
+      "protected_bone_error": 5.960464477539063e-08,
+      "grip_mount_error": 6.48200511932373e-07,
+      "equipped": {
+        "frame": 32.0,
+        "finger_basis_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 674,
+          "elbow_outward_m": 0.15144160238924087,
+          "elbow_below_shoulder_m": 0.14147818088531494,
+          "elbow_sleeve_clearance_m": 0.10295201063156129,
+          "forearm_capsule_clearance_m": 0.11295201063156128,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.13994894921779633
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.10081920772790909
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_grip_crossings": {
+          "Cataphract_Varangian_Gloved_Hands_R2": 77
+        },
+        "lance_axis_world": [
+          0.01299975160509348,
+          -0.9994162321090698,
+          -0.031592655926942825
+        ],
+        "forward_alignment": 0.9994162321090698,
+        "floor_m": 1.5202157497406006,
+        "failed": false
+      },
+      "failed": false
+    }
+  ],
+  "failed": [],
+  "metrics": {
+    "candidate_head_AP_range_m": 0.1935776174068451,
+    "source_head_AP_range_m": 0.2435615211725235,
+    "candidate_head_pitch_range_deg": 1.5879743621444504,
+    "source_head_pitch_range_deg": 12.215235905369397
+  }
+}

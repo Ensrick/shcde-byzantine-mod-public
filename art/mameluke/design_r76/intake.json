@@ -1,0 +1,17 @@
+{
+  "request": "He looks extremely stiff while the horse moves, is there a way we can have him use his sea legs of riding to keep from having his head rock back and forth with the horse's motion so much?",
+  "source_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r75\\Mameluke_R75_Forward_Lance_Gallop_MaterialsPreserved_Review.blend",
+  "source_scene_sha256": "48dfc06c6f5378c7ea4896958b5a115ee7fae0b1a76bfefc068cad2c0f0bd6d5",
+  "source_gif": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r75\\mameluke_forward_lance_gallop_r75.gif",
+  "source_gif_sha256": "795130c6612c1c8b5fe3cabd44de83d831f7dd45ce5799c776e2d3a590747f1e",
+  "output": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r76",
+  "source_verdict": "R75 FAILED native author review: stiff whole rider pitches rigidly with horse. Forward lance remains requested.",
+  "protected": "R74 approved relaxed idles; original horse/cloth/tack motion, appearance, original fists, limb lengths, joint constraints, saddle contact and rigid palm/lance mount. No sprites/runtime/desktop.",
+  "allowed": "Separate mounted gallop correction, coordinated lumbar/thoracic/neck counter-pitch to absorb saddle pitch; no per-finger motion or floating hips.",
+  "reference": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5277006/",
+    "scope": "Published simulator gallop study supports pelvis/trunk/neck coordination and head stabilization; not a mounted lance clip or clinical angle prescription."
+  },
+  "author_native_approval": false,
+  "installed": false
+}

@@ -1,0 +1,43 @@
+{
+  "status": "READY FOR AUTHOR NATIVE REVIEW",
+  "request": "He looks extremely stiff while the horse moves, is there a way we can have him use his sea legs of riding to keep from having his head rock back and forth with the horse's motion so much?",
+  "source_verdict": "R75 FAILED native author review: stiff whole rider pitches rigidly with horse. Forward lance remains requested.",
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r76\\Mameluke_R76_Absorbed_Lance_Gallop_Review.blend",
+  "scene_sha256": "9e6493ee6d1261ab2608907bb3e732ae2cb4e191f098be3cf6c6a2f98414a171",
+  "media": [
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r76\\mameluke_absorbed_lance_gallop_r76.gif",
+      "sha256": "47741b36ec50d6f1bac0026e789940a0fd7889c02216459351601296e369f9b9",
+      "bytes": 2006361,
+      "duration_ms": 800,
+      "frames": 32
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r76\\mameluke_rider_before_after_r76.gif",
+      "sha256": "a748559d5475ad431d57acf50fdc0c26fd432a0cd2b1c24f06806a651a8b33e1",
+      "bytes": 1466425,
+      "duration_ms": 800,
+      "frames": 32
+    }
+  ],
+  "actual_saved_half_phase_checks": 65,
+  "head_motion": {
+    "candidate_head_AP_range_m": 0.19567787647247314,
+    "source_head_AP_range_m": 0.2512495368719101,
+    "candidate_head_pitch_range_deg": 1.644196542926366,
+    "source_head_pitch_range_deg": 12.64764449724089
+  },
+  "preservation": {
+    "original_meshes": 148,
+    "original_materials": 137,
+    "original_actions": 55,
+    "unchanged_original_fingers": 40,
+    "unchanged_hips_legs_horse_and_native_guards": true
+  },
+  "visual_self_review_sha256": "8056f87ad048708148cda47215f71632cc432de01b1350deaaba394dd8250c25",
+  "scope": "Full-speed plain-lance representative native gallop only; R74 relaxed idles unchanged, no horse/cloth/appearance/fist/rig-guard edits.",
+  "source_limitation": "Existing rear barding wrap seam unchanged. Representative plain-lance/ruddy/gold only. No continuous contact proof or clinical joint certification.",
+  "remaining": "Author verdict, other appearances/action banks, sprites/runtime/game.",
+  "author_native_approval": false,
+  "installed": false
+}

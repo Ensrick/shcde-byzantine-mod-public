@@ -765,3 +765,8 @@ for later installation drift before restoring backup `C:\Users\danjo\source\repo
 ### Mameluke full-speed lance carry, 2026-10-09
 
 Author approves shown relaxed mounted saber/lance loops. At full speed the lance points forward along travel; retain approved relaxed idle. Separate native review before sprites/game.
+
+
+### Mameluke coordinated riding balance, 2026-10-09
+
+Author rejects rigid full-speed rider/head rocking. Preserve forward lance and seated hips; absorb motion with coordinated spine/neck rotation, without finger deformation or detached body. Native review before sprites. Approved relaxed idle stays unchanged.
