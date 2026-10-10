@@ -30,6 +30,7 @@ if(args[0]=="patch"){
  b.Write(args[4]);Console.WriteLine("PATCHED "+Sha(args[4]));return;
 }
 if(args[0]=="scope"){
+ try{
  using var before=Read(args[2]);using var after=Read(args[3]);var b=Types(before).ToDictionary(t=>t.FullName);var a=Types(after).ToDictionary(t=>t.FullName);Check(b.Keys.Order().SequenceEqual(a.Keys.Order()),"Types changed");int kept=0;
  Check(before.Assembly.Name.FullName==after.Assembly.Name.FullName,"Assembly identity changed");Check(before.AssemblyReferences.Select(r=>r.FullName).SequenceEqual(after.AssemblyReferences.Select(r=>r.FullName)),"Dependencies changed");
  Check(Attrs(before.Assembly.CustomAttributes,false)==Attrs(after.Assembly.CustomAttributes,false),"Assembly attributes changed");
@@ -41,6 +42,7 @@ if(args[0]=="scope"){
  Check(callers.Any(n=>n.Contains("SetBodySpriteHook")) && callers.Any(n=>n.Contains("RemapChanged")),"Missing production painting/refresh caller");
  var version=Types(after).SelectMany(t=>t.CustomAttributes).Single(x=>x.AttributeType.FullName=="BepInEx.BepInPlugin");Check((string)version.ConstructorArguments[2].Value=="0.1.60.3","Wrong plugin version");
  File.WriteAllText(args[4],JsonSerializer.Serialize(new{passed=true,before_sha256=Sha(args[2]),after_sha256=Sha(args[3]),preserved_methods=kept,changed_methods=1,types=b.Count,callers,only_cosmetic_selector_and_plugin_version_changed=true},new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine("SCOPE PASS "+kept+" preserved methods");return;
+ }catch(Exception e){Console.Error.WriteLine("SCOPE REJECTED: "+e.Message);Environment.ExitCode=2;return;}
 }
 if(args[0]=="sequence"){
  // The real compiled selector, isolated from Unity. Native/Unity execution is
