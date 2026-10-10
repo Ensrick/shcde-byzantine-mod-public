@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r83\build.py", line 76, in <module>
+    bpy.ops.wm.open_mainfile(filepath=str(out));s=bpy.context.scene;r=bpy.data.objects['Shared_Humanoid_CC0_Rig'];h=bpy.data.objects['AnimalArmature'];w=bpy.data.objects['Mameluke_Sabre_Roll_Corrected_R10'];l=bpy.data.objects['Mameluke_Arabic_Lance_R42']
+                                                                                       ^^^^^^
+ReferenceError: StructRNA of type Object has been removed
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design/art/mameluke/design_r83/build.py', exiting.

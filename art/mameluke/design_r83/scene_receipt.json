@@ -1,0 +1,2971 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r83\\Mameluke_R83_Slow_Walk_Saber_Review.blend",
+  "scene_sha256": "ca495352d15e702f226de1e12af9508271acde5463510dc0f78b7f4aec051557",
+  "source_sha256": "f26d43d0cf623c10e60023d0bf33dfc5f5d5dbaecd37cdbe00b4c0881361351d",
+  "saber_pose_sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+  "frames": [
+    1,
+    33
+  ],
+  "fps": 40,
+  "period_seconds": 0.8,
+  "new_display_objects": [
+    "Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+    "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather",
+    "Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+    "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath"
+  ],
+  "protected_meshes": {
+    "Male_Peasant_Arms": "646b6d20c806229e99dfb973f93e47e67c70253f57a9b7d8d81503af4fb44d4c",
+    "Male_Peasant_Body": "4e1738e1b2a0f525030ef9a5b6392bfe0487a1ea87c14dcf57e6eb8df2ea05da",
+    "Male_Peasant_Feet": "a593265232f2d52c11b24ff9973517b042705a35e2a5e67ea3ad7a48e06028ea",
+    "Male_Peasant_Legs": "6aa28ea9392bad46322644194467f5a57d1d397bc354e5154615bcd1dc89197c",
+    "Shared_Humanoid_Rectangular_Buckle": "d06ec267a6afffbaaedc0224c7668c27b1ecf8280607c69b048ab5d9ec324513",
+    "CC0_Eyebrows": "df62eaa94ac0d1f0a1bf17c95262229e30896d894c9c122971504871569685a3",
+    "CC0_Eyes": "4cf67fb0841d61a531e7f3b6e12334c639ba7487d49f56646dfd45f8b5bbe6c8",
+    "CC0_Head_Only": "2108e5f6d385ff3c583c42e9cacf7135da1fd2419821cfa3e0b83a3d84c30de4",
+    "Ground": "b013b981e135c5152db9428c3ed1801ce0811454b06e99174075689d812fefb6",
+    "Byzantine_Padded_Sleeve_L": "af0f74ab092150e3a20e6fbedeefcc03beeb20eb31b3a9362a7439ea637d8a95",
+    "Byzantine_Padded_Sleeve_R": "65cd66563c776aeadbd712d453b48f355b0400f4080685df2a3f3bac8f1a454d",
+    "Byzantine_Quilted_Cuirass": "d49f9878c3ed742e72c241e270c450054cd75e59677c8633f95c4dd45b6ec0d5",
+    "Byzantine_Mail_Gorget": "702bfbab4d1896bfbe304fc5522604c671c05815fee745aeb6c1c0eaa5a28f06",
+    "Byzantine_Mail_Front_Slit_Liner": "7545417d5f63bbde21e648e5bc9ea8a9adb0ba9efa85a5912e8a9085bd076f44",
+    "Byzantine_Right_Hand_Spear": "36f0325f15c4a7f1000a31aab620e7207524a1e5825af14137130bfe4f0718a7",
+    "Byzantine_Left_Forearm_Shield": "a465cedefd37afb2c9a2388e121d8a3942ac4d3516f316da82ff42b47d8fc21b",
+    "Byzantine_Fitted_Helmet": "4b2280845100351ffee2e8f4dbf336c1015208e7e0443f00ede2539a89d5f7e5",
+    "Shield_Leather_Forearm_Band": "bf75c3c1a9913f21b6765717f94cd6cf2b70da37d4f22a304b1a33e8dfb7e5f8",
+    "Shield_Band_lower_Rivet": "9f2c9ba3bafceed9607a44790a7931b3d251796e8df61d14a2f3c9bb92de6173",
+    "Shield_Band_upper_Rivet": "f9b3514eb8dbbada25b8b222fe7c57716f9c6f15d5215fab1538e554625f1a07",
+    "Sol_Lamellar_Coat": "336f639dbeb4e27f27d96785b38fa454c74bef203d2de468479024fd2a42bbea",
+    "Sol_Lamellar_Plates": "8a0b2deaac6473c3f157302fe9df0896015993e5c88722bd7b96a52bed524b05",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "303157c20cf34ebca436704c939566efbab0b7d7709f2a71c938cddbd65d311f",
+    "Kenchoo_Sphere": "a0016c3c222fb93c18f7a4b72ba9f5ba3853ded2038d8bc74f398484f7dbc86d",
+    "Kenchoo_Sphere.001": "7d94a157a5fa840892d0e1386c9f1a1b3d4c066f013d29cd2643b6a0f5a53886",
+    "BR_Tack": "62933b6189cf2cca590f46c70391b54fb0aa5ad03d46e68b81be7048a5fb21ac",
+    "Cataphract_Barding": "e23998ba44059705405de2c6ca0f4897215431aad049cf2490ea0eb94b90669d",
+    "Kenchoo_Barding_Collider": "135d203324d93267c2a53f82763def00a3f2dacc1fa3e40d1281057644a279cb",
+    "Cataphract_Skirt": "0a2e4938ca244a5a16c618ef2de6a65964f74d0c52a3e7b22751cb6dde2862bd",
+    "Cataphract_Mace": "19b95541258c49ea162027f770c9e5d000afc77c842d2b2e078b5053607302d0",
+    "Cataphract_Lance": "04a3c08551b23a19da890cdcb3379282c167392354513133f63ce7a7df105596",
+    "Cataphract_Pennant": "9590b8fe4e17df16ece31742a8cfa5384bfb1b4a603e86a82287b0d9da69b396",
+    "Cataphract_Reins": "630f3ac26ae0da51a5445f851d7b61dcba1e6de499a0db813110a332af2d32a6",
+    "Cataphract_Helmet": "2d7836faaf27b1464a180fb9f4a0c743fd6dc39eddb57bab757ffad1652a6ef7",
+    "Cataphract_Plume": "2228d7cb25901f634ce48b50cbab79fef413827fb74eb7ba5649bb7aa549be4e",
+    "Cataphract_Shield": "ab4f76177a545f313d16be3f5f14073e634027ebab4ca9ddc717b844b926e168",
+    "Cataphract_Cloak": "78fd047f0c23e344986b927d2539d18e0e92851007a63b08bccce6be4731199d",
+    "Cataphract_Cloak_Brooch": "dfde20c822e3cc9d7cf600be037d4c590a2bfb4fd0b6254980d5692588cd3151",
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": "dc2f8415c6adcbca3f6f397c0a8f1d04db307bb7d979533590441e256194e206",
+    "Cataphract_R3_Full_Neck_Scale_Hood": "88b4201424cbb0ae297751888b39ec4f5385beb846efd6b1a0f499ad35bda6d2",
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": "5126b7c0b6493869a5f32b1679f79d42a2a08820f9b105ae5321dbbeb8ea3a4b",
+    "Cataphract_Varangian_Torso_R1": "e80b02d280b3884bc9c7bcb56e919b930e7bfbac628dde1bbd94528a76363876",
+    "Cataphract_Native_Cloth_Cloak_R1": "e77bd191d1601680f60126bb59c32fb1fbdfb4b4dae0414a076419a853c686e4",
+    "Cataphract_Cloak_Flat_Pattern_Reference": "fc32bb104a39a7a01c738e084dcf57c8bce85e976321ba6b3eb421112d15018a",
+    "Native_cloak_collider_Rider_torso_helmet_limbs": "1c1350dcb80c3cc1b0d5b29aead49dafee86a004f9ec13d7723a00d1fd769cf1",
+    "Native_cloak_collider_Horse_barding_saddle": "24b19fddc4be744cb3d6a713800dcc0fecc2f2da085b238dfa31a87c34dcb8f0",
+    "Native_cloak_collider_Shield": "2c3d85f7c76e4f257862913a12265e077f2230271bf912a18fbad75e392c948a",
+    "Native_cloak_collider_Weapon_reins": "7c70874d1c5be3dd4f0f5bc7f0c55e0818dacc5dee05a6ec3af0be792d378f70",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": "656f29acefc939cc238c25c5009a91da5643f6769dec53c607aaed6fda791eb7",
+    "Cataphract_Varangian_Gloved_Hands_R2": "561ff216f249bc20aa77076fcfe48575f0902a10aa891e2e572b910b59e35499",
+    "Cataphract_R5_Front_Quarter_Armor": "30051174d1ed365926c7a32526ac2c9113490c4c8d240c7cfe8ad9da31ddcd7b",
+    "Cataphract_R5_Hind_Quarter_Armor": "d8b121844fb72796796f5008bde42b1ffe36c1085daaf13a4a7ddd3b043cf21c",
+    "Cataphract_R6_Front_Quarter_Armor": "01a2b4bde641ea59491853114a683e2e47d96d7608b9aa4c2026d1a17331071f",
+    "Cataphract_R6_Hind_Quarter_Armor": "552b41172ac408b04daa74e767a50dae3773501dafc7a64a4023e117b1f97e6f",
+    "Cataphract_R6_Original_Straps_Stirrups": "08b88838fe1c486270f26cadd650c5d910d1e12d10b95e9d78ed0d0461af12f7",
+    "Cataphract_R6_Team_Saddle_Blanket": "3616d3af034a85689ed204a23d26a607214f57a04362cad42a6b2f33e74249ea",
+    "Cataphract_R6_Curved_Saddle_Seat": "a9205f9e0c72726a89b710cb221bafb9a63197c8238266de0de038d20095b02e",
+    "Cataphract_R6_Curved_Pommel": "9f44c833f424f75b26f027cabbd65d18b51575dbe59e27d3a4c1bea3065093fc",
+    "Cataphract_R6_Curved_Cantle": "382c1373967bef171e0bfda5593794ff188a7c3aeed7dfaf00bc44a1e73f5e4f",
+    "Cataphract_R6_Curved_Leather_Flap_R": "5fd013e37d4c5235377d032035044088607f4cf01f449147c68a035ba19f842b",
+    "Cataphract_R6_Curved_Leather_Flap_L": "7be5012ed1206d482da98709ae434fc3fb1b078a314cb7a7107bfd54f3d30267",
+    "Cataphract_R7_Hind_Quarter_Armor": "51e425b2799446f595692f14509c624118613257d48b98ab81e65bdfa61e7541",
+    "Cataphract_R8_Poll_Cheek_Face_Armor": "cad50a743a2ea8f9bd07d26980866b55d726c64c1d37af9e7ad3f2fa11bdedc3",
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": "ab46910dc6bff224d3f82cabe5200c6a65554354696e8c40ec5a4dcee9efa7f0",
+    "Cataphract_R9_Joined_Poll_Face_Armor": "52138dc7ef21cf6eb6601a1cd0b70e0f4ee42cd439ab8039d1d31e86da939028",
+    "Cataphract_R9_Eye_Blinder_L": "59845c45832d28d0a02f575a793c645134fef8c5ad028be57b96ba47e14744d5",
+    "Cataphract_R9_Eye_Blinder_R": "112ce677a2cd271729964509ce7eb5b4e3bb1b1802642b57d319ad46878e1b20",
+    "Cataphract_R10_Eye_Blinder_L": "59845c45832d28d0a02f575a793c645134fef8c5ad028be57b96ba47e14744d5",
+    "Cataphract_R10_Eye_Blinder_R": "112ce677a2cd271729964509ce7eb5b4e3bb1b1802642b57d319ad46878e1b20",
+    "Cataphract_R10_Team_Leather_Bridle": "5963420379914abb368ae52ec9208638da785f81bc16bab52e4f28d807a8ae45",
+    "Cataphract_R10_Leather_Reins": "2b9dbd035e7e191e2f106a63f1d2bdfad20bed52ddc7d18baefd15198a6cf521",
+    "Cataphract_R10_Front_Leather_Hem": "b899023edf4b8d68133d8bf6a9a9ee81381ae1126e78c1696adc25298d10bd2f",
+    "Cataphract_R10_Hind_Leather_Hem": "e5195db25d02b918e53ce6b3c7272d0f21a9ab4a40a317b056ed79b9e22acf05",
+    "Cataphract_R12_Paired_Front_Leather_Seam": "d03f5b0efcce66ee932290393363283f9173d2b5f4eeed6afa8a58a39a4f0625",
+    "Cataphract_R12_Leather_Tail_Parting_Edges": "3170abc0a6972ed7de2a02466dfd7b8d5efb301b36afcacb6ee71f44ee8f4f4b",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": "99e3d3f5de3f9eb0f88af9066e638debac8dd8f6e3e4dd1b33fbb70ad1fbac77",
+    "Cataphract_R13_Arched_Tail_Opening_Leather": "b80890ec4545a1ffa1f6b8b512cd4896b32a8ceaabd5ffb19918b46d22f25277",
+    "Cataphract_White_Chevrons_R14": "6f617199aa96d571bc253d59205ae7bc05f368d1b6eca3d446693815aa508c18",
+    "Cataphract_R15_Unthickened_Front_Driver": "01a2b4bde641ea59491853114a683e2e47d96d7608b9aa4c2026d1a17331071f",
+    "Cataphract_R15_Split_Front_Leather_Hem": "d78384c7db9704f2fe6fdc1127e4f55e990760d83bc6cfd6f02b183c7282389f",
+    "Cataphract_R15_Open_Front_Seam_Leather": "9924f0a2be3a6305f2a16e9427f4582c54ecb33f54c4228fc1163cf32c6ac892",
+    "Cataphract_Hoplite_chi_rho_R19": "acf0d37caa8ad6405052ec2a95ad38c1fc14e475c17c744a9ef4b740a7c25bb6",
+    "Cataphract_Hoplite_cross_bs_R19": "93dd6a78434a8b0ac1734d5dbf651a1343c3b1ecccc2b8dd59ef205d4eb5f55b",
+    "Cataphract_No_Boss_Shield_R20": "69b080d69e5e9a1c33aa95b565c49e7b9db10fcb9622625134e751a26d98b717",
+    "Cataphract_long_kite_Cross_Bs_R22": "2fbe63d268cd5ca95da6fbf690471859eb40109103a97a5a7840a56005b84745",
+    "Cataphract_long_kite_Cross_Bs_R23": "b3d823b93cd68ce57986d9d799658924e7dd3ab0090ca1c8c02bc81ee77e1e34",
+    "Cataphract_long_kite_Four_Discs_R24": "286d133d145e92eee1962fc9bb4cc065acef3c1fcdaf4e78ddf721bdec0991f8",
+    "Cataphract_long_kite_Four_Discs_R25": "3d07f9c7ae4efd54501eb99b08aba45c7955e5b6e7d3aa6234fcd5f0a04070f6",
+    "Cataphract_Sentinel_Round_crescent_star_board_R26": "3763083c1b6280e914968305f6bae4a59c2844a39d930b8ddf118e0e091bef47",
+    "Cataphract_Sentinel_Round_crescent_star_rim_R26": "a98455b67caeb5ea79b349206c07c0484438892e6db859b6856faac6b8311549",
+    "Cataphract_Sentinel_Round_crescent_star_grip_R26": "0cfa4b0b95a6a6f6cd94c8a8886157bd30fba54875d54595f999f75d67a42cb3",
+    "Mameluke_Scale_Armor_Backing": "c9fe7f7e874439e8b2c80e7fc9280a0347ba107918fda7651b2cd9435cf1cad4",
+    "Mameluke_Overlapping_Scale_Plates": "fbf843ca4c6f84c7923c051bfe8e3045d7352d0f095270dc11185fc8c3be418e",
+    "Mameluke_Cloth_Waist_Wrap": "e8e732d085afe7ec388977801859e7599ce7d86b4302f021caf961e2619fc233",
+    "Mameluke_Seljuk_Eagle_Helmet": "8121a90738c78eff51f4820b6a22b7063b895ecf1acda70c76479c4e25ef765a",
+    "Mameluke_Broad_Folded_Cloth_Wrap_R2": "62bf1e6d8625a1b1d66f24f3e87e444b6970ed50a964146eb657f9630ad81807",
+    "Mameluke_Sabre": "d3d7d49c904909abc7cb4ccec7ad9cf26fbf9e7f7b5deb5e621a1bff84e8bea3",
+    "Mameluke_Original_Lamellar_Leather_R3": "b3c84771fe701d0784eacc20ce379cbf8e5029db819223ef88021d10ed50b446",
+    "Mameluke_Fitted_Tapered_Sash_R4": "8e3807264a126a5793003947f9020ab23df23cda442105c24588afe3d754a0a7",
+    "Mameluke_Lamellar_Without_Diagonal_Belt_R5": "ef25f04041d8e8f0f9deb17d0cdbf23893a460f28cdcaa9e7f39e9206f1237dc",
+    "Mameluke_Seljuk_Helmet_Uniform_Head_Fit_R7": "8121a90738c78eff51f4820b6a22b7063b895ecf1acda70c76479c4e25ef765a",
+    "Mameluke_Centered_Uniform_Helmet_R8": "8121a90738c78eff51f4820b6a22b7063b895ecf1acda70c76479c4e25ef765a",
+    "Mameluke_Dark_Metal_Lamellar_R8": "ef25f04041d8e8f0f9deb17d0cdbf23893a460f28cdcaa9e7f39e9206f1237dc",
+    "Mameluke_Sabre_Facing_Corrected_R9": "d3d7d49c904909abc7cb4ccec7ad9cf26fbf9e7f7b5deb5e621a1bff84e8bea3",
+    "Mameluke_Sabre_Roll_Corrected_R10": "d3d7d49c904909abc7cb4ccec7ad9cf26fbf9e7f7b5deb5e621a1bff84e8bea3",
+    "Mameluke_CC0_Black_Beard_R11": "8c350917abcc26ef7ffa9edcb04261ad360484794aa49bd9f38ba37d59bfa840",
+    "Mameluke_Helmet_Nasal_Clearance_R12": "90feeda31d0a17f6afb64493e4fc8017df552edb0b4d31810ef6728f5e1daca0",
+    "Mameluke_Complete_Nasal_Outward_Bend_R13": "ff341cb69cc8f01b46a1522b4ee18e90694f5e5d1a521857abe9a8dca2ad4b6d",
+    "Mameluke_Lower_Helmet_R14": "5b2c90500fa36882fffb6aba0ef4ec52f27337a7b92c567c73d808a73aa10e81",
+    "Mameluke_Original_Round_VikingShieldHandle_R16": "ab43eabef1b9a22a778d58d1fe97d99e0c2d65b2b1bdf7001bd255adbf60adbf",
+    "Mameluke_Original_Round_VikingShieldMiddle_R16": "f84c57927daa7f0a9e62bcb0279a7b81d6192b4ed1cccef8c276626fbf43354b",
+    "Mameluke_Original_Round_VikingShieldWood_R16": "8e37f95f67ebdeae7f5152ca3207cb47603c39ad407da41ad6282ce47385574a",
+    "Mameluke_Original_Round_VikingShielRIm_R16": "fb6c692d1284851d0bedbe5f4bd52ea87b4f6900917e7241e1bcecd89d1fa0ef",
+    "Mameluke_Folded_Helmet_Rim_Wrap_R24": "2f51310bbefe6c58e327e8c35bb40aea31dd966772221c4d1a6f3c2d46761b62",
+    "Mameluke_Seljuk_Eagle_Shield_R28": "e1aeeedb0cba9424eb6f26b0c4bef366809b75e2ce243751e7ad4e8f0a18dbbe",
+    "Mameluke_R38_BR_Cavalry_Bow": "3e8ae5c6b90a23a912b69fb4b555d3bcb872964071c6ed6412aca829ce27d6ec",
+    "Mameluke_R38_BR_Riding_Quiver": "8be6e07ec14a27fe74e926f1e16f78e420f32905342d5170f0150dbe34456ec9",
+    "Mameluke_R38_Curved_Leather_Bow_Case": "989d5d2450d7dcec109d44abdf9e06e1f2d82a0975c1ff2385821bf4fe6c13d7",
+    "Mameluke_R38_Matching_Sabre_Scabbard": "ec416fede29d30bb2a7d7d977b1e4e101cf28e1d5dbd3ca9ba404e2b837fc4eb",
+    "Mameluke_R38_Scabbard_Suspension_Ring_1": "8e7708e732939f5b5532a787e0f17e4f230d8ca8ba0577abb070d0651d6de7cc",
+    "Mameluke_R38_Scabbard_Suspension_Ring_2": "e16f23dc59fd3f66374f41f446467d0cdcf761ec677d98aa72219fbd75623005",
+    "Mameluke_Arabic_Lance_R42": "04377d1d2c25a9d1f8dc6e08b1ae5f74dabff4b16905dda4bd521bd442effd7d",
+    "Mameluke_R56_Saddle_Rear_Coverage_Underlap": "a52f2d9617427d252b339257f3e695d05a5fe99a3157ff375ed76c0c42d65570",
+    "Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor": "429024c6365a467d85661d2cae4982c23f8a5cd27f67d9c7f9bb0b991d4f0196",
+    "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather": "53726c129244b68fb204a1508a4ab020f0e984afc87aaecbb54875056944d874",
+    "Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor": "6babd35f7e41f1452642abe7d200e72677436a3dd79f2f8fb1eee5363a3c051a",
+    "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath": "a40709052f959bc25d442e90b36fa4389476bd410353e878f366edfc24b56b14"
+  },
+  "protected_materials": {
+    "all-baked-mat": "a1ff0158d7efad6961ece270c6d959ee44d17a8c20d20d1be1f5b92979a6a557",
+    "armor_edge": "8d6642dd627e3c99bcff90f33f42c875b03eaefeffe843c2b2ae19dab6290b48",
+    "armor_leather": "3082c02806687ff92742b052cd0de4e1b74f3dad08e571efb22a77ace6b23098",
+    "belt_leather": "0193c8ef91ab4a0f27440cee58137a1d5bd32ecc6628b12d6186dcd0755d5240",
+    "br_bow": "d782455dc64172cb760bcf34eab5f09fd7cf2a56e0fe29703110b8c932e1f86a",
+    "br_feather": "a136305fa91d77b938176d5c40a0df1fb747856b3f75d8e236ca3e49dd47adf3",
+    "br_felt": "933d568e05853c5599430ecfbab387918ffe1824eba3d454a75c9af8306cae14",
+    "br_iron": "e5766bf772e6227eb50e1e6df044baac7f396a515e03c2b63e245e2e42203867",
+    "br_leather": "74461513d8968d6375ff19aaf307a6776b890c3427e6c8f6b4bac788812a6175",
+    "BR_R12_QuiverLeather": "b7b5e32a552d252da9678b77cdf5a0b5014b1519b6ee1dac189a243ad76b485d",
+    "BR_R12_QuiverLining": "4624a5200d5f269db023ce2902093fd563b3f9620d66e3cce14047b4078c87a3",
+    "br_strap": "0111a6cb92e7be5123d438d3aa8c06d2837f7fccbc199d1482f2549ec6267089",
+    "br_string": "dbaa9f5f0c60549f00258f7101a65d351febb41333c9f7d8602edaa88aeb4408",
+    "br_wood": "14251e86f82aa066dbfd4aef88ea0ba2523e16a3231d903fdac58ae57c4f64ac",
+    "br_wood.001": "14251e86f82aa066dbfd4aef88ea0ba2523e16a3231d903fdac58ae57c4f64ac",
+    "Byzantine dark quilted padding": "72b71febfc631066d0f836f86b0c6cfd5d1be00306a685d7fa2201860e500c73",
+    "Byzantine_Brown_Padded_Linen": "f4f79aa00e70d06d581190049820d72e432cbcb19badf3e582a0860d83f73327",
+    "cat_barding_0": "43d770dc7bbd92c49f266432fb9ac66149d1a9b0276d23f128876dee33f8e392",
+    "cat_barding_1": "9a820890093909a494360b8875d81cca46cfaf9e345577941868f9d5051401fb",
+    "cat_barding_2": "80710f070f325963f99579124f00dd2cd501bd4d95b754b3983b19c3db5382f9",
+    "Cataphract_Chevron_Painted_White_R14": "c54295f00ab8c79f2493cd491dc0a1c5d9afdf393a3c83f514710dc83de7c5d5",
+    "Cataphract_Cloak_Brooch_Gold": "8d19f3da04250eca835f3dfebb1f0ad2b5c19e1515d4ed4cf20716af7458046b",
+    "Cataphract_Cloak_Team": "8272e4515ab533a8b055fd9b5957be7f8af42d9aa064293b5a67e19bc17baaa1",
+    "Cataphract_Helmet_Scales": "b82809b85fec99eb64b23d57b1200e77a66d261c814002889738c69e79edae74",
+    "Cataphract_Helmet_Steel": "b760fdc5b7655beb13c44127d8a97236e31d44ac7b26252f05f8b7f078dfa480",
+    "Cataphract_Hoplite_Chi_Rho_Paint_R19": "2ba78af930d403f4f7a29dd7c9cbdcc2498f7d52d70d767ceaa2d12564d5c99a",
+    "Cataphract_Hoplite_Cross_Gold_Paint_R19": "20d050125f2c5250c0f613c4058219ae50628af4d79fd255382961e718094cfa",
+    "Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R20": "58e991fc0facee6bb14aff58922ba68668a727b9357e8fdd90b7e815773a3b6b",
+    "cataphract_ornate_mace": "151d4a327d0a06bd0459574ef440ca89591eb868a1ff67ad6b6eccce530ee46e",
+    "Cataphract_Ornate_Mace_Dark_Steel_R2": "c34c4ae2353231ac98d3d676cb24561c8093918bb4cf11ad25d1800a4d647024",
+    "Cataphract_Pennant_Team": "ba636732673e8546e812e34ce5bfc11fc5634ec2f9fe3bf5702070df34276ec9",
+    "Cataphract_Plume_Team": "ba636732673e8546e812e34ce5bfc11fc5634ec2f9fe3bf5702070df34276ec9",
+    "Cataphract_R10_Rider_Matching_Hem_Leather": "7c655b7a7802a2702066827201670129f35db40d0f2fde7bb5eb83101fbadad4",
+    "Cataphract_R10_Team_Leather_Bridle": "d1a0581e2b7e24c5a12cc98d1bad0be2760224c282533f974f9d4c7b8c3ff4cd",
+    "Cataphract_R10_Worn_Brown_Leather": "8adb71425b8aa157e8f8ccea384babca1f636f21b012e08e829a8877c5ff4ad5",
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R3_Full_Neck_Scale_Hood_Steel_Lamellae": "4a9409244c1ebec7f031cd30e1c729d326b76c7ad22934ae186cf745e47ef437",
+    "Cataphract_R6_Saddle_Leather": "911c89463863edfd16943a4783090c9f855389747464d747ca3e2127b227d142",
+    "Cataphract_R6_Team_Blanket_Cloth": "ecb577fbcfbae2991a47947e9818950b7e2e55c6f030d943b57212851269f2bb",
+    "Cataphract_Shield_Leather": "cc93a4a28ccf0c05f76f52fbce8d773cb744cdeb4639e60c8fed361abddedcb4",
+    "Cataphract_Shield_Steel": "24e619cb5a7593301b18b7422e52020161238df692fe30b9ee18c16e0223846d",
+    "Cataphract_Shield_Team": "4aa5c798db2b345f8de69b8176a7fac598a919a44284c5415ab5f8058beb351a",
+    "Cataphract_Shield_Team.001_No_Boss_R20": "22da597cc5c1bb3f1f4104ddc654f629694c973858c58885d798abd95e37832f",
+    "Cataphract_Varangian_Steel_Lamellae_R4_body": "85b334d485bac7cb2e27034001bc5dba301d294fecf77c01c43e5697474d65c6",
+    "Cataphract_Varangian_Steel_Lamellae_R4_head": "b81118a3eae275f97ba2f5325bcde4c50e7bec441f5393b14fb5bfb2d4d9ccb2",
+    "Cataphract_Varangian_Steel_Lamellae_R4_neck": "0e1f53d2c6c33bc0af9d4b163c9ccc421e7d46535736bfc373e1719e4b07254a",
+    "CC0 brown eyes": "b3cc82189b3cd90c8d4dec859cdf4e35f385f992f9fb50331d5619e2e597dbad",
+    "CC0 Superhero Male skin": "5552b33edb22ef3adde41144957cb01a9af053d89fc6cbf44705d735edf80eeb",
+    "Dark eyebrows": "f447f374a27a3f31e05911d14f8f521553a1bfb0caa9eca974d133386df67b83",
+    "defaultMat": "724a61c39ca5050e6ee6010d72edb9e5804f9c09c5a84650d73938f2c175d6db",
+    "Ground": "d9fea541b613e8f3256bd7c46b72165d6cd5c357ac68100404ebbb449e4a7236",
+    "Hoplite_Black_Beard_0": "2502e7879a25b18b3b6bedcc74d580bcaa61c96912271cb691091aac26896973",
+    "M_VikingShield": "36e8b9c66ac48f327d70ca1d9c75137a174ed83c68652badeee8d545e46b605d",
+    "mail": "775401790dffcebf86d4f17e4f451b8f5bbefb649d266576a83d9c4767771f53",
+    "mail.001": "7f3701bcc0cfacdf27e00eaa50c46fe9889376e73c5cab01fe068cd9263a6581",
+    "Mameluke_AI_Deep_Woven_Team_Cloth_R27": "779488bd029e28c37e708aa6c8c5450554e9c29983e772de02bc247d09eb1616",
+    "Mameluke_Black_Eyebrows_R11": "a2b1d79a85d490e9f09cf24cb56c1ef33233e69bf84d93f0f6e7049cf805c08f",
+    "Mameluke_Dark_Glossy_Leather_Original_Lamellar_R3": "36269debd66cf54f159e63a484e0835e6275968c944a1e4df2c0867642639c5b",
+    "Mameluke_Darker_Ivory_Woven_Trousers_R31": "43a7fa006e0a5211c433b9cf2449b15e27fe8b213ce6b29cc14e06ebedd6b9a3",
+    "Mameluke_Deeper_Brown_Skin_R14": "f0208120bd93bc0be6f46051ca05b4222a6800784eb03d166fc206543d394dc5",
+    "Mameluke_Deeper_Woven_Sash_Team_R23": "7315eb041e6db7a8532bd81ad192c553d30435c60571c58ec314c4ecd80a7ee5",
+    "Mameluke_Gold_Armor_Bindings_R15_limb": "16be68f364e5306d1d51aee564f5d51e712128e3d687f16e41806c1362d14c2d",
+    "Mameluke_Helmet_Matched_Dark_Metal_R8": "886cd034fb48b8e81b2849a54afd4af57379061b34b55fad148c9669f58a4825",
+    "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_bo": "e71e32127b29f66f3c1aea9bad01e1781d2c7514e02e7f164e932e8ca7b66e8e",
+    "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_he": "40872010c99bd44ac0a6a01d53bdce663bdca4c7fcea8a7939712603bcf9a9bb",
+    "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_ne": "5ef690ae703732e16f1eb033e3f3e7ce1854f86cfdd8056be76fc6ac8a6a7834",
+    "Mameluke_Horse_Armor_Gold_Edging_R15": "b6bd876c8555d26d52dfecaabfed381b8c9a92cf89bb457bb276f16a39a2d269",
+    "Mameluke_Ivory_Woven_Helmet_Wrap_R24": "4e01ee0024d270a36788c33b3e4f3d44d534efd1d46fc180e484598146c1190f",
+    "Mameluke_Leather_Laminated_Scale": "cd11e227faa67fed65c77e5c2584440bff6044497e5d102b67a428ca04abf16a",
+    "Mameluke_Original_Round_PBR_R16": "81eb0603962504f8718a5186840dcac52da1ebb0500c553cbbb653ee5cd7a165",
+    "Mameluke_Overlapping_Steel_Scales": "f8fbe808f70cac781a19cb8c02c7c4e767bca8bff426de124bc1db5424240b72",
+    "Mameluke_Plain_Team_Shield": "adf99b043421068576761619907ff30b49fab5f5d9f75bb297f9753eb96fb0fb",
+    "Mameluke_Quaternius_Brown_Eyes_R11": "7a313e94d828c7982f884809823acb58d8a9f4089f22e1d6f765827d8b2eb6dd",
+    "Mameluke_R38_Bow_String": "dbaa9f5f0c60549f00258f7101a65d351febb41333c9f7d8602edaa88aeb4408",
+    "Mameluke_R38_Case_Gold_Fittings": "a84f6a414a4e29d4aac1b25fe4033aa387a14c096789b729a62e20aa506b2702",
+    "Mameluke_R38_Grained_Dark_Leather": "62629c68797b8b0e06d6fb986e0b69187333b238c09495f439d7be55c399997b",
+    "Mameluke_R38_Suspension_Leather": "46f96c21e295bf1d4d01d2dd5c4c95aa2d614dc7a03e408bbf5bac71865d6438",
+    "Mameluke_R41_gold_bow_case_lip": "15fa7d5f835748650916a522a893e38f6f72b11091522b02dbec019204486e8f",
+    "Mameluke_R41_gold_hilt": "a441e8658f4fbf3e7db76ec842340c8b35a85622fba366cdeccb1d76c0c40796",
+    "Mameluke_R41_gold_ring1": "5f3d7fbfb1d60614e09e288275c806e6dcd26e900cae8a853bb6e2000e8f05ea",
+    "Mameluke_R41_gold_ring2": "5f3d7fbfb1d60614e09e288275c806e6dcd26e900cae8a853bb6e2000e8f05ea",
+    "Mameluke_R41_gold_scabbard": "5f3d7fbfb1d60614e09e288275c806e6dcd26e900cae8a853bb6e2000e8f05ea",
+    "Mameluke_R42_gold_Lance_Fittings": "edf92cd5b255a0efce9a7fe43f48730229b8146b5d51acf79cd90ed8c7a70ff9",
+    "Mameluke_R42_gold_Lance_Fittings.001": "edf92cd5b255a0efce9a7fe43f48730229b8146b5d51acf79cd90ed8c7a70ff9",
+    "Mameluke_R42_Grained_Ash": "425f3c41dc9ed14d6931868ea698ce20ea4558eaa75ad27d93d56596ca76ae81",
+    "Mameluke_R42_Grained_Ash.001": "425f3c41dc9ed14d6931868ea698ce20ea4558eaa75ad27d93d56596ca76ae81",
+    "Mameluke_R42_Lance_Dark_Steel": "0a16a7e6003b6a119487cd38018f50f1edde05c78ff1339053453a83ff998938",
+    "Mameluke_R42_Lance_Dark_Steel.001": "0a16a7e6003b6a119487cd38018f50f1edde05c78ff1339053453a83ff998938",
+    "Mameluke_R42_Lance_Grip_Leather": "cce5e58df27f386c5b7e62a695fb1c1f558cb6fefce9dc2144f0a5727a97d8a6",
+    "Mameluke_R42_Lance_Grip_Leather.001": "cce5e58df27f386c5b7e62a695fb1c1f558cb6fefce9dc2144f0a5727a97d8a6",
+    "Mameluke_Sash_Team_Cloth": "2a964fba22ab4d11dc1c510d8ceb889e0195bfa1b3511edbecd96529388c7f8a",
+    "Mameluke_Textured_Folded_Sash_Team": "ec1819a354141a5edb380ad03d01f20d68e74b226dbd87f07866b20ef7c35b86",
+    "Mameluke_Trouser_Accents_Reversed_R21": "a6bf6e2ad10c1d0819ab3e631dcef7cdda450e3a5d66417e8ead56da20bfbf8e",
+    "Mameluke_warm_Alternating_Crown_R33": "7566fee48aff05134064ce3bf2f14e0aa6d3ab7e81a9302e70cc64a04b0151c2",
+    "Mameluke_warm_Gold_Shield_Eagles_R33": "f96d0884ebb2d72f606d5d89f0278e588fdb3bb21ad9fef5bb7670f542a01678",
+    "Material": "00dc0d60f197ef95c225c2645ffa47b7f7aa9ce115bbf57df0f47c5d3c977483",
+    "Material.001": "00dc0d60f197ef95c225c2645ffa47b7f7aa9ce115bbf57df0f47c5d3c977483",
+    "MI_Peasant": "4aa5b015d180c8373989f7ad722cadcc18b50dd63c645b2ac0856870f3e259a8",
+    "MI_Peasant.001": "ecb220645e6961c811f32c343764f58a6ae8d0979f0aa3076d26b5612a86c774",
+    "MI_Regular_Male": "c174978124f26aa67f8cda1e57ff73c60e9af8e163cd6157cb0158430b37e838",
+    "MI_Regular_Male.001": "aa89d903500c820e46934b533ee5a51dbc01a4ffc448e8f42323a044558161ab",
+    "Plain pewter buckle": "adadd6f3eeab0dcf58890196d5183218b9b87ac352977c1453627bccccbd191f",
+    "R35_Ruddy_gold_Mameluke_Darker_Ivory_Woven_Trousers_R31": "af8b89f67cbe4b53366c62b3ccd91b622111001688d4981b49b432f7e6ddb09e",
+    "R35_Ruddy_gold_Mameluke_Gold_Armor_Bindings_R15_limb": "2c9a8dac63425313f2cdbc10ee38258665abfba82495832002c62b6f2ee865cc",
+    "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S": "f87b987e7eb0589beb54fa3e9d7f66609fbce07d9b8ea2336571c228fdbb901d",
+    "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.001": "05fabd9745a9cd33db270b0445acafd3a718ec6899b6b99e9a695603c633159e",
+    "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.002": "a3280bb0423e90fe757ef365f085e74aa79b4287d004067a004372867b99146b",
+    "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel": "3ee1cd751f166c82e5cee71dd61800680c6216d24dc37cf175a01ea7f6655cc1",
+    "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33": "bd5aad57db2a2eadd02bbb4dc4d93d226f37c6f7b777231054ca92e4532c1b64",
+    "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33": "a0a707b0f2e08a4e476b642069b1e95bcdacae14aca57eb77da5a4b4e3b0786a",
+    "Seljuk_Shield_Original_PBR": "5d3f7e914f1af36d57a2e48b16908acbd0066c2c2eff1d6ff826fe2972a07d92",
+    "Sentinel_Alt_Round_R8_Source_Material": "11cfa276c3d7e5d8732fc884737e28053be553fbbebf889fc1d87e17ee2d789f",
+    "Sentinel_Shield_Team_Paint_R9": "9e6145fae84010aae80c30319d3db9a58bf1d3ec4256600fff61d4cf07e76caf",
+    "shield_back_wood": "d363c2901c0f8b803278671063fc2c3cf07a9c7be3c1281be41279f58c6dc2a0",
+    "shield_boss_iron": "a73feb3f127925518a43704d3265b3260590fae5f498a4dc72578c3d02670992",
+    "shield_rim": "86f18234ff3ab9ca9565cc8ef95289605dae6969452d6591c6318370341271c2",
+    "Sol_Cataphract_Helmet": "03abf53db67f51ba7ff19c93b4043357fd3518a57ed67dfb3d043c6da3fa4e6e",
+    "Sol_Cataphract_Shoulder_L": "75bfed1a6b4dac865dab116a40def4df20292e69b9155b9e52ff418cf729f0f2",
+    "Sol_Cataphract_Shoulder_R": "75bfed1a6b4dac865dab116a40def4df20292e69b9155b9e52ff418cf729f0f2",
+    "Sol_Lamellar_Dark": "2eb04d23a4f890c4ff6b700ad79a5f3fb7fe5d7179ea191a9c9c08b3227ea68b",
+    "Sol_Lamellar_Light": "279a7964c50b5a208915e1b5019832f20c4d15c91e01289276bfe348a28a94a1",
+    "Sol_Lamellar_Undercoat": "3911796ad31801bf5e76fd9f39f577fb85eb22ebbaeb8e2fd3f62c8983963376",
+    "spear_iron": "8d351ffc78baafeeec925c20456433b567b44f74198d38c4db801a95d4c6f39e",
+    "spear_wood": "c7bb74031b142cfc1032b7a7265e99b04635c2d2975b4db4694fb9e4d15cf15f",
+    "Sword": "5840ccd9f783c4da78f1d83f5285c730cb32c7c7b79a18d17bc50b12fc39c532",
+    "Sword.001": "5840ccd9f783c4da78f1d83f5285c730cb32c7c7b79a18d17bc50b12fc39c532",
+    "team_colour": "778f59f4308578cb881f2de394a54139815878313b5129e4943d4b23c8edcfd7",
+    "varangian_armour_bg": "28eadd15cfff7c5658aeb695750436bd530f95cead91a57d5311b0330b1424d8",
+    "Varangian_Armour_Glove": "88933d57ae6f96089674466ea0dfb90f8ed88a9465c230fc6a7fa3f17f96fc68",
+    "varangian_armour_torso_gold_trim": "a25db9c22c19856366396adb42f103e7030eb31c9d13ab36f979042941271f8d",
+    "Varangian_Padded_Team": "cd46c761c514fa5cb497a0ce7f6f018eb90385331f895c58ecdd655856d14d26"
+  },
+  "protected_actions_sha256": {
+    "Byzantine_Spear_Guard_Idle": "fb8e559515a6d7422f6442e9032a8ef1ee239dbbc52d35b1a42b8558451ad0e4",
+    "Byzantine_Spear_Underarm_Thrust": "17bc9209e54a77047fcf171d034d0af2d97eb7ab1b6c7545a3dac96fa64c96d5",
+    "Byzantine_Walk_Carry": "adad4976e2339b1b238cf2e60bc3864d6dea0c60e351a18fb5eb87a22ecf255d",
+    "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": "732d6273d1f7db60ec98dca58bf12364b54478da7c833ba3d23c9e265daf4e60",
+    "Horse_Walk": "469139c7645485434e5cefa30c816de802df791d7d2c394456a1119ea2edff96",
+    "Idle": "0c3ebb22bc22fa01cb79fc0607279db6ce5e38f6d58150a6074ea7bce32c73ca",
+    "Idle_Loop_Shared_Retargeted": "798bfd3bdae8c10094d9742b8688a72f437a7afcb56d08a3e1e38400a8cef9e3",
+    "Idle_Loop_Shared_Soldier": "b7bd3e650fd7698c1b33b83d5e1565f49fb2a9131da38de911976be4c56442b8",
+    "Idle_Loop_Shared_Upright": "15014e056db1ffadf5b32ce8247801573b4b11585f266c262954f7938bfaf34d",
+    "Mameluke_R69_retimed_upward_AnimalArmature": "e81c5fc9ef8b08abe42ecc6567adb7a0f45eb2d037e1b6c0d24631ab34f6be69",
+    "Mameluke_R69_retimed_upward_Mameluke_Sabre_Roll_Corrected_R10": "7724cb72e7448c633c90881125d38baeb18c3fd0580102a4b9e410af261a8670",
+    "Mameluke_R69_retimed_upward_Shared_Humanoid_CC0_Rig": "aaef38d5b5055ceb58570f9d9b6ecb98f8d96490196cffe5a0d2b0fac040637d",
+    "Mameluke_R74_Relaxed_lance_AnimalArmature": "b07356e729c2f69e6855d4197087fe4551e054c02ac0020b130e23c8c03d3819",
+    "Mameluke_R74_Relaxed_lance_Mameluke_Arabic_Lance_R42": "09bef2cacad183fdd72c455f7e65673478d4a65699dfb1fd8ee61f41dd6d3ea3",
+    "Mameluke_R74_Relaxed_lance_Mameluke_Sabre_Roll_Corrected_R10": "32646567ee0327c912a5874ef94043cf08648333ed2b3db505b271dd2bf092a0",
+    "Mameluke_R74_Relaxed_lance_Shared_Humanoid_CC0_Rig": "3c1e7bd7f213ab7c29bf380af6253e120fceda82ab8177752dbbb037b5e2fce4",
+    "Mameluke_R81_Walk_Horse": "1bb4c690fec082725730b6c5d7138b5d06f8766639c4acbd2f124da913117fec",
+    "Mameluke_R81_Walk_Lance": "74970df5912e3c7e96d88a74b9ed4575680a50aea42b61775f4f02c8714a46a4",
+    "Mameluke_R81_Walk_Rig": "2f253a660190f1819f0cc5ba4f392d5d1edf1858a78469e4bfdb5c3138c7c200",
+    "Mameluke_R81_Walk_Saber": "e08df90338845a05ea6ed8bc1464dd3ffdf5dd0528c7d4fbdf41caf2d630ef30",
+    "Mameluke_R82_Cataphract_R3_Full_Croup_Flanks_Tail_Split_Mesh.00": "2365726a9a58b55a1d810bce341d03390f42747ee55aee2790369267ab7f0811",
+    "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Leather_EdgesActi": "c4c082f2f662281494ff48901c9435bb7d12093d5334ad9c280ea64ce3e46ad9",
+    "Mameluke_R82b_Cataphract_R15_Physically_Split_Front_Armor_Mesh.": "2365726a9a58b55a1d810bce341d03390f42747ee55aee2790369267ab7f0811",
+    "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Leather_EdgesAc": "c4c082f2f662281494ff48901c9435bb7d12093d5334ad9c280ea64ce3e46ad9",
+    "Native_cloak_collider_Horse_barding_saddle_meshAction": "d74b8f708d91e1a22ba368ceee004d3843e150df7f0dab2a339dc50d39eb38b4",
+    "Native_cloak_collider_Rider_torso_helmet_limbs_meshAction": "c352e586ad4a6fef7c5e9c2530b5786b256aab51b2bb78aee109e092332920bc",
+    "Native_cloak_collider_Shield_meshAction": "593108116ad33b68f4feebc6c25138842a27e34ab24348ecce0f3c2415def107",
+    "Native_cloak_collider_Weapon_reins_meshAction": "6a53ff9229deec769239cddf0c5130918ae8fb1e40caf8fd69fc5cc165188baa",
+    "R56_Saddle_Rear_Coverage_Underlap.001Action": "f87ce31f1151d1ed63db61a3e262074dde47d03c968d54496e371a5477266ea7",
+    "R56_Saddle_Rear_Coverage_Underlap.002Action": "c9bc2375fd6a988a5b60eafd03972b5fd6cba519c0691f7ea83b5014b4b0f445",
+    "R56_Saddle_Rear_Coverage_UnderlapAction": "5bd5467bbd756301689db272d14d79b2653eabd3b60aa9f39f7462b633165f42",
+    "Sol_Outfit_Idle_UAL2_Upright": "943e6fad1b27fa3074392369275c4fb593b5e4dc1d11d2095e2cfbdcff2d6083",
+    "Walk_Loop_Shared_Retargeted": "6afd6bb572cd218ee24e46f74c5c339ab721293af2610a9583571993ed61acd9",
+    "Walk_Loop_Shared_Upright": "e690aebc1c2269f1ec3f2e23e50a730ff6ea70023fbc9c1e2e46ec1a3f29a741"
+  },
+  "protected_fingers": 40,
+  "posture_differences_vs_lance": {},
+  "allowed_loadout_changes": [
+    {
+      "object": "Mameluke_Sabre_Roll_Corrected_R10",
+      "before": {
+        "parent": null,
+        "bone": "",
+        "hide": false,
+        "modifiers": [
+          [
+            "Mameluke_Stowed_Blade_R42",
+            "NODES",
+            true,
+            true
+          ]
+        ]
+      },
+      "after": {
+        "parent": null,
+        "bone": "",
+        "hide": false,
+        "modifiers": [
+          [
+            "Mameluke_Stowed_Blade_R42",
+            "NODES",
+            false,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "object": "Mameluke_Arabic_Lance_R42",
+      "before": {
+        "parent": null,
+        "bone": "",
+        "hide": false,
+        "modifiers": []
+      },
+      "after": {
+        "parent": null,
+        "bone": "",
+        "hide": true,
+        "modifiers": []
+      }
+    }
+  ],
+  "reopened_checks": [
+    {
+      "frame": 1.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.4901161193847656e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 4.954636096954346e-07,
+      "equipped": {
+        "frame": 1.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 2.2351741790771484e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 693,
+          "elbow_outward_m": 0.10248111240798607,
+          "elbow_below_shoulder_m": 0.19991981983184814,
+          "elbow_sleeve_clearance_m": 0.04460421174764633,
+          "forearm_capsule_clearance_m": 0.05460421174764633,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038408562541008
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013563408516347408
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5642955303192139,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 1.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.735985279083252e-06,
+      "equipped": {
+        "frame": 1.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 693,
+          "elbow_outward_m": 0.10248131369007751,
+          "elbow_below_shoulder_m": 0.1999117136001587,
+          "elbow_sleeve_clearance_m": 0.04460445761680603,
+          "forearm_capsule_clearance_m": 0.05460445761680603,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038430541753769
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013562541455030441
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5713889598846436,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 2.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 7.450580596923828e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.1473894119262695e-06,
+      "equipped": {
+        "frame": 2.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.10248121252516285,
+          "elbow_below_shoulder_m": 0.1999034881591797,
+          "elbow_sleeve_clearance_m": 0.04460411489009857,
+          "forearm_capsule_clearance_m": 0.05460411489009857,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038412660360336
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013561340048909187
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5784741640090942,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 2.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 8.046627044677734e-07,
+      "equipped": {
+        "frame": 2.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 691,
+          "elbow_outward_m": 0.10248174835578538,
+          "elbow_below_shoulder_m": 0.1998821496963501,
+          "elbow_sleeve_clearance_m": 0.04460468113422394,
+          "forearm_capsule_clearance_m": 0.05460468113422394,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050384871661663055
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013559947721660137
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.584875464439392,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 3.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.862645149230957e-09,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 6.92903995513916e-07,
+      "equipped": {
+        "frame": 3.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 6.705522537231445e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.10248146382218692,
+          "elbow_below_shoulder_m": 0.19986069202423096,
+          "elbow_sleeve_clearance_m": 0.044604204297065735,
+          "forearm_capsule_clearance_m": 0.054604204297065737,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038449913263321
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01355833001434803
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5912704467773438,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 3.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.5422701835632324e-06,
+      "equipped": {
+        "frame": 3.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 4.470348358154297e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.10248173712170683,
+          "elbow_below_shoulder_m": 0.19982564449310303,
+          "elbow_sleeve_clearance_m": 0.0446042937040329,
+          "forearm_capsule_clearance_m": 0.0546042937040329,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038486793637276
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013554501347243786
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5933583974838257,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 4.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 8.903443813323975e-07,
+      "equipped": {
+        "frame": 4.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.4156103134155273e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248134164430667,
+          "elbow_below_shoulder_m": 0.19979214668273926,
+          "elbow_sleeve_clearance_m": 0.0446038019657135,
+          "forearm_capsule_clearance_m": 0.0546038019657135,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.0503847599029541
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013551300391554832
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5954384803771973,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 4.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 8.940696716308594e-07,
+      "equipped": {
+        "frame": 4.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 9.685754776000977e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248157929163426,
+          "elbow_below_shoulder_m": 0.1997535228729248,
+          "elbow_sleeve_clearance_m": 0.04460402548313141,
+          "forearm_capsule_clearance_m": 0.05460402548313141,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038518086075783
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013547876849770546
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5973119735717773,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 5.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 3.725290298461914e-09,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 8.828938007354736e-07,
+      "equipped": {
+        "frame": 5.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248131355911028,
+          "elbow_below_shoulder_m": 0.1997150182723999,
+          "elbow_sleeve_clearance_m": 0.04460359334945679,
+          "forearm_capsule_clearance_m": 0.05460359334945679,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038497969508171
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01354402955621481
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.599177360534668,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 5.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 7.82310962677002e-07,
+      "equipped": {
+        "frame": 5.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.21540641784668e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248148681421299,
+          "elbow_below_shoulder_m": 0.19968008995056152,
+          "elbow_sleeve_clearance_m": 0.044603697657585144,
+          "forearm_capsule_clearance_m": 0.054603697657585146,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038527771830559
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013541020452976227
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6010262966156006,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 6.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 8.121132850646973e-07,
+      "equipped": {
+        "frame": 6.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 7.450580596923828e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248134688299615,
+          "elbow_below_shoulder_m": 0.19964599609375,
+          "elbow_sleeve_clearance_m": 0.04460319846868515,
+          "forearm_capsule_clearance_m": 0.05460319846868515,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.0503849983215332
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013537613674998283
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6028649806976318,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 6.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 2.16066837310791e-06,
+      "equipped": {
+        "frame": 6.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.21540641784668e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248149663675576,
+          "elbow_below_shoulder_m": 0.19962191581726074,
+          "elbow_sleeve_clearance_m": 0.04460349649190903,
+          "forearm_capsule_clearance_m": 0.05460349649190903,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038529261946678
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013535130769014359
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.603205680847168,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 7.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.8477439880371094e-06,
+      "equipped": {
+        "frame": 7.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248156494344585,
+          "elbow_below_shoulder_m": 0.19959986209869385,
+          "elbow_sleeve_clearance_m": 0.04460336983203888,
+          "forearm_capsule_clearance_m": 0.05460336983203888,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038522928953171
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013533306308090687
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.603533148765564,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 7.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 2.9802322387695312e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 3.762543201446533e-07,
+      "equipped": {
+        "frame": 7.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248136258451268,
+          "elbow_below_shoulder_m": 0.1995912790298462,
+          "elbow_sleeve_clearance_m": 0.04460313141345978,
+          "forearm_capsule_clearance_m": 0.05460313141345978,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385039299726486
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013532334007322788
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6019706726074219,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 8.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 2.5033950805664062e-06,
+      "equipped": {
+        "frame": 8.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 3.725290298461914e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248106623475906,
+          "elbow_below_shoulder_m": 0.19958269596099854,
+          "elbow_sleeve_clearance_m": 0.04460293769836426,
+          "forearm_capsule_clearance_m": 0.05460293769836426,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050384778529405594
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013531438075006008
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6004096269607544,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 8.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 2.9802322387695312e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 3.166496753692627e-07,
+      "equipped": {
+        "frame": 8.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.4901161193847656e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248125902580796,
+          "elbow_below_shoulder_m": 0.19958579540252686,
+          "elbow_sleeve_clearance_m": 0.044603019654750824,
+          "forearm_capsule_clearance_m": 0.054603019654750826,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050384778529405594
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013531442731618881
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5976283550262451,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 9.0,
+      "bases": 2.384185791015625e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 2.2351741790771484e-06,
+      "equipped": {
+        "frame": 9.0,
+        "protected_limb_finger_basis_error": 2.384185791015625e-07,
+        "seat_matrix_error": 1.862645149230957e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248144830984529,
+          "elbow_below_shoulder_m": 0.19958889484405518,
+          "elbow_sleeve_clearance_m": 0.04460322827100754,
+          "forearm_capsule_clearance_m": 0.05460322827100754,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050384875386953354
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013531183823943138
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5948500633239746,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 9.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.1324882507324219e-06,
+      "equipped": {
+        "frame": 9.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.6391277313232422e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248132789092779,
+          "elbow_below_shoulder_m": 0.19959962368011475,
+          "elbow_sleeve_clearance_m": 0.04460322082042694,
+          "forearm_capsule_clearance_m": 0.05460322082042694,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038486048579216
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013532360084354877
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5923891067504883,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 10.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 8.121132850646973e-07,
+      "equipped": {
+        "frame": 10.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248145674268017,
+          "elbow_below_shoulder_m": 0.19961047172546387,
+          "elbow_sleeve_clearance_m": 0.044603503942489624,
+          "forearm_capsule_clearance_m": 0.054603503942489626,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385087728500366
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013533740304410458
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.589924931526184,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 10.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.6838312149047852e-06,
+      "equipped": {
+        "frame": 10.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.341104507446289e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248153439897578,
+          "elbow_below_shoulder_m": 0.19962620735168457,
+          "elbow_sleeve_clearance_m": 0.04460338473320007,
+          "forearm_capsule_clearance_m": 0.054603384733200075,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.0503847561776638
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013534829020500183
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.587600827217102,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 11.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 2.9802322387695312e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.662441253662109e-07,
+      "equipped": {
+        "frame": 11.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248148992832284,
+          "elbow_below_shoulder_m": 0.19964206218719482,
+          "elbow_sleeve_clearance_m": 0.04460358589887619,
+          "forearm_capsule_clearance_m": 0.05460358589887619,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385091453790665
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013536589220166206
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5852738618850708,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 11.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 9.313225746154785e-10,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 3.948807716369629e-07,
+      "equipped": {
+        "frame": 11.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 2.3096799850463867e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248128678358626,
+          "elbow_below_shoulder_m": 0.19966304302215576,
+          "elbow_sleeve_clearance_m": 0.044603183567523956,
+          "forearm_capsule_clearance_m": 0.05460318356752396,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050384532660245895
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013538626953959465
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5800669193267822,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 12.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.960464477539062e-07,
+      "equipped": {
+        "frame": 12.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.564621925354004e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.102481211812119,
+          "elbow_below_shoulder_m": 0.19968247413635254,
+          "elbow_sleeve_clearance_m": 0.04460312396287918,
+          "forearm_capsule_clearance_m": 0.05460312396287918,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038442090153694
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013540081679821014
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5748653411865234,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 12.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.3187527656555176e-06,
+      "equipped": {
+        "frame": 12.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.4901161193847656e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248164531367365,
+          "elbow_below_shoulder_m": 0.19970452785491943,
+          "elbow_sleeve_clearance_m": 0.044603958427906036,
+          "forearm_capsule_clearance_m": 0.05460395842790604,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385188311338425
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01354264747351408
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5639822483062744,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 13.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.2516975402832031e-06,
+      "equipped": {
+        "frame": 13.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248137338203378,
+          "elbow_below_shoulder_m": 0.19972622394561768,
+          "elbow_sleeve_clearance_m": 0.04460365295410156,
+          "forearm_capsule_clearance_m": 0.054603652954101564,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038486048579216
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013544881716370583
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5530985593795776,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 13.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.6316771507263184e-06,
+      "equipped": {
+        "frame": 13.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.4901161193847656e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248137671442237,
+          "elbow_below_shoulder_m": 0.19974792003631592,
+          "elbow_sleeve_clearance_m": 0.0446038019657135,
+          "forearm_capsule_clearance_m": 0.0546038019657135,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038502439856529
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01354738138616085
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.55129075050354,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 14.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 5.960464477539063e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 8.046627044677734e-07,
+      "equipped": {
+        "frame": 14.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 7.450580596923828e-09,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.1024814322590828,
+          "elbow_below_shoulder_m": 0.1997685432434082,
+          "elbow_sleeve_clearance_m": 0.04460389882326126,
+          "forearm_capsule_clearance_m": 0.05460389882326126,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038517341017723
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01354936696588993
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.549486517906189,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 14.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 7.674098014831543e-07,
+      "equipped": {
+        "frame": 14.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 688,
+          "elbow_outward_m": 0.10248139813484158,
+          "elbow_below_shoulder_m": 0.19978845119476318,
+          "elbow_sleeve_clearance_m": 0.04460386902093887,
+          "forearm_capsule_clearance_m": 0.054603869020938875,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385214388370514
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013552100397646427
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5554637908935547,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 15.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 7.450580596923828e-09,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.736947059631348e-07,
+      "equipped": {
+        "frame": 15.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.7136335372924805e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.1024815701530315,
+          "elbow_below_shoulder_m": 0.1998065710067749,
+          "elbow_sleeve_clearance_m": 0.044604032933712005,
+          "forearm_capsule_clearance_m": 0.05460403293371201,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038527026772499
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013553880155086517
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5614447593688965,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 15.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.862645149230957e-09,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 9.08970832824707e-07,
+      "equipped": {
+        "frame": 15.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.6391277313232422e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.10248140884505119,
+          "elbow_below_shoulder_m": 0.1998213529586792,
+          "elbow_sleeve_clearance_m": 0.04460402548313141,
+          "forearm_capsule_clearance_m": 0.05460402548313141,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038537457585335
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013555437326431274
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5677595138549805,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 16.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 5.960464477539063e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.662441253662109e-07,
+      "equipped": {
+        "frame": 16.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 7.450580596923828e-09,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.10248147760285065,
+          "elbow_below_shoulder_m": 0.19983649253845215,
+          "elbow_sleeve_clearance_m": 0.04460416704416275,
+          "forearm_capsule_clearance_m": 0.05460416704416275,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038550868630409
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013557427562773228
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5740734338760376,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 16.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.1920928955078125e-06,
+      "equipped": {
+        "frame": 16.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.10248152515850961,
+          "elbow_below_shoulder_m": 0.19984614849090576,
+          "elbow_sleeve_clearance_m": 0.04460427135229111,
+          "forearm_capsule_clearance_m": 0.05460427135229111,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385694950819016
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013558485545217991
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5773684978485107,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 17.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 6.034970283508301e-07,
+      "equipped": {
+        "frame": 17.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.10248122594202869,
+          "elbow_below_shoulder_m": 0.19985580444335938,
+          "elbow_sleeve_clearance_m": 0.04460388392210007,
+          "forearm_capsule_clearance_m": 0.05460388392210007,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385475158691406
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013559357263147831
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5806646347045898,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 17.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 0.0,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.550682544708252e-07,
+      "equipped": {
+        "frame": 17.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.4901161193847656e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 693,
+          "elbow_outward_m": 0.10248139407485723,
+          "elbow_below_shoulder_m": 0.19986021518707275,
+          "elbow_sleeve_clearance_m": 0.04460424154996872,
+          "forearm_capsule_clearance_m": 0.05460424154996872,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385721027851105
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013559970073401928
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5847967863082886,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 18.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.4826655387878418e-06,
+      "equipped": {
+        "frame": 18.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1175870895385742e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 693,
+          "elbow_outward_m": 0.10248106000653934,
+          "elbow_below_shoulder_m": 0.1998656988143921,
+          "elbow_sleeve_clearance_m": 0.044603764712810516,
+          "forearm_capsule_clearance_m": 0.05460376471281052,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385188311338425
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013560635969042778
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5889267921447754,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 18.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 6.854534149169922e-07,
+      "equipped": {
+        "frame": 18.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.4901161193847656e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 693,
+          "elbow_outward_m": 0.10248149854305666,
+          "elbow_below_shoulder_m": 0.19986450672149658,
+          "elbow_sleeve_clearance_m": 0.04460423409938812,
+          "forearm_capsule_clearance_m": 0.054604234099388124,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038568750023842
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013560482300817966
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5928910970687866,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 19.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.6614794731140137e-06,
+      "equipped": {
+        "frame": 19.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.4901161193847656e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 693,
+          "elbow_outward_m": 0.10248153822612949,
+          "elbow_below_shoulder_m": 0.19986331462860107,
+          "elbow_sleeve_clearance_m": 0.044604249000549316,
+          "forearm_capsule_clearance_m": 0.05460424900054932,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385698676109314
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01355977077037096
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5968557596206665,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 19.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.8104910850524902e-06,
+      "equipped": {
+        "frame": 19.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.21540641784668e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.10248140546900686,
+          "elbow_below_shoulder_m": 0.19985592365264893,
+          "elbow_sleeve_clearance_m": 0.04460411489009857,
+          "forearm_capsule_clearance_m": 0.05460411489009857,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385452806949615
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013559507206082344
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.600091814994812,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 20.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 3.725290298461914e-09,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 8.642673492431641e-07,
+      "equipped": {
+        "frame": 20.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 691,
+          "elbow_outward_m": 0.10248111956752837,
+          "elbow_below_shoulder_m": 0.19984722137451172,
+          "elbow_sleeve_clearance_m": 0.04460388392210007,
+          "forearm_capsule_clearance_m": 0.05460388392210007,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038532242178917
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01355822291225195
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6033258438110352,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 20.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.6316771507263184e-06,
+      "equipped": {
+        "frame": 20.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 7.450580596923828e-09,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.10248140164185315,
+          "elbow_below_shoulder_m": 0.19983148574829102,
+          "elbow_sleeve_clearance_m": 0.044604085087776184,
+          "forearm_capsule_clearance_m": 0.054604085087776186,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050385285168886185
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01355663314461708
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.604794979095459,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 21.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.2218952178955078e-06,
+      "equipped": {
+        "frame": 21.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.10248140909243375,
+          "elbow_below_shoulder_m": 0.19981491565704346,
+          "elbow_sleeve_clearance_m": 0.04460401803255081,
+          "forearm_capsule_clearance_m": 0.05460401803255081,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038530379533768
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013554837554693222
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.606260895729065,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 21.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 2.9802322387695312e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.960464477539062e-07,
+      "equipped": {
+        "frame": 21.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 688,
+          "elbow_outward_m": 0.10248123806377407,
+          "elbow_below_shoulder_m": 0.19979190826416016,
+          "elbow_sleeve_clearance_m": 0.04460372745990753,
+          "forearm_capsule_clearance_m": 0.05460372745990753,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038493126630783
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013552083633840084
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6064788103103638,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 22.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 5.960464477539063e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.587935447692871e-07,
+      "equipped": {
+        "frame": 22.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 4.470348358154297e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248141012561973,
+          "elbow_below_shoulder_m": 0.19976770877838135,
+          "elbow_sleeve_clearance_m": 0.04460374981164932,
+          "forearm_capsule_clearance_m": 0.054603749811649324,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038489028811455
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01354949176311493
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6066969633102417,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 22.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 2.2351741790771484e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 7.748603820800781e-07,
+      "equipped": {
+        "frame": 22.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248150510597043,
+          "elbow_below_shoulder_m": 0.19974136352539062,
+          "elbow_sleeve_clearance_m": 0.044603764712810516,
+          "forearm_capsule_clearance_m": 0.05460376471281052,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038490146398544
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013546735048294067
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6069129705429077,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 23.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.4901161193847656e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 4.0978193283081055e-07,
+      "equipped": {
+        "frame": 23.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 6.705522537231445e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248140673502348,
+          "elbow_below_shoulder_m": 0.19971323013305664,
+          "elbow_sleeve_clearance_m": 0.044603645503520965,
+          "forearm_capsule_clearance_m": 0.05460364550352097,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.0503847561776638
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013543921522796154
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6071275472640991,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 23.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 9.313225746154785e-10,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 4.3213367462158203e-07,
+      "equipped": {
+        "frame": 23.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 3.725290298461914e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248116323782597,
+          "elbow_below_shoulder_m": 0.19968581199645996,
+          "elbow_sleeve_clearance_m": 0.04460336238145828,
+          "forearm_capsule_clearance_m": 0.054603362381458284,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038469284772873
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013540616258978844
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6073120832443237,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 24.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 2.8759241104125977e-06,
+      "equipped": {
+        "frame": 24.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1175870895385742e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248150602274109,
+          "elbow_below_shoulder_m": 0.19965887069702148,
+          "elbow_sleeve_clearance_m": 0.04460372745990753,
+          "forearm_capsule_clearance_m": 0.05460372745990753,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038510262966156
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013538659550249577
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6074879169464111,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 24.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 3.725290298461914e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.3485550880432129e-06,
+      "equipped": {
+        "frame": 24.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248153037537122,
+          "elbow_below_shoulder_m": 0.199637770652771,
+          "elbow_sleeve_clearance_m": 0.04460344433784485,
+          "forearm_capsule_clearance_m": 0.05460344433784485,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038484185934067
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013536427170038223
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6069773435592651,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 25.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.1399388313293457e-06,
+      "equipped": {
+        "frame": 25.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 3.725290298461914e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248139194663963,
+          "elbow_below_shoulder_m": 0.1996145248413086,
+          "elbow_sleeve_clearance_m": 0.04460309416055679,
+          "forearm_capsule_clearance_m": 0.054603094160556795,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038462206721306
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013533703051507473
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.606467604637146,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 25.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 5.960464477539063e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.1473894119262695e-06,
+      "equipped": {
+        "frame": 25.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 6.705522537231445e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248133778804913,
+          "elbow_below_shoulder_m": 0.19960010051727295,
+          "elbow_sleeve_clearance_m": 0.04460327297449112,
+          "forearm_capsule_clearance_m": 0.05460327297449112,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038493871688843
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013532159850001335
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6047954559326172,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 26.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.3969838619232178e-09,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 7.301568984985352e-07,
+      "equipped": {
+        "frame": 26.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 2.5331974029541016e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.1024813220865326,
+          "elbow_below_shoulder_m": 0.19958722591400146,
+          "elbow_sleeve_clearance_m": 0.04460303455591202,
+          "forearm_capsule_clearance_m": 0.05460303455591202,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050384797155857086
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013531454838812351
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6031157970428467,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 26.5,
+      "bases": 1.7881393432617188e-07,
+      "rig_world": 2.9802322387695312e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 9.5367431640625e-07,
+      "equipped": {
+        "frame": 26.5,
+        "protected_limb_finger_basis_error": 1.7881393432617188e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248131952539552,
+          "elbow_below_shoulder_m": 0.1995835304260254,
+          "elbow_sleeve_clearance_m": 0.04460313141345978,
+          "forearm_capsule_clearance_m": 0.05460313141345978,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038494989275932
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013531397096812725
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.6004986763000488,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 27.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 9.313225746154785e-10,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.289912223815918e-07,
+      "equipped": {
+        "frame": 27.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 2.2351741790771484e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248164260701742,
+          "elbow_below_shoulder_m": 0.19958043098449707,
+          "elbow_sleeve_clearance_m": 0.04460338473320007,
+          "forearm_capsule_clearance_m": 0.054603384733200075,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038538575172424
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013531354255974293
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5978808403015137,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 27.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.9669532775878906e-06,
+      "equipped": {
+        "frame": 27.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.2665987014770508e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248124419013038,
+          "elbow_below_shoulder_m": 0.1995939016342163,
+          "elbow_sleeve_clearance_m": 0.04460322082042694,
+          "forearm_capsule_clearance_m": 0.05460322082042694,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038507282733917
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013532341457903385
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.594831109046936,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 28.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 9.313225746154785e-10,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 7.897615432739258e-07,
+      "equipped": {
+        "frame": 28.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.043081283569336e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248149273684248,
+          "elbow_below_shoulder_m": 0.1996086835861206,
+          "elbow_sleeve_clearance_m": 0.044603354930877685,
+          "forearm_capsule_clearance_m": 0.05460335493087769,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038531869649887
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013534181751310825
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5917787551879883,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 28.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 2.2202730178833008e-06,
+      "equipped": {
+        "frame": 28.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248152127314825,
+          "elbow_below_shoulder_m": 0.19964075088500977,
+          "elbow_sleeve_clearance_m": 0.04460348904132843,
+          "forearm_capsule_clearance_m": 0.05460348904132843,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038516968488693
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013537494465708733
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5871626138687134,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 29.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.1771917343139648e-06,
+      "equipped": {
+        "frame": 29.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.1920928955078125e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 686,
+          "elbow_outward_m": 0.10248129509272985,
+          "elbow_below_shoulder_m": 0.19967341423034668,
+          "elbow_sleeve_clearance_m": 0.044603429436683655,
+          "forearm_capsule_clearance_m": 0.054603429436683656,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050384994596242905
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013540301471948624
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5825387239456177,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 29.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 2.1904706954956055e-06,
+      "equipped": {
+        "frame": 29.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 1.4156103134155273e-07,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248155052249786,
+          "elbow_below_shoulder_m": 0.19971680641174316,
+          "elbow_sleeve_clearance_m": 0.04460373491048813,
+          "forearm_capsule_clearance_m": 0.05460373491048813,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038498714566231
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013544753193855286
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.570199728012085,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 30.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 2.212822437286377e-06,
+      "equipped": {
+        "frame": 30.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 6.705522537231445e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.1024812048417516,
+          "elbow_below_shoulder_m": 0.199759840965271,
+          "elbow_sleeve_clearance_m": 0.044603474140167236,
+          "forearm_capsule_clearance_m": 0.05460347414016724,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038457363843918
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013548453338444233
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5578478574752808,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 30.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.959502696990967e-06,
+      "equipped": {
+        "frame": 30.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 7.450580596923828e-09,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 687,
+          "elbow_outward_m": 0.10248159512411803,
+          "elbow_below_shoulder_m": 0.19980072975158691,
+          "elbow_sleeve_clearance_m": 0.04460407018661499,
+          "forearm_capsule_clearance_m": 0.05460407018661499,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.050384774804115295
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01355238538235426
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5503463745117188,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 31.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 2.9802322387695312e-08,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.662441253662109e-07,
+      "equipped": {
+        "frame": 31.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.10248143128410447,
+          "elbow_below_shoulder_m": 0.1998424530029297,
+          "elbow_sleeve_clearance_m": 0.044604129791259765,
+          "forearm_capsule_clearance_m": 0.05460412979125977,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038461461663246
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013556067831814289
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5428394079208374,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 31.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 3.725290298461914e-09,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 2.2351741790771484e-07,
+      "equipped": {
+        "frame": 31.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 690,
+          "elbow_outward_m": 0.10248143569333479,
+          "elbow_below_shoulder_m": 0.19987154006958008,
+          "elbow_sleeve_clearance_m": 0.04460423409938812,
+          "forearm_capsule_clearance_m": 0.054604234099388124,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038454756140709
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013559200800955296
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5468981266021729,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 32.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 1.1920928955078125e-07,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 1.2218952178955078e-06,
+      "equipped": {
+        "frame": 32.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 8.195638656616211e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 692,
+          "elbow_outward_m": 0.102481555819395,
+          "elbow_below_shoulder_m": 0.1998990774154663,
+          "elbow_sleeve_clearance_m": 0.0446045246720314,
+          "forearm_capsule_clearance_m": 0.054604524672031404,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038457363843918
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01356150396168232
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5509583950042725,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 32.5,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 0.0,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 3.8743019104003906e-07,
+      "equipped": {
+        "frame": 32.5,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 5.960464477539063e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 693,
+          "elbow_outward_m": 0.10248119186144322,
+          "elbow_below_shoulder_m": 0.19990932941436768,
+          "elbow_sleeve_clearance_m": 0.04460438311100006,
+          "forearm_capsule_clearance_m": 0.05460438311100006,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038430541753769
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.013562244363129139
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.557629942893982,
+        "failed": false
+      },
+      "failed": false
+    },
+    {
+      "frame": 33.0,
+      "bases": 1.1920928955078125e-07,
+      "rig_world": 7.450580596923828e-09,
+      "horse_world": 0.0,
+      "horse_bases": 0.0,
+      "garments": 0.0,
+      "palm": 5.029141902923584e-07,
+      "equipped": {
+        "frame": 33.0,
+        "protected_limb_finger_basis_error": 1.1920928955078125e-07,
+        "seat_matrix_error": 2.2351741790771484e-08,
+        "native_arm_guard": {
+          "pass": true,
+          "failures": [],
+          "chest_core_vertices": 693,
+          "elbow_outward_m": 0.10248129116371274,
+          "elbow_below_shoulder_m": 0.1999197006225586,
+          "elbow_sleeve_clearance_m": 0.04460441291332245,
+          "forearm_capsule_clearance_m": 0.05460441291332245,
+          "visible_forearm": {
+            "Male_Peasant_Arms": {
+              "vertices": 205,
+              "inside": 0,
+              "minimum_m": 0.05038424953818321
+            },
+            "Cataphract_Varangian_Torso_R1": {
+              "vertices": 217,
+              "inside": 0,
+              "minimum_m": 0.01356353610754013
+            }
+          }
+        },
+        "weapon_surface_crossings": {},
+        "intentional_measured_grip_crossings": {},
+        "weapon_floor_m": 1.5642955303192139,
+        "failed": false
+      },
+      "failed": false
+    }
+  ],
+  "procedural_capture": "65 equipped phases passed assertions in original build log; receipt reporter failed on stale RNA after save. No numeric capture report survives. This fresh run independently compares all65 saved poses against original source and exact adaptation formula; no candidate resave.",
+  "scope": "Complete original registered Horse_Walk and approved R82 fitted walking cloth exactly preserved at65 whole/half poses. Approved R74 saber full seated limb/fist basis plus existing bounded R82 trunk counter-pitch. Fixed intact original saber palm mount. No new cloth simulation or arm/wrist/finger fitting.",
+  "author_review": "pending",
+  "installed": false
+}

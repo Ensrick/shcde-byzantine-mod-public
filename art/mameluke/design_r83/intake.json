@@ -1,0 +1,28 @@
+{
+  "request": "Do it: next checklist item, saber slow walk.",
+  "source_commit": "aa25e5bb6120720e5cecd3a2278cb02c56fdfdd2",
+  "source_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r82\\Mameluke_R82d_Fitted_Walking_Barding_Review.blend",
+  "source_sha256": "f26d43d0cf623c10e60023d0bf33dfc5f5d5dbaecd37cdbe00b4c0881361351d",
+  "saber_pose": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\saber\\Mameluke_R74_Relaxed_saber_Review.blend",
+  "saber_pose_sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+  "lance_pose": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\lance\\Mameluke_R74_Relaxed_lance_Review.blend",
+  "lance_pose_sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f",
+  "output": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r83",
+  "new_display_objects": [
+    "Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+    "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather",
+    "Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+    "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath"
+  ],
+  "allowed": "Use the approved R74 saber complete seated posture and original fixed palm mount with the unchanged R82 horse/walking garments and its existing additive trunk counter-pitch. Separate new rig and saber actions; original actions/meshes/materials/guards/fingers protected. Lance hidden, saber sheath-only geometry modifier disabled as in R74 saber.",
+  "remaining": "Saber gallop, all appearance/loadout/horse/team eight-facing gallery and mounted bow independent aim/gait/layer audit before integration.",
+  "installed": false,
+  "dependency_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r81\\walk.py": "33ecc10959a458fb8702c76ca503db55d0e5321932438a0a8ef0d6880a6abab8",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\idle.py": "e5762563394862577f2ed0dd1d8ab3ce223df1d3e025e8328df5f227905a9185",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r78\\motion.py": "45e6c0c890f4be83b523f37a1643f555c44dc3dd1aa03e554fb7f16476ffb3b3",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r80\\shield_check.py": "24275fb10cd06450d5aa235cb2d424da489634436516c87ce169b07481d19613",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r81\\saved_contacts.py": "bf4bcb7c7f3cdaf35ad26005d2fef3dabb986f0f8926bbe983d1c83b45895dc9",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\AUTHOR_APPROVAL_2026-10-09.json": "70515b7304d36b3c5884e8e9d1ef941ab1dab1e07c5df9ffc1c1f905b7fb9182"
+  }
+}
