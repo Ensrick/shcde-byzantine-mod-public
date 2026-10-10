@@ -1,0 +1,19 @@
+{
+  "schema": "byzantine_bow_reactivation/1",
+  "bundleVersion": "2026.10.09.1",
+  "plugin": "BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll",
+  "pluginSHA256": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839",
+  "pluginVersion": "0.2.0",
+  "config": "BepInEx/config/ByzantineCombatAudio.cfg",
+  "beforeConfigSHA256": "453b768284c97c70c8398560a0d4f4de664657e1c4c76257a6fb2ab25f931717",
+  "bank": "BepInEx/plugins/ByzantineCombatAudio/BowShots.dat",
+  "bankSHA256": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb",
+  "bankArchive": "BepInEx/plugins_archive/sound-quarantine-20261009-205426/withdrawn/BepInEx/plugins/ByzantineCombatAudio/BowShots.dat",
+  "hurtPercent": 10,
+  "swordImpactCustomPercent": 0,
+  "remainAbsent": [
+    "BepInEx/plugins/ByzantineCombatAudio/ShieldHits.dat",
+    "BepInEx/plugins/ByzantineUnits/ArmorOrders.dat",
+    "BepInEx/plugins/ByzantinePreview/SpearAudio/SpearImpacts.dat"
+  ]
+}

@@ -145,3 +145,4 @@ swishes. OPEN sound issues are deferred work, not permission to reactivate them.
 Shared unit/Garrison rebuilds must carry the six compiled removals forward and
 update their scope/receipt. New sound design or rollback restoring these effects
 requires the author's explicit reopening.
+Bow-only reopening (author, 2026-10-09): "Ok, get the bow sound working" explicitly authorizes restoration of the existing bow release rotation. See runtime/combat-audio/bow-reactivation/README.md and its committed two-file recipe/receipt. Only BowShots.dat and BowCustomRotation are reopened; retain10% melee/projectile hurt, all dialogue, the other three archived packs and the compiled sound removals. Do not treat this as permission to restore other sound families.
