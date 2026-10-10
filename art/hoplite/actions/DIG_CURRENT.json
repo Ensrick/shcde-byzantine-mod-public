@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-09: Try to animate from R43 AJ; rear T grip top parallel with ground.",
-  "dig_motion_status": "PROPOSED_EMPTY_STROKE_NATIVE_CHECKS_PASS_EQUIPMENT_AUTHOR_PENDING",
+  "latest_request": "2026-10-09: R44 style looks good but barely moves; increase amplitude preserving correct grips and level T bar.",
+  "dig_motion_status": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,58 +23,58 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/saved_motion_checks.json",
-    "sha256": "4b3bfb8fd70e3cd7b8504e36d346ccf7075cfb010caaae26fcb755f2eaa7b869",
-    "bytes": 1203448
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
+    "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
+    "bytes": 1244755
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_tgrip_motion_r44/README.md",
+  "current_review_notes": "art/hoplite/actions/dig_tgrip_amplitude_r45/README.md",
   "manifest": {
-    "path": "art/hoplite/actions/dig_tgrip_motion_r44/manifest.json",
-    "sha256": "48d9c170d6549d4c1db59fd374460bed8d5acda876522ebf8ad023aa49218a1d",
-    "bytes": 8041
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/manifest.json",
+    "sha256": "dfe2edf5d85c381dc87cde663585a6be0ced7f7ee48b5afcd47e080d031c819a",
+    "bytes": 5282
   },
   "current_dig_candidate": {
-    "revision": "R44 level T-grip moving trial",
-    "state": "PROPOSED_EMPTY_STROKE_NATIVE_CHECKS_PASS_EQUIPMENT_AUTHOR_PENDING",
+    "revision": "R45 larger T-grip stroke",
+    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/saved_motion_checks.json",
-      "sha256": "4b3bfb8fd70e3cd7b8504e36d346ccf7075cfb010caaae26fcb755f2eaa7b869",
-      "bytes": 1203448
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
+      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
+      "bytes": 1244755
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.gif",
-      "sha256": "62756fdb852588e9a36ae5ab5974f598f0df143f84b877366bb3433f8bf0ae2e",
-      "bytes": 4723033
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
+      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
+      "bytes": 4721343
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review_b/render_manifest.json",
-      "sha256": "78835c0f6293a39b7b6b397be0919a88079d7afcd3d2dd81153c7eb63aa8ece2",
-      "bytes": 219892
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
+      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
+      "bytes": 219910
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "New shovel from R43 AJ: complete preparation/insertion/lever/empty-lift/recovery trial only. No dirt-load/deposit, reverse fill, accepted bank, sprites or installation."
+    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
   },
   "current_shared_dig_candidate": {
     "state": "UNAPPROVED_REVIEW_BANK_EQUIPPED_CLEARANCE_OPEN",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
     "body_bank": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/shared_human_body_bank.json",
-      "sha256": "9b54a1beea59d4ad5d4283360c26c43fc5c42303d66c02c15c15bb8cbcc67ca7",
-      "bytes": 3290563
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/shared_human_body_bank.json",
+      "sha256": "905babdc8b0db7ec71ffc7a28648db50b62c188bfee3108f438ad0aa250f6c7e",
+      "bytes": 3290470
     },
     "fps": 60,
     "duration": 4.8,
@@ -82,26 +82,25 @@
     "frames": 289,
     "author_approved": false,
     "receiver_validation_required": true,
-    "scope": "New shovel from R43 AJ: complete preparation/insertion/lever/empty-lift/recovery trial only. No dirt-load/deposit, reverse fill, accepted bank, sprites or installation."
+    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
   },
   "preview": {
-    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.gif",
-    "sha256": "62756fdb852588e9a36ae5ab5974f598f0df143f84b877366bb3433f8bf0ae2e",
-    "bytes": 4723033
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
+    "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
+    "bytes": 4721343
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Author motion review; fix actual costume/hand-tool contacts. Add dirt load/deposit, reverse fill and approved human bank before sprite export or installation.",
+  "next_work": "Author larger-motion review; actual costume/grasp cleanup, dirt load/deposit, reverse fill and final game timing before accepted bank/sprite export.",
   "current_direction_review": {
-    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review_b/render_manifest.json",
-    "sha256": "78835c0f6293a39b7b6b397be0919a88079d7afcd3d2dd81153c7eb63aa8ece2",
-    "bytes": 219892
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
+    "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
+    "bytes": 219910
   },
   "limitations": [
-    "Actual costume/skin-coat crossings remain; selected arms/shield and shield/coat samples are separately reported. No equipped pass.",
-    "Actual new shovel/finger wrap is unverified; center/role checks are limited evidence.",
-    "This first moving stroke has no soil load or lateral deposit. Complete dig/fill and game window retiming remain open.",
-    "Human bank is unapproved and must not be automatically promoted to other loadouts."
+    "Actual costume crossings and actual finger/tool surfaces remain open; numeric center/role checks are limited evidence.",
+    "Empty shovel trial only; dirt load/deposit, reverse fill and final game timing remain open.",
+    "Reusable65-bone source is unapproved; each receiver needs anatomy, grip and costume review."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -120,18 +119,18 @@
   "quarantine_retained": true,
   "author_feedback": {
     "date": "2026-10-09",
-    "on": "R43 AJ new-shovel draft",
-    "quote": "Try to animate it from there, the shovel is oriented poorly in his hand. the rear T grip should have the top of the T parallel with the ground",
-    "verdict": "Development authorization; no motion approval yet"
+    "on": "R44 native empty stroke",
+    "quote": "That's actually really good, but there's barely any motion.",
+    "verdict": "Positive style feedback; amplitude incomplete; R45 verdict pending."
   },
   "current_grip_study": {
     "state": "LEVEL_T_GRASP_ROLES_CHECKED_ACTUAL_SURFACES_OPEN",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
-    "scope": "LEFT underhand with8cm bounded axial station change; RIGHT overhand at end crossbar; original40 closed fingers. Full matrices may tilt/turn within original caps."
+    "scope": "LEFT underhand with8cm maximum axial change; RIGHT overhand fixed end-bar center; original40 fingers. Wrist tilt/turn within original caps."
   },
   "previous_grip_study": {
     "scene": {
@@ -195,7 +194,7 @@
       "author_quote": "You have the right elbow twisted to point up, visible from the side. The elbow should be nearing locked out"
     }
   ],
-  "accepted_detail_to_preserve": "Non-dig approvals and original appearance/source anatomy; new shovel LEFT underhand and RIGHT overhand roles, horizontal T crossbar. R44 motion is pending author review.",
+  "accepted_detail_to_preserve": "Author likes R44 style. Preserve starting pose, correct underhand LEFT/overhand RIGHT grips, level T bar, non-dig approvals and original anatomy/fingers. R45 larger motion remains unapproved.",
   "sleeve_join": {
     "notes": "art/hoplite/sleeve_join_r1/README.md",
     "script": {
@@ -228,34 +227,34 @@
     "scope": "Model repair (master + installed patterns + dig branch); installed sprites unchanged until an approved export"
   },
   "current_motion": {
-    "revision": "R44 level T-grip moving trial",
-    "state": "PROPOSED_EMPTY_STROKE_NATIVE_CHECKS_PASS_EQUIPMENT_AUTHOR_PENDING",
+    "revision": "R45 larger T-grip stroke",
+    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/saved_motion_checks.json",
-      "sha256": "4b3bfb8fd70e3cd7b8504e36d346ccf7075cfb010caaae26fcb755f2eaa7b869",
-      "bytes": 1203448
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
+      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
+      "bytes": 1244755
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.gif",
-      "sha256": "62756fdb852588e9a36ae5ab5974f598f0df143f84b877366bb3433f8bf0ae2e",
-      "bytes": 4723033
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
+      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
+      "bytes": 4721343
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review_b/render_manifest.json",
-      "sha256": "78835c0f6293a39b7b6b397be0919a88079d7afcd3d2dd81153c7eb63aa8ece2",
-      "bytes": 219892
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
+      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
+      "bytes": 219910
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "New shovel from R43 AJ: complete preparation/insertion/lever/empty-lift/recovery trial only. No dirt-load/deposit, reverse fill, accepted bank, sprites or installation."
+    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
   },
   "previous_motion": {
     "scene": {
@@ -493,34 +492,34 @@
     }
   },
   "current_arm_drive_study": {
-    "revision": "R44 level T-grip moving trial",
-    "state": "PROPOSED_EMPTY_STROKE_NATIVE_CHECKS_PASS_EQUIPMENT_AUTHOR_PENDING",
+    "revision": "R45 larger T-grip stroke",
+    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/saved_motion_checks.json",
-      "sha256": "4b3bfb8fd70e3cd7b8504e36d346ccf7075cfb010caaae26fcb755f2eaa7b869",
-      "bytes": 1203448
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
+      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
+      "bytes": 1244755
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.gif",
-      "sha256": "62756fdb852588e9a36ae5ab5974f598f0df143f84b877366bb3433f8bf0ae2e",
-      "bytes": 4723033
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
+      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
+      "bytes": 4721343
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review_b/render_manifest.json",
-      "sha256": "78835c0f6293a39b7b6b397be0919a88079d7afcd3d2dd81153c7eb63aa8ece2",
-      "bytes": 219892
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
+      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
+      "bytes": 219910
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "New shovel from R43 AJ: complete preparation/insertion/lever/empty-lift/recovery trial only. No dirt-load/deposit, reverse fill, accepted bank, sprites or installation."
+    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
   },
   "historical_motion_r22": {
     "state": "SUPERSEDED; general direction acknowledged, stronger amplitude requested",
@@ -2416,34 +2415,34 @@
     "scope_confirmation": "We're just focusing on correcting the initial pose"
   },
   "current_static_initial_pose": {
-    "revision": "R44 level T-grip moving trial",
-    "state": "PROPOSED_EMPTY_STROKE_NATIVE_CHECKS_PASS_EQUIPMENT_AUTHOR_PENDING",
+    "revision": "R45 larger T-grip stroke",
+    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/saved_motion_checks.json",
-      "sha256": "4b3bfb8fd70e3cd7b8504e36d346ccf7075cfb010caaae26fcb755f2eaa7b869",
-      "bytes": 1203448
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
+      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
+      "bytes": 1244755
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.gif",
-      "sha256": "62756fdb852588e9a36ae5ab5974f598f0df143f84b877366bb3433f8bf0ae2e",
-      "bytes": 4723033
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
+      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
+      "bytes": 4721343
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review_b/render_manifest.json",
-      "sha256": "78835c0f6293a39b7b6b397be0919a88079d7afcd3d2dd81153c7eb63aa8ece2",
-      "bytes": 219892
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
+      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
+      "bytes": 219910
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Corrected horizontal-T initial pose, embedded in complete native moving trial; pose/contacts unapproved.",
+    "scope": "Exact R44 corrected horizontal-T starting pose embedded in larger native trial.",
     "frame": 1
   },
   "previous_author_feedback_r33": {
@@ -2579,11 +2578,11 @@
   },
   "current_static_initial_pose_r36": null,
   "active_full_motion_development": {
-    "state": "PROPOSED_EMPTY_STROKE_NATIVE_CHECKS_PASS_EQUIPMENT_AUTHOR_PENDING",
+    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
     "full_empty_stroke": true,
     "complete_loaded_dig_fill": false
@@ -2714,14 +2713,14 @@
   "unapproved_reusable_body_source": {
     "state": "UNAPPROVED_REVIEW_BANK_EQUIPPED_CLEARANCE_OPEN",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
     "body_bank": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/shared_human_body_bank.json",
-      "sha256": "9b54a1beea59d4ad5d4283360c26c43fc5c42303d66c02c15c15bb8cbcc67ca7",
-      "bytes": 3290563
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/shared_human_body_bank.json",
+      "sha256": "905babdc8b0db7ec71ffc7a28648db50b62c188bfee3108f438ad0aa250f6c7e",
+      "bytes": 3290470
     },
     "fps": 60,
     "duration": 4.8,
@@ -2729,7 +2728,7 @@
     "frames": 289,
     "author_approved": false,
     "receiver_validation_required": true,
-    "scope": "New shovel from R43 AJ: complete preparation/insertion/lever/empty-lift/recovery trial only. No dirt-load/deposit, reverse fill, accepted bank, sprites or installation."
+    "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open."
   },
   "historical_static_limitations_r34_r36": [
     "New guard is conservative task protection, not clinical anatomy or visual approval. Historical source-only exception is never used for the candidate.",
@@ -2745,10 +2744,11 @@
   ],
   "latest_author_dig_correction": {
     "date": "2026-10-09",
-    "type": "ANIMATE_FROM_AJ_LEVEL_T_BAR",
-    "scope": "New moving trial from R43 pose; T crossbar world horizontal throughout."
+    "type": "R44_STYLE_GOOD_AMPLITUDE_TOO_SMALL",
+    "quote": "That's actually really good, but there's barely any motion.",
+    "scope": "Preserve style/grips, increase arm-driven movement."
   },
-  "unapproved_reusable_body_source_motion_verdict": "PROPOSED_NATIVE_CHECKS_PASS; no author motion/equipment acceptance or game delivery.",
+  "unapproved_reusable_body_source_motion_verdict": "R44 style positively reviewed; R45 larger amplitude proposed, no full action/equipment/game acceptance.",
   "previous_r36_ao_author_rejected_arm_thrust": {
     "state": "AUTHOR_REJECTED_ARM_THRUST",
     "scene": {
@@ -3296,34 +3296,34 @@
     }
   },
   "current_static_study": {
-    "revision": "R44 level T-grip moving trial",
-    "state": "PROPOSED_EMPTY_STROKE_NATIVE_CHECKS_PASS_EQUIPMENT_AUTHOR_PENDING",
+    "revision": "R45 larger T-grip stroke",
+    "state": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
     "scene": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
-      "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
-      "bytes": 34525700
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+      "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+      "bytes": 34535524
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/saved_motion_checks.json",
-      "sha256": "4b3bfb8fd70e3cd7b8504e36d346ccf7075cfb010caaae26fcb755f2eaa7b869",
-      "bytes": 1203448
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
+      "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
+      "bytes": 1244755
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_4view.gif",
-      "sha256": "62756fdb852588e9a36ae5ab5974f598f0df143f84b877366bb3433f8bf0ae2e",
-      "bytes": 4723033
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
+      "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
+      "bytes": 4721343
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/motion_review_b/render_manifest.json",
-      "sha256": "78835c0f6293a39b7b6b397be0919a88079d7afcd3d2dd81153c7eb63aa8ece2",
-      "bytes": 219892
+      "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
+      "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
+      "bytes": 219910
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Corrected horizontal-T initial pose, embedded in complete native moving trial; pose/contacts unapproved.",
+    "scope": "Exact R44 corrected horizontal-T starting pose embedded in larger native trial.",
     "frame": 1
   },
   "r39_prior_current_metadata": {

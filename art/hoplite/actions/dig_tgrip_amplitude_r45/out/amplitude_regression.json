@@ -1,0 +1,27 @@
+{
+  "schema": "hoplite_r45_amplitude_regression/1",
+  "criteria_scope": "Task-specific observable amplitude measures; not clinical ROM or author approval. Same criteria measured on original R44 and saved candidate.",
+  "baseline": {
+    "blade_vertical_excursion_at_least_45cm": false,
+    "insertion_at_least_12cm_below_review_ground": false,
+    "right_elbow_preparation_to_press_at_least_20cm": false,
+    "left_elbow_at_least_25degree_press_to_lift_change": false
+  },
+  "candidate": {
+    "blade_vertical_excursion_at_least_45cm": true,
+    "insertion_at_least_12cm_below_review_ground": true,
+    "right_elbow_preparation_to_press_at_least_20cm": true,
+    "left_elbow_at_least_25degree_press_to_lift_change": true
+  },
+  "saved_native_passed": true,
+  "source_scene": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+    "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+    "bytes": 34535524
+  },
+  "comparison": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/amplitude_comparison.json",
+    "sha256": "1815964f93a683a935bce3fee5cd77105785e168cd94ecee27c9b9244542b9e3",
+    "bytes": 1597
+  }
+}

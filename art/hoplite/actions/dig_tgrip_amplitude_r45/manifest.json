@@ -1,0 +1,121 @@
+{
+  "schema": "hoplite_r45_larger_motion_review/1",
+  "status": "PROPOSED_LARGER_EMPTY_STROKE_NATIVE_CHECKS_PASS_AUTHOR_EQUIPMENT_PENDING",
+  "scope": "R44 style preserved; greater arm-driven insertion, lever and empty lift with complete recovery. Dirt load/deposit, reverse fill, approved bank/sprites/game remain open.",
+  "author_feedback": "That's actually really good, but there's barely any motion.",
+  "feedback_on": "R44 style positively reviewed; amplitude incomplete; no complete motion acceptance.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/hoplite_tgrip_motion.blend",
+    "sha256": "8b56ebde3870594c6715376bf2cc30bafe2df9b927ed048ad9b29e825fcc6b91",
+    "bytes": 34535524
+  },
+  "baseline": {
+    "path": "art/hoplite/actions/dig_tgrip_motion_r44/out/hoplite_tgrip_motion.blend",
+    "sha256": "f2c9af6d1bc3df3a7ace24999119d0002a66d7a41cb51f499e57e91fa021a3d6",
+    "bytes": 34525700
+  },
+  "inputs": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/inputs.json",
+    "sha256": "04858c15ea80783f549d3d48a0f56a37b50d4e5e75b0e4ca789020470f880c31",
+    "bytes": 3227
+  },
+  "preservation": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/preservation.json",
+    "sha256": "ed14bb50b2e3520d06ef3b9ceb67f9bcd7ee19f64e66265003227fa11ee2955a",
+    "bytes": 2540
+  },
+  "saved_check": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/saved_motion_checks.json",
+    "sha256": "8ba77137e3a4820184526aa8b01b45320a9ac3ebf45d92b514f4b4f586ddb9f6",
+    "bytes": 1244755
+  },
+  "amplitude_comparison": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/amplitude_comparison.json",
+    "sha256": "1815964f93a683a935bce3fee5cd77105785e168cd94ecee27c9b9244542b9e3",
+    "bytes": 1597
+  },
+  "amplitude_regression": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/amplitude_regression.json",
+    "sha256": "c9c9f2c3892646e7ece465e3ea62bdaf4d5eba2b4ed211a288776e2cfeed08c5",
+    "bytes": 1216
+  },
+  "preview": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.gif",
+    "sha256": "e698d4cb8352cdf668128f48c9a577aa1fccca1d76040c139641cc0291b68a21",
+    "bytes": 4721343
+  },
+  "game_preview": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/game_loop.gif",
+    "sha256": "397034f0d97bb46e0fbe2822dd9175f4fdf0cc0b51e471fe623e6a533d77ebfc",
+    "bytes": 4070513
+  },
+  "video": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_4view.mp4",
+    "sha256": "5815b3573191f7e00ce2c4904b4ee3ed665014c0c82e744dfb09fa6620c55889",
+    "bytes": 629816
+  },
+  "video_receipt": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/video_receipt.json",
+    "sha256": "b35657e0790c2e841742670105529135336fb1892de1491b38b66a4693513765",
+    "bytes": 16788
+  },
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/motion_review/render_manifest.json",
+    "sha256": "e807fd5a7a31862e05799b4ba2f167a4674356e04eb4346a1ab2de1d80f8b73a",
+    "bytes": 219910
+  },
+  "key_render_manifest": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/key_review/render_manifest.json",
+    "sha256": "eeed69c3c21bcf5f2f54a89bdbdd09516c0145aade69348155f89d0a0824edb7",
+    "bytes": 21360
+  },
+  "review_bank": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/out/shared_human_body_bank.json",
+    "sha256": "905babdc8b0db7ec71ffc7a28648db50b62c188bfee3108f438ad0aa250f6c7e",
+    "bytes": 3290470
+  },
+  "timing": {
+    "fps": 60,
+    "duration_s": 4.8,
+    "frames": 289
+  },
+  "protected": "Exact R44 starting/closing pose, original source anatomy/caps/rests/meshes/weights/40 fingers, native limb lengths/scales, pelvis/planted soft-knee feet, T-bar horizontal and spine-relative shield. LEFT underhand with at most8cm axial accommodation; RIGHT overhand fixed bar center.",
+  "same_agent_second_pass": true,
+  "independent_review": false,
+  "native_mechanical_passed": true,
+  "native_samples": 577,
+  "loop_error": 5.066394805908203e-07,
+  "equipped_geometry_passed": false,
+  "actual_grasp_surface_verified": false,
+  "geometry_summary": {
+    "l": {
+      "coat": 297,
+      "shield": 0,
+      "full_arm_shield": 0,
+      "maximum_new_skin_faces_vs_original": 36
+    },
+    "r": {
+      "coat": 768,
+      "shield": 0,
+      "full_arm_shield": 0,
+      "maximum_new_skin_faces_vs_original": 150
+    },
+    "shield_coat_crossing": 0,
+    "sample_count": 25,
+    "equipped_geometry_passed": false
+  },
+  "mesh_sample_count": 25,
+  "visual_review": {
+    "path": "art/hoplite/actions/dig_tgrip_amplitude_r45/VISUAL_REVIEW.md",
+    "sha256": "110502a00e1f2505980f48d08460a346512e2645ca097fabefe25efde2ab103f",
+    "bytes": 2431
+  },
+  "known_remaining": [
+    "Actual costume crossings and actual finger/tool surfaces remain open; numeric center/role checks are limited evidence.",
+    "Empty shovel trial only; dirt load/deposit, reverse fill and final game timing remain open.",
+    "Reusable65-bone source is unapproved; each receiver needs anatomy, grip and costume review."
+  ],
+  "author_approved": false,
+  "installed": false,
+  "installed_dig_fill": "B4 unchanged"
+}
