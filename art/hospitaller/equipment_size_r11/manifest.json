@@ -1,0 +1,171 @@
+{
+  "issue": "X-ORDERS-03",
+  "status": "proposed static equipment; extra arm tuck unfinished; author review pending",
+  "source": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-rest-arm-tuck-r10-20261009\\candidate_e\\rest_arm_tuck_r10.blend",
+    "sha256": "216ebbbc0e2fd75e4328ce02d84280b28004f4f810f7c430e4acb915494b196c"
+  },
+  "candidate": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-equipment-size-r11-20261009\\candidate_n\\equipment_size_r11.blend",
+    "sha256": "6ae120ab3c9a7a17e839768c29eb8d4a62fa1b99e1c2c8c0cf9d4860882a86d1"
+  },
+  "blade": {
+    "vertices": 57,
+    "axis": "local -X",
+    "factor": 0.9,
+    "root": 1976.786376953125,
+    "before_length": 7860.228271484375,
+    "after_length": 7074.205322265625,
+    "transverse_coordinates_exact": true,
+    "root_fixed": true,
+    "guard_grip_pommel_unchanged": true
+  },
+  "shield_factor": 1.15,
+  "tuck_degrees": 0.0,
+  "forearm_delta_degrees": 0,
+  "upper_rotation_quaternion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cape_fit": {
+    "changed": false,
+    "static_only": true,
+    "source_cloak_preserved": true
+  },
+  "arm_tuck_status": "unfinished; extra tuck/drape trials rejected; exact R10 pose retained",
+  "positions": {
+    "before": {
+      "shoulder": [
+        -0.5082622170448303,
+        0.3710618019104004,
+        3.7125449180603027
+      ],
+      "elbow": [
+        -0.8285222053527832,
+        0.43899229168891907,
+        3.190516233444214
+      ],
+      "wrist": [
+        -1.1719952821731567,
+        0.40729767084121704,
+        2.503993272781372
+      ]
+    },
+    "after": {
+      "shoulder": [
+        -0.5082622170448303,
+        0.3710618019104004,
+        3.7125449180603027
+      ],
+      "elbow": [
+        -0.8285222053527832,
+        0.4389922022819519,
+        3.190516233444214
+      ],
+      "wrist": [
+        -1.1719952821731567,
+        0.4072974622249603,
+        2.503993034362793
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-equipment-size-r11-20261009\\candidate_n\\fit.json",
+      "sha256": "5990806121ab3c601e304d2fce49c494c9f129383c41a7b3b69cbaa9672a95af"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-equipment-size-r11-20261009\\views_n\\render.json",
+      "sha256": "f1861e87dfd9f91625b91be23ac372fbeccb2afce99d5c345d51ebc8e3ea91b5"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-equipment-size-r11-20261009\\sheets_n\\checks.json",
+      "sha256": "2b18a3bf9c0c7cdb502e98e2bca32f9eb94dd7a3caddbe8a59b71469c5b8042d"
+    }
+  ],
+  "downloads": [
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_crusader_kite_All_Angles_R11.png",
+      "sha256": "8c56e5721db3f1e837130f20eb0b0b751498a4e0a8a74ead4dbd3c8acfbace2f",
+      "dimensions": [
+        1590,
+        1390
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_Larger_Shields_R11.png",
+      "sha256": "c9ef8b179e89e61d9da9768d52a94f441d3fac0214a2e1bf4f0ffba522ae2105",
+      "dimensions": [
+        2120,
+        740
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_medieval_heater_All_Angles_R11.png",
+      "sha256": "c91ac3b8d22434d22b685e10755dbb9a945e0424b94c171d93317ece911ea532",
+      "dimensions": [
+        1590,
+        1390
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_Shorter_Sword_R11.png",
+      "sha256": "7fb33c39cdd935fd23a773d09ea0a54c66d3dc66125073d8bf3af69c416f6c5e",
+      "dimensions": [
+        1590,
+        740
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Before_After_R11.png",
+      "sha256": "1d5bcd57baa9710f659c6288e1a09ca2ac117ae5086580dc62887b83ca713a98",
+      "dimensions": [
+        1060,
+        2040
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_templar_heater_All_Angles_R11.png",
+      "sha256": "0a0b832e26d203a996025268a15c0c5675104c5c857ceccb0a1e896652041a4e",
+      "dimensions": [
+        1590,
+        1390
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\Downloads\\Crusader_triangular_kite_All_Angles_R11.png",
+      "sha256": "e592d98c54c854880af6f4c300b53cdb5a0cd2da9260ec04d527e5216c0cb263",
+      "dimensions": [
+        1590,
+        1390
+      ]
+    }
+  ],
+  "protected_counts": {
+    "meshes": 126,
+    "materials": 41,
+    "images": 82,
+    "rig": 78
+  },
+  "original_actions_preserved": 106,
+  "intended_mesh_changes": [
+    "Foot R6 | Blade_low",
+    "R9 support | crusader_kite | Handle 0",
+    "R9 support | crusader_kite | Handle 1",
+    "R9 support | crusader_kite | Strap 0",
+    "R9 support | crusader_kite | Strap 1",
+    "R9 support | medieval_heater | Handle 0",
+    "R9 support | medieval_heater | Handle 1",
+    "R9 support | medieval_heater | Strap 0",
+    "R9 support | medieval_heater | Strap 1",
+    "R9 support | triangular_kite | Handle 0",
+    "R9 support | triangular_kite | Handle 1",
+    "R9 support | triangular_kite | Strap 0",
+    "R9 support | triangular_kite | Strap 1"
+  ],
+  "full_motion_checked": false,
+  "open_debt": "Inherited back-cloak/body contacts and full garment motion remain separate pending work.",
+  "deployment": "No sprites, runtime, install, game or desktop changes."
+}
