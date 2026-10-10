@@ -1,0 +1,97 @@
+{
+  "state": "COMPLETE_THREE_VIEW_DIAGNOSTIC_PREVIEW_AUTHOR_PENDING",
+  "recorded_utc": "2026-10-10T18:03:33.764858+00:00",
+  "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+  "source_sha256": "300906a0923ebd5f13c51bfb8727ef399c69c87ede2657a16c107fbbc08c96b3",
+  "checks": {
+    "half_frame_samples": 121,
+    "hand_vertices_per_sample": 1005,
+    "max_hand_skin_error": 0.0,
+    "max_unchanged_pose_error": 0.0,
+    "physical_clearance_passed": false
+  },
+  "videos": {
+    "game": {
+      "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+      "video": "walk_game.mp4",
+      "sha256": "3f396e77f0f7aad00ddb1f642273e4fc721c7bbfdd13996ccd54917909cd2363",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 60,
+      "cycle_repetitions": 3,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    },
+    "quarter": {
+      "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+      "video": "walk_quarter.mp4",
+      "sha256": "6663b27d046c80a33727b200e84766c7700ba370884062ac46c68d2b01bc932f",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 60,
+      "cycle_repetitions": 3,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    },
+    "side": {
+      "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+      "video": "walk_side.mp4",
+      "sha256": "230087bfdce6ef9c6697b320afd85633ff5fde44fb2d815a00b57efa99a12608",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 60,
+      "cycle_repetitions": 3,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    }
+  },
+  "visual_review_sha256": "ff82515ee9ab95308a13884a75b1f1af483a50d50ae236e061e6b234174012d7",
+  "output_receipts": {
+    "manifest.json": "266257c743076c006156fe5ff5af9377c48bc285da82ad40fa0ce8b4e39df1ec",
+    "render_receipt.json": "995ab4464f30e4a71f182530c959bd0cc4d332c4f0dc790e94333752f2ecbb87",
+    "media_receipt.json": "7d30ff18d5b803319d563caa1037ecd8dee68ab2eb12d1ced671e37646304aa4",
+    "video_receipt.json": "4bedb0957a3a3f967294d6dbbea7f86ad6ffaba78e6fd2cd375039debc0fad6e",
+    "validate.log": "098f644de489c54fa4c56e3467d6d7c43688e0444c9aae2d0e9e3389a323eb43",
+    "render.log": "8e994ab0a1daa481532de54540f336b3a0ed6ef0a65a5d98a5bd0bc9dd695801",
+    "encode.log": "e853c6adbffb3b174f5352bafc12ec748ff1116ecf3d964889887f7bf58fa1b5"
+  },
+  "helpers": {
+    "build.py": "cc33062c29af99bfa7202eacac3320eef0b7b5c0741e5ef1b71322e041d33197",
+    "build_r2.py": "68c76b8fbc3812ed1c509f61d1b601c06b0f6f2d554ee25528aceed72992e19d",
+    "encode.py": "4b44ad2c131a1b28fddce82f0591077f3f340d0bffa25c6ef6b14e938e9ddfdf",
+    "package.py": "f5c884e7f3bba61de4f7f0db761e999c2fb89c3d8c85574fb4dcbc27bf3f320d",
+    "render.py": "93f3bce11c5a0bfdfd5c1c89232361ef31910a308f1fc6942912a94ea7d5b734",
+    "validate_saved.py": "1c672a6c47c8d58121aec1844b44cf4b182da18d3da7389b3b0157e4fa45010b"
+  },
+  "limits": [
+    "Existing complete walk body/timing/legs/right arm and hand/wrist/fingers unchanged.",
+    "Source baked cloak/shape-key action preserved, no new cloth solve for altered shield carry.",
+    "Original in-place motion; runtime travel/cadence untested.",
+    "Known pommel/backing fit is still unresolved; actual contacts reported, not waived.",
+    "Half-frame saved checks cover named surfaces only; no containment or clinical anatomy certificate.",
+    "Preview only, no export/install/runtime/game/desktop changes."
+  ],
+  "source_action_approval_count": "7/9 unchanged",
+  "installation": "NONE"
+}

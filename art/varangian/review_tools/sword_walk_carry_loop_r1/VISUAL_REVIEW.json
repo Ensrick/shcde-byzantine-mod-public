@@ -1,0 +1,165 @@
+{
+  "recorded_utc": "2026-10-10T18:03:33.764858+00:00",
+  "reviewer": "Sol/Codex self-review, not independent",
+  "method": "All fifteen complete native banks viewed with view_image; sixty native frames per view. No interpolated frames used.",
+  "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+  "views": {
+    "game": {
+      "frames": [
+        0,
+        59
+      ],
+      "banks": [
+        {
+          "file": "game_bank_01.jpg",
+          "sha256": "7d9c822e814fa043349fa564f76c8baf13b7336d9ac035d70c31df4c9883ed9d",
+          "frames": [
+            0,
+            11
+          ]
+        },
+        {
+          "file": "game_bank_02.jpg",
+          "sha256": "db57d08ef99681b058f088908113038ebefbd3be4ce404f5af64a2de4f759bfd",
+          "frames": [
+            12,
+            23
+          ]
+        },
+        {
+          "file": "game_bank_03.jpg",
+          "sha256": "f6ebb7cb2006971e6420d0decb3f37fc4c4d9db316fdef1778deaeaaffd50247",
+          "frames": [
+            24,
+            35
+          ]
+        },
+        {
+          "file": "game_bank_04.jpg",
+          "sha256": "85d1eb507387d35532effd8436c58ebff9641344a064c4b2b3d239161c299799",
+          "frames": [
+            36,
+            47
+          ]
+        },
+        {
+          "file": "game_bank_05.jpg",
+          "sha256": "1f3f30a4db78454914b915ff8dd619560e4e0ddd7d35a939044f2dfe2dfb36bb",
+          "frames": [
+            48,
+            59
+          ]
+        }
+      ],
+      "observations": "Full figure and weapon remain framed; original stride and right grasp are readable. Shield face turns with source carry. No obvious new limb discontinuity in complete bank."
+    },
+    "quarter": {
+      "frames": [
+        0,
+        59
+      ],
+      "banks": [
+        {
+          "file": "quarter_bank_01.jpg",
+          "sha256": "be03dc4f237bbd42e265a50a282ff9632d2f33025223576158c974045789b254",
+          "frames": [
+            0,
+            11
+          ]
+        },
+        {
+          "file": "quarter_bank_02.jpg",
+          "sha256": "6705976215fb000ea0fc732bda1977dfc61757d36130189049774c998e0f2485",
+          "frames": [
+            12,
+            23
+          ]
+        },
+        {
+          "file": "quarter_bank_03.jpg",
+          "sha256": "425ba87b0aa42c4625eb9272130bc9482be68c9e754fee0e645b1a599b3f9417",
+          "frames": [
+            24,
+            35
+          ]
+        },
+        {
+          "file": "quarter_bank_04.jpg",
+          "sha256": "ad54348df2d8785d268b893841f3317d50cdd82250cd7d1e44da2ac5aa1640e9",
+          "frames": [
+            36,
+            47
+          ]
+        },
+        {
+          "file": "quarter_bank_05.jpg",
+          "sha256": "172dd06cc2b2373444e351927f273d616268e123001f5aee32d44d760c68ba38",
+          "frames": [
+            48,
+            59
+          ]
+        }
+      ],
+      "observations": "All phases inspected; original boots/leg cycle and relaxed sword carry retained. Shield movement continuous; fitting contacts remain open."
+    },
+    "side": {
+      "frames": [
+        0,
+        59
+      ],
+      "banks": [
+        {
+          "file": "side_bank_01.jpg",
+          "sha256": "7dcd430978c18c1fdd1a0d3132b473e4ef86bfb1460eb253644d3be3d672b03b",
+          "frames": [
+            0,
+            11
+          ]
+        },
+        {
+          "file": "side_bank_02.jpg",
+          "sha256": "7b5e5ea2bd72e1572425a67ee10bd465188738f99be99a44edbb7defe8e3b537",
+          "frames": [
+            12,
+            23
+          ]
+        },
+        {
+          "file": "side_bank_03.jpg",
+          "sha256": "3c8d36b633d1f8c8b4faeaaca1dc737d15b6be6b875982d7549bb02d49027cca",
+          "frames": [
+            24,
+            35
+          ]
+        },
+        {
+          "file": "side_bank_04.jpg",
+          "sha256": "0c8aa906bf86d58153a0484249f6e6504e3b1fc4e9f1b0ba2902d3639c982fdc",
+          "frames": [
+            36,
+            47
+          ]
+        },
+        {
+          "file": "side_bank_05.jpg",
+          "sha256": "e8ea2b97464d1f749dfaf832dec6843277d04b25396771ec2a8f8c40d020a922",
+          "frames": [
+            48,
+            59
+          ]
+        }
+      ],
+      "observations": "All phases inspected; sword remains attached to source grasp, shield follows left forearm. No new wrist twist. Inherited cloak has a dark opening near the right shoulder/back attachment; fresh seam/cloth fitting is not audited and remains open. Approved climb/death cloak changes are not transplanted into this old walk source. Contacts and inherited cloth limits remain open."
+    }
+  },
+  "author_full_walk_verdict": "PENDING",
+  "physical_fitting": "FAILED/PENDING; named pommel/backing and shield/armor contacts not waived",
+  "limits": [
+    "Existing complete walk body/timing/legs/right arm and hand/wrist/fingers unchanged.",
+    "Source baked cloak/shape-key action preserved, no new cloth solve for altered shield carry.",
+    "Original in-place motion; runtime travel/cadence untested.",
+    "Known pommel/backing fit is still unresolved; actual contacts reported, not waived.",
+    "Half-frame saved checks cover named surfaces only; no containment or clinical anatomy certificate.",
+    "Preview only, no export/install/runtime/game/desktop changes."
+  ]
+}
