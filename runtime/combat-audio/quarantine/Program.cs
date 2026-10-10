@@ -11,6 +11,14 @@ resolver.AddSearchDirectory(Path.Combine(args[1], "Stronghold Crusader Definitiv
 foreach (string dir in Directory.GetDirectories(Path.Combine(args[1], "BepInEx/plugins"), "*", SearchOption.AllDirectories)) resolver.AddSearchDirectory(dir);
 var rp = new ReaderParameters { AssemblyResolver = resolver, InMemory = true };
 using var before = ModuleDefinition.ReadModule(args[2], rp);
+if(args[0] == "method" && args.Length==5)
+{
+    var t=Types(before.Types).Single(t=>t.FullName==args[3]);var m=t.Methods.Single(m=>m.Name==args[4]);
+    Console.WriteLine(m.FullName);Console.WriteLine("BODY SHA256 "+Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Body(m)))).ToLowerInvariant());
+    foreach(var i in m.Body.Instructions) Console.WriteLine(i.ToString());
+    foreach(var f in m.Body.Instructions.Select(i=>i.Operand).OfType<FieldReference>()) Console.WriteLine("FIELD "+f.FullName+" "+f.Resolve().Attributes);
+    return;
+}
 if(args[0] == "inspect")
 {
     foreach (var t in Types(before.Types))
@@ -24,7 +32,7 @@ if(args[0] == "inspect")
     }
     return;
 }
-if(args.Length != 6 || args[0] is not ("patch" or "verify" or "test")) throw new ArgumentException("bad mode/arguments");
+if(args.Length is not (6 or 7) || args[0] is not ("patch" or "verify" or "test")) throw new ArgumentException("bad mode/arguments");
 var recipe = JsonSerializer.Deserialize<Recipe>(File.ReadAllText(args[4]));
 if(Hash(args[2]) != recipe.BeforeSHA256.ToLowerInvariant()) throw new Exception("Exact installed baseline changed.");
 if(Path.GetFullPath(args[2]) == Path.GetFullPath(args[3])) throw new Exception("Output must not overwrite input.");
@@ -73,6 +81,18 @@ else
 
 void Apply(ModuleDefinition module, Recipe r)
 {
+    MethodDefinition quiet=null;
+    if(r.QuietUI)
+    {
+        if(args.Length!=7)throw new Exception("Missing compiled quiet UI source.");
+        using var gameUI=ModuleDefinition.ReadModule(Path.Combine(args[1],"Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll"),rp);
+        Require(Hash(Path.Combine(args[1],"Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll"))==r.ManagedUISHA256,"Managed UI baseline differs.");
+        var hud=Types(gameUI.Types).Single(t=>t.FullName=="CrusaderDE.HUD_Main");
+        var field=hud.Fields.Single(f=>f.Name=="scrollPosition");
+        Require(field.IsPrivate && field.FieldType.FullName=="System.Int32","Named HUD state contract differs.");
+        using var donor=ModuleDefinition.ReadModule(args[6],rp);
+        quiet=CloneQuiet(module,donor);
+    }
     foreach(var p in r.Edits)
     {
         var m = Types(module.Types).SelectMany(t => t.Methods).Single(m => m.DeclaringType.FullName == p.Type && m.Name == p.Method);
@@ -106,6 +126,13 @@ void Apply(ModuleDefinition module, Recipe r)
             if(matches.Length != 1) throw new Exception("Unexpected diagnostic text count.");
             matches[0].Operand=p.New;
         }
+        else if(p.Kind == "quiet-ui")
+        {
+            Require(quiet!=null,"No guarded quiet animation helper.");
+            var matches=m.Body.Instructions.Where(i=>i.Operand is MethodReference c && c.FullName==p.Call).ToArray();
+            Require(matches.Length==p.Count,"UI caller contract changed.");
+            foreach(var i in matches){i.OpCode=OpCodes.Call;i.Operand=quiet;}
+        }
         else throw new Exception("Unknown edit.");
     }
     var attr=Types(module.Types).SelectMany(t=>t.CustomAttributes).Single(a=>a.AttributeType.FullName=="BepInEx.BepInPlugin");
@@ -116,7 +143,8 @@ void Apply(ModuleDefinition module, Recipe r)
 void Verify(ModuleDefinition a, ModuleDefinition b, Recipe r, string receipt)
 {
     var at=Types(a.Types).ToDictionary(t=>t.FullName); var bt=Types(b.Types).ToDictionary(t=>t.FullName);
-    Require(at.Keys.Order().SequenceEqual(bt.Keys.Order()),"Type inventory changed.");
+    var extra=bt.Keys.Except(at.Keys).ToArray();
+    Require(at.Keys.All(bt.ContainsKey) && (r.QuietUI?extra.SequenceEqual(new[]{"ByzantineAudioQuarantine.QuietPageTransition"}):extra.Length==0),"Type inventory changed.");
     Require(a.Assembly.Name.FullName == b.Assembly.Name.FullName,"Assembly identity changed.");
     Require(Attrs(a.Assembly.CustomAttributes,false)==Attrs(b.Assembly.CustomAttributes,false),"Assembly attributes changed.");
     Require(string.Join("\n",a.AssemblyReferences.Select(x=>x.FullName))==string.Join("\n",b.AssemblyReferences.Select(x=>x.FullName)),"Dependencies changed.");
@@ -141,6 +169,7 @@ void Verify(ModuleDefinition a, ModuleDefinition b, Recipe r, string receipt)
     Apply(expected,r);
     var em=Types(expected.Types).SelectMany(t=>t.Methods).ToDictionary(m=>m.FullName);
     foreach(var m in Types(b.Types).SelectMany(t=>t.Methods)) Require(Body(m)==Body(em[m.FullName]),"Unexpected edited IL: "+m);
+    foreach(var t in Types(b.Types).Where(t=>!at.ContainsKey(t.FullName)))Require(TypeSig(t)==TypeSig(Types(expected.Types).Single(e=>e.FullName==t.FullName)),"Added helper metadata differs.");
     var versions=Types(b.Types).SelectMany(t=>t.CustomAttributes).Where(x=>x.AttributeType.FullName=="BepInEx.BepInPlugin").Select(x=>(string)x.ConstructorArguments[2].Value);
     Require(versions.Single()==r.AfterVersion,"Version was not bumped.");
     foreach(var p in r.Edits.Where(p=>p.Kind=="return"))
@@ -169,5 +198,26 @@ static string Body(MethodDefinition m)
     string Operand(object o)=>o switch { null=>"",Instruction i=>"@"+Pos(i),Instruction[] a=>string.Join(",",a.Select(Pos)),VariableDefinition v=>"V"+v.Index,ParameterDefinition p=>"P"+p.Index,MemberReference r=>r.FullName,_=>o.GetType().Name+":"+Convert.ToString(o,System.Globalization.CultureInfo.InvariantCulture)};
     return m.Body.InitLocals+"|"+string.Join(",",m.Body.Variables.Select(v=>v.VariableType.FullName))+"|"+string.Join("\n",m.Body.Instructions.Select(i=>i.OpCode.Code+":"+Operand(i.Operand)))+"|"+string.Join("\n",m.Body.ExceptionHandlers.Select(e=>e.HandlerType+":"+e.CatchType+":"+Pos(e.TryStart)+":"+Pos(e.TryEnd)+":"+Pos(e.HandlerStart)+":"+Pos(e.HandlerEnd)+":"+Pos(e.FilterStart)));
 }
-sealed record Recipe(string BeforeSHA256,string BeforeVersion,string AfterVersion,Edit[] Edits);
+MethodDefinition CloneQuiet(ModuleDefinition target,ModuleDefinition source)
+{
+    var donor=Types(source.Types).Single(t=>t.FullName=="ByzantineAudioQuarantine.QuietPageTransition");
+    Require(donor.Fields.Count==0 && donor.Methods.Count==1,"Unexpected helper state/calls.");
+    var dm=donor.Methods.Single();
+    Require(!dm.Body.Instructions.Select(i=>i.Operand).OfType<MethodReference>().Any(m=>m.FullName.Contains("Sound")||m.Name=="playSFX"),"Helper includes sound output.");
+    var type=new TypeDefinition(donor.Namespace,donor.Name,donor.Attributes,target.ImportReference(donor.BaseType));target.Types.Add(type);
+    var method=new MethodDefinition(dm.Name,dm.Attributes,target.ImportReference(dm.ReturnType));type.Methods.Add(method);
+    foreach(var p in dm.Parameters)method.Parameters.Add(new ParameterDefinition(p.Name,p.Attributes,target.ImportReference(p.ParameterType)));
+    dm.Body.SimplifyMacros();method.Body=new MethodBody(method){InitLocals=dm.Body.InitLocals};
+    foreach(var v in dm.Body.Variables)method.Body.Variables.Add(new VariableDefinition(target.ImportReference(v.VariableType)));
+    var map=dm.Body.Instructions.ToDictionary(i=>i,i=>Instruction.Create(OpCodes.Nop));
+    foreach(var i in dm.Body.Instructions)
+    {
+        var copy=map[i];copy.OpCode=i.OpCode;
+        copy.Operand=i.Operand switch{MethodReference m=>target.ImportReference(m),FieldReference f=>target.ImportReference(f),TypeReference t=>target.ImportReference(t),Instruction branch=>map[branch],Instruction[] branches=>branches.Select(b=>map[b]).ToArray(),VariableDefinition v=>method.Body.Variables[v.Index],ParameterDefinition p=>method.Parameters[p.Index],_=>i.Operand};
+        method.Body.Instructions.Add(copy);
+    }
+    Require(dm.Body.ExceptionHandlers.Count==0,"Unexpected helper EH contract.");
+    return method;
+}
+sealed record Recipe(string BeforeSHA256,string BeforeVersion,string AfterVersion,Edit[] Edits,bool QuietUI=false,string ManagedUISHA256=null);
 sealed record Edit(string Type,string Method,string Kind,string Call,int Count,string Old,string New);

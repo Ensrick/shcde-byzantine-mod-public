@@ -20,16 +20,26 @@ remain historical evidence. No issue is closed by this removal.
 | Vanguard / Varangian armor | Archive `ArmorOrders.dat`. Installed `UnitsPlugin` checks `File.Exists(pack)` before constructing the audio runtime. Therefore no order detours, native clank suppression, custom queue or playback occur. |
 | Sentinel axe kill substitution | Replace audio-only `SentinelGameplay.OnMelee` with return and correct its startup diagnostic. Preserve its update hook, movement, visuals, combat and all other compiled methods. |
 | Vanguard pitch sound | Remove only the positional sound invocation, consuming exactly its arguments/instance from the evaluation stack. Preserve pitch removal, movement, timing and interruption handling. |
-| Custom troop / ruins page cues | Remove the three explicit `StartScrollSwish` calls. Preserve GUI page changes and all stock/native UI paths. |
+| Custom troop / ruins page cues | Redirect the three calls to the inspected native animation half, preserving `scrollPosition` and Swish1/Swish2 storyboards while omitting only UI sound103. Game assemblies and stock/native UI paths remain unchanged. |
 | Recruitment / rally custom SFX | Actual installed SDK and Garrison have no explicit sound API calls for these cues, unlike newer sibling source snippets. No SDK rewrite or speculative removal is made. Native purchase/mapper behavior remains native. |
 | Fire Siphoner / other planned cues | Withdrawn producer remains absent; missing/unimplemented recordings and routes remain deferred. |
 
 The two edited assemblies are our own code. The committed recipe transforms
 the exact installed baseline instead of rebuilding unrelated dirty/shared source.
-Units version is 0.1.60.1; Garrison is 0.5.5.1. Six audio-only methods change;
+The corrected quiet-animation versions are Units0.1.60.2 / Garrison0.5.5.2.
+Six existing methods change, plus one private animation helper in each module;
 1,101 other methods and 228 type layouts, resources and dependencies are preserved.
 The sources of truth for this temporary removal are the pinned recipes/tool and
 the installation receipt, not an uncommitted sibling source build.
+
+The initial0.1.60.1/0.5.5.1 removal also removed the menu slide animation.
+Inspection of the actual managed method found the coupled behavior before final
+handoff. `build_quiet_ui.py` builds the source helper from a committed export,
+inlines it into our two assemblies and validates the private **named** Int32
+`HUD_Main.scrollPosition` contract against the pinned actual managed game DLL.
+No game assembly is modified.32 actual-helper transition cases compare against
+the inspected native logic; HUD/Noesis output is modeled, not live acceptance.
+The correction preserves all other quarantine inputs and is installed separately.
 
 ## Build, install and rollback
 

@@ -1,5 +1,14 @@
 # Audio quarantine releases
 
+## 2026.10.09.2 (2026-10-09)
+
+- Preserve native page slide animations while suppressing the mod page swish.
+  The combined native call is split using the inspected animation logic and a
+  guarded named HUD field; the game assembly is unchanged.
+- Units0.1.60.2 / Garrison0.5.5.2,32 production-helper transition cases and exact
+  compiled-scope/corruption checks. Keep hurt10%, all179 voices and four archived
+  packs unchanged. Installation and author QA recorded separately.
+
 ## 2026.10.09.1 (2026-10-09)
 
 - Withdraw all mod non-dialogue changes except 10% nonfatal melee/projectile hurt

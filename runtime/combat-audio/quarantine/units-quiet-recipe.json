@@ -1,0 +1,35 @@
+{
+  "BeforeSHA256": "9919b7d9e0af517e3999d670d17ebe068f49b9655b43be8168b8fee55c8a2f9a",
+  "BeforeVersion": "0.1.60",
+  "AfterVersion": "0.1.60.2",
+  "Edits": [
+    {
+      "Type": "ByzantineUnits.SentinelGameplay",
+      "Method": "OnMelee",
+      "Kind": "return"
+    },
+    {
+      "Type": "ByzantineUnits.SentinelGameplay",
+      "Method": ".ctor",
+      "Kind": "replace-text",
+      "Old": "; native spear kill banks replaced by axe kill banks. Exact identities only; HP/combat remain roster-owned.",
+      "New": "; mod non-dialogue sound changes withdrawn; native kill cues retained. Exact identities only; HP/combat remain roster-owned."
+    },
+    {
+      "Type": "ByzantineUnits.VanguardPitchScoop",
+      "Method": "Drive",
+      "Kind": "remove-call",
+      "Call": "System.Void ByzantineUnits.VanguardPitchScoop/SoundAtDelegate::Invoke(System.IntPtr,System.Int32,System.Int32,System.Int32)",
+      "Count": 1
+    },
+    {
+      "Type": "ByzantineUnits.EditorPanel",
+      "Method": "OnByzantineClick",
+      "Kind": "quiet-ui",
+      "Call": "System.Void CrusaderDE.HUD_Main::StartScrollSwish()",
+      "Count": 1
+    }
+  ],
+  "QuietUI": true,
+  "ManagedUISHA256": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789"
+}
