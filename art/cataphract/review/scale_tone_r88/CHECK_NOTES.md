@@ -1,0 +1,5 @@
+# Image-preservation check correction
+
+The first unsaved material trial stopped at the image invariant. The baseline omitted packed maps whose pixel data Blender had not loaded yet (`has_data=False`), then accessing the metallic mask loaded one and changed the inventory membership. No image edit or output native save occurred. Helper failure log: cat_r88_scale_tone.
+
+The second unsaved check forced every unrelated packed texture into RAM. It was stopped by its exact owned process ID before save because of unnecessary memory/loading overhead; other Blender jobs were left alone. Log: cat_r88_scale_tone_verified. The final guard hashes each original encoded packed-image payload (or unpacked source file) plus its color space, before edits and after reopening the saved scene. This preserves all encoded source pixels without decompressing every unrelated texture. Only the two required metallic-mask maps are loaded as float32 via foreach_get for selection counts; large Python float tuples are avoided. These checks establish source-data preservation, not author visual acceptance.

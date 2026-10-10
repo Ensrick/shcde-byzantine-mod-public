@@ -1,0 +1,2797 @@
+{
+  "lamellar": [
+    {
+      "object": "Cataphract_Helmet",
+      "materials": [
+        {
+          "name": "Cataphract_Helmet_Steel_Worn_Steel_R33",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.8600000143051147,
+                "Roughness": 0.30000001192092896,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "R33_Keep_Native_Texture",
+                  "Color",
+                  "Base Color"
+                ],
+                [
+                  "R33_Steel_Roughness",
+                  "Result",
+                  "Roughness"
+                ],
+                [
+                  "R33_Subtle_Surface_Wear",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "art/cataphract/b3/gear/_source/prepared/sheffrator_helmet_basecolor_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "art/cataphract/b3/gear/_source/prepared/sheffrator_helmet_normal_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "B": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Surface_Coordinates",
+              "type": "TEX_COORD",
+              "image": null,
+              "inputs": {},
+              "links": []
+            },
+            {
+              "name": "R33_Steel_Mottle",
+              "type": "TEX_NOISE",
+              "image": null,
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "W": 0.0,
+                "Scale": 38.0,
+                "Detail": 3.0,
+                "Roughness": 0.6499999761581421,
+                "Lacunarity": 2.0,
+                "Offset": 0.0,
+                "Gain": 1.0,
+                "Distortion": 0.0
+              },
+              "links": [
+                [
+                  "R33_Surface_Coordinates",
+                  "Object",
+                  "Vector"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Worn_Steel_Tone",
+              "type": "VALTORGB",
+              "image": null,
+              "inputs": {
+                "Fac": 0.5
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Fac"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Keep_Native_Texture",
+              "type": "MIX_RGB",
+              "image": null,
+              "inputs": {
+                "Fac": 1.0,
+                "Color1": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "Color2": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Mix",
+                  "Result",
+                  "Color1"
+                ],
+                [
+                  "R33_Worn_Steel_Tone",
+                  "Color",
+                  "Color2"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Steel_Roughness",
+              "type": "MAP_RANGE",
+              "image": null,
+              "inputs": {
+                "Value": 1.0,
+                "From Min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "From Max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "To Min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "To Max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Steps": [
+                  4.0,
+                  4.0,
+                  4.0
+                ],
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Subtle_Surface_Wear",
+              "type": "BUMP",
+              "image": null,
+              "inputs": {
+                "Strength": 0.11999999731779099,
+                "Distance": 0.0010000000474974513,
+                "Height": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Height"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            }
+          ],
+          "faces": 1614
+        },
+        {
+          "name": "Cataphract_Helmet_Scales_Worn_Steel_R33",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.8600000143051147,
+                "Roughness": 0.5,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "R33_Keep_Native_Texture",
+                  "Color",
+                  "Base Color"
+                ],
+                [
+                  "R33_Steel_Roughness",
+                  "Result",
+                  "Roughness"
+                ],
+                [
+                  "R33_Subtle_Surface_Wear",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "art/cataphract/b3/gear/_source/prepared/sheffrator_helmet_basecolor_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "art/cataphract/b3/gear/_source/prepared/sheffrator_helmet_normal_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "B": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Surface_Coordinates",
+              "type": "TEX_COORD",
+              "image": null,
+              "inputs": {},
+              "links": []
+            },
+            {
+              "name": "R33_Steel_Mottle",
+              "type": "TEX_NOISE",
+              "image": null,
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "W": 0.0,
+                "Scale": 38.0,
+                "Detail": 3.0,
+                "Roughness": 0.6499999761581421,
+                "Lacunarity": 2.0,
+                "Offset": 0.0,
+                "Gain": 1.0,
+                "Distortion": 0.0
+              },
+              "links": [
+                [
+                  "R33_Surface_Coordinates",
+                  "Object",
+                  "Vector"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Worn_Steel_Tone",
+              "type": "VALTORGB",
+              "image": null,
+              "inputs": {
+                "Fac": 0.5
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Fac"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Keep_Native_Texture",
+              "type": "MIX_RGB",
+              "image": null,
+              "inputs": {
+                "Fac": 1.0,
+                "Color1": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "Color2": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Mix",
+                  "Result",
+                  "Color1"
+                ],
+                [
+                  "R33_Worn_Steel_Tone",
+                  "Color",
+                  "Color2"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Steel_Roughness",
+              "type": "MAP_RANGE",
+              "image": null,
+              "inputs": {
+                "Value": 1.0,
+                "From Min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "From Max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "To Min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "To Max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Steps": [
+                  4.0,
+                  4.0,
+                  4.0
+                ],
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Subtle_Surface_Wear",
+              "type": "BUMP",
+              "image": null,
+              "inputs": {
+                "Strength": 0.11999999731779099,
+                "Distance": 0.0010000000474974513,
+                "Height": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Height"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            }
+          ],
+          "faces": 378
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_Varangian_Torso_R1",
+      "materials": [
+        {
+          "name": "varangian_armour_torso_gold_trim",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.5,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "Base Color"
+                ],
+                [
+                  "Math",
+                  "Value",
+                  "Metallic"
+                ],
+                [
+                  "Mix",
+                  "Result",
+                  "Roughness"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/composite_review/gold_trim_candidate/armour_albedo_gold.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_metallic_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.002",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_roughness_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.003",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_normal_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Math",
+              "type": "MATH",
+              "image": null,
+              "inputs": {
+                "Value": 0.5
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "B": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Factor"
+                ],
+                [
+                  "Image Texture.002",
+                  "Color",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.003",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            }
+          ],
+          "faces": 5937
+        },
+        {
+          "name": "Varangian_Padded_Team",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.5,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "R36_Team_Depth",
+                  "Vector",
+                  "Base Color"
+                ],
+                [
+                  "Math",
+                  "Value",
+                  "Metallic"
+                ],
+                [
+                  "Mix",
+                  "Result",
+                  "Roughness"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_albedo_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_metallic_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.002",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_roughness_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.003",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_normal_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Math",
+              "type": "MATH",
+              "image": null,
+              "inputs": {
+                "Value": 0.5
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "B": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Factor"
+                ],
+                [
+                  "Image Texture.002",
+                  "Color",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.003",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "RGB to BW",
+              "type": "RGBTOBW",
+              "image": null,
+              "inputs": {
+                "Color": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Math.001",
+              "type": "MATH",
+              "image": null,
+              "inputs": {
+                "Value": 0.5
+              },
+              "links": [
+                [
+                  "RGB to BW",
+                  "Val",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "Vector Math",
+              "type": "VECT_MATH",
+              "image": null,
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Scale": 1.0
+              },
+              "links": [
+                [
+                  "Math.001",
+                  "Value",
+                  "Vector"
+                ]
+              ]
+            },
+            {
+              "name": "R36_Team_Depth",
+              "type": "VECT_MATH",
+              "image": null,
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Scale": 1.0
+              },
+              "links": [
+                [
+                  "Vector Math",
+                  "Vector",
+                  "Vector"
+                ]
+              ]
+            }
+          ],
+          "faces": 960
+        }
+      ]
+    }
+  ],
+  "scale": [
+    {
+      "object": "Cataphract_Helmet",
+      "materials": [
+        {
+          "name": "Cataphract_Helmet_Steel_Worn_Steel_R33",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.8600000143051147,
+                "Roughness": 0.30000001192092896,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "R33_Keep_Native_Texture",
+                  "Color",
+                  "Base Color"
+                ],
+                [
+                  "R33_Steel_Roughness",
+                  "Result",
+                  "Roughness"
+                ],
+                [
+                  "R33_Subtle_Surface_Wear",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "art/cataphract/b3/gear/_source/prepared/sheffrator_helmet_basecolor_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "art/cataphract/b3/gear/_source/prepared/sheffrator_helmet_normal_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "B": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Surface_Coordinates",
+              "type": "TEX_COORD",
+              "image": null,
+              "inputs": {},
+              "links": []
+            },
+            {
+              "name": "R33_Steel_Mottle",
+              "type": "TEX_NOISE",
+              "image": null,
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "W": 0.0,
+                "Scale": 38.0,
+                "Detail": 3.0,
+                "Roughness": 0.6499999761581421,
+                "Lacunarity": 2.0,
+                "Offset": 0.0,
+                "Gain": 1.0,
+                "Distortion": 0.0
+              },
+              "links": [
+                [
+                  "R33_Surface_Coordinates",
+                  "Object",
+                  "Vector"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Worn_Steel_Tone",
+              "type": "VALTORGB",
+              "image": null,
+              "inputs": {
+                "Fac": 0.5
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Fac"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Keep_Native_Texture",
+              "type": "MIX_RGB",
+              "image": null,
+              "inputs": {
+                "Fac": 1.0,
+                "Color1": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "Color2": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Mix",
+                  "Result",
+                  "Color1"
+                ],
+                [
+                  "R33_Worn_Steel_Tone",
+                  "Color",
+                  "Color2"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Steel_Roughness",
+              "type": "MAP_RANGE",
+              "image": null,
+              "inputs": {
+                "Value": 1.0,
+                "From Min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "From Max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "To Min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "To Max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Steps": [
+                  4.0,
+                  4.0,
+                  4.0
+                ],
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Subtle_Surface_Wear",
+              "type": "BUMP",
+              "image": null,
+              "inputs": {
+                "Strength": 0.11999999731779099,
+                "Distance": 0.0010000000474974513,
+                "Height": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Height"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            }
+          ],
+          "faces": 1614
+        },
+        {
+          "name": "Cataphract_Helmet_Scales_Worn_Steel_R33",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.8600000143051147,
+                "Roughness": 0.5,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "R33_Keep_Native_Texture",
+                  "Color",
+                  "Base Color"
+                ],
+                [
+                  "R33_Steel_Roughness",
+                  "Result",
+                  "Roughness"
+                ],
+                [
+                  "R33_Subtle_Surface_Wear",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "art/cataphract/b3/gear/_source/prepared/sheffrator_helmet_basecolor_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "art/cataphract/b3/gear/_source/prepared/sheffrator_helmet_normal_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "B": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Surface_Coordinates",
+              "type": "TEX_COORD",
+              "image": null,
+              "inputs": {},
+              "links": []
+            },
+            {
+              "name": "R33_Steel_Mottle",
+              "type": "TEX_NOISE",
+              "image": null,
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "W": 0.0,
+                "Scale": 38.0,
+                "Detail": 3.0,
+                "Roughness": 0.6499999761581421,
+                "Lacunarity": 2.0,
+                "Offset": 0.0,
+                "Gain": 1.0,
+                "Distortion": 0.0
+              },
+              "links": [
+                [
+                  "R33_Surface_Coordinates",
+                  "Object",
+                  "Vector"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Worn_Steel_Tone",
+              "type": "VALTORGB",
+              "image": null,
+              "inputs": {
+                "Fac": 0.5
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Fac"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Keep_Native_Texture",
+              "type": "MIX_RGB",
+              "image": null,
+              "inputs": {
+                "Fac": 1.0,
+                "Color1": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "Color2": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Mix",
+                  "Result",
+                  "Color1"
+                ],
+                [
+                  "R33_Worn_Steel_Tone",
+                  "Color",
+                  "Color2"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Steel_Roughness",
+              "type": "MAP_RANGE",
+              "image": null,
+              "inputs": {
+                "Value": 1.0,
+                "From Min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "From Max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "To Min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "To Max": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Steps": [
+                  4.0,
+                  4.0,
+                  4.0
+                ],
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "R33_Subtle_Surface_Wear",
+              "type": "BUMP",
+              "image": null,
+              "inputs": {
+                "Strength": 0.11999999731779099,
+                "Distance": 0.0010000000474974513,
+                "Height": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": [
+                [
+                  "R33_Steel_Mottle",
+                  "Fac",
+                  "Height"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            }
+          ],
+          "faces": 378
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_Varangian_Torso_R1",
+      "materials": [
+        {
+          "name": "varangian_armour_torso_gold_trim",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.5,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "Base Color"
+                ],
+                [
+                  "Math",
+                  "Value",
+                  "Metallic"
+                ],
+                [
+                  "Mix",
+                  "Result",
+                  "Roughness"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/composite_review/gold_trim_candidate/armour_albedo_gold.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_metallic_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.002",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_roughness_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.003",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_normal_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Math",
+              "type": "MATH",
+              "image": null,
+              "inputs": {
+                "Value": 0.5
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "B": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Factor"
+                ],
+                [
+                  "Image Texture.002",
+                  "Color",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.003",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            }
+          ],
+          "faces": 5937
+        },
+        {
+          "name": "Varangian_Padded_Team",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.5,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "R36_Team_Depth",
+                  "Vector",
+                  "Base Color"
+                ],
+                [
+                  "Math",
+                  "Value",
+                  "Metallic"
+                ],
+                [
+                  "Mix",
+                  "Result",
+                  "Roughness"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_albedo_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_metallic_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.002",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_roughness_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.003",
+              "type": "TEX_IMAGE",
+              "image": "art/varangian/gear/_source/prepared/varangian_armour_torso_normal_1024.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Math",
+              "type": "MATH",
+              "image": null,
+              "inputs": {
+                "Value": 0.5
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                "B": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Factor"
+                ],
+                [
+                  "Image Texture.002",
+                  "Color",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.003",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "RGB to BW",
+              "type": "RGBTOBW",
+              "image": null,
+              "inputs": {
+                "Color": [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            },
+            {
+              "name": "Math.001",
+              "type": "MATH",
+              "image": null,
+              "inputs": {
+                "Value": 0.5
+              },
+              "links": [
+                [
+                  "RGB to BW",
+                  "Val",
+                  "Value"
+                ]
+              ]
+            },
+            {
+              "name": "Vector Math",
+              "type": "VECT_MATH",
+              "image": null,
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Scale": 1.0
+              },
+              "links": [
+                [
+                  "Math.001",
+                  "Value",
+                  "Vector"
+                ]
+              ]
+            },
+            {
+              "name": "R36_Team_Depth",
+              "type": "VECT_MATH",
+              "image": null,
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Scale": 1.0
+              },
+              "links": [
+                [
+                  "Vector Math",
+                  "Vector",
+                  "Vector"
+                ]
+              ]
+            }
+          ],
+          "faces": 960
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R83_Full_Original_Torso",
+      "materials": [
+        {
+          "name": "Original_Armor001_PBR",
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.5,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              },
+              "links": [
+                [
+                  "Image Texture",
+                  "Color",
+                  "Base Color"
+                ],
+                [
+                  "Image Texture.001",
+                  "Color",
+                  "Metallic"
+                ],
+                [
+                  "Image Texture.002",
+                  "Color",
+                  "Roughness"
+                ],
+                [
+                  "Normal Map",
+                  "Normal",
+                  "Normal"
+                ]
+              ]
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              },
+              "links": [
+                [
+                  "Principled BSDF",
+                  "BSDF",
+                  "Surface"
+                ]
+              ]
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "//..\\..\\..\\..\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\Armor001_albedo.jpeg",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "//..\\..\\..\\..\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\Armor001_metallic.jpeg",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.002",
+              "type": "TEX_IMAGE",
+              "image": "//..\\..\\..\\..\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\Armor001_roughness.jpeg",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Image Texture.003",
+              "type": "TEX_IMAGE",
+              "image": "//..\\..\\..\\..\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\Armor001_normal.png",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "links": []
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              },
+              "links": [
+                [
+                  "Image Texture.003",
+                  "Color",
+                  "Color"
+                ]
+              ]
+            }
+          ],
+          "faces": 8187
+        }
+      ]
+    }
+  ]
+}

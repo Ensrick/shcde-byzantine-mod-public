@@ -109,10 +109,10 @@
   "shield_elbow_status": "R81 shown static elbow pose 3D-APPROVED 2026-10-10: author Much better, what do we need to do next? Scene 0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1. Next: fit shield handle/straps to original fist/forearm, carry the accepted coupled elbow calibration into affected animations and review full actions. Restore triangular shield catalog before sprite export. No export/install/game acceptance. Latest equipped/cutaway static shield previews also accepted 2026-10-10, author Looks good; existing handle offset remains documented, not positive-contact certification.",
   "shield_elbow_author_approval": "art/cataphract/review/shield_elbow_r81/author_approval.json",
   "equipped_shield_author_approval": "art/cataphract/review/shield_elbow_r81/equipped_shield_approval.json",
-  "scale_outfit_review": "art/cataphract/review/helmet_seat_r87/README.md",
-  "scale_outfit_scene": "art/cataphract/review/helmet_seat_r87/_work/Cataphract_Scale_Original_Proportions_Helmet_R87.blend",
-  "scale_outfit_scene_sha256": "f055e626c0d60f5d023544a777e18e46c2823979fc359947920f32aa02cf50a2",
-  "scale_outfit_status": "PROPOSED R87 helmet collar seating,2026-10-10: R86 floating placement REVISE by author; exact evidence preserved. Original helmet/plume85% uniform scale,75mm down/20mm back relative R81/R84; original hanging neck armor seats into collar, overlap allowed and no added neck mesh. About5.56% smaller/5cm lower than R86. Head hidden, original Head-bone parent and all body/head/fist/pose/horse/equipment/cape/material signatures retained. Shape regression and reopened checks; eight new native close/context renders plus four exact R86 comparison references inspected. Author/full-motion plume/cloth/variants/export/game OPEN; no installation. Full original scale BODY unchanged.",
+  "scale_outfit_review": "art/cataphract/review/scale_tone_r88/README.md",
+  "scale_outfit_scene": "art/cataphract/review/scale_tone_r88/_work/Cataphract_Full_Scale_Dark_Steel_R88.blend",
+  "scale_outfit_scene_sha256": "655ac4b03ab8bc5e8bbae08016fb62d5bb3682d98aea0163b0baf4e5ae32658f",
+  "scale_outfit_status": "PROPOSED R88 scale-body steel tone,2026-10-10: isolated torso/boots material copies, metallic-map-only desaturation/darkening and worn roughness, original leather/packed texture pixels/normal details preserved. All geometry/shape keys/UVs/weights/rigs/poses/attachments/helmet/material originals preserved on reopened native. Five native views and exact R87 comparison references self-reviewed. Author/motion/team/variants/export/game remain OPEN; no install.",
   "scale_outfit_rejected_r82": {
     "review": "art/cataphract/review/vanguard_scale_r82/README.md",
     "status": "REVISE author explicitly wants FULL original scale model, not Vanguard variant",
@@ -155,5 +155,7 @@
     "feedback": "art/cataphract/review/helmet_seat_r87/author_feedback.json",
     "status": "REVISE floating collar connection; original shapes preserved, earlier gear evidence intact"
   },
-  "shared_helmet_seat_controls": "art/cataphract/review/helmet_seat_r87/seat_controls.json"
+  "shared_helmet_seat_controls": "art/cataphract/review/helmet_seat_r87/seat_controls.json",
+  "scale_tone_receipt": "art/cataphract/review/scale_tone_r88/scene_receipt.json",
+  "scale_helmet_fit_inherited": "Exact R87 geometry/placement preserved; helmet fitting author review remains pending."
 }

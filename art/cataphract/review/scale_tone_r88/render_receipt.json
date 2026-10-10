@@ -1,0 +1,80 @@
+{
+  "method": "Native Cycles, same source pose/hoplite-b lighting and matched R87 cameras; no raster retouch",
+  "rows": [
+    {
+      "path": "front.png",
+      "sha256": "b37a24d6079d7214ff524a58c7746ae607a3a969ba0bb276bdcd257aa93e05c3",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        0,
+        1,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "side.png",
+      "sha256": "a5c466085e87b48ccc869f7bbd26f8b8d6602db450c34fca70d5680d36328737",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "rear.png",
+      "sha256": "cd49bf232bc6d8451e6f5cadb82368879b00714ea850dc7cee2b22136ce0260d",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        0,
+        -1,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "mounted.png",
+      "sha256": "51eb608a79fca76d74238c28dd440d7cac5fe936c306ffbd5d9006dd484f361a",
+      "target": [
+        0,
+        -0.3,
+        1.18
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 3.5
+    },
+    {
+      "path": "body.png",
+      "sha256": "76f12a51f68ca49f9dc4ef10b04c4ecc7e44ac8ed20890e2f4a009a8b9c41130",
+      "target": [
+        0,
+        -0.28,
+        1.65
+      ],
+      "direction": [
+        -0.5,
+        1,
+        -0.2
+      ],
+      "ortho": 1.65
+    }
+  ]
+}

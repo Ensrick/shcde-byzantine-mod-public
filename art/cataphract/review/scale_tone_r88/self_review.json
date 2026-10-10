@@ -1,0 +1,13 @@
+{
+  "reviewer": "Sol (ChatGPT Codex)",
+  "status": "PROPOSED static review; author verdict pending",
+  "inspected": ["before_after.jpg", "armor_comparison.jpg", "body.png", "rear.png", "mounted.png"],
+  "coverage": "All five new native views inspected, including front/side through comparison sheets; exact R87 scale and lamellar reference images inspected under matched cameras/lighting.",
+  "findings": [
+    "Violet-blue cast is substantially reduced; scales and shoulder pieces now read as neutral dark steel alongside the original helmet and lamellar reference.",
+    "Engraved chest disk, scale-edge highlights and original surface wear remain readable. Leather straps, borders and padded cloth retain their original color.",
+    "Body/boots use the same material recipe; original helmet fit, plume, shield, horse armor and inherited bunched static cloak remain unchanged."
+  ],
+  "verification": "PASS saved native invariants: all mesh/shape-key/UV/weight signatures, rig/pose, object attachment states, original material hashes and encoded texture payload/color-space hashes retained; only two requested body material slots use new shader copies.",
+  "limitations": "Material-only static scene; no new full-action cloth/appearance review, sprite export, installation or game acceptance. Helmet seating author review remains separate."
+}
