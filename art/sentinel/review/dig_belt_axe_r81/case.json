@@ -1,0 +1,20 @@
+{
+  "request": "I just realized the axe isn't moving with him. It's not attached during this animation.",
+  "source": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
+  "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+  "source_reason": "R79 approved equipped dig, rendered into installed R80; retain body/shield approval separately from failed axe attachment.",
+  "allowed": [
+    "Rigid belt-axe attachment transform/animation only"
+  ],
+  "protected": [
+    "All meshes/UVs/materials/weights",
+    "65-bone body motion and fingers",
+    "Shovel and dirt",
+    "Quiver and fitted shield",
+    "Bow/string hidden",
+    "All other actions and runtime files"
+  ],
+  "state": "OPEN_INVESTIGATION",
+  "author_approved": false,
+  "installed": false
+}

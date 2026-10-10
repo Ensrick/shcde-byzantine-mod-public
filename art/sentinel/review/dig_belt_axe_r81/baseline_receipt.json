@@ -1,0 +1,431 @@
+{
+  "at": "2026-10-10T18:31:07.682687-05:00",
+  "source_commit": "bf8a4e8b99cd923e08d930591a6603e7211f5390",
+  "head": "dd2052d3430640c8025e5d9636eaeed308a9487c",
+  "installed_version": {
+    "GUID": "ByzantineUnits",
+    "Author": "Local preview",
+    "Name": "Byzantine units",
+    "Description": "Native Byzantine Map Editor troop tab and exact paid Garrison identity for the Vanguard, Sentinel, Fire Siphoner, Varangian, Cataphract and Icon Bearer, plus external Hoplite and Border Rider callbacks.",
+    "Version": "0.1.60.3",
+    "Manifest": 1
+  },
+  "collection_changed": [],
+  "log_session_boundary": "No game restarted; log copied read-only. Live session boundaries not independently established.",
+  "files": [
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "before": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+      "captured": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+      "after": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/info.json",
+      "before": "0eeb086eadc5ea0dee981939339567db9dc748c3c80e42a07ed00bffc6627264",
+      "captured": "0eeb086eadc5ea0dee981939339567db9dc748c3c80e42a07ed00bffc6627264",
+      "after": "0eeb086eadc5ea0dee981939339567db9dc748c3c80e42a07ed00bffc6627264"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/audit.json",
+      "before": "6b2689a5d7c1b5ad28ee6ea72f279f77ac10a7195caaa3dcac128f2a77bcb6e1",
+      "captured": "6b2689a5d7c1b5ad28ee6ea72f279f77ac10a7195caaa3dcac128f2a77bcb6e1",
+      "after": "6b2689a5d7c1b5ad28ee6ea72f279f77ac10a7195caaa3dcac128f2a77bcb6e1"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/bloodless_check.json",
+      "before": "88cf7eb0e5b1e2492d9f51fa4e87bb9d9e2f073d821f9c979179f491c0254a4a",
+      "captured": "88cf7eb0e5b1e2492d9f51fa4e87bb9d9e2f073d821f9c979179f491c0254a4a",
+      "after": "88cf7eb0e5b1e2492d9f51fa4e87bb9d9e2f073d821f9c979179f491c0254a4a"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/coverage.json",
+      "before": "a606898f558aa4c6f4caf0fc2279290a3508cf1e5b1bd42d1be51d462612271d",
+      "captured": "a606898f558aa4c6f4caf0fc2279290a3508cf1e5b1bd42d1be51d462612271d",
+      "after": "a606898f558aa4c6f4caf0fc2279290a3508cf1e5b1bd42d1be51d462612271d"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/export_inputs.json",
+      "before": "926808d70534908140da25dd118b3f4a29981562e412b184478003407da7f1cc",
+      "captured": "926808d70534908140da25dd118b3f4a29981562e412b184478003407da7f1cc",
+      "after": "926808d70534908140da25dd118b3f4a29981562e412b184478003407da7f1cc"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/frames.tsv",
+      "before": "793d06aa9a2ffe4bda234ecf786903bd5d2f9f455182ddfdeddae9b7b46c37da",
+      "captured": "793d06aa9a2ffe4bda234ecf786903bd5d2f9f455182ddfdeddae9b7b46c37da",
+      "after": "793d06aa9a2ffe4bda234ecf786903bd5d2f9f455182ddfdeddae9b7b46c37da"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/manifest.json",
+      "before": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14",
+      "captured": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14",
+      "after": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page0.png",
+      "before": "2128c4752b42cdf96b90c1e64b56a85ce72a912d73930e5f7e1e665bbb9f4576",
+      "captured": null,
+      "after": "2128c4752b42cdf96b90c1e64b56a85ce72a912d73930e5f7e1e665bbb9f4576"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page0_m.png",
+      "before": "6e7fa977bcd135168d9409b3a2de7158c3506c04fe15cb0e26b3cbb169489bc1",
+      "captured": null,
+      "after": "6e7fa977bcd135168d9409b3a2de7158c3506c04fe15cb0e26b3cbb169489bc1"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page1.png",
+      "before": "6c70ac9d7b02d9f4f92fa92d79f2aa2ee3e31b78619886a6c760c48e2a79b99a",
+      "captured": null,
+      "after": "6c70ac9d7b02d9f4f92fa92d79f2aa2ee3e31b78619886a6c760c48e2a79b99a"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page10.png",
+      "before": "4e18bb19cee9ba1305f8c268c905f5759bc471b7a4c3f9c3c07b071b642a14a2",
+      "captured": null,
+      "after": "4e18bb19cee9ba1305f8c268c905f5759bc471b7a4c3f9c3c07b071b642a14a2"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page10_m.png",
+      "before": "5229926a882d155fb44cc52853fdc7fc3c867443ecbbfbbbda104fd4e18d90f1",
+      "captured": null,
+      "after": "5229926a882d155fb44cc52853fdc7fc3c867443ecbbfbbbda104fd4e18d90f1"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page11.png",
+      "before": "a708855b636f4527eedd23cfb1e04c3270f4c7905d9aa623f71d1f645ef328bf",
+      "captured": null,
+      "after": "a708855b636f4527eedd23cfb1e04c3270f4c7905d9aa623f71d1f645ef328bf"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page11_m.png",
+      "before": "a69963ac87d203c154665a10863209a4c369e06a2c0ec52dd6d78ad719fff149",
+      "captured": null,
+      "after": "a69963ac87d203c154665a10863209a4c369e06a2c0ec52dd6d78ad719fff149"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page12.png",
+      "before": "29b05b525c8ff69cc9325313a7a6a352977318eb5bf5d5834392c6694f41cd94",
+      "captured": null,
+      "after": "29b05b525c8ff69cc9325313a7a6a352977318eb5bf5d5834392c6694f41cd94"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page12_m.png",
+      "before": "5e7c29d1bf30b24069515c6e57e310606604db31483f21ddd61e727f19eceab3",
+      "captured": null,
+      "after": "5e7c29d1bf30b24069515c6e57e310606604db31483f21ddd61e727f19eceab3"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page13.png",
+      "before": "67e99ddd0860c82fd74406759e0dd84f34d81b329c854d6506ec9005c8d05034",
+      "captured": null,
+      "after": "67e99ddd0860c82fd74406759e0dd84f34d81b329c854d6506ec9005c8d05034"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page13_m.png",
+      "before": "50df8f5beae638e6ce9ddedea9a9926110684665150c6b9971aad299f5d46b2b",
+      "captured": null,
+      "after": "50df8f5beae638e6ce9ddedea9a9926110684665150c6b9971aad299f5d46b2b"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page14.png",
+      "before": "a5ed0190af6fe22ae1192cdd010f9d299bc49928188b9fe2e3043b40a75380e4",
+      "captured": null,
+      "after": "a5ed0190af6fe22ae1192cdd010f9d299bc49928188b9fe2e3043b40a75380e4"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page14_m.png",
+      "before": "7ff62a2ead27f3eebf342552d766219ae37fff0cdc92a152a01c029879770442",
+      "captured": null,
+      "after": "7ff62a2ead27f3eebf342552d766219ae37fff0cdc92a152a01c029879770442"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page15.png",
+      "before": "6e3b554742d352c6a0625f788d7b0e94abd90e860ab6feaca1bff2441634dcdf",
+      "captured": null,
+      "after": "6e3b554742d352c6a0625f788d7b0e94abd90e860ab6feaca1bff2441634dcdf"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page15_m.png",
+      "before": "1775794a7b94af92c91690fbd015382f0bbb8750e995436234a646ebad0545d1",
+      "captured": null,
+      "after": "1775794a7b94af92c91690fbd015382f0bbb8750e995436234a646ebad0545d1"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page16.png",
+      "before": "fbe1b6fbdca99a82d203d860aafa45b7a016431a8185d411dc5f12d00d6066e6",
+      "captured": null,
+      "after": "fbe1b6fbdca99a82d203d860aafa45b7a016431a8185d411dc5f12d00d6066e6"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page16_m.png",
+      "before": "a010b094b5a3e167e48049bd51a5b47164e34b7c6d58cdd0b9dbddcaa9966a83",
+      "captured": null,
+      "after": "a010b094b5a3e167e48049bd51a5b47164e34b7c6d58cdd0b9dbddcaa9966a83"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page17.png",
+      "before": "b1a58132bfe767a85a6c47616b738b6a03195cf120d19728d626a432c46d66da",
+      "captured": null,
+      "after": "b1a58132bfe767a85a6c47616b738b6a03195cf120d19728d626a432c46d66da"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page17_m.png",
+      "before": "8ad5f87d9af24d7f801449a64214a2ee4ef5efcfe8a81276fbd1501830f59677",
+      "captured": null,
+      "after": "8ad5f87d9af24d7f801449a64214a2ee4ef5efcfe8a81276fbd1501830f59677"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page18.png",
+      "before": "97d8a825ff6e3dc5ac96d9849d2a10fda895d113de381982ce62839afeb903af",
+      "captured": null,
+      "after": "97d8a825ff6e3dc5ac96d9849d2a10fda895d113de381982ce62839afeb903af"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page18_m.png",
+      "before": "f4bfd6fa5483af7b61209f57ac4b4f55cc315fc9007abe3568782e2bf506f77f",
+      "captured": null,
+      "after": "f4bfd6fa5483af7b61209f57ac4b4f55cc315fc9007abe3568782e2bf506f77f"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page19.png",
+      "before": "5a81c45f6c5544a35784c187a9fb88fe2179dd77ab39be09ef7ed81f520d4de4",
+      "captured": null,
+      "after": "5a81c45f6c5544a35784c187a9fb88fe2179dd77ab39be09ef7ed81f520d4de4"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page19_m.png",
+      "before": "ae689cb050fec2232af707b2ea6ee6318a7f8604ca1af51b0cfcab2569232496",
+      "captured": null,
+      "after": "ae689cb050fec2232af707b2ea6ee6318a7f8604ca1af51b0cfcab2569232496"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page1_m.png",
+      "before": "f614a0f50acaad299c8df09c84b438b7581ca320e068066e45d7dd16047fd79b",
+      "captured": null,
+      "after": "f614a0f50acaad299c8df09c84b438b7581ca320e068066e45d7dd16047fd79b"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page2.png",
+      "before": "3e4a2655634d387eca6cbe883c4d5203e1072954c98b2776c0be21e1e45d9d89",
+      "captured": null,
+      "after": "3e4a2655634d387eca6cbe883c4d5203e1072954c98b2776c0be21e1e45d9d89"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page20.png",
+      "before": "fa45e7bea8fd3dca27be3078cb19a4148e5c9caf1f1ea73490edfbed1f51f949",
+      "captured": null,
+      "after": "fa45e7bea8fd3dca27be3078cb19a4148e5c9caf1f1ea73490edfbed1f51f949"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page20_m.png",
+      "before": "96e4bfef9b7e2a3884d8cad79a529de91302b794fa2f841e9871f62d68d5b848",
+      "captured": null,
+      "after": "96e4bfef9b7e2a3884d8cad79a529de91302b794fa2f841e9871f62d68d5b848"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page21.png",
+      "before": "3d1831482bf83e823e65e122b6f3e99d32bdd8edcec14ddad254df6fa01db71f",
+      "captured": null,
+      "after": "3d1831482bf83e823e65e122b6f3e99d32bdd8edcec14ddad254df6fa01db71f"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page21_m.png",
+      "before": "17e1dbd1d39fe047055d50e229462e2c074f6dccd1397af5e7ebbea782c91c26",
+      "captured": null,
+      "after": "17e1dbd1d39fe047055d50e229462e2c074f6dccd1397af5e7ebbea782c91c26"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page22.png",
+      "before": "ba3430334a62bd5907747f6ecd48b2d00b7f141b4a74584b5ab7df05c62da39a",
+      "captured": null,
+      "after": "ba3430334a62bd5907747f6ecd48b2d00b7f141b4a74584b5ab7df05c62da39a"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page22_m.png",
+      "before": "0fecc3fcf1f6f9f678c954369050cfdfc0471c1ab489e048a9aac157a0656fe8",
+      "captured": null,
+      "after": "0fecc3fcf1f6f9f678c954369050cfdfc0471c1ab489e048a9aac157a0656fe8"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page23.png",
+      "before": "e5da9afa65f9ae046512e204de1747053dac42902e3444ac7b01718db8a5e8da",
+      "captured": null,
+      "after": "e5da9afa65f9ae046512e204de1747053dac42902e3444ac7b01718db8a5e8da"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page23_m.png",
+      "before": "bbaaf5cab3e7226e6d9f7c6ae868ac500a7b6a1b0070c7a40e14d2714a7fd8ab",
+      "captured": null,
+      "after": "bbaaf5cab3e7226e6d9f7c6ae868ac500a7b6a1b0070c7a40e14d2714a7fd8ab"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page24.png",
+      "before": "ddda55ef149b2b6283786731b8d809f516bae93b3a6a9ce928724bb33a318bd6",
+      "captured": null,
+      "after": "ddda55ef149b2b6283786731b8d809f516bae93b3a6a9ce928724bb33a318bd6"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page24_m.png",
+      "before": "8c0338e3bfe08aaab8ad0b64d29d7a2aed674ce59a0f24d9c57a8f1c3b8ef88f",
+      "captured": null,
+      "after": "8c0338e3bfe08aaab8ad0b64d29d7a2aed674ce59a0f24d9c57a8f1c3b8ef88f"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page25.png",
+      "before": "95fd681cfb7494ac4532ae4a48299e1c0d2ddbce029eada4c051d3434225f76c",
+      "captured": "95fd681cfb7494ac4532ae4a48299e1c0d2ddbce029eada4c051d3434225f76c",
+      "after": "95fd681cfb7494ac4532ae4a48299e1c0d2ddbce029eada4c051d3434225f76c"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page25_m.png",
+      "before": "ee3eb766e20146447d48adac1a8bbbda27cc33024ee1a484c33226628363337c",
+      "captured": "ee3eb766e20146447d48adac1a8bbbda27cc33024ee1a484c33226628363337c",
+      "after": "ee3eb766e20146447d48adac1a8bbbda27cc33024ee1a484c33226628363337c"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page26.png",
+      "before": "227cf0f5ada91977de0381161f2c48458091a7d3d91a2e6b678d835a02d06f3f",
+      "captured": "227cf0f5ada91977de0381161f2c48458091a7d3d91a2e6b678d835a02d06f3f",
+      "after": "227cf0f5ada91977de0381161f2c48458091a7d3d91a2e6b678d835a02d06f3f"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page26_m.png",
+      "before": "cd7e9485a7bc84347a584471ea23abe354f8c07f144f0f7d895d575e97c32a8c",
+      "captured": "cd7e9485a7bc84347a584471ea23abe354f8c07f144f0f7d895d575e97c32a8c",
+      "after": "cd7e9485a7bc84347a584471ea23abe354f8c07f144f0f7d895d575e97c32a8c"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page2_m.png",
+      "before": "bf3475be75e777a8dc86a5ef570046479997b310615de4f80d65c420cf58e2a7",
+      "captured": null,
+      "after": "bf3475be75e777a8dc86a5ef570046479997b310615de4f80d65c420cf58e2a7"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page3.png",
+      "before": "6d06da12ae24c08402198d54c9cca2a187a8f8ecd23ba26a0327d212f952c3fd",
+      "captured": null,
+      "after": "6d06da12ae24c08402198d54c9cca2a187a8f8ecd23ba26a0327d212f952c3fd"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page3_m.png",
+      "before": "bf2b7abf305807773040ba035cb1cf40ba7b2aaf8d0d96b2191dcee52810490d",
+      "captured": null,
+      "after": "bf2b7abf305807773040ba035cb1cf40ba7b2aaf8d0d96b2191dcee52810490d"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page4.png",
+      "before": "34e66a7cbf6b36650148e88acefe68df0385bf860e33c52ae29d4391880886cc",
+      "captured": null,
+      "after": "34e66a7cbf6b36650148e88acefe68df0385bf860e33c52ae29d4391880886cc"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page4_m.png",
+      "before": "61ae3d396516207bd866e34c42f0fcf9f744fdda74241f8fd6c3c606ebd5dedf",
+      "captured": null,
+      "after": "61ae3d396516207bd866e34c42f0fcf9f744fdda74241f8fd6c3c606ebd5dedf"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page5.png",
+      "before": "95aadfda42fe4ef799f62d6b1d662f6242b8479b05ec29bde1ea9f138809cd49",
+      "captured": null,
+      "after": "95aadfda42fe4ef799f62d6b1d662f6242b8479b05ec29bde1ea9f138809cd49"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page5_m.png",
+      "before": "6d59ac4e98ab651c90ce362714915345a9dd52b738c026502b724687285f8a6e",
+      "captured": null,
+      "after": "6d59ac4e98ab651c90ce362714915345a9dd52b738c026502b724687285f8a6e"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page6.png",
+      "before": "c774ea21f7f5216c4c6d439f14c4300f294317cc66dc0392653ebce339e497ee",
+      "captured": null,
+      "after": "c774ea21f7f5216c4c6d439f14c4300f294317cc66dc0392653ebce339e497ee"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page6_m.png",
+      "before": "620c3383cc06b370677380f9b490236d6358f244ce79c82445f573b87131d33e",
+      "captured": null,
+      "after": "620c3383cc06b370677380f9b490236d6358f244ce79c82445f573b87131d33e"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page7.png",
+      "before": "8da59f0d4df788cf6a47f8bb49919cb2ec858a1290f5cf99e3a9e24f84d501e1",
+      "captured": null,
+      "after": "8da59f0d4df788cf6a47f8bb49919cb2ec858a1290f5cf99e3a9e24f84d501e1"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page7_m.png",
+      "before": "2d44537b74f47fd9aca8e5558dcd6c477f7d4a497b3c648bf6393c4d12f0a540",
+      "captured": null,
+      "after": "2d44537b74f47fd9aca8e5558dcd6c477f7d4a497b3c648bf6393c4d12f0a540"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page8.png",
+      "before": "cfe4282ff293147985fa1fddb153c82d35045a9da24adf0d424664f6eebe2c80",
+      "captured": null,
+      "after": "cfe4282ff293147985fa1fddb153c82d35045a9da24adf0d424664f6eebe2c80"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page8_m.png",
+      "before": "392b03a936088c18daef9dc17317113d86b88ab773df8fce18c640d6b45f538e",
+      "captured": null,
+      "after": "392b03a936088c18daef9dc17317113d86b88ab773df8fce18c640d6b45f538e"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page9.png",
+      "before": "a3263e9b263017e6399675f05b05f80b871d7919f2aba53611e3e949c8b6e76a",
+      "captured": null,
+      "after": "a3263e9b263017e6399675f05b05f80b871d7919f2aba53611e3e949c8b6e76a"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page9_m.png",
+      "before": "bbcf86f68fd64cf89b7acb63f08fb2a90f997ad4d12ead61e3a4cd6ee7a1c94d",
+      "captured": null,
+      "after": "bbcf86f68fd64cf89b7acb63f08fb2a90f997ad4d12ead61e3a4cd6ee7a1c94d"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r67.json",
+      "before": "99c0c3ed8a88be14a01d1bb4dda635c3c68834d3bbbb6735dc7a60cd7f33769a",
+      "captured": "99c0c3ed8a88be14a01d1bb4dda635c3c68834d3bbbb6735dc7a60cd7f33769a",
+      "after": "99c0c3ed8a88be14a01d1bb4dda635c3c68834d3bbbb6735dc7a60cd7f33769a"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r70.json",
+      "before": "6479614528895301c639398a1cd3a43dc4263bb35ced40dbb23d1783528b54ee",
+      "captured": "6479614528895301c639398a1cd3a43dc4263bb35ced40dbb23d1783528b54ee",
+      "after": "6479614528895301c639398a1cd3a43dc4263bb35ced40dbb23d1783528b54ee"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r72.json",
+      "before": "a82399ee683071b30b3e81b41ecd39fe5f31020a4443cd5bd1bb6b559e064d97",
+      "captured": "a82399ee683071b30b3e81b41ecd39fe5f31020a4443cd5bd1bb6b559e064d97",
+      "after": "a82399ee683071b30b3e81b41ecd39fe5f31020a4443cd5bd1bb6b559e064d97"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r77.json",
+      "before": "2450097057dc61aadf0edc9ddc5ee95cda53426b4877b61ee753b034a3af7f50",
+      "captured": "2450097057dc61aadf0edc9ddc5ee95cda53426b4877b61ee753b034a3af7f50",
+      "after": "2450097057dc61aadf0edc9ddc5ee95cda53426b4877b61ee753b034a3af7f50"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r80.json",
+      "before": "ae2b91da93eea3bfd3462d5024e77191d1d47a1a255f1a3093328b214847bb4e",
+      "captured": "ae2b91da93eea3bfd3462d5024e77191d1d47a1a255f1a3093328b214847bb4e",
+      "after": "ae2b91da93eea3bfd3462d5024e77191d1d47a1a255f1a3093328b214847bb4e"
+    },
+    {
+      "path": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sources.json",
+      "before": "ead6f83e358c179a1735ca1a659a158ac243268e529cd847ec908a115fcedd2b",
+      "captured": "ead6f83e358c179a1735ca1a659a158ac243268e529cd847ec908a115fcedd2b",
+      "after": "ead6f83e358c179a1735ca1a659a158ac243268e529cd847ec908a115fcedd2b"
+    },
+    {
+      "path": "BepInEx/LogOutput.log",
+      "before": "840d50a82b50b7ce45c57e402f45cfe7181a932a37de95913981ba187c5eaa4a",
+      "captured": "840d50a82b50b7ce45c57e402f45cfe7181a932a37de95913981ba187c5eaa4a",
+      "after": "840d50a82b50b7ce45c57e402f45cfe7181a932a37de95913981ba187c5eaa4a"
+    }
+  ]
+}
