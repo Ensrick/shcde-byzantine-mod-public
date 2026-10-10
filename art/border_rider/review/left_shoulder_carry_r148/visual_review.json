@@ -1,0 +1,70 @@
+{
+  "schema": "r148-visual-review/1",
+  "reviewer": "Sol (ChatGPT Codex)",
+  "reviewed_complete_actions": [
+    "standing_aim_0",
+    "moving_aim_4"
+  ],
+  "reviewed_views": [
+    "left",
+    "rear",
+    "game"
+  ],
+  "decoded_phase_count_per_view": 60,
+  "native_timing_ms": 4000,
+  "all_frames_manifest_sha256": "9872ef1bf2485ae90531ecb9d7b3c9fd24921313896fe2710a2a4c09ca7f6ee5",
+  "files": [
+    {
+      "file": "standing_aim_0_left_all_frames.jpg",
+      "sha256": "df4e217a4a0c6354ff3c27f65949292288fb6e82fd3fc7210d489cea452f8c1b",
+      "frames": 60,
+      "view": "left",
+      "duration_ms": 4000
+    },
+    {
+      "file": "standing_aim_0_rear_all_frames.jpg",
+      "sha256": "f7d9f9f895c0cbc2c29e77f7e3830a543735c369d18d1763fb30ad9a6466c577",
+      "frames": 60,
+      "view": "rear",
+      "duration_ms": 4000
+    },
+    {
+      "file": "standing_aim_0_game_all_frames.jpg",
+      "sha256": "f1fa0bc6f0b07436e9d599a6abd7811d6ec0350bcec674e61465ebd16f828aec",
+      "frames": 60,
+      "view": "game",
+      "duration_ms": 4000
+    },
+    {
+      "file": "moving_aim_4_left_all_frames.jpg",
+      "sha256": "54f6adf1bbae467d785700a4bfee22fb620e6c5a55fa44a5b3f0379c8c2cf1bb",
+      "frames": 60,
+      "view": "left",
+      "duration_ms": 4000
+    },
+    {
+      "file": "moving_aim_4_rear_all_frames.jpg",
+      "sha256": "6381732ec2366268f478ceabfa27237562a2d864c077fe2bb6ccf52c1d73909d",
+      "frames": 60,
+      "view": "rear",
+      "duration_ms": 4000
+    },
+    {
+      "file": "moving_aim_4_game_all_frames.jpg",
+      "sha256": "59c248c88c4d6976a8b37bd4f4b23e551ae0c41dccd1603487d7750483349d6b",
+      "frames": 60,
+      "view": "game",
+      "duration_ms": 4000
+    }
+  ],
+  "observations": [
+    "All sixty decoded GIF phases inspected in all three views for each of the two rendered actions.",
+    "Pole stays rigid and follows the torso turn continuously through draw, release and recovery. No apparent new weapon teleport or actor displacement in these loops.",
+    "Rearward moving shot shows near-upright carry becoming diagonal with the turn and returning on recovery. Lower pole clears the horse in the rendered views.",
+    "Original rider, horse, shield, bow and garment appearance retained; leather collar/tab has visible stand-off from the shoulder in some views.",
+    "Initial near-upright carry is on the rider/horse left side. A butt resting on anatomical horse right flank in every pose is not established."
+  ],
+  "author_verdict": "PENDING",
+  "other_two_saved_actions_complete_visual_review": false,
+  "all_other_aims_variants_layers_export_install": "OPEN"
+}

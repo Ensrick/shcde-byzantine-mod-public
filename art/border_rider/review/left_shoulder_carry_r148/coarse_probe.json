@@ -1,0 +1,1307 @@
+{
+  "schema": "r148-left-shoulder-coarse-probe/1",
+  "anatomy": {
+    "horse_forward": [
+      0,
+      -1,
+      0
+    ],
+    "rider_left": [
+      1,
+      0,
+      0
+    ],
+    "rider_back": [
+      0,
+      1,
+      0
+    ]
+  },
+  "note": "Triangle intersection audition; numeric clearance is not author approval. Full saved action and containment checks follow.",
+  "poses_per_action": 25,
+  "sources": 16,
+  "options": [
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 12
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 19
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 33,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 726,
+        "part": "VikingShieldWood",
+        "pairs": 10
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 33,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 726,
+        "part": "VikingShieldWood",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 8
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "BR_Tack",
+        "pairs": 12
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "BR_Tack",
+        "pairs": 22
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 19
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 33,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 726,
+        "part": "VikingShieldWood",
+        "pairs": 11
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 33,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 726,
+        "part": "VikingShieldWood",
+        "pairs": 13
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 18
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "BR_Tack",
+        "pairs": 66
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "BR_Tack",
+        "pairs": 66
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 10
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "VikingShieldWood",
+        "pairs": 33
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "BR_Tack",
+        "pairs": 20
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 35
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 18
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 6
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 6
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "BR_Tack",
+        "pairs": 70
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.32,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "BR_Tack",
+        "pairs": 70
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "VikingShieldWood",
+        "pairs": 46
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "VikingShieldWood",
+        "pairs": 46
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 33,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 726,
+        "part": "VikingShieldWood",
+        "pairs": 13
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 33,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 726,
+        "part": "VikingShieldWood",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 22
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "VikingShieldWood",
+        "pairs": 46
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "BR_Tack",
+        "pairs": 40
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 18
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "BR_Tack",
+        "pairs": 12
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.055,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "BR_Tack",
+        "pairs": 12
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 12
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 14
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 18
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "VikingShieldWood",
+        "pairs": 41
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.78,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "VikingShieldWood",
+        "pairs": 42
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 18
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 35,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 736,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": -0.12,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 34
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.18
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 20
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": -0.12,
+        "turn_lean": 0.36
+      },
+      "checked": 34,
+      "failure": {
+        "id": "standing_aim_4",
+        "frame": 731,
+        "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+        "pairs": 16
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.18
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "BR_Tack",
+        "pairs": 12
+      }
+    },
+    {
+      "option": {
+        "anchor": [
+          0.37,
+          0.13,
+          2.11
+        ],
+        "below": 0.95,
+        "lean_x": 0.08,
+        "lean_y": 0.1,
+        "turn_lean": 0.36
+      },
+      "checked": 1,
+      "failure": {
+        "id": "standing_aim_0",
+        "frame": 691,
+        "part": "BR_Tack",
+        "pairs": 12
+      }
+    }
+  ],
+  "valid": 0,
+  "seconds": 6.103713750839233
+}

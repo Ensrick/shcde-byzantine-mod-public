@@ -1,0 +1,482 @@
+{
+  "schema": "r148-reopened-source-audit/1",
+  "sources": [
+    {
+      "id": "standing_aim_0",
+      "candidate_sha256": "abf104688b2a46c0d41ffc29513e58998dc505eb1b7b7c8bdbe0fc1c50bab4bb",
+      "protected_meshes": 209,
+      "protected_actions": 35,
+      "whole_half_frames": 241,
+      "independent_horse_pairings": 18075,
+      "rigidity_error_m": 1.2704951016517807e-06,
+      "loop_tip_gap_m": 0.0,
+      "original_geometry_material_uv_key_action_data_preserved": true,
+      "active_original_meshes": [
+        "BR_R89_Exact_String_000",
+        "BR_R89_Chest_Clasp",
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "BR_R89_Display_Kenchoo_Sphere",
+        "BR_R89_Display_Kenchoo_Sphere.001",
+        "BR_R89_Display_BR_Bow",
+        "BR_R89_Display_BR_Quiver",
+        "BR_R89_Display_BR_Tack",
+        "BR_R89_Display_Warrior_Part_Upper",
+        "BR_R89_Display_Warrior_Part_Skirt_L",
+        "BR_R89_Display_Warrior_Part_Skirt_R",
+        "BR_R89_Display_Warrior_Part_Leg_L",
+        "BR_R89_Display_Warrior_Part_Leg_R",
+        "BR_R89_Display_BR_R30_Fitted_Harness",
+        "BR_R89_Display_BR_R30_Reins",
+        "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "BR_R89_Loop_Fitted_Cloth",
+        "R136_Case",
+        "R136_Case_Lip",
+        "R136_Saddle_Strap_1",
+        "R136_Saddle_Strap_2",
+        "BR_R89_Exact_String_010",
+        "BR_R89_Display_BR_R57_Shooting_Arrow",
+        "BR_R89_Exact_String_020",
+        "BR_R89_Exact_String_030",
+        "BR_R89_Exact_String_040",
+        "BR_R89_Exact_String_050",
+        "BR_R89_Exact_String_060",
+        "BR_R89_Exact_String_070",
+        "BR_R89_Exact_String_080",
+        "BR_R89_Exact_String_090",
+        "BR_R89_Exact_String_100",
+        "BR_R89_Exact_String_110"
+      ],
+      "failures": [],
+      "pass": true,
+      "limitations": "Finite equipped samples and independently timed native horse poses. Intended mount/cloth contact is not free-body/cloth physics or sprite-layer proof."
+    },
+    {
+      "id": "standing_aim_4",
+      "candidate_sha256": "5f674b84062f9d5fb3d241e2071fcd24366122b2afc5c97186a197c2b4b180bc",
+      "protected_meshes": 208,
+      "protected_actions": 34,
+      "whole_half_frames": 241,
+      "independent_horse_pairings": 18075,
+      "rigidity_error_m": 1.2704951016517807e-06,
+      "loop_tip_gap_m": 0.0,
+      "original_geometry_material_uv_key_action_data_preserved": true,
+      "active_original_meshes": [
+        "BR_R89_Exact_String_000",
+        "BR_R89_Chest_Clasp",
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "BR_R89_Display_Kenchoo_Sphere",
+        "BR_R89_Display_Kenchoo_Sphere.001",
+        "BR_R89_Display_BR_Bow",
+        "BR_R89_Display_BR_Quiver",
+        "BR_R89_Display_BR_Tack",
+        "BR_R89_Display_Warrior_Part_Upper",
+        "BR_R89_Display_Warrior_Part_Skirt_L",
+        "BR_R89_Display_Warrior_Part_Skirt_R",
+        "BR_R89_Display_Warrior_Part_Leg_L",
+        "BR_R89_Display_Warrior_Part_Leg_R",
+        "BR_R89_Display_BR_R30_Fitted_Harness",
+        "BR_R89_Display_BR_R30_Reins",
+        "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "BR_R89_Loop_Fitted_Cloth",
+        "R136_Case",
+        "R136_Case_Lip",
+        "R136_Saddle_Strap_1",
+        "R136_Saddle_Strap_2",
+        "BR_R89_Exact_String_010",
+        "BR_R89_Display_BR_R57_Shooting_Arrow",
+        "BR_R89_Exact_String_020",
+        "BR_R89_Exact_String_030",
+        "BR_R89_Exact_String_040",
+        "BR_R89_Exact_String_050",
+        "BR_R89_Exact_String_060",
+        "BR_R89_Exact_String_070",
+        "BR_R89_Exact_String_080",
+        "BR_R89_Exact_String_090",
+        "BR_R89_Exact_String_100",
+        "BR_R89_Exact_String_110"
+      ],
+      "failures": [
+        {
+          "frame": 751.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 4,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 752.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 14,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 752.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 32,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 753.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 48,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 753.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 50,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 754.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 52,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 754.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 54,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 755.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 50,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 755.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 52,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 756.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 50,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 756.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 46,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 757.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 48,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 757.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 758.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 46,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 758.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 54,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 759.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 50,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 759.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 50,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 760.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 50,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 760.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 42,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 761.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 42,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 761.0,
+          "object": "BR_R89_Exact_String_070",
+          "pairs": 22,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 761.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 36,
+          "test": "equipped_lance"
+        }
+      ],
+      "pass": false,
+      "limitations": "Finite equipped samples and independently timed native horse poses. Intended mount/cloth contact is not free-body/cloth physics or sprite-layer proof."
+    },
+    {
+      "id": "moving_aim_0",
+      "candidate_sha256": "99ad8fa306dbbaadaa31a50495257c24de3f8be51e0053cbf3c487aa16f0ef08",
+      "protected_meshes": 208,
+      "protected_actions": 34,
+      "whole_half_frames": 241,
+      "independent_horse_pairings": 18075,
+      "rigidity_error_m": 1.201493470451287e-06,
+      "loop_tip_gap_m": 0.0,
+      "original_geometry_material_uv_key_action_data_preserved": true,
+      "active_original_meshes": [
+        "BR_R89_Exact_String_000",
+        "BR_R89_Chest_Clasp",
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "BR_R89_Display_Kenchoo_Sphere",
+        "BR_R89_Display_Kenchoo_Sphere.001",
+        "BR_R89_Display_BR_Bow",
+        "BR_R89_Display_BR_Quiver",
+        "BR_R89_Display_BR_Tack",
+        "BR_R89_Display_Warrior_Part_Upper",
+        "BR_R89_Display_Warrior_Part_Skirt_L",
+        "BR_R89_Display_Warrior_Part_Skirt_R",
+        "BR_R89_Display_Warrior_Part_Leg_L",
+        "BR_R89_Display_Warrior_Part_Leg_R",
+        "BR_R89_Display_BR_R30_Fitted_Harness",
+        "BR_R89_Display_BR_R30_Reins",
+        "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "BR_R89_Loop_Fitted_Cloth",
+        "R136_Case",
+        "R136_Case_Lip",
+        "R136_Saddle_Strap_1",
+        "R136_Saddle_Strap_2",
+        "BR_R89_Exact_String_010",
+        "BR_R89_Display_BR_R57_Shooting_Arrow",
+        "BR_R89_Exact_String_020",
+        "BR_R89_Exact_String_030",
+        "BR_R89_Exact_String_040",
+        "BR_R89_Exact_String_050",
+        "BR_R89_Exact_String_060",
+        "BR_R89_Exact_String_070",
+        "BR_R89_Exact_String_080",
+        "BR_R89_Exact_String_090",
+        "BR_R89_Exact_String_100",
+        "BR_R89_Exact_String_110"
+      ],
+      "failures": [],
+      "pass": true,
+      "limitations": "Finite equipped samples and independently timed native horse poses. Intended mount/cloth contact is not free-body/cloth physics or sprite-layer proof."
+    },
+    {
+      "id": "moving_aim_4",
+      "candidate_sha256": "c4ad3fbae11e79978d4df0c6f6406c4c8c602a621fb585bf2642f023fbca5dac",
+      "protected_meshes": 208,
+      "protected_actions": 34,
+      "whole_half_frames": 241,
+      "independent_horse_pairings": 18075,
+      "rigidity_error_m": 1.3324969955208488e-06,
+      "loop_tip_gap_m": 0.0,
+      "original_geometry_material_uv_key_action_data_preserved": true,
+      "active_original_meshes": [
+        "BR_R89_Exact_String_000",
+        "BR_R89_Chest_Clasp",
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "BR_R89_Display_Kenchoo_Sphere",
+        "BR_R89_Display_Kenchoo_Sphere.001",
+        "BR_R89_Display_BR_Bow",
+        "BR_R89_Display_BR_Quiver",
+        "BR_R89_Display_BR_Tack",
+        "BR_R89_Display_Warrior_Part_Upper",
+        "BR_R89_Display_Warrior_Part_Skirt_L",
+        "BR_R89_Display_Warrior_Part_Skirt_R",
+        "BR_R89_Display_Warrior_Part_Leg_L",
+        "BR_R89_Display_Warrior_Part_Leg_R",
+        "BR_R89_Display_BR_R30_Fitted_Harness",
+        "BR_R89_Display_BR_R30_Reins",
+        "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "BR_R89_Loop_Fitted_Cloth",
+        "R136_Case",
+        "R136_Case_Lip",
+        "R136_Saddle_Strap_1",
+        "R136_Saddle_Strap_2",
+        "BR_R89_Exact_String_010",
+        "BR_R89_Display_BR_R57_Shooting_Arrow",
+        "BR_R89_Exact_String_020",
+        "BR_R89_Exact_String_030",
+        "BR_R89_Exact_String_040",
+        "BR_R89_Exact_String_050",
+        "BR_R89_Exact_String_060",
+        "BR_R89_Exact_String_070",
+        "BR_R89_Exact_String_080",
+        "BR_R89_Exact_String_090",
+        "BR_R89_Exact_String_100",
+        "BR_R89_Exact_String_110"
+      ],
+      "failures": [
+        {
+          "frame": 752.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 12,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 752.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 28,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 753.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 753.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 754.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 754.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 48,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 755.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 48,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 755.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 48,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 756.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 48,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 756.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 46,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 757.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 46,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 757.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 758.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 50,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 758.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 759.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 759.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 760.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 760.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 42,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 761.0,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 44,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 761.0,
+          "object": "BR_R89_Exact_String_070",
+          "pairs": 24,
+          "test": "equipped_lance"
+        },
+        {
+          "frame": 761.5,
+          "object": "BR_R89_Display_BR_Bow",
+          "pairs": 10,
+          "test": "equipped_lance"
+        }
+      ],
+      "pass": false,
+      "limitations": "Finite equipped samples and independently timed native horse poses. Intended mount/cloth contact is not free-body/cloth physics or sprite-layer proof."
+    }
+  ],
+  "installed": false
+}

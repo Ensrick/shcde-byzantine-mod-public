@@ -1283,6 +1283,28 @@
   "installed": false,
   "remaining": "Author verdict; cape/gait arbitrary-phase joins; shared native routing clock and interruption coverage; all facings/coats/shields export and live acceptance; separate shooting duplication/back-spear issues."
 },
+  "left_shoulder_carry_r148": {
+    "date": "2026-10-10",
+    "state": "PROPOSED - four source actions cleared offline; author review pending",
+    "active": false,
+    "review": "art/border_rider/review/left_shoulder_carry_r148/README.md",
+    "manifest": "art/border_rider/review/left_shoulder_carry_r148/review_manifest.json",
+    "manifest_sha256": "cd8a9786c5dd2aa96085d468214d7baece8002c1cf7bf0f88eda41a251db01bc",
+    "source_bank": "art/border_rider/review/left_shoulder_carry_r148/fitting_manifest.json",
+    "bow_actions_saved": 4,
+    "whole_half_frames": 964,
+    "independent_horse_pairings": 72300,
+    "full_lance_length_m": 2.76,
+    "rigid_body_simulation": false,
+    "complete_visual_reviews": [
+      "standing_aim_0",
+      "moving_aim_4"
+    ],
+    "fallback": "bow_invisible_r147",
+    "sprites_exported": false,
+    "installed": false,
+    "remaining": "Author verdict; complete visual review of the other two saved actions; all other bow states/aims and variants; consistent carry when changing aim/state; independent upper/lower clocks and native sprite/export/installation QA; other-rider reuse not attempted."
+  },
   "bow_invisible_r147": {
     "date": "2026-10-10",
     "state": "PROPOSED - source visibility correction reviewed offline; author verdict pending",

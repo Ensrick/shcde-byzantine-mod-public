@@ -1,0 +1,79 @@
+{
+  "schema": "r148-left-shoulder-review/1",
+  "state": "PROPOSED - four source actions cleared offline; author review pending",
+  "trial": "R148F bank: unchanged D forward, E standing rear, F moving rear",
+  "source_bank": "fitting_manifest.json",
+  "source_bank_sha256": "f1064e9f629c360bc7916841c03969fa80d7a42f71a51f54d72ce8f4c0728224",
+  "audit": "saved_audit.json",
+  "audit_sha256": "9f351f82c5f7a90e17a54a87b94e8550401ffb9eec616a5b55ee4a58f1d6bf52",
+  "render_sha256": "b10042021c190c7525d544325706466751167d5dfacb46f6cae9546c1626e1a4",
+  "layout_sha256": "4f48c0b5a696489b03fb432821f827876130b5f4f09102d46244e0c21ea9afd0",
+  "visual_sha256": "f09d846214f3d52afd777b611879e01e22d6b1636faf0a51b40954b2cdb6b297",
+  "lance_length_m": 2.76,
+  "bow_actions_saved": 4,
+  "whole_half_frames": 964,
+  "independent_horse_pairings": 72300,
+  "max_rigidity_error_m": 1.2704951016517807e-06,
+  "intersections": 0,
+  "complete_visual_reviews": [
+    "standing_aim_0",
+    "moving_aim_4"
+  ],
+  "source_clips_preserved": true,
+  "rigid_body_simulation": false,
+  "gear_owner": "Measured torso/upper source clock; independent split-layer ownership is not implemented or certified by these full-source previews.",
+  "recipes": {
+    "probe.py": "398ba9c7a15ddc06cb250aea132e3ca03366fd048dc8bc8c5a6915a6886d3e06",
+    "build.py": "be9c4ad236352e4f086c9ec6e700246bd7fd12b8da278f9e409cf0668e89d2ac",
+    "raise_butt.py": "75002cb0f4da1c0183a824fc816bf690b880987a1c3ddddde4c3fd12559108e0",
+    "rear_lean.py": "ca6cf1722599b32cc4257be3e9a8363706f0a1a1b9d4c583a69951227f952e26",
+    "moving_fit.py": "c1bd289b3b50e04b7d98c94f82d1e64c82521222f3d2ea36e5e83aed87780b05",
+    "moving_probe.py": "1c526cd445503bd8aaea0c36c8cedc3a9c39a58d6e901f1bf987093d88e785bc",
+    "shoulder_socket.py": "da20f8a315e6abefca92db6a2263f839f83c6e8bc76a865204279f7bba7286a9",
+    "audit.py": "6da50f54553b8c98ffba51ae094cf27398aa2187b20ea234fa2bd6f678e489cb",
+    "render.py": "9fc45b56e59f636c581f0e3f8be5fccf0908679531c144dc25d08eeae182b0b8",
+    "compose.py": "6687ad798db6a3c639d69720fc2ba08462d0cdc21e04d450e480d3e373063d8f",
+    "inspect_gifs.py": "0ce621816ed68f2abfb9e205736dec2a02c5ea2fa66d8e7772fbea0b2930f960"
+  },
+  "external_inputs": {
+    "art/border_rider/review/shoulder_sling_r146/body_frame.py": "f81618fce5d842d70d723e4deb9005391bac8011d6dd7aa4e5ac40086a8b333b",
+    "art/border_rider/review/shoulder_sling_r146/rigid_lance.py": "6009b70e779c5883bd30c015365933c73f102f13f8e9eac0562607874b1c72de",
+    "art/border_rider/review/shoulder_sling_r146/build_sling.py": "eff5ee04ab8a32c434baf260bdeae1b4de57a25f997c8585f6207b065627eb73",
+    "art/border_rider/review/shoulder_sling_r146/_work/body_reference.npz": "c2e24d5ebd21dc698a5f32807b5b389b5a225346d61977bdf056845cef4cb60e",
+    "art/border_rider/review/shoulder_sling_r146/_work/canonical_lance.npz": "737df5423bb7262722405dfd533c33ddcb409ec092ad60c47928e8cbac4a29fb",
+    "art/border_rider/review/bow_invisible_r147/inputs.json": "2a9ea666bd97d8b5270b78ecc22dafac138e0fdbcab0fd8660f803252c0c4437"
+  },
+  "media": [
+    {
+      "file": "standing_aim_0_review.jpg",
+      "sha256": "0e593ec0d879931573a8d81a068b12035e3d3781bd5331f5aa67d6c213e2cb73"
+    },
+    {
+      "file": "standing_aim_0_left_shoulder.gif",
+      "sha256": "564087dd4419b97103cf7bfaf3e74d148b13dcc4bcb8d6629a13ee932eddb0c8",
+      "frames": 60,
+      "duration_ms": 4000
+    },
+    {
+      "file": "standing_aim_0_decoded.jpg",
+      "sha256": "cc70e29670bfd54ccb1fa4c5beb0dcf16a1d4a724cd5f29c19e8398485ee3e4b"
+    },
+    {
+      "file": "moving_aim_4_review.jpg",
+      "sha256": "eb805e212cc7852f9ea0ebbfe319dac51073a4ac5fc7d08a3202e0ac1a48b619"
+    },
+    {
+      "file": "moving_aim_4_left_shoulder.gif",
+      "sha256": "f8a0772bfb42b6c64c959f4dbc82c1e19f0aef2b3be3e592aadfc0ce51d5814e",
+      "frames": 60,
+      "duration_ms": 4000
+    },
+    {
+      "file": "moving_aim_4_decoded.jpg",
+      "sha256": "1ebbd567b8d83ec7ef69d4fe1851c5c5d203150c165797ff72bd766eb4bdc86e"
+    }
+  ],
+  "sprites_exported": false,
+  "installed": false,
+  "remaining": "Author verdict; complete visual review of the other two saved actions; all other bow states/aims and variants; consistent carry when changing aim/state; independent upper/lower clocks and native sprite/export/installation QA; other-rider reuse not attempted."
+}
