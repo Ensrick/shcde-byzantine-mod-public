@@ -1,0 +1,15 @@
+{
+  "status": "FAILED author shoulder/arm/cape/leg review; prior receipts preserved",
+  "author_reports": [
+    "Fix that strange clipping on the left shoulder, other than that it looks ok.",
+    "Return the color of the legs and the leg parts back do default, and start over with a new metho",
+    "The cape should flow naturally. Also, up close it looks like the left arm and joints and parts are deforming. You're not using a proper rig or model limitations to prevent deforming and breaking the model."
+  ],
+  "source": "C:/CodexArtBackups/lord-varangian/shoulder_r24/layers_v1/B_native_continuous_sleeves.blend",
+  "source_sha256": "bc52e5044eeb2b940959f83692e13f88117cc35df4c81bb6bd96e66a819e9256",
+  "source_commit": "168b1e7524",
+  "retained_review": "C:/Users/danjo/Downloads/Lord_Left_Shoulder_R24",
+  "diagnosis": "The duplicated donor sleeve was checked, but the original short jacket shoulder tube still overlapped the continuous arm and cape. Native bone limits were already active and cannot prevent garment overlap or poor skin deformation. Whole-object leg material overrides and per-frame GIF palette changes also require a reset and separate rendering checks.",
+  "replacement_scope": "R25 single continuous native sleeve, protected-hand cloth skinning, original donor leg materials, fresh native walking cape and fixed-palette/RGB review. Original pose/actions/equipment preserved. Author verdict pending.",
+  "installation": "No new game/export/install/launch evidence; offline 3D review only."
+}

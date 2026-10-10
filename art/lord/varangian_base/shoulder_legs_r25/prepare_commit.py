@@ -1,0 +1,25 @@
+"""Commit only owned R25 artifacts and exact Lord tracking rows."""
+import json,copy,importlib.util,sys
+from pathlib import Path
+own=Path(__file__).resolve().parent;repo=own.parents[3];out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
+sp=importlib.util.spec_from_file_location('board',repo/'tools/project_work_items.py');board=importlib.util.module_from_spec(sp);sp.loader.exec_module(board)
+data=json.loads((repo/'PROJECT_WORK_ITEMS.json').read_text(encoding='utf-8'));before=copy.deepcopy(data)
+adds={
+ 'U-LORD-01':' Author2026-10-10 rejects residual R24 left shoulder deformation/clipping and leg color flicker. R25 PROPOSED single continuous native sleeve, cloth-only volume-preserving skinning excluding all grasp influences, original donor brown trousers/steel greaves with gold bracers preserved. Actual241 half-native walking samples preserve188 actions, all bones/raw geometry/UV/deform weights and exact fist/mace surfaces; no arm stretching, modest measured cloth compression improvement. Four actual closeups and complete two-angle walking reviews in Downloads/Lord_Shoulder_And_Legs_R25; fixed GIF palette and pixel-exact RGB/APNG transport checks. Exact failures/coverage in art/lord/varangian_base/shoulder_legs_r25/PROPOSED_REVIEW.json and REJECTED_R24.json. Author judgement pending; no other-action approval or export/install.',
+ 'U-LORD-03':' R25 new native walking cape PROPOSED:361 solve steps including240 warmup, current corrected equipped colliders, assigned flat fabric rest, steady headwind/no noise. Original actor actions restored before exact raw replay. Reopened121-frame checks reproduce raw samples and show0 cape contacts with arms/bracers/torso/pants/skirt/neckguard; lower helmet skirt seam still has40 maximum triangle contacts. Native wrap3.34mm retained without smoothing or closure. Complete quarter/side actual walking reviews available; natural flow/remaining seam author verdict pending. Other action cloth and all-action clearance/export remain open.'
+}
+replacements=[]
+for parent in data['deliverables']:
+ for item in parent['items']:
+  if item['id'] in adds:
+   old=item['evidence'];item['evidence']+=adds[item['id']];replacements.append([json.dumps(old,ensure_ascii=False),json.dumps(item['evidence'],ensure_ascii=False)])
+assert len(replacements)==2
+def row(d,key):return next(s for s in board.render(d).decode('utf-8').splitlines() if s.startswith('| '+key+' - '))
+issues=[[row(before,k),row(data,k)] for k in adds]
+check=(repo/'art/lord/varangian_base/CHECKLIST.md').read_text(encoding='utf-8');old=next(s for s in check.splitlines() if s.startswith('| 2 | Armed walk |'));new=old[:-1].rstrip()+'; residual R24 shoulder/arm and leg colors rejected, [R25 continuous arm/default legs/new native cape](shoulder_legs_r25/PROPOSED_REVIEW.json) PROPOSED complete two-angle walk with fixed-color transport. Helmet seam remains disclosed; author verdict pending |'
+claim=next(s for s in (repo/'WORK_LOG.md').read_text(encoding='utf-8').splitlines() if s.startswith('- Sol 2026-10-10 CLAIM: Lord shoulder and leg materials R25,'))
+result='- Sol 2026-10-10 Lord R25 PROPOSED shoulder/arm/default legs/walking cape: removes overlapping original jacket shoulder tube, keeps continuous original arm with cloth-only volume-preserving skinning and exactly protected hands. Restores actual donor brown trousers/steel greave DATA shader/UV and separates shared gold bracer material by face. Actual241 half-native bone/action/grasp/deform coverage passes; new361-step native cape against corrected equipped actor, reopened121-frame raw replay/equipped preservation and actual contact checks. Cape arm/bracer/torso/skirt/neckguard intersections0; lower helmet seam40 remains open, native3.34mm wrap retained. Four closeups and complete two-angle walking sequences inspected; physical fixed-palette GIF and pixel-exact RGB/APNG transport regression checks. Downloads/Lord_Shoulder_And_Legs_R25; exact owned shoulder_legs_r25 receipts/recipes. Author review pending, no whole-anatomy or all-action clearance claim; no sprites/export/install/game/desktop.'
+rows=[dict(path='PROJECT_WORK_ITEMS.json',text='',replace=replacements),dict(path='ISSUES.md',text='',replace=issues),dict(path='art/lord/varangian_base/CHECKLIST.md',text='',replace=[[old,new]]),dict(path='WORK_LOG.md',after=None,text=claim),dict(path='WORK_LOG.md',after=None,text=result)]
+whole=[str(p.relative_to(repo)).replace('\\','/') for p in sorted(own.iterdir()) if p.is_file()]
+(out/'spec.json').write_text(json.dumps(dict(whole=whole,rows=rows),indent=2));(out/'message.txt').write_text('Correct Lord shoulder layers, skinning and walking cape\n\nRestore original leg materials; protect closed fists and original walking action. Fresh native cape on corrected colliders, reopened full-cycle audit and actual two-angle review. Fix per-frame palette regression; preserve RGB transport. Author verdict pending, no deployment.\n\nAgent: Sol (ChatGPT Codex)\n')
+print('Prepared exact owned R25 rows.')
