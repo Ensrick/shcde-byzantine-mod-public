@@ -213,3 +213,8 @@ Exact shown-file hashes and words: sword_inspection_idle_r12/author_verdict_r11.
 No completed extra R11 arm tuck is claimed; this actual source retains R10 pose/cloth.
 The new paired ON/OFF inspection idle is a separate PROPOSED R12 action; its motion,
 fresh garment contacts, full action bank, rights and game are not approved here.
+## Sword Inspection Wrist R13, 2026-10-09
+
+State: PROPOSED; complete idle approval pending.
+Author on R12: "Not bad, but he needs to turn his wrist inward, so he can see the flat of the blade".
+Not bad is partial feedback, not full action/cloth acceptance. R11 shown static appearance approval remains unchanged. New native hand/gaze correction, paired full-action publications and open cloth debt: sword_inspection_wrist_r13/manifest.json. No export or installation.

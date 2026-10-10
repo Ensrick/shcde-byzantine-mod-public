@@ -1,0 +1,149 @@
+{
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED; author wrist/idle verdict pending",
+  "author_request": "Not bad, but he needs to turn his wrist inward, so he can see the flat of the blade",
+  "source_commit": "aced34a282",
+  "source_body_sha256": "c3506b97fdb1463efbbde8525f2443be162aff7263682bdb17fb6056b4883cd4",
+  "reference": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL2_Standard.glb",
+    "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "action": "Idle_Shield_Loop",
+    "contribution": "Small spine-only relative motion around protected stance; arms/gaze are newly authored, not copied from donor"
+  },
+  "candidate": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\cloth_a\\inspection_frozen.blend",
+  "candidate_sha256": "aa073fa92acb13486d0117bbb9c0235937bca545d3d2d032e6a553ed7841e99f",
+  "evidence": {
+    "build": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\body_d\\build.json",
+      "sha256": "003b0c6b73a6208708fcd788b5414b1382b3a5ec86c839d1996bfb55ea5e4741"
+    },
+    "bake": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\cloth_a\\bake.json",
+      "sha256": "1d504d8ff98746f3ebdf1887bcc212cb03acda6dbece17726867b8a477f31455"
+    },
+    "audit": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\audit_b.json",
+      "sha256": "3f2d3fc5c9059ab0912ef112d261fffbfc76b50398212de1d154356c78627fa8"
+    },
+    "render": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\views_a\\render.json",
+      "sha256": "416c1e2f9a3d05abc56c75ef185d0215a21f3022571b3af062181c0f22859fd3"
+    },
+    "media": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\media_a\\media.json",
+      "sha256": "b665766f4fb9b04cc4b00857ad44061df59b80a54fb81e6aa7c997a0f2781691"
+    }
+  },
+  "physical": {
+    "joint_phases": 481,
+    "surface_phases": 25,
+    "held_face_phases": 97,
+    "face_baseline_degrees": 71.14781296121838,
+    "face_candidate_max_degrees": 34.98782843849791,
+    "visible_width_fraction": 0.8192738728400163,
+    "source_body_path_error_degrees": 0,
+    "hand_mount_max_error": 3.814697265625e-06,
+    "native_rejection_rollback_tests": [
+      {
+        "degrees": -120,
+        "rejected": true,
+        "exact_rollback": true,
+        "reason": "wrist axial twist: {'signed_flex': 99.99997946207768, 'hinge_error': 0.0003536757329619688, 'forearm_off_axis_error': 0.0, 'upper_twist': -24.243718892919823, 'forearm_twist': 0.0003073586168709896, 'wrist_bend': 3.0714767324863197, 'wrist_twist': -88.56372983524038, 'socket_gap': 0.0}"
+      },
+      {
+        "degrees": 120,
+        "rejected": true,
+        "exact_rollback": true,
+        "reason": "wrist axial twist: {'signed_flex': 99.99997946207768, 'hinge_error': 0.0003536757329619688, 'forearm_off_axis_error': 0.0, 'upper_twist': -24.243718892919823, 'forearm_twist': 0.0003073586168709896, 'wrist_bend': 3.0714767324863197, 'wrist_twist': 151.43626318298973, 'socket_gap': 0.0}"
+      }
+    ],
+    "actual_saved_gaze_error_degrees": 5.141518385941363
+  },
+  "gaze_scope": "Approximate saved helmet-forward observation, not exact ocular tracking or a clinical criterion",
+  "protected": {
+    "meshes": 126,
+    "materials": 41,
+    "images": 82,
+    "rig": 78
+  },
+  "original_action_sets": 107,
+  "garment_samples_sha256": "6d1c8ed50719dda4b77ac177ef5d4c5ed7b094f55e5dbd5b335bf9f54b6e4d57",
+  "cloth_final_live_physics": 0,
+  "cloth_contact_debt": {
+    "sampled_body_pairs": {
+      "mantle": 13,
+      "cloak": 1318
+    },
+    "sampled_sword_pairs": {
+      "mantle": 0,
+      "cloak": 1652
+    },
+    "loop_max_local_delta": {
+      "mantle": 0.30433619022369385,
+      "cloak": 0.8425680994987488
+    },
+    "status": "OPEN; not a collision-free or seamless-loop claim"
+  },
+  "media": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\media_a\\Crusader_Sword_Inspection_R13_clothed.gif",
+      "sha256": "ad9b4fdf12dc09b4f8040fc03debcbf99a693e64fb94755dbde5b3e3d91fc9d7",
+      "bytes": 8768127,
+      "encoded_frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Inspection_R13_clothed.gif"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\media_a\\Crusader_Sword_Inspection_R13_bare.gif",
+      "sha256": "353a732b174121419e54754fd7a0e2b5097ab68c7e729542ca753e677cc3887f",
+      "bytes": 8889366,
+      "encoded_frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Inspection_R13_bare.gif"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\media_a\\Crusader_Sword_Inspection_R13_Paired.png",
+      "sha256": "f8ab507cfde73be2b041f50420427a3de260eeeeebaa5d4370f41ef664783f16",
+      "bytes": 536221,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Inspection_R13_Paired.png"
+    }
+  ],
+  "compact_media": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\media_a\\Crusader_Sword_Inspection_R13_clothed_compact.gif",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Inspection_R13_clothed_compact.gif",
+      "sha256": "91631b43cf3734ac6606524a9d05521925ac0dbb7e8afc6c8322c14fbbb3ceed",
+      "bytes": 3048826,
+      "source_sha256": "ad9b4fdf12dc09b4f8040fc03debcbf99a693e64fb94755dbde5b3e3d91fc9d7",
+      "frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "camera_crop_only": true
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\media_a\\Crusader_Sword_Inspection_R13_bare_compact.gif",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Inspection_R13_bare_compact.gif",
+      "sha256": "c81fb8818d1280a0b6165cc389e83bd2ed6ebd4ed4a5b0899b5a627bcc66f4ed",
+      "bytes": 3088049,
+      "source_sha256": "353a732b174121419e54754fd7a0e2b5097ab68c7e729542ca753e677cc3887f",
+      "frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "camera_crop_only": true
+    }
+  ],
+  "panel_count": 1452,
+  "previous_frozen_scene_preserved": true,
+  "review": "Self-audit; actual decoded chronology inspection recorded separately. Native guard/surface sampling are not clinical anatomy, containment or author approval.",
+  "installation": "NONE; no sprites/runtime/config/game/desktop changes",
+  "remaining": [
+    "Author complete idle approval",
+    "Lower cloth contacts/loop drift",
+    "Other shield motion",
+    "Full one-handed bank",
+    "Source-rights clearance",
+    "Export/runtime/game"
+  ]
+}
