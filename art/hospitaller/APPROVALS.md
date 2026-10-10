@@ -218,3 +218,8 @@ fresh garment contacts, full action bank, rights and game are not approved here.
 State: PROPOSED; complete idle approval pending.
 Author on R12: "Not bad, but he needs to turn his wrist inward, so he can see the flat of the blade".
 Not bad is partial feedback, not full action/cloth acceptance. R11 shown static appearance approval remains unchanged. New native hand/gaze correction, paired full-action publications and open cloth debt: sword_inspection_wrist_r13/manifest.json. No export or installation.
+## Inspection Motion Feedback And Quiet Idle R14, 2026-10-10
+
+Author: "Great, next let's see a standard idle animation, very slow head turn, little body movement. Oh, one issue, with cloak, his cloak somehow snags and gets caught on his hand or the sword or something".
+
+Great credits the shown R13 inspection motion at commit71e91cded5, frozen scene aa073fa92acb13486d0117bbb9c0235937bca545d3d2d032e6a553ed7841e99f, except the explicitly rejected cloth catch. R11 appearance/rest approval remains unchanged. No full cloth/action-bank or game approval is inferred. R14 preserves those exact inspection curves while correcting cloth and adds a separate quiet idle. New paired complete ON/OFF previews and native evidence: quiet_idle_cloth_r14/manifest.json. New quiet motion/cloth and correction appearance remain PROPOSED for author review; body/cloth/loop/other-shield/full-bank/game work OPEN. No installation.

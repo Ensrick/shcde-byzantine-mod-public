@@ -1,0 +1,259 @@
+{
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED; author quiet idle and corrected cloth review pending",
+  "author_request": "Very slow head turn, little body movement; fix cloak snag on hand/sword.",
+  "date": "2026-10-10",
+  "actions": {
+    "quiet": {
+      "candidate": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_cloth_b\\inspection_frozen.blend",
+      "sha256": "1a2ac8715e3498ebe965d05e1f24c1715ebe91cd234169180c1892fb261b97ad",
+      "action": "Foot R14B | quiet idle with longer native pre-roll",
+      "duration_seconds": 8,
+      "start": 121,
+      "end": 361,
+      "joint_phases": 481,
+      "surface_phases": 25,
+      "published_phase_catch_tests": 121,
+      "catch_maxima": {
+        "Foot R6 | Blade_low": 0,
+        "Foot R6 | Guard_low": 0,
+        "Foot R6 | Hild_low": 0,
+        "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+        "Foot R1 | short sheath": 0,
+        "right glove": 0
+      },
+      "native_mount_max_error": 3.814697265625e-06,
+      "body_loop_degrees": 0.0,
+      "protected_counts": {
+        "meshes": 126,
+        "materials": 41,
+        "images": 82,
+        "rig": 78
+      },
+      "protected_actions": 137,
+      "native_limits_preserved": true,
+      "raw_native_keys_exact": true,
+      "final_live_physics": 0,
+      "contact_debt": {
+        "mantle": 0,
+        "cloak": 1014
+      },
+      "cloth_loop_local": {
+        "mantle": 0.13711847364902496,
+        "cloak": 0.5003957748413086
+      },
+      "fixed_limb_quaternions_error_degrees": 0
+    },
+    "inspection": {
+      "candidate": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_cloth_a\\inspection_frozen.blend",
+      "sha256": "fa080920760e3565fa2a988d6ec9135a111d28408798edff1a7a98c46bff0916",
+      "action": "Foot R13 | inward blade-face inspection and return",
+      "duration_seconds": 8,
+      "start": 61,
+      "end": 301,
+      "joint_phases": 481,
+      "surface_phases": 25,
+      "published_phase_catch_tests": 121,
+      "catch_maxima": {
+        "Foot R6 | Blade_low": 0,
+        "Foot R6 | Guard_low": 0,
+        "Foot R6 | Hild_low": 0,
+        "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+        "Foot R1 | short sheath": 0,
+        "right glove": 0
+      },
+      "native_mount_max_error": 3.814697265625e-06,
+      "body_loop_degrees": 0.0,
+      "protected_counts": {
+        "meshes": 126,
+        "materials": 41,
+        "images": 82,
+        "rig": 78
+      },
+      "protected_actions": 107,
+      "native_limits_preserved": true,
+      "raw_native_keys_exact": true,
+      "final_live_physics": 0,
+      "contact_debt": {
+        "mantle": 74,
+        "cloak": 1038
+      },
+      "cloth_loop_local": {
+        "mantle": 0.2056257128715515,
+        "cloak": 0.4152434766292572
+      },
+      "approved_active_action_exact": {
+        "source": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r13-20261009\\body_d\\inspection_precloth.blend",
+        "source_sha256": "4b52820beb88e151fcb905ef0c2d81eafbcd5415c4642fa199c5fe75160575b1",
+        "exact_active_action_curves": true,
+        "curve_sha256": "7b58059282662558f783fe872ea4ec6fc8344d07e8df8c878d941b6662fed70c"
+      }
+    }
+  },
+  "media": [
+    {
+      "kind": "quiet",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_media\\Crusader_Quiet_Idle_R14_clothed.gif",
+      "sha256": "eea2179a31c126e48e8cdaea21a6b379f0d8e9cf35c0f0da4677ac944a3f0527",
+      "bytes": 8976718,
+      "encoded_frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Quiet_Idle_R14_clothed.gif"
+    },
+    {
+      "kind": "quiet",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_media\\Crusader_Quiet_Idle_R14_bare.gif",
+      "sha256": "aaf161e6a419204345de73bb5963b275aa6a7319a392e0f987a062130c9f1b03",
+      "bytes": 9071166,
+      "encoded_frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Quiet_Idle_R14_bare.gif"
+    },
+    {
+      "kind": "quiet",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_media\\Crusader_Quiet_Idle_R14_Paired.png",
+      "sha256": "f32a002292079366da99e40d414b6b3436e8b303cb1a5009cb52d5db2210caf4",
+      "bytes": 473640,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Quiet_Idle_R14_Paired.png"
+    },
+    {
+      "kind": "quiet",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_media\\Crusader_Quiet_Idle_R14_clothed_compact.gif",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Quiet_Idle_R14_clothed_compact.gif",
+      "sha256": "f69caacbda9717de0afe0bb90f7125deb51ee4d08c41fe6e5639e7ebd99bc8ef",
+      "bytes": 3239492,
+      "source_sha256": "eea2179a31c126e48e8cdaea21a6b379f0d8e9cf35c0f0da4677ac944a3f0527",
+      "frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "camera_crop_only": true
+    },
+    {
+      "kind": "quiet",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_media\\Crusader_Quiet_Idle_R14_bare_compact.gif",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Quiet_Idle_R14_bare_compact.gif",
+      "sha256": "adc4719b99b2042d07efde3a36542332091df403245a92c15804492aebd72798",
+      "bytes": 3155543,
+      "source_sha256": "aaf161e6a419204345de73bb5963b275aa6a7319a392e0f987a062130c9f1b03",
+      "frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "camera_crop_only": true
+    },
+    {
+      "kind": "inspection",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_media\\Crusader_Inspection_Cloth_R14_clothed.gif",
+      "sha256": "2f8b2fdfd28278547b768bf131ace3a2846e0f9d16c94cbd57130efd73fb3898",
+      "bytes": 8782417,
+      "encoded_frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Inspection_Cloth_R14_clothed.gif"
+    },
+    {
+      "kind": "inspection",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_media\\Crusader_Inspection_Cloth_R14_bare.gif",
+      "sha256": "761efba575988e20ea3526ef02103d2123a80ccf457f7670dc1749fd6945023e",
+      "bytes": 8845772,
+      "encoded_frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Inspection_Cloth_R14_bare.gif"
+    },
+    {
+      "kind": "inspection",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_media\\Crusader_Inspection_Cloth_R14_Paired.png",
+      "sha256": "f97521f4ad4b1560770fde3ff261a595000007b3d6d8d2eb863ccb8f8fd9752d",
+      "bytes": 526598,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Inspection_Cloth_R14_Paired.png"
+    },
+    {
+      "kind": "inspection",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_media\\Crusader_Inspection_Cloth_R14_clothed_compact.gif",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Inspection_Cloth_R14_clothed_compact.gif",
+      "sha256": "42b42e02002ed5eec6de9635e25feba40f4b0004367b9def1bac2d113ff6d882",
+      "bytes": 3167375,
+      "source_sha256": "2f8b2fdfd28278547b768bf131ace3a2846e0f9d16c94cbd57130efd73fb3898",
+      "frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "camera_crop_only": true
+    },
+    {
+      "kind": "inspection",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_media\\Crusader_Inspection_Cloth_R14_bare_compact.gif",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Inspection_Cloth_R14_bare_compact.gif",
+      "sha256": "a51e86ffb122310fc9879ebadc3119bbc6b15407daedaf1b74a9edd39440a72e",
+      "bytes": 3128066,
+      "source_sha256": "761efba575988e20ea3526ef02103d2123a80ccf457f7670dc1749fd6945023e",
+      "frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "camera_crop_only": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\catch_baseline.json",
+      "sha256": "16764be129266f9e4bbd71812dd456e20267e51c3099cd4bcd01f9971cad902c"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_cloth_b\\bake.json",
+      "sha256": "533902f7739317e3ac401b1b97914b893366e5f67310dd5611d0094fb9f790cb"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_audit_b.json",
+      "sha256": "0d282669fc93233d55fabf42cd1fef5270c8e715eee48dbd100123d6cf08d0b4"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\catch_quiet_b.json",
+      "sha256": "42721edca21d3a23f7fc3b02b389bd27606fbf7677da7f1e8aa1b7db93a87dfb"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\frozen_quiet_b.json",
+      "sha256": "28b930e652e0063871adabcd27664b0baa8f37c38bd209a06f135fc71f35121f"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_media\\media.json",
+      "sha256": "0c6274be00442e8590ddc3560974077e56eb2e576c677f76fe557c8cf0c5ee97"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_media\\compact.json",
+      "sha256": "f97d309c8c1391ac31539fe69fa3b83e557cd397e5ad4ddba3280d85614c74fe"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_cloth_a\\bake.json",
+      "sha256": "dba6f42f9f5e49cf7d49430f379369c1e7400c9fb6dd573fd5f0b017275fa71f"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_audit_a.json",
+      "sha256": "59a87d6df1e84bd8e9bb5136d7b01b914a45525c51bd11260a8bf2067ade7c31"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\catch_inspection.json",
+      "sha256": "87321a86a40a8f00de117ca9cdee077b8afda3d0b204ac313c7e15b06342634f"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\frozen_inspection.json",
+      "sha256": "d98b44ec87eaa179a10c6de02bfbea180f83f636d6e93fbef9f719946eeed4db"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_media\\media.json",
+      "sha256": "5069384a6a3bd64a7741d1f791a92db430ceb5882496330781cd8e2d7b16356e"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_media\\compact.json",
+      "sha256": "79ba8a25d875d4d08e0347cb87d0bceb28a40420776463ca84e94e0dd2f6bd9b"
+    }
+  ],
+  "installation": "NONE; no sprites/runtime/config/game/desktop",
+  "review": "Self-audit; actual decoded full chronology must be recorded separately. Numeric results are not author acceptance or clinical ROM.",
+  "remaining": [
+    "Author visual verdict",
+    "Body/cloth/layer contact debt and exact cloth loop",
+    "Other shields and complete one-handed bank",
+    "Rights/export/runtime/game"
+  ]
+}
