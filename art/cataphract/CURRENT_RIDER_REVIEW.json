@@ -109,10 +109,10 @@
   "shield_elbow_status": "R81 shown static elbow pose 3D-APPROVED 2026-10-10: author Much better, what do we need to do next? Scene 0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1. Next: fit shield handle/straps to original fist/forearm, carry the accepted coupled elbow calibration into affected animations and review full actions. Restore triangular shield catalog before sprite export. No export/install/game acceptance. Latest equipped/cutaway static shield previews also accepted 2026-10-10, author Looks good; existing handle offset remains documented, not positive-contact certification.",
   "shield_elbow_author_approval": "art/cataphract/review/shield_elbow_r81/author_approval.json",
   "equipped_shield_author_approval": "art/cataphract/review/shield_elbow_r81/equipped_shield_approval.json",
-  "scale_outfit_review": "art/cataphract/review/full_scale_r83/README.md",
-  "scale_outfit_scene": "art/cataphract/review/full_scale_r83/_work/Cataphract_Full_Original_Scale_R83_Static.blend",
-  "scale_outfit_scene_sha256": "c5d6c19b29829c6ff1cdb5e679b61251e2569f4af26f021a56f7a8097e0c6a14",
-  "scale_outfit_status": "PROPOSED full original Nordwar set R83: Torso/boots/Helm, all 13,615 vertices and 394 original components with exact UVs/PBR preserved. Separate full-original standalone asset and native seated first fit; approved Cataphract fists/pose remain unchanged (open donor gloves stored/masked in mounted fit). Original outfit preserved. Bunched inherited cloak needs refit; team adaptation, complete action/loadout fitting, runtime pool, sprites/export/install and author verdict OPEN. R82 Vanguard copy REJECTED by author.",
+  "scale_outfit_review": "art/cataphract/review/full_body_original_helmet_r84/README.md",
+  "scale_outfit_scene": "art/cataphract/review/full_body_original_helmet_r84/_work/Cataphract_Full_Scale_Body_Original_Helmet_R84.blend",
+  "scale_outfit_scene_sha256": "47d4b0c4d7b7823853143679270a453531edf522e9c69bc3b2cc54e9655cdb69",
+  "scale_outfit_status": "PROPOSED R84: complete original Nordwar scale BODY armor only, exact original Cataphract helmet and plume restored. R83 donor helmet is hidden, not an appearance option. All 11,680 body armor vertices/346 components, original textures, fists, pose and horse remain unchanged. Only three visibility flags differ from R83; reopened full-scene mesh/material/rig/object and original topology/UV/texture content checks. Author/full actions/cloth/team adaptation/runtime/export/game OPEN; no installation.",
   "scale_outfit_rejected_r82": {
     "review": "art/cataphract/review/vanguard_scale_r82/README.md",
     "status": "REVISE author explicitly wants FULL original scale model, not Vanguard variant",
@@ -122,5 +122,11 @@
     "scene": "art/cataphract/review/full_scale_r83/_work/Nordwar_Full_Original_Scale_Armor.blend",
     "sha256": "2b686145d4298c33398e37de59b13a96a02d6cb746a9a5b372284a74fadb6e82",
     "receipt": "art/cataphract/review/full_scale_r83/original_receipt.json"
-  }
+  },
+  "scale_outfit_r83_helmet_superseded": {
+    "review": "art/cataphract/review/full_scale_r83/README.md",
+    "feedback": "art/cataphract/review/full_body_original_helmet_r84/author_correction.json",
+    "status": "REVISE donor helmet only; retain original Cataphract helmet/plume, full body armor review pending"
+  },
+  "scale_body_helmet_rule": "Author 2026-10-10: Not the helmet, keep his helmet the same, just the full body armor. Scale body armor is an outfit axis only; retain current Cataphract helmet/plume."
 }

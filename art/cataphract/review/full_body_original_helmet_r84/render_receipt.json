@@ -1,0 +1,81 @@
+{
+  "scene_sha256": "47d4b0c4d7b7823853143679270a453531edf522e9c69bc3b2cc54e9655cdb69",
+  "method": "Actual Cycles native geometry with hoplite-b lighting, 12 samples; no image generation, paint-over or Vanguard geometry.",
+  "rows": [
+    {
+      "path": "mounted.png",
+      "sha256": "c7ed2a8227f1db5dbfd0d082d080c184aa7f911c2d2f90341d0a33b33187d09a",
+      "target": [
+        0,
+        -0.3,
+        1.18
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 3.5
+    },
+    {
+      "path": "front.png",
+      "sha256": "784791ca49d3bf09a2e44dfa81a07949e37052efefe91a1199abaa90d37f4a18",
+      "target": [
+        0,
+        -0.3,
+        1.67
+      ],
+      "direction": [
+        0,
+        1,
+        -0.12
+      ],
+      "ortho": 1.66
+    },
+    {
+      "path": "side.png",
+      "sha256": "aaa880e793f82183a868add4772912b3cd932a71c39881e3ae2daf3df65f505b",
+      "target": [
+        0,
+        -0.3,
+        1.67
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.12
+      ],
+      "ortho": 1.66
+    },
+    {
+      "path": "back.png",
+      "sha256": "9f4b9a051fbadc8f88c2389c30ef895df12bf7799b45a5629aeb35afa21cfaea",
+      "target": [
+        0,
+        -0.3,
+        1.67
+      ],
+      "direction": [
+        0,
+        -1,
+        -0.12
+      ],
+      "ortho": 1.66
+    },
+    {
+      "path": "threequarter.png",
+      "sha256": "784277da16573d1323fa6b1cd20a606b257579e431ab819a96f647ffa4d82674",
+      "target": [
+        0,
+        -0.3,
+        1.67
+      ],
+      "direction": [
+        -0.8,
+        1,
+        -0.18
+      ],
+      "ortho": 1.66
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PROPOSED corrected static appearance; author verdict pending",
+  "date": "2026-10-10",
+  "native_images_inspected": [
+    "mounted.png",
+    "front.png",
+    "side.png",
+    "back.png",
+    "threequarter.png"
+  ],
+  "scene_sha256": "47d4b0c4d7b7823853143679270a453531edf522e9c69bc3b2cc54e9655cdb69",
+  "observations": [
+    "Original Cataphract helmet and red plume visible again; donor helmet absent.",
+    "Full original scale chest/skirt/shoulder/sleeve/greave/boot outfit retained without geometry or material edits.",
+    "Existing hand/shield/weapon pose and original fists unchanged.",
+    "Inherited static cloak arrangement is unchanged from R83 and still needs refitting for this outfit; all-action fitting remains open."
+  ],
+  "checks": "saved_checks.json: only three visibility flags changed, exact original rig/meshes/materials/objects and full source topology/UV/texture checks",
+  "limits": "Static correction only, no sprites/game installation or whole-unit acceptance."
+}
