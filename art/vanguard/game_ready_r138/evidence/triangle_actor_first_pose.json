@@ -1,0 +1,710 @@
+{
+  "schema": "preview_unit_raw/1",
+  "shield_shape": "triangular",
+  "uniform_shield_fit_sha256": "db1e271e90a3f935276154cbfb7975d9a4c5fd9be716ca3e8f1aa1d460b1b246",
+  "unit": "Vanguard",
+  "file": "body_skirmisher",
+  "block": "alert_javelin",
+  "camera": {
+    "type": "ORTHO",
+    "elevation_deg": 30.0,
+    "looks_from": "-Y",
+    "px_per_m": 57.37,
+    "ortho_scale_m": 6.693393707,
+    "canvas": [
+      384,
+      384
+    ],
+    "pivot_px_bottom_left": [
+      192,
+      144
+    ],
+    "pivot_px_top_left": [
+      192,
+      240
+    ],
+    "pivot_projected_check": [
+      192.0,
+      144.000172
+    ],
+    "location_m": [
+      0.0,
+      -25.562426,
+      15.720581
+    ],
+    "view_dir": [
+      0.0,
+      0.866025,
+      -0.5
+    ],
+    "ground_point_m": [
+      0.0,
+      0.0,
+      -0.004000000189989805
+    ]
+  },
+  "lighting": {
+    "key": {
+      "location_m": [
+        -4.6,
+        -2.6,
+        5.8
+      ],
+      "energy_w": 380.0,
+      "size_m": 1.600000023841858,
+      "aimed_at_target": true,
+      "rotation_euler": [
+        0.833352,
+        0.0,
+        -1.056345
+      ]
+    },
+    "fill": {
+      "location_m": [
+        -0.4,
+        -5.0,
+        2.4
+      ],
+      "energy_w": 220.0,
+      "size_m": 4.0,
+      "aimed_at_target": true,
+      "rotation_euler": [
+        1.298615,
+        -0.0,
+        -0.07983
+      ]
+    },
+    "world": {
+      "color": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "strength": 0.4
+    },
+    "preset": "hoplite-b"
+  },
+  "shadow": {
+    "source": "WGP:106, VSF:15-24: posed-mesh silhouette projected to (x + 0.035 z, y - 0.09 z), union rasterised at 3x, Lanczos down, black at alpha 149/255.",
+    "shear": [
+      0.035,
+      -0.09
+    ],
+    "alpha": 149,
+    "supersample": 3,
+    "exclude_objects": [
+      "Byzantine_Right_Hand_Spear",
+      "B2_Blood"
+    ],
+    "exclude_note": "the spear per the brief; the deaths' blood pool lies flat on the ground and casts nothing"
+  },
+  "mask": {
+    "source": "VSF:28-51: the Unlit/TeamColour shader reads R (team tint) and G (lower-sprite cutaway); B and A unused. G = clamp(round(189.84 + 2.23457 x (imageY - groundPivotY)), 0, 255), top-origin rows, native px (our px are native px at PPU 64).",
+    "green_intercept": 189.84,
+    "green_slope_per_px": 2.23457
+  },
+  "atlas_pixels_per_unit": 64,
+  "frames": [
+    {
+      "key": "p000_d0",
+      "phase": 0,
+      "facing": 0,
+      "source_frame": 1.0,
+      "slot": "body_skirmisher-3552",
+      "alt": false,
+      "image": "p000_d0.png",
+      "raw_mask": "p000_d0_raw_m.png",
+      "shadow": "p000_d0.shadow.npz",
+      "bounds_px": [
+        170.44,
+        156.31,
+        227.42,
+        255.08
+      ],
+      "body_bounds_px": [
+        170.44,
+        156.31,
+        227.42,
+        250.68
+      ],
+      "rendered_objects": 38,
+      "shadow_objects": 35,
+      "shadow_vertices": 51779,
+      "shadow_triangles": 93769,
+      "mask": "p000_d0_m.png",
+      "finished_bounds": [
+        168,
+        156,
+        228,
+        258
+      ],
+      "body_bounds": [
+        170,
+        156,
+        228,
+        251
+      ],
+      "shadow_bounds": [
+        168,
+        225,
+        224,
+        258
+      ],
+      "top_above_pivot_px": 81,
+      "below_pivot_px": 18,
+      "shadow_alpha_max": 149,
+      "shadow_only_pixels": 670,
+      "raw_mask_alpha_max_diff": 0,
+      "team_pixels": 108,
+      "team_on_shadow_only": 0,
+      "shield_px_centroid": [
+        194.81,
+        194.75
+      ],
+      "shield_px_weight": 3.6,
+      "spear_px_centroid": [
+        194.81,
+        194.75
+      ],
+      "spear_px_weight": 3.6,
+      "body_px_centroid": [
+        195.3,
+        195.01
+      ],
+      "body_finish": false
+    },
+    {
+      "key": "p000_d1",
+      "phase": 0,
+      "facing": 1,
+      "source_frame": 1.0,
+      "slot": "body_skirmisher-3553",
+      "alt": false,
+      "image": "p000_d1.png",
+      "raw_mask": "p000_d1_raw_m.png",
+      "shadow": "p000_d1.shadow.npz",
+      "bounds_px": [
+        165.39,
+        157.63,
+        231.5,
+        260.5
+      ],
+      "body_bounds_px": [
+        165.39,
+        157.63,
+        231.5,
+        249.24
+      ],
+      "rendered_objects": 38,
+      "shadow_objects": 35,
+      "shadow_vertices": 51779,
+      "shadow_triangles": 93769,
+      "mask": "p000_d1_m.png",
+      "finished_bounds": [
+        165,
+        157,
+        232,
+        263
+      ],
+      "body_bounds": [
+        165,
+        157,
+        232,
+        250
+      ],
+      "shadow_bounds": [
+        170,
+        230,
+        222,
+        263
+      ],
+      "top_above_pivot_px": 82,
+      "below_pivot_px": 23,
+      "shadow_alpha_max": 149,
+      "shadow_only_pixels": 725,
+      "raw_mask_alpha_max_diff": 0,
+      "team_pixels": 105,
+      "team_on_shadow_only": 0,
+      "shield_px_centroid": [
+        194.7,
+        198.68
+      ],
+      "shield_px_weight": 3.7,
+      "spear_px_centroid": [
+        194.7,
+        198.68
+      ],
+      "spear_px_weight": 3.7,
+      "body_px_centroid": [
+        194.86,
+        198.31
+      ],
+      "body_finish": false
+    },
+    {
+      "key": "p000_d2",
+      "phase": 0,
+      "facing": 2,
+      "source_frame": 1.0,
+      "slot": "body_skirmisher-3554",
+      "alt": false,
+      "image": "p000_d2.png",
+      "raw_mask": "p000_d2_raw_m.png",
+      "shadow": "p000_d2.shadow.npz",
+      "bounds_px": [
+        138.43,
+        155.81,
+        221.32,
+        256.66
+      ],
+      "body_bounds_px": [
+        138.43,
+        155.81,
+        221.32,
+        244.86
+      ],
+      "rendered_objects": 38,
+      "shadow_objects": 35,
+      "shadow_vertices": 51779,
+      "shadow_triangles": 93769,
+      "mask": "p000_d2_m.png",
+      "finished_bounds": [
+        138,
+        156,
+        222,
+        259
+      ],
+      "body_bounds": [
+        138,
+        156,
+        222,
+        245
+      ],
+      "shadow_bounds": [
+        167,
+        227,
+        222,
+        259
+      ],
+      "top_above_pivot_px": 83,
+      "below_pivot_px": 19,
+      "shadow_alpha_max": 149,
+      "shadow_only_pixels": 726,
+      "raw_mask_alpha_max_diff": 0,
+      "team_pixels": 301,
+      "team_on_shadow_only": 0,
+      "shield_px_centroid": [
+        192.24,
+        197.57
+      ],
+      "shield_px_weight": 3.9,
+      "spear_px_centroid": [
+        192.24,
+        197.57
+      ],
+      "spear_px_weight": 3.9,
+      "body_px_centroid": [
+        192.89,
+        198.4
+      ],
+      "body_finish": false
+    },
+    {
+      "key": "p000_d3",
+      "phase": 0,
+      "facing": 3,
+      "source_frame": 1.0,
+      "slot": "body_skirmisher-3555",
+      "alt": false,
+      "image": "p000_d3.png",
+      "raw_mask": "p000_d3_raw_m.png",
+      "shadow": "p000_d3.shadow.npz",
+      "bounds_px": [
+        142.38,
+        142.3,
+        211.75,
+        255.18
+      ],
+      "body_bounds_px": [
+        142.38,
+        142.3,
+        209.98,
+        252.25
+      ],
+      "rendered_objects": 38,
+      "shadow_objects": 35,
+      "shadow_vertices": 51779,
+      "shadow_triangles": 93769,
+      "mask": "p000_d3_m.png",
+      "finished_bounds": [
+        142,
+        142,
+        214,
+        258
+      ],
+      "body_bounds": [
+        142,
+        142,
+        210,
+        253
+      ],
+      "shadow_bounds": [
+        157,
+        227,
+        214,
+        258
+      ],
+      "top_above_pivot_px": 97,
+      "below_pivot_px": 18,
+      "shadow_alpha_max": 149,
+      "shadow_only_pixels": 635,
+      "raw_mask_alpha_max_diff": 0,
+      "team_pixels": 788,
+      "team_on_shadow_only": 0,
+      "shield_px_centroid": [
+        189.74,
+        197.83
+      ],
+      "shield_px_weight": 3.8,
+      "spear_px_centroid": [
+        189.74,
+        197.83
+      ],
+      "spear_px_weight": 3.8,
+      "body_px_centroid": [
+        190.37,
+        198.01
+      ],
+      "body_finish": false
+    },
+    {
+      "key": "p000_d4",
+      "phase": 0,
+      "facing": 4,
+      "source_frame": 1.0,
+      "slot": "body_skirmisher-3556",
+      "alt": false,
+      "image": "p000_d4.png",
+      "raw_mask": "p000_d4_raw_m.png",
+      "shadow": "p000_d4.shadow.npz",
+      "bounds_px": [
+        156.58,
+        128.83,
+        213.88,
+        254.08
+      ],
+      "body_bounds_px": [
+        156.58,
+        128.83,
+        213.56,
+        250.56
+      ],
+      "rendered_objects": 38,
+      "shadow_objects": 35,
+      "shadow_vertices": 51779,
+      "shadow_triangles": 93769,
+      "mask": "p000_d4_m.png",
+      "finished_bounds": [
+        156,
+        128,
+        217,
+        257
+      ],
+      "body_bounds": [
+        156,
+        128,
+        214,
+        251
+      ],
+      "shadow_bounds": [
+        165,
+        226,
+        217,
+        257
+      ],
+      "top_above_pivot_px": 111,
+      "below_pivot_px": 17,
+      "shadow_alpha_max": 149,
+      "shadow_only_pixels": 572,
+      "raw_mask_alpha_max_diff": 0,
+      "team_pixels": 790,
+      "team_on_shadow_only": 0,
+      "shield_px_centroid": [
+        186.91,
+        197.63
+      ],
+      "shield_px_weight": 4.2,
+      "spear_px_centroid": [
+        186.91,
+        197.63
+      ],
+      "spear_px_weight": 4.2,
+      "body_px_centroid": [
+        187.01,
+        197.68
+      ],
+      "body_finish": false
+    },
+    {
+      "key": "p000_d5",
+      "phase": 0,
+      "facing": 5,
+      "source_frame": 1.0,
+      "slot": "body_skirmisher-3557",
+      "alt": false,
+      "image": "p000_d5.png",
+      "raw_mask": "p000_d5_raw_m.png",
+      "shadow": "p000_d5.shadow.npz",
+      "bounds_px": [
+        152.5,
+        130.74,
+        218.61,
+        251.3
+      ],
+      "body_bounds_px": [
+        152.5,
+        130.74,
+        218.61,
+        247.16
+      ],
+      "rendered_objects": 38,
+      "shadow_objects": 35,
+      "shadow_vertices": 51779,
+      "shadow_triangles": 93769,
+      "mask": "p000_d5_m.png",
+      "finished_bounds": [
+        152,
+        130,
+        219,
+        254
+      ],
+      "body_bounds": [
+        152,
+        130,
+        219,
+        248
+      ],
+      "shadow_bounds": [
+        165,
+        223,
+        214,
+        254
+      ],
+      "top_above_pivot_px": 109,
+      "below_pivot_px": 14,
+      "shadow_alpha_max": 149,
+      "shadow_only_pixels": 650,
+      "raw_mask_alpha_max_diff": 0,
+      "team_pixels": 495,
+      "team_on_shadow_only": 0,
+      "shield_px_centroid": [
+        186.38,
+        197.69
+      ],
+      "shield_px_weight": 4.3,
+      "spear_px_centroid": [
+        186.38,
+        197.69
+      ],
+      "spear_px_weight": 4.3,
+      "body_px_centroid": [
+        186.9,
+        197.12
+      ],
+      "body_finish": false
+    },
+    {
+      "key": "p000_d6",
+      "phase": 0,
+      "facing": 6,
+      "source_frame": 1.0,
+      "slot": "body_skirmisher-3558",
+      "alt": false,
+      "image": "p000_d6.png",
+      "raw_mask": "p000_d6_raw_m.png",
+      "shadow": "p000_d6.shadow.npz",
+      "bounds_px": [
+        162.68,
+        146.88,
+        245.57,
+        251.39
+      ],
+      "body_bounds_px": [
+        162.68,
+        146.88,
+        245.57,
+        243.22
+      ],
+      "rendered_objects": 38,
+      "shadow_objects": 35,
+      "shadow_vertices": 51779,
+      "shadow_triangles": 93769,
+      "mask": "p000_d6_m.png",
+      "finished_bounds": [
+        162,
+        147,
+        246,
+        254
+      ],
+      "body_bounds": [
+        162,
+        147,
+        246,
+        244
+      ],
+      "shadow_bounds": [
+        163,
+        227,
+        221,
+        254
+      ],
+      "top_above_pivot_px": 93,
+      "below_pivot_px": 14,
+      "shadow_alpha_max": 149,
+      "shadow_only_pixels": 641,
+      "raw_mask_alpha_max_diff": 0,
+      "team_pixels": 67,
+      "team_on_shadow_only": 0,
+      "shield_px_centroid": [
+        191.27,
+        196.24
+      ],
+      "shield_px_weight": 3.7,
+      "spear_px_centroid": [
+        191.27,
+        196.24
+      ],
+      "spear_px_weight": 3.7,
+      "body_px_centroid": [
+        191.93,
+        196.12
+      ],
+      "body_finish": false
+    },
+    {
+      "key": "p000_d7",
+      "phase": 0,
+      "facing": 7,
+      "source_frame": 1.0,
+      "slot": "body_skirmisher-3559",
+      "alt": false,
+      "image": "p000_d7.png",
+      "raw_mask": "p000_d7_raw_m.png",
+      "shadow": "p000_d7.shadow.npz",
+      "bounds_px": [
+        174.02,
+        150.22,
+        241.62,
+        250.91
+      ],
+      "body_bounds_px": [
+        174.02,
+        150.22,
+        241.62,
+        248.56
+      ],
+      "rendered_objects": 38,
+      "shadow_objects": 35,
+      "shadow_vertices": 51779,
+      "shadow_triangles": 93769,
+      "mask": "p000_d7_m.png",
+      "finished_bounds": [
+        173,
+        150,
+        242,
+        254
+      ],
+      "body_bounds": [
+        174,
+        150,
+        242,
+        249
+      ],
+      "shadow_bounds": [
+        173,
+        226,
+        232,
+        254
+      ],
+      "top_above_pivot_px": 84,
+      "below_pivot_px": 14,
+      "shadow_alpha_max": 149,
+      "shadow_only_pixels": 646,
+      "raw_mask_alpha_max_diff": 0,
+      "team_pixels": 77,
+      "team_on_shadow_only": 0,
+      "shield_px_centroid": [
+        193.54,
+        195.27
+      ],
+      "shield_px_weight": 3.6,
+      "spear_px_centroid": [
+        193.54,
+        195.27
+      ],
+      "spear_px_weight": 3.6,
+      "body_px_centroid": [
+        193.75,
+        195.47
+      ],
+      "body_finish": false
+    }
+  ],
+  "source": {
+    "name": "alert_javelin",
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-r108\\vanguard_attentive_javelin3_r108.blend",
+    "sha256": "7021fcdb70b58d880fc1a9786cd9dda29f774b7c75f6aa7ca753b87c7fa37fa2",
+    "action": "Vanguard_R108_Attentive_Javelin_Idle",
+    "first": 3552,
+    "samples": [
+      1.0,
+      5.875,
+      10.75,
+      15.625,
+      20.5,
+      25.375,
+      30.25,
+      35.125,
+      40.0,
+      44.875,
+      49.75,
+      54.625,
+      59.5,
+      64.375,
+      69.25,
+      74.125,
+      79.0,
+      83.875,
+      88.75,
+      93.625,
+      98.5,
+      103.375,
+      108.25,
+      113.125,
+      118.0,
+      122.875,
+      127.75,
+      132.625,
+      137.5,
+      142.375,
+      147.25,
+      152.125
+    ],
+    "kind": "idle",
+    "authority": "javelin_attentive_r108/manifest.json"
+  },
+  "config_sha256": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+  "samples": 16,
+  "device": "CUDA",
+  "geometry_cache_checks": [],
+  "limits": "Approved current motion retained; no retarget or scene writes. Material/equipment appearance export. Same-boss shadow cache checked independently on every facing at start/middle/end.",
+  "finish": {
+    "shadow_alpha": 149,
+    "supersample": 3,
+    "outline": false,
+    "body_finish": false,
+    "mask_r": "raw team R x body alpha / final alpha",
+    "mask_g": "189.84 + 2.23457 x (row - 240)"
+  },
+  "scope": "Actual first alert-javelin pose8facings: native production geometry/masks/shadows; no full-action or author game acceptance."
+}
