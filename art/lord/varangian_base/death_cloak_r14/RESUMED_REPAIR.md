@@ -384,8 +384,16 @@ interpretation. Complete source-body and physical-cloth checks stay separate.
 `native_refined_spring_v1.py` uses the frozen refined input and stable .05 mass,
 changing only elastic goal stiffness1 to50.120 original .999 supports remain
 nonrigid; targets, body/action/gear, initial garment and collisions unchanged.
-`audit_refined_spring_settings_v1.py` requires that single actual RNA difference
-against the frozen refined setup, with full shape-key arrays/rest rig exact.
+`audit_refined_spring_settings_v1.py` fails before inspection: multiline
+injection leaves a leading semicolon in its parent checker. V2 constructs the
+original checker directly and reaches the real comparison, which exposes both
+`pin_stiffness` and `goal_spring` RNA names. Official `rna_cloth.cc` maps both to
+the identical `goalspring` SDNA field:
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/makesrna/intern/rna_cloth.cc
+V3 requires exactly those two aliases to differ, both1 to50, mass.05 unchanged,
+all other actual settings/contacts/effectors/colliders equal and full shape-key
+arrays/rest rig exact. It passes. Failed checkers/logs are preserved; the native
+recipe did not change during these checker corrections.
 This is a test of inadequate attachment response, not a proven root cause or
 completed repair. Native run active; all complete contact/floor/preservation/
 topology/visual and source-approval protection gates remain.
