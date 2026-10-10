@@ -14,7 +14,10 @@ Fresh watchdog telemetry prevents double-counting already allocated memory;
 missing/stale telemetry reserves the entire cap. It never touches foreign
 processes. Four bank workers overlap the unchanged CPU finisher with rendering;
 the serialized allocation gate permits at most two Blender children. Completed
-sources/frames/shadows are verified before reuse. Resource
+sources/frames/shadows are verified before reuse. The pinned finisher uses a
+private cache directory per output bank/group after a reproduced Windows shared
+cache replacement failure. Complete old pairs may seed validated private copies;
+the old cache is never written. Rasterization and finishing are unchanged. Resource
 interruptions preserve partial outputs; unexpected failures stop for review.
 
 After all234 finished banks, commit this delivery code and run:

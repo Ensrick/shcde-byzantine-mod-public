@@ -8,6 +8,9 @@ read=lambda p:json.loads(Path(p).read_text(encoding='utf-8-sig'))
 ap=argparse.ArgumentParser();ap.add_argument('--base',type=Path,required=True);ap.add_argument('--dig',type=Path,required=True)
 ap.add_argument('--triangle',type=Path,required=True);ap.add_argument('--runtime',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
 base,dig,tri=map(read,[a.base,a.dig,a.triangle]);rebase=read(a.runtime/'rebase.json')
+cache_proof=read('C:/CodexArtWork/vanguard-r138-cache-correction-20261010/full_bank/pixel_equivalence.json')
+assert cache_proof['passed'] and cache_proof['actualFrames']==256 and cache_proof['identicalPNGFiles']==512
+assert cache_proof['wrapperSHA256']==sha(H/'finish_isolated.py')
 assert base['patterns']==dig['patterns']==tri['patterns'] and len(base['groups'])==12 and len(dig['groups'])==1
 groups=base['groups']+dig['groups'];assert {g['name'] for g in groups}=={g['name'] for g in tri['groups']}
 assert all(next(t for t in tri['groups'] if t['name']==g['name'])==g for g in groups)
@@ -34,7 +37,7 @@ p={**base,'output':str(out),'groups':groups,'retained_r135_output':base['output'
  'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),'renderBanksVerified':count,
  'script_hashes':{**base['script_hashes'],**dig['script_hashes'],**tri['script_hashes']},'promotionReady':False}
 assert count==234
-for name in ['pack_triangle.py','prepare_final.py']:
+for name in ['pack_triangle.py','prepare_final.py','finish_isolated.py','commit_budget.py','bounded_blender.py','export_bounded.py']:
  rel='art/vanguard/game_ready_r138/'+name;p['script_hashes'][rel]=sha(R/rel)
 (out/'plan.json').write_text(json.dumps(p,indent=2)+'\n')
 b={'sourceCommit':rebase['sourceCommit'],'priorVanguardSource':rebase['priorVanguardSource'],'sentinelSource':rebase['sentinelSource'],

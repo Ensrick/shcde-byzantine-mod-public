@@ -22,3 +22,20 @@ R135 successor finished successfully; this separate interruption was a code defe
 Single-agent self-review. No live game test or installation yet. Preserve Sentinel
 R80, authorized bow rotation, all dialogue and sound quarantine. Runtime promotion
 still requires18 complete identical-coverage appearances and the guarded installer.
+
+## Concurrent finishing cache, October10 at14:59 CDT
+
+The four-bank overlap reproduced `PermissionError: WinError5` in the original
+R135 finisher's shared `coverage_cache` replacement. Finished banks remain intact;
+the failed flower walk's partial output and whole raw log are preserved externally.
+The original cache uses unique temporary files but replaces the same final key
+while another reader/writer can hold it. No live game file or source model changed.
+
+The scoped R138 wrapper changes only the cache directory to the output bank and
+action's private namespace; complete old pairs seed hash-verified private copies
+without any write into the old cache. It executes the hash-pinned original finisher with
+unchanged rasterization, model-mask, shadow, alpha and clipping rules. A controlled
+Windows reader lock on the actual original cache writer reproduces the rejection;
+both actual isolated directory expressions write identical coverage successfully.
+Require a full256-frame actual finished-pixel comparison before installation.
+Original failed cache/log/temp files stay intact. No shared helper is rewritten.

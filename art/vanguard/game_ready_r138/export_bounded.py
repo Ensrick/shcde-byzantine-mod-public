@@ -55,7 +55,7 @@ def export(group,pattern):
    else:assert rec['stoppedReason']=='Remaining commit reserve' or 'RuntimeError: RESOURCE GATE refuses new work:' in tail,('Unexpected failure retained; stop',job)
    print('RESOURCE retry; owned partial files/log retained',job,flush=True);continue
   assert complete(raw,group)
- result=subprocess.run([sys.executable,'-X','utf8',str(H.parent/'game_ready_r135/finish.py'),'--raw',str(raw.parent),'--out',str(done.parent),'--groups',group['name']],cwd=R)
+ result=subprocess.run([sys.executable,'-X','utf8',str(H/'finish_isolated.py'),'--raw',str(raw.parent),'--out',str(done.parent),'--groups',group['name']],cwd=R)
  assert result.returncode==0 and complete(done,group,True)
  print('COMPLETE',group['name'],key,flush=True)
 def guarded(group,pattern):
