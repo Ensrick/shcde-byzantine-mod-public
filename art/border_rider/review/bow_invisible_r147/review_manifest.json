@@ -1,0 +1,88 @@
+{
+  "schema": "r147-bow-invisible-review/1",
+  "date": "2026-10-10",
+  "state": "PROPOSED - source visibility correction reviewed offline; author verdict pending",
+  "bow_actions_corrected": 19,
+  "other_actions_preserved": 10,
+  "saved_half_frame_checks": 4979,
+  "real_layer_adapter_samples": 672,
+  "inputs_sha256": "2a9ea666bd97d8b5270b78ecc22dafac138e0fdbcab0fd8660f803252c0c4437",
+  "audit_sha256": "545415b6c8aa05add1b6f578038a2a4e4068b78f50def2fb68317f0cc5ff0db7",
+  "media": [
+    {
+      "file": "standing_aim_0_bow_only.jpg",
+      "sha256": "0559ae32569047ce2570fa61360f92afc474c459540e0c9a205018ffbd72883f"
+    },
+    {
+      "file": "moving_aim_4_bow_only.jpg",
+      "sha256": "8ed97548f456f63e2ecab1d6f677f9d619ef7b470810b66f7b399b16f2805595"
+    }
+  ],
+  "logs": [
+    {
+      "raw_sha256": "23c65556c2c1e35ddc208597381093b2bc3d3d6826b3a18fb4b6d1e2c28ec3d6",
+      "sanitized": "br_r147_hide_bow.log.txt",
+      "sha256": "b092ab92f851f35b3db4ed1720e214393ffc28a45047176911fe0300d7159148"
+    },
+    {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitized": "br_r147_hide_bow.err.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "raw_sha256": "cb25b5544e5bf1b38f0fc74b176231fb2aca44add884791431c7290096979922",
+      "sanitized": "br_r147_bow_proof.log.txt",
+      "sha256": "9dc9b6fc62694a8c763100e2f699a3cb9a53e22a0bfcdebe69dfc17d67e5402d"
+    },
+    {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitized": "br_r147_bow_proof.err.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    }
+  ],
+  "equipment_state_authority": "art/border_rider/review/equipment_idle_r136/inputs.json",
+  "equipment_state_authority_sha256": "2506d1f55b32e9df8be6b2d71cc2dee9b4f66e037702e6cc19eb9a06746f9e49",
+  "self_review": "Native front, side and rear-quarter proofs inspected for forward stationary and rear riding shots; lance and support absent, bow/rider/horse/shield present. Visibility-only change, original motion preserved.",
+  "author_source_review": "pending",
+  "sprites_exported": false,
+  "installed": false,
+  "live_acceptance": "pending",
+  "remaining": "Full accepted coat/shield/facing sprite bank, layer/compositor/native assignment, installation and author live QA.",
+  "recipes_and_evidence_sha256": {
+    "audit.json": "545415b6c8aa05add1b6f578038a2a4e4068b78f50def2fb68317f0cc5ff0db7",
+    "AUTHOR_REJECTION.json": "b427131efa7d5cb153b1a65f723e9eb0f52637dddade96820fd768b16b5ab871",
+    "bow_riding_receipt.json": "c0c91ca374096d494401b5267bd174f75b93e1f59cdd02e094c7485983fdd4fb",
+    "br_r147_bow_proof.err.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "br_r147_bow_proof.log.txt": "9dc9b6fc62694a8c763100e2f699a3cb9a53e22a0bfcdebe69dfc17d67e5402d",
+    "br_r147_hide_bow.err.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "br_r147_hide_bow.log.txt": "b092ab92f851f35b3db4ed1720e214393ffc28a45047176911fe0300d7159148",
+    "build.py": "6726e3812792b62f59cae9acd34582d24cd70b3305151580fa5a1a61bb97704b",
+    "changes.md": "d79025e6db371a769d2ba35160e15b4b315776d3e003e1ec031a090e6feada6e",
+    "compose.py": "c0063c83c78abb37a85ac9412f06dc8400c300434844095c49cf5a12163d1c27",
+    "finalize.py": "bdad00c3bccd8144a306c731a63a7957f8c0f6b12ddc2c2f88a605c5eeccf8fb",
+    "inputs.json": "2a9ea666bd97d8b5270b78ecc22dafac138e0fdbcab0fd8660f803252c0c4437",
+    "layout_manifest.json": "c77204ebe4769019aae95f0008fd5d7ad35a8a83067cfbef3762e659126a53b6",
+    "moving_aim_0_receipt.json": "cb5e3f6b28b2d7e23cb1b9402fcc97a9b4520bf1377d8ba9302ebb63a9c46bf8",
+    "moving_aim_1_receipt.json": "57317faea86e4f62485fbae56d807c6b46582b598c04b37098b022eaf5626c6b",
+    "moving_aim_2_receipt.json": "40191d9e53da1aa569a7e1e8f6f9caef549f05a89bf63e61c279c9b9ef9e3a5d",
+    "moving_aim_3_receipt.json": "ff4229bcc302c72e4081237bdee9aeca894cc8aad6ce6e33c83c334ac361e450",
+    "moving_aim_4_receipt.json": "436c3258e5048323d7a7c59c44bad862565901ef630caa99a29e19e1cd1a7e6f",
+    "moving_aim_5_receipt.json": "d5fc4e0172d0d702d8651f58dd3707664fea7b0e54fb58138c6b9c4788f6f60f",
+    "moving_aim_6_receipt.json": "3e755beb019c2f40822ff7920a404f0dcdb75ec5617cbb34792ecf0dd5666490",
+    "moving_aim_7_receipt.json": "8a43b4614e47a754a78b034165809d283b3c7c06b86d5cd08a060b41c82caeb6",
+    "README.md": "f4b6f970fc621bf442fcdedcd82975194d6100c477f46d05e6c1acd83ddbc453",
+    "relaxed_receipt.json": "44d8d34d9fe33f96132aaa6945d5de46e8db38c5c5f56e4b4f310016f7be4a51",
+    "render_manifest.json": "5ddc749489b4be398e65e1175cce0cc7d290d5ddd5aae790e9d83a746541a9c6",
+    "render_proof.py": "37106bb5b68059eea4ef454f8882ce770b2e859b6eccf4c94406cdb5f48e2b5c",
+    "selected_receipt.json": "1fc23dc3b002eb0b9e665d81a2eabfec6abc75f885545ecb085c9fcb1cc14c08",
+    "standing_aim_0_receipt.json": "388c411796d08bd002e41673148aeecdb69d734d00afd67d8e78468766e4ae30",
+    "standing_aim_1_receipt.json": "bfe6a92c9a64531bf6fb62e29f5b12fcb865ede5d7fea91de65e3fbbab132690",
+    "standing_aim_2_receipt.json": "4910647d256df182796f19b297f328779cb74d93654fbd019127375e77d4e8a8",
+    "standing_aim_3_receipt.json": "d31550b9567d0d48caf63f7cfc91ddcd55a3e83d3582a133d44337dcf7cd6b60",
+    "standing_aim_4_receipt.json": "ce76944231325dfbacc6eed615de8ad6fc0534f57f3fd4dfb05169574af2b7be",
+    "standing_aim_5_receipt.json": "ee02ea44a048070d495e22fa5a5668ef2168cba5d36c51275b1d1a6b73f92b09",
+    "standing_aim_6_receipt.json": "447b362567600c8b3854ec53c681f44666dc248dfc7afdf032f57ac1b23196ef",
+    "standing_aim_7_receipt.json": "a81c2c574281ef12e7d28069bb67f70ebf67fef7b2638a2c213b00677a13cd70",
+    "visibility.py": "18cd27d19db15d99d54b68a2120b797852ce29ef6cf1d67568547d5c5900c726"
+  }
+}
