@@ -1,5 +1,6 @@
 """Use the established full appearance renderer with approved paints and sleeve join."""
 from pathlib import Path
+import math
 HERE=Path(__file__).resolve().parent
 source=HERE.parent/'game_ready_r1/render.py';code=source.read_text(encoding='utf-8')
 def swap(old,new):
