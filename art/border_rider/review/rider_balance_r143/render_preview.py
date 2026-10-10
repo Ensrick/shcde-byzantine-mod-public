@@ -43,6 +43,6 @@ def main():
         'lighting':cfg['lighting']['preset'],'samples':24,'active_camera_meshes':active,'frames':records,
         'baseline_manifest':baseline.relative_to(R).as_posix(),'baseline_manifest_sha256':sha(baseline),
         'config':config.relative_to(R).as_posix(),'config_sha256':sha(config),'source_unchanged':sha(p)==rec['candidate_sha256'],'installed':False}
-    (O/'full_render_manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (O/'full_render_manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
 
 if __name__=='__main__':main()

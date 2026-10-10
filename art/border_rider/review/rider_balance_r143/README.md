@@ -91,6 +91,10 @@ and NPZ checkpoints; `frames` holds raw native renders. Public review media and
 hash receipts are committed. Regeneration requires the hash-pinned R142/R137/R60
 source chain and R142 comparison frames in this checkout.
 
+This round's textual receipts use canonical LF newlines before hashing and
+committing. The shared cloth helper's Windows metadata is normalized only in
+this new folder. Native blends/NPZ/media and all earlier receipts are untouched.
+
 ## Process lesson and reference
 
 Identify real bone names and their parent/control chains before prescribing edits

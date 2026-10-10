@@ -46,12 +46,16 @@ def main():
     refit.EXTRA_COLLIDERS=extra;recipe.render=lambda *args:None
     sys.argv=['blender','--','round'];refit.main()
     result=json.loads((O/(shot+'_receipt.json')).read_text(encoding='utf-8'))
+    # Shared Blender helpers use Windows text defaults. Canonicalize only this
+    # new scoped metadata so committed receipts retain their literal SHA hashes.
+    # Native blends, caches, samples and every preceding round stay untouched.
+    for p in O.glob('*.json'):p.write_bytes(p.read_bytes().replace(b'\r\n',b'\n'))
     provenance={'schema':'r143-native-cape-input/1','source':str(seed),'source_sha256':old['candidate_sha256'],'source_frame':1691,
         'source_mesh':seed_name,'native_vertices':735,'seed':seedpath.relative_to(R).as_posix(),'seed_sha256':sha(seedpath),'chest_transport':list(map(list,transport)),
         'native_action_sha256':rec['candidate_sha256'],'candidate':result['candidate'],'candidate_sha256':result['candidate_sha256'],
         'max_contacts':result['max_contacts'],'scope':'Fresh no-wind cloth with exact moving armor/case colliders. Original seed, native action and prior bake untouched.',
         'cloth_loop_certified':False,'installed':False}
-    (O/'cape_provenance.json').write_text(json.dumps(provenance,indent=2)+'\n',encoding='utf-8')
+    (O/'cape_provenance.json').write_text(json.dumps(provenance,indent=2)+'\n',encoding='utf-8',newline='\n')
     assert sha(seed)==old['candidate_sha256'] and sha(original)==parent['candidate_sha256'] and sha(native)==rec['candidate_sha256']
     assert not any(result['max_contacts'].values()),'Native cape surface crossings require review; retain candidate, do not promote'
     print('## R143 FRESH CAPE',result['max_contacts'],flush=True)

@@ -125,7 +125,7 @@ def main():
         'max_half_frame_upper_body_step_deg':max_step,'original_native_actions_preserved':len(acts),'horse_action_unchanged':original_horse_action,
         'original_model_weights_uv_materials_preserved':True,'native_limits_preserved':True,'original_fingers':40,
         'cloth':'fresh bake pending','author_review':'pending','installed':False}
-    (O/'entry_gallop_stop_native_receipt.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (O/'entry_gallop_stop_native_receipt.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
     assert n.sha(source)==receipt['candidate_sha256'] and n.sha(dest)==digest
     print('## R143 BALANCE',json.dumps(metrics),'289 whole/half checks; model and full horse preserved',flush=True)
 

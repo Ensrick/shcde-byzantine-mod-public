@@ -36,7 +36,7 @@ def main():
                 digest=sha(p);stat=p.stat();assert sha(p)==digest
                 logs.append({'path':p.relative_to(R).as_posix(),'sha256':digest,'bytes':stat.st_size,'modified_at_utc':datetime.datetime.fromtimestamp(stat.st_mtime,datetime.timezone.utc).isoformat(),'changed_during_collection':False,'session_boundary':'headless Blender exited on assertion; no game session'})
         failed.append({'tag':tag,'reason':reason,'source_game_changes':False,'logs':logs})
-    (O/'diagnostics.json').write_text(json.dumps({'schema':'r143-retained-diagnostics/1','collected_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'failures':failed,'corrected_native_limits_unchanged':True},indent=2)+'\n',encoding='utf-8')
+    (O/'diagnostics.json').write_text(json.dumps({'schema':'r143-retained-diagnostics/1','collected_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'failures':failed,'corrected_native_limits_unchanged':True},indent=2)+'\n',encoding='utf-8',newline='\n')
     evidence=['source_motion_inspection.json','entry_gallop_stop_native_receipt.json','balance_shot_capture_receipt.json',
         'balance_shot_receipt.json','cape_provenance.json','full_render_manifest.json','layout_manifest.json','visual_self_review.json','diagnostics.json']
     report={'schema':'border-rider-r143-complete-native-review/1','date':'2026-10-10','state':'PROPOSED - author review pending',
@@ -51,7 +51,7 @@ def main():
         'remaining':['Author full-action playback verdict','Arbitrary cape/gait phase joins and interruption coverage',
             'Shared runtime transition clock and cancellation tests','All required facings/coats/shields export and game acceptance',
             'Separate installed shooting duplication/back-spear correction']}
-    (O/'review_manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (O/'review_manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
     print('R143 bound: 289 saved-action checks,',len(cape['contacts']),'cloth frames, 219 new Cycles renders; author review pending')
 
 if __name__=='__main__':main()

@@ -27,6 +27,6 @@ for name in names:
     summary[name]={'gallop_world_euler_range_deg':np.ptp(values,axis=0).tolist(),'gallop_world_position_range_m':np.ptp(pos,axis=0).tolist(),
         'first_basis_euler_deg':rows[42]['bones'][name]['basis_euler_deg']}
 result={'schema':'r143-read-only-spine-inspection/1','source':rec['candidate'],'source_sha256':rec['candidate_sha256'],'bone_names':[b.name for b in rig.pose.bones],'bones':inventory,'summary':summary,'samples':rows}
-(O/'source_motion_inspection.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+(O/'source_motion_inspection.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
 print('## R143 SOURCE MOTION',json.dumps(summary),flush=True)
 assert n.sha(p)==rec['candidate_sha256']

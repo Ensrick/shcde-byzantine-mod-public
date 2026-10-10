@@ -20,7 +20,7 @@ def main():
         'native_phases':phases,'times_s':[p/30 for p in phases],'file':dest.name,'sha256':sha(dest),
         'decode_actual_delivered_gif':True,'layout_only_no_asset_edit':True,
         'self_review':'Torso pitch visibly reduced while pelvis/horse stay coupled; grip and arm shape preserved at neighboring gait phases. Author motion verdict remains pending.'}
-    (O/'visual_self_review.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (O/'visual_self_review.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
     assert sha(source)==digest
     print('R143 decoded gait detail:',len(phases),'neighbor phases; author review pending')
 

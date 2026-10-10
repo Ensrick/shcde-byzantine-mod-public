@@ -31,15 +31,15 @@
   "cloth_loop_endpoints_certified": false,
   "raw_cloth_endpoint_difference_m": 0.03451935946941376,
   "evidence": {
-    "source_motion_inspection.json": "15e576e0b75223bad8cef450580777cd3e47f6f13aa22f4fe96db0fa33f1db75",
-    "entry_gallop_stop_native_receipt.json": "46b150ae7ff5936f1f4086bad15aa7471877c9f6ad802262d2afef5f73c6458f",
-    "balance_shot_capture_receipt.json": "6cab660d841da6e27020e066286d4d13165701d7e65c32496f2ac5020e44c1f9",
-    "balance_shot_receipt.json": "ddccf00d8bb89d61c6bc23e27b14f587a06ca7bb98afa54c61a3652324890e79",
-    "cape_provenance.json": "aa7e4cc0db3afaed49069cc7bbbf81fea0672850d9f33cf835c09f0407d2957c",
-    "full_render_manifest.json": "b2586b9d7665a330c555ff939f27400aa1d0edafc7bbfaaf126d89cec749cf9e",
-    "layout_manifest.json": "154befab7eb178ac276e003dc3fb11ad7560b4fd8cf9a0c509bfc41b384b0585",
-    "visual_self_review.json": "e61ab3ea84b5a2ffc98d91f1f88dc21b6ad77eeaaef36eb31faa0b920ed49cbb",
-    "diagnostics.json": "cdeab963734257ae047dc08dcfb98099ca805c5ef371bd09219b654f267aedd8"
+    "source_motion_inspection.json": "099ab33377c4e9f7ead62a1023f0f94762d4e3e55ae2e42d6aac3471aa32c32b",
+    "entry_gallop_stop_native_receipt.json": "6041772c6b00b92ff6f652084448ef608db77e6e77ec5af25f1087609c1d2cac",
+    "balance_shot_capture_receipt.json": "0000e5670ce6b352f5af0ba60dbe1d55e3f0052c9c641c78cc10d3cff7282dc8",
+    "balance_shot_receipt.json": "907c9242805c5d2f0d00b293c46e75e324254cc1536aa1dbbe0086790ee0f5af",
+    "cape_provenance.json": "a9ad7ecf557922c8829f619c385f79a3be453d357c38707984a518bd5694c9f9",
+    "full_render_manifest.json": "7bd00913c8310a56dc5bf45e22ed98935d59a49cd5877f1ca13db51b274ecc02",
+    "layout_manifest.json": "c6919ca173fc4e684f9b9c4abd8b7eb7c75d8f211fba0ac6d2354b8173a75b14",
+    "visual_self_review.json": "5608b1bb534868daebea6e351be0b80aa73c51c3819cea5ee9c5ef49f5efbf84",
+    "diagnostics.json": "838c5d552056d34e9624ba555a39d2d887a4e7d8f0d40ef622fb87e3124e1541"
   },
   "media": {
     "quarter_before_after.gif": "40f65975aaae8bf886fc4236f6b773696e08ca8cb2f66076b0e546a13a4d7018",
@@ -55,13 +55,13 @@
     "gallop_detail_review.jpg": "4ed0a024cc7fde98375fd95cd7872b199be4e5e787a00aa61d0cf0a90720a010"
   },
   "recipes": {
-    "cape_stage.py": "077b9668b54f1e12fd66ece0d8c0e615e61584e9e7a180c451aff5a10496c526",
-    "compose_review.py": "32b4e29f3378207a8084b249a62d5ec0ccfe82ac5470291546fae47a81f18d4f",
-    "finalize_review.py": "82d195bc754d26c300cee872a0988c94516ba39ce72d6827124be6554d1e4512",
-    "inspect_motion.py": "9031f7aad63bd544d66473d5bc71e86c6c6fb96dd44996ed9fad3fbc64b5c323",
-    "prepare_balance.py": "52367ca9c18b0b6db403341234333562c13371b6f5b26d4d2ce93566e19401a6",
-    "render_preview.py": "346dd5c2c47b24938d5c34fbca54ce0aa892e476be42efe91b237991faab98f5",
-    "review_gallop_details.py": "9cc7f33e8665379b0a5f1db9dbb25666c5c598ee6e5115b681cb6127ee889e42"
+    "cape_stage.py": "976dfe8a6607184d719d0f3c21fa18487ed103bda2fe5b19ef06ff08fb29720c",
+    "compose_review.py": "ec47721a0463ee06dd052d2c73891220f05857a26a5f27eea4a7d34e41f5bfa4",
+    "finalize_review.py": "a3c083bd53e241f39289e3dd0f348776d01186b47e7496d2accd420bb658447b",
+    "inspect_motion.py": "d28045249044eb6321684252e9955cda3ef424680f9a69d4501b115e671f90d9",
+    "prepare_balance.py": "ec217ecfc212efe0bd76bf24949c91e2baf54c89d4b1ccac1e2cc0cd5bb2a304",
+    "render_preview.py": "9172934718e775a86266f539dd3fa1231fd45f8d6d6e7e3ab8aef953cc29a158",
+    "review_gallop_details.py": "60ffd85c313e0a64b44612defea07d17457802aa613449d3641257e191b618ea"
   },
   "horse_motion_pelvis_non_spine_controls_original_model_preserved": true,
   "runtime_routes_changed": false,

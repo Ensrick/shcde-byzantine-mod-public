@@ -72,7 +72,7 @@ def main():
     report={'schema':'r143-native-before-after-layout/1','background_rgb':BG,'new_render_manifest_sha256':sha(O/'full_render_manifest.json'),
         'baseline_manifest_sha256':sha(P/'entry_gallop_stop_full_render_manifest.json'),'outputs':outputs,
         'no_material_lighting_texture_edits':True,'full_motion_original_timing':True,'source_rgba_unchanged_before_layout':True,'installed':False}
-    (O/'layout_manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (O/'layout_manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
     print('R143 complete comparison: 73 phases, three identical cameras, exact old renders, fixed close crop',flush=True)
 
 if __name__=='__main__':main()
