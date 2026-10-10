@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-10-10T04:50:00.898797+00:00",
+  "user_request": "Ok, let's see it",
+  "state": "PROPOSED_STILL_ONLY",
+  "author_review": "pending",
+  "method": "Reuse existing still R2, not a new render or a completed walk correction",
+  "source": "art/varangian/review/onehand_walk_r2/Varangian_OneHand_Walk_R2_sword.blend",
+  "source_sha256": "300906a0923ebd5f13c51bfb8727ef399c69c87ede2657a16c107fbbc08c96b3",
+  "frame": 15,
+  "report_sha256": "9725b657e2a2addcd4512840137353f626cdecc4a5e87d6b7e24ece7bd4e4858",
+  "existing_helper": {
+    "path": "art/varangian/review_tools/shield_tilt_still.py",
+    "sha256": "eca06030b23d624ebb106f291faca02fdab774879aa677db688109fac5014fb9",
+    "held_source": "read only; not edited or claimed as new helper work"
+  },
+  "images": {
+    "space_only_front.png": "d43734ca933623a1a25898c46e38ebf718fae98d611e83b0b091227b62d41f0c",
+    "space_only_side.png": "d42373f70022a54121df5972fbacafa8299836850423e9820b1bd2a3466133a0",
+    "space_only_quarter.png": "3d02d7c99adf67f7195c89f3042121f21f1df647f95d32cfb564f56b99274848",
+    "top_out_front.png": "90ca121a4355d3b467a18522123032875068405d6d4fa5d7c186ac0e847c0847",
+    "top_out_side.png": "aab8ca211f461471d11f0224de3651dc1d3e81047ace0909ca570f5dfcb50791",
+    "top_out_quarter.png": "7cbfcb158d032ee89bd8018e6c1007980456f0ff801d7a244448a0783a6acfef"
+  },
+  "actual_contact_checks": {
+    "Varangian_Armour_Torso": 0,
+    "Varangian_Armour_BG": 0,
+    "Male_Peasant_Arms": 0
+  },
+  "visual_inspection": {
+    "reviewer": "Sol/Codex self-review",
+    "images": [
+      "top_out_front.png",
+      "top_out_side.png",
+      "top_out_quarter.png",
+      "space_only_side.png"
+    ],
+    "observations": "Shield top slopes outward and chest spacing is readable, especially quarter view. Tight upper-body views crop feet/sword. Original fingers/wrist unchanged by producer; no new arm/hand guard audit performed. Walk-source cloak is a sampled old cloak, not the corrected fall cloak transplanted into walk motion."
+  },
+  "limits": [
+    "One pose only, not a completed walking correction.",
+    "No fresh cloth solve; source walk cloak sampled at the same frame.",
+    "Shield/strap adjustment only; original hand pose and wrist unchanged.",
+    "All-frame contacts and left-arm guard audit remain for the full-action round.",
+    "Only sword loadout still shown; axe and complete loops remain pending.",
+    "Helper report grip translation measures shield origin, not a complete palm/strap orientation fit.",
+    "This inspection does not approve arm anatomy, cloak fit or complete-motion clearance."
+  ],
+  "game_changes": false
+}
