@@ -1,0 +1,160 @@
+{
+  "schema": "byzantine_audio_quarantine_install/1",
+  "state": "INSTALLED; next-start author listening pending",
+  "installedAt": "2026-10-09T20:55:05.857177-05:00",
+  "sourceCommit": "cc225a171299907970a1d87cd281c07854090461",
+  "backup": "BepInEx/plugins_archive/sound-quarantine-20261009-205426",
+  "files": {
+    "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll": {
+      "before": "9919b7d9e0af517e3999d670d17ebe068f49b9655b43be8168b8fee55c8a2f9a",
+      "after": "731a4c667352c08b15f4ea7b8f23219d01e16c2d5b7ad8a1a6d198128e724210",
+      "operation": "upgrade"
+    },
+    "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll": {
+      "before": "d06b1fc4cab16c5a6bf0afff858e447ba620a173cc732f91cce42959fd373396",
+      "after": "8d5261a66831e429f328a4f71df6dbcabf0bed0cbe4288efd97eaed75f0b47a5",
+      "operation": "upgrade"
+    },
+    "BepInEx/plugins/ByzantineCombatAudio/BowShots.dat": {
+      "before": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb",
+      "after": null,
+      "operation": "archive"
+    },
+    "BepInEx/plugins/ByzantineCombatAudio/ShieldHits.dat": {
+      "before": "c7f138a217cd0edb63f7dbef557646fb13dd329a2188d7d05819191864cae7dd",
+      "after": null,
+      "operation": "archive"
+    },
+    "BepInEx/plugins/ByzantineUnits/ArmorOrders.dat": {
+      "before": "a9810949b0b429620a0b6f332cb5dbe276f3d00dfdd1af763aabb34d480a157b",
+      "after": null,
+      "operation": "archive"
+    },
+    "BepInEx/plugins/ByzantinePreview/SpearAudio/SpearImpacts.dat": {
+      "before": "a8a01c84c78569a576e5fa76e7c1b8db4625fe812c10a23588964ea62505b064",
+      "after": null,
+      "operation": "archive"
+    },
+    "BepInEx/config/ByzantineCombatAudio.cfg": {
+      "before": "537df6bb206438eb54d594bd564ea68453153fe29a2ca5c0be63d3b6882d0894",
+      "after": "453b768284c97c70c8398560a0d4f4de664657e1c4c76257a6fb2ab25f931717",
+      "operation": "config"
+    }
+  },
+  "protectedFiles": 4433,
+  "hurtPercent": 10,
+  "voiceBanksUnchanged": 8,
+  "voiceClipsPreserved": 179,
+  "combatAudioDLLUnchanged": true,
+  "previewDLLUnchanged": true,
+  "sdkDLLUnchanged": true,
+  "dependencyCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-10T01:54:12.9915734+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "candidateABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "beforeABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "afterABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "gameStartedOrControlled": false,
+  "baselineLogSHA256": "a667ad2c930c0bf0e2a788a0ec7f1cca6fe7ba698f77e6478165f7626f177dc7",
+  "compiledScope": [
+    {
+      "schema": "byzantine_audio_quarantine_scope/1",
+      "beforeSHA256": "9919b7d9e0af517e3999d670d17ebe068f49b9655b43be8168b8fee55c8a2f9a",
+      "afterSHA256": "731a4c667352c08b15f4ea7b8f23219d01e16c2d5b7ad8a1a6d198128e724210",
+      "beforeVersion": "0.1.60",
+      "afterVersion": "0.1.60.1",
+      "preservedMethods": 842,
+      "changedMethods": 4,
+      "typeLayouts": 176,
+      "nativeOrGameplayHooksAdded": false,
+      "result": "PASS",
+      "edits": [
+        {
+          "Type": "ByzantineUnits.SentinelGameplay",
+          "Method": "OnMelee",
+          "Kind": "return",
+          "Call": null,
+          "Count": 0,
+          "Old": null,
+          "New": null
+        },
+        {
+          "Type": "ByzantineUnits.SentinelGameplay",
+          "Method": ".ctor",
+          "Kind": "replace-text",
+          "Call": null,
+          "Count": 0,
+          "Old": "; native spear kill banks replaced by axe kill banks. Exact identities only; HP/combat remain roster-owned.",
+          "New": "; mod non-dialogue sound changes withdrawn; native kill cues retained. Exact identities only; HP/combat remain roster-owned."
+        },
+        {
+          "Type": "ByzantineUnits.VanguardPitchScoop",
+          "Method": "Drive",
+          "Kind": "remove-call",
+          "Call": "System.Void ByzantineUnits.VanguardPitchScoop/SoundAtDelegate::Invoke(System.IntPtr,System.Int32,System.Int32,System.Int32)",
+          "Count": 1,
+          "Old": null,
+          "New": null
+        },
+        {
+          "Type": "ByzantineUnits.EditorPanel",
+          "Method": "OnByzantineClick",
+          "Kind": "remove-call",
+          "Call": "System.Void CrusaderDE.HUD_Main::StartScrollSwish()",
+          "Count": 1,
+          "Old": null,
+          "New": null
+        }
+      ]
+    },
+    {
+      "schema": "byzantine_audio_quarantine_scope/1",
+      "beforeSHA256": "d06b1fc4cab16c5a6bf0afff858e447ba620a173cc732f91cce42959fd373396",
+      "afterSHA256": "8d5261a66831e429f328a4f71df6dbcabf0bed0cbe4288efd97eaed75f0b47a5",
+      "beforeVersion": "0.5.5",
+      "afterVersion": "0.5.5.1",
+      "preservedMethods": 259,
+      "changedMethods": 2,
+      "typeLayouts": 52,
+      "nativeOrGameplayHooksAdded": false,
+      "result": "PASS",
+      "edits": [
+        {
+          "Type": "StrongholdStaticPreview.NativeRuinsPage",
+          "Method": "ToggleNext",
+          "Kind": "remove-call",
+          "Call": "System.Void CrusaderDE.HUD_Main::StartScrollSwish()",
+          "Count": 1,
+          "Old": null,
+          "New": null
+        },
+        {
+          "Type": "StrongholdStaticPreview.NativeRuinsPage",
+          "Method": "ToggleBack",
+          "Kind": "remove-call",
+          "Call": "System.Void CrusaderDE.HUD_Main::StartScrollSwish()",
+          "Count": 1,
+          "Old": null,
+          "New": null
+        }
+      ]
+    }
+  ],
+  "rollback": "transaction.py rollback --game <game> --receipt <receipt> --dry-run first; explicit author direction required to restore withdrawn effects"
+}
