@@ -7,10 +7,21 @@ helmet-only convex-core study is input diagnostics; no successful solve claimed.
 
 Later checkpoint: collision_quality_v1 is also REJECTED140 (82 helmet pairs).
 Rigid120 input crosses a helmet piece on39 fully fixed polygons at49 poses.
-The current separate `feasible_shoulders_v1` releases77 neck supports and fixes
+The separate `feasible_shoulders_v1` releases77 neck supports and fixes
 43 original shoulder/back/clasp supports. Original target data, body/action,
 safe V5 rest and actual full-shell/body/floor gates retained; complete native
-and visual review pending. See the latest section of RESUMED_REPAIR.md.
+and visual review pending. It is now REJECTED130 with12 helmet contacts.
+
+Current private test: `feasible_contact48_v1` combines those43 rigid supports
+with48 contact iterations. Saved actual settings differ only by collision
+quality; original120 input keys/rest/controller and actual43 selection verified.
+Warmup contact counts10/20/30/40:0/59/804/65; no completed action. Stop-helper
+V1 fails live-log sharing, V2 loses its script root, V3 correctly refuses to
+stop after contacts fall below its regression threshold. None kills a process.
+Read-only starting self-contact audit reproduces9 nonadjacent fabric crossings.
+`fit_self_clear_rest_v1.py` separately seeks a body/shell-clear starting fit
+with rigid43 supports and lower cape unchanged. It edits no source scene or
+solved output. Full physics and visual acceptance remain pending.
 
 This supersedes the static join/fit route in REPRODUCE.md. All earlier recipes
 and rejected output folders remain evidence, not current review candidates.

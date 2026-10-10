@@ -462,3 +462,38 @@ has a separately verified complete2mm-shell-clear V5 rest, exact sole outer
 helmet envelope, local physical refinement and actual-body collider audits.
 No rejected core or extra six-point binding is used. It is still a private
 trial, with no complete review candidate, sprite export or installation.
+
+### Result and combined test
+
+The43-support-only test is REJECTED130 with12 actual visible helmet contacts;
+REJECTED_FEASIBLE_SHOULDERS_V1.json preserves the source/evidence. Combining
+its feasible rigid supports with48 contact iterations is a separate controlled
+test. Reopened actual settings match except collision_quality12->48; all120
+stored targets/rest/controller and actual43 selected supports pass independently.
+It remains incomplete. Its stationary settling phase has0/59/804/65 raw body
+contacts at10/20/30/40; this is no guarantee of the displayed action's quality.
+
+The attempted stop collector V1 fails because a live log disallows exclusive
+hash reads; V2 fails because Invoke-Expression has no script-root binding.
+V3 preserves both and substitutes an explicit root with shared read-only log
+access. Its regression guard refuses to stop when the current contact count
+has already fallen below800. No stop occurs. Failed sources/logs remain frozen;
+do not treat these helpers as completed simulation receipts.
+
+### Reproduced starting-cloth self-intersections
+
+`audit_rest_self_contact_v1.py` inspects the actual evaluated starting garment,
+with cloth disabled, rather than inferring validity from body clearance. It
+finds9 nonadjacent triangle crossings; pairs sharing a vertex are excluded,
+matching connected-face self-collision behavior.13 distinct non-edge point
+pairs are under1mm, a diagnostic rather than an instruction to weld them.
+This exposes a gap in earlier initial-rest checks. It does not prove unique
+causation of every later failed helmet collision.
+
+`fit_self_clear_rest_v1.py` explores at most10mm changes to initial free mantle
+fabric, preserving all43 rigid positions, lower cape, topology, UVs/materials
+and body/action/gear. Whole actual2mm shell is checked against all rendered
+body/gear and the retained helmet envelope. A fit must remove every starting
+self-intersection without adding body contacts. It does not alter simulated
+frames. Any successful input still needs a fresh complete physics run, saved
+contact/floor/structure/preservation audits and whole-action visual review.
