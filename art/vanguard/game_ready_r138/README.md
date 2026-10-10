@@ -1,5 +1,18 @@
 # Vanguard delivery R138 — not installed
 
+## Current delivery authority
+
+Use [DELIVERY.md](DELIVERY.md),
+[`../game_ready_r137/STATUS.json`](../game_ready_r137/STATUS.json), and
+[`evidence/export_checkpoint.json`](evidence/export_checkpoint.json) for current
+progress. The earlier narrative below records retained trials and failures; its
+old process IDs, counts, pending questions and resource budgets are historical.
+The author closed the game and authorized continued installation. No additional
+permission is pending. Installation still requires the actual complete exports,
+final review and guarded transaction described in DELIVERY.md.
+
+## Historical investigation
+
 The author asked to finish installing the current Vanguard and whether the large
 soil disk appears in digging. It does not: R136 soil-preview geometry is optional
 review scenery, and production hides Ground. The shovel/dirt action remains.
