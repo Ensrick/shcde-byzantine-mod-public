@@ -523,3 +523,39 @@ STOPPED_INCOMPLETE, never a completed or approved action.
 `self_clear_rest_v2` is the current full native trial with the original43-support
 settings (contact12). Warmup10..60 is body-clear. The input checkpoint freezes
 the correction and failed evidence; it does not promote the death animation.
+
+### Surface mismatch reproduced on the failed phase
+
+Self-clear rest advances past130 but is REJECTED140 with4 raw helmet contacts.
+Its2mm shell checkpoint is clear, which motivates comparing actual surfaces.
+`audit_failed_tessellation_v1.py` compares initial and deformed triangulation
+of the exact same retained raw positions. Initial triangles:0 helmet/proxy
+contacts. Deformed quad triangles:4 helmet/12 proxy contacts.366 triangle
+definitions change; both contacting triangles belong to original polygon705
+and neither exists in the initial split. This is a reproduced geometry
+representation defect, not evidence that the original physics can complete.
+
+Blender4.4 `cloth_from_mesh` allocates cloth `vert_tris` from `mesh->corner_tris`
+when building the cloth object (cloth.cc772-800):
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/cloth.cc
+The new physical input makes those initial triangles explicit, keeping the
+simulation and rendered replay on one surface definition.2754 vertices,
+all key coordinates,43 supports and source asset materials remain; triangle
+corners map exact original UVs/material indices. New internal edges change
+the spring graph, so this requires a new complete simulation, not replaying
+the old solve as a successful result.
+
+Mesh reconstruction V1 fails weight equality before physics. V2 explicitly
+rebuilds all original groups; its standalone geometry check passes, but actual
+motion fails by1.864m. Read-only action-slot inspection shows the action exists
+while its slot is null, versus original KEKey.009. V3 restores the exact slot.
+Both standalone and actual fresh native setup now pass all768 evaluated target
+times (maximum0.146micrometres) and reopened complete keys/groups/controller,
+world matrix and UV/material mapping. These new tests prevent metadata-only
+controller preservation from being mistaken for active motion.
+
+`replay_triangle_regression_v1.py` applies the new explicit surface to the old
+failed raw140 points, moving no point. Actual full raw/body/gear and2mm shell
+contacts are0: baseline4, candidate0. This is a single retained-frame geometry
+regression only, not new physics or action completion. The full fresh native
+case is `explicit_triangles_v3`; all saved and whole visual review gates remain.

@@ -26,12 +26,29 @@ supports/lower cape unchanged and full2mm shell/body/gear/proxy clear.
 V1 native rebuild refuses a bitwise rest mismatch before physics; V2 applies
 only the free fitting delta to original stored rest.
 
-**Current native test: `self_clear_rest_v2`.** Fresh saved setup proves only
+Historical native test: `self_clear_rest_v2`. Fresh saved setup proves only
 initial free fabric changed;43 complete targets/controller, actual settings,
 topology/UV/material layout, lower cape and rest rig unchanged. Reopened
 starting self-contact gate passes0; approved source scenes byte-for-byte intact.
 Warmup10/20/30/40/50/60 has0 body contacts. Native whole fall and saved/visual
 review pending; SELF_CLEAR_INPUT_CHECKPOINT_V1.json is input evidence only.
+
+Later result: self-clear rest passes130 but fails140 with4 raw helmet pairs.
+The retained raw positions are clear under initial triangulation, while
+deformed quad tessellation adds366 triangles and creates all4 contacts on
+two new triangles of polygon705. Same-frame explicit-triangle regression
+clears both raw and actual2mm shell/body/gear, without moving any raw point.
+This identifies that surface mismatch, not success of the complete fall.
+
+**Current full native test: `explicit_triangles_v3`.**5215 explicit initial
+triangles,2754 vertices; starting self-clear fit retained. Mesh rebuild V1
+fails exact weights; V2 reconstructs all groups but drops the action slot.
+The768-time controller audit rejects it (maximum1.864m). V3 restores that
+exact slot; both standalone and actual native setup pass evaluated43 targets
+at768 times (maximum0.146micrometres), complete keys/groups/controller and
+UV/material corner mapping. Original approved scenes remain byte-for-byte
+intact. New triangle interior edges alter spring topology. Full native,
+saved and visual gates are pending; no complete new death yet.
 
 This supersedes the static join/fit route in REPRODUCE.md. All earlier recipes
 and rejected output folders remain evidence, not current review candidates.
