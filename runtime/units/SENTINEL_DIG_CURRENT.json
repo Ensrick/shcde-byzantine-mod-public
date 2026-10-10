@@ -1,0 +1,14 @@
+{
+  "schema": "sentinel_dig_game_current/1",
+  "unit": "byzantine:sentinel",
+  "last_install_date": "2026-10-10T00:54:29.697688-05:00",
+  "plugin_version_at_install": "0.1.60.3",
+  "source_commit": "958b21f1e8ea7f3c1312c85cd606ba5ebe8810c5",
+  "candidate_dll_sha256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+  "source_approval": "art/sentinel/game_ready_r80/approval.json",
+  "export": "art/sentinel/game_ready_r80/candidate_receipt.json",
+  "install": "art/sentinel/game_ready_r80/install_receipt.json",
+  "checks": "art/sentinel/game_ready_r80/post_install_checks.json",
+  "game_acceptance": "pending author",
+  "scope": "Sentinel dig/fill only. This is a scoped last-install pointer; later shared Units updates must preserve these banks/selector and existing audio quarantine/bow exception."
+}

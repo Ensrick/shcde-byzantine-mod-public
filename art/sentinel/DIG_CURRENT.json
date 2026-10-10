@@ -1,7 +1,7 @@
 {
   "schema": "sentinel_current_dig_review/1",
   "date": "2026-10-10",
-  "state": "author_approved_game_candidate_ready",
+  "state": "installed_author_game_review_pending",
   "request": "No need to show the bow, his shield is floating",
   "body_motion_authority": "art/shared_motions/banks/dig_r47_approved.json",
   "body_motion_author_approved": true,
@@ -16,11 +16,12 @@
   "saved_checks": "art/sentinel/review/dig_back_shield_r79/out/saved_checks.json",
   "contact_regression": "art/sentinel/review/dig_back_shield_r79/out/contact_regression.json",
   "preserved_motion_samples": 769,
-  "installed": false,
+  "installed": true,
   "remaining": [
-    "Guarded installation",
     "Author in-game dig/fill acceptance"
   ],
   "approval": "art/sentinel/game_ready_r80/approval.json",
-  "export": "art/sentinel/game_ready_r80/candidate_receipt.json"
+  "export": "art/sentinel/game_ready_r80/candidate_receipt.json",
+  "version": "0.1.60.3",
+  "installation": "art/sentinel/game_ready_r80/install_receipt.json"
 }

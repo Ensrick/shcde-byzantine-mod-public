@@ -1,0 +1,36 @@
+{
+  "schema": "sentinel_r80_post_install/1",
+  "installed": true,
+  "version": "0.1.60.3",
+  "scope": {
+    "passed": true,
+    "before_sha256": "7791e0e35ba4a25902a0de5bdc998aaa9943474453bb53eef2848e6458edf734",
+    "after_sha256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+    "preserved_methods": 846,
+    "changed_methods": 1,
+    "types": 177,
+    "callers": [
+      "System.Boolean ByzantineUnits.UnitSprites::RemapChanged(ByzantineUnits.UnitSprites/Binding)",
+      "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)"
+    ],
+    "only_cosmetic_selector_and_plugin_version_changed": true
+  },
+  "sequence": {
+    "calls": 209664,
+    "failures": 0,
+    "passed": true,
+    "scope": "Actual compiled selector; no Unity/native hooks"
+  },
+  "whole_abi": {
+    "Targets": 26,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "native_sha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "protected_files_unchanged": 4432,
+  "dependency_checkedAtUtc": "2026-10-10T05:54:18.6085548Z",
+  "dependency_bundle_members": 276,
+  "game_started": false,
+  "live_acceptance": "pending author"
+}
