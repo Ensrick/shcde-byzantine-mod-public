@@ -20,7 +20,10 @@ on its rebuilt garment. That fixed-attachment trial is REJECTED at140:
 also fail at140; clasp drift24.014mm, no full candidate. A quality-only48-step
 elastic retry in `soft_resolution_v1` is REJECTED: actual2mm shell has8
 helmet pairs at150, raw cloth later reaches head/helmet at180. A3mm private
-head/helmet-buffer trial is running in `head_margin_v1`; not a passed result.
+head/helmet-buffer trial in `head_margin_v1` is also REJECTED: actual2mm
+shell reaches helmet8 at160. The next construction is `guard_only_v1`, using
+only the thicker helmet proxy with a separately clear V5 starting fit; active,
+not a passed or review-ready result.
 No raw/display projection or source model/action change. See `RESUMED_REPAIR.md`.
 No completed or approved candidate.
 
@@ -35,7 +38,17 @@ adds only1mm to those two private outer collision margins, plus actual2mm
 shell checks during bake. Nominal targets pass a stricter6.5mm input-clearance
 preflight at649 times. A source-preserving initial fit is not a full fall.
 
-**Latest state:** no review-ready death-cloak candidate. `single_outward_v2`
+`native_guard_only_v1.py` replaces that private thin-helmet response with the
+retained thicker proxy alone and uses `rest_guard_fit_v5`. The unchanged
+120 nominal goals clear the proxy by at least5.880908mm across649 times,
+above the5.5mm input criterion. The V5 starting2mm shell is independently
+clear of actual body/gear and proxy; all anchors/lower cape remain exact.
+This jointly tests new rest fit and collision representation, not an isolated
+proof of either cause. Run `audit_guard_only_targets_v1.py` and
+`audit_guard_only_scene_v1.py` on the saved setup; both pass. Actual visible
+helmet contacts stay in every native and saved shell check. No exclusions.
+
+**Historical failure:** no review-ready death-cloak candidate. `single_outward_v2`
 was stopped and REJECTED: helmet contacts at140 and head/helmet contacts at210
 persist despite its verified intended settings. No full replay/movie, proposal,
 sprites or installation. The following startup facts do not constitute a pass.

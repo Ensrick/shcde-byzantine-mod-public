@@ -1,0 +1,34 @@
+{
+  "case": "head_margin_v1",
+  "state": "REJECTED",
+  "failure": {
+    "state": "REJECTED",
+    "frame": 160,
+    "crossings": {
+      "Lord_Helmet_Cylinder.001": 8
+    },
+    "minimum_z_m": 0.25206655263900757,
+    "reason": "Actual2mm display shell fails body/gear/floor during native bake"
+  },
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "artifacts": {
+    "effective_recipe.py": "056b7164375d919bc9f00e1c2f4843b46235d5be48ed960b9730e8ae2ddc4b46",
+    "guard_only_initial_shell.json": "327f1f633b0752422b1ef2123b65170287c2cb7481437002968a033cf78e3c17",
+    "guard_only_margin_preflight.json": "fd03a8388a1defda54b02bcbe962d47d740f8c57e57730ddf235a90c406d7951",
+    "head_margin_setup_audit.json": "938a3432f4150c0f81d3af3b99d2c950705c07c9b62d900f64ea21d55a07200f",
+    "initial_fitted_rest_gate.json": "245461e1b346f4387edc31f4dae0dc03f3a1474501ef1a9ab540867e5d44fe21",
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "d20183403d96a939d789b678966a7990f7585541d4fe4ef9f75a2bf5751f183f",
+    "native_shell_checkpoints.json": "b814caaaddc8b31b0a0694b1a74cc117f634d0084c4c978066cc90dfed994987",
+    "preview_120.json": "a8b52f03cc82face6f15e7f8a7f768c74b09521efebc7004fc1b97bb15cdfbdc",
+    "preview_130.json": "3dfc96ef0584a3df4f407776e51c77ae5bac8ccfba0eda7f5d3c99c9819246ce",
+    "preview_140.json": "058f68fb4cff75154e3a5b9800f001c5e38d06e882f5d37dc424896930e42533",
+    "preview_150.json": "3242f5180474ab814b0f2c20e59b7283ce2183a17173126fced62e6022dacec3",
+    "preview_160.json": "e6b51abf5263d2866d7d4959041560b00337b58cfe24a476c856f3e3670b82b6",
+    "preview_160.npz": "cf1f6e02bca9a575289419e27c7753d6dc5a4bc624709a7f720fbe96f8e67789",
+    "progress.json": "df8e7a4983f67ca25e59e2359e6bc4fc25fa40820968881ed846210fa4cd8c95",
+    "rejection.json": "9f808cfa997dd493d89704a7feed1e15d01592f8ae0383ff4863c97d78b5dcc0",
+    "shoulder_target_audit.json": "c7656ac225c0cfc4025911846f86b886f47d776651050481c80a12b28c97cf63",
+    "soft_goal_setup.json": "3e8f9bc5ea7c235e6a09ec8e6103ed07514e5fa43f5e02b07ecd9c15eb95e867"
+  }
+}

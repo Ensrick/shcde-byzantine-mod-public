@@ -1,0 +1,40 @@
+{
+  "case": "soft_resolution_v1",
+  "state": "REJECTED",
+  "failure": {
+    "state": "REJECTED",
+    "frame": 180,
+    "crossings": {
+      "CC0_Head_Only": 10,
+      "Lord_Helmet_Cylinder.001": 4
+    },
+    "reason": "Fitted-rest native cloth still contacts actual body/gear"
+  },
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "artifacts": {
+    "checkpoint_shell_120_160.json": "edc05e540f5d3de6aa4365984b9b637f7beec0e0161f65d8b968011c8e739a0d",
+    "checkpoint_shell_corrected_120_170.json": "e8821db1cec5380c2967fda734e28518caf80d7363f7dc0e51e7ec132e05d139",
+    "collider_response_audit.json": "e3edc9bac24854fe0ecae56832c86409e5947defb87383387f2001bc72b424d9",
+    "effective_recipe.py": "4d542e5facc0d5e4314567eb84246432bbcea1ba339c8899719c0b57becc385c",
+    "head_goal_volume_audit.json": "f36cdfd55b7f66dd96c39943c6a139c9bcee7c61ef4aae5480b808f09928169c",
+    "head_helmet_margin_3mm_preflight.json": "4f000acdb6cb88e03c1fb51e2e1ad509f35010d1967f981c316a444751443101",
+    "helmet_collision_ownership.json": "457803e1dd3c04ee9623f4e92329ddb29a568275a7b0ddea5dcc6e5e25460237",
+    "initial_fitted_rest_gate.json": "245461e1b346f4387edc31f4dae0dc03f3a1474501ef1a9ab540867e5d44fe21",
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "b1844b556294a9ecf4cd14f32e616389493ba975b18eeabb178ca63546e3b013",
+    "preview_120.json": "432e8a7ea2240761e7b797a8c28de8665f9dc8e4fdc59cb576e3b409c44e7f7a",
+    "preview_130.json": "9a492f9c8e8fc6901fcd244a3551f973a98de90f598df99428eb2fb001491f94",
+    "preview_140.json": "49e775ef4bc8a66f3d5ff152c169c6323db5ee76361cbc92833589c88c939d68",
+    "preview_150.json": "8a95594d691c31aef3789f45afd80985dacc7c4fa6f0567191ca530c7cf62680",
+    "preview_160.json": "208a684a23ca80a768b59db0b45d091109a571785b0a2ec79ccac9d3221944a0",
+    "preview_160.npz": "da9be0eef551b095bb6c11cfd822bf84e569d021f7d04a8a41b71cb4f08d3500",
+    "preview_170.json": "a5a742ce000af3d1017cafa1ca20608d00cd56932db4f687a4ccedd5fc848488",
+    "preview_180.json": "5162b0473461dbe8e9af110c44ccb0f39c0623b5f739176442fe683db6c335c1",
+    "preview_180.npz": "2104434f75156b949326e5eb6647991d1d3e1f79c586eeece0291f9937a304af",
+    "progress.json": "680d13de77cea84b7068ffaba21dea968cdc8b354c749e8da1ec4c62a8160a44",
+    "rejection.json": "d810243744495b8eca85f767d9213bb0f4f0e392d978d75cec2fc1537f09ccb2",
+    "resolution_setup_audit.json": "28500a151b8c2694ddba85b0ea33d12a7ddb9ae9da96599103e6d69e9f7380ec",
+    "shoulder_target_audit.json": "e45468b8eb02378d0ddc40ca2e0d26293594fde51b74e0603ede085078772d58",
+    "soft_goal_setup.json": "3e8f9bc5ea7c235e6a09ec8e6103ed07514e5fa43f5e02b07ecd9c15eb95e867"
+  }
+}

@@ -242,4 +242,40 @@ fails closed if any contact or floor failure occurs. Diagnostic evaluation
 must leave native points bitwise unchanged. Shell checks are sampled, not
 continuous or half-frame coverage; complete saved audits/review remain required.
 No cloth exclusion, scene/model hiding, projection, wind/noise or source edits.
-Current private trial is running; no author-ready death movie or installation.
+This trial is now REJECTED at160: actual2mm shell has8 helmet contacts.
+Source/logs/checkpoints retained; no author-ready death movie or installation.
+
+## Sole thicker-helmet proxy, with valid starting fabric
+
+The retained thicker proxy is not inserted alongside the thin source collider.
+`preflight_guard_only_v1.py` verifies its closed positive-volume geometry and
+all120 nominal goals against it at649 times. Minimum gap5.880908mm exceeds
+5.5mm (2mm proxy outer,2mm cloth,1mm half-shell,.5mm spare). The nominal-goal
+pass alone misses20 initial actual-shell/proxy pairs; those are separately
+reproduced by `preflight_guard_initial_shell_v1.py`. No native bake is launched
+on that invalid input.
+
+`fit_guard_initial_shell_v5.py` starts from V4 and fits only permitted free
+initial mantle points against every actual body/gear part plus the proxy.
+`audit_guard_fitted_rest_v5.py` reopens the earlier unfitted source independently:
+actual2mm shell/proxy/body contacts0,120 anchors/lower cape exact, maximum
+cumulative source displacement still24.103951mm under the unchanged3cm bound.
+Fit input SHA2560f535333660b4122dc4c5da722e60172317f94ad92b4fc4ea07745b80d67f1d5.
+This is a new initial3D shape, never projection of a physical/display frame.
+
+`native_guard_only_v1.py` jointly tests that corrected starting rest and using
+only the thicker helmet proxy. The private thin-helmet collision modifier is
+removed; its rendered original remains untouched and still participates in
+every actual body/gear contact audit. Head remains3mm, other margins2mm,
+120 .999 supports,48 steps; gravity only, no exclusions or raw/display edits.
+Ownership checks before and every physical frame require26 original private
+body/gear representations plus the one proxy, sole outward normal proxy and
+separate source/private settings. Floor remains another active collision object.
+`audit_guard_only_scene_v1.py` reopens the saved scene and confirms28 active
+colliders including floor, original thin helmet inactive, proxy closed,
+9 source/proxy parent matrices exactly equal. `audit_guard_only_targets_v1.py`
+confirms all444 nominal targets/controller/world matrix equal the old audited
+fixture; only permitted initial free rest uses V5. Physical attachments are
+elastic, not exact pins. Both setup gates pass; complete physics/contact/floor/
+structure/source-preservation/visual gates remain. Current native run is active.
+This is not a single-variable causal experiment or a completed proposal.
