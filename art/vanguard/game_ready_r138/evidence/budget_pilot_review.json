@@ -1,0 +1,36 @@
+{
+  "schema": "vanguard-r138-private-budget-pilot/1",
+  "collectedAt": "2026-10-10T16:55:26.181781-05:00",
+  "trialSource": "4bc1c88950",
+  "verdict": "REJECTED performance pilot; restore8GiB scheduling",
+  "observed": "Overlapping full-idle jobs repeatedly hit3GiB system reserve below6.5GiB private cap. Partial/native files preserved.",
+  "causeLimits": "Private peaks alone do not establish reliable overlap under current total commit load; contribution of other allocations unknown.",
+  "exactAbortReceipts": [
+    {
+      "receipt": "alert_sword_chevrons_gold_20261010_164748_337523",
+      "receiptSHA256": "230e03ba3533af9833b4dbf91bf6f891a50dfb9c077828d3d5e1118faf92a6a8",
+      "privateBytes": 5805879296,
+      "availableCommitMinimumBytes": 2806460416
+    },
+    {
+      "receipt": "alert_sword_chevrons_gold_20261010_165017_475351",
+      "receiptSHA256": "76cfcfb870268e8ce47d76cfb7402390e85639b72dc431cdc37e7dd428182f94",
+      "privateBytes": 5809344512,
+      "availableCommitMinimumBytes": 3147644928
+    },
+    {
+      "receipt": "alert_sword_diagonal_white_20261010_164748_897344",
+      "receiptSHA256": "b54a8635f56a2eb1bad50d92e1474b4915df5a4df1a38c5f3d3c9bd04a0490b1",
+      "privateBytes": 5813682176,
+      "availableCommitMinimumBytes": 2704916480
+    }
+  ],
+  "logSHA256Before": "ca6fc53c9cbc5db201d061ae0a8e3312b74fee158d9081cb5d0d0b4574a5c63d",
+  "logSHA256After": "ca6fc53c9cbc5db201d061ae0a8e3312b74fee158d9081cb5d0d0b4574a5c63d",
+  "logChangedDuringCollection": false,
+  "rendererChanged": false,
+  "modelChanged": false,
+  "gameWrites": false,
+  "foreignProcessStops": false,
+  "selfReview": true
+}

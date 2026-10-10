@@ -12,7 +12,7 @@ H=Path(__file__).resolve().parent;R=H.parents[2]
 sys.path.insert(0,str(H.parent/'game_ready_r135'));import resources
 ap=argparse.ArgumentParser();ap.add_argument('--plan',type=Path,required=True)
 ap.add_argument('--triangle',action='store_true');ap.add_argument('--workers',type=int,choices=[1,2,4],default=4)
-ap.add_argument('--private-gib',type=float,choices=[6.5,8,10],default=8);a=ap.parse_args()
+ap.add_argument('--private-gib',type=float,choices=[8,10],default=8);a=ap.parse_args()
 plan=json.loads(a.plan.read_text());O=Path(plan['output'])
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 provider=H.parent/'game_ready_r135/resume_pattern_banks.py'
