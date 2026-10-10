@@ -1,0 +1,29 @@
+{
+  "status": "PROPOSED; author visual verdict pending",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\upper_arm_r20\\restored_v3\\Lord_Upperarms_R20_Sleeves.blend",
+  "source_sha256": "d15e4837a926deb82eff6920b706f486176dd224aa35acf2b6549ea504f2b6f6",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\elbow_join_r21\\candidate_v1\\Lord_Elbow_Join_R21.blend",
+  "candidate_sha256": "647893d61da1358c96745c23663c8dae0428e37c872011fc81384eb38788a7e8",
+  "poses": 121,
+  "baseline_mask_cut_edges_near_elbow": {
+    "l": 30,
+    "r": 38
+  },
+  "candidate_mask_cut_edges_near_elbow": {
+    "l": 0,
+    "r": 0
+  },
+  "selection": 1670,
+  "baseline_min_present": 921,
+  "candidate_min_present": 1670,
+  "arm_cape_contacts_max": 0,
+  "whole_bone_error": 0.0,
+  "actions_preserved": 186,
+  "raw_geometry_uv_weights_preserved": true,
+  "weapon_cape_exact": true,
+  "other_surfaces_exact_at_13_poses": true,
+  "limits": [
+    "Cut-edge test uses exact source connectivity within80mm of actual elbow; original donor mesh seams are not counted as mask gaps.",
+    "Visual review still required for garment/bracer fit. Only saved walking action evaluated, not other actions or game integration."
+  ]
+}

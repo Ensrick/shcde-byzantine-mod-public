@@ -1,0 +1,69 @@
+{
+  "status": "PROPOSED; author visual verdict pending",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\upper_arm_r20\\restored_v3\\Lord_Upperarms_R20_Sleeves.blend",
+  "source_sha256": "d15e4837a926deb82eff6920b706f486176dd224aa35acf2b6549ea504f2b6f6",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\elbow_join_r21\\candidate_v1\\Lord_Elbow_Join_R21.blend",
+  "candidate_sha256": "647893d61da1358c96745c23663c8dae0428e37c872011fc81384eb38788a7e8",
+  "poses": 121,
+  "baseline_mask_cut_edges_near_elbow": {
+    "l": 30,
+    "r": 38
+  },
+  "candidate_mask_cut_edges_near_elbow": {
+    "l": 0,
+    "r": 0
+  },
+  "selection": 1670,
+  "baseline_min_present": 921,
+  "candidate_min_present": 1670,
+  "arm_cape_contacts_max": 0,
+  "whole_bone_error": 0.0,
+  "actions_preserved": 186,
+  "raw_geometry_uv_weights_preserved": true,
+  "weapon_cape_exact": true,
+  "other_surfaces_exact_at_13_poses": true,
+  "limits": [
+    "Cut-edge test uses exact source connectivity within80mm of actual elbow; original donor mesh seams are not counted as mask gaps.",
+    "Visual review still required for garment/bracer fit. Only saved walking action evaluated, not other actions or game integration."
+  ],
+  "date": "2026-10-10",
+  "author_verdict": null,
+  "installed": false,
+  "visual_review": {
+    "status": "SELF-REVIEW; author verdict pending",
+    "summary": "Inspected all62 rendered walk phases on four contact pages, and front/quarter/true-side/rear close-ups. Original red elbow surface now visibly continues into the bracer instead of ending at an open mask cut. No sleeve loss seen through this walking cycle. No joint, hand, weapon or cape change. These are still-sequence coverage observations;15fps preview does not certify real-time smoothness or all-action fit.",
+    "contact_pages": {
+      "C:\\CodexArtBackups\\lord-varangian\\elbow_join_r21\\motion_v1\\packaged\\front_page_1.png": "8c59808fd1f592312f7843f6b1251fdfc75baa2923568d9a498aa27fd17c731d",
+      "C:\\CodexArtBackups\\lord-varangian\\elbow_join_r21\\motion_v1\\packaged\\front_page_2.png": "d59c8dd411e79410165b61e6c1209aab4332c3078cfa01b74ae25410bfa2d0b1",
+      "C:\\CodexArtBackups\\lord-varangian\\elbow_join_r21\\motion_v1\\packaged\\quarter_page_1.png": "f699291f70233b0e956adb3141514b2ef1c0e09c78cf8b4b169b6b460e5c0147",
+      "C:\\CodexArtBackups\\lord-varangian\\elbow_join_r21\\motion_v1\\packaged\\quarter_page_2.png": "dab622921a62d3db73dd416b9bd1598153978ef93f7d54eafb12b37a2d9e09b5"
+    },
+    "static_views": {
+      "front": "e2cbbeafc5daf3236c7d02f512d8b71bd9db747058817d488ffcfa11ccd5c768",
+      "quarter": "c08f98024c46e31b5141da95c1ecc4b52eb0c44266b705482babf5c8b2153b80",
+      "side": "5607e69712a377cede9a9e1ae8993f11a35fe104a1ae1209fb19c40a3866099a",
+      "rear": "3b3e29ff820c5e6299d4388b75167cd1a3d0fca6fe55c61af5586097cb34b0e8"
+    },
+    "reviewer": "Sol self-review"
+  },
+  "preview_directory": "C:\\Users\\danjo\\Downloads\\Lord_Elbow_Join_R21",
+  "preview_files": {
+    "before_after.png": "fd852c402e26becd859490702de77530e9729b2e6cac21822585af82f85c63ea",
+    "close_front.png": "e2cbbeafc5daf3236c7d02f512d8b71bd9db747058817d488ffcfa11ccd5c768",
+    "close_quarter.png": "c08f98024c46e31b5141da95c1ecc4b52eb0c44266b705482babf5c8b2153b80",
+    "close_rear.png": "3b3e29ff820c5e6299d4388b75167cd1a3d0fca6fe55c61af5586097cb34b0e8",
+    "close_side.png": "5607e69712a377cede9a9e1ae8993f11a35fe104a1ae1209fb19c40a3866099a",
+    "Lord_Elbow_Join_R21_front.gif": "a78476e5a9a3eb8c7baa3b032bdddf25e8937404da050bd9d9d916f730ef2a6d",
+    "Lord_Elbow_Join_R21_quarter.gif": "933f829c836e919f8f5cc125837e303e509df2d4bc02351ebc0e044d86c0bae7",
+    "whole_model.png": "ebf84ef61424c7a39c591cce8b734bdfee790e91cdfaae436a0bd7e44acd45be"
+  },
+  "recipes": {
+    "audit.py": "69d1f80f81f19127c8034de4962e6e3db6e10dbcb6453fd5446b17b59058b9ee",
+    "finalize.py": "67677429a18b1f2f411ff48cc963a8cd7f7264eca83e232e755b88f01bd2448b",
+    "package.py": "c339a607a2451f6219eb13763ca6b5201f8d25ae48a2020443c58a84f003b328",
+    "prepare_commit.py": "1af470eb9e24de955cde5516bb22f28e076fa236b5b0661038fa518a15f05575",
+    "render_motion.py": "6b6593186d0809fc7155679fc8cb7e4ca5e8eb38d674b6700ff72323f94a5923",
+    "repair.py": "05effc663a690fbb2792e35ecdfa31be357532c817d9b23aee6a9511144539e2"
+  },
+  "scope": "Elbow/forearm continuity restored in3D; original model geometry, body action, fists, grip and cape preserved. Only current walk checked; other action propagation pending approval."
+}
