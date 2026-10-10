@@ -44,3 +44,12 @@ native sample timing; saved per-player remaining-pool choices; stock/non-Vanguar
 units/stats/sounds/hooks unchanged; failure refuses installation; exact rollback,
 whole-install ABI and installed-byte gates required. Legacy action banks and
 remaining sheath-contact acceptance remain open. No game launch or desktop use.
+
+After the verified staging relocation, the idle worker hit the explicit 2GB
+commit reserve at alert_javelin / diagonal_white / source phase7. The exception
+recorded 1.08GiB available commit; it exited before starting the next sample.
+Its log and receipt are retained under `failure_alert_20261009`. This was the
+resource guard operating as intended, rather than another failed PNG write.
+Other Blender processes remained untouched. Work waited until a fresh read
+showed more than10GiB available commit, then resumed with the same renderer,
+original input hashes and verified completed frames. The game remained0.1.60.
