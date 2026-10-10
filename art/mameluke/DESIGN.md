@@ -3,3 +3,6 @@
 
 
 R79 mounted SABER cheer AUTHOR NATIVE APPROVED 2026-10-10: "Good, next". Exact native/GIF hashes and source commit af8bec1f4eac in design_r79/AUTHOR_APPROVAL_2026-10-10.json. Approval covers only the shown representative native saber cheer. Next R80 mounted lance cheer; other appearances/loadout banks, sprites/runtime/install/game remain open.
+
+
+R80 mounted LANCE cheer AUTHOR NATIVE APPROVED 2026-10-10: "That's good. What's next?" Exact native/GIF hashes and source commit fb1e12fec3e7 in design_r80/AUTHOR_APPROVAL_2026-10-10.json. Approval covers only the shown representative native lance cheer. R79 saber cheer and earlier approvals preserved. Next slow mounted walking/carry coverage for both loadouts; current saber gallop, other appearances/loadout banks, sprites/runtime/install/game remain separate and open.
