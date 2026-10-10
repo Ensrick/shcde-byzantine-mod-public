@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "before_sha256": "6e80b9c7b623d1861ea2c465f009c0b1b2f7f0e894c50a2330e70f1b02be2d68",
+  "after_sha256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "preserved_methods": 888,
+  "changed_methods": 1,
+  "types": 186,
+  "callers": [
+    "System.Boolean ByzantineUnits.UnitSprites::RemapChanged(ByzantineUnits.UnitSprites/Binding)",
+    "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)"
+  ],
+  "only_cosmetic_selector_and_plugin_version_changed": true
+}

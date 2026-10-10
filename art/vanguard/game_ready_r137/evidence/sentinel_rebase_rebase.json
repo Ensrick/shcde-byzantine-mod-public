@@ -1,0 +1,14 @@
+{
+  "schema": "vanguard_r137_sentinel_rebase/1",
+  "sourceCommit": "3132995fe58c6879d65f24795ea324fa53df60c8",
+  "priorVanguardSource": "940052eb1990a065a9aaa03942d5b079395fad3e",
+  "sentinelSource": "958b21f1e8ea7f3c1312c85cd606ba5ebe8810c5",
+  "baselineDLLSHA256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+  "priorCandidateSHA256": "6e80b9c7b623d1861ea2c465f009c0b1b2f7f0e894c50a2330e70f1b02be2d68",
+  "candidateSHA256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "version": "0.1.66",
+  "installed": false,
+  "promotionReady": false,
+  "scope": "Carry exact installed Sentinel ArtSlot over prior compiled Vanguard candidate. All other prior candidate methods/layouts preserved; current live non-owned methods checked. No game writes.",
+  "remaining": "Complete full Vanguard graphics, fresh candidate/whole ABI and guarded installation."
+}

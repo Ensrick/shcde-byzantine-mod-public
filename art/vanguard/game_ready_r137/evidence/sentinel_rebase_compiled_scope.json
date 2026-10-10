@@ -1,0 +1,29 @@
+{
+  "preservedMethods": 825,
+  "scopedChangedMethods": [
+    "System.Void ByzantineUnits.UnitPlacement::.ctor(BepInEx.Logging.ManualLogSource)",
+    "System.Boolean ByzantineUnits.UnitPlacement::TryTagPaidReservation(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,ByzantineUnits.UnitVariant)",
+    "System.Void ByzantineUnits.UnitPlacement::Install()",
+    "System.Void ByzantineUnits.UnitPlacement::Dispose()",
+    "System.Void ByzantineUnits.UnitPlacement::\u003CInstallHooks\u003Eb__41_0(SHCDESE.EventAPI.Units.UnitCreateEventArgs)",
+    "System.Void ByzantineUnits.UnitPlacement::\u003CInstallHooks\u003Eb__41_1(SHCDESE.EventAPI.Units.UnitDeleteEventArgs)",
+    "System.Void ByzantineUnits.UnitsPlugin::Start(BepInEx.Logging.ManualLogSource,System.IntPtr,System.ReadOnlySpan\u00601\u003CSystem.Byte\u003E)",
+    "System.Boolean ByzantineUnits.UnitsPlugin/\u003C\u003Ec::\u003CStart\u003Eb__26_3(ByzantineUnits.VariantArt)",
+    "System.Boolean ByzantineUnits.UnitsPlugin/\u003C\u003Ec::\u003CStart\u003Eb__26_4(ByzantineUnits.VariantArt)",
+    "System.Boolean ByzantineUnits.UnitsPlugin/\u003C\u003Ec::\u003CStart\u003Eb__26_5(ByzantineUnits.VariantArt)",
+    "System.Boolean ByzantineUnits.UnitsPlugin/\u003C\u003Ec::\u003CStart\u003Eb__26_6(ByzantineUnits.VariantArt)",
+    "System.Boolean ByzantineUnits.UnitsPlugin/\u003C\u003Ec::\u003CStart\u003Eb__26_7(ByzantineUnits.VariantArt)",
+    "System.Boolean ByzantineUnits.UnitsPlugin/\u003C\u003Ec::\u003CStart\u003Eb__26_8(ByzantineUnits.VariantArt)",
+    "System.Boolean ByzantineUnits.UnitsPlugin/\u003C\u003Ec::\u003CStart\u003Eb__26_9(ByzantineUnits.VariantArt)",
+    "System.Boolean ByzantineUnits.UnitsPlugin/\u003C\u003Ec::\u003CStart\u003Eb__26_10(ByzantineUnits.VariantArt)",
+    "System.Void ByzantineUnits.UnitSprites::Install(BepInEx.Logging.ManualLogSource,System.Collections.Generic.IEnumerable\u00601\u003CByzantineUnits.VariantArt\u003E,ByzantineUnits.UnitPlacement,ByzantineUnits.VariantArt[],ByzantineUnits.VariantArt[])",
+    "System.Boolean ByzantineUnits.UnitSprites::RemapChanged(ByzantineUnits.UnitSprites/Binding)",
+    "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)",
+    "System.Void ByzantineUnits.UnitSprites/\u003C\u003Ec::\u003CInstall\u003Eb__37_2(SHCDESE.EventAPI.Units.UnitUnityVisualSpawnEventArgs)",
+    "System.Void ByzantineUnits.UnitSprites/\u003C\u003Ec::\u003CInstall\u003Eb__37_3(SHCDESE.EventAPI.Units.UnitUnityVisualInterpolateEventArgs)",
+    "System.Void ByzantineUnits.UnitSprites/\u003C\u003Ec::\u003CInstall\u003Eb__37_4(SHCDESE.EventAPI.Units.UnitUnityVisualRemoveEventArgs)",
+    "System.Void ByzantineUnits.UnitSprites/\u003C\u003Ec::\u003CInstall\u003Eb__37_5(System.Int32)"
+  ],
+  "unexpectedDifferences": [],
+  "coverage": "Exact non-owned compiled method bodies/layouts and assembly references. Three owned appearance/identity-routing types reviewed separately against frozen source; no claim of live activation."
+}

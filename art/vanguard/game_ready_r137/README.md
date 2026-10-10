@@ -114,3 +114,12 @@ installed change against the committed R80 selector, carries that exact method
 into the Vanguard candidate, then checks both owners' compiled paths and foreign
 method preservation. It writes only an external offline workspace. New native
 ABI/graphics/promotion checks still apply.
+
+The committed3132995fe5 rebase ran successfully. Current offline candidate
+SHA256`eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c` carries the actual installed
+Sentinel R80 selector. Exactly888 other prior Vanguard candidate methods and
+layouts remain unchanged;825 current live foreign methods match. Five corruption
+controls and the actual Sentinel sequences/composition/melee checks pass.
+Candidate plus25 actual other plugins pass native ABI (zero errors/five existing
+warnings). Fresh official SE currency passes. These checks do not install the
+unit or certify its missing graphics. Receipts are under`evidence/sentinel_rebase_*`.
