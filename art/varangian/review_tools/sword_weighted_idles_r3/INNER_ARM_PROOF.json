@@ -1,0 +1,153 @@
+{
+  "source": "art\\varangian\\review\\sword_adjustment_idles_r2\\shield\\candidate.blend",
+  "source_sha256": "2d719adb2788e69e3d64007c26739f660e1ab69c0529a075a1f9e1ed4cb7f183",
+  "selection": [
+    {
+      "source_object": "Male_Peasant_Arms",
+      "original_evaluated_vertices": 2032,
+      "selected_vertices": 896,
+      "triangles": 1217,
+      "weight_groups": [
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l"
+      ],
+      "bounds": [
+        [
+          0.17760667204856873,
+          0.2883521318435669
+        ],
+        [
+          -0.1494300365447998,
+          -0.0054951012134552
+        ],
+        [
+          0.861321210861206,
+          0.9799871444702148
+        ]
+      ]
+    },
+    {
+      "source_object": "Varangian_Armour_BG",
+      "original_evaluated_vertices": 5455,
+      "selected_vertices": 1288,
+      "triangles": 1202,
+      "weight_groups": [
+        "upperarm_l",
+        "lowerarm_l"
+      ],
+      "bounds": [
+        [
+          0.1865222454071045,
+          0.36769604682922363
+        ],
+        [
+          -0.17630749940872192,
+          0.04242706298828125
+        ],
+        [
+          0.8583067655563354,
+          1.1196783781051636
+        ]
+      ]
+    },
+    {
+      "source_object": "Varangian_Armour_Torso",
+      "original_evaluated_vertices": 4304,
+      "selected_vertices": 594,
+      "triangles": 929,
+      "weight_groups": [
+        "lowerarm_l",
+        "upperarm_l"
+      ],
+      "bounds": [
+        [
+          0.12966030836105347,
+          0.35146084427833557
+        ],
+        [
+          -0.16274040937423706,
+          0.2467033863067627
+        ],
+        [
+          0.8621928691864014,
+          1.3548827171325684
+        ]
+      ]
+    }
+  ],
+  "hidden": [
+    "CC0_Eyebrows",
+    "CC0_Eyes",
+    "CC0_Head_Only",
+    "Chest clasp boss",
+    "Chest clasp disk",
+    "Chest clasp inset",
+    "Male_Peasant_Arms",
+    "Male_Peasant_Body",
+    "Male_Peasant_Feet",
+    "Male_Peasant_Legs",
+    "Varangian_Armour_BG",
+    "Varangian_Armour_Throat",
+    "Varangian_Armour_Torso",
+    "Varangian_Core_sword_shield_Weapon",
+    "Varangian_Helmet_Coif",
+    "Varangian_Helmet_Gold",
+    "Varangian_Helmet_Mail",
+    "Varangian_Helmet_Silver",
+    "Varangian_Helmet_Steel",
+    "Walk R2 cloak | Back mantle",
+    "Walk R2 cloak | Shoulder wrap"
+  ],
+  "renders": [
+    {
+      "file": "inner_rear.png",
+      "sha256": "acc402e741b502e316e30e932e57aff5d942e5ec8cd061f6e3614e4cf4dcd7dc"
+    },
+    {
+      "file": "inner_front.png",
+      "sha256": "3d6907f8cc4972b76ce859ddbeaf2729ea71847871b177b0cf1b8da07eadb1a0"
+    }
+  ],
+  "board_local_ranges": [
+    [
+      -0.40599891543388367,
+      -0.020618945360183716,
+      -0.4059983491897583
+    ],
+    [
+      0.40599894523620605,
+      0.07508161664009094,
+      0.4059983193874359
+    ]
+  ],
+  "board_best_fit_normal": [
+    -0.620756177793981,
+    0.777013201780285,
+    0.10446172499895826
+  ],
+  "elbow_signed_plane_distance_m": 0.139517143802439,
+  "wrist_signed_plane_distance_m": 0.027272844193162258,
+  "diagnostic": "Clothing/torso/other arm hidden; actual evaluated left-arm sleeve/bracer/glove surfaces retained with original UVs/materials. Does not change or save candidate. PCA distances are to board centroid plane, not exact support clearance.",
+  "visible_hardware": "Current shield board and paint only; older hidden band/rivets remain hidden."
+}

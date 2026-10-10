@@ -1,0 +1,14 @@
+{
+  "exit": 11,
+  "evidence": {
+    "art/varangian/review/sword_weighted_idles_r3/failures/inner_arm_proof_a/candidate.crash.txt": "3e871c9a72cff04760692419d9c7371254757af583bbfde202f4e3475a9efc6d",
+    "art/varangian/review/sword_weighted_idles_r3/failures/inner_arm_proof_a/inner_arm_proof.err": "299702f82dc0b833a604d51c743514a3bde3e03f92dcc23abf3fd691e93a588f",
+    "art/varangian/review/sword_weighted_idles_r3/failures/inner_arm_proof_a/inner_arm_proof.log": "6c2c71de6ba8f9b6faef03fadf21a6ce6c966009f49d77e8b6bac8e379d2faee",
+    "art/varangian/review/sword_weighted_idles_r3/failures/inner_arm_proof_a/inner_arm_proof.py": "c1e090990cba1f0add6ff277e94a01dbae228172d64158fa9172f9494381c998"
+  },
+  "observation": "Blender access violation during evaluated diagnostic extraction, no source mutation.",
+  "hypothesis": "Creating scene objects while retaining evaluated RNA may invalidate dependency graph pointers.",
+  "correction": "Snapshot all evaluated coordinates/triangles/UVs/material names to ordinary values, clear temporary mesh, then create and link diagnostic objects.",
+  "corrected_run_exit": 0,
+  "coverage": "Two rendered cutaway proofs inspected; this is a diagnostic helper repair, not a shield-fit or animation correction."
+}
