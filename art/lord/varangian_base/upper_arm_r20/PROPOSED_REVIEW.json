@@ -1,0 +1,67 @@
+{
+  "status": "PROPOSED - restored original upper arms; author visual verdict pending",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r19\\replay_v1\\Lord_Armed_Walk_R19_REVIEW.blend",
+  "source_sha256": "c4081bdd9ce03fe1bbb6f45e558018757c49a2e9b32d2ec6aa42849a6492be60",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\upper_arm_r20\\restored_v3\\Lord_Upperarms_R20_Sleeves.blend",
+  "candidate_sha256": "d15e4837a926deb82eff6920b706f486176dd224aa35acf2b6549ea504f2b6f6",
+  "frames": 121,
+  "whole_bone_error": 0.0,
+  "actions_preserved": 186,
+  "raw_geometry_uv_deform_weights_preserved": true,
+  "cape_weapon_exact": true,
+  "other_surface_comparison_frames": 13,
+  "coverage": {
+    "Male_Peasant_Arms": {
+      "selected": 921,
+      "baseline_min": 0,
+      "candidate_min": 921,
+      "candidate_max": 921,
+      "cape_contact_max": 0
+    },
+    "Varangian_Armour_Torso": {
+      "selected": 523,
+      "baseline_min": 283,
+      "candidate_min": 523,
+      "candidate_max": 523,
+      "cape_contact_max": 0
+    }
+  },
+  "limits": [
+    "Upper-arm face-presence checks follow exact original donor faces, not universal anatomy or a containment certificate.",
+    "Only this complete walking action checked; other Lord actions must receive the accepted model change separately.",
+    "No new native cloth bake; preserved exact R19 cloth.",
+    "No author approval, sprites/export/install."
+  ],
+  "author_verdict": null,
+  "date": "2026-10-10",
+  "visual_review": "All four contact pages inspected, covering every quarter/front rendered walking phase; front/quarter/rear close-ups inspected. Original red upper-arm surfaces now connect the short sleeve area to forearm armor, including its inside edge. Original body, fists, grip, equipment and cape retained; no obvious garment disappearance through this cycle. Original upper-arm shape and existing padded shader retained for author judgment.15fps coverage preview is not a smoothness certification.",
+  "preview_directory": "C:\\Users\\danjo\\Downloads\\Lord_Upperarms_R20",
+  "preview_files": {
+    "close_front.png": "0b04afaa2b09065d9bbd16f6e7ffa3d527b8d74f478e317285b94862d4aaaa16",
+    "close_quarter.png": "99919fd419100cdd36a6c4a97eaa74179ef72864512d364f453ec5aaa50b6724",
+    "close_rear.png": "0aa9d1cc9ade964d18d7181afa02a661d62f22ed477345e5871fec58f18fdbd1",
+    "Lord_Upperarms_R20_front.gif": "35d1ab0cd5004e2c9c74a6979d508afc496aae6ff8a6ee030e30156eef782239",
+    "Lord_Upperarms_R20_quarter.gif": "e56f8437674509e9d7ce98f8e56768e4c2cc3fb89f4662feda04e0ebd6e4b485",
+    "whole_model.png": "beb9cc833d4a4c55d94a621e08c34f0acb1bd4e85fffb672c4526cffd62d0048"
+  },
+  "padded_material": "Varangian_Padded_Team",
+  "allowed_changes": [
+    "Original padded sleeve keep-mask membership restored; original mask retained.",
+    "Original upper-arm keep-mask membership restored; original mask retained.",
+    "Only selected original upper-arm face materials assigned existing padded team shader."
+  ],
+  "preview_clock": "31 frames/view at15fps; source native60fps and all body keys unchanged. Complete two-second cycle; not a smoothness certification.",
+  "raw_scene_hash": "d15e4837a926deb82eff6920b706f486176dd224aa35acf2b6549ea504f2b6f6",
+  "recipes": {
+    "audit.py": "84dd40b22745be5316c848c9ebbea36da75795617de7d39483f3a8b1dbe6a475",
+    "finalize.py": "cf58802de2e5bf897f7a289a36d19f5e702d24c1cf19305d3b74a7d278278cd2",
+    "inspect.py": "33e24d5223e452e49594cc94fabd48d5c1154903e4c32ed86eda6ca01318ea0d",
+    "package.py": "f9d6de223747c1d9e5665658cc1a766069069a73b90ba0833b4f7c8da3ba75e4",
+    "prepare_commit.py": "432a7bcfb0d58403d890cff49c2ed342acab7b9e07a5fe0571330522a3a4eb69",
+    "render_motion.py": "b56aa55916e09f0792bdb3c20b5684c67b3aaeda6fd3a53d24ccb0404dde25ea",
+    "restore.py": "b4eb8aa4c7f940d9bfb0a7e6d51aa676935e98ced90ba1ef1c94f1e6eac90a6e",
+    "restore_arms_v3.py": "9e86c346070b45dc6a53fea183d5a8601cda297bdd1868ec006c5dc9f26478c0",
+    "restore_sleeves_v2.py": "9a530faf4fcb345d518dbe47dc6804fec49bf6e746577e471f39faae5228a588"
+  },
+  "installed": false
+}

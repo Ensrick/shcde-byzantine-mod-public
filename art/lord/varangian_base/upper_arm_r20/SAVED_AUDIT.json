@@ -1,0 +1,35 @@
+{
+  "status": "PROPOSED model correction; author verdict pending",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\walk_cloak_r19\\replay_v1\\Lord_Armed_Walk_R19_REVIEW.blend",
+  "source_sha256": "c4081bdd9ce03fe1bbb6f45e558018757c49a2e9b32d2ec6aa42849a6492be60",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\upper_arm_r20\\restored_v3\\Lord_Upperarms_R20_Sleeves.blend",
+  "candidate_sha256": "d15e4837a926deb82eff6920b706f486176dd224aa35acf2b6549ea504f2b6f6",
+  "frames": 121,
+  "whole_bone_error": 0.0,
+  "actions_preserved": 186,
+  "raw_geometry_uv_deform_weights_preserved": true,
+  "cape_weapon_exact": true,
+  "other_surface_comparison_frames": 13,
+  "coverage": {
+    "Male_Peasant_Arms": {
+      "selected": 921,
+      "baseline_min": 0,
+      "candidate_min": 921,
+      "candidate_max": 921,
+      "cape_contact_max": 0
+    },
+    "Varangian_Armour_Torso": {
+      "selected": 523,
+      "baseline_min": 283,
+      "candidate_min": 523,
+      "candidate_max": 523,
+      "cape_contact_max": 0
+    }
+  },
+  "limits": [
+    "Upper-arm face-presence checks follow exact original donor faces, not universal anatomy or a containment certificate.",
+    "Only this complete walking action checked; other Lord actions must receive the accepted model change separately.",
+    "No new native cloth bake; preserved exact R19 cloth.",
+    "No author approval, sprites/export/install."
+  ]
+}
