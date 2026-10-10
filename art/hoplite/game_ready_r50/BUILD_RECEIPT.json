@@ -1,0 +1,46 @@
+{
+  "schema": "hoplite_r50_build_receipt/1",
+  "source_commit": "6535e3231cb9bc0aca058a79d1eb91d63a77b917",
+  "candidate_sha256": "78cadf0ede2036075f05c6154f9caf2df56f2f670c829b241719f388cdb62107",
+  "baseline_sha256": "3655b786b7e903e75d471c35f2b2dbb4787428a950478a12b78dd20e5a24798c",
+  "scope": {
+    "passed": true,
+    "preserved_methods": 554,
+    "changed": [
+      "ByzantinePreview.HopliteAppearance::ForGlobal",
+      "ByzantinePreview.HopliteDigSequence::IsCompleteAtlas",
+      "ByzantinePreview.PreviewCatalog::.cctor",
+      "ByzantinePreview.SpriteSwap::Refresh",
+      "ByzantinePreview.SpriteSwap::SetBodySpriteHook"
+    ],
+    "added": [
+      "ByzantinePreview.HopliteDigSequence::DenseSlot",
+      "ByzantinePreview.HoplitePlacement::TryReadDig",
+      "ByzantinePreview.SpriteSwap::TryDigSlot",
+      "ByzantinePreview.SpriteSwap::RefreshDigTrack"
+    ],
+    "baseline_sha256": "3655b786b7e903e75d471c35f2b2dbb4787428a950478a12b78dd20e5a24798c",
+    "candidate_sha256": "78cadf0ede2036075f05c6154f9caf2df56f2f670c829b241719f388cdb62107",
+    "native_writes_added": false
+  },
+  "whole_abi": {
+    "Targets": 26,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "production_checks": 23840,
+  "production_log": "PASS: 23840 production-method checks; forward/reverse 60-update cycles, facings, pause, invalid identity/state, atlas completeness, six stable shield patterns/both beards.",
+  "output_workspace": "C:\\CodexArtReviews\\hoplite_game_ready_r50",
+  "storage_copy_verified_files": 44847,
+  "original_copy_retained": "D:/CodexArtReviews/hoplite_game_ready_r50_relocation_verified_backup",
+  "source_geometry_equivalence": {
+    "chi_rho": [],
+    "flower_border": [],
+    "crescent_star": [],
+    "tetragrammatic_cross": [],
+    "four_discs_cross": [],
+    "scalloped_star": []
+  },
+  "gameplay_acceptance": "pending author"
+}
