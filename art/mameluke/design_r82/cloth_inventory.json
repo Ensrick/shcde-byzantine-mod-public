@@ -1,0 +1,86 @@
+[
+  {
+    "name": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+    "world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "parent": null,
+    "materials": [
+      "Cataphract_Varangian_Steel_Lamellae_R4_body"
+    ],
+    "modifiers": [
+      {
+        "name": "Surface smoothing after simulation",
+        "type": "SUBSURF"
+      },
+      {
+        "name": "Original cloth thickness",
+        "type": "SOLIDIFY"
+      }
+    ],
+    "verts": 3854
+  },
+  {
+    "name": "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+    "world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "parent": null,
+    "materials": [
+      "Cataphract_R10_Rider_Matching_Hem_Leather"
+    ],
+    "modifiers": [
+      {
+        "name": "Leather thickness",
+        "type": "SOLIDIFY"
+      }
+    ],
+    "verts": 824
+  }
+]

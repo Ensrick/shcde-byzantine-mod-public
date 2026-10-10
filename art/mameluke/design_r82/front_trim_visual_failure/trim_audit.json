@@ -1,0 +1,1240 @@
+[
+  {
+    "name": "Cataphract_R10_Hind_Leather_Hem",
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "properties": {
+      "equipment_region": "Sewn brown leather binding along actual lower skirt boundary"
+    },
+    "uvs": [
+      "Leather_Physical_UV"
+    ],
+    "slots": [
+      {
+        "link": "OBJECT",
+        "name": "Mameluke_Horse_Armor_Gold_Edging_R15",
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.949999988079071,
+              "Roughness": 0.3499999940395355
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.002",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.003",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Mix",
+            "type": "MIX",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "TEX_COORD",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.001",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.002",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "RGB to BW",
+            "type": "RGBTOBW",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Map Range",
+            "type": "MAP_RANGE",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Source armor edging grain into gold R15",
+            "type": "MIX_RGB",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Fac": 0.5,
+              "Color1": [
+                0.25999999046325684,
+                0.11999999731779099,
+                0.017999999225139618,
+                1.0
+              ],
+              "Color2": [
+                0.5799999833106995,
+                0.3400000035762787,
+                0.06499999761581421,
+                1.0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cataphract_R10_Front_Leather_Hem",
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "properties": {
+      "equipment_region": "Sewn brown leather binding along actual lower skirt boundary"
+    },
+    "uvs": [
+      "Leather_Physical_UV"
+    ],
+    "slots": [
+      {
+        "link": "DATA",
+        "name": "Cataphract_R10_Rider_Matching_Hem_Leather",
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.0,
+              "Roughness": 0.5
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.002",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.003",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Mix",
+            "type": "MIX",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "TEX_COORD",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.001",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.002",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cataphract_R15_Split_Front_Leather_Hem",
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "properties": {
+      "equipment_region": "Sewn brown leather binding along actual lower skirt boundary"
+    },
+    "uvs": [
+      "Leather_Physical_UV"
+    ],
+    "slots": [
+      {
+        "link": "OBJECT",
+        "name": "Mameluke_Horse_Armor_Gold_Edging_R15",
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.949999988079071,
+              "Roughness": 0.3499999940395355
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.002",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.003",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Mix",
+            "type": "MIX",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "TEX_COORD",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.001",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.002",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "RGB to BW",
+            "type": "RGBTOBW",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Map Range",
+            "type": "MAP_RANGE",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Source armor edging grain into gold R15",
+            "type": "MIX_RGB",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Fac": 0.5,
+              "Color1": [
+                0.25999999046325684,
+                0.11999999731779099,
+                0.017999999225139618,
+                1.0
+              ],
+              "Color2": [
+                0.5799999833106995,
+                0.3400000035762787,
+                0.06499999761581421,
+                1.0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cataphract_R15_Open_Front_Seam_Leather",
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "properties": {
+      "equipment_region": "Two independent leather lips on the actual slit, anchored together only above the opening"
+    },
+    "uvs": [
+      "Leather_Physical_UV"
+    ],
+    "slots": [
+      {
+        "link": "OBJECT",
+        "name": "Mameluke_Horse_Armor_Gold_Edging_R15",
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.949999988079071,
+              "Roughness": 0.3499999940395355
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.002",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.003",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Mix",
+            "type": "MIX",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "TEX_COORD",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.001",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.002",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "RGB to BW",
+            "type": "RGBTOBW",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Map Range",
+            "type": "MAP_RANGE",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Source armor edging grain into gold R15",
+            "type": "MIX_RGB",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Fac": 0.5,
+              "Color1": [
+                0.25999999046325684,
+                0.11999999731779099,
+                0.017999999225139618,
+                1.0
+              ],
+              "Color2": [
+                0.5799999833106995,
+                0.3400000035762787,
+                0.06499999761581421,
+                1.0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mameluke_R82_R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "properties": {},
+    "uvs": [
+      "Fitted_armor_lamellae"
+    ],
+    "slots": [
+      {
+        "link": "DATA",
+        "name": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel",
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.8999999761581421,
+              "Roughness": 0.30849674344062805
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\varangian_barding_r4\\textures\\albedo.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\varangian_barding_r4\\textures\\metallic.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.002",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\varangian_barding_r4\\textures\\roughness.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.003",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\varangian_barding_r4\\textures\\normal.png",
+            "inputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Mix",
+            "type": "MIX",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Original fitted horse UVs",
+            "type": "UVMAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Source calibrated plate repeats",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Helmet_Nongold_Palette_R8",
+            "type": "MIX_RGB",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Fac": 0.5,
+              "Color1": [
+                0.07410000264644623,
+                0.01793999969959259,
+                0.01092000026255846,
+                1.0
+              ],
+              "Color2": [
+                0.120899997651577,
+                0.031199999153614044,
+                0.019500000402331352,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "RGB to BW",
+            "type": "RGBTOBW",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mameluke_R82_Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather",
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "properties": {},
+    "uvs": [],
+    "slots": [
+      {
+        "link": "DATA",
+        "name": "Mameluke_Horse_Armor_Gold_Edging_R15",
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.949999988079071,
+              "Roughness": 0.3499999940395355
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.002",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.003",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Mix",
+            "type": "MIX",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "TEX_COORD",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.001",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.002",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "RGB to BW",
+            "type": "RGBTOBW",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Map Range",
+            "type": "MAP_RANGE",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Source armor edging grain into gold R15",
+            "type": "MIX_RGB",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Fac": 0.5,
+              "Color1": [
+                0.25999999046325684,
+                0.11999999731779099,
+                0.017999999225139618,
+                1.0
+              ],
+              "Color2": [
+                0.5799999833106995,
+                0.3400000035762787,
+                0.06499999761581421,
+                1.0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mameluke_R82b_R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "properties": {},
+    "uvs": [
+      "Fitted_armor_lamellae"
+    ],
+    "slots": [
+      {
+        "link": "DATA",
+        "name": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel",
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.8999999761581421,
+              "Roughness": 0.30849674344062805
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\varangian_barding_r4\\textures\\albedo.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\varangian_barding_r4\\textures\\metallic.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.002",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\varangian_barding_r4\\textures\\roughness.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.003",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\varangian_barding_r4\\textures\\normal.png",
+            "inputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Mix",
+            "type": "MIX",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Original fitted horse UVs",
+            "type": "UVMAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Source calibrated plate repeats",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Helmet_Nongold_Palette_R8",
+            "type": "MIX_RGB",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Fac": 0.5,
+              "Color1": [
+                0.07410000264644623,
+                0.01793999969959259,
+                0.01092000026255846,
+                1.0
+              ],
+              "Color2": [
+                0.120899997651577,
+                0.031199999153614044,
+                0.019500000402331352,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "RGB to BW",
+            "type": "RGBTOBW",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mameluke_R82b_Cataphract_R6_Front_Quarter_Armor_Simulated_Leath",
+    "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "properties": {},
+    "uvs": [],
+    "slots": [
+      {
+        "link": "DATA",
+        "name": "Cataphract_R10_Rider_Matching_Hem_Leather",
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.0,
+              "Roughness": 0.5
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\armour_albedo_gold.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_metallic_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.002",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_roughness_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Image Texture.003",
+            "type": "TEX_IMAGE",
+            "attribute": null,
+            "image": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_armour_torso_normal_1024.png",
+            "inputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Mix",
+            "type": "MIX",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "attribute": null,
+            "image": null,
+            "inputs": {
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "TEX_COORD",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.001",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          },
+          {
+            "name": "Vector Math.002",
+            "type": "VECT_MATH",
+            "attribute": null,
+            "image": null,
+            "inputs": {}
+          }
+        ]
+      }
+    ]
+  }
+]

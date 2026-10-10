@@ -1,0 +1,6 @@
+{
+  "stage": "library name list mutated into Object references by bpy load context",
+  "recipe_sha256": "a6f76d1ec46da93d6e40231b595e1108c15bcc2e84e7794be06b9894905c2198",
+  "saved_candidate": false,
+  "correction": "Assign a copy to dst.objects; retain immutable requested name sequence for naming/material assignment. Actual source geometry and carrier checks unchanged."
+}

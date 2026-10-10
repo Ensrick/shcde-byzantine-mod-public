@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r82\check.py", line 20, in <module>
+    (H/'saved_contacts.json').write_text(json.dumps(report,indent=2));assert not report['failed'],'target contacts failed; preserve candidate for diagnosis'
+                                                                             ^^^^^^^^^^^^^^^^^^^^
+AssertionError: target contacts failed; preserve candidate for diagnosis
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design/art/mameluke/design_r82/check.py', exiting.

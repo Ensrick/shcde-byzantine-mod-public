@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r82\transfer.py", line 35, in <module>
+    s.collection.objects.link(o);o.name='Mameluke_R82_'+n;o.hide_render=o.hide_viewport=False
+                                        ~~~~~~~~~~~~~~~^~
+TypeError: can only concatenate str (not "Object") to str
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design/art/mameluke/design_r82/transfer.py', exiting.
