@@ -1,0 +1,328 @@
+{
+  "schema": "vanguard-r138-measured-private-budget/1",
+  "successfulRuns": 62,
+  "observedMaximumPrivateBytes": 6273527808,
+  "initialCapGiB": 6.5,
+  "retryCapsGiB": [
+    8,
+    10
+  ],
+  "systemCommitReserveGiB": 3,
+  "maximumOwnedBlenderChildren": 2,
+  "rendererChanged": false,
+  "finisherChanged": false,
+  "modelChanged": false,
+  "gameWrites": false,
+  "receipts": [
+    {
+      "receipt": "alert_javelin_chevrons_gold_20261010_155235_157354",
+      "receiptSHA256": "d0a546df9929284bc839a72182168d1a7d51359007b6ff21a4319894fdcc654e",
+      "peakPrivateBytes": 6099066880
+    },
+    {
+      "receipt": "alert_javelin_chevrons_white_20261010_155158_269717",
+      "receiptSHA256": "66ed92a11e9a6f227e6f3949458c399d18e6890d4c19670cee694cdeabb64ea4",
+      "peakPrivateBytes": 6091059200
+    },
+    {
+      "receipt": "alert_javelin_chi_rho_gold_20261010_160203_186383",
+      "receiptSHA256": "8024af2db03156ea0b69c457fbb3d6a9a107fcb201ffce191f5d6fd5585363cc",
+      "peakPrivateBytes": 6162087936
+    },
+    {
+      "receipt": "alert_javelin_cross_bs_gold_20261010_155648_867074",
+      "receiptSHA256": "e059dd2e7225134c81c62d7cf7241d014d1f3b7b21451615e6d99681dcb0c7c6",
+      "peakPrivateBytes": 6106947584
+    },
+    {
+      "receipt": "alert_javelin_diagonal_gold_20261010_155509_230137",
+      "receiptSHA256": "2981940f89d9b79100bd4f8584858c3897a32d9d2d1ff1f9b9a77ffc3c2cc262",
+      "peakPrivateBytes": 6100221952
+    },
+    {
+      "receipt": "alert_javelin_diagonal_white_20261010_155420_491138",
+      "receiptSHA256": "86acf8943e98b141cd8a656d3d7949f060922e9d079644cb1deae72a2d3b4d91",
+      "peakPrivateBytes": 6102761472
+    },
+    {
+      "receipt": "alert_javelin_flower_border_20261010_160458_042941",
+      "receiptSHA256": "b1c9d378e2c91ab6e14f4d25cfeca8b5099db1f84dad53950c0b14427b7c2cb2",
+      "peakPrivateBytes": 5424693248
+    },
+    {
+      "receipt": "alert_javelin_four_discs_gold_20261010_155809_124202",
+      "receiptSHA256": "959487cc6d82865484d24af27adf836c3409f59771f5e5ccd0385c71a33527d0",
+      "peakPrivateBytes": 6091501568
+    },
+    {
+      "receipt": "alert_sword_chevrons_white_20261010_163143_371191",
+      "receiptSHA256": "63a693e12ff2a4d06e79efb32c3e2aa7d79d237455aee89b5d451a2db8096292",
+      "peakPrivateBytes": 6109859840
+    },
+    {
+      "receipt": "dig_chevrons_gold_20261010_142815_416511",
+      "receiptSHA256": "5e7c947279e44d555f4bb9807e7fc342d19ca20b352c0e7ed023ece878f513b7",
+      "peakPrivateBytes": 6198300672
+    },
+    {
+      "receipt": "dig_chevrons_white_20261010_142645_391252",
+      "receiptSHA256": "885a59c1ee257c452047bb93dafae1ffa79227255994814873ddba9ce036bbf2",
+      "peakPrivateBytes": 6205251584
+    },
+    {
+      "receipt": "dig_chi_rho_gold_20261010_144230_976034",
+      "receiptSHA256": "9c90ae821716d4defb0f348ce24b9f919cd60c61c675eb2476456cf5fd33fef1",
+      "peakPrivateBytes": 6268952576
+    },
+    {
+      "receipt": "dig_crescent_star_20261010_143600_506429",
+      "receiptSHA256": "e40da31e02631be24ea341b46a68ada87498d1ff425d478fdffba1066dfb7e5f",
+      "peakPrivateBytes": 6269784064
+    },
+    {
+      "receipt": "dig_cross_bs_gold_20261010_143430_182356",
+      "receiptSHA256": "23d2919bcd085b4797d8a9f0a8cab915f8460dddde4c0f29bb6d8f236529814a",
+      "peakPrivateBytes": 6197821440
+    },
+    {
+      "receipt": "dig_diagonal_gold_20261010_143126_811317",
+      "receiptSHA256": "21d72573ae45cf88253c4b42c4cfe55d18b0104a9d9570e301f6608a9ace9efd",
+      "peakPrivateBytes": 6207025152
+    },
+    {
+      "receipt": "dig_diagonal_white_20261010_142948_391799",
+      "receiptSHA256": "c7ad2142c0c1bbffe909c5778ebcc921bbc8fbf7b868c1d55b2e7dc87c6c6bef",
+      "peakPrivateBytes": 6200647680
+    },
+    {
+      "receipt": "dig_flower_border_20261010_143742_278135",
+      "receiptSHA256": "ea33ba034bdeba513c172aed23217ee6dc6c05417214cf6f6dec30e3b777a3ec",
+      "peakPrivateBytes": 6273527808
+    },
+    {
+      "receipt": "dig_four_discs_gold_20261010_143258_173025",
+      "receiptSHA256": "324c3844ab88caa52bdbc0d7e9945faa7073d1e89083f0f5d44321345fde13ae",
+      "peakPrivateBytes": 6207082496
+    },
+    {
+      "receipt": "rest_javelin_chevrons_gold_20261010_160753_599746",
+      "receiptSHA256": "fef3bca1569944ae6fd9b90a446291cb5c8f6cf77e551b56c1f119a69cf6b460",
+      "peakPrivateBytes": 6081626112
+    },
+    {
+      "receipt": "rest_javelin_chi_rho_gold_20261010_163621_612781",
+      "receiptSHA256": "b9a7ade73915c9bcd8ae9256ce90ff4a17a02da84a9774f5cf4abda11594d8cc",
+      "peakPrivateBytes": 6153293824
+    },
+    {
+      "receipt": "rest_javelin_crescent_star_20261010_162121_398870",
+      "receiptSHA256": "dc540c91183171ee17cf27818cec3006ebae9ef5d804b796db185cdea07ed65d",
+      "peakPrivateBytes": 6167912448
+    },
+    {
+      "receipt": "rest_javelin_cross_bs_gold_20261010_161702_677713",
+      "receiptSHA256": "bb9b2d0ae469fb4110ade129d3085cebf7a5687e608cb906470816dc1dc5281e",
+      "peakPrivateBytes": 6094045184
+    },
+    {
+      "receipt": "rest_javelin_diagonal_gold_20261010_161239_626079",
+      "receiptSHA256": "ef8352050eac0e57fb83dbc6d4e0e3adb17c9c69a3fb1c1ccfd32d1f000e4beb",
+      "peakPrivateBytes": 6092783616
+    },
+    {
+      "receipt": "rest_javelin_diagonal_white_20261010_160934_609282",
+      "receiptSHA256": "b9365bea22805899dbe29a9c6113e50f30b4af965457d0ac47dfce2020ec8305",
+      "peakPrivateBytes": 6086152192
+    },
+    {
+      "receipt": "rest_javelin_flower_border_20261010_163339_533799",
+      "receiptSHA256": "60d172c4b9def0be24d4b8520f474c0e102c7f62ea420643e00bca4adba2290b",
+      "peakPrivateBytes": 5418594304
+    },
+    {
+      "receipt": "rest_javelin_four_discs_gold_20261010_161747_450697",
+      "receiptSHA256": "444394a22898359c74dcefbad4235577cd50c41e59cf93e92f65d227c4e5dc73",
+      "peakPrivateBytes": 6102691840
+    },
+    {
+      "receipt": "sprint_javelin_chevrons_gold_20261010_152113_316862",
+      "receiptSHA256": "5ba96dcc0662a55798eee64230bca15bcd823e7b61ff939ab7afa2ae14dbee84",
+      "peakPrivateBytes": 6097317888
+    },
+    {
+      "receipt": "sprint_javelin_chevrons_white_20261010_151835_687871",
+      "receiptSHA256": "86cb4c1630acd5cfa12e1be5eb3738848a3f8dab4d4d6b06f188dac3eb71e9dc",
+      "peakPrivateBytes": 6091948032
+    },
+    {
+      "receipt": "sprint_javelin_chi_rho_gold_20261010_153042_784189",
+      "receiptSHA256": "337357291bead2ed0e21da93f0421f8ac553b5cf79d63336b8f24bdde33dbd6f",
+      "peakPrivateBytes": 6161186816
+    },
+    {
+      "receipt": "sprint_javelin_crescent_star_20261010_152758_174238",
+      "receiptSHA256": "76694f7824ac06e0d56a5bbad2603773fa7d2bad42de223bb040b409dd0b2905",
+      "peakPrivateBytes": 6161784832
+    },
+    {
+      "receipt": "sprint_javelin_cross_bs_gold_20261010_152521_027090",
+      "receiptSHA256": "0559069947f5901647d27cb19e2dba9d1aad2369a76626d9b12d12e2813ee47d",
+      "peakPrivateBytes": 6096613376
+    },
+    {
+      "receipt": "sprint_javelin_diagonal_gold_20261010_152405_159434",
+      "receiptSHA256": "fae20ff0a520199bde231b509d425c9c493a4da4c863d366bec8414560a124b5",
+      "peakPrivateBytes": 6075375616
+    },
+    {
+      "receipt": "sprint_javelin_diagonal_white_20261010_152128_323904",
+      "receiptSHA256": "fc3a8dd8a204a0b62886423724b364104cca876f815c79a34528f474bbc06f4e",
+      "peakPrivateBytes": 6082478080
+    },
+    {
+      "receipt": "sprint_javelin_flower_border_20261010_152919_450420",
+      "receiptSHA256": "f4655c15ddbff7978ca62124c160843887b1b10bb63c748f4500dfd63fdb9418",
+      "peakPrivateBytes": 6160531456
+    },
+    {
+      "receipt": "sprint_javelin_four_discs_gold_20261010_152640_628959",
+      "receiptSHA256": "aef63a5a455da82c4fcfeef572a536d3c25a8352f893801d6933bd94cb1bd0de",
+      "peakPrivateBytes": 6095007744
+    },
+    {
+      "receipt": "sprint_sword_chevrons_gold_20261010_153616_026161",
+      "receiptSHA256": "ee3644f4d6862cd3eb6efb7ab569bde5072ece8b3021d6c03c01a78289e536fd",
+      "peakPrivateBytes": 6091010048
+    },
+    {
+      "receipt": "sprint_sword_chevrons_white_20261010_153339_889940",
+      "receiptSHA256": "5e4ad22387cd1a0cef9355172745454d8a525b06bd99cf64d49eefc9080d5e46",
+      "peakPrivateBytes": 6089170944
+    },
+    {
+      "receipt": "sprint_sword_chi_rho_gold_20261010_154933_929752",
+      "receiptSHA256": "b05b41e5ae5ad33e188f1c438b6c211e00cc90653f293af36d60de6b76fa98c9",
+      "peakPrivateBytes": 6158503936
+    },
+    {
+      "receipt": "sprint_sword_crescent_star_20261010_154659_434108",
+      "receiptSHA256": "8b2b2ea66d1087f8bc443e5232fa001a1ac6d7223a1b76aba5d0488752e7cbde",
+      "peakPrivateBytes": 6169575424
+    },
+    {
+      "receipt": "sprint_sword_cross_bs_gold_20261010_154410_184644",
+      "receiptSHA256": "baab0d3d598179d430b54ce439043f52744fe51b913ed66156d0c8bab02956f7",
+      "peakPrivateBytes": 6085267456
+    },
+    {
+      "receipt": "sprint_sword_diagonal_gold_20261010_154154_705701",
+      "receiptSHA256": "68d8cf51055a3f88844d3fa9943cbdc9e48c28426186ab6006ef02351bb96651",
+      "peakPrivateBytes": 6092144640
+    },
+    {
+      "receipt": "sprint_sword_diagonal_white_20261010_153911_244101",
+      "receiptSHA256": "21e144900eaa7c587015ac46374c519db601ed3a64dc65172130f544b7fb2472",
+      "peakPrivateBytes": 6091972608
+    },
+    {
+      "receipt": "sprint_sword_flower_border_20261010_154828_781234",
+      "receiptSHA256": "dd9eda6f3ed511815c7bf87c0e393ed7e5dec2b5f40d707792c01bd74c0dc42f",
+      "peakPrivateBytes": 6157848576
+    },
+    {
+      "receipt": "sprint_sword_four_discs_gold_20261010_154542_525551",
+      "receiptSHA256": "6a50f9e8364c6f9a4f5a9020df27711f0ed3786965812ee9fabe4ea0f22314d1",
+      "peakPrivateBytes": 6095630336
+    },
+    {
+      "receipt": "walk_javelin_chevrons_gold_20261010_144355_644915",
+      "receiptSHA256": "50e239c5503eb6808b5f7bbb0425274d8c7a8433870d3f96d4be33a977d517ed",
+      "peakPrivateBytes": 6081753088
+    },
+    {
+      "receipt": "walk_javelin_chevrons_white_20261010_143926_136176",
+      "receiptSHA256": "594b58a4dd773dc4d6197d2d8fea03fc33a7b8a02c2990c62c10291b0dafb5fc",
+      "peakPrivateBytes": 6078050304
+    },
+    {
+      "receipt": "walk_javelin_chi_rho_gold_20261010_145605_910580",
+      "receiptSHA256": "e347ca63038a068156ac5d1f702aa35b9e8895be4e9054e3f5ea51efa79ecc92",
+      "peakPrivateBytes": 6144557056
+    },
+    {
+      "receipt": "walk_javelin_crescent_star_20261010_145427_919072",
+      "receiptSHA256": "be868d419b3eeea672cc2b7f6ad6a87419e1dad885796b7cc0989a32b2e16900",
+      "peakPrivateBytes": 6174068736
+    },
+    {
+      "receipt": "walk_javelin_cross_bs_gold_20261010_145132_383918",
+      "receiptSHA256": "bba69d85ab106543f533d34ab9b0eca23a19bde9fde24886e9d73418bbe7e09a",
+      "peakPrivateBytes": 6105763840
+    },
+    {
+      "receipt": "walk_javelin_diagonal_gold_20261010_144727_004240",
+      "receiptSHA256": "92231a6b191e472998f71177b8dfb161a5fe5e597f352ca17ec94f95033d4b45",
+      "peakPrivateBytes": 6086336512
+    },
+    {
+      "receipt": "walk_javelin_diagonal_white_20261010_144711_053393",
+      "receiptSHA256": "baa7ea71eb02a754e4743dbb295bad17556a78d06fe48e93d041108f193cf6e1",
+      "peakPrivateBytes": 6085103616
+    },
+    {
+      "receipt": "walk_javelin_flower_border_20261010_145428_280800",
+      "receiptSHA256": "fc668191555fc271ba37b6d7496fc9aff83a7585808f82814d297957b8e38a3e",
+      "peakPrivateBytes": 6176415744
+    },
+    {
+      "receipt": "walk_javelin_four_discs_gold_20261010_145132_386548",
+      "receiptSHA256": "3f8784c71c104d8cc8b61ce97ffeed2180ec971f284b969c8f26d13cc510dbb6",
+      "peakPrivateBytes": 6095732736
+    },
+    {
+      "receipt": "walk_sword_chevrons_gold_20261010_150838_422005",
+      "receiptSHA256": "fdbcd336b9bc389283152d704b2b7b7d6203c78ded799f3283fef87e64e1bd2c",
+      "peakPrivateBytes": 6095822848
+    },
+    {
+      "receipt": "walk_sword_chevrons_white_20261010_150838_320380",
+      "receiptSHA256": "1016e17101b4d4909cf724d1064be5aae03e2fdf505d424d55c95665ee977130",
+      "peakPrivateBytes": 6089080832
+    },
+    {
+      "receipt": "walk_sword_chi_rho_gold_20261010_151824_132476",
+      "receiptSHA256": "95aa97d86135984201f0e358c544236ac8906f79801a297543211d8f820d17d4",
+      "peakPrivateBytes": 6152839168
+    },
+    {
+      "receipt": "walk_sword_crescent_star_20261010_151529_967936",
+      "receiptSHA256": "c38add7b63b852da75eb0a232f72ad2d5481654e45a5a829214cbcf241b446fa",
+      "peakPrivateBytes": 6167625728
+    },
+    {
+      "receipt": "walk_sword_cross_bs_gold_20261010_151245_755396",
+      "receiptSHA256": "c2cc155ea4ea89ac3be5340bcbface35ac990c2456b341df82525cd538584d3b",
+      "peakPrivateBytes": 6089932800
+    },
+    {
+      "receipt": "walk_sword_diagonal_gold_20261010_150854_281422",
+      "receiptSHA256": "fea1f99545c5bd79553e8c510e88c31f06189286bd7e7cfd3c775ab97165a2ff",
+      "peakPrivateBytes": 6078066688
+    },
+    {
+      "receipt": "walk_sword_diagonal_white_20261010_150838_870686",
+      "receiptSHA256": "dd9239c5998820374cbfaeb60346cd3ea3443fc52a3be976a64c73fad3ccac3c",
+      "peakPrivateBytes": 6084415488
+    },
+    {
+      "receipt": "walk_sword_flower_border_20261010_151529_967936",
+      "receiptSHA256": "da363c1e44c5785ebd7322da54763a589901838b688e3efb0252c9ab3ba1491a",
+      "peakPrivateBytes": 6161465344
+    },
+    {
+      "receipt": "walk_sword_four_discs_gold_20261010_151245_755396",
+      "receiptSHA256": "bf0060df59e94fe621220896de2367ac431c63512d4e2ac561992ac06fadc65f",
+      "peakPrivateBytes": 6083497984
+    }
+  ]
+}

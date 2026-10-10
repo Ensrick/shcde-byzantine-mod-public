@@ -11,7 +11,8 @@ import commit_budget
 H=Path(__file__).resolve().parent;R=H.parents[2]
 sys.path.insert(0,str(H.parent/'game_ready_r135'));import resources
 ap=argparse.ArgumentParser();ap.add_argument('--plan',type=Path,required=True)
-ap.add_argument('--triangle',action='store_true');ap.add_argument('--workers',type=int,choices=[1,2,4],default=4);a=ap.parse_args()
+ap.add_argument('--triangle',action='store_true');ap.add_argument('--workers',type=int,choices=[1,2,4],default=4)
+ap.add_argument('--private-gib',type=float,choices=[6.5,8,10],default=8);a=ap.parse_args()
 plan=json.loads(a.plan.read_text());O=Path(plan['output'])
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 provider=H.parent/'game_ready_r135/resume_pattern_banks.py'
@@ -34,7 +35,7 @@ def export(group,pattern):
  inputs(group)
  key=pattern['key'];raw=O/'raw'/key/group['name'];done=O/'frames'/key/group['name']
  if complete(done,group,True):print('REUSED',group['name'],key,flush=True);return
- cap_gib=8
+ cap_gib=a.private_gib
  while not complete(raw,group):
   for f in raw.glob('*.png'):
    with Image.open(f) as im:im.verify()
@@ -51,7 +52,7 @@ def export(group,pattern):
    with gate:del active[job]
   if result.returncode:
    rec=json.loads((job/'run.json').read_text());tail=(job/'native.log').read_text(errors='replace')[-16000:]
-   if rec['stoppedReason']=='Owned child private-memory cap' and cap_gib==8:cap_gib=10
+   if rec['stoppedReason']=='Owned child private-memory cap' and cap_gib<10:cap_gib=8 if cap_gib<8 else 10
    else:assert rec['stoppedReason']=='Remaining commit reserve' or 'RuntimeError: RESOURCE GATE refuses new work:' in tail,('Unexpected failure retained; stop',job)
    print('RESOURCE retry; owned partial files/log retained',job,flush=True);continue
   assert complete(raw,group)
