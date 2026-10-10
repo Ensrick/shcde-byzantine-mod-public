@@ -17,9 +17,12 @@ Confirmed behavior:
 - Attacks remain target-height thrusts; bow use still changes equipment instantly.
   This does not reopen the rejected manual ranged/melee mode or draw/stow animation.
 
-Status: OPEN, not yet animated/exported/installed. This is separate from the
-seven-pattern static shield preview. The current installed R138 snap and failed
-shooting layer/variants/back-spear integration remain recorded and unaccepted.
+Status, 2026-10-10: OPEN. Separate complete native attentive and start/gallop/stop
+actions are built and under 3D review in this folder; see README.md and exact
+native/cloth/render receipts. They have not been exported or installed. This is
+separate from the seven-pattern shield appearance approval. The current installed
+R138 snap and failed shooting layer/variants/back-spear integration remain
+recorded and unaccepted. Numerical candidate checks are not author acceptance.
 
 Current source-path finding (read-only inspection):
 `runtime/border-rider-actions/src/ActionRouter.cs` routes native horse slots

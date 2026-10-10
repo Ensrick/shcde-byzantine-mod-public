@@ -1,0 +1,74 @@
+{
+  "schema": "border-rider-r142-complete-native-review/1",
+  "date": "2026-10-10",
+  "state": "PROPOSED \u2014 author review pending",
+  "scope": "Only upright attentive carry and complete spear movement entry/stop audition, original relaxed source retained.",
+  "sources": {
+    "movement": "movement2_shot_receipt.json",
+    "attentive": "attentive_shot_receipt.json"
+  },
+  "native_phase_checks": 930,
+  "checked_cloth_frames": {
+    "movement": 176,
+    "attentive": 352
+  },
+  "cloth_surface_crossings": 0,
+  "actual_native_render_frames": 717,
+  "background_rgb": [
+    139,
+    139,
+    139
+  ],
+  "evidence": {
+    "inputs.json": "c6baddbddfdafd4ba7b7c9292b90affec0b17cf9cd5c1a8e1fcaab1ccadd2d2d",
+    "attentive_native_receipt.json": "f65e0c9d79b12689c0345f8a20ad4153c39ef0adc8c1af8eac68f12c5b2ced45",
+    "entry_gallop_stop_native_receipt.json": "c5b23aba29bf25feb90c6fd563830e56610782dfee8bc8679a135973441d2e31",
+    "independent_native_verification.json": "d7314133de870362e04b19bba1afd2c25a84977daf4c5e333d058c1744cde714",
+    "entry_gallop_stop_cape_provenance.json": "9f3434f036cca5148d9549791882646231ec86dcd0ead28623a7936666d1e6a2",
+    "attentive_cape_provenance.json": "a0fd4558a53921b2401dacd05cc109c08360d4b1a200949b44638e2e010b0895",
+    "movement_shot_receipt.json": "3e9d50765faf8c88090fd21b8bce543ac9cd561b430d73615c8c8b77a2a91b27",
+    "movement2_shot_receipt.json": "a99c74c05be2e9a22cade24f7cdfb712fd1b2c456033888a5a7756ed9b812145",
+    "attentive_shot_receipt.json": "bf15f35eb68c7660d217933a216f9d592e2a8ef6e90c689a8115d5ca53bdf7b5",
+    "entry_gallop_stop_full_render_manifest.json": "f769c404ac4c6f6a16f57a2c6172f8a182adf8b18daa367a9046a35cfe779be3",
+    "attentive_full_render_manifest.json": "117d720000fc1a1e8a7a7f1169da6fadd570f04f6ede35b7d06eebdab630d724",
+    "entry_gallop_stop_full_layout_manifest.json": "8c3eeb857599ba4675df234bd9c71715dc9f0560c2fcf1cd97524c6880e75e54",
+    "attentive_full_layout_manifest.json": "324d96d359361b594149cc06b42edf06e599553f88d5dbb6132605047ea80100",
+    "armproof_manifest.json": "40d93875b3059e4f5ea9be2db8b17cec33a4b59b58f2640e504fbc4cff471632"
+  },
+  "media": {
+    "whole_arm_before_after.jpg": "46b3065e2568ea8307760d22d32513693c56626daef10974ec89d3047e0e74a9",
+    "entry_gallop_stop_full_phases.jpg": "7dcf054654386df2f60d768d13056af8ec00aa7fae36d626eb9dec2d3d9018d8",
+    "entry_gallop_stop_three_angles.gif": "931df93f317a66b83279eadd71ae4f598122b85be8a9739435cfb932ed5393b5",
+    "entry_gallop_stop_quarter.gif": "926dffd448b72da7d1d2d687342e037bc3de4974aa9ddbb782ced3d78ece2c84",
+    "entry_gallop_stop_gif_decoded.jpg": "23e793daeafa478ce52dc5cae538e398ab0e6ca3840c748bde4ed2452dee051d",
+    "attentive_full_phases.jpg": "787c0ea7bab5230ce1f854d987a3a0d6633d7d0c3eff256f6f61505839e5f7cd",
+    "attentive_three_angles.gif": "7b380da31e39cba7d11d63918c24329c1fa23504c4fb912c67d2800aec145b43",
+    "attentive_quarter.gif": "9087834c7462b61c3e8f165c86666d40d47ef12e52b0fef9ec5830b0dc82c8a9",
+    "attentive_gif_decoded.jpg": "77803930c15278bbc850688a5acee0cac08a00c2ba94a507cc9030cad1e66671"
+  },
+  "recipes": {
+    "cape_actual_armor_trial.py": "efdac607293523ac99998d947e5e3fb66256d726e8a0fd40214296298b473202",
+    "cape_stage.py": "2bddba837a7a1249228fa784374ac47c255a5120504968b70bbf4a6660599c7c",
+    "compose_review.py": "2837f62f8cbd6254675db45db2d564f4e81a47f2b80e9c82f72f1232f252d816",
+    "finalize_review.py": "085aa68156b6b118163e888e57d57251497466150267f7dc5bef4ecb9a10d81c",
+    "prepare_native.py": "4b75140f45f837303b766687e0329b3db234b4a121205b8113a5bd982e0bdaba",
+    "render_armproof.py": "f20a0b32b9216f073babc70c75f51a1a8b7b0cd3fccf190d00ec826924cb92d7",
+    "render_preview.py": "612fe1d61373ce1b84856c80189ee92d4b6fcbeb6c648674d4f31d49bcf12fb0",
+    "verify_native.py": "cff4864e02579799a3b0917bd96b78fea2819a80c827cc8f16f004a5045a19f3"
+  },
+  "protected_shield_approval": "art/border_rider/review/sentinel_shields_r141/AUTHOR_APPROVAL_2026-10-10.json",
+  "protected_shield_approval_sha256": "39896e591eaca8f83b8c26ad18b20d1e149f1391cfc7490b68f342b602a1ff2a",
+  "first_movement_cape_bake": "Diagnostic retained:173 armor triangle pairs; additional exact animated armor collider cleared them in the separate second bake.",
+  "native_body_endpoints_match": true,
+  "cloth_loop_endpoints_certified": false,
+  "runtime_routes_changed": false,
+  "sprites_exported": false,
+  "installed": false,
+  "remaining": [
+    "Author playback verdict",
+    "Cloth/gait joins for arbitrary entry/cancel/stop phase",
+    "Native shared-clock routing and interrupt coverage",
+    "Final directional/coats/shields export and live acceptance",
+    "Separate shooting duplicate/back-spear corrections"
+  ]
+}

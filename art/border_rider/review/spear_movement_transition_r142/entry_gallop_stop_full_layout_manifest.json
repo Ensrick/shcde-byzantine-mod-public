@@ -1,0 +1,36 @@
+{
+  "schema": "r142-neutral-review-layout/1",
+  "kind": "entry_gallop_stop",
+  "mode": "full",
+  "background_rgb": [
+    139,
+    139,
+    139
+  ],
+  "source_manifest_sha256": "f769c404ac4c6f6a16f57a2c6172f8a182adf8b18daa367a9046a35cfe779be3",
+  "source_rgba_pixels_preserved_before_layout": true,
+  "no_lighting_or_material_edits": true,
+  "outputs": [
+    {
+      "file": "entry_gallop_stop_full_phases.jpg",
+      "sha256": "7dcf054654386df2f60d768d13056af8ec00aa7fae36d626eb9dec2d3d9018d8"
+    },
+    {
+      "file": "entry_gallop_stop_three_angles.gif",
+      "sha256": "931df93f317a66b83279eadd71ae4f598122b85be8a9739435cfb932ed5393b5",
+      "frames": 73,
+      "seconds": 5.3
+    },
+    {
+      "file": "entry_gallop_stop_quarter.gif",
+      "sha256": "926dffd448b72da7d1d2d687342e037bc3de4974aa9ddbb782ced3d78ece2c84",
+      "source_frames": 73,
+      "decoded_frames": 73
+    },
+    {
+      "file": "entry_gallop_stop_gif_decoded.jpg",
+      "sha256": "23e793daeafa478ce52dc5cae538e398ab0e6ca3840c748bde4ed2452dee051d"
+    }
+  ],
+  "installed": false
+}

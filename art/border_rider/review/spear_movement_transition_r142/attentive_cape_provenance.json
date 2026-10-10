@@ -1,0 +1,51 @@
+{
+  "schema": "r142-native-cape-input/1",
+  "kind": "attentive",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\upright_relaxed_cape_r137\\_work\\segmented\\idle_loop_fit.blend",
+  "source_sha256": "ed2dd6841af89bd61cb87a744b489a04164df290748f57feddfeb3e79d7e10c3",
+  "source_frame": 1691,
+  "source_mesh": "BR_R89_Loop_Fitted_Cloth",
+  "native_vertices": 735,
+  "seed": "art/border_rider/review/spear_movement_transition_r142/_work/attentive_cape_seed.npz",
+  "seed_sha256": "cef74dd91d45faca2029a37419338256fc11bf2f4c3aaca227c836e5119dd49d",
+  "chest_transport": [
+    [
+      1.0000001192092896,
+      -4.001776687800884e-11,
+      -2.7466739993542433e-10,
+      5.093170329928398e-10
+    ],
+    [
+      -9.458744898438454e-11,
+      0.9993914365768433,
+      0.03489965945482254,
+      -0.06074544042348862
+    ],
+    [
+      -5.275069270282984e-10,
+      -0.03489943593740463,
+      0.9993909597396851,
+      -0.009453424252569675
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "native_action_sha256": "2183c20c482e93d2fbf2207f799af4891f9fb2afafd34f6583c54957ab6a587f",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\spear_movement_transition_r142\\_work\\segmented\\attentive_full_cycles6.blend",
+  "candidate_sha256": "ecb2708321f8b4f15c962502a8f5749f1d995e5bd645946abaeef6c385fdad88",
+  "max_contacts": {
+    "armor": 0,
+    "arms": 0,
+    "horse": 0,
+    "quiver": 0,
+    "spear": 0,
+    "shield": 0
+  },
+  "scope": "Fresh native cloth bake for complete review; no source geometry, hands, mounts or material changes.",
+  "cloth_loop_certified": false,
+  "installed": false
+}

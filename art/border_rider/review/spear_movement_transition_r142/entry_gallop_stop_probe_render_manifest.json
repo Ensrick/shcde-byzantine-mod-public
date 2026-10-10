@@ -1,0 +1,408 @@
+{
+  "schema": "r142-native-review-frames/1",
+  "kind": "entry_gallop_stop",
+  "mode": "probe",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\spear_movement_transition_r142\\_work\\segmented\\movement_full_cycles6.blend",
+  "candidate_sha256": "298facc40ff48e8f386dc400548b6543f8d23305562705c16688bcbb2e97f23d",
+  "source_fps": 30,
+  "preview_fps": 15,
+  "views": {
+    "quarter": [
+      1,
+      1,
+      -0.25
+    ],
+    "spear_side": [
+      1,
+      0,
+      -0.2
+    ],
+    "game": [
+      -0.6,
+      1,
+      -0.67
+    ]
+  },
+  "target": [
+    0,
+    0,
+    1.7
+  ],
+  "orthographic_scale": 5.3,
+  "resolution": [
+    600,
+    680
+  ],
+  "lighting": "hoplite-b",
+  "samples": 24,
+  "active_camera_meshes": [
+    "BR_R89_Chest_Clasp",
+    "BR_R89_Neckline_Closure",
+    "BR_R89_Display_Male_Peasant_Arms",
+    "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+    "BR_R89_Display_Kenchoo_Sphere",
+    "BR_R89_Display_Kenchoo_Sphere.001",
+    "BR_R89_Display_BR_Quiver",
+    "BR_R89_Display_BR_Tack",
+    "BR_R89_Display_BR_Spear",
+    "BR_R89_Display_BR_R30_Fitted_Harness",
+    "BR_R89_Display_BR_R30_Reins",
+    "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+    "BR_R89_Display_Warrior_Part_Upper",
+    "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live",
+    "BR_R89_Display_Warrior_Part_Skirt_R_R44_Live",
+    "BR_R89_Display_Warrior_Part_Leg_L_R44_Live",
+    "BR_R89_Display_Warrior_Part_Leg_R_R44_Live",
+    "BR_R89_Display_R133_VikingShieldHandle",
+    "BR_R89_Display_R133_VikingShieldWood",
+    "BR_R89_Display_R133_VikingShielRIm",
+    "BR_R89_Display_R136_Case",
+    "BR_R89_Display_R136_Cased_Bow",
+    "BR_R89_Display_R136_Case_Lip",
+    "BR_R89_Display_R136_Case_String",
+    "BR_R89_Display_R136_Saddle_Strap_1",
+    "BR_R89_Display_R136_Saddle_Strap_2",
+    "BR_R89_Native_Cloth_Display"
+  ],
+  "frames": [
+    {
+      "view": "quarter",
+      "phase": 0,
+      "native_frame": 91,
+      "time_s": 0.0,
+      "file": "frames/entry_gallop_stop/quarter_000.png",
+      "sha256": "6cfa4745d5208b059d2bc4631551d2d00a6b4df0f718ea46fa45635ae8910a5d"
+    },
+    {
+      "view": "quarter",
+      "phase": 18,
+      "native_frame": 109,
+      "time_s": 0.6,
+      "file": "frames/entry_gallop_stop/quarter_018.png",
+      "sha256": "4eddb9c1b2f2a39857ee015282b434d4c90e417c56320d555b51ba98cc63ed89"
+    },
+    {
+      "view": "quarter",
+      "phase": 24,
+      "native_frame": 115,
+      "time_s": 0.8,
+      "file": "frames/entry_gallop_stop/quarter_024.png",
+      "sha256": "38e3e6261b5052ea2f714f7cb9d41cb20727a10afd92eb71c630d794b88c3a5c"
+    },
+    {
+      "view": "quarter",
+      "phase": 30,
+      "native_frame": 121,
+      "time_s": 1.0,
+      "file": "frames/entry_gallop_stop/quarter_030.png",
+      "sha256": "26aa5526cf4b1c7a785a7bc264adeb7952bcde4614dfc670eb269e6a181e3fdd"
+    },
+    {
+      "view": "quarter",
+      "phase": 36,
+      "native_frame": 127,
+      "time_s": 1.2,
+      "file": "frames/entry_gallop_stop/quarter_036.png",
+      "sha256": "e790dece5845debeaa2d2d14aa32b1a22002ec4ff324723ae58188db3ae8625f"
+    },
+    {
+      "view": "quarter",
+      "phase": 42,
+      "native_frame": 133,
+      "time_s": 1.4,
+      "file": "frames/entry_gallop_stop/quarter_042.png",
+      "sha256": "dc54217dedc6b21020bddbb75e844b0e5b740bb8ba46f1bb485f4e004fd9f5a8"
+    },
+    {
+      "view": "quarter",
+      "phase": 54,
+      "native_frame": 145,
+      "time_s": 1.8,
+      "file": "frames/entry_gallop_stop/quarter_054.png",
+      "sha256": "6708ef0423261cde15a371c208fbf2d4c0d247d9bf5958219bcb1510ead3018f"
+    },
+    {
+      "view": "quarter",
+      "phase": 66,
+      "native_frame": 157,
+      "time_s": 2.2,
+      "file": "frames/entry_gallop_stop/quarter_066.png",
+      "sha256": "5eb43fd6ee4fb4b93763fe4aabfc685f4791c3d39a0b6cd3716045ac0737582f"
+    },
+    {
+      "view": "quarter",
+      "phase": 84,
+      "native_frame": 175,
+      "time_s": 2.8,
+      "file": "frames/entry_gallop_stop/quarter_084.png",
+      "sha256": "5cdb564ea0c1566f505bc86c30a48771408646ce6736f1b9a0cd9c9d7ef250f4"
+    },
+    {
+      "view": "quarter",
+      "phase": 90,
+      "native_frame": 181,
+      "time_s": 3.0,
+      "file": "frames/entry_gallop_stop/quarter_090.png",
+      "sha256": "680cacf8ca6674237a736b220f1a43c12c87aed2e8dbfe5d405ff75bfe64b66a"
+    },
+    {
+      "view": "quarter",
+      "phase": 96,
+      "native_frame": 187,
+      "time_s": 3.2,
+      "file": "frames/entry_gallop_stop/quarter_096.png",
+      "sha256": "ea80b7454b6d33b27ba944b952cc310091bbee71fb0246c815b288edda8f4d1a"
+    },
+    {
+      "view": "quarter",
+      "phase": 108,
+      "native_frame": 199,
+      "time_s": 3.6,
+      "file": "frames/entry_gallop_stop/quarter_108.png",
+      "sha256": "abe4a2a2d997165f812c80140e0923b725e21e413b2e206b3015bfd980766448"
+    },
+    {
+      "view": "quarter",
+      "phase": 114,
+      "native_frame": 205,
+      "time_s": 3.8,
+      "file": "frames/entry_gallop_stop/quarter_114.png",
+      "sha256": "a0f167c99283f2dc8a10bc7a63540f959d4a896eb2e343306bb78840bc1e2300"
+    },
+    {
+      "view": "quarter",
+      "phase": 144,
+      "native_frame": 235,
+      "time_s": 4.8,
+      "file": "frames/entry_gallop_stop/quarter_144.png",
+      "sha256": "9b94d9d96641de26161684d00c8dee3bfd99b1af13b9ad6225db96bc86fe9405"
+    },
+    {
+      "view": "spear_side",
+      "phase": 0,
+      "native_frame": 91,
+      "time_s": 0.0,
+      "file": "frames/entry_gallop_stop/spear_side_000.png",
+      "sha256": "d01ce37286dcda4e788e1038446e5e6e018af87f871e477df4dfa811ecac6c1f"
+    },
+    {
+      "view": "spear_side",
+      "phase": 18,
+      "native_frame": 109,
+      "time_s": 0.6,
+      "file": "frames/entry_gallop_stop/spear_side_018.png",
+      "sha256": "7e8940c1f87c0bccf34354204f380297a6ae2a2826e950a91be33f58aa02f970"
+    },
+    {
+      "view": "spear_side",
+      "phase": 24,
+      "native_frame": 115,
+      "time_s": 0.8,
+      "file": "frames/entry_gallop_stop/spear_side_024.png",
+      "sha256": "c9132c232a41be0acfc0c9e4ee22bf1c61ad94f5a487170540fafe403102d860"
+    },
+    {
+      "view": "spear_side",
+      "phase": 30,
+      "native_frame": 121,
+      "time_s": 1.0,
+      "file": "frames/entry_gallop_stop/spear_side_030.png",
+      "sha256": "dd7be0feb285bfab8154978230e05fc9125a83a2406a615602a011e1d401272f"
+    },
+    {
+      "view": "spear_side",
+      "phase": 36,
+      "native_frame": 127,
+      "time_s": 1.2,
+      "file": "frames/entry_gallop_stop/spear_side_036.png",
+      "sha256": "b2b464214398c958a38401cb378042ca7d2e058abf0f3a4a971d5b69e409e235"
+    },
+    {
+      "view": "spear_side",
+      "phase": 42,
+      "native_frame": 133,
+      "time_s": 1.4,
+      "file": "frames/entry_gallop_stop/spear_side_042.png",
+      "sha256": "80673394e20ae7e9b7ca5caed9263fdf218063cb55a26be7bbfc1c0d8afa5556"
+    },
+    {
+      "view": "spear_side",
+      "phase": 54,
+      "native_frame": 145,
+      "time_s": 1.8,
+      "file": "frames/entry_gallop_stop/spear_side_054.png",
+      "sha256": "7d8ba7ed6dde941bd7a3187c97f4377d66929e46f191bc8d2015164574454bb4"
+    },
+    {
+      "view": "spear_side",
+      "phase": 66,
+      "native_frame": 157,
+      "time_s": 2.2,
+      "file": "frames/entry_gallop_stop/spear_side_066.png",
+      "sha256": "a5adcf58c4e3f0fc5de7735a667ab11e6439cec94b554c3845b0633f08e490d6"
+    },
+    {
+      "view": "spear_side",
+      "phase": 84,
+      "native_frame": 175,
+      "time_s": 2.8,
+      "file": "frames/entry_gallop_stop/spear_side_084.png",
+      "sha256": "2ba796cd7c87baeb69d640c31ea1226ccbad4271a7c028a7b1c8f1eee5031c59"
+    },
+    {
+      "view": "spear_side",
+      "phase": 90,
+      "native_frame": 181,
+      "time_s": 3.0,
+      "file": "frames/entry_gallop_stop/spear_side_090.png",
+      "sha256": "ceb082bf015a921d96b57938c0b994703af6ce4aa623ffa9178b3e323fd5449a"
+    },
+    {
+      "view": "spear_side",
+      "phase": 96,
+      "native_frame": 187,
+      "time_s": 3.2,
+      "file": "frames/entry_gallop_stop/spear_side_096.png",
+      "sha256": "7f3082d8f82831d65a41f43e7b4fcfefa3c298d820b855add7f5a73a4be79064"
+    },
+    {
+      "view": "spear_side",
+      "phase": 108,
+      "native_frame": 199,
+      "time_s": 3.6,
+      "file": "frames/entry_gallop_stop/spear_side_108.png",
+      "sha256": "708e225e220ff60e654a818bdc9a4105af9ede7d86072c22d0c01af1b020c745"
+    },
+    {
+      "view": "spear_side",
+      "phase": 114,
+      "native_frame": 205,
+      "time_s": 3.8,
+      "file": "frames/entry_gallop_stop/spear_side_114.png",
+      "sha256": "b2c712fe53f4b52252d9d441d8c284798edd7906532fbd2c81e7e84836908246"
+    },
+    {
+      "view": "spear_side",
+      "phase": 144,
+      "native_frame": 235,
+      "time_s": 4.8,
+      "file": "frames/entry_gallop_stop/spear_side_144.png",
+      "sha256": "f214400046a0e859ab54214a81148e243ea04c98ca106c521710c3e743b2a5ef"
+    },
+    {
+      "view": "game",
+      "phase": 0,
+      "native_frame": 91,
+      "time_s": 0.0,
+      "file": "frames/entry_gallop_stop/game_000.png",
+      "sha256": "96a4d06245f0789028054413943d5f49f4158821d6f9207a4a7c846695005b46"
+    },
+    {
+      "view": "game",
+      "phase": 18,
+      "native_frame": 109,
+      "time_s": 0.6,
+      "file": "frames/entry_gallop_stop/game_018.png",
+      "sha256": "fce27a258cc5e3fdd856bdc0482c2adf8d3a3e250aa7483ebde98a407abda8f0"
+    },
+    {
+      "view": "game",
+      "phase": 24,
+      "native_frame": 115,
+      "time_s": 0.8,
+      "file": "frames/entry_gallop_stop/game_024.png",
+      "sha256": "103a2fd184104c0219b04200b375f1c549f5acd423b9a9b84aadd93f94628c0a"
+    },
+    {
+      "view": "game",
+      "phase": 30,
+      "native_frame": 121,
+      "time_s": 1.0,
+      "file": "frames/entry_gallop_stop/game_030.png",
+      "sha256": "fdd54fd9cad6313aff845d1429d5a224771f07a475f73eb55c158de3e5b5d3c4"
+    },
+    {
+      "view": "game",
+      "phase": 36,
+      "native_frame": 127,
+      "time_s": 1.2,
+      "file": "frames/entry_gallop_stop/game_036.png",
+      "sha256": "3b9bc0784d48ed5f3761e88907201b3607ad9f3591af09857107f765dd4201cb"
+    },
+    {
+      "view": "game",
+      "phase": 42,
+      "native_frame": 133,
+      "time_s": 1.4,
+      "file": "frames/entry_gallop_stop/game_042.png",
+      "sha256": "00867563d95ea04a8f43d593fb7066ff82adb810a5d44670388d269ee6e5c344"
+    },
+    {
+      "view": "game",
+      "phase": 54,
+      "native_frame": 145,
+      "time_s": 1.8,
+      "file": "frames/entry_gallop_stop/game_054.png",
+      "sha256": "a418f67af53973a9aa8034ac26a37f28c83f93482d4628b58122a21940aa813b"
+    },
+    {
+      "view": "game",
+      "phase": 66,
+      "native_frame": 157,
+      "time_s": 2.2,
+      "file": "frames/entry_gallop_stop/game_066.png",
+      "sha256": "115c8a025925ee5c2b6aeeb903d6d84f72580de78c8eaad1b34594fb664103ae"
+    },
+    {
+      "view": "game",
+      "phase": 84,
+      "native_frame": 175,
+      "time_s": 2.8,
+      "file": "frames/entry_gallop_stop/game_084.png",
+      "sha256": "68e006a24901f272cee53800b1c71d061536e05a6ba605146f5dccd5fdf99e75"
+    },
+    {
+      "view": "game",
+      "phase": 90,
+      "native_frame": 181,
+      "time_s": 3.0,
+      "file": "frames/entry_gallop_stop/game_090.png",
+      "sha256": "c7ac161224249b3e6967a8fa616eb45b1a367e8c37aa5f067bd4b4440fe7a1cf"
+    },
+    {
+      "view": "game",
+      "phase": 96,
+      "native_frame": 187,
+      "time_s": 3.2,
+      "file": "frames/entry_gallop_stop/game_096.png",
+      "sha256": "707b5fc34ea770cff19652c525e43e8811c49289b1104f49e813c561400f27fc"
+    },
+    {
+      "view": "game",
+      "phase": 108,
+      "native_frame": 199,
+      "time_s": 3.6,
+      "file": "frames/entry_gallop_stop/game_108.png",
+      "sha256": "51cfab66b99214a7c565415891885639e5f528da1d08a8b88494eebbf1943285"
+    },
+    {
+      "view": "game",
+      "phase": 114,
+      "native_frame": 205,
+      "time_s": 3.8,
+      "file": "frames/entry_gallop_stop/game_114.png",
+      "sha256": "db685b9e93aecf221ecdbc4bc62cd16f6a5b92c22a39d2f84f74a04c54cf9879"
+    },
+    {
+      "view": "game",
+      "phase": 144,
+      "native_frame": 235,
+      "time_s": 4.8,
+      "file": "frames/entry_gallop_stop/game_144.png",
+      "sha256": "9ebf10167529bbe8639cc0b378ba4aa11a0ea63c5c3d2184c544bee5a2cec15e"
+    }
+  ],
+  "source_unchanged": true,
+  "installed": false
+}

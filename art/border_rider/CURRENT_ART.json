@@ -1261,6 +1261,28 @@
     "installed": false,
     "author_approval": "art/border_rider/review/upright_rest_r137/approval.json"
   },
+  "spear_movement_transition_r142": {
+  "date": "2026-10-10",
+  "review": "art/border_rider/review/spear_movement_transition_r142",
+  "state": "PROPOSED - complete native review awaiting author verdict",
+  "active": false,
+  "manifest": "art/border_rider/review/spear_movement_transition_r142/review_manifest.json",
+  "movement_preview": "art/border_rider/review/spear_movement_transition_r142/entry_gallop_stop_quarter.gif",
+  "attentive_preview": "art/border_rider/review/spear_movement_transition_r142/attentive_quarter.gif",
+  "scope": "Both idles upright; continuous lowering into gallop/raising on stopping; original fists/model/mounts/limits/materials preserved. Only older R136 selected forward lance superseded by author direction.",
+  "native_pose_checks": 930,
+  "cloth_checked_frames": 528,
+  "native_body_endpoints_match": true,
+  "cloth_phase_joins_certified": false,
+  "sources": {
+    "movement": "movement2_shot_receipt.json",
+    "attentive": "attentive_shot_receipt.json"
+  },
+  "runtime_changes": false,
+  "sprites_exported": false,
+  "installed": false,
+  "remaining": "Author verdict; cape/gait arbitrary-phase joins; shared native routing clock and interruption coverage; all facings/coats/shields export and live acceptance; separate shooting duplication/back-spear issues."
+},
   "directional_export_r138": {
     "review": "art/border_rider/game_ready_r138/README.md",
     "inputs": "art/border_rider/game_ready_r138/inputs.json",

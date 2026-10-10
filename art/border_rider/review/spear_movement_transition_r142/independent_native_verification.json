@@ -1,0 +1,39 @@
+{
+  "schema": "r142-independent-native-reopen/1",
+  "date": "2026-10-10",
+  "actions": [
+    {
+      "kind": "attentive",
+      "candidate_sha256": "2183c20c482e93d2fbf2207f799af4891f9fb2afafd34f6583c54957ab6a587f",
+      "whole_and_half_phases": 641,
+      "maximum_errors": {
+        "finger": 0.0,
+        "palm_mount": 3.5762786865234375e-07,
+        "limb_length_m": 5.704912830473141e-07
+      },
+      "native_source_actions_preserved": 15,
+      "native_rider_bones": 69,
+      "native_horse_bones": 50,
+      "original_finger_bones": 40,
+      "surface_crossings": 0
+    },
+    {
+      "kind": "entry_gallop_stop",
+      "candidate_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "whole_and_half_phases": 289,
+      "maximum_errors": {
+        "finger": 5.960464477539063e-08,
+        "palm_mount": 2.384185791015625e-07,
+        "limb_length_m": 8.527250850987045e-07
+      },
+      "native_source_actions_preserved": 15,
+      "native_rider_bones": 69,
+      "native_horse_bones": 50,
+      "original_finger_bones": 40,
+      "surface_crossings": 0
+    }
+  ],
+  "sources_unchanged": true,
+  "scope": "File reopen, anatomy, whole/half grip and spear geometry checks. Visual review and runtime routing are separate.",
+  "installed": false
+}

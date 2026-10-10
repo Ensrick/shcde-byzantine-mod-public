@@ -1,0 +1,241 @@
+{
+  "schema": "r142-native-arm-comparison/1",
+  "lighting": "hoplite-b",
+  "target": [
+    -0.12,
+    0,
+    1.95
+  ],
+  "ortho_scale": 1.7,
+  "views": {
+    "front": [
+      0,
+      1,
+      -0.08
+    ],
+    "side": [
+      1,
+      0,
+      -0.08
+    ],
+    "quarter": [
+      1,
+      1,
+      -0.08
+    ]
+  },
+  "frames": [
+    {
+      "label": "before_attentive",
+      "view": "front",
+      "file": "frames/armproof/before_attentive_front.png",
+      "sha256": "c819082c60afc9a45107a06b6c2bc6b9634ad2956aa154a96e184a35ad50a675",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_attentive_R136_Native.blend",
+      "source_sha256": "c20ce22f6fe280840fcaffa5dd4470546a7a887a1bf4b648bc78ccd42608fcf2",
+      "frame": 1,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "before_attentive",
+      "view": "side",
+      "file": "frames/armproof/before_attentive_side.png",
+      "sha256": "cdd809a9794e6fa05de237c77884161ff48beafa704906e7778eff88109dd84a",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_attentive_R136_Native.blend",
+      "source_sha256": "c20ce22f6fe280840fcaffa5dd4470546a7a887a1bf4b648bc78ccd42608fcf2",
+      "frame": 1,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "before_attentive",
+      "view": "quarter",
+      "file": "frames/armproof/before_attentive_quarter.png",
+      "sha256": "cda6be54accabfa79402b558f1125e0035b5070bda2168b137c25e2bcb454252",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_attentive_R136_Native.blend",
+      "source_sha256": "c20ce22f6fe280840fcaffa5dd4470546a7a887a1bf4b648bc78ccd42608fcf2",
+      "frame": 1,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "after_attentive",
+      "view": "front",
+      "file": "frames/armproof/after_attentive_front.png",
+      "sha256": "ab08b30bbdb68355ca603ca95161ab15f52988d2f45c09c2c3d881fd8b4cfe34",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_attentive_R142_Native.blend",
+      "source_sha256": "2183c20c482e93d2fbf2207f799af4891f9fb2afafd34f6583c54957ab6a587f",
+      "frame": 1,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "after_attentive",
+      "view": "side",
+      "file": "frames/armproof/after_attentive_side.png",
+      "sha256": "2336a936b785258c33175769d74853e40d50009a39b5f98e68f5308c29e5edf5",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_attentive_R142_Native.blend",
+      "source_sha256": "2183c20c482e93d2fbf2207f799af4891f9fb2afafd34f6583c54957ab6a587f",
+      "frame": 1,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "after_attentive",
+      "view": "quarter",
+      "file": "frames/armproof/after_attentive_quarter.png",
+      "sha256": "abdcc0b99afd00f826afcdb06b0913a6b66481e633fdd89ba028d04594d4f9ed",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_attentive_R142_Native.blend",
+      "source_sha256": "2183c20c482e93d2fbf2207f799af4891f9fb2afafd34f6583c54957ab6a587f",
+      "frame": 1,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "lower_mid",
+      "view": "front",
+      "file": "frames/armproof/lower_mid_front.png",
+      "sha256": "254fb87fb3ad86cf2de63798a7202f631a3721c85a11740f5d9a5312bc818f68",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 31,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "lower_mid",
+      "view": "side",
+      "file": "frames/armproof/lower_mid_side.png",
+      "sha256": "1c251a969f64bbeb61b102977ec479be84442a10b1d0e86ce4ae75b921b598c3",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 31,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "lower_mid",
+      "view": "quarter",
+      "file": "frames/armproof/lower_mid_quarter.png",
+      "sha256": "d1b07ed58dfe730dfd9a3c586d3f3a1e78bbee6e4d0a9a822aad148e713e90b6",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 31,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "gallop",
+      "view": "front",
+      "file": "frames/armproof/gallop_front.png",
+      "sha256": "4bf19a7dc949d58daa145f63e26c8d207006d67c018e53a9b530211471e26166",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 61,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "gallop",
+      "view": "side",
+      "file": "frames/armproof/gallop_side.png",
+      "sha256": "72dfd5d8b88af779d4bd314bca68b7100587476a31daf63af4c0c1c50f912c45",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 61,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "gallop",
+      "view": "quarter",
+      "file": "frames/armproof/gallop_quarter.png",
+      "sha256": "4b5b319dd3c45ea222aa5d71d134d9bf6765802ae759832306ce66b6edd3413a",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 61,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "raise_mid",
+      "view": "front",
+      "file": "frames/armproof/raise_mid_front.png",
+      "sha256": "3c89782b12b3d4c68a09f09bbaa64e74d4fcafbfac6c4383e9b566bf93df36ff",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 103,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "raise_mid",
+      "view": "side",
+      "file": "frames/armproof/raise_mid_side.png",
+      "sha256": "1532505cfb8725cb0607209d8dc4203bd33d7a5b747bc5bb77991eb28e8662c2",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 103,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    },
+    {
+      "label": "raise_mid",
+      "view": "quarter",
+      "file": "frames/armproof/raise_mid_quarter.png",
+      "sha256": "6415a3f8a1c3824bc5f4f789ad2c1079b5f3bd71224c944522ca67c428b083fc",
+      "source": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+      "source_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+      "frame": 103,
+      "diagnostic_camera_omissions": [
+        "R133_VikingShieldHandle",
+        "R133_VikingShieldWood",
+        "R133_VikingShielRIm"
+      ]
+    }
+  ],
+  "diagnostic_only": "Shield omitted only for whole-chain visibility; production equipped previews retain shield/cape. Original source files unchanged.",
+  "installed": false
+}

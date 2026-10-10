@@ -1,0 +1,61 @@
+{
+  "schema": "border-rider-spear-movement-case/1",
+  "date": "2026-10-10",
+  "sources": {
+    "relaxed": {
+      "receipt": "art/border_rider/review/upright_rest_r137/relaxed_native_receipt.json",
+      "receipt_sha256": "4644d54f140b376b17f70c476d68b3f4becca762aec43397152e12be6b653e42",
+      "candidate": "art/border_rider/review/upright_rest_r137/_work/Border_Rider_relaxed_Upright_R137_Native.blend",
+      "candidate_sha256": "2dd8512d7c4e1f245982ba0d13001683d3f2d870f1363424c3c242dfffaa8ece",
+      "frame_range": [
+        1,
+        321
+      ]
+    },
+    "lift": {
+      "receipt": "art/border_rider/review/upright_rest_r137/lift_native_receipt.json",
+      "receipt_sha256": "5f1e540fe28efe9de1e76af0ee838a5d9ea53944656a6213b545f0df01d97101",
+      "candidate": "art/border_rider/review/upright_rest_r137/_work/Border_Rider_lift_Upright_R137_Native.blend",
+      "candidate_sha256": "ff1072c1ea51e543efe3f1e3764d56ccfb8788d00015bc10e68ae53653f8ad7a",
+      "frame_range": [
+        1,
+        46
+      ]
+    },
+    "attentive": {
+      "receipt": "art/border_rider/review/equipment_idle_r136/spear_attentive_native_receipt.json",
+      "receipt_sha256": "b193ec8d0336c9df39103f8dd11238ef5d95efd67cd73cf7c00e4787a92fadf1",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_attentive_R136_Native.blend",
+      "candidate_sha256": "c20ce22f6fe280840fcaffa5dd4470546a7a887a1bf4b648bc78ccd42608fcf2",
+      "frame_range": [
+        1,
+        321
+      ]
+    },
+    "riding": {
+      "receipt": "art/border_rider/review/equipment_idle_r136/riding_native_receipt.json",
+      "receipt_sha256": "78a80e68336f10b5515aa504289b6e54a1eee229cc11fade3a5edce926348751",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_riding_native_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "bc91561f4a0511e9166880a1ecc763898207ce6cbcb81848555570d34da50561",
+      "frame_range": [
+        1,
+        25
+      ]
+    }
+  },
+  "request": "Both idles upright; smooth complete movement entry lowers spear, gallop holds it forward, stopping raises it.",
+  "scope": "New native actions only, same whole seated/gallop clips and protected complete R137 arm path. Original fingers, equipment, model and native limits unchanged.",
+  "protected_source_approvals": [
+    "art/border_rider/review/upright_rest_r137/approval.json",
+    "art/border_rider/review/lance_riding_r133/approval.json"
+  ],
+  "superseded": "Only R136 attentive level spear; the source checkpoint is retained.",
+  "new_transition_timing": {
+    "idle_intro_s": 0.6,
+    "lower_s": 0.8,
+    "gallop_s": 1.6,
+    "raise_s": 0.8,
+    "idle_outro_s": 1.0
+  },
+  "installed": false
+}

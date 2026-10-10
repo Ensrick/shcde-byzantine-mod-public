@@ -1,0 +1,36 @@
+{
+  "schema": "r142-neutral-review-layout/1",
+  "kind": "attentive",
+  "mode": "full",
+  "background_rgb": [
+    139,
+    139,
+    139
+  ],
+  "source_manifest_sha256": "117d720000fc1a1e8a7a7f1169da6fadd570f04f6ede35b7d06eebdab630d724",
+  "source_rgba_pixels_preserved_before_layout": true,
+  "no_lighting_or_material_edits": true,
+  "outputs": [
+    {
+      "file": "attentive_full_phases.jpg",
+      "sha256": "787c0ea7bab5230ce1f854d987a3a0d6633d7d0c3eff256f6f61505839e5f7cd"
+    },
+    {
+      "file": "attentive_three_angles.gif",
+      "sha256": "7b380da31e39cba7d11d63918c24329c1fa23504c4fb912c67d2800aec145b43",
+      "frames": 161,
+      "seconds": 11.16
+    },
+    {
+      "file": "attentive_quarter.gif",
+      "sha256": "9087834c7462b61c3e8f165c86666d40d47ef12e52b0fef9ec5830b0dc82c8a9",
+      "source_frames": 161,
+      "decoded_frames": 161
+    },
+    {
+      "file": "attentive_gif_decoded.jpg",
+      "sha256": "77803930c15278bbc850688a5acee0cac08a00c2ba94a507cc9030cad1e66671"
+    }
+  ],
+  "installed": false
+}
