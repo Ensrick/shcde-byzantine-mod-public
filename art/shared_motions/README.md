@@ -1,5 +1,18 @@
 # Shared motions (hoplite-actions)
 
+<!-- HOPLITE_R49_SCOPE_BEGIN -->
+## Current ownership and equipment verdict (2026-10-09)
+
+The author limits this chat to the Hoplite. Vanguard and Sentinel have their
+own agents. Their R48 demonstrations confirmed motion reuse, but the author
+reports that their shields float. **Those equipment fits are not approved.**
+Use the approved R47 body/shovel/dirt importer; fit receiving kit in its owner's
+chat. Collision-free triangles and a rigid bone mount do not prove a close,
+attached-looking fit. The Hoplite model/motion stay unchanged in its R49 closer
+side/rear review: `../hoplite/review/back_shield_r49/manifest.json`.
+
+<!-- HOPLITE_R49_SCOPE_END -->
+
 <!-- HOPLITE_R48_APPROVED_DIG_BEGIN -->
 ## Current approved digging (2026-10-09, R47 approval / R48 equipped sharing)
 

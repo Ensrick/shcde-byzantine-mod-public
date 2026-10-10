@@ -1,6 +1,6 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-09: approve complete R47 loaded digging; show shield on back, no ground/spear; share with other humans.",
+  "latest_request": "2026-10-09: Hoplite back shield is hard to see; other-unit floating shield fits belong to their own agents.",
   "dig_motion_status": "R47_COMPLETE_MOTION_AUTHOR_APPROVED_EQUIPPED_R48_REVIEW",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
@@ -28,14 +28,13 @@
     "bytes": 111125
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_equipped_shared_r48/README.md",
+  "current_review_notes": "art\\hoplite\\review\\back_shield_r49\\README.md",
   "manifest": {
-    "path": "art/hoplite/actions/dig_equipped_shared_r48/manifest.json",
-    "sha256": "6841fb74f2a40d05ee0a2d5cc06ccd59aadbee1e7489e9e5116e9655080081ff",
-    "bytes": 7043
+    "path": "art/hoplite/review/back_shield_r49/manifest.json",
+    "sha256": "a06da4b47ab1943f7a0f8c7b99b927627407f094e72bc38a4ccdc741bc5c5289"
   },
   "current_dig_candidate": {
-    "revision": "R48 equipped approved R47 digging",
+    "revision": "R49 closer review of unchanged R48 Hoplite back shield",
     "state": "R47_COMPLETE_MOTION_AUTHOR_APPROVED_EQUIPPED_R48_REVIEW",
     "scene": {
       "path": "art/hoplite/actions/dig_equipped_shared_r48/out/hoplite_equipped_dig.blend",
@@ -48,16 +47,17 @@
       "bytes": 111125
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/motion_4view.gif",
-      "sha256": "41a6626a3d2f9db6c31918d0511db882b3767957a46a050db17f9558f550623e",
-      "bytes": 2505394
+      "path": "art/hoplite/review/back_shield_r49/out/hoplite_back_shield_close.gif",
+      "sha256": "faf49395a8bc5ca521da557954b7366c7ae17a2a80e947b9ff73aa5e464f7769"
     },
     "mechanical_passed": true,
     "body_source_author_approved": true,
     "equipped_author_approved": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Approved3.2s R47 motion unchanged; show smooth Chi-Rho shield fixed on back; no ground/spear; exact shared body/shovel/dirt transferred to isolated receivers with their own back kit."
+    "scope": "Approved3.2s R47 motion unchanged; show smooth Chi-Rho shield fixed on back; no ground/spear; exact shared body/shovel/dirt transferred to isolated receivers with their own back kit.",
+    "review_only": true,
+    "scene_unchanged": true
   },
   "current_shared_dig_candidate": {
     "state": "AUTHOR_APPROVED_R47_SHARED_BODY_SHOVEL_DIRT",
@@ -121,20 +121,24 @@
         "installed": false
       }
     },
-    "receiver_equipped_approval_required": true
+    "receiver_equipped_approval_required": true,
+    "receiver_equipment_feedback": {
+      "quote": "I didn't ask you to do the sentinel or vanguard. Thanks for showing me it works though. The back position for the hoplites shield is hard to see, it's floating on  the vanguard and sentinel. I have agents who will handle the vanguard and sentinel.",
+      "state": "FLOATING_REPORTED_NOT_APPROVED",
+      "ownership": "Their own unit agents; no further fitting here.",
+      "body_transfer_checks_remain_valid": true
+    }
   },
   "preview": {
-    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/motion_4view.gif",
-    "sha256": "41a6626a3d2f9db6c31918d0511db882b3767957a46a050db17f9558f550623e",
-    "bytes": 2505394
+    "path": "art/hoplite/review/back_shield_r49/out/hoplite_back_shield_close.gif",
+    "sha256": "faf49395a8bc5ca521da557954b7366c7ae17a2a80e947b9ff73aa5e464f7769"
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Review equipped Hoplite/Vanguard/Sentinel previews; preserve approved R47 motion and shared importer. Reverse fill/native phase adaptation and per-unit sprites/game integration remain open.",
+  "next_work": "Author close Hoplite back-shield appearance review. Keep approved R47 digging unchanged; do no further Vanguard/Sentinel fitting in this chat. Reverse fill/native phase/sprite/game work remains separate.",
   "current_direction_review": {
-    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/hoplite_loop/render_manifest.json",
-    "sha256": "bc9c1f96c69f2943929e7f54fd4a92105b48e9fda349a0de66180dbde6d19864",
-    "bytes": 150385
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/r49_shield_loop/render_manifest.json",
+    "sha256": "3e50c76403d448ccdd5f4ee0eec07a7d141dba035d959a198bda08991fcdc211"
   },
   "limitations": [
     "New equipped appearance author verdict and per-unit sprite/game integration.",
@@ -158,9 +162,9 @@
   "quarantine_retained": true,
   "author_feedback": {
     "date": "2026-10-09",
-    "on": "R47 complete smooth faster loaded dig",
-    "quote": "Excellent, this is the animation we'll use now. Let's make sure that his shield is on his back, and see if we can get this working for others. Obviously we wont need the ground, and it's ok in this instance if his spear is magically not present, because that's how the game does it",
-    "verdict": "Complete motion approved; back shield/no ground/no spear and reusable receivers requested."
+    "on": "R48 equipment demonstration and preview framing",
+    "quote": "I didn't ask you to do the sentinel or vanguard. Thanks for showing me it works though. The back position for the hoplites shield is hard to see, it's floating on  the vanguard and sentinel. I have agents who will handle the vanguard and sentinel.",
+    "verdict": "Hoplite fit difficult to see; show close views. Other-unit floating shield fits not approved and owned by their agents."
   },
   "current_grip_study": {
     "state": "AUTHOR_APPROVED_R47_GRIPS_PRESERVED",

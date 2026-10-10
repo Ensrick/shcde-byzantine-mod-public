@@ -299,11 +299,13 @@
         "Fit receivers own shield/back kit independently; hide weapons and ground",
         "Reopened769-time body/prop comparison and multi-angle equipped review",
         "Sprite phase remapping/reverse fill/game integration remain separate"
-      ]
+      ],
+      "receiver_equipment_feedback": "R48 transfer demonstrations prove source motion reuse; author reports floating Vanguard/Sentinel shields. Do not promote those equipment fits. Unit owners handle their own fitting."
     }
   },
   "legacy_warning": "sm_dig.py and dig_sentinel.json use B3; do not use as current Hoplite authority. Body motion and kit adapters are separate.",
   "current_dig_review_candidate": "art/hoplite/actions/dig_equipped_shared_r48/manifest.json",
   "current_approved_dig_source": "dig_r47_approved",
-  "active_dig_correction": "art/hoplite/actions/dig_equipped_shared_r48"
+  "active_dig_correction": "art/hoplite/actions/dig_equipped_shared_r48",
+  "current_dig_equipment_review": "art\\hoplite\\review\\back_shield_r49\\manifest.json"
 }

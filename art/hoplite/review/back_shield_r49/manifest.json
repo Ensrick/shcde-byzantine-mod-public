@@ -1,0 +1,54 @@
+{
+  "schema": "hoplite_r49_close_back_shield/1",
+  "state": "HOPLITE_ONLY_UNCHANGED_MODEL_CLOSE_REVIEW",
+  "inputs": {
+    "path": "art/hoplite/review/back_shield_r49/inputs.json",
+    "sha256": "c5fc377f52475c19f8092aaa56b90a6874d6f35d0f92a5fb47d9289b5afb5ee1"
+  },
+  "source_scene": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/hoplite_equipped_dig.blend",
+    "sha256": "dc99fcbd9d86e9742105bed87273f6b251dc0d81a09eb0a48fd072633d0519c0"
+  },
+  "motion_author_approved": true,
+  "camera_only": true,
+  "source_bytes_unchanged": true,
+  "shield_fitting_author_approved": false,
+  "renders": [
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/r49_shield_keys_b/render_manifest.json",
+      "sha256": "a905072f7f62e246c7322362daf073f6224908b06faaadcc060061347701a12d"
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/r49_shield_loop/render_manifest.json",
+      "sha256": "3e50c76403d448ccdd5f4ee0eec07a7d141dba035d959a198bda08991fcdc211"
+    }
+  ],
+  "native600px_static_media": {
+    "path": "art/hoplite/review/back_shield_r49/out/media.json",
+    "sha256": "51d0c278b3eb3f1983e1d67f2c530e76d24b0c4b06a2accb3076da9945b46881"
+  },
+  "complete_close_loop_media": {
+    "path": "art/hoplite/review/back_shield_r49/out/loop_media.json",
+    "sha256": "bdc7982ea9043c193eeeec22ea315639d929116f22253d3239ca26cfa3c261ca"
+  },
+  "preview": {
+    "path": "art/hoplite/review/back_shield_r49/out/hoplite_back_shield_close.gif",
+    "sha256": "faf49395a8bc5ca521da557954b7366c7ae17a2a80e947b9ff73aa5e464f7769"
+  },
+  "proof_frame": {
+    "path": "art/hoplite/review/back_shield_r49/out/hoplite_shield_proof_f00129.png",
+    "sha256": "58a4c9d66ce4c212ee327e5c74f411bc39c6dc465f3416684db4cd222bfdbd69"
+  },
+  "visual_review": {
+    "path": "art/hoplite/review/back_shield_r49/VISUAL_REVIEW.md",
+    "sha256": "36a7786c09d9ed735235417d29484cafcf192966b15b335aff3e087f51c57f3b"
+  },
+  "prior_equipped_checks": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/equipped_checks.json",
+    "sha256": "f27534f7c50d812863836222ae3443e42a9e17ca762b6411ea88fbb0e8c41eee"
+  },
+  "receiver_feedback": "R48 other-unit motion transfer demonstrations accepted as useful, their shield fittings reported floating; equipment fits not approved and no further receiver work in this chat.",
+  "receiver_work_deferred_to_own_agents": true,
+  "installed": false,
+  "scope": "Visibility review only; existing Hoplite shield position/geometry, original approved motion and all other unit source files remain unchanged."
+}

@@ -1,0 +1,5 @@
+- Restrict this chat to Hoplite; other-unit shield fitting belongs to its owners.
+- Preserve the exact approved digging and unchanged saved equipped Hoplite scene.
+- Show close front/back/both sides plus a clear side/rear-quarter full loop.
+- Record reported floating receiver fits separately from valid body-transfer checks.
+- No model, pose, equipment position, timing, sprite or game changes.

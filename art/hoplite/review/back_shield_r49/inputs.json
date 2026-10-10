@@ -1,0 +1,13 @@
+{
+  "schema": "hoplite_r49_close_shield_review/1",
+  "request": "I didn't ask you to do the sentinel or vanguard. Thanks for showing me it works though. The back position for the hoplites shield is hard to see, it's floating on  the vanguard and sentinel. I have agents who will handle the vanguard and sentinel.",
+  "scope": "Hoplite back shield visibility and fit inspection only; other units left to their own agents.",
+  "source": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/hoplite_equipped_dig.blend",
+    "sha256": "dc99fcbd9d86e9742105bed87273f6b251dc0d81a09eb0a48fd072633d0519c0"
+  },
+  "approved_motion_preserved": true,
+  "allowed": "Review cameras/output only, no scene save or geometry/pose/timing change.",
+  "receiver_feedback": "R48 other-unit motion transfer demonstrations accepted as useful, their shield fittings reported floating; equipment fits not approved and no further receiver work in this chat.",
+  "installed": false
+}
