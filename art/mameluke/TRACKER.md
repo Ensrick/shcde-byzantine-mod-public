@@ -69,3 +69,6 @@ R76 shown coordinated full-speed lance gallop AUTHOR NATIVE APPROVED2026-10-09: 
 
 
 R77 attentive mounted lance idle READY FOR AUTHOR NATIVE REVIEW: separate approved R74 whole3.6s loop with upright head/torso correction, original guarded whole elbow-chain lifts for readier shield/lance. Original seated hips/legs, native horse/cloth/tack, meshes/shaders/source actions,40 original fingers and constraints preserved.289 saved half-phase comparisons,73 saved equipped audits,146 actual shield/chest/horse samples and73 render-only detailed bow checks;216 production native PNGs in game/side/front plus unobstructed arm views and complete relaxed/alert comparison. Exact evidence design_r77/case.json; native author verdict pending. R74 relaxed and R76 gallop approval intact. Saber attentive idle, cheer, other palettes/loadouts, sprites/runtime/game remain open; no installation or desktop/game actions.
+
+
+R77 attentive mounted lance idle AUTHOR NATIVE APPROVED2026-10-10: "Excelent, next!" Exact native/GIF hashes and source commit7a65fa9387 in design_r77/AUTHOR_APPROVAL_2026-10-10.json. Scope is the shown representative native lance idle. R74 relaxed/R76 gallop intact. Next R78 attentive saber idle; cheer, remaining appearance/loadout banks, sprites/runtime/game delivery remain open.
