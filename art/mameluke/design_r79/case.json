@@ -1,0 +1,52 @@
+{
+  "status": "READY FOR AUTHOR NATIVE REVIEW",
+  "request": "Excellent! Next?: complete mounted SABER cheer after approval of R78 attentive saber idle.",
+  "source_scene_sha256": "218f2747355bfa4629c9bbe3ba851cf1824db1c40912e4a21948b06c5dfcc5f9",
+  "adaptation_scene_sha256": "8266df665c62e3884d7e1d8dfdd207cdc3231bc6d8181a5479d9ac8fd018ff17",
+  "candidate_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r79\\Mameluke_R79_Cheer_Saber_Review.blend",
+  "candidate_scene_sha256": "a52bec462752ddc6a62e7d660e86c30dd4ee7b177cd992629adf953668dccd8e",
+  "complete_loop_seconds": 4.5,
+  "coverage": {
+    "saved_half_phases": 361,
+    "equipped_native_phases": 91,
+    "shield_chest_horse_samples_source_plus_candidate": 182,
+    "detailed_render_bow_phases": 91,
+    "native_png_frames": 270,
+    "matched_source_png_frames": 90,
+    "unobstructed_arm_diagnostics": 4,
+    "review_views": [
+      "game",
+      "right",
+      "front"
+    ],
+    "render_assertion_evidence": "270 retained original passed2e-6 pose assertions; raw numeric values unavailable. Exact failed recipe/log/PNG hashes preserved. Actual saved pose comparisons have serialized measured errors."
+  },
+  "protected_appearance_and_source_actions": {
+    "meshes": 123,
+    "shaders": 132,
+    "actions": 27,
+    "fingers": 40,
+    "source_visibility_parents_modifiers": true
+  },
+  "dependency_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\sources\\kaykit_adventurers_1_0\\Knight.glb": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\sources\\kaykit_adventurers_1_0\\LICENSE.txt": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r79\\motion.py": "5cd770166d16be0189709397bb5d69a98155b113ce823a44b47c75426899701d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r79\\bake.py": "9a3d3dc115ead406b8f3e7f798e5cf4c2f33cad0257a54a37d42ee5a9bdc3485",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r79\\render.py": "f8cf2d92cc95e7e8441bf12b31465c7e47bd8d2b693fc023bb731d3d43c021bf",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r79\\shield_check.py": "24275fb10cd06450d5aa235cb2d424da489634436516c87ce169b07481d19613",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r79\\compose.py": "71d7d3b90c2c1ecf027fa382536b325a20a32ce7635c903aac1b501b34de81e4",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\idle.py": "e5762563394862577f2ed0dd1d8ab3ce223df1d3e025e8328df5f227905a9185",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\rear_trim_r7\\common.py": "0e9e74a9d9c88f528b5cfa66e87d9833d853faac79312dd0e2bb9b784b022ae1",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\controls.py": "71b6a505d685777c09663d352be7ea033575d8481d5d8d358f30f8448405e82f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r67\\bulk_surface.py": "0b44280541c1d9804f68d0fdea25ede65efb077ab1d5e623b8a7ab8a134d3500",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15"
+  },
+  "limits": "Representative saber/ruddy armor/gold trim only. Native mounted adaptation guided by original KayKit Cheer and compatible Cataphract trajectory, with approved horse/seat loop explicitly stretched3.6 to4.5s; not human rider mocap. Explicit cheer profile records but excludes only rest elbow too high style check; original joint constraints unchanged. Inherited right arm guard uses hidden donor geometry as diagnostic proxy. Additional shield check selects current visible armor/horse; production arm images reviewed separately. Sampled surfaces/native limits, not clinical anatomy or continuous full self-contact certification. Lance cheer, remaining appearances/loadout banks, sprites/runtime/game remain open.",
+  "author_review": "pending",
+  "installed": false
+}

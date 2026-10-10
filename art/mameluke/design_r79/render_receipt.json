@@ -1,0 +1,1929 @@
+{
+  "scene_sha256": "a52bec462752ddc6a62e7d660e86c30dd4ee7b177cd992629adf953668dccd8e",
+  "views": [
+    "game",
+    "right",
+    "front"
+  ],
+  "native_frames_per_view": 90,
+  "fps": 40,
+  "step": 2,
+  "period_seconds": 4.5,
+  "resolution": [
+    540,
+    540
+  ],
+  "samples": 6,
+  "render_pose_checks": [
+    {
+      "frame": 1,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 1,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 1,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 3,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 3,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 3,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 5,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 5,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 5,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 7,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 7,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 7,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 9,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 9,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 9,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 11,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 11,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 11,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 13,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 13,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 13,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 15,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 15,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 15,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 17,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 17,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 17,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 19,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 19,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 19,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 21,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 21,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 21,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 23,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 23,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 23,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 25,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 25,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 25,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 27,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 27,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 27,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 29,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 29,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 29,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 31,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 31,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 31,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 33,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 33,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 33,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 35,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 35,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 35,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 37,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 37,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 37,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 39,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 39,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 39,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 41,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 41,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 41,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 43,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 43,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 43,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 45,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 45,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 45,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 47,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 47,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 47,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 49,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 49,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 49,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 51,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 51,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 51,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 53,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 53,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 53,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 55,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 55,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 55,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 57,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 57,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 57,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 59,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 59,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 59,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 61,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 61,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 61,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 63,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 63,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 63,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 65,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 65,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 65,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 67,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 67,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 67,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 69,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 69,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 69,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 71,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 71,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 71,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 73,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 73,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 73,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 75,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 75,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 75,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 77,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 77,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 77,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 79,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 79,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 79,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 81,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 81,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 81,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 83,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 83,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 83,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 85,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 85,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 85,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 87,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 87,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 87,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 89,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 89,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 89,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 91,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 91,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 91,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 93,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 93,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 93,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 95,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 95,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 95,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 97,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 97,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 97,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 99,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 99,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 99,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 101,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 101,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 101,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 103,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 103,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 103,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 105,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 105,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 105,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 107,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 107,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 107,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 109,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 109,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 109,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 111,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 111,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 111,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 113,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 113,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 113,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 115,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 115,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 115,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 117,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 117,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 117,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 119,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 119,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 119,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 121,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 121,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 121,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 123,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 123,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 123,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 125,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 125,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 125,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 127,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 127,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 127,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 129,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 129,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 129,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 131,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 131,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 131,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 133,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 133,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 133,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 135,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 135,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 135,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 137,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 137,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 137,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 139,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 139,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 139,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 141,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 141,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 141,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 143,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 143,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 143,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 145,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 145,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 145,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 147,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 147,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 147,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 149,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 149,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 149,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 151,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 151,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 151,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 153,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 153,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 153,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 155,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 155,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 155,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 157,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 157,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 157,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 159,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 159,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 159,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 161,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 161,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 161,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 163,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 163,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 163,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 165,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 165,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 165,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 167,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 167,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 167,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 169,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 169,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 169,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 171,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 171,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 171,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 173,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 173,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 173,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 175,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 175,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 175,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 177,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 177,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 177,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 179,
+      "view": "game",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 179,
+      "view": "right",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    },
+    {
+      "frame": 179,
+      "view": "front",
+      "render_pose_error": null,
+      "retained_assertion_pass_bound": 2e-06,
+      "execution": "Original preserved render completed and checked this frame before comparison scene load failure; numeric result lost when process stopped."
+    }
+  ],
+  "resolved_helpers": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\idle.py": "e5762563394862577f2ed0dd1d8ab3ce223df1d3e025e8328df5f227905a9185",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\rear_trim_r7\\common.py": "0e9e74a9d9c88f528b5cfa66e87d9833d853faac79312dd0e2bb9b784b022ae1",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\controls.py": "71b6a505d685777c09663d352be7ea033575d8481d5d8d358f30f8448405e82f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r67\\bulk_surface.py": "0b44280541c1d9804f68d0fdea25ede65efb077ab1d5e623b8a7ab8a134d3500",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15"
+  },
+  "private_bow_substitution_in_memory_only": true,
+  "unobstructed_arm_views": [
+    "front",
+    "right"
+  ],
+  "retained_candidate_bank": true,
+  "retained_failure_recipe_sha256": "924afcbcd90a593b5120a4bb5cbb97c12728c2b786191b705c38552a25ac43d3",
+  "retained_pose_assertion_scope": "Original270 per-render assertions executed successfully before later scene-load failure; actual numeric values were not serialized. See preserved recipe/log/PNG hashes. Comparison/diagnostics freshly rendered with scoped cache reset.",
+  "author_review": "pending",
+  "installed": false
+}
