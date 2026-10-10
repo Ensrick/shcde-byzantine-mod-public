@@ -1,6 +1,6 @@
 # R79: retained shields on the approved two-blow mace attack
 
-**PROPOSED: complete native multi-angle self-review; author verdict pending.** No sprites, runtime, installation or game testing.
+**3D-APPROVED shown two-overhand-blow kite attack, 2026-10-09.** See `author_approval.json`. Additional shield-preview rounds skipped at author direction; see `SHIELD_REVIEW_SCOPE_2026-10-09.md`. No sprites, runtime, installation or game testing.
 
 The 16 retained R72 shield appearances are appended to the original carrier of the exact approved R58 two-overhand-blow mace attack. The rider, horse, shield and weapon tracks, native bounds, original fists, armor, materials, cape and plume remain unchanged. The accepted source is a preservation checkpoint; this is not evidence of a general automatic animation method. Its original 72-frame, 40 fps action lasts 1.8 seconds, including both blows and recovery.
 
@@ -27,7 +27,7 @@ Each movie has 36 original samples at 20 fps over the full 1.8-second action. Mo
 
 ## Limits and next work
 
-Finite triangle-surface checks do not prove containment or continuous clearance. The original R58 cape is an explicitly fitted PBD loop with up to 25.3207mm seam closure; original resting plume contacts remain recorded. No new cloth solve or body motion is claimed. Only the shown steel/mace/Black kite assembly has this full visual review. The uppercut, lance attacks, other coats, gold armor, inter-action appearance consistency, sprite export and current game acceptance remain open. Reconcile the declared action-specific rein route before final assembly/export rather than silently replacing an approved source.
+Finite triangle-surface checks do not prove containment or continuous clearance. The original R58 cape is an explicitly fitted PBD loop with up to 25.3207mm seam closure; original resting plume contacts remain recorded. No new cloth solve or body motion is claimed. Only the shown steel/mace/Black kite assembly has this full visual review. R66 forward lance and R67 downward lance attacks are already approved in their shown assemblies. Further uppercut/lance shield-preview rounds are skipped at author direction. Other combinations, inter-action appearance consistency, sprite export and current game acceptance are not certified by this review. Reconcile the declared action-specific rein route before final assembly/export rather than silently replacing an approved source.
 
 ## Reproduce offline
 
