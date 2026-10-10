@@ -1,0 +1,25 @@
+{
+  "method": "Native PNG tiles; opaque background and labels only. No retouching or image generation.",
+  "outputs": [
+    {
+      "path": "round_arm_review.jpg",
+      "sha256": "8480b2a1be82bd5dc792919446542b63bf47cd11fa09fc1d55b79227b5b699fb",
+      "source_views": [
+        "round_front.png",
+        "round_behind.png",
+        "round_grip_arm.png",
+        "round_grip_hand.png"
+      ]
+    },
+    {
+      "path": "kite_arm_review.jpg",
+      "sha256": "7c63091c67a88ffee2736ce29ee0febca874ef662b3ccca4e51784cc33774de5",
+      "source_views": [
+        "kite_front.png",
+        "kite_behind.png",
+        "kite_arm_cutaway.png",
+        "kite_hand_cutaway.png"
+      ]
+    }
+  ]
+}
