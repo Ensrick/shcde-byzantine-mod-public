@@ -1,0 +1,83 @@
+{
+  "status": "rejected",
+  "failure": "First saddle carry cleared horse but intersects rider arm during standing_aim_3; candidate is not approved, exported or installed. Inventory name and import errors are also preserved.",
+  "files": [
+    {
+      "source": "art/border_rider/review/stowed_lance_r144/fit_carry.py",
+      "preserved": "rejected_fit_v2/fit_carry.py",
+      "sha256": "9bf99c618f58af4b3ad1bcc2ba91f86a10bc182525cab9a265dd094b5fd9824b"
+    },
+    {
+      "source": "art/border_rider/review/stowed_lance_r144/standing_aim_0_receipt.json",
+      "preserved": "rejected_fit_v2/standing_aim_0_receipt.json",
+      "sha256": "e857359a3100775f4c0836465154e56b5ce0be4ec456a38b12c5f8775c91ce34"
+    },
+    {
+      "source": "art/border_rider/review/stowed_lance_r144/standing_aim_1_receipt.json",
+      "preserved": "rejected_fit_v2/standing_aim_1_receipt.json",
+      "sha256": "4e5870885630c5ee5f2a2cfa3ddf363361ecdca4b953a64a947af38bc16a46b0"
+    },
+    {
+      "source": "art/border_rider/review/stowed_lance_r144/standing_aim_2_receipt.json",
+      "preserved": "rejected_fit_v2/standing_aim_2_receipt.json",
+      "sha256": "3dc6366d0793a52c70cf1b844107f6db127a6e016c04b13afc0895bd29630f54"
+    },
+    {
+      "source": "art/varangian/_scratch/logs/br_r144_inventory.log",
+      "preserved": "rejected_fit_v2/br_r144_inventory.log",
+      "sha256": "e290195053cfb5b8c4233df779e186b6914f451e356dfb65620b2d09738fcfce",
+      "exact_original_sha256": "5691e245064913a9469e74d1ce74a26db2bc84eb0307edd5e744df9d63b590b6",
+      "public_log_sanitized": true
+    },
+    {
+      "source": "art/varangian/_scratch/logs/br_r144_inventory.err",
+      "preserved": "rejected_fit_v2/br_r144_inventory.err",
+      "sha256": "fbae709f2a98dee339e2ee1438def361267f2446738ed3a00ce50d38e9a911c3",
+      "exact_original_sha256": "81aafd5ceb34150509378c12138801f34ba04c9c02941414cda349a23fcb87a7",
+      "public_log_sanitized": true
+    },
+    {
+      "source": "art/varangian/_scratch/logs/br_r144_inventory_v2.log",
+      "preserved": "rejected_fit_v2/br_r144_inventory_v2.log",
+      "sha256": "92901aa83ce95a048b592bd7fb8aeebcaa06f9f89ff3179336e99ea0dfc7bccc",
+      "exact_original_sha256": "19836f53be5e40bc28d118c9042fdb40a9334cf2f0122522b72655ef6a0e12fc",
+      "public_log_sanitized": true
+    },
+    {
+      "source": "art/varangian/_scratch/logs/br_r144_inventory_v2.err",
+      "preserved": "rejected_fit_v2/br_r144_inventory_v2.err",
+      "sha256": "cf494307080a81bc5c92781004a7617295a76cd5084ba03ec4a44e7c0ee6013a",
+      "exact_original_sha256": "20afb8358cc73c9737d083b554ca09c2389056af367a9e40b57266ee1d1df12d",
+      "public_log_sanitized": true
+    },
+    {
+      "source": "art/varangian/_scratch/logs/br_r144_fit.log",
+      "preserved": "rejected_fit_v2/br_r144_fit.log",
+      "sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+      "exact_original_sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+      "public_log_sanitized": true
+    },
+    {
+      "source": "art/varangian/_scratch/logs/br_r144_fit.err",
+      "preserved": "rejected_fit_v2/br_r144_fit.err",
+      "sha256": "4f17e9c51f000123372efb78b34aa81cbab103bc4815a8a43b419ef8eded8198",
+      "exact_original_sha256": "c14d451bba43c0a1d89678981107ccd0fa56b404c4a6ffd976cc29511e7060f8",
+      "public_log_sanitized": true
+    },
+    {
+      "source": "art/varangian/_scratch/logs/br_r144_fit_v2.log",
+      "preserved": "rejected_fit_v2/br_r144_fit_v2.log",
+      "sha256": "d483bca6460bb459e57cd74dfa66721fbfad2efdf3cad9460e14b9bd93860b91",
+      "exact_original_sha256": "5766966b4b53caa188a7a063a392dacae7f8a08dc47ee60e85f973b12a890a3c",
+      "public_log_sanitized": true
+    },
+    {
+      "source": "art/varangian/_scratch/logs/br_r144_fit_v2.err",
+      "preserved": "rejected_fit_v2/br_r144_fit_v2.err",
+      "sha256": "db76c77b4658f66a245d398f331380bc2151ffe87648f110d05b5da242851585",
+      "exact_original_sha256": "c2384743b8e90f7920f09409efb763a60b11a4dca34f12b14daa77d3133b3a01",
+      "public_log_sanitized": true
+    }
+  ],
+  "installed": false
+}

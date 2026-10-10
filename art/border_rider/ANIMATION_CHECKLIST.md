@@ -382,3 +382,17 @@ and geometric shadows retained. Coat/shield variants, native independent
 gait/shot clock assignment and author game QA remain open. Cross-action cape
 observation is a final export/integration check, not a new art-review gate.
 No sprite installation or runtime/game changes.
+## R143 source approval and R144 stowed-lance review (2026-10-10)
+
+Author: "Good! next?" approves only the shown R143 balanced entry/gallop/stop
+action; exact frozen source/media: review/rider_balance_r143/approval.json.
+
+R144 PROPOSED: full current lance secured behind rider right shoulder by two
+saddle-clock leather loops during bow fire. All16 standing/moving aim sources
+preserve original model/shot motion, fists, shader/UV/key data and R143 approval.
+Failed matching-only and independent-phase fits retained. Saved C checks cover
+976 full-action poses,23424 carry/upper-shot and9216 carry/horse sampled pairs;
+four complete native forward/rear standing/moving actions shown in two views.
+See review/stowed_lance_r144/README.md and review_manifest.json. Source verdict,
+lower-layer exporter/equipment assignment, full accepted variant/facing banks
+and failed R138 game integration remain open. No R144 export or install.

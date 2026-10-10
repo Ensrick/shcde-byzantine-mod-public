@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<repo>\art\border_rider\review\stowed_lance_r144\inspect_fitting.py", line 41, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<repo>\art\border_rider\review\stowed_lance_r144\inspect_fitting.py", line 26, in main
+    ob=obj(term);a,t=world(ob);parts[term]={'object':ob.name,'center':a.mean(0).tolist(),'minimum':a.min(0).tolist(),'maximum':a.max(0).tolist(),
+       ^^^^^^^^^
+  File "<repo>\art\border_rider\review\stowed_lance_r144\inspect_fitting.py", line 14, in obj
+    assert len(xs)==1,(term,[o.name for o in xs]);return xs[0]
+           ^^^^^^^^^^
+AssertionError: ('VikingShieldWood', [])
+
+Error: script failed, file: 'art/border_rider/review/stowed_lance_r144/inspect_fitting.py', exiting.
