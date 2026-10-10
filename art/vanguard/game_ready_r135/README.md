@@ -51,8 +51,11 @@ Repeated resource-reserve exits during concurrent work use
 option for one complete painting/action bank per Blender process, releasing
 Blender memory between banks. All source samples/eight facings/render settings
 remain unchanged; the complete geometry is independently calculated for that
-bank. Verified finished/raw banks are reused. A parent waits for12GiB available
-commit before Blender and3GiB before the finisher. Only an explicit resource
+bank. Verified finished/raw banks are reused. A parent waits for20GiB available
+commit before Blender and3GiB before the finisher, with three successful reads
+ten seconds apart before starting Blender. The larger reserve follows captured system
+bursts: one stopped worker peaked at3.1GB while system reserve fell by much more.
+Only an explicit resource
 gate exit can wait/retry, with the log/hash/resources retained; other failures
 stop. Partial PNGs are verified before reuse. This scheduler does not alter the
 renderer, finisher, model, masks, poses or game. The actual single-pattern Chi-Rho

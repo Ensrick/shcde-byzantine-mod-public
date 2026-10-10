@@ -31,9 +31,15 @@ def complete(folder,group,finished=False):
     return True
 
 def capacity(commit,disk):
+    stable=0
+    needed=3 if commit>=8*2**30 else 1
     while True:
         s=resources.snapshot(O)
-        if s['availableCommitBytes']>=commit and s['diskFreeBytes']>=disk:return s
+        if s['availableCommitBytes']>=commit and s['diskFreeBytes']>=disk:
+            stable+=1
+            if stable==needed:return s
+            time.sleep(10);continue
+        stable=0
         print('WAIT capacity',s,flush=True);time.sleep(30)
 
 assert json.loads((O/'coverage_equivalence.json').read_text())['passed']
@@ -46,7 +52,7 @@ for group in plan['groups']:
             # Partial image files are checked before the renderer may skip them.
             for file in raw.glob('*.png'):
                 with Image.open(file) as im:im.verify()
-            inputs(group);print('START render',group['name'],key,capacity(12*2**30,4*2**30),flush=True)
+            inputs(group);print('START render',group['name'],key,capacity(20*2**30,4*2**30),flush=True)
             log=logs/(group['name']+'_'+key+'_render_single.log')
             with log.open('w',encoding='utf-8') as stream:
                 result=subprocess.run([a.blender,'--factory-startup','-b','-t','2','--python-exit-code','1','--python',str(H/'render.py'),'--','--plan',str(a.plan),'--group',group['name'],'--patterns',key],cwd=R,stdout=stream,stderr=subprocess.STDOUT)
