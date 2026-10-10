@@ -187,6 +187,17 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
     broken_before = broken_set(abicheck, game, backup / 'abicheck-before.json')
     before = inventory(game, skip)
     game_closed(); no_other_installer()
+    # Recheck all owned targets under the lock, before the first write.
+    for f in new_files:
+        expected = f['row'].get('replaces')
+        if expected:
+            if not f['target'].exists() or sha(f['target']) != expected.upper():
+                raise SystemExit('REFUSED: upgrade target changed before write: ' + f['row']['target'])
+        elif f['target'].exists():
+            raise SystemExit('REFUSED: new target appeared before write: ' + f['row']['target'])
+    for i in items:
+        if sha(i['target']) != i['receipt']['input']['sha256'].upper():
+            raise SystemExit('REFUSED: migrated target changed before write: ' + str(i['target']))
     done, added = [], []
     try:
         for f in new_files:
@@ -195,6 +206,8 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
                 old = backup / f['target'].relative_to(game)
                 old.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f['target'], old)
+                if sha(old) != f['row']['replaces'].upper():
+                    raise RuntimeError('upgrade backup hash mismatch: ' + f['row']['target'])
                 f['replaced'] = True
             tmp = f['target'].with_name(f['target'].name + '.abi-new')
             shutil.copy2(f['source'], tmp)
@@ -248,6 +261,7 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
                    'retargetedTypes': i['receipt'].get('retargetedTypes', []), 'addedDependency': i['receipt'].get('addedDependency'),
                    'verifier': i['verifier'], 'abicheck': i['abicheck']} for i in items],
         'newFiles': [{'target': f['target'].relative_to(game).as_posix(), 'sha256': f['row']['sha256'].upper(),
+                      'inputSha256': f['row'].get('replaces'),
                       'sourceCommit': f['row'].get('sourceCommit'), 'version': f['row'].get('version'),
                       'abicheck': f.get('abicheck')} for f in new_files],
         'otherFilesPreserved': len(before),

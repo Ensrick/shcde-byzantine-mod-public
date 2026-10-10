@@ -1,0 +1,15 @@
+{
+  "passed": 9,
+  "cases": [
+    "roundtrip",
+    "abi_refusal",
+    "final_abi_refusal",
+    "changed_target",
+    "bad_backup",
+    "legacy_unhashed",
+    "dry_run",
+    "lock_refusal",
+    "late_install_drift"
+  ],
+  "boundary": "Actual production install() and rollback main(), filesystem copies, hashes, receipts, protected inventory and shared lock. Running-game/other-installer queries, committed-tool/build and native ABI external processes explicitly stubbed; no live-game writes or live ABI claim."
+}

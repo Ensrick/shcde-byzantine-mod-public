@@ -1,0 +1,5 @@
+{
+  "baseline": "manual upgrade rollback moves target out without restoring retained original",
+  "reproduced": true,
+  "boundary": "Only global running-game query stubbed; actual production main and filesystem/hash operations on isolated fixture. No live game writes."
+}
