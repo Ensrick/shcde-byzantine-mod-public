@@ -1,0 +1,139 @@
+{
+  "schema": "hoplite_r47_smooth_loaded_dig_review/1",
+  "status": "PROPOSED_SMOOTH_FASTER_LOADED_DIG_DUMP_R46_MOTION_BASIS_ACCEPTED",
+  "scope": "Accepted R46 digging/body/grip motion preserved;3.2s faster cubic phase travel, smoothed native arms and visible dirt carried over the blade edge, ballistic side dump and complete recovery. R47 polish verdict, costume/grasp cleanup, reverse fill and game integration remain open.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+    "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+    "bytes": 35355768
+  },
+  "accepted_R46_motion": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/R46_AUTHOR_APPROVAL.json",
+    "sha256": "33992277bca20f816cb3c58e5619898896d9bf133ce5bc7b38b7ac4193942d08",
+    "bytes": 887
+  },
+  "inputs": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/inputs.json",
+    "sha256": "730f0f9584b7cf37ffccc51148aa71bf88e4aa571f88c93ebca4dccaa0a6a302",
+    "bytes": 4679
+  },
+  "native_check": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/saved_motion_checks.json",
+    "sha256": "5b975151eee242620d265531fe8680fdac86d74b5fe7bd7c62cb5cf29878bfa3",
+    "bytes": 1788912
+  },
+  "preservation": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/preservation.json",
+    "sha256": "44e82efcafb7b1c2573ad50cb9f6b8c23afe724b4fcc504c32055a26d441a39c",
+    "bytes": 4371
+  },
+  "quality_check": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/quality_checks.json",
+    "sha256": "ebd0b18e80bddaf0906805ae5abda0c8a404e5bf1cbc2f60088cb7cd72b2a82f",
+    "bytes": 87389
+  },
+  "dirt_check": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/effects_checks.json",
+    "sha256": "749d0aefe338fdb1423ba3dc7c602eb3326e56d9ee5138540390c568437cf031",
+    "bytes": 125212
+  },
+  "preview": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_4view.gif",
+    "sha256": "fa33932c5b876cf16ba1faa70737f3cca7daf5ddedbc6aac97e242afb7e3c779",
+    "bytes": 5608872
+  },
+  "game_preview": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/game_loop.gif",
+    "sha256": "fba37704f5631243102064776d75d084e4058caaf049f7ac081c54f5675cacf5",
+    "bytes": 4936913
+  },
+  "video": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_4view.mp4",
+    "sha256": "02ed70dcf4c1f9991f73b527f3f5b7356581e49e6d76e43e944f2cfaebd702db",
+    "bytes": 572971
+  },
+  "video_receipt": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/video_receipt.json",
+    "sha256": "77610f4d0202819a7312d7ec7d3b22dd7ade431d569994c7da2a385c2eb11ed9",
+    "bytes": 21473
+  },
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_final/render_manifest.json",
+    "sha256": "a82f2638873d31e0c0fe91815a9a607b25109364879d6b28d28f3b135a91fefd",
+    "bytes": 290064
+  },
+  "key_render_manifest": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/final_keys/render_manifest.json",
+    "sha256": "7807fbe9594902fa2feb0fdda249b6671831940d59c40b8e4f3f3c3538431b15",
+    "bytes": 35746
+  },
+  "review_bank": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/shared_human_body_bank.json",
+    "sha256": "6d148095c528510d7234826922b8221460160999ca4bd5b95f948b35a08b33ed",
+    "bytes": 4388770
+  },
+  "visual_review": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/VISUAL_REVIEW.md",
+    "sha256": "8da2c3bfc791185767e24790225500be27eec213458785938a0d3bb6ca627be8",
+    "bytes": 3304
+  },
+  "timing": {
+    "native_fps": 120,
+    "frames": 385,
+    "duration_s": 3.2,
+    "review_fps": 30,
+    "previous_duration_s": 4.8,
+    "speed_factor": 1.5
+  },
+  "mechanical_samples": 769,
+  "effects_samples": 769,
+  "loop_error": 8.344650268554688e-07,
+  "same_agent_checks": true,
+  "independent_review": false,
+  "equipped_geometry_passed": false,
+  "actual_grasp_surface_verified": false,
+  "geometry_summary": {
+    "l": {
+      "coat": 589,
+      "shield": 0,
+      "full_arm_shield": 0,
+      "maximum_new_skin_faces_vs_original": 107
+    },
+    "r": {
+      "coat": 514,
+      "shield": 0,
+      "full_arm_shield": 0,
+      "maximum_new_skin_faces_vs_original": 90
+    },
+    "shield_coat_crossing": 0,
+    "sample_count": 17,
+    "equipped_geometry_passed": false
+  },
+  "dirt_drop_regression": {
+    "failed_scene": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/failed_dirt_drop.blend",
+      "sha256": "f5bf2b74f9cda72dce0ffd1c11e09f9a61eed38b96f01746f3a3951647a6cce6",
+      "bytes": 35347903
+    },
+    "failed_effects": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/effects_drop_red.json",
+      "sha256": "523f2d209e78ebb6ea1b349d0d8e5319800da018c340d4aad8a3e07c35e2eb5f",
+      "bytes": 301635
+    },
+    "old_dirt_recipe": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/dirt_drop_a.py",
+      "sha256": "ce44efd48fd8d1a3efd505e17a51fd327ee35c568f10872b091f6669c8937dc1",
+      "bytes": 3489
+    },
+    "state": "Old center-through-blade audit RED; new over-edge audit GREEN. Conservative center/footprint check supplements native pixel review, not a full contact simulation."
+  },
+  "known_remaining": [
+    "Current clothing overlaps and actual finger/tool surfaces remain separately open.",
+    "Dirt uses authored edge-release impulse plus measured blade velocity and gravity; no complete dirt/blade contact solver or persistent terrain system.",
+    "New timing/dump await author verdict; reverse fill and game export/install remain open.",
+    "Native reusable human bank is a proposed R47 source; receiver anatomy/grip/costume review required."
+  ],
+  "author_approved": false,
+  "installed": false,
+  "installed_dig_fill": "B4 unchanged"
+}

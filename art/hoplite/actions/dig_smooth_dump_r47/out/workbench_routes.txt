@@ -1,0 +1,104 @@
+{
+  "routes": [
+    {
+      "id": "hoplite_actions",
+      "unit": "hoplite",
+      "scope": "Multiple approved actions and separate current appearance",
+      "authorities": [
+        "art/hoplite/APPROVALS.md"
+      ],
+      "scene": null,
+      "actions": [],
+      "status": "Resolve requested action from approval ledger",
+      "warnings": [
+        "B5 smoother melee is not accepted replacement for installed B3/B4 attacks",
+        "Current model and motion JSON have separate provenance"
+      ],
+      "authority_checks": [
+        {
+          "path": "art/hoplite/APPROVALS.md",
+          "exists": true,
+          "snapshot_unchanged": false
+        }
+      ],
+      "must_refresh": true
+    },
+    {
+      "id": "hoplite_dig_safety_r10",
+      "unit": "hoplite",
+      "loadout": "Shovel, digging authoring safety",
+      "scope": "Bounded reference rig and formal rejection audit; no accepted digging animation",
+      "authorities": [
+        "art/hoplite/actions/DIG_CURRENT.json",
+        "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md"
+      ],
+      "scene": "art/hoplite/actions/dig_safety_r10/out/hoplite_bounded_reference_r10.blend",
+      "armature": "Shared_Humanoid_CC0_Rig",
+      "actions": [],
+      "status": "R9 author rejected; R5-R9 native banks quarantined; bounded reference only",
+      "warnings": [
+        "Do not use a fixed forearm neutral to bypass total joint limits.",
+        "Full-pose gate and session.py are required; no actual shovel grip/contact calibration accepted.",
+        "Keep approved game actions/appearance separate."
+      ],
+      "authority_checks": [
+        {
+          "path": "art/hoplite/actions/DIG_CURRENT.json",
+          "exists": true,
+          "snapshot_unchanged": false
+        },
+        {
+          "path": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
+          "exists": true,
+          "snapshot_unchanged": true
+        }
+      ],
+      "must_refresh": true
+    },
+    {
+      "id": "hoplite_dig_complete_r13",
+      "unit": "hoplite",
+      "loadout": "Shovel and back-mounted shield",
+      "scope": "Complete insertion, lift, release and recovery loop; human motion handoff",
+      "authorities": [
+        "art/hoplite/actions/DIG_CURRENT.json",
+        "art/hoplite/actions/dig_complete_r13/README.md",
+        "art/hoplite/actions/dig_complete_r13/manifest.json"
+      ],
+      "scene": "art/hoplite/actions/dig_complete_r13/out/hoplite_dig_complete_r13_final.blend",
+      "scene_sha256": "85c8e02c48919ce39587ac67f4c9b189e9d711d9687ce3e635b08b61c2883138",
+      "armature": "Shared_Humanoid_CC0_Rig",
+      "actions": [
+        "Hoplite_Dig_R13_Shovel_Insert_Lift_Empty_Recover"
+      ],
+      "status": "Complete equipped review candidate, pending author approval",
+      "observed_date": "2026-10-04",
+      "scene_exists_at_snapshot": true,
+      "warnings": [
+        "Use R13 session and sealed contacts, not legacy Ctx or a preliminary study.",
+        "R5-R9 native banks remain quarantined.",
+        "No game installation; receiver gear and fill sequence need separate review."
+      ],
+      "authority_checks": [
+        {
+          "path": "art/hoplite/actions/DIG_CURRENT.json",
+          "exists": true,
+          "snapshot_unchanged": false
+        },
+        {
+          "path": "art/hoplite/actions/dig_complete_r13/README.md",
+          "exists": true,
+          "snapshot_unchanged": false
+        },
+        {
+          "path": "art/hoplite/actions/dig_complete_r13/manifest.json",
+          "exists": true,
+          "snapshot_unchanged": false
+        }
+      ],
+      "must_refresh": true
+    }
+  ],
+  "refresh_rule": "Read current user direction and each authority file before choosing a source. Compare current file stat and SHA-256 with snapshot evidence; a changed, missing or unrecorded entry requires reinspection. Resolve by unit, loadout and action. Hash the selected actual scene and all adapter dependencies into the correction case. Never choose by highest revision filename or modification time alone.",
+  "conflict_rule": "Compare the chosen action-specific record with current unit notes and explicit author verdict. Historical CURRENT files can cover only geometry or a material. If pointers differ, report their scope and dates, resolve from newer explicit action evidence, and record source_reason. If still ambiguous, prepare read-only inspection; do not overwrite a scene or silently replace an accepted action."
+}

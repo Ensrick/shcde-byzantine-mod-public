@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-09: Correct inverted shovel scoop; bend knees more, lean over and move arms more.",
-  "dig_motion_status": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
+  "latest_request": "2026-10-09: R46 digging motion is suitable; make smoother/faster and add dirt dumping.",
+  "dig_motion_status": "PROPOSED_SMOOTH_FASTER_LOADED_DIG_DUMP_R46_MOTION_BASIS_ACCEPTED",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,85 +23,90 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
-    "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
-    "bytes": 1474670
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/saved_motion_checks.json",
+    "sha256": "5b975151eee242620d265531fe8680fdac86d74b5fe7bd7c62cb5cf29878bfa3",
+    "bytes": 1788912
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_body_stroke_r46/README.md",
+  "current_review_notes": "art/hoplite/actions/dig_smooth_dump_r47/README.md",
   "manifest": {
-    "path": "art/hoplite/actions/dig_body_stroke_r46/manifest.json",
-    "sha256": "779661047c3b1c5268a03fab870afbcad140becacd065d793a43ec5cf472d920",
-    "bytes": 6260
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/manifest.json",
+    "sha256": "65674b6670aef774ae4f43d4bb38b95f922b29a6ed1e43a1874d6142b83bc337",
+    "bytes": 5868
   },
   "current_dig_candidate": {
-    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
-    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
+    "revision": "R47 smoother/faster loaded digging and edge dump",
+    "state": "PROPOSED_SMOOTH_FASTER_LOADED_DIG_DUMP_R46_MOTION_BASIS_ACCEPTED",
     "scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
-      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
-      "bytes": 1474670
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/saved_motion_checks.json",
+      "sha256": "5b975151eee242620d265531fe8680fdac86d74b5fe7bd7c62cb5cf29878bfa3",
+      "bytes": 1788912
+    },
+    "effects_verification": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/effects_checks.json",
+      "sha256": "749d0aefe338fdb1423ba3dc7c602eb3326e56d9ee5138540390c568437cf031",
+      "bytes": 125212
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
-      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
-      "bytes": 3999607
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_4view.gif",
+      "sha256": "fa33932c5b876cf16ba1faa70737f3cca7daf5ddedbc6aac97e242afb7e3c779",
+      "bytes": 5608872
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
-      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
-      "bytes": 220239
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_final/render_manifest.json",
+      "sha256": "a82f2638873d31e0c0fe91815a9a607b25109364879d6b28d28f3b135a91fefd",
+      "bytes": 290064
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
+    "scope": "Accepted R46 digging/body/grip motion preserved;3.2s faster cubic phase travel, smoothed native arms and visible dirt carried over the blade edge, ballistic side dump and complete recovery. R47 polish verdict, costume/grasp cleanup, reverse fill and game integration remain open."
   },
   "current_shared_dig_candidate": {
-    "state": "UNAPPROVED_REVIEW_BANK_EQUIPPED_CLEARANCE_OPEN",
+    "state": "PROPOSED_R47_LOADED_MOTION_SOURCE_AUTHOR_PENDING",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
     "body_bank": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/shared_human_body_bank.json",
-      "sha256": "4e1e8cefb19ae96499ffce9fd833c5a42b60a81b361da4b6145d7dcb07d4ba50",
-      "bytes": 3299068
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/shared_human_body_bank.json",
+      "sha256": "6d148095c528510d7234826922b8221460160999ca4bd5b95f948b35a08b33ed",
+      "bytes": 4388770
     },
-    "fps": 60,
-    "duration": 4.8,
+    "fps": 120,
+    "duration": 3.2,
     "bones": 65,
-    "frames": 289,
+    "frames": 385,
     "author_approved": false,
     "receiver_validation_required": true,
-    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
+    "scope": "Accepted R46 digging/body/grip motion preserved;3.2s faster cubic phase travel, smoothed native arms and visible dirt carried over the blade edge, ballistic side dump and complete recovery. R47 polish verdict, costume/grasp cleanup, reverse fill and game integration remain open."
   },
   "preview": {
-    "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
-    "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
-    "bytes": 3999607
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_4view.gif",
+    "sha256": "fa33932c5b876cf16ba1faa70737f3cca7daf5ddedbc6aac97e242afb7e3c779",
+    "bytes": 5608872
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Author motion review; actual outfit/grasp cleanup, dirt load/deposit, reverse fill and final game timing before bank acceptance/export.",
+  "next_work": "Author R47 timing/dump review; outfit/grasp cleanup, reverse fill and native game-window adaptation before accepted bank/sprite export.",
   "current_direction_review": {
-    "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
-    "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
-    "bytes": 220239
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_final/render_manifest.json",
+    "sha256": "a82f2638873d31e0c0fe91815a9a607b25109364879d6b28d28f3b135a91fefd",
+    "bytes": 290064
   },
   "limitations": [
-    "Sampled actual costume crossings remain: LEFT coat589 crossing pairs/new skin faces112 maximum, RIGHT672/86; numeric native pass does not certify clothing or actual finger/tool surfaces.",
-    "Hip/ankle comfort is visually sampled; no new clinical complete-body limit certificate.",
-    "Empty shovel motion trial; dirt load/deposit, reverse fill and final game timing remain open.",
-    "Shared65-bone bank is unapproved; receiver anatomy/grips/costume review required."
+    "Current clothing overlaps and actual finger/tool surfaces remain separately open.",
+    "Dirt uses authored edge-release impulse plus measured blade velocity and gravity; no complete dirt/blade contact solver or persistent terrain system.",
+    "New timing/dump await author verdict; reverse fill and game export/install remain open.",
+    "Native reusable human bank is a proposed R47 source; receiver anatomy/grip/costume review required."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -120,21 +125,18 @@
   "quarantine_retained": true,
   "author_feedback": {
     "date": "2026-10-09",
-    "on": "R45 native empty stroke",
-    "quotes": [
-      "I just realized he's holding the shovel upside the animation needs more motion",
-      "Bend the knees more lean over, move the arms more"
-    ],
-    "verdict": "Correction requested; R46 verdict pending. R44 earlier positive style feedback retained in history."
+    "on": "R46 complete empty shovel motion",
+    "quote": "Nice! I think we finally have a suitable digging animation. I need it to be smoother and faster, with him dumping some dirt",
+    "verdict": "R46 digging/body/grip suitability accepted; smoother faster loaded R47 pending."
   },
   "current_grip_study": {
-    "state": "LEVEL_T_GRASP_ROLES_CHECKED_ACTUAL_SURFACES_OPEN",
+    "state": "ACCEPTED_R46_GRIP_ROLES_PRESERVED_R47_SURFACES_OPEN",
     "scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
-    "scope": "LEFT underhand/RIGHT overhand fixed bar center; original40 fingers. Native bounded wrist tilt/turn, max8cm LH axial travel; actual blade rolled independently."
+    "scope": "Original40 fingers; underhand LEFT/overhand RIGHT, fixed RH bar center and max8cm LH axial travel; correct scoop retained."
   },
   "previous_grip_study": {
     "scene": {
@@ -198,7 +200,7 @@
       "author_quote": "You have the right elbow twisted to point up, visible from the side. The elbow should be nearing locked out"
     }
   ],
-  "accepted_detail_to_preserve": "Original anatomy and source fingers, LEFT underhand/RIGHT overhand, level T bar and planted feet. Fixed hips/shallow knees superseded by latest more-knee/lean/arm direction. Non-dig approvals preserved; R46 pending review.",
+  "accepted_detail_to_preserve": "Author accepts R46 digging motion as suitable. Preserve its complete body/shovel spatial phase poses, original model/fingers/grip roles/correct scoop and all non-dig approvals. New R47 timing/effects pending.",
   "sleeve_join": {
     "notes": "art/hoplite/sleeve_join_r1/README.md",
     "script": {
@@ -231,34 +233,39 @@
     "scope": "Model repair (master + installed patterns + dig branch); installed sprites unchanged until an approved export"
   },
   "current_motion": {
-    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
-    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
+    "revision": "R47 smoother/faster loaded digging and edge dump",
+    "state": "PROPOSED_SMOOTH_FASTER_LOADED_DIG_DUMP_R46_MOTION_BASIS_ACCEPTED",
     "scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
-      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
-      "bytes": 1474670
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/saved_motion_checks.json",
+      "sha256": "5b975151eee242620d265531fe8680fdac86d74b5fe7bd7c62cb5cf29878bfa3",
+      "bytes": 1788912
+    },
+    "effects_verification": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/effects_checks.json",
+      "sha256": "749d0aefe338fdb1423ba3dc7c602eb3326e56d9ee5138540390c568437cf031",
+      "bytes": 125212
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
-      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
-      "bytes": 3999607
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_4view.gif",
+      "sha256": "fa33932c5b876cf16ba1faa70737f3cca7daf5ddedbc6aac97e242afb7e3c779",
+      "bytes": 5608872
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
-      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
-      "bytes": 220239
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_final/render_manifest.json",
+      "sha256": "a82f2638873d31e0c0fe91815a9a607b25109364879d6b28d28f3b135a91fefd",
+      "bytes": 290064
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
+    "scope": "Accepted R46 digging/body/grip motion preserved;3.2s faster cubic phase travel, smoothed native arms and visible dirt carried over the blade edge, ballistic side dump and complete recovery. R47 polish verdict, costume/grasp cleanup, reverse fill and game integration remain open."
   },
   "previous_motion": {
     "scene": {
@@ -496,34 +503,39 @@
     }
   },
   "current_arm_drive_study": {
-    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
-    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
+    "revision": "R47 smoother/faster loaded digging and edge dump",
+    "state": "PROPOSED_SMOOTH_FASTER_LOADED_DIG_DUMP_R46_MOTION_BASIS_ACCEPTED",
     "scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
-      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
-      "bytes": 1474670
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/saved_motion_checks.json",
+      "sha256": "5b975151eee242620d265531fe8680fdac86d74b5fe7bd7c62cb5cf29878bfa3",
+      "bytes": 1788912
+    },
+    "effects_verification": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/effects_checks.json",
+      "sha256": "749d0aefe338fdb1423ba3dc7c602eb3326e56d9ee5138540390c568437cf031",
+      "bytes": 125212
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
-      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
-      "bytes": 3999607
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_4view.gif",
+      "sha256": "fa33932c5b876cf16ba1faa70737f3cca7daf5ddedbc6aac97e242afb7e3c779",
+      "bytes": 5608872
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
-      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
-      "bytes": 220239
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_final/render_manifest.json",
+      "sha256": "a82f2638873d31e0c0fe91815a9a607b25109364879d6b28d28f3b135a91fefd",
+      "bytes": 290064
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
+    "scope": "Accepted R46 digging/body/grip motion preserved;3.2s faster cubic phase travel, smoothed native arms and visible dirt carried over the blade edge, ballistic side dump and complete recovery. R47 polish verdict, costume/grasp cleanup, reverse fill and game integration remain open."
   },
   "historical_motion_r22": {
     "state": "SUPERSEDED; general direction acknowledged, stronger amplitude requested",
@@ -2419,34 +2431,39 @@
     "scope_confirmation": "We're just focusing on correcting the initial pose"
   },
   "current_static_initial_pose": {
-    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
-    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
+    "revision": "R47 smoother/faster loaded digging and edge dump",
+    "state": "PROPOSED_SMOOTH_FASTER_LOADED_DIG_DUMP_R46_MOTION_BASIS_ACCEPTED",
     "scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
-      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
-      "bytes": 1474670
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/saved_motion_checks.json",
+      "sha256": "5b975151eee242620d265531fe8680fdac86d74b5fe7bd7c62cb5cf29878bfa3",
+      "bytes": 1788912
+    },
+    "effects_verification": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/effects_checks.json",
+      "sha256": "749d0aefe338fdb1423ba3dc7c602eb3326e56d9ee5138540390c568437cf031",
+      "bytes": 125212
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
-      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
-      "bytes": 3999607
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_4view.gif",
+      "sha256": "fa33932c5b876cf16ba1faa70737f3cca7daf5ddedbc6aac97e242afb7e3c779",
+      "bytes": 5608872
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
-      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
-      "bytes": 220239
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_final/render_manifest.json",
+      "sha256": "a82f2638873d31e0c0fe91815a9a607b25109364879d6b28d28f3b135a91fefd",
+      "bytes": 290064
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Exact original character starting pose; actual corrected cup-side prop embedded in larger body/arm trial.",
+    "scope": "Accepted R46 starting pose retained exactly; new dirt hidden at loop start/end.",
     "frame": 1
   },
   "previous_author_feedback_r33": {
@@ -2582,13 +2599,13 @@
   },
   "current_static_initial_pose_r36": null,
   "active_full_motion_development": {
-    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
+    "state": "PROPOSED_SMOOTH_FASTER_LOADED_DIG_DUMP_R46_MOTION_BASIS_ACCEPTED",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
-    "full_empty_stroke": true,
+    "loaded_dig_stroke_dump_and_recovery": true,
     "complete_loaded_dig_fill": false
   },
   "previous_static_initial_pose_r35": {
@@ -2715,24 +2732,24 @@
     "bytes": 46488
   },
   "unapproved_reusable_body_source": {
-    "state": "UNAPPROVED_REVIEW_BANK_EQUIPPED_CLEARANCE_OPEN",
+    "state": "PROPOSED_R47_LOADED_MOTION_SOURCE_AUTHOR_PENDING",
     "source_scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
     "body_bank": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/shared_human_body_bank.json",
-      "sha256": "4e1e8cefb19ae96499ffce9fd833c5a42b60a81b361da4b6145d7dcb07d4ba50",
-      "bytes": 3299068
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/shared_human_body_bank.json",
+      "sha256": "6d148095c528510d7234826922b8221460160999ca4bd5b95f948b35a08b33ed",
+      "bytes": 4388770
     },
-    "fps": 60,
-    "duration": 4.8,
+    "fps": 120,
+    "duration": 3.2,
     "bones": 65,
-    "frames": 289,
+    "frames": 385,
     "author_approved": false,
     "receiver_validation_required": true,
-    "scope": "Complete larger empty shovel stroke and recovery: planted forward knees, moving pelvis/forward torso hinge, stronger arm motion and actual blade cup facing up. Actual clothing/grasp cleanup, dirt load/deposit, reverse fill and game acceptance remain open."
+    "scope": "Accepted R46 digging/body/grip motion preserved;3.2s faster cubic phase travel, smoothed native arms and visible dirt carried over the blade edge, ballistic side dump and complete recovery. R47 polish verdict, costume/grasp cleanup, reverse fill and game integration remain open."
   },
   "historical_static_limitations_r34_r36": [
     "New guard is conservative task protection, not clinical anatomy or visual approval. Historical source-only exception is never used for the candidate.",
@@ -2748,14 +2765,11 @@
   ],
   "latest_author_dig_correction": {
     "date": "2026-10-09",
-    "type": "INVERTED_SHOVEL_MORE_KNEES_LEAN_ARMS",
-    "quotes": [
-      "I just realized he's holding the shovel upside the animation needs more motion",
-      "Bend the knees more lean over, move the arms more"
-    ],
-    "scope": "Correct tool scoop and enlarge complete native body/arm action."
+    "type": "R46_MOTION_ACCEPTED_POLISH_SPEED_SMOOTH_DIRT",
+    "quote": "Nice! I think we finally have a suitable digging animation. I need it to be smoother and faster, with him dumping some dirt",
+    "scope": "Accepted R46 digging/body/grip motion preserved;3.2s faster cubic phase travel, smoothed native arms and visible dirt carried over the blade edge, ballistic side dump and complete recovery. R47 polish verdict, costume/grasp cleanup, reverse fill and game integration remain open."
   },
-  "unapproved_reusable_body_source_motion_verdict": "R45 correction requested: tool inverted and motion too small; R46 body/arm motion pending verdict.",
+  "unapproved_reusable_body_source_motion_verdict": "R46 base digging motion author-accepted as suitable; R47 timing/dirt polish pending verdict.",
   "previous_r36_ao_author_rejected_arm_thrust": {
     "state": "AUTHOR_REJECTED_ARM_THRUST",
     "scene": {
@@ -3303,34 +3317,39 @@
     }
   },
   "current_static_study": {
-    "revision": "R46 knees, forward hinge, larger arms and corrected shovel scoop",
-    "state": "PROPOSED_KNEES_HINGE_LARGER_ARMS_CORRECTED_SCOOP_AUTHOR_PENDING",
+    "revision": "R47 smoother/faster loaded digging and edge dump",
+    "state": "PROPOSED_SMOOTH_FASTER_LOADED_DIG_DUMP_R46_MOTION_BASIS_ACCEPTED",
     "scene": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
-      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
-      "bytes": 34670999
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "bytes": 35355768
     },
     "verification": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/saved_motion_checks.json",
-      "sha256": "fac94f4776877b82fa1047ea98c9125b40da0bd3b0bb224b94902143a675b399",
-      "bytes": 1474670
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/saved_motion_checks.json",
+      "sha256": "5b975151eee242620d265531fe8680fdac86d74b5fe7bd7c62cb5cf29878bfa3",
+      "bytes": 1788912
+    },
+    "effects_verification": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/effects_checks.json",
+      "sha256": "749d0aefe338fdb1423ba3dc7c602eb3326e56d9ee5138540390c568437cf031",
+      "bytes": 125212
     },
     "preview": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_4view.gif",
-      "sha256": "e0db08106c84db8f28dfbc9792bffdb3aac11ca44251800c7a1c9e4122c688d0",
-      "bytes": 3999607
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_4view.gif",
+      "sha256": "fa33932c5b876cf16ba1faa70737f3cca7daf5ddedbc6aac97e242afb7e3c779",
+      "bytes": 5608872
     },
     "media_manifest": {
-      "path": "art/hoplite/actions/dig_body_stroke_r46/out/motion_review/render_manifest.json",
-      "sha256": "11ce8b194b1eeeabc543224e05ee0ad2b6411857241c2c0ec227a0a400ba96d9",
-      "bytes": 220239
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/out/motion_final/render_manifest.json",
+      "sha256": "a82f2638873d31e0c0fe91815a9a607b25109364879d6b28d28f3b135a91fefd",
+      "bytes": 290064
     },
     "mechanical_passed": true,
     "equipped_geometry_passed": false,
     "actual_grasp_surface_verified": false,
     "author_approved": false,
     "installed": false,
-    "scope": "Exact original character starting pose; actual corrected cup-side prop embedded in larger body/arm trial.",
+    "scope": "Accepted R46 starting pose retained exactly; new dirt hidden at loop start/end.",
     "frame": 1
   },
   "r39_prior_current_metadata": {
@@ -3684,5 +3703,22 @@
       "installed": false,
       "scope": "Source-correct RH native basis preserves shoulder/elbow/full hand and the existing outward LH stance; no source rest, fingers or geometry changes."
     }
+  },
+  "accepted_r46_motion": {
+    "state": "AUTHOR_ACCEPTED_DIGGING_MOTION_SUITABILITY",
+    "evidence": {
+      "path": "art/hoplite/actions/dig_smooth_dump_r47/R46_AUTHOR_APPROVAL.json",
+      "sha256": "33992277bca20f816cb3c58e5619898896d9bf133ce5bc7b38b7ac4193942d08",
+      "bytes": 887
+    },
+    "scene": {
+      "path": "art/hoplite/actions/dig_body_stroke_r46/out/hoplite_tgrip_motion.blend",
+      "sha256": "da32a1395855dc55ecb6a5787d48f78f2658e664269d05755a5f745183a81de2",
+      "bytes": 34670999
+    },
+    "source_commit": "9674419d7aaa57cddcf18a4d11ceae665bd03149",
+    "quote": "Nice! I think we finally have a suitable digging animation. I need it to be smoother and faster, with him dumping some dirt",
+    "scope": "R46 digging motion/body/grip suitability",
+    "remaining": "Smoother faster loaded dig with visible dirt dump; costume and game integration remain separately open."
   }
 }

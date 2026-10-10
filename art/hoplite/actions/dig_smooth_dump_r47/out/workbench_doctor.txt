@@ -1,0 +1,52 @@
+{
+  "python": "C:\\Users\\danjo\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "python_version": "3.12.14",
+  "pillow_available": true,
+  "blender": "C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe",
+  "ffmpeg_on_path": null,
+  "disk_free_gib": 212.53,
+  "sources": [
+    {
+      "id": "ual1",
+      "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+      "exists": true,
+      "hash_matches": true,
+      "license": "CC0-1.0",
+      "license_file_exists": true,
+      "action_count": 43
+    },
+    {
+      "id": "ual2",
+      "path": "art/shared_humanoid/assets/UAL2_Standard.glb",
+      "exists": true,
+      "hash_matches": true,
+      "license": "CC0-1.0",
+      "license_file_exists": true,
+      "action_count": 43
+    },
+    {
+      "id": "kaykit_knight",
+      "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+      "exists": true,
+      "hash_matches": true,
+      "license": "CC0-1.0",
+      "license_file_exists": true,
+      "action_count": 76
+    },
+    {
+      "id": "kaykit_tools",
+      "path": "art/reference_workflow/sources/kaykit_tools_1_1/Rig_Medium_Tools.glb",
+      "exists": true,
+      "hash_matches": true,
+      "license": "CC0-1.0",
+      "license_file_exists": true,
+      "action_count": 29
+    }
+  ],
+  "entry_instructions": {
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    "art/AGENTS.md": true
+  },
+  "note": "Tool/source availability only; not animation quality or author approval."
+}
