@@ -1,0 +1,73 @@
+{
+  "recorded_utc": "2026-10-10T19:05:29.039709+00:00",
+  "author_quote": "That looks good next?",
+  "state": "3D-APPROVED_DISPLAYED_WALK_MOTION_AND_CARRY",
+  "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+  "videos": {
+    "game": {
+      "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+      "video": "walk_game.mp4",
+      "sha256": "3f396e77f0f7aad00ddb1f642273e4fc721c7bbfdd13996ccd54917909cd2363",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 60,
+      "cycle_repetitions": 3,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    },
+    "quarter": {
+      "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+      "video": "walk_quarter.mp4",
+      "sha256": "6663b27d046c80a33727b200e84766c7700ba370884062ac46c68d2b01bc932f",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 60,
+      "cycle_repetitions": 3,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    },
+    "side": {
+      "candidate_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+      "video": "walk_side.mp4",
+      "sha256": "230087bfdce6ef9c6697b320afd85633ff5fde44fb2d815a00b57efa99a12608",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 60,
+      "cycle_repetitions": 3,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    }
+  },
+  "preparation_receipt_sha256": "7b6240197f605af28825927478ed6973e84e86456e6d4ad41be200fc91c9e9f2",
+  "scope": "Displayed complete sword/shield walk motion and carry with original right hand/wrist and accepted weapon-only axial orientation",
+  "remaining_open": [
+    "Pommel/backing physical fitting",
+    "Shield/armor physical fitting",
+    "Inherited walk cloak shoulder/back opening and fresh cloth fit",
+    "Complete unit sprite export/install and in-game acceptance",
+    "Sword/shield idle motion"
+  ],
+  "motion_approval_count": "8/9; fitting remains open",
+  "historical_receipts": "Unchanged; preparation pending state is historical and superseded only by this author verdict"
+}
