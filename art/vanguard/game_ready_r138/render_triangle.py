@@ -12,8 +12,7 @@ import triangle_patterns
 original=H.parent/'game_ready_r135/render.py'
 assert hashlib.sha256(original.read_bytes()).hexdigest()=='739c7117f749f31beb7b2b16805d05a1f576da6477709b546b68926c713cd4ba'
 if '--group' in sys.argv and sys.argv[sys.argv.index('--group')+1]=='dig':
-    sys.path.insert(0,str(H.parent/'game_ready_r137'))
-    import render_dig
+    import render_dig_optional as render_dig
     text=render_dig.adapted()
     # Its source-relative H expression expects the R137 adapter's filename.
     filename=H.parent/'game_ready_r137/render_dig.py'
