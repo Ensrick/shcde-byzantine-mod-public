@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-10",
+  "stage": "FAILED author source review, not a live game rejection",
+  "author_report": "It can't be pointing that high up, and it can't be magically floating like 14 inches away from his back, it has to naturally rest. Go back, and follow the previous instructions more closely",
+  "failed_commit": "9f2fbc1e1f",
+  "failed_manifest_sha256": "cd8a9786c5dd2aa96085d468214d7baece8002c1cf7bf0f88eda41a251db01bc",
+  "cause": "R148 fitting explicitly allowed a 0.30m shoulder connector and raised the full lance to avoid collisions; numeric clearance did not enforce close support or upper projection.",
+  "preserved": [
+    "all R148 scenes, media, manifests and recipes",
+    "R147 hidden-lance fallback"
+  ],
+  "installation": "No runtime, sprites or game writes in R148; no new game log collection needed for this source-only rejection.",
+  "correction": "Separate R149 surface-contact fitting; unchanged original actors and clips; close shoulder support and lower projection required before motion review.",
+  "reviewer": "Sol, self-audit; not independent review"
+}
