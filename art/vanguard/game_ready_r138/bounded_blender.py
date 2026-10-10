@@ -25,7 +25,11 @@ with (a.out/'native.log').open('w',encoding='utf-8') as log:
    peak=max(peak,int(m.PrivateUsage));available=resources.snapshot(a.out)['availableCommitBytes'];minimum=available if minimum is None else min(minimum,available)
    now=time.monotonic()
    if now-last_live>=.5:
-    tmp=a.out/'live.tmp';tmp.write_text(json.dumps({'ownedChildPID':child.pid,'privateBytes':int(m.PrivateUsage),'atMonotonic':now}));tmp.replace(a.out/'live.json');last_live=now
+    # A brief Windows reader lock must not interrupt the independent watchdog.
+    # The controller conservatively reserves the full cap if telemetry ages.
+    try:
+     tmp=a.out/'live.tmp';tmp.write_text(json.dumps({'ownedChildPID':child.pid,'privateBytes':int(m.PrivateUsage),'atMonotonic':now}));tmp.replace(a.out/'live.json');last_live=now
+    except OSError:pass
    if m.PrivateUsage>a.private_gib*2**30 or available<3*2**30:
     reason='Owned child private-memory cap' if m.PrivateUsage>a.private_gib*2**30 else 'Remaining commit reserve';child.kill();break
    time.sleep(.15)
