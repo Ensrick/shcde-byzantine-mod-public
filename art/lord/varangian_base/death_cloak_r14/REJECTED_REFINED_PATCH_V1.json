@@ -1,0 +1,37 @@
+{
+  "state": "REJECTED",
+  "case": "refined_patch_v1",
+  "failure": {
+    "state": "REJECTED",
+    "frame": 140,
+    "crossings": {
+      "Lord_Helmet_Cylinder.001": 8
+    },
+    "minimum_z_m": 0.197463259100914,
+    "reason": "Actual2mm display shell fails body/gear/floor during native bake"
+  },
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "artifacts": {
+    "effective_recipe.py": "056b7164375d919bc9f00e1c2f4843b46235d5be48ed960b9730e8ae2ddc4b46",
+    "guard_only_scene_audit.json": "8439b68d519b401b667d6cd21b410af8cc925cb071fda305eea680dfdeb5101c",
+    "initial_fitted_rest_gate.json": "2aba182e8da8b32190e32d3fa3e9b377df763d21ed1a00b63bbaf562f14ea01a",
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "b9696920b60538c37ff059c972eae65178900010e7dae15c21f888c5a915bbf8",
+    "native_shell_checkpoints.json": "001f3afbdbafcf612f394306690b1c3da72003bc116bee836fbd0b367327dc12",
+    "outer_guard_saved_audit.json": "b253da3fa9c523f0ac5d117fe0a61173c281aba78acad5503f75693c2d79413f",
+    "preview_120.json": "988cb0dd99bd1186adab506b6ab9451278cd5434c15a957a412143d7e12d24c7",
+    "preview_130.json": "47cdc98ee9dfe37be41b7930c833f557591042f6ee9e3353f87a33e7f0a4f6b6",
+    "preview_140.json": "5b65be698fcdab56af79e71f28e311661db8296f0a819027d5d217608db267e1",
+    "preview_140.npz": "3582e3de846d63cf479e29fdba6c8eb4b70ea252ef179ae3449074c94eeed65e",
+    "progress.json": "f396f5cb4fa7f2fc93bec96a453390b93ce631a1abff19f0c3b2823c1804ed57",
+    "refined_initial_structure.json": "56acb7f300e6d760b2113ebbb1aaf908d55c17f8c12a2aa048b1c368c601f646",
+    "refined_patch_setup.json": "7c740edee13cb5fca71d453df88224e5d89d456b804ff55172d3095821dbe834",
+    "refined_physical_input.npz": "6d2aa6c78de0dcb647fb82870be1e8497b7c7d6c72e4df00549b44b0b74fedb5",
+    "rejection.json": "9c702822541d2af1b8172113cb315c55703452bb5593e3749f7e1e68ee3b2876",
+    "shoulder_target_audit.json": "600dc98d825deca9c4e5cfc6c5c22a80caf273570b8bd19a45c37b86a36c3870",
+    "soft_goal_setup.json": "3e8f9bc5ea7c235e6a09ec8e6103ed07514e5fa43f5e02b07ecd9c15eb95e867"
+  },
+  "finding": "Local collar subdivision alone does not repair the complete fall. Input goals/topology/initial shell gates passed; full native still fails helmet contact.",
+  "next_candidate": "refined_light_v1",
+  "scope": "Controlled per-vertex mass-only test on frozen refined route. No proven repair, original body/action unchanged, no sprites/export/install."
+}

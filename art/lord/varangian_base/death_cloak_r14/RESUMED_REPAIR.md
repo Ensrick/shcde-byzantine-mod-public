@@ -337,5 +337,28 @@ from raw simulation/replay and retains complete actual body/gear/shell/floor
 checks. New input is2754 vertices, not2580; reports/audits must use that count.
 `audit_refined_targets_v1.py` reopens all original supports/controller/rest and
 the complete new input face/UV/material layout. The refined native run is
-active. Full saved preservation/floor/structure and multi-angle review remain;
+REJECTED140:8 actual2mm helmet pairs. Full saved preservation/floor/structure
+and multi-angle review remain;
 no numerical setup pass establishes a complete action or author acceptance.
+
+## Lower-mass test on the refined elastic construction
+
+Blender4.4 `cloth.cc` assigns `sim_parms->mass` to each ClothVertex (initial
+assignment around722 and later updates around261), rather than distributing
+that setting across a garment. Source:
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/cloth.cc
+The refined mesh has2754 vertices, so .05 gives137.7 summed numeric mass,
+versus129 before refinement. Adding free vertices also changes local mass and
+spring discretization; it does not isolate collision sampling alone. These
+are numerical sums, not a calibrated real garment-weight measurement.
+
+`native_refined_light_v1.py` tests only mass .05 to.001 (sum2.754) against the
+frozen refined route. That earlier mass-only trial used rigid goals and the
+old invalid starting geometry/proxy, so it does not settle this corrected
+elastic construction. All geometry, initial rest, supports, body/motion,
+collisions, margins,48 steps and complete rendered contact gates remain.
+`audit_refined_light_mass_v1.py` reopens both actual setups and requires only
+the mass RNA setting to differ, with full shape-key arrays/rest rig exact.
+`audit_refined_light_targets_v1.py` keeps the complete refined target/input
+checks with the new expected mass. Native solve is active, not a completed
+candidate. No raw/display projection, sprite export or installation.
