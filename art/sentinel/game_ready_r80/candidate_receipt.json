@@ -1,0 +1,73 @@
+{
+  "schema": "sentinel_r80_candidate_delivery/1",
+  "source_commit": "958b21f1e8ea7f3c1312c85cd606ba5ebe8810c5",
+  "version": "0.1.60.3",
+  "dll_sha256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+  "native_sha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "atlas_sha256": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14",
+  "files": [
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "before": "7791e0e35ba4a25902a0de5bdc998aaa9943474453bb53eef2848e6458edf734",
+      "sha256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/info.json",
+      "before": "ef2580cc32e065135d000789bf6801187fc4360fb592f2df91a3b5e230065d79",
+      "sha256": "0eeb086eadc5ea0dee981939339567db9dc748c3c80e42a07ed00bffc6627264"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/frames.tsv",
+      "before": "aac1f2bc9af197e5c0f444097aaec14694e15c9aa8f618baf782432ca1b7e5c2",
+      "sha256": "793d06aa9a2ffe4bda234ecf786903bd5d2f9f455182ddfdeddae9b7b46c37da"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/manifest.json",
+      "before": "3f0ab43a098a9dd78f018e4cff555d374f18e106c599e47a415c44c568f34ae9",
+      "sha256": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/coverage.json",
+      "before": "0ea266d13a5dbe654117c2da45d148c5ffa7db184e2fe505fd35188f9b91656a",
+      "sha256": "a606898f558aa4c6f4caf0fc2279290a3508cf1e5b1bd42d1be51d462612271d"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r80.json",
+      "before": null,
+      "sha256": "ae2b91da93eea3bfd3462d5024e77191d1d47a1a255f1a3093328b214847bb4e"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page25.png",
+      "before": null,
+      "sha256": "95fd681cfb7494ac4532ae4a48299e1c0d2ddbce029eada4c051d3434225f76c"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page25_m.png",
+      "before": null,
+      "sha256": "ee3eb766e20146447d48adac1a8bbbda27cc33024ee1a484c33226628363337c"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page26.png",
+      "before": null,
+      "sha256": "227cf0f5ada91977de0381161f2c48458091a7d3d91a2e6b678d835a02d06f3f"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page26_m.png",
+      "before": null,
+      "sha256": "cd7e9485a7bc84347a584471ea23abe354f8c07f144f0f7d895d575e97c32a8c"
+    }
+  ],
+  "dig_frames": 3584,
+  "dig_cycle_updates": 64,
+  "dig_fill": "64 poses forward/reverse at40Hz across7 patterns/8 facings",
+  "source_approval": "approval.json",
+  "checks": [
+    "compiled_checks.json",
+    "export_provenance.json",
+    "pack_audit.json",
+    "visual_review.json"
+  ],
+  "source_timing": "Complete approved3.2s source sampled into native1.6s work pass",
+  "protected": "All old62832 sprite rows/25 page pairs, other unit logic, gameplay stats, native carrier counters and current sound policy",
+  "live_acceptance": "pending author"
+}

@@ -1,7 +1,7 @@
 {
   "schema": "sentinel_current_dig_review/1",
   "date": "2026-10-10",
-  "state": "author_approved_exporting",
+  "state": "author_approved_game_candidate_ready",
   "request": "No need to show the bow, his shield is floating",
   "body_motion_authority": "art/shared_motions/banks/dig_r47_approved.json",
   "body_motion_author_approved": true,
@@ -18,9 +18,9 @@
   "preserved_motion_samples": 769,
   "installed": false,
   "remaining": [
-    "Seven shield patterns/eight facings export",
-    "Native 64-update dig/reverse fill installation",
-    "Author in-game acceptance"
+    "Guarded installation",
+    "Author in-game dig/fill acceptance"
   ],
-  "approval": "art/sentinel/game_ready_r80/approval.json"
+  "approval": "art/sentinel/game_ready_r80/approval.json",
+  "export": "art/sentinel/game_ready_r80/candidate_receipt.json"
 }

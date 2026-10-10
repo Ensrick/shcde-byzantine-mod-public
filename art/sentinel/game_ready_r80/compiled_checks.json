@@ -1,0 +1,79 @@
+{
+  "schema": "sentinel_r80_compiled_checks/1",
+  "source_commit": "958b21f1e8ea7f3c1312c85cd606ba5ebe8810c5",
+  "dll_sha256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+  "scope": {
+    "passed": true,
+    "before_sha256": "7791e0e35ba4a25902a0de5bdc998aaa9943474453bb53eef2848e6458edf734",
+    "after_sha256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+    "preserved_methods": 846,
+    "changed_methods": 1,
+    "types": 177,
+    "callers": [
+      "System.Boolean ByzantineUnits.UnitSprites::RemapChanged(ByzantineUnits.UnitSprites/Binding)",
+      "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)"
+    ],
+    "only_cosmetic_selector_and_plugin_version_changed": true
+  },
+  "selector_green": {
+    "calls": 209664,
+    "failures": 0,
+    "passed": true,
+    "scope": "Actual compiled selector; no Unity/native hooks"
+  },
+  "old_selector_red": {
+    "calls": 209664,
+    "failures": 194880,
+    "passed": false,
+    "scope": "Actual compiled selector; no Unity/native hooks"
+  },
+  "existing_melee_preservation": {
+    "passed": true,
+    "paired_calls": 430080,
+    "scope": "Actual old/new compiled melee selectors, complete two paired cycles, all seven patterns/eight facings/both owners and missing bank"
+  },
+  "compiled_selector_composition": {
+    "passed": true,
+    "calls": 1032192,
+    "scope": "Actual compiled SentinelSlots -> Melee -> Ranged composition, as preserved production callers; Unity/native hook invocation not executed"
+  },
+  "scope_corruption_controls": {
+    "passed": true,
+    "rejected": 5,
+    "scenarios": [
+      "foreign-method",
+      "selector-body",
+      "field-layout",
+      "plugin-version",
+      "dependency"
+    ]
+  },
+  "installer_fixtures": "INSTALLER FIXTURES PASS: copy and staging failures0/1/2, post-ABI failure, success; old files restored/new files archived/no partial staging/protected config unchanged",
+  "candidate_abi": {
+    "Targets": 26,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "native_sha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "dependency_stack": {
+    "passed": true,
+    "checkedAtUtc": "2026-10-10T05:46:37.7939563Z",
+    "SE": {
+      "checkedAtUtc": "2026-10-10T00:46:35.5879116-05:00",
+      "latestTag": "v2.14.1",
+      "latestVersion": "2.14.1.0",
+      "installedVersion": "2.14.1.0",
+      "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+      "state": "CURRENT",
+      "passed": true
+    },
+    "BepInEx": {
+      "tag": "v5.4.23.5",
+      "officialRelease": "https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5",
+      "archiveSha256": "82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4"
+    },
+    "exact_executable_members": 276
+  },
+  "limits": "Offline compiled cosmetic selectors and preserved production call sites; Unity rendering, live tick dispatch, actual moat work and author acceptance are not executed."
+}

@@ -1,0 +1,81 @@
+{
+  "manifest_sha256": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14",
+  "frames": 66416,
+  "new_dense_frames": 3584,
+  "unique_new_pixel_frames": 3584,
+  "identical_pixel_aliases": 0,
+  "new_texture_pair_GiB": 0.188,
+  "total_texture_pair_GiB": 2.876,
+  "installed_rows_unchanged": 62832,
+  "old_pages_unchanged": 25,
+  "all_new_crops_masks_roundtrip": true,
+  "ppu": 75.2941176,
+  "max_slot": 99327,
+  "sources": [
+    {
+      "pattern": 1,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+      "manifest_sha256": "c836e33e49ba32133e245d4582a4f52a5f96a506414797bca5421c1a9d3ae59d"
+    },
+    {
+      "pattern": 2,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+      "manifest_sha256": "c716568e4a55dba52c94d288034ba5c8195daa7691c9becea7b3257f8f74f27c"
+    },
+    {
+      "pattern": 3,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+      "manifest_sha256": "4dc89a218bdbf842d992f64e92037f742bbec14d9dc10ae5131f62d789d835f5"
+    },
+    {
+      "pattern": 4,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+      "manifest_sha256": "b8c246ffdfa5f9384f778c8eb2f48649cf7006522d2356d312e6923d50c550b8"
+    },
+    {
+      "pattern": 5,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+      "manifest_sha256": "ec7b54238ae7a1fb4ca78583c3b582d2f3e7b167abcae19d23fa879b455c4d79"
+    },
+    {
+      "pattern": 6,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+      "manifest_sha256": "3f2c0fbb7108d029f0fa5fd19cf3450ef324ce439419b580240af141e1cad1dc"
+    },
+    {
+      "pattern": 7,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+      "manifest_sha256": "3f13168c82481baa8734f0a1a0bca78028b60faffdcf28bd83b4c44791863845"
+    }
+  ],
+  "contract": {
+    "dig_first": 29952,
+    "pattern_stride": 2048,
+    "phases": 64,
+    "cycle_updates": 64,
+    "cycle_seconds": 1.6,
+    "updates_per_second": 40,
+    "fill": "same bank in reverse",
+    "max_slot": 99327,
+    "patterns": 7,
+    "facings": 8,
+    "size_factor": 0.85,
+    "source_approval": "art/sentinel/game_ready_r80/approval.json",
+    "live_acceptance": "pending author"
+  },
+  "author_game_acceptance": "pending"
+}

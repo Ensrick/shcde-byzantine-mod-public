@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "file": "pattern_1_dig_fill.gif",
+      "sha256": "c715f5082535c93bc5b9e23ee8d16eae8538030eb5d97001dfe4718b99f0af6d",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_1_spots.jpg",
+      "sha256": "907aaa022bb2b99d2a05961b3f4b1bcf64bdd1469a9ff6550f3c0380debae5e1",
+      "cells": 64
+    },
+    {
+      "file": "pattern_2_dig_fill.gif",
+      "sha256": "3bd583e10c8318be1c86e9900b08a72bc11df0b22862522b7599c3abaa25553b",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_2_spots.jpg",
+      "sha256": "38415a8582a946646b77efffcf1bd81e9301b3529e9a39a160addd536831922a",
+      "cells": 64
+    },
+    {
+      "file": "pattern_3_dig_fill.gif",
+      "sha256": "8133c3ad887aa9563a6a34e9701d365c63970023ca91cc01ac93a05364a8533d",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_3_spots.jpg",
+      "sha256": "b0de8f016fd871f5da3314c56404a94d1e26054de5ad3861fda5ded8dfa22676",
+      "cells": 64
+    },
+    {
+      "file": "pattern_4_dig_fill.gif",
+      "sha256": "514f5d0284b823fd32e520d24dcd9c3ff29aa4bf3da1c8344526fe2d7e650bab",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_4_spots.jpg",
+      "sha256": "5b7426453e3bcb7da4ae55d48704ad14e1edf27788e04f111bb53dbc59c8ac3e",
+      "cells": 64
+    },
+    {
+      "file": "pattern_5_dig_fill.gif",
+      "sha256": "f963d76e8f499f2780e7b82547d4ad0f7125d81379515b82a9853b23baf5b22d",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_5_spots.jpg",
+      "sha256": "d53095d60e9589d2a75f2705903106e0e12d284f5a7186e5f1e097785d7d78dc",
+      "cells": 64
+    },
+    {
+      "file": "pattern_6_dig_fill.gif",
+      "sha256": "3bec7e9a8e91f7166ea6cf0c3b82b837fb770df751cded71db3fd2ed2d9418fd",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_6_spots.jpg",
+      "sha256": "080b5cd2c5b980b2f712442a8278a39ac5aac250f85326a06d04318f2b6ec2ca",
+      "cells": 64
+    },
+    {
+      "file": "pattern_7_dig_fill.gif",
+      "sha256": "eda0390e81c3f3170d962c3341b59f535742867a5ab820bde1cba3ecba5e6ba4",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_7_spots.jpg",
+      "sha256": "225b0654f75378bf960f3d8d7d91a9c4584cb4eada35cd8ac5d25854ce7c1f18",
+      "cells": 64
+    },
+    {
+      "file": "complete_00_15.jpg",
+      "sha256": "bcfdccc771c7096cfc9e08e340f72c71e34f074f325feb64119fdffa89b321a2",
+      "cells": 128
+    },
+    {
+      "file": "complete_16_31.jpg",
+      "sha256": "575c77a213af74b22627b3d4edb87c1e96a0714cb54ba99971a415c765fbc560",
+      "cells": 128
+    },
+    {
+      "file": "complete_32_47.jpg",
+      "sha256": "733170d18a7dfabcd1844c3f87b2a0b8639b69aad5be165e1fca03b9f484d9af",
+      "cells": 128
+    },
+    {
+      "file": "complete_48_63.jpg",
+      "sha256": "0189c0f652e0d35a3a2e54183443e2e13b7fac34c2399876550f2f8180845fda",
+      "cells": 128
+    },
+    {
+      "file": "teams.jpg",
+      "sha256": "05437e43d97215533c6d6f87f246e7e8d0259620aa62a4265f4818f6079d6fa4",
+      "cells": 56
+    }
+  ],
+  "atlas_sha256": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14",
+  "decoded_frames": 3584,
+  "all_masks_have_team_pixels": true,
+  "alpha_matches": true,
+  "pixels": "Final atlas, exact native tint and packed pivots; preview ground canvas only",
+  "full_cycle_dig_fill_ms": 3200,
+  "author_game_acceptance": "pending",
+  "agent_pixel_inspection": {
+    "reviewer": "Sol",
+    "date": "2026-10-10",
+    "result": "PASS final atlas source comparison",
+    "coverage": "Viewed all four complete Chi-Rho sheets:64 poses x8 directions. Viewed seven paint spot sheets:8 poses x8 directions each. Viewed all56 paint/team combinations. Full dig/fill GIFs decoded and3.2s duration checked; reverse selector and exact atlas crops independently tested.",
+    "observations": "Bow absent; seated shield follows body; approved paints, loaded shovel/dirt throw and full recovery present; no observed cropped sprites, palette leak, missing directions or detached shield. Source body/armor unchanged.",
+    "limits": "Pixel/source/routing review; actual Unity simulation playback, moat work and author game verdict pending."
+  }
+}

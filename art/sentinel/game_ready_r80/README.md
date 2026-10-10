@@ -15,3 +15,9 @@ The shared working runtime sources are stale and contain other owners' edits. A 
 Offline checks exercise the actual compiled selector, all patterns/facings, forward/reverse loops, aliases, late-entry alignment, rewind, fallback and exit. The old installed selector must fail the new dig contract; the candidate must pass. Existing melee results are compared directly against the installed selector.
 
 Generated raw frames, atlas pages, binaries and rollback copies remain in the external review workspace. Small hashes/coverage/build/install receipts are committed here. Deployment requires committed source, fresh official dependency currency/complete bundle validation, closed game, single-writer lock, exact baseline hashes, whole-install ABI and automatic rollback. No game launch or desktop interaction. In-game acceptance stays pending until the author's verdict.
+
+## Frozen delivery candidate
+
+Built from958b21f1e8ea. All3584 new frames,66416 total atlas entries; existing62832 rows and25 page pairs retained exactly. Final PNG crops/masks roundtrip. Adds0.188GiB decoded textures (2.876GiB total Sentinel atlas). Full64-pose/eight-facing body sheets and allseven-paint/eight-color representatives inspected. Source3.2-second motion is sampled into the native1.6-second work pass. Current compiled selector passes209664 calls,430080 paired old/new melee comparisons and1032192 composed shield/melee/ranged calls; five corrupted scope candidates rejected. Whole26-assembly candidate ABI passes with five existing shared-site warnings. See [candidate_receipt.json](candidate_receipt.json). In-game acceptance remains pending.
+
+Rollback: run the committed `rollback.py --out <external review workspace>` with the game closed. It refuses files changed by a newer owner, restores exact recorded backups, archives added pages, and requires whole-install ABI. Nothing is deleted.
