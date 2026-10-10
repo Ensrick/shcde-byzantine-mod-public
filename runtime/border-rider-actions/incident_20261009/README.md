@@ -90,3 +90,13 @@ controller before a replacement installation.
   installed. Full navigation/contact and second technical review remain required.
 - Back spear, six horse coats and seven round shield patterns remain open.
   No review or deployment of those corrections is claimed by these regressions.
+
+## Subsequent controller-only author trial
+
+MountedHybrid0.1.2 is now installed from committed source1dda34a43f after the
+independent native review, 100 committed checks and fresh dependency/whole ABI
+gates. [Exact scope, receipt and rollback](../../mounted-hybrid/INSTALLED.md).
+The native contact/completion probes resolve the missing continuation for a
+bounded trial; real map movement and author gameplay acceptance remain pending.
+This deployment did not replace the failed R138 artwork, back spear or variant
+banks. Their reopened failures remain open.

@@ -1,7 +1,9 @@
 # Mounted melee-priority hybrid prototype
 
 Version 0.1.2 candidate. Owner: Sol, 2026-10-09.
-State: **corrected source candidate; not installed; defaults enabled for the guarded author trial**.
+State: **INSTALLED for a guarded author trial; author acceptance pending**.
+Source, exact artifact, independent review, installation and rollback:
+[current installation](INSTALLED.md).
 Contract: [shared cavalry design](../../docs/design/MOUNTED_HYBRID_COMBAT.md).
 
 The author's October9 attack-order failure is confirmed: the installed R138
@@ -89,24 +91,25 @@ queries execute. Hosting APIs/Unity, tribe stance, movement path building,
 idle collision and bookkeeping are named test boundaries. Passing these tests
 does not prove real map movement, native order processing or live combat.
 
-## Required next work before game installation
+## Author QA and remaining integration
 
-1. Verify complete native movement and contact entry on real navigation data,
+1. Test complete native movement and contact entry on real navigation data,
    including gates, closed routes, crowded positions and inaccessible walls.
 2. Verify identical repeated commands, map/save lifecycle and interrupted
    automatic engagements through the actual native order processor.
-3. Integrate lance-out pursuit presentation with the approved equipment banks.
+3. Verify lance-out pursuit presentation with the existing equipment banks.
    Author correction, 2026-10-08: switch equipment instantly; no ranged/melee
    swap animation. Preserve the approved bow/case and lance states. The current
-   prototype does not claim the walking art displays a lance; a lance-ready
-   idle/riding pose remains needed while pursuing a reachable melee target.
+   controller does not certify sprite presentation. The failed R138 art bank
+   remains installed, and its duplicate layer, back-spear clearance and full
+   coat/shield variants are separate open corrections.
 4. Add Mameluk's saved exact identity adapter/recruitment owner; reuse this
    controller with its separate balance settings.
-5. Obtain the required second technical review for unresolved native behavior,
-   then add a committed-source installer/rollback receipt and collect author QA.
+5. Collect the author's distinct navigation, cancellation, stock-carrier and
+   save/load verdicts. The independent native review cleared this exact source
+   for a bounded trial, not complete gameplay acceptance.
 
-Do not copy this DLL into the game yet. The repository's
-[engineering gates](../../ENGINEERING_REVIEW.md) require leaving unresolved
-native writes uninstalled. See [audit notes](ENGINEERING_NOTES.md) for actual
-failures, corrected tests and remaining limits. U-BOR-05 and X-MAMELUKE-02 remain
-open; no in-game acceptance is claimed.
+The committed-source build, independent review and guarded installation passed
+on October9. See [audit notes](ENGINEERING_NOTES.md) for historical failures,
+corrected tests and remaining limits. U-BOR-05 and X-MAMELUKE-02 remain open;
+no in-game acceptance is claimed.

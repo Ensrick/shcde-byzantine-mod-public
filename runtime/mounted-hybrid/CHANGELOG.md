@@ -2,7 +2,8 @@
 
 ## 0.1.2 (2026-10-09)
 
-Candidate, uninstalled. Preserve safe forwarding for callbacks already entered
+Installed for a bounded author-QA trial; acceptance pending. Preserve safe
+forwarding for callbacks already entered
 during teardown. Install/detach is serialized with the simulation lock; caller
 routes restore before the outer hook. A late callback uses the restored native
 entry rather than the trampoline freed by PolyHook. Unknown replacement entry
@@ -21,7 +22,9 @@ pending movement boundary and path-completion edge in a sparse console fixture.
 Path planning/traversal and host services remain doubles; this is not live-game
 acceptance. Default enabled for the guarded author trial, respecting existing
 disabled configurations. Independent final review and committed release build
-are required before installation; author acceptance remains pending.
+passed before installation. Whole-install ABI: 26 assemblies, zero broken/errors,
+five existing warnings. Only the new companion DLL/info were added; other art,
+stats, configs and plugins were preserved. See INSTALLED.md and evidence.
 
 ## 0.1.1 (2026-10-09)
 

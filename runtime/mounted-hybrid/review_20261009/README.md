@@ -1,9 +1,15 @@
 # Attack-order correction candidate 0.1.2
 
+Current state: **INSTALLED for bounded author QA, not accepted**. Exact source
+1dda34a43fc9f5353eb47f3d81c4c194d59290c3 passed the independent final review and
+committed build. [Review verdict](independent-review-0.1.2.md) and
+[installation/rollback](../INSTALLED.md). Historical uninstalled states below
+describe their respective checkpoints.
+
 ## Current 0.1.2 correction
 
 Independent read-only reviewer: Codex agent `mounted_native_review`, authorized
-by the author. Review is in progress, not a promotion verdict. The reviewer
+by the author. The final verdict permits bounded author-QA staging only. The reviewer
 reproduced an actual callback queued on the engine lock before disposal:
 old0.1.1 nulled `update`, swallowed its later null-reference fault and failed to
 forward the native update. The repository regression independently reproduces
@@ -45,8 +51,11 @@ The correction also prevents recycled slot generations accumulating in the
 engagement save and rejects duplicate source IDs on load. Callback cleanup
 restores the prior nested scope inside the engine lock. Configuration defaults
 enabled for the guarded author trial and respects existing Enabled=false.
-Committed rebuild and the independent final verdict are still required. No
-game/config files have been changed by this candidate.
+Committed rebuild passed 100 checks with zero build warnings/errors and zero
+candidate ABI warnings/errors. Independent retained queued/interior/contact
+probes passed 86/91/90 checks against byte-identical committed production source.
+The guarded installation added only the companion DLL/info; all other plugin
+and config files remained unchanged. Author acceptance is pending.
 
 ## Historical 0.1.1 evidence
 
