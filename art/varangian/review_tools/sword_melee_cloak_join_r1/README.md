@@ -11,6 +11,18 @@ boundary audit, selection proofs and failed UV-assumption build. R2 is the
 first joined-display candidate. Native contact/asset/render/visual checks and
 author approval remain pending until recorded with exact selected hashes.
 
+Current selection candidate is R10: fresh coupled native cloth, twenty standing
+warm-up frames excluded from the clip, correctly wound rendered seam and an
+explicitly verified frozen-cloth KEY action slot. The approved body, release,
+shield, blood, fingers, original assets and separate R25 climb are protected.
+Author review stays pending. See REVIEW.md for actual completed coverage.
+
+R2 failed new upper cloth contacts; R3..R6 stopped before saving scenes. R7
+completed coupled physics. R8 corrected seam winding but lost its KEY action
+slot, so its displayed cloak stayed stationary; R9 fixed binding but retained
+an unsettled first-frame seam. All are preserved diagnostics. R11 separately
+tested a fitted initial shape; it is not the selected native-warm-up candidate.
+
 `audit.py`: original all163 frozen cloth samples and failed evidence inventory.
 `proof.py`: actual original wrap/cape color selection at0/54, memory only.
 `build.py`: one shared-topology garment, fitted upper-cape transition; all original

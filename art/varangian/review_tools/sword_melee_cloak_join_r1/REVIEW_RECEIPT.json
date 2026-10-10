@@ -1,0 +1,155 @@
+{
+  "revision": "r10",
+  "source_sha256": "a1741d2fd682adb82573cee92e033be5b9265d02ae08fea633c1ac1d97d285b1",
+  "candidate_sha256": "517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b",
+  "candidate": "Varangian_Sword_Melee_Joined_Cloak_R10.blend",
+  "author_review": "pending",
+  "game_installed": false,
+  "cloth_method": "Fresh coupled native cloth with twenty standing warm-up frames excluded from final clip, loose sewing springs, original neckline/body/gear/floor collisions; frozen native samples, correctly wound rendered zipper seam. Original body/release/shield/blood curves unchanged.",
+  "protected_source_hashes": {
+    "art/varangian/review/sword_remaining_overnight_r1/melee/Varangian_Sword_Melee_Overnight_R1.blend": "a1741d2fd682adb82573cee92e033be5b9265d02ae08fea633c1ac1d97d285b1",
+    "art/varangian/review/sword_disease_r5/Varangian_Sword_Disease_R5.blend": "611922f1e821886692a96fcc20a4dc283f08288e875ea06d8ea19331eebaf69a",
+    "art/varangian/review/sword_climb_cloak_fit_r1/r25/Varangian_Sword_Climb_Fitted_Cloak_R25.blend": "8052b68d13b91d7fc0a7ea13d27dfcc733c557531d4cbf01d036d8f6681ca8a8"
+  },
+  "asset_summary": {
+    "meshes": 76,
+    "materials": 54,
+    "native_bones": 65,
+    "original_actions": 191
+  },
+  "new_upper_contact_rows": 0,
+  "new_seam_contact_rows": 0,
+  "floor_issues": 0,
+  "whole_garment_contact_rows": 662,
+  "native_visual_review": {
+    "candidate_sha256": "517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b",
+    "reviewer": "Sol/Codex, self-review",
+    "author_review": "pending",
+    "views": {
+      "quarter": {
+        "utc": "2026-10-10T00:55:55.998308+00:00",
+        "frames": [
+          0,
+          162
+        ],
+        "native_frames_inspected": 163,
+        "banks": {
+          "quarter_bank_01.jpg": "8acf43c3fd5ce6f5e337710ed19a28636da912e4fc6333265f9b3891d51d8ee8",
+          "quarter_bank_02.jpg": "163e98fab5ef624e830eb5ac69bc83dcfb32acdde4d86cb4abc6d39bfa78d921",
+          "quarter_bank_03.jpg": "3a2ffe83a526c35a24c37b08fa5eb8552cf2aa8a5bd8381e520487fe94662d95",
+          "quarter_bank_04.jpg": "db0beea30145e3e1a7a8b5633e008919f0aab68a3bff74e4f416b9bc403338d9",
+          "quarter_bank_05.jpg": "94fcfa88fdd970f5b25114c97bb1e720934b4cdd4de57b2c2bab2c1f04bce8e0",
+          "quarter_bank_06.jpg": "edd2a7cfcd38ba50201c6c5de544a2da106db0bf8dcf1a0933897dbbec0ae572",
+          "quarter_bank_07.jpg": "45d1e8297686fb5c98732b231f7b0dc5d95e224b8799782bc4daabbfc2f950d3"
+        },
+        "observations": "All seven banks inspected in order, frames0..162. Cloak stays visibly joined through collapse, impact and settling; no stationary floating mantle or separated rear panel. Opening guard/fingers, released sword, passive shield and blood remain readable. Dense neckline folds and retained shell contacts are not certified collision-free."
+      },
+      "side": {
+        "utc": "2026-10-10T01:02:50.246906+00:00",
+        "frames": [
+          0,
+          162
+        ],
+        "native_frames_inspected": 163,
+        "banks": {
+          "side_bank_01.jpg": "cecb4063d5cb3c4221ae3758fb6252b31dc92b678ccaaad3e90946103985445e",
+          "side_bank_02.jpg": "8019b6ad493a98892864afdbde4b40be35fa441b5d0722ed311c36ef0616071d",
+          "side_bank_03.jpg": "968ea9866e7df95448875b9e25e1f93105a2c8b76125b1bd1a2466acd02a7674",
+          "side_bank_04.jpg": "a8240e0aced32f0c28a2af7cc69812a29605df4c839385d86acaf0b84cddda41",
+          "side_bank_05.jpg": "ebd837c90cd15a3b4d6f1cf1bc525e44f8b8197c25f028e44415bceecef6f1a6",
+          "side_bank_06.jpg": "1d05e6d4188175c5605d034ad070a0fb08929981f965b346294973a759688db9",
+          "side_bank_07.jpg": "549652782e7f012a9c0dee95cf6e9708670069d3bce98a6990c7dbffa5948693"
+        },
+        "observations": "All seven banks inspected in order, frames0..162. Rear mantle and shoulder wrap remain one visible garment as the body bends, falls and settles; no detached stationary cloak. Cloak folds descend and settle over the original body, sword release and shield motion. Guard hands and equipment are readable. Pinned neckline/head/mail contacts remain outside any collision-free claim."
+      },
+      "game": {
+        "utc": "2026-10-10T01:10:11.653389+00:00",
+        "frames": [
+          0,
+          162
+        ],
+        "native_frames_inspected": 163,
+        "banks": {
+          "game_bank_01.jpg": "1ad956f513685490af14aa9dcec04b173b8c079493c1368d46835eaa39e1a94f",
+          "game_bank_02.jpg": "0b5ac1684aa868cad96343ea133ffdcbb282f115933b017c01eaa5cc1621a8fc",
+          "game_bank_03.jpg": "c751f27a1e2024d601984079075080fc580d0e853cf6c17dc9b710073f3c3b5b",
+          "game_bank_04.jpg": "559fda0a767d0deadd87be444b1cbf685f8713a1bdcb7b7ffb63a13d15dc4325",
+          "game_bank_05.jpg": "6d2d19406d32d85a0aa9fc22412d4a9f680312201cab328e4436247d5ae72af9",
+          "game_bank_06.jpg": "db7f4b0ce47b0ff82efaa8493c450b0502ed84138e534a5355e23da0e3ccc38c",
+          "game_bank_07.jpg": "887acdc7d65aad99cc20049a6b30099c3d5075b8b431b48ca7159d72b3e7dcb3"
+        },
+        "observations": "All seven banks inspected in order, frames0..162, plus native opening guard PNG. Cloak reads as one attached garment through the forward collapse and settling; no cut-looking rear separation or floating cloth. Guard fingers/armor, sword release, passive shield and blood remain readable. End frames settle without a stand reset. Retained neckline shell contacts and real-time playback are not certified."
+      }
+    },
+    "native_frames_inspected": 489,
+    "banks_inspected": {
+      "quarter_bank_01.jpg": "8acf43c3fd5ce6f5e337710ed19a28636da912e4fc6333265f9b3891d51d8ee8",
+      "quarter_bank_02.jpg": "163e98fab5ef624e830eb5ac69bc83dcfb32acdde4d86cb4abc6d39bfa78d921",
+      "quarter_bank_03.jpg": "3a2ffe83a526c35a24c37b08fa5eb8552cf2aa8a5bd8381e520487fe94662d95",
+      "quarter_bank_04.jpg": "db0beea30145e3e1a7a8b5633e008919f0aab68a3bff74e4f416b9bc403338d9",
+      "quarter_bank_05.jpg": "94fcfa88fdd970f5b25114c97bb1e720934b4cdd4de57b2c2bab2c1f04bce8e0",
+      "quarter_bank_06.jpg": "edd2a7cfcd38ba50201c6c5de544a2da106db0bf8dcf1a0933897dbbec0ae572",
+      "quarter_bank_07.jpg": "45d1e8297686fb5c98732b231f7b0dc5d95e224b8799782bc4daabbfc2f950d3",
+      "side_bank_01.jpg": "cecb4063d5cb3c4221ae3758fb6252b31dc92b678ccaaad3e90946103985445e",
+      "side_bank_02.jpg": "8019b6ad493a98892864afdbde4b40be35fa441b5d0722ed311c36ef0616071d",
+      "side_bank_03.jpg": "968ea9866e7df95448875b9e25e1f93105a2c8b76125b1bd1a2466acd02a7674",
+      "side_bank_04.jpg": "a8240e0aced32f0c28a2af7cc69812a29605df4c839385d86acaf0b84cddda41",
+      "side_bank_05.jpg": "ebd837c90cd15a3b4d6f1cf1bc525e44f8b8197c25f028e44415bceecef6f1a6",
+      "side_bank_06.jpg": "1d05e6d4188175c5605d034ad070a0fb08929981f965b346294973a759688db9",
+      "side_bank_07.jpg": "549652782e7f012a9c0dee95cf6e9708670069d3bce98a6990c7dbffa5948693",
+      "game_bank_01.jpg": "1ad956f513685490af14aa9dcec04b173b8c079493c1368d46835eaa39e1a94f",
+      "game_bank_02.jpg": "0b5ac1684aa868cad96343ea133ffdcbb282f115933b017c01eaa5cc1621a8fc",
+      "game_bank_03.jpg": "c751f27a1e2024d601984079075080fc580d0e853cf6c17dc9b710073f3c3b5b",
+      "game_bank_04.jpg": "559fda0a767d0deadd87be444b1cbf685f8713a1bdcb7b7ffb63a13d15dc4325",
+      "game_bank_05.jpg": "6d2d19406d32d85a0aa9fc22412d4a9f680312201cab328e4436247d5ae72af9",
+      "game_bank_06.jpg": "db7f4b0ce47b0ff82efaa8493c450b0502ed84138e534a5355e23da0e3ccc38c",
+      "game_bank_07.jpg": "887acdc7d65aad99cc20049a6b30099c3d5075b8b431b48ca7159d72b3e7dcb3"
+    },
+    "limits": "Sequential native-bank pixel self-review; 2000x2000 banks displayed at1600x1600, final13-frame banks at2000x1200. Key initial/impact/settling proof PNGs viewed at native400px. No independent review or real-time video playback; no subframe/depth/self-contact or game certification."
+  },
+  "video_checks": {
+    "game": {
+      "candidate_sha256": "517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b",
+      "video_sha256": "28617bc7c1671ce16038dc9c2cde9e16803ee350a21921260f0874fd127c39a4",
+      "decoded_timing_table_sample_count": 163,
+      "media_timescale": 15360,
+      "media_duration": 83456,
+      "constant_fps": 30,
+      "duration_seconds": 5.433333333333334,
+      "limits": "Container timing/sample verification; rendered native frames inspected separately, no claim of real-time playback."
+    },
+    "quarter": {
+      "candidate_sha256": "517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b",
+      "video_sha256": "49c10e59f67191fe80c0c0a13c81371dcd688e9e8b4d6db6c21aec9d1d3418cb",
+      "decoded_timing_table_sample_count": 163,
+      "media_timescale": 15360,
+      "media_duration": 83456,
+      "constant_fps": 30,
+      "duration_seconds": 5.433333333333334,
+      "limits": "Container timing/sample verification; rendered native frames inspected separately, no claim of real-time playback."
+    },
+    "side": {
+      "candidate_sha256": "517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b",
+      "video_sha256": "917b439710512d33137d715b29ca4538b5af90b44c588efbfb1105f1ecf6b5df",
+      "decoded_timing_table_sample_count": 163,
+      "media_timescale": 15360,
+      "media_duration": 83456,
+      "constant_fps": 30,
+      "duration_seconds": 5.433333333333334,
+      "limits": "Container timing/sample verification; rendered native frames inspected separately, no claim of real-time playback."
+    }
+  },
+  "local_evidence_hashes": {
+    "manifest.json": "7ea36d154bbd8682e966cd8e8fc0554a0fb39db64768e038962167dcad4a9176",
+    "native_checks.json": "a933eee1b7223ee82e21dc1f203b74b7d6cc10a757b0824c83669eb95ad7293e",
+    "replay_checks.json": "57ed12c7a531ee3204cf63484ebc5a977fb3093d482c00680b3537690cd23de9",
+    "asset_checks.json": "0f7f22d720bbdf684d01c87a19fdb487d73c68c9fa51ad13555e7b875597cf53",
+    "structure_regression.json": "a5ebc4d83c353605f35a9024d2aaa0ec133e9cbf84e35efbce426adeb4140026",
+    "media_receipt.json": "5c2da0980e348bbc7a75e1887f2ec157fea3532543001efa71af68d49f378a8d",
+    "media_checks.json": "46f84e75ace24d2255e1f182aa5c80fa5b04b11fcaba4071ddaa8caab209239c",
+    "video_receipt.json": "5987dbe644fb1f31c224a909e5be4ad8ed65a111c30674c54641edcbe59ada94",
+    "video_checks.json": "41f5879b17e49da2906f7e2017731f4c033750d68d19480aad4b3a6247003533",
+    "visual_review.json": "246737653efb60b075b9ccd443691fa3c349e582fbf7a6afdbb805d50810e6ce",
+    "protected_checks.json": "1392ee8ba084383ebf00dce6f59acbf40639287217de62b9d3cc653bc49a35a4"
+  }
+}

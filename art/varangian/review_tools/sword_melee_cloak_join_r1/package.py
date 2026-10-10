@@ -3,8 +3,12 @@ import json,sys
 from PIL import Image,ImageDraw
 from common import *
 r=json.loads((OUT/'manifest.json').read_text());assert sha(OUT/r['candidate'])==r['candidate_sha256']
-rec={}
-for view in ('game','quarter','side'):
+views=sys.argv[1:] or ['game','quarter','side']
+assert views and all(view in ('game','quarter','side') for view in views)
+rec=json.loads((OUT/'media_receipt.json').read_text()) if (OUT/'media_receipt.json').exists() else {}
+assert all(value['candidate_sha256']==r['candidate_sha256'] for value in rec.values())
+for view in views:
+ assert view not in rec,'Already packaged: never mix or overwrite frame banks'
  folder=OUT/'frames'/view;files=sorted(folder.glob('*.png'));assert [int(p.stem) for p in files]==list(range(163))
  dest=OUT/'video_frames'/view;dest.mkdir(parents=True,exist_ok=True);assert not list(dest.glob('*.png'))
  images=[]
@@ -17,4 +21,4 @@ for view in ('game','quarter','side'):
   p=OUT/f'{view}_bank_{part:02}.jpg';bank.save(p,quality=94);banks.append({'path':p.name,'sha256':sha(p),'frames':[start,start+len(ims)-1]})
  rec[view]={'candidate_sha256':r['candidate_sha256'],'frames':{p.name:sha(p) for p in files},'banks':banks}
 record('media_receipt.json',rec)
-print('PACKAGED',len(rec)*163,'native frames',flush=True)
+print('PACKAGED',len(rec)*163,'native frames; views:',list(rec),flush=True)

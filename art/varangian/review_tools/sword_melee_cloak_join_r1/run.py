@@ -4,8 +4,10 @@ from datetime import datetime,timezone
 from common import *
 blender='C:/Program Files/Blender Foundation/Blender 4.4/blender.exe'
 stages=sys.argv[1:] or ['asset_checks','check','proof']
-assert all(x in ('asset_checks','check','structure','proof','render','encode_video') for x in stages)
-state={'runner_pid':os.getpid(),'revision':REV,'stages':{},'status':'running','author_review':'pending'}
+assert all(x in ('initial_shape','bind_replay','orient_bridge','replay_checks','asset_checks','check','structure','proof','render','encode_video') for x in stages)
+state=json.loads((OUT/'runner_progress.json').read_text()) if (OUT/'runner_progress.json').exists() else {'revision':REV,'stages':{},'author_review':'pending'}
+assert not state.get('runner_pid'),'Verify prior owned runner exit before resuming'
+state.update(runner_pid=os.getpid(),status='running')
 for stage in stages:
  script='render' if stage=='proof' else stage;log=OUT/(stage+'.log');assert not log.exists(),str(log)
  args=[blender,'--factory-startup','-b','-t','2','--python-exit-code','1','--python',str(H/(script+'.py'))]+(['--','proof'] if stage=='proof' else [])
