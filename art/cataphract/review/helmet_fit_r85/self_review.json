@@ -1,0 +1,8 @@
+{
+  "candidate": "R85D",
+  "status": "PROPOSED static native review; author verdict pending",
+  "inspected": ["lamellar_after_front.png", "lamellar_after_side.png", "lamellar_after_mounted.png", "lamellar_before_front.png", "lamellar_before_side.png", "scale_after_front.png", "scale_after_side.png", "scale_after_mounted.png", "scale_before_front.png", "scale_before_side.png", "helmet_before_after.jpg", "both_body_versions.jpg"],
+  "findings": "Matched front and side show lower upper crown and shorter crest without altered face plate/eye placement. Plume root follows the crown, no floating cache from rejected B. Mail rows remain continuous at rear and collar rather than folded by nearest-hull projection. Full mounted contexts inspected on both body versions. Original armor texture/color and pose preserved. Existing scale-body cloak bunching/collar contacts remain out of this single-correction scope.",
+  "checks": "Reopened meshes/materials/object attachments/rig and exact before restoration PASS. Same helmet mesh on both outfits. Head surface crossing pairs zero, existing mail/coat counts unchanged. Original topology/UV/weights/material indices retained; all194 plume shape keys transformed from captured original coordinates.",
+  "limits": "Static phase only; no complete motion/cloth certification, sprite export, runtime/game installation or author acceptance. A/B/C failed trials retained. Original source action approvals remain protected."
+}

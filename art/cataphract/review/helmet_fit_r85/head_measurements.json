@@ -1,0 +1,69 @@
+{
+  "CC0_Head_Only": {
+    "vertices": 1603,
+    "used_vertices": 1582,
+    "bounds": [
+      [
+        -0.11880840361118317,
+        -0.46040019392967224,
+        2.041538715362549
+      ],
+      [
+        0.13272464275360107,
+        -0.2233467549085617,
+        2.294933319091797
+      ]
+    ],
+    "parent": "Shared_Humanoid_CC0_Rig",
+    "parent_type": "OBJECT",
+    "parent_bone": "",
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE",
+        true,
+        true
+      ]
+    ]
+  },
+  "Cataphract_Helmet": {
+    "vertices": 2206,
+    "used_vertices": 2206,
+    "bounds": [
+      [
+        -0.14208513678409118,
+        -0.5200139371155226,
+        2.036218552299017
+      ],
+      [
+        0.1385883373957233,
+        -0.12919897625195437,
+        2.4878978685069937
+      ]
+    ],
+    "parent": "Shared_Humanoid_CC0_Rig",
+    "parent_type": "BONE",
+    "parent_bone": "Head",
+    "modifiers": []
+  },
+  "Cataphract_Plume": {
+    "vertices": 52,
+    "used_vertices": 52,
+    "bounds": [
+      [
+        -0.19786378741264343,
+        -0.4479525685310364,
+        2.327833652496338
+      ],
+      [
+        0.02116122655570507,
+        -0.3279190957546234,
+        2.4967527389526367
+      ]
+    ],
+    "parent": null,
+    "parent_type": "OBJECT",
+    "parent_bone": "",
+    "modifiers": []
+  }
+}

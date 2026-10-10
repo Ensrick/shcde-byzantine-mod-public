@@ -109,10 +109,10 @@
   "shield_elbow_status": "R81 shown static elbow pose 3D-APPROVED 2026-10-10: author Much better, what do we need to do next? Scene 0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1. Next: fit shield handle/straps to original fist/forearm, carry the accepted coupled elbow calibration into affected animations and review full actions. Restore triangular shield catalog before sprite export. No export/install/game acceptance. Latest equipped/cutaway static shield previews also accepted 2026-10-10, author Looks good; existing handle offset remains documented, not positive-contact certification.",
   "shield_elbow_author_approval": "art/cataphract/review/shield_elbow_r81/author_approval.json",
   "equipped_shield_author_approval": "art/cataphract/review/shield_elbow_r81/equipped_shield_approval.json",
-  "scale_outfit_review": "art/cataphract/review/full_body_original_helmet_r84/README.md",
-  "scale_outfit_scene": "art/cataphract/review/full_body_original_helmet_r84/_work/Cataphract_Full_Scale_Body_Original_Helmet_R84.blend",
-  "scale_outfit_scene_sha256": "47d4b0c4d7b7823853143679270a453531edf522e9c69bc3b2cc54e9655cdb69",
-  "scale_outfit_status": "PROPOSED R84: complete original Nordwar scale BODY armor only, exact original Cataphract helmet and plume restored. R83 donor helmet is hidden, not an appearance option. All 11,680 body armor vertices/346 components, original textures, fists, pose and horse remain unchanged. Only three visibility flags differ from R83; reopened full-scene mesh/material/rig/object and original topology/UV/texture content checks. Author/full actions/cloth/team adaptation/runtime/export/game OPEN; no installation.",
+  "scale_outfit_review": "art/cataphract/review/helmet_fit_r85/README.md",
+  "scale_outfit_scene": "art/cataphract/review/helmet_fit_r85/_work/Cataphract_Scale_Smaller_Lower_Helmet_R85D.blend",
+  "scale_outfit_scene_sha256": "b94bdb564b91b5f2214dd480dd26d2b24b8430a14eb0772b8d4b6d5c60f9ae12",
+  "scale_outfit_status": "PROPOSED R85D shared helmet fit, 2026-10-10: original design retained with crown highest point about98mm lower and upper crown8% narrower; lower mail/collar protected. Identical helmet geometry on lamellar and full original scale body. All194 plume shape keys move with crown; original fists/head/rig/pose/body/horse/materials/equipment unchanged. Reopened source signatures and zero static head crossings; source coat crossings unchanged. Ten actual native views and matched before/after inspected. Author/full action cloth/export/game OPEN; no install. Failed A/B/C trials preserved.",
   "scale_outfit_rejected_r82": {
     "review": "art/cataphract/review/vanguard_scale_r82/README.md",
     "status": "REVISE author explicitly wants FULL original scale model, not Vanguard variant",
@@ -128,5 +128,17 @@
     "feedback": "art/cataphract/review/full_body_original_helmet_r84/author_correction.json",
     "status": "REVISE donor helmet only; retain original Cataphract helmet/plume, full body armor review pending"
   },
-  "scale_body_helmet_rule": "Author 2026-10-10: Not the helmet, keep his helmet the same, just the full body armor. Scale body armor is an outfit axis only; retain current Cataphract helmet/plume."
+  "scale_body_helmet_rule": "Original Cataphract helmet design/plume on both body outfits. Latest author2026-10-10 rejects original size/height; R85D lower-profile crown PROPOSED. Keep full original scale BODY and all previous source approvals.",
+  "scale_outfit_r84_helmet_fit_superseded": {
+    "review": "art/cataphract/review/full_body_original_helmet_r84/README.md",
+    "scene": "art/cataphract/review/full_body_original_helmet_r84/_work/Cataphract_Full_Scale_Body_Original_Helmet_R84.blend",
+    "scene_sha256": "47d4b0c4d7b7823853143679270a453531edf522e9c69bc3b2cc54e9655cdb69",
+    "feedback": "art/cataphract/review/helmet_fit_r85/author_correction.json",
+    "status": "REVISE helmet size/height only; original full body preserved, no body rejection inferred"
+  },
+  "shared_helmet_fit_review": "art/cataphract/review/helmet_fit_r85/README.md",
+  "shared_helmet_fit_receipt": "art/cataphract/review/helmet_fit_r85/scene_receipt.json",
+  "shared_helmet_fit_status": "PROPOSED R85D shared helmet fit, 2026-10-10: original design retained with crown highest point about98mm lower and upper crown8% narrower; lower mail/collar protected. Identical helmet geometry on lamellar and full original scale body. All194 plume shape keys move with crown; original fists/head/rig/pose/body/horse/materials/equipment unchanged. Reopened source signatures and zero static head crossings; source coat crossings unchanged. Ten actual native views and matched before/after inspected. Author/full action cloth/export/game OPEN; no install. Failed A/B/C trials preserved.",
+  "lamellar_helmet_fit_scene": "art/cataphract/review/helmet_fit_r85/_work/Cataphract_Lamellar_Smaller_Lower_Helmet_R85D.blend",
+  "lamellar_helmet_fit_scene_sha256": "19d7dacbce59e3f5423426f32fea40dba33e9d9e029279ad0d4d1086e436a769"
 }
