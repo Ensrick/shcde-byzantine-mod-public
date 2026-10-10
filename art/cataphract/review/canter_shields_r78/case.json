@@ -1,5 +1,5 @@
 {
-  "status": "PROPOSED complete native multi-angle canter self-reviewed; author verdict pending",
+  "status": "3D-APPROVED shown kite canter",
   "source_receipt": "art/cataphract/review/canter_armor_review_r64/author_approval.json",
   "source_sha256": "57eb9a88ce5b95f57bded5463877445113db62a3f8b1b1861e7c5988b5b74eff",
   "shield_master_receipt": "art/cataphract/review/shared_shield_drop_r72/scene_receipt.json",
@@ -26,5 +26,6 @@
     "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087"
   },
   "source_reason": "Current R64 per-action author approval overrides outdated unresolved root route; R77 walking approval does not certify canter.",
-  "inherited_limits": "R64 original rear interpolation contacts at4.5/6.5 and fitted-shell flags remain recorded. This checks shield compatibility, not a new body/leg/armor clearance claim."
+  "inherited_limits": "R64 original rear interpolation contacts at4.5/6.5 and fitted-shell flags remain recorded. This checks shield compatibility, not a new body/leg/armor clearance claim.",
+  "author_approval": "art/cataphract/review/canter_shields_r78/author_approval.json"
 }

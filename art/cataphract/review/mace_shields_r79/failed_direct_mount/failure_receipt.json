@@ -1,0 +1,13 @@
+{
+  "time_utc": "2026-10-10T01:03:13.690902+00:00",
+  "scope": "Offline native shield compatibility failure; no installed bytes/logs touched.",
+  "source_commit": "2ff229e666e3cacda892295e9abfa368fbed52e6",
+  "author_report": null,
+  "observed": "All nine kite designs cross Cataphract_R10_Leather_Reins at 40 of 145 integer/half phases; seven round designs pass. Complete rig/weapon/cape/plume error remains 0.",
+  "failed_scene": "art/cataphract/review/mace_shields_r79/_work/failed_direct_mount.blend",
+  "failed_scene_sha256": "9757fcb16cae22164110db59762e53f72b3f43217b050cd9ac085e5a814a3da1",
+  "logs_stable": true,
+  "hypothesis": "The larger shield intersects a decorative rein span originally fitted for the smaller round shield. Confirm native mesh/attachments before correction.",
+  "status": "REVISE; same production contact gate must pass after bounded correction; no contact exclusion permitted.",
+  "reviewer": "Sol self-audit"
+}

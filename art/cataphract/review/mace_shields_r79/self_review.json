@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-09",
+  "status": "PROPOSED complete native self-review; author verdict pending",
+  "scene_sha256": "521263c755afdd713ce69cfbdfc3789eaaa4966fe31ed487a776b54b12288bbf",
+  "source_receipt": "art/cataphract/review/soft_melee_cape_r58/author_approval.json",
+  "shield_master_receipt": "art/cataphract/review/shared_shield_drop_r72/scene_receipt.json",
+  "coverage": {
+    "complete_native_views": 3,
+    "frames_per_view": 36,
+    "period_seconds": 1.8,
+    "decoded_frames_inspected": 108,
+    "complete_decoded_sheets_inspected": 6,
+    "round_comparison_phases_inspected": 7,
+    "full_size_native_stills_inspected": [
+      "kite_game/0",
+      "kite_game/6",
+      "kite_right/12",
+      "kite_opposite/48"
+    ]
+  },
+  "observations": [
+    "Kite stays rigid on the original carrier through both full overhand blows and recovery.",
+    "Source rider/horse action and soft cape/plume loop preserved in all temporal views.",
+    "No obvious new shield/rein penetration or disappearing geometry in the inspected frames."
+  ],
+  "numeric": {
+    "integer_half_phases": 145,
+    "shield_pose_samples": 2320,
+    "reported_shield_surface_crossings": 0,
+    "reported_rein_body_crossings": 0,
+    "protected_rider_horse_weapon_cloth_max_error": 0.0,
+    "rein_endpoints_max_error_m": 0.0,
+    "opposite_rein_max_error_m": 0.0,
+    "native_guard_failures": [],
+    "native_guard_scope": "Original native bounds retained; rest elbow too high excluded as rest-style heuristic, not an attack joint limit.",
+    "original_meshes_except_declared_rein_and_all_materials_preserved": true
+  },
+  "bounded_change": {
+    "object": "Cataphract_R10_Leather_Reins",
+    "side": "positive X (shield side)",
+    "offset_m": [
+      -0.12,
+      -0.05,
+      0
+    ],
+    "endpoint_rings_unchanged": 4,
+    "profile": "sin(pi*t)^2 tapered middle-span offset; original opposite rein untouched",
+    "max_displacement_m": 0.13,
+    "original_failure": "failed_direct_mount/failure_receipt.json"
+  },
+  "failure_evidence": "failed_direct_mount/failure_receipt.json and INCIDENT.md",
+  "limits": [
+    "Agent inspected decoded temporal sheets, not real-time interactive playback.",
+    "Finite surface checks do not establish containment or continuous clearance.",
+    "Original R58 fitted PBD cape loop and resting plume contacts remain recorded; no new cloth physics or body motion.",
+    "Bridle and pommel contacts excluded only as inherited rein endpoint mounts from additional rein-body test; shield test remains unchanged.",
+    "Shown steel/mace/Black kite assembly only; uppercut/lance/other coats/gold, sprites/export/install/game remain open."
+  ],
+  "media": {
+    "kite_game.gif": "07779e886a42634195f75fa47e64edd5672665b4ded52509be0a48b526ac8151",
+    "kite_game.mp4": "fae0e72be8e06f4c662b192e658f9d93816c01f07466368fef20ce77b98d91e5",
+    "kite_right.mp4": "d40856f9b42a28526495344a911a336ddf56a364716a449556eb2f400557b25b",
+    "kite_opposite.mp4": "3d8aca607a6417c9a4348e64e36e15a8a8436eb6fc9bca897fb8e23f29481b25",
+    "shield_comparison.jpg": "677f067f494e9555d44619d0df34f272bc2e3dff21ec1270ab5f78dffd642b51"
+  }
+}

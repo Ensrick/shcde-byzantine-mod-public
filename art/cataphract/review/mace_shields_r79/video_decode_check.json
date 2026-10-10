@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "view": "kite_game",
+      "decoded_frames": 36,
+      "fps": 20.0,
+      "minimum_psnr_db": 37.851624516320605,
+      "mean_psnr_db": 38.42909454150014,
+      "scope": "Decoded codec/frame integrity; all sheets require actual visual inspection."
+    },
+    {
+      "view": "kite_right",
+      "decoded_frames": 36,
+      "fps": 20.0,
+      "minimum_psnr_db": 36.135208635554584,
+      "mean_psnr_db": 36.98732453931822,
+      "scope": "Decoded codec/frame integrity; all sheets require actual visual inspection."
+    },
+    {
+      "view": "kite_opposite",
+      "decoded_frames": 36,
+      "fps": 20.0,
+      "minimum_psnr_db": 38.47052691597908,
+      "mean_psnr_db": 39.057144339262805,
+      "scope": "Decoded codec/frame integrity; all sheets require actual visual inspection."
+    }
+  ]
+}

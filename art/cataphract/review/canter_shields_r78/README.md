@@ -1,6 +1,6 @@
 # R78: retained shields on the approved canter
 
-**PROPOSED: complete native preview reviewed; author verdict pending.** No sprites, runtime, installation or game testing.
+**3D-APPROVED shown kite canter, 2026-10-09: author “Great! Next”.** No sprites, runtime, installation or game testing.
 
 Sixteen retained R72 shield appearances are attached to the existing carrier of the exact approved R64 canter. The rider and horse motion, armor, cape and plume tracks, original fists, meshes, UVs, weights, shape keys, material values and native control bounds are preserved. Only the original round shield render parts are hidden. No body animation or cloth solve is replaced. The release-only shield ground fit from R72 is not applied to this mounted action.
 
@@ -28,3 +28,5 @@ All 192 decoded movie frames were inspected in nine temporal sheets, plus the se
 Run `reproduce.ps1` from the repository root. It runs build/check/render as one hidden Blender job at a time, then compose/decode. Requires Blender 4.4, Pillow, NumPy and imageio-ffmpeg, the hash-pinned original source scenes, and the adapter dependencies in `case.json`. These stages were run separately here; the wrapper itself is not a claimed fresh end-to-end repeat. Preserve sealed receipts/media before rerunning because outputs are reused.
 
 For early review assembly, invoke `compose.py --view NAME` only after all 64 native PNGs exist. The first side assembly invocation had 61 and correctly failed its completeness gate before writing a movie. `assembly_early_attempt.json` preserves the evidence and the subsequent successful 64-frame recheck. No model change or gate weakening was used to recover.
+
+The exact verdict and displayed media hashes are recorded in `author_approval.json`. Approval does not widen the check coverage or resolve inherited source limitations.

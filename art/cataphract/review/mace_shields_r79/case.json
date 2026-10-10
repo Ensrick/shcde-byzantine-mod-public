@@ -1,0 +1,45 @@
+{
+  "status": "PROPOSED full native multi-angle attack self-reviewed; author verdict pending",
+  "source_receipt": "art/cataphract/review/soft_melee_cape_r58/author_approval.json",
+  "source_sha256": "ec351369d7d66754461a02df4f4ba2e8f58864b2bb8c91f2e365f0322f70322b",
+  "shield_master_receipt": "art/cataphract/review/shared_shield_drop_r72/scene_receipt.json",
+  "shield_master_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "allowed_changes": [
+    "Append retained shield geometry/patterns to original native carrier",
+    "Hide source round shield render parts",
+    "Review cameras/visibility only",
+    "Only shield-side loose rein middle span: up to 130mm rest displacement, original strip ends/right rein/topology/UV/material preserved, native surface binding renewed at source rest."
+  ],
+  "protected": [
+    "All original meshes except declared rein span; all materials/native bounds/fists",
+    "Complete R58 rider/horse/weapon/shield/cape/plume tracks"
+  ],
+  "reference": "Preserve approved R55b two-blow motion and R58 cape without re-authoring. Existing source is a preservation checkpoint, not evidence of a general automatic animation method.",
+  "period_frames": 72,
+  "fps": 40,
+  "adapter_dependencies": {
+    "art/cataphract/candidates/rear_trim_r7/common.py": "0e9e74a9d9c88f528b5cfa66e87d9833d853faac79312dd0e2bb9b784b022ae1",
+    "art/cataphract/candidates/right_arm_guard_r1/controls.py": "71b6a505d685777c09663d352be7ea033575d8481d5d8d358f30f8448405e82f",
+    "art/cataphract/candidates/right_arm_guard_r1/guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba",
+    "art/cataphract/review/shield_collision_r71/contact_geometry.py": "8d7d91deda5fbea0691e514cf239fc788b52704794ca7338edcd98d68c1b3d47",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087"
+  },
+  "source_reason": "Current R58 action-specific approval overrides unresolved root discovery route. Canter approval does not approve melee.",
+  "inherited_limits": "R58 cape is an explicit fitted PBD loop with up to 25.3207mm seam closure, not raw exact-period physics; plume resting contacts remain recorded. Native rest elbow too high heuristic is not an attack joint limit.",
+  "source_scene": "D:/CodexScratch/shcde-byzantine-mod/cataphract/soft_melee_cape_r58/Cataphract_Soft_Melee_Cape_R58.blend",
+  "rein_fit": {
+    "object": "Cataphract_R10_Leather_Reins",
+    "side": "positive X (shield side)",
+    "offset_m": [
+      -0.12,
+      -0.05,
+      0
+    ],
+    "endpoint_rings_unchanged": 4,
+    "profile": "sin(pi*t)^2 tapered middle-span offset; original opposite rein untouched",
+    "max_displacement_m": 0.13,
+    "original_failure": "failed_direct_mount/failure_receipt.json"
+  }
+}
