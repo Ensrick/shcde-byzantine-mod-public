@@ -15,7 +15,9 @@ Current selection candidate is R10: fresh coupled native cloth, twenty standing
 warm-up frames excluded from the clip, correctly wound rendered seam and an
 explicitly verified frozen-cloth KEY action slot. The approved body, release,
 shield, blood, fingers, original assets and separate R25 climb are protected.
-Author review stays pending. See REVIEW.md for actual completed coverage.
+Author approved selected R10 on 2026-10-09: "Ok, good, I see no issues."
+See AUTHOR_APPROVAL_2026-10-09.json and REVIEW.md for exact scope and coverage.
+Historical preparation receipts retain their original pending state; game acceptance stays open.
 
 R2 failed new upper cloth contacts; R3..R6 stopped before saving scenes. R7
 completed coupled physics. R8 corrected seam winding but lost its KEY action

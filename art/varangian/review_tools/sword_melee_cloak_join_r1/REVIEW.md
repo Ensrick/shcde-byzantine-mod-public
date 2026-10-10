@@ -1,6 +1,7 @@
 # Continuous melee-death cloak: r10
 
-PROPOSED for author review. Original melee R1 was rejected for a split cloak;
+3D-APPROVED 2026-10-09: "Ok, good, I see no issues." Exact selected scene and
+media are pinned in AUTHOR_APPROVAL_2026-10-09.json. Original melee R1 was rejected for a split cloak;
 the earlier R5 body/fall approval and separate R25 climbing approval stay scoped.
 Source SHA-256: `a1741d2fd682adb82573cee92e033be5b9265d02ae08fea633c1ac1d97d285b1`. Selected scene SHA-256:
 `517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b`. No game/export/installation changes.
@@ -36,6 +37,6 @@ including neckline/head/mail/wrap contacts. These are not waived or certified
 collision-free by the new seam gate. The original source contact probe covers
 only 0, 5, 54; it does not establish that every retained contact is inherited.
 No subframe, penetration-depth, full-containment or cloth-self-contact
-certification. Native frame inspection is a self-review, not independent or
-author acceptance, and does not establish in-game quality. The author's
-verdict on this corrected preview remains pending; the unit stays open.
+certification. Native frame inspection is a self-review, not independent review, and does not
+establish in-game quality. The author's separate verdict approves the selected
+R10 3D preview; complete-unit sprite export and game acceptance remain pending.
