@@ -1,0 +1,44 @@
+{
+  "files": {
+    "art/hoplite/sprites/render_sprites.py": {
+      "sha256": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+      "git_blob": "d0354d343b3a8f1631612dd994b397d224ff5938"
+    },
+    "art/hoplite/sprites/finish_sprites.py": {
+      "sha256": "6b78483f57a5dd2406aa04cde0e8829b398d9b9db508df9262296daf9fbe084d",
+      "git_blob": "4d94d0e558c15ec37369810dd420e068b533ba96"
+    },
+    "runtime/preview/tools/render_unit_sprites.py": {
+      "sha256": "7fde4e40a2b2889974585b4540eebbf24d6f3af8419ff740e7804a9292fd12ec",
+      "git_blob": "0300be1bd68e812f67a5e66f6b72217d67b5d5f8"
+    },
+    "runtime/preview/tools/build_preview_assets.py": {
+      "sha256": "86449500a0174c20adf54465328842786e01dbfc660fb87a4b93fa010fbad282",
+      "git_blob": "58359634b9145ed30a9c5c69a5e6fd778198697d"
+    },
+    "art/sentinel/game_ready_r66/render.py": {
+      "sha256": "a53428e3c038e12875cb1128b0f1cf1be9427daa374ab6672664e171337ebeb4",
+      "git_blob": "748fd219eeab0539a8d2ddf2d92a4538d0f5cc12"
+    },
+    "art/sentinel/game_ready_r66/sprite_config.json": {
+      "sha256": "8dac7f86d1f2276704187dd4ace9b4281786a3c30d05cd97363d88132f08bc0e",
+      "git_blob": "fb2598b29e7a7b4233a91877d4d2d9f82463814f"
+    },
+    "art/sentinel/review/team_depth_r65/materials.py": {
+      "sha256": "6f10fbecb8cc785b24d7319aed025450529fd82090e5ab5e3fbcf0221d004faf",
+      "git_blob": "6492e5dad10972d6a8a26a73bf840df8b60e0cfc"
+    },
+    "art/sentinel/review/team_palette_r64/native_palette.json": {
+      "sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+      "git_blob": "c2a0ec781a8468c3869eecc8ab92248719a724e1"
+    }
+  },
+  "baseline_dll_sha256": "7791e0e35ba4a25902a0de5bdc998aaa9943474453bb53eef2848e6458edf734",
+  "dependency_build": {
+    "SE": "2.14.1",
+    "BepInEx": "5.4.23.5",
+    "exact_members": 276
+  },
+  "authority": "Installed Units0.1.60.2 after hurt/dialogue quarantine and bow-only reopening; frozen exact baseline.",
+  "scene": "approval.json"
+}

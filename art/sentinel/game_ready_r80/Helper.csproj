@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>SentinelR80Helper</AssemblyName></PropertyGroup>
+  <ItemGroup><Compile Include="SentinelMeleeAnimation.cs"/><Reference Include="ByzantineUnits"><HintPath>$(BaselineDLL)</HintPath><Private>false</Private></Reference></ItemGroup>
+</Project>

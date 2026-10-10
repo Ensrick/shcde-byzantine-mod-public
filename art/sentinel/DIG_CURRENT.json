@@ -1,11 +1,11 @@
 {
   "schema": "sentinel_current_dig_review/1",
-  "date": "2026-10-09",
-  "state": "proposed_author_review_pending",
+  "date": "2026-10-10",
+  "state": "author_approved_exporting",
   "request": "No need to show the bow, his shield is floating",
   "body_motion_authority": "art/shared_motions/banks/dig_r47_approved.json",
   "body_motion_author_approved": true,
-  "receiver_equipment_author_approved": false,
+  "receiver_equipment_author_approved": true,
   "case": "art/sentinel/review/dig_back_shield_r79/case.json",
   "candidate": {
     "path": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
@@ -18,9 +18,9 @@
   "preserved_motion_samples": 769,
   "installed": false,
   "remaining": [
-    "Author equipment appearance verdict",
-    "Reverse fill review",
-    "Other shield variants and eight sprite facings",
-    "Native phase mapping/export/guarded installation"
-  ]
+    "Seven shield patterns/eight facings export",
+    "Native 64-update dig/reverse fill installation",
+    "Author in-game acceptance"
+  ],
+  "approval": "art/sentinel/game_ready_r80/approval.json"
 }
