@@ -68,3 +68,18 @@ silently. R6's exact baseline action cache is bound to unchanged R16 bytes;
 authorship and reopening still independently check all actual source curves.
 The pinned cache record is committed for reproduction. R7 corrects only its
 six candidate actions and keeps all 177 protected originals untouched.
+
+## Commit verification and shared-ledger limitation
+
+Companion art commit dd5e972 and exact-cache correction314aba8310 contain the
+review recipes/evidence. All20 committed recipe blobs and their committed
+registry SHA entries match the frozen receipt. The historical cache Git blob
+matches its pinned39d2623d... source bytes, with -text active. Main recorda477841731
+updates only this art document, C-LAND-03 JSON/Markdown evidence and owned claims.
+
+Whole project_work_items.py validation fails in the shared checkout because the
+working ISSUES delivery section has CRLF. Its normalized content matches the
+working JSON. HEAD already had10 unrelated Varangian/Vanguard/depot differences
+before this art commit, and they remain unchanged. C-LAND-03 independently
+matches its rendered JSON row in previous HEAD, current HEAD and working files.
+Foreign ledger edits are preserved; no whole-ledger repair or pass is claimed.
