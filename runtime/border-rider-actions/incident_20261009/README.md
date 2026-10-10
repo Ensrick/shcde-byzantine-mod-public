@@ -71,3 +71,22 @@ No issue is closed. Next steps are a failed-export isolation reproducer,
 corrected layer-isolation proof, spear-mount motion review, complete variant
 bank/persistence integration, and completion/review of the native hybrid
 controller before a replacement installation.
+
+## Corrections reached in source
+
+- Layer isolation: animated `hide_render` was reset inside the actual Blender
+  render. Camera-ray visibility now isolates the lower pass in both exporters;
+  the source's animated visibility and geometry are preserved. The two tested
+  opposite horse facings contain 1,605/1,723 visible upper-layer pixels with the old
+  exporter and zero in the corrected lower pass, using independent red/blue
+  geometry classification. [Actual pixel regression](layer-pixel-regression.json)
+  and [independent gait/shot composition](layer-isolation-correction.png).
+  Complete-bank rendering/facings and live playback are still pending. Source
+  hash/crop tests and coincident-phase preview inspection previously missed this.
+- Gameplay: [mounted controller0.1.1 candidate](../../mounted-hybrid/review_20261009/README.md)
+  routes reachable attacks to mounted pursuit, preserving wall-target bow behavior
+  in the native-FSM fixture. Its old target-search hook collision is reproduced,
+  then corrected at the Horse Archer caller. No gameplay or corrected art was
+  installed. Full navigation/contact and second technical review remain required.
+- Back spear, six horse coats and seven round shield patterns remain open.
+  No review or deployment of those corrections is claimed by these regressions.

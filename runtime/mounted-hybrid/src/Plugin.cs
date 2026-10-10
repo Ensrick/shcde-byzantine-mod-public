@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace ByzantineMountedHybrid
 {
-    [BepInPlugin("ByzantineMountedHybrid", "Mounted melee-priority hybrids", "0.1.0")]
+    [BepInPlugin("ByzantineMountedHybrid", "Mounted melee-priority hybrids", "0.1.1")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
@@ -22,7 +22,7 @@ namespace ByzantineMountedHybrid
         private void Awake()
         {
             log = Logger;
-            log.LogInfo("[HYBRID] loaded version=0.1.0");
+            log.LogInfo("[HYBRID] loaded version=0.1.1");
             if (!Config.Bind("General", "Enabled", false, "Experimental native combat prototype. Requires review and live QA; restart to change.").Value)
             { log.LogInfo("[HYBRID] disabled reason=config (prototype defaults off)"); return; }
             CrusaderLibrary.Instance.LibraryLoaded += c =>
@@ -38,7 +38,12 @@ namespace ByzantineMountedHybrid
                     DontDestroyOnLoad(host); host.AddComponent<Driver>();
                     log.LogInfo("[HYBRID] waiting for exact identity owners; Mameluk must register its own provider");
                 }
-                catch (Exception ex) { failed = true; controller?.Dispose(); log.LogError("[HYBRID] startup inactive: " + ex); }
+                catch (Exception ex)
+                {
+                    failed = true; controller?.Dispose();
+                    if(registered){ModSaveDataAPI.Instance.UnregisterModDataHandler(SaveKey);registered=false;}
+                    log.LogError("[HYBRID] startup inactive: " + ex);
+                }
             };
         }
         public sealed class Driver : MonoBehaviour

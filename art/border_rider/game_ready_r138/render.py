@@ -37,6 +37,8 @@ for o in active:
 lower_terms=('Kenchoo','BR_Tack','Fitted_Harness','R30_Reins','Rear_Saddle_Connections','Part_Skirt_','Part_Leg_','R136_','Ground_Blood')
 lower={o for o in active if any(w in o.name for w in lower_terms)};upper=active-lower
 assert any('Kenchoo_Body' in o.name for o in lower) and any('Warrior_Part_Upper' in o.name for o in upper)
+sys.path.insert(0,str(O));import layer_visibility as lv
+original_camera=lv.camera_flags(active)
 original_slots={o:[s.material for s in o.material_slots] for o in active}
 team_report=[]; materials={m for mats in original_slots.values() for m in mats if m}
 for m in materials:
@@ -98,13 +100,14 @@ for i,f in enumerate(times):
         for layer in ('lower','upper'):
             for ids in (False,True):
                 slots(ids,layer=='upper')
-                for o in active:o.hide_render=original_hidden[o] or layer=='lower' and o in upper
+                lv.set_layer(active,upper,layer,original_camera)
                 rs.set_view(sc,'Raw' if ids else cfg['render']['view_transform']);sc.cycles.samples=1 if ids else 64
                 dest=out/(key+'_'+layer+('_id' if ids else '')+'.png')
-                gk.render_png(cam.cam,dest,(W,H));images[layer+('_id' if ids else '')]=dict(path=dest.name,sha256=sha(dest))
+                gk.render_png(cam.cam,dest,(W,H));lv.verify_after_render(active,upper,layer,original_camera);images[layer+('_id' if ids else '')]=dict(path=dest.name,sha256=sha(dest))
         for o in active:o.hide_render=original_hidden[o]
         records.append(dict(key=key,phase_index=i,source_frame=f,horse_facing=facing,relative_aim=row['relative_aim'],target_facing=(facing+row['relative_aim'])%8 if row['relative_aim'] is not None else facing,slot=row['custom_slot_base']+i*8+facing,images=images,shadow_geometry=key+'.shadow.npz'))
     print('## R138 exported',block,i+1,'/',len(times),'eight facings',round(time.time()-began,1),'seconds',flush=True)
 receipt=dict(schema='border_rider_export_frames/1',action=block,input_candidate=row['candidate'],input_sha256=row['candidate_sha256'],exporter_sha256=sha(Path(__file__)),inputs_sha256=sha(O/'inputs.json'),camera=cam.info(),lighting=cfg['lighting']['preset'],samples=64,lower_objects=sorted(o.name for o in lower),upper_objects=sorted(o.name for o in upper),team_regions=team_report,duration_seconds=row['duration_seconds'],loop=row['loop'],complete=not smoke,frames=records,installed=False)
+lv.restore(original_camera)
 (out/'frames.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print('## R138 complete',block,len(records),'geometry-derived layered frames',flush=True)

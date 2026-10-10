@@ -14,16 +14,23 @@ namespace ByzantineMountedHybrid
         private readonly IntPtr module, manager;
         private readonly Graph graph;
         private readonly Eligible eligible;
-        private readonly MoveFn move;
-        internal NativeWorld(IntPtr module)
+        private readonly NativePlanner planner;
+        internal NativeWorld(IntPtr module,BepInEx.Logging.ManualLogSource log=null)
         {
             this.module = module; manager = module + 0x67E8400;
             graph = Marshal.GetDelegateForFunctionPointer<Graph>(module + 0x0E2610);
             eligible = Marshal.GetDelegateForFunctionPointer<Eligible>(module + 0x1867A0);
-            move = Marshal.GetDelegateForFunctionPointer<MoveFn>(module + 0x196280);
+            planner = new NativePlanner(log??new BepInEx.Logging.ManualLogSource("MountedHybridPlanner"),manager);
         }
         // Call the live entry so Script Extender's existing order observers remain in the path.
-        internal bool Move(int id, int x, int y) => move(manager, id, x, y, 0) != 0;
+        internal bool Move(int id, int x, int y, out bool requestRespected)
+        {
+            long result=planner.Plan(id,x,y,0,out requestRespected);
+            if(result<=0 || !requestRespected || !GameUnitManagerAPI.Instance.TryGetUnitById(id,out var u) || u==null ||
+                u->r_TargetTilePositionX2!=x || u->r_TargetTilePositionY2!=y)return false;
+            return ((u->r_PathPlanStateBitFlags&2)!=0 && u->r_PathPlanLength>0) ||
+                (u->r_CurrentTilePositionX==x && u->r_CurrentTilePositionY==y && u->r_PathPlanLength==0);
+        }
         internal static ushort U(GameUnit* u, int off) => *(ushort*)((byte*)u + off);
         internal static int I(GameUnit* u, int off) => *(int*)((byte*)u + off);
         internal static void W(GameUnit* u, int off, ushort value) => *(ushort*)((byte*)u + off) = value;
@@ -33,7 +40,7 @@ namespace ByzantineMountedHybrid
             if (target <= 0 || target >= Marshal.ReadInt32(manager) || target >= 10000 || target == id || global <= 0 ||
                 !GameUnitManagerAPI.Instance.TryGetUnitById(target, out enemy) || enemy == null ||
                 enemy->r_AliveState != AliveState.IsAlive || enemy->r_GlobalId != (uint)global) return false;
-            int p = U(u, 0x92), q = U(enemy, 0x92);
+            int p = u->r_ControllableForPlayerId, q = enemy->r_ControllableForPlayerId;
             if (p < 1 || p > 8 || q < 1 || q > 8 ||
                 Marshal.ReadInt32(module + 0x37EDF3C + p * 4) == Marshal.ReadInt32(module + 0x37EDF3C + q * 4)) return false;
             return eligible(manager, id, target, 0) == 0;
@@ -90,7 +97,8 @@ namespace ByzantineMountedHybrid
         }
         internal bool Contact(GameUnit* u, GameUnit* enemy, out int x, out int y)
         {
-            int tx = U(enemy, 0xC0), ty = U(enemy, 0xC2), height = U(enemy, 0xB6) + U(enemy, 0xB8);
+            int tx = enemy->r_CurrentTilePositionX, ty = enemy->r_CurrentTilePositionY,
+                height = enemy->r_HeightElevation + enemy->N0000006A;
             return Around(u, tx, ty, height, out x, out y);
         }
         internal bool Building(GameUnit* u, out int x, out int y)
@@ -106,6 +114,9 @@ namespace ByzantineMountedHybrid
             if (ty < 0 || ty >= 800) return false;
             int tx = tile - Marshal.ReadInt32(module + 0x402FF2C + ty * 12);
             int h = Marshal.ReadByte(module + 0x4DDD350 + tile);
+            // This is already the command's contact tile. Do not shift a legal
+            // point one tile farther from the building by treating it as a unit.
+            if(ContactTile(u,tx,ty,h)){x=tx;y=ty;return true;}
             return Around(u, tx, ty, h, out x, out y);
         }
         private bool Around(GameUnit* u, int tx, int ty, int height, out int x, out int y)

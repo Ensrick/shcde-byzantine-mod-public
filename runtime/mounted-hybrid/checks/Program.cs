@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using BepInEx.Logging;
@@ -8,6 +9,7 @@ using PolyHook2.Managed;
 using SHCDESE.API;
 using SHCDESE.Interop;
 using SHCDESE.Interop.Enums;
+using R3;
 internal static unsafe class Program
 {
  [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void Book(IntPtr p);
@@ -18,10 +20,10 @@ internal static unsafe class Program
  private static void I(GameUnit* u,int off,int v)=>*(int*)((byte*)u+off)=v;
  private static int Main(string[] args)
  {
-  try { Run(args[0]);Console.WriteLine("RESULT PASS checks="+passed+" installation=none liveQA=pending");return 0; }
+  try { Run(args[0],args.Length>1&&args[1]=="--coexistence");Console.WriteLine("RESULT PASS checks="+passed+" installation=none liveQA=pending");return 0; }
   catch(Exception ex) { Console.Error.WriteLine(ex);return 1; }
  }
- private static void Run(string game)
+ private static void Run(string game,bool coexistence)
  {
   using(var assembly=Mono.Cecil.AssemblyDefinition.ReadAssembly(Path.Combine(game,"BepInEx","plugins","000shcdese","SHCDESE.dll"))) {
    int Offset(string type,string field) {
@@ -39,6 +41,8 @@ internal static unsafe class Program
    }
    Need(Offset("SHCDESE.Interop.GameUnit","r_GlobalId")==0x94&&Offset("SHCDESE.Interop.GameUnit","r_AI_ContextTargetUnitId")==0x39A&&Offset("SHCDESE.Interop.GameUnit","r_AI_ContextTargetUnitGlobalId")==0x39C,"installed Script Extender metadata confirms actual command/global offsets despite inaccurate source comments");
    Need(Offset("SHCDESE.Interop.GameBuilding","r_GlobalId")==0xD8&&Offset("SHCDESE.Interop.GameBuilding","r_AliveState")==0xD0,"installed building metadata confirms audited global/alive offsets");
+   foreach(var row in NativeLayoutContracts.UnitFields)
+    Need(Offset("SHCDESE.Interop.GameUnit",row.Key)==row.Value,"actual installed metadata field: "+row.Key);
   }
   using(var assembly=Mono.Cecil.AssemblyDefinition.ReadAssembly(Path.Combine(game,"BepInEx","plugins","ByzantinePreview","ByzantinePreview.dll"))) {
    var t=assembly.MainModule.GetType("ByzantinePreview.BorderRiderPlacement");
@@ -63,6 +67,7 @@ internal static unsafe class Program
   byte[] image=new byte[HybridController.ImageLength];Marshal.Copy(module,image,0,image.Length);
   ByzantineUnits.NativeGuard.RequirePinnedDll(module);
   IntPtr manager=module+0x67E8400;GameUnitManagerAPI.Instance.Manager=manager;Marshal.WriteInt32(manager,4);
+  SHCDESE.Detours.BulkUnitDetours.Module=module;
   GameUnitManagerAPI.Instance.TryGetUnitById(1,out GameUnit* u);GameUnitManagerAPI.Instance.TryGetUnitById(2,out GameUnit* e);
   GameUnitManagerAPI.Instance.TryGetUnitById(3,out GameUnit* stock);
   new Span<byte>(u,0x490*3).Clear();
@@ -91,18 +96,41 @@ internal static unsafe class Program
   for(int y=9;y<=11;y++)for(int x=14;x<=16;x++)Marshal.WriteInt16(module+0x50EC690+(y*800+x)*2,1);
   W(u,0x332,1);I(u,0x39C,201);I(u,0x3A4,10*800+15);
   Marshal.WriteInt32(module+0x64CCBB0+0x32C+0x134,201);Marshal.WriteInt16(module+0x64CCBB0+0x32C+0x12C,2);
-  Need(world.Building(u,out _,out _),"reachable native building contact is eligible for mounted melee");
+  Need(world.Building(u,out int bx,out int by)&&bx==15&&by==10,"reachable building preserves the engine's already chosen contact tile");
   I(u,0x39C,999);Need(!world.Building(u,out _,out _),"recycled building global refuses melee");
   W(u,0x332,4000);Need(!world.Building(u,out _,out _),"invalid building slot is bounded before pointer read");W(u,0x332,0);I(u,0x39C,0);
   // Named fixture boundaries: tribe stance API, move path builder, per-tribe housekeeping,
   // idle collision and path-completion; controller and native Horse Archer FSM are real.
-  int moves=0,lastX=0,lastY=0;bool moveWorks=true;
-  NativeWorld.MoveFn move=(p,id,x,y,a)=>{moves++;lastX=x;lastY=y;GameUnitManagerAPI.Instance.TryGetUnitById(id,out var q);W(q,0xE8,(ushort)x);W(q,0xEA,(ushort)y);return moveWorks?1:0;};
+  int moves=0,lastX=0,lastY=0,shots=0;bool moveWorks=true,writePath=true;
+  NativeWorld.MoveFn move=(p,id,x,y,a)=>{moves++;lastX=x;lastY=y;GameUnitManagerAPI.Instance.TryGetUnitById(id,out var q);W(q,0xE8,(ushort)x);W(q,0xEA,(ushort)y);W(q,0xF2,(ushort)(moveWorks&&writePath?2:0));W(q,0xF8,(ushort)(moveWorks&&writePath?4:0));return moveWorks?1:0;};
   Book book=_=>{};Two idle=(_,id)=>0,completion=(_,id)=>0;
   using var mh=new X64ManagedFunctionDetour<NativeWorld.MoveFn>((ulong)(module+0x196280).ToInt64(),move,true);
   using var bh=new X64ManagedFunctionDetour<Book>((ulong)(module+0x118660).ToInt64(),book,true);
   using var ih=new X64ManagedFunctionDetour<Two>((ulong)(module+0x181890).ToInt64(),idle,true);
   using var ch=new X64ManagedFunctionDetour<Two>((ulong)(module+0x188340).ToInt64(),completion,true);
+  // Native shot entry is a named sentinel, not actual projectiles/audio. Both
+  // stock and inaccessible-target requests must still reach it exactly once.
+  HybridController.ShootFn shot=id=>shots++;
+  using var shotOwner=new X64ManagedFunctionDetour<HybridController.ShootFn>((ulong)(module+HybridController.ShootRva).ToInt64(),shot,true);
+  // Reproduce the installed Fire Siphoner's target-search entry ownership. The
+  // callback is a forwarding stand-in; the native entry/trampoline are real.
+  using var priorQueryOwner=coexistence?new ExistingQueryOwner(module):null;
+  byte[] sharedQueryBefore=new byte[32];Marshal.Copy(module+HybridController.QueryRva,sharedQueryBefore,0,32);
+  byte[] callsOriginal=RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength);
+  bool rollback=false;
+  try{using var injected=new NativeCallerRoutes(module,image,(_,_)=>0,_=>{},n=>{if(n==3)throw new InvalidOperationException("injected third caller failure");});}
+  catch(InvalidOperationException ex){rollback=ex.Message=="injected third caller failure";}
+  Need(rollback&&RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength).AsSpan().SequenceEqual(callsOriginal),"partial caller installation failure restores the complete native controller bytes");
+  using(var collision=new RedBird.X64.Hooks.X64AssemblyPatch((ulong)(module+NativeCallerRoutes.QuerySites[0]).ToInt64(),5)){
+   collision.Generate((asm,_)=>asm.call((ulong)(module+HybridController.QueryRva+5).ToInt64()));collision.Enable();
+   byte[] conflicted=RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength);
+   bool refused=false;try{using var badController=new HybridController(new ManualLogSource());badController.Install(module,image);}catch(InvalidOperationException){refused=true;}
+   Need(refused&&RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength).AsSpan().SequenceEqual(conflicted),"unknown caller-site owner is refused before any other caller is changed");
+  }
+  SHCDESE.Detours.BulkUnitDetours.c_game_unit_issueorder_movehere_hook.IsInstalled=false;
+  bool plannerMissing=false;try{_=new NativePlanner(new ManualLogSource(),manager);}catch(InvalidOperationException){plannerMissing=true;}
+  Need(plannerMissing,"missing Script Extender planner capability refuses activation");
+  SHCDESE.Detours.BulkUnitDetours.c_game_unit_issueorder_movehere_hook.IsInstalled=true;
   using var c=new HybridController(new ManualLogSource());c.Install(module,image);
   var tick=Marshal.GetDelegateForFunctionPointer<HybridController.UpdateFn>(module+HybridController.UpdateRva);
   void Call(int id,int beat){Marshal.WriteInt32(module+0x9302C4,id);Marshal.WriteInt32(module+0x9302CC,0);GameUnitManagerAPI.Instance.TryGetUnitById(id,out var p);I(p,0x3C,beat);tick();}
@@ -114,6 +142,33 @@ internal static unsafe class Program
   byte[] saved=c.Save();c.Clear();c.Load(saved);Call(1,102);Need(moves==1,"save roundtrip preserves engagement without issuing a duplicate move");
   byte[] corrupt=(byte[])saved.Clone();corrupt[0]=99;bool badSave=false;try{c.Load(corrupt);}catch(InvalidDataException){badSave=true;}
   Need(badSave&&c.Save().Length==8,"invalid save clears ephemeral engagements and is rejected");
+  Attack();u->r_AIState=4;W(e,0xB6,48);int oldMoves=moves,oldShots=shots;Call(1,103);
+  Need(moves==oldMoves&&shots==oldShots+1,"inaccessible wall target retains one native bow request rather than a mounted charge");W(e,0xB6,0);
+  Attack();u->r_AIState=4;oldShots=shots;Call(1,104);
+  Need(u->r_AIState==101&&shots==oldShots&&NativeWorld.U(u,0x420)==0,"reachable target interrupts active bow action and pursues without a shot");
+  Attack();W(u,0x398,9);W(u,0x332,1);I(u,0x39C,201);I(u,0x3A4,10*800+15);u->r_AIState=4;oldShots=shots;Call(1,104);
+  Need(u->r_AIState==101&&lastX==15&&lastY==10&&NativeWorld.U(u,0x398)==9&&shots==oldShots,"explicit building attack keeps its native contact point and suppresses bow pursuit");W(u,0x332,0);
+  using(SHCDESE.EventAPI.Units.UnitR3EventHooks.OnUnitMoveHere.Observable.Subscribe(a=>{if(a.Phase==SHCDESE.EventAPI.EventHookPhase.Pre){a.SkipOriginalFunction=true;a.ReturnValue=1;}})){
+   Attack();u->r_AIState=4;oldMoves=moves;Call(1,105);
+   Need(moves==oldMoves&&u->r_AIState!=101&&NativeWorld.U(u,0x420)==5,"skipped planner returning positive cannot authorize pursuit or retire a bow sequence");
+  }
+  using(SHCDESE.EventAPI.Units.UnitR3EventHooks.OnUnitMoveHere.Observable.Subscribe(a=>{if(a.Phase==SHCDESE.EventAPI.EventHookPhase.Pre)a.TileX=21;})){
+   Attack();u->r_AIState=4;Call(1,106);
+   Need(NativeWorld.U(u,0xE8)==21&&u->r_AIState!=101&&NativeWorld.U(u,0x420)==5,"redirected planner destination is preserved without forcing the original pursuit");
+  }
+  using(SHCDESE.EventAPI.Units.UnitR3EventHooks.OnUnitMoveHere.Observable.Subscribe(a=>{if(a.Phase==SHCDESE.EventAPI.EventHookPhase.Pre)u->r_GlobalId=999;})){
+   Attack();u->r_AIState=4;Call(1,107);
+   Need(u->r_GlobalId==999&&u->r_AIState!=101&&NativeWorld.U(u,0x420)==5,"source recycled inside planner receives no custom state or bow write");u->r_GlobalId=101;
+  }
+  using(SHCDESE.EventAPI.Units.UnitR3EventHooks.OnUnitMoveHere.Observable.Subscribe(a=>{if(a.Phase==SHCDESE.EventAPI.EventHookPhase.Pre)W(u,0x398,3);} )){
+   Attack();u->r_AIState=4;Call(1,108);
+   Need(NativeWorld.U(u,0x398)==3&&u->r_AIState!=101&&NativeWorld.U(u,0x420)==5,"replacement order inside planner is not overwritten by stale attack commitment");
+  }
+  writePath=false;Attack();u->r_AIState=4;Call(1,109);
+  Need(u->r_AIState!=101,"positive planner result without a native path cannot claim movement");writePath=true;
+  // The preceding fault/redirect probes issue their own moves. Reset counters
+  // for the original lifecycle cases without altering their expected scenarios.
+  moves=1;
   c.Load(saved);W(u,0x398,3);W(u,0x39A,0);I(u,0x39C,0);W(u,0xE8,20);W(u,0xEA,14);u->r_AIState=1;
   Call(1,104);Need(moves==1&&NativeWorld.U(u,0xE8)==20,"replacement player move cancels obsolete melee commitment without restoring old order");
   GameTribeManagerAPI.Instance.Stance(TribeStance.Defensive);c.Clear();u->r_AIState=0;
@@ -130,11 +185,15 @@ internal static unsafe class Program
   Need(moves==before,"stock Horse Archer never receives custom melee route");
   // Compare the original native query from an identical fixture after detach.
   var qn=Marshal.GetDelegateForFunctionPointer<HybridController.QueryFn>(module+HybridController.QueryRva);
-  byte[] queryInitial=new ReadOnlySpan<byte>(stock,0x490).ToArray();long queryResult=qn(manager,3);
+  byte[] queryInitial=new ReadOnlySpan<byte>(stock,0x490).ToArray();int priorQueryCount=priorQueryOwner?.Calls??0;long queryResult=qn(manager,3);
+  if(coexistence)Need(priorQueryOwner.Calls==priorQueryCount+1,"unscoped query reaches existing RedBird shared entry owner exactly once");
   byte[] queryOutput=new ReadOnlySpan<byte>(stock,0x490).ToArray();
   Attack();u->r_AIState=106;W(u,0x33A,2);Call(1,130);Need(u->r_AIState==106&&moves==before,"native melee state is retained without extra movement or damage dispatch");
   c.Clear();Attack();u->r_AIState=0;moveWorks=false;Call(1,140);Need(NativeWorld.U(u,0x420)==0,"temporary path crowding keeps melee commitment and suppresses new bow sequence");moveWorks=true;
-  c.Dispose();stockInitial.CopyTo(new Span<byte>(stock,0x490));Call(3,122);
+  c.Dispose();
+  byte[] sharedQueryAfter=new byte[32];Marshal.Copy(module+HybridController.QueryRva,sharedQueryAfter,0,32);
+  Need(sharedQueryBefore.AsSpan().SequenceEqual(sharedQueryAfter),"hybrid disposal preserves pre-existing shared query entry bytes");
+  stockInitial.CopyTo(new Span<byte>(stock,0x490));Call(3,122);
   Need(new ReadOnlySpan<byte>(stock,0x490).SequenceEqual(stockOutput),"untagged carrier output matches original native update byte for byte after detachment");
   queryInitial.CopyTo(new Span<byte>(stock,0x490));
   Need(qn(manager,3)==queryResult&&new ReadOnlySpan<byte>(stock,0x490).SequenceEqual(queryOutput),"unscoped query matches original native return and output after detachment");

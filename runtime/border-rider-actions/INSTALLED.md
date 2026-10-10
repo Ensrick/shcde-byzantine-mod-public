@@ -1,6 +1,12 @@
 # Border Rider R138 installed test version
 
-**INSTALLED, awaiting the author's in-game review.** Version 0.1.0 was installed
+**FAILED author game review on 2026-10-09; still installed as the captured failed build.**
+The author observed doubled/flickering shooting riders, missing horse/shield
+variants, spear penetration through the horse, and shooting instead of ordered
+lance pursuit. [Incident and reopened scope](incident_20261009/README.md).
+The historical receipt below describes deployment, not acceptance.
+
+Version 0.1.0 was installed
 on 2026-10-09 at 20:18:57 UTC, from source commit
 `454b13355089c70b82a6899b93e012ba3525fbb0`.
 

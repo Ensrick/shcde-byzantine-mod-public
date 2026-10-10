@@ -1,5 +1,22 @@
 # Mounted hybrid prototype audit
 
+## October9 correction
+
+Version0.1.1 replaces the obsolete shared query/shoot detours with eight pinned
+five-byte native caller patches, forwarded through nearby tail-jump relays.
+The shared entry owner is exercised with the real installed RedBird backend;
+its gameplay callback is a documented forwarding stand-in. The named SE move
+wrapper, its mutable event envelope, published destination/path and exact source
+identity/order are checked before a pursuit state write. Unknown caller ownership
+is refused before mutation. A fault after the third patch restores the complete
+Horse Archer controller. The runtime layout gate and harness compare28 fields
+to actual installed metadata, including the three unnamed bindings.
+
+82 candidate checks pass with no build warnings. This is a self-audit and an
+uninstalled candidate. Full game navigation/contact, repeated high-level orders,
+map/save lifecycle and independent technical review remain release gates.
+The historical0.1.0 evidence below is retained; it does not certify0.1.1.
+
 Owner: Sol. Version 0.1.0, 2026-10-07. No live acceptance or installation.
 
 The first build failed with CS0019: the installed Script Extender exposes

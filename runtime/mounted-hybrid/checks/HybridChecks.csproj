@@ -2,15 +2,31 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MSBuildWarningsAsErrors>$(MSBuildWarningsAsErrors);MSB3277</MSBuildWarningsAsErrors>
     <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir><ExtenderDir>$(GameDir)/BepInEx/plugins/000shcdese</ExtenderDir>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs"/><Compile Include="TestEnvironment.cs"/>
+    <Compile Include="ExistingQueryOwner.cs"/>
     <Compile Include="../src/HybridController.cs"/><Compile Include="../src/NativeWorld.cs"/><Compile Include="../src/HybridUnits.cs"/><Compile Include="../src/BorderIdentity.cs"/>
     <Compile Include="../src/Plugin.cs"/>
+    <Compile Include="../src/NativeCallerRoutes.cs"/>
+    <Compile Include="../src/NativeLayoutContracts.cs"/>
+    <Compile Include="../src/NativePlanner.cs"/>
     <Compile Include="../../units/src/NativeGuard.cs"/>
     <Reference Include="PolyHook2.NET"><HintPath>$(ExtenderDir)/PolyHook2.NET.dll</HintPath></Reference>
     <Reference Include="Mono.Cecil"><HintPath>$(GameDir)/BepInEx/core/Mono.Cecil.dll</HintPath></Reference>
+    <Reference Include="RedBird.Core"><HintPath>$(ExtenderDir)/RedBird.Core.dll</HintPath></Reference>
+    <Reference Include="RedBird.Abstractions"><HintPath>$(ExtenderDir)/RedBird.Abstractions.dll</HintPath></Reference>
+    <Reference Include="RedBird.X64"><HintPath>$(ExtenderDir)/RedBird.X64.dll</HintPath></Reference>
+    <Reference Include="RedBird.Backends.NativeX64"><HintPath>$(ExtenderDir)/RedBird.Backends.NativeX64.dll</HintPath></Reference>
+    <Reference Include="R3"><HintPath>$(ExtenderDir)/R3.dll</HintPath></Reference>
+    <Reference Include="Iced"><HintPath>$(ExtenderDir)/Iced.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions"><HintPath>$(ExtenderDir)/Microsoft.Extensions.Logging.Abstractions.dll</HintPath></Reference>
+    <Reference Include="System.Diagnostics.DiagnosticSource"><HintPath>$(ExtenderDir)/System.Diagnostics.DiagnosticSource.dll</HintPath></Reference>
+    <Reference Include="System.Text.Json"><HintPath>$(ExtenderDir)/System.Text.Json.dll</HintPath></Reference>
+    <Reference Include="System.Text.Encodings.Web"><HintPath>$(ExtenderDir)/System.Text.Encodings.Web.dll</HintPath></Reference>
+    <Reference Include="System.IO.Pipelines"><HintPath>$(ExtenderDir)/System.IO.Pipelines.dll</HintPath></Reference>
     <Content Include="$(ExtenderDir)/runtimes/win-x64/native/*.dll" Link="runtimes/win-x64/native/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
 </Project>

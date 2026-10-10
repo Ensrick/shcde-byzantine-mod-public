@@ -15,25 +15,26 @@ namespace ByzantineMountedHybrid
     {
         internal const int UpdateRva = 0x16E440, QueryRva = 0x18E9A0, ShootRva = 0x180BE0, ImageLength = 0x1962C0;
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] internal delegate void UpdateFn();
-        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] internal delegate long QueryFn(IntPtr manager, int id);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] internal delegate int QueryFn(IntPtr manager, int id);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] internal delegate void ShootFn(int id);
         private readonly object engineLock;
         private readonly ManualLogSource log;
         private IntPtr module, manager;
         private NativeWorld world;
         private X64ManagedFunctionDetour<UpdateFn> update;
-        private X64ManagedFunctionDetour<QueryFn> query;
-        private X64ManagedFunctionDetour<ShootFn> shoot;
+        private QueryFn query;
+        private ShootFn shoot;
+        private NativeCallerRoutes callers;
         private readonly UpdateFn updateCallback;
         private readonly QueryFn queryCallback;
         private readonly ShootFn shootCallback;
         private readonly Dictionary<uint, Engagement> active = new Dictionary<uint, Engagement>();
         private static readonly List<HybridController> FailedRoots = new List<HybridController>();
-        private int scopedId, records;
+        private int scopedId, records, pathNotes;
         private bool suppress, disposed, faulted;
         internal sealed class Engagement
         {
-            internal int Id, Target, TargetGlobal, Command, CommandTarget, CommandGlobal, ReturnX, ReturnY, ExpectedX, ExpectedY, AnchorX, AnchorY;
+            internal int Id, SourceGlobal, Target, TargetGlobal, Command, CommandTarget, CommandGlobal, ReturnX, ReturnY, ExpectedX, ExpectedY, AnchorX, AnchorY;
             internal uint LastBeat, LastPlan, LastAccess;
             internal int ContactX, ContactY;
             internal bool HasAccess;
@@ -49,9 +50,10 @@ namespace ByzantineMountedHybrid
         internal void Install(IntPtr m, ReadOnlySpan<byte> image)
         {
             ByzantineUnits.NativeGuard.RequirePinnedDll(m);
+            NativeLayoutContracts.Validate();
             Check(m, image, UpdateRva, "7e0e07f0cd25e4c75be8fd8e4f8ea052b224b76e510a823f8db4f6c99236707b");
-            Check(m, image, QueryRva, "fb64a45579f2f1dc2f269ae907e5aecb4d8ebc9b2b1f28b86fb338161fe1bb89");
-            Check(m, image, ShootRva, "9dc6896e92b2bd5df8d71afe459da8788f5f9623c9396cc4bba982b7c0a36255");
+            ByzantineUnits.NativeGuard.RequireImageBytes(image, QueryRva, 64, "fb64a45579f2f1dc2f269ae907e5aecb4d8ebc9b2b1f28b86fb338161fe1bb89", "callable target search");
+            ByzantineUnits.NativeGuard.RequireImageBytes(image, ShootRva, 64, "9dc6896e92b2bd5df8d71afe459da8788f5f9623c9396cc4bba982b7c0a36255", "callable mounted shot");
             Check(m, image, 0x0E2610, "d3fb0024544770447ff5ca6f39b64605ca0ae2f50cc8f5cc937892b8a03c49e9");
             Check(m, image, 0x1867A0, "48de7313a9b0097e9db0ed553efd1100b59670e8770de9bb391f862aeb40a633");
             // This live entry is legitimately detoured by Script Extender. Validate canonical
@@ -63,13 +65,14 @@ namespace ByzantineMountedHybrid
                 Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_ContextTargetUnitId)).ToInt32() != 0x39A ||
                 Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_ContextTargetUnitGlobalId)).ToInt32() != 0x39C)
                 throw new InvalidOperationException("Mounted hybrid native layout changed.");
-            module = m; manager = m + 0x67E8400; world = new NativeWorld(m);
-            query = new X64ManagedFunctionDetour<QueryFn>((ulong)(m + QueryRva).ToInt64(), queryCallback, true);
-            shoot = new X64ManagedFunctionDetour<ShootFn>((ulong)(m + ShootRva).ToInt64(), shootCallback, true);
+            module = m; manager = m + 0x67E8400; world = new NativeWorld(m,log);
+            query = Marshal.GetDelegateForFunctionPointer<QueryFn>(m+QueryRva);
+            shoot = Marshal.GetDelegateForFunctionPointer<ShootFn>(m+ShootRva);
+            callers = new NativeCallerRoutes(m,image,queryCallback,shootCallback);
             update = new X64ManagedFunctionDetour<UpdateFn>((ulong)(m + UpdateRva).ToInt64(), updateCallback, true);
-            if (!query.IsHooked() || !shoot.IsHooked() || !update.IsHooked() || query.Trampoline == null || shoot.Trampoline == null || update.Trampoline == null)
+            if (!update.IsHooked() || update.Trampoline == null)
                 throw new InvalidOperationException("Mounted hybrid detours failed to attach.");
-            log.LogInfo("[HYBRID] controller-ready version=0.1.0 exact-identities only; native movement/contact/damage retained");
+            log.LogInfo("[HYBRID] controller-installed version=0.1.1 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
         }
         private static void Check(IntPtr m, ReadOnlySpan<byte> image, int rva, string hash)
         {
@@ -87,8 +90,8 @@ namespace ByzantineMountedHybrid
             return u->r_GlobalId == (uint)global && (int)u->r_UnitChimp == 74 && u->r_AliveState == AliveState.IsAlive &&
                 NativeWorld.U(u, 0x29C) == 0 && u->r_AIState < 108;
         }
-        private long OnQuery(IntPtr m, int id) => suppress && id == scopedId && m == manager ? 0 : query.Trampoline(m, id);
-        private void OnShoot(int id) { if (!suppress || id != scopedId) shoot.Trampoline(id); }
+        private int OnQuery(IntPtr m, int id) => suppress && id == scopedId && m == manager ? 0 : query(m, id);
+        private void OnShoot(int id) { if (!suppress || id != scopedId) shoot(id); }
         private void OnUpdate()
         {
             bool called = false;
@@ -100,6 +103,9 @@ namespace ByzantineMountedHybrid
                     if (Exact(id, out var u, out var settings))
                     {
                         scopedId = id; suppress = Decide(id, u, settings);
+                        // The named planner dispatches mutable SE callbacks.
+                        // A subscriber can recycle/cancel the source mid-call.
+                        if(suppress && !Exact(id,out u,out settings))suppress=false;
                         if (suppress)
                         {
                             // Retire only this unit's unfinished bow sequence. Existing projectiles live independently.
@@ -147,7 +153,7 @@ namespace ByzantineMountedHybrid
                     if (target == 0 || !world.Enemy(id, u, target, global, out enemy) || !world.Contact(u, enemy, out x, out y)) return false;
                 }
                 if (active.Count >= 10000) return false;
-                e = new Engagement { Id = id, Target = target, TargetGlobal = global, Explicit = explicitOrder, Building = command == 9,
+                e = new Engagement { Id = id, SourceGlobal = unchecked((int)u->r_GlobalId), Target = target, TargetGlobal = global, Explicit = explicitOrder, Building = command == 9,
                     Command = command, CommandTarget = NativeWorld.U(u, 0x39A), CommandGlobal = NativeWorld.I(u, 0x39C),
                     AnchorX = NativeWorld.U(u, 0xC0), AnchorY = NativeWorld.U(u, 0xC2),
                     ReturnX = command == 3 ? NativeWorld.U(u, 0xE8) : NativeWorld.U(u, 0xC0),
@@ -155,7 +161,7 @@ namespace ByzantineMountedHybrid
                     LastAccess = beat, HasAccess = true, ContactX = x, ContactY = y };
                 e.ExpectedX = NativeWorld.U(u, 0xE8); e.ExpectedY = NativeWorld.U(u, 0xEA);
                 active.Add(u->r_GlobalId, e);
-                if (records++ < 32) log.LogInfo("[HYBRID] melee-commit id=" + id + " global=" + u->r_GlobalId + " target=" + target + " explicit=" + explicitOrder);
+                if (records++ < 32) log.LogInfo("[HYBRID] melee-decision id=" + id + " global=" + u->r_GlobalId + " target=" + target + " explicit=" + explicitOrder + " path_pending=true");
             }
             e.LastBeat = beat;
             bool valid = e.Building || world.Enemy(id, u, e.Target, e.TargetGlobal, out enemy);
@@ -174,8 +180,7 @@ namespace ByzantineMountedHybrid
                 active.Remove(u->r_GlobalId);
                 if (!e.Explicit && Matches(u, e))
                 {
-                    world.Move(id, e.ReturnX, e.ReturnY);
-                    u->r_AIState = 101;
+                    if(world.Move(id, e.ReturnX, e.ReturnY,out _) && StillOwnOrder(id,e,out u))u->r_AIState = 101;
                 }
                 else if (u->r_AIState == 4) u->r_AIState = 0;
                 return false;
@@ -184,14 +189,29 @@ namespace ByzantineMountedHybrid
             if (unchecked(beat - e.LastPlan) >= 12)
             {
                 e.LastPlan = beat;
-                if (world.Move(id, x, y))
+                bool routed=world.Move(id, x, y,out bool respected);
+                if(!respected || !StillOwnOrder(id,e,out u))
+                {
+                    if(pathNotes++<32)log.LogInfo("[HYBRID] melee-path-refused id="+id+" global="+e.SourceGlobal+" request_respected="+respected+" reason=observer-request-or-identity-order-changed");
+                    active.Remove(unchecked((uint)e.SourceGlobal));return false;
+                }
+                if (routed)
                 {
                     u->r_AIState = 101;
                     e.ExpectedX = NativeWorld.U(u, 0xE8); e.ExpectedY = NativeWorld.U(u, 0xEA);
                 }
+                if(pathNotes++<32)log.LogInfo("[HYBRID] melee-path id="+id+" global="+e.SourceGlobal+" target="+e.Target+
+                    " destination="+x+","+y+" accepted="+routed+" command="+u->r_AI_LastIssuedTribeCommand+
+                    " state="+u->r_AIState+" path_flags="+u->r_PathPlanStateBitFlags+" path_length="+u->r_PathPlanLength);
                 // Crowding is not loss of access: keep the melee commitment until next route retry.
             }
             return true;
+        }
+        private bool StillOwnOrder(int id,Engagement e,out GameUnit* u)
+        {
+            return Exact(id,out u,out _) && u->r_GlobalId==unchecked((uint)e.SourceGlobal) &&
+                e.Command==u->r_AI_LastIssuedTribeCommand && e.CommandTarget==u->r_AI_ContextTargetUnitId &&
+                e.CommandGlobal==unchecked((int)u->r_AI_ContextTargetUnitGlobalId);
         }
         internal byte[] Save()
         {
@@ -220,7 +240,7 @@ namespace ByzantineMountedHybrid
                     int count = reader.ReadInt32(); if (count < 0 || count > 10000) throw new InvalidDataException("Invalid hybrid save count.");
                     for (int i = 0; i < count; i++)
                     {
-                        uint global = reader.ReadUInt32(); var e = new Engagement { Id = reader.ReadInt32(), Target = reader.ReadInt32(), TargetGlobal = reader.ReadInt32(),
+                        uint global = reader.ReadUInt32(); var e = new Engagement { SourceGlobal = unchecked((int)global), Id = reader.ReadInt32(), Target = reader.ReadInt32(), TargetGlobal = reader.ReadInt32(),
                             Command = reader.ReadInt32(), CommandTarget = reader.ReadInt32(), CommandGlobal = reader.ReadInt32(), ReturnX = reader.ReadInt32(), ReturnY = reader.ReadInt32(),
                             ExpectedX = reader.ReadInt32(), ExpectedY = reader.ReadInt32(), AnchorX = reader.ReadInt32(), AnchorY = reader.ReadInt32(),
                             LastBeat = reader.ReadUInt32(), LastPlan = reader.ReadUInt32(), Explicit = reader.ReadBoolean(), Building = reader.ReadBoolean() };
@@ -244,10 +264,10 @@ namespace ByzantineMountedHybrid
             lock (engineLock)
             {
                 disposed = true; bool failed = false;
-                foreach (var h in new IDisposable[] { update, shoot, query })
+                foreach (var h in new IDisposable[] { update, callers })
                     try { h?.Dispose(); } catch (Exception ex) { failed = true; log.LogError("[HYBRID] detach failed: " + ex.Message); }
                 if (failed) { FailedRoots.Add(this); return; }
-                update = null; shoot = null; query = null; active.Clear();
+                update = null; callers = null; shoot = null; query = null; active.Clear();
             }
         }
     }

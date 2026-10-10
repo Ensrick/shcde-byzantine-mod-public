@@ -16,7 +16,11 @@ namespace ByzantineMountedHybrid
             if (ReferenceEquals(shell, null)) return false;
             var t = shell.GetType().Assembly.GetType("ByzantinePreview.BorderRiderPlacement", true);
             active = t.GetProperty("Active", Hidden); read = t.GetMethod("ReadIdentity", Hidden);
-            if (active == null || read == null || read.GetParameters().Length != 3)
+            var parameters=read?.GetParameters();
+            if (active == null || active.PropertyType!=t || active.GetGetMethod(true)==null || !active.GetGetMethod(true).IsStatic ||
+                read == null || read.IsStatic || read.ReturnType!=typeof(void) || parameters.Length!=3 ||
+                parameters[0].ParameterType!=typeof(int) || parameters[1].ParameterType!=typeof(int).MakeByRefType() ||
+                parameters[2].ParameterType!=typeof(bool).MakeByRefType() || !parameters[1].IsOut || !parameters[2].IsOut)
                 throw new MissingMemberException("Border Rider exact identity ABI changed.");
             return active.GetValue(null) != null;
         }

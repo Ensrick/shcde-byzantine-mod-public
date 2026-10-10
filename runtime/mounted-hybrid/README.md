@@ -1,8 +1,16 @@
 # Mounted melee-priority hybrid prototype
 
-Version 0.1.0. Owner: Sol, 2026-10-07.
-State: **implemented source prototype; not installed; default disabled**.
+Version 0.1.1 candidate. Owner: Sol, 2026-10-09.
+State: **corrected source candidate; not installed; default disabled**.
 Contract: [shared cavalry design](../../docs/design/MOUNTED_HYBRID_COMBAT.md).
+
+The author's October9 attack-order failure is confirmed: the installed R138
+art package omitted this controller. The old 0.1.0 prototype additionally refused
+the shared query entry already owned by Fire Siphoner. The new candidate routes
+only eight CALL instructions inside Horse Archer's controller, preserving shared
+query/shoot entry hooks and their forwarding. It uses the named SE planner with
+mutable Pre/Post validation, actual path evidence and post-callback identity/order
+checks. [Correction, regressions and remaining release gates](review_20261009/README.md).
 
 This is executable gameplay code, not another animation or design proposal.
 It wraps the native Horse Archer simulation controller for exact tagged units.
@@ -27,7 +35,7 @@ Ordinary Horse Archers retain their original update and ranged-query output.
 - Engagement bookkeeping has a versioned save payload. Exact identities remain
   owned and saved by their original plugins. Stock units, multiplayer, dead
   riders, recycled global IDs and ambiguous identity claims are excluded.
-- Canonical DLL SHA-256, native function hashes, live detour-conflict refusal,
+- Canonical DLL SHA-256, complete controller and call-boundary pins, live caller-conflict refusal,
   bounded diagnostics and callback lifetime protection guard initialization.
 
 No unit stats, attack rates, visuals, sounds, recruitment or carrier-wide tables

@@ -1,0 +1,23 @@
+{
+  "schema": "border-rider-layer-pixel-regression/1",
+  "scope": "moving aim0, phase16, horse facings1/5; independent phase0 composition",
+  "baseline": "RED: duplicated rider pixels reproduced",
+  "candidate": "GREEN",
+  "rows": [
+    {
+      "facing": 1,
+      "detection": "independent red-upper/blue-lower emission classification; all image pixels",
+      "baseline_duplicate_pixels": 1605,
+      "candidate_duplicate_pixels": 0
+    },
+    {
+      "facing": 5,
+      "detection": "independent red-upper/blue-lower emission classification; all image pixels",
+      "baseline_duplicate_pixels": 1723,
+      "candidate_duplicate_pixels": 0
+    }
+  ],
+  "source_geometry_changed": false,
+  "installed": false,
+  "remaining": "complete bank/facings and runtime playback; spear clearance; variants; gameplay"
+}
