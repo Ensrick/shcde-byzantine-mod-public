@@ -29,6 +29,15 @@ def within(root, rel):
     p=(root/rel).resolve()
     if not p.is_relative_to(root.resolve()): raise RuntimeError('Path escapes target root.')
     return p
+def source_binding(repo,ref,rel,export):
+    # git archive honors checkout EOL attributes. Keep both byte identities;
+    # only these textual source inputs may differ by CRLF versus LF.
+    if Path(rel).suffix not in ('.cs','.csproj','.py','.md','.json'):raise RuntimeError('Unexpected source input type.')
+    blob=subprocess.check_output(['git','-C',str(repo),'show',ref+':'+rel])
+    archived=Path(export).read_bytes()
+    if b'\0' in blob or b'\0' in archived or blob.replace(b'\r\n',b'\n')!=archived.replace(b'\r\n',b'\n'):
+        raise RuntimeError('Committed source differs from archive.')
+    return {'blobSHA256':hashlib.sha256(blob).hexdigest(),'exportSHA256':hashlib.sha256(archived).hexdigest()}
 def config_bytes(raw):
     # Keep the only requested exception exactly 10%; preserve all other bytes.
     result=raw
@@ -72,10 +81,7 @@ def verify_artifacts(repo,game,plan,stage):
         run(['dotnet',tool,'verify',game,stage/'before'/Path(target).name,candidate,recipe,stage/(name+'-fresh-scope.json')])
     # The compiled patches and archive guards must stay pinned to the same code.
     for rel,expected in plan['sourceFiles'].items():
-        actual=run(['git','-C',repo,'show',plan['sourceCommit']+':'+rel]).stdout.encode()
-        if hashlib.sha256(actual).hexdigest()!=expected:raise RuntimeError('Source receipt mismatch.')
-        export=stage/'src'/rel
-        if sha(export)!=expected:raise RuntimeError('Frozen export modified.')
+        if source_binding(repo,plan['sourceCommit'],rel,stage/'src'/rel)!=expected:raise RuntimeError('Frozen source binding mismatch.')
 def build(a,repo,game):
     require_tools(repo)
     ref=run(['git','-C',repo,'rev-parse',a.source_ref]).stdout.strip()
@@ -107,12 +113,14 @@ def build(a,repo,game):
     raw=(baseline/CONFIG).read_bytes();changed=config_bytes(raw)
     (stage/'ByzantineCombatAudio.cfg').write_bytes(changed)
     files[CONFIG]={'before':hashlib.sha256(raw).hexdigest(),'after':hashlib.sha256(changed).hexdigest(),'operation':'config'}
-    sourcefiles={p.relative_to(source).as_posix():sha(p) for p in toolroot.rglob('*') if p.is_file() and not any(x in ('bin','obj') for x in p.relative_to(toolroot).parts)}
+    sourcefiles={p.relative_to(source).as_posix():source_binding(repo,ref,p.relative_to(source).as_posix(),p) for p in toolroot.rglob('*') if p.is_file() and not any(x in ('bin','obj') for x in p.relative_to(toolroot).parts)}
     protected={k:v for k,v in json.loads((baseline/'protected-inventory.json').read_text()).items() if k not in OWNED}
     plan={'schema':'byzantine_audio_quarantine_plan/1','sourceCommit':ref,'files':files,'protected':protected,'sourceFiles':sourcefiles,
       'hurtPercent':10,'voiceClips':179,'baselineLogSHA256':old['BepInEx/LogOutput.log']['sha256']}
     plan['dependencyCurrency']=currency(repo,game,stage/'currency-build.json')
-    plan['candidateABI']=abi(repo,game,stage/'abi-candidate.log',stage)
+    env=stage/'candidate-env';env.mkdir()
+    for target in UPGRADES:shutil.copy2(stage/Path(target).name,env/Path(target).name)
+    plan['candidateABI']=abi(repo,game,stage/'abi-candidate.log',env)
     write(stage/'plan.json',plan);verify_artifacts(repo,game,plan,stage)
     print('BUILT committed hurt-only quarantine:',ref,';',plan['candidateABI'])
 def install(a,repo,game):

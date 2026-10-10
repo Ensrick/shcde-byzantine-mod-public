@@ -64,4 +64,12 @@ class Tests(unittest.TestCase):
     def test_traversal_refuses(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(RuntimeError):t.within(Path(d),'../outside')
+    def test_committed_text_and_archive_eol_are_bound_separately(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'fixture.cs';p.write_bytes(b'line1\r\nline2\r\n')
+            with patch.object(t.subprocess,'check_output',return_value=b'line1\nline2\n'):
+                result=t.source_binding(Path(d),'ref','fixture.cs',p)
+                self.assertNotEqual(result['blobSHA256'],result['exportSHA256'])
+                p.write_bytes(b'line1\r\nforeign change\r\n')
+                with self.assertRaisesRegex(RuntimeError,'differs'):t.source_binding(Path(d),'ref','fixture.cs',p)
 if __name__=='__main__':unittest.main()
