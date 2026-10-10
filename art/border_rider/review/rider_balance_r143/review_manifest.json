@@ -1,0 +1,77 @@
+{
+  "schema": "border-rider-r143-complete-native-review/1",
+  "date": "2026-10-10",
+  "state": "PROPOSED - author review pending",
+  "author_request": "Reduce upper-body rocking with horse while keeping rider naturally seated.",
+  "scope": "Source-relative compensation only across three native spine rotations; fresh cloth on unchanged full assembly.",
+  "sources": {
+    "native": "art/border_rider/review/spear_movement_transition_r142/_work/Border_Rider_entry_gallop_stop_R142_Native.blend",
+    "native_sha256": "aaf11cfdfac38888075d45aad93bd50ecd5cfef38ffc4c950c8ebaf923f6198e",
+    "frozen_review": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\rider_balance_r143\\_work\\segmented\\balance_full_cycles6.blend",
+    "frozen_review_sha256": "8918e2ebf6d96d65cab7ddbed0ba3f1ad292f9aa9c2ba0aa66a3b82c546dfe95"
+  },
+  "metrics": {
+    "spine_03": {
+      "before_pitch_range_deg": 12.605148264204388,
+      "after_pitch_range_deg": 3.153307094498132,
+      "reduction_percent": 74.98397457606451
+    },
+    "Head": {
+      "before_pitch_range_deg": 12.424346326684983,
+      "after_pitch_range_deg": 3.1077429025449845,
+      "reduction_percent": 74.98666874835756
+    }
+  },
+  "native_phase_checks": 289,
+  "checked_cloth_frames": 176,
+  "cloth_surface_crossings": 0,
+  "actual_new_native_render_frames": 219,
+  "comparison_cameras_identical": true,
+  "full_motion_duration_s": 4.8,
+  "cloth_loop_endpoints_certified": false,
+  "raw_cloth_endpoint_difference_m": 0.03451935946941376,
+  "evidence": {
+    "source_motion_inspection.json": "15e576e0b75223bad8cef450580777cd3e47f6f13aa22f4fe96db0fa33f1db75",
+    "entry_gallop_stop_native_receipt.json": "46b150ae7ff5936f1f4086bad15aa7471877c9f6ad802262d2afef5f73c6458f",
+    "balance_shot_capture_receipt.json": "6cab660d841da6e27020e066286d4d13165701d7e65c32496f2ac5020e44c1f9",
+    "balance_shot_receipt.json": "ddccf00d8bb89d61c6bc23e27b14f587a06ca7bb98afa54c61a3652324890e79",
+    "cape_provenance.json": "aa7e4cc0db3afaed49069cc7bbbf81fea0672850d9f33cf835c09f0407d2957c",
+    "full_render_manifest.json": "b2586b9d7665a330c555ff939f27400aa1d0edafc7bbfaaf126d89cec749cf9e",
+    "layout_manifest.json": "154befab7eb178ac276e003dc3fb11ad7560b4fd8cf9a0c509bfc41b384b0585",
+    "visual_self_review.json": "e61ab3ea84b5a2ffc98d91f1f88dc21b6ad77eeaaef36eb31faa0b920ed49cbb",
+    "diagnostics.json": "cdeab963734257ae047dc08dcfb98099ca805c5ef371bd09219b654f267aedd8"
+  },
+  "media": {
+    "quarter_before_after.gif": "40f65975aaae8bf886fc4236f6b773696e08ca8cb2f66076b0e546a13a4d7018",
+    "quarter_before_after_decoded.jpg": "dc16eeda932224b85c19dab384c25ef91a5fbc2959b375239b9f22c7fcd51c96",
+    "spear_side_before_after.gif": "65864e8604cdbc5e04e35ee39bca1d7b92ca819723ad5e9adf21d6d60bcb68db",
+    "spear_side_before_after_decoded.jpg": "23ec9a33300011bfa334156d02dc61251815936fe3e475c2783427b9ef22863e",
+    "game_before_after.gif": "530e6ebb196368f2ea7734dadd69057bc394071cec3cf6dda8c5da636b49bed0",
+    "game_before_after_decoded.jpg": "bf99787e1b592c55a1cbeec5093c2cb29f310a8bbd79c8b28aae3533ea6153f7",
+    "balanced_three_angles.gif": "c61b9f62d1c02d95b09d0dfd5e92ab7e323a20142525698a8d962ad65c579006",
+    "balanced_three_angles_decoded.jpg": "cef7eac2a4e5d047fa3dfc2198019f287cd6baffd2be07f809e39a8b6a457013",
+    "upper_body_before_after.gif": "084cc8b89377f96b59471cbbfed341b7a20ff744af4b16fdf3eb052c996d6992",
+    "upper_body_before_after_decoded.jpg": "4c648de7eb29037a9f8fadc504033331bd6a65b91c28583015aed56aed8d8ee3",
+    "gallop_detail_review.jpg": "4ed0a024cc7fde98375fd95cd7872b199be4e5e787a00aa61d0cf0a90720a010"
+  },
+  "recipes": {
+    "cape_stage.py": "077b9668b54f1e12fd66ece0d8c0e615e61584e9e7a180c451aff5a10496c526",
+    "compose_review.py": "32b4e29f3378207a8084b249a62d5ec0ccfe82ac5470291546fae47a81f18d4f",
+    "finalize_review.py": "82d195bc754d26c300cee872a0988c94516ba39ce72d6827124be6554d1e4512",
+    "inspect_motion.py": "9031f7aad63bd544d66473d5bc71e86c6c6fb96dd44996ed9fad3fbc64b5c323",
+    "prepare_balance.py": "52367ca9c18b0b6db403341234333562c13371b6f5b26d4d2ce93566e19401a6",
+    "render_preview.py": "346dd5c2c47b24938d5c34fbca54ce0aa892e476be42efe91b237991faab98f5",
+    "review_gallop_details.py": "9cc7f33e8665379b0a5f1db9dbb25666c5c598ee6e5115b681cb6127ee889e42"
+  },
+  "horse_motion_pelvis_non_spine_controls_original_model_preserved": true,
+  "runtime_routes_changed": false,
+  "sprites_exported": false,
+  "installed": false,
+  "remaining": [
+    "Author full-action playback verdict",
+    "Arbitrary cape/gait phase joins and interruption coverage",
+    "Shared runtime transition clock and cancellation tests",
+    "All required facings/coats/shields export and game acceptance",
+    "Separate installed shooting duplication/back-spear correction"
+  ]
+}

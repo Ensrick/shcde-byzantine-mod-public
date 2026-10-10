@@ -1,0 +1,30 @@
+{
+  "schema": "r143-decoded-gait-detail/1",
+  "source": "upper_body_before_after.gif",
+  "source_sha256": "084cc8b89377f96b59471cbbfed341b7a20ff744af4b16fdf3eb052c996d6992",
+  "native_phases": [
+    42,
+    46,
+    50,
+    54,
+    58,
+    62,
+    66,
+    70
+  ],
+  "times_s": [
+    1.4,
+    1.5333333333333334,
+    1.6666666666666667,
+    1.8,
+    1.9333333333333333,
+    2.066666666666667,
+    2.2,
+    2.3333333333333335
+  ],
+  "file": "gallop_detail_review.jpg",
+  "sha256": "4ed0a024cc7fde98375fd95cd7872b199be4e5e787a00aa61d0cf0a90720a010",
+  "decode_actual_delivered_gif": true,
+  "layout_only_no_asset_edit": true,
+  "self_review": "Torso pitch visibly reduced while pelvis/horse stay coupled; grip and arm shape preserved at neighboring gait phases. Author motion verdict remains pending."
+}

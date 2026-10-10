@@ -1283,6 +1283,28 @@
   "installed": false,
   "remaining": "Author verdict; cape/gait arbitrary-phase joins; shared native routing clock and interruption coverage; all facings/coats/shields export and live acceptance; separate shooting duplication/back-spear issues."
 },
+  "rider_balance_r143": {
+  "date": "2026-10-10",
+  "review": "art/border_rider/review/rider_balance_r143",
+  "state": "PROPOSED - complete native motion awaiting author verdict",
+  "active": false,
+  "manifest": "art/border_rider/review/rider_balance_r143/review_manifest.json",
+  "movement_preview": "art/border_rider/review/rider_balance_r143/balanced_three_angles.gif",
+  "comparison_preview": "art/border_rider/review/rider_balance_r143/upper_body_before_after.gif",
+  "scope": "R142 entry/gallop/stop with bounded compensation only across intact native spine chain; fresh cape. Hips, horse, non-spine control poses, original fingers/model/mounts/limits/materials preserved.",
+  "native_pose_checks": 289,
+  "cloth_checked_frames": 176,
+  "pitch_reduction_percent": 75,
+  "cloth_phase_joins_certified": false,
+  "sources": {
+    "native": "entry_gallop_stop_native_receipt.json",
+    "cape": "balance_shot_receipt.json"
+  },
+  "runtime_changes": false,
+  "sprites_exported": false,
+  "installed": false,
+  "remaining": "Author full-action verdict; arbitrary cape/gait joins; native transition routing/interrupts; complete facings/coats/shields export/install/live acceptance; separate shooting duplication/back-spear faults."
+},
   "directional_export_r138": {
     "review": "art/border_rider/game_ready_r138/README.md",
     "inputs": "art/border_rider/game_ready_r138/inputs.json",
