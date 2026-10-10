@@ -1,0 +1,26 @@
+{
+  "status": "PROPOSED static appearance review; author verdict pending",
+  "reviewer": "Sol (ChatGPT Codex, Cataphract chat)",
+  "date": "2026-10-10",
+  "scene_sha256": "9399bd9bb93d7275e263b692980560beb805b646be918906889224d68b7d4477",
+  "native_images_inspected": [
+    "mounted.png",
+    "front.png",
+    "side.png",
+    "back.png",
+    "threequarter.png",
+    "sleeves_blue.png"
+  ],
+  "composed_images_inspected": [
+    "outfit_review.jpg"
+  ],
+  "observations": [
+    "Full scale coat/skirt, shoulder caps and leather arm scales visible in all close angles. Source textured steel, brown padding/trousers/boots and team sleeves are present.",
+    "Seated skirt follows the pelvis/thigh pose; no obvious large trouser breakout in inspected static views. Full motion and fine surface/containment diagnostics remain unverified.",
+    "Original helmet, gloved fists, approved arm, round shield, lance and horse remain present.",
+    "Source opening cloak/plume geometry retained; no new cloth solve or moving-fit certification.",
+    "Blue-sleeve diagnostic uses front camera so both affected team regions remain visible; non-outfit elements retain source red."
+  ],
+  "checks": "saved_checks.json: actual reopened mesh/material/rig/state/texture and bind preservation; six hashed native views",
+  "limits": "One static phase. No complete-action clearance, pool implementation, export, installation or whole-unit acceptance."
+}

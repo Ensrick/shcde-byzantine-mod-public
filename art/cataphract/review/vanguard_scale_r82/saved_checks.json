@@ -1,0 +1,12 @@
+{
+  "status": "PASS static saved source preservation and bind checks",
+  "scene_sha256": "9399bd9bb93d7275e263b692980560beb805b646be918906889224d68b7d4477",
+  "source_rig_pose_rest_unchanged": true,
+  "original_meshes_preserved": 136,
+  "original_materials_preserved": 230,
+  "original_object_states_preserved_except_two_outfit_render_flags": true,
+  "new_outfit_parts_bound_to_receiving_rig": 8,
+  "original_fist_mesh_weights_and_joints_preserved": true,
+  "texture_maps_packed": true,
+  "scope": "Static opening pose only. Surface intersections, moving skirt/cloth and all-action fitting need further inspection; not game readiness."
+}

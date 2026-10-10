@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-10",
+  "status": "PROPOSED static full scale-outfit variant",
+  "author_request": "Variant wearing the scale armor the Vanguard has; get its full model",
+  "receiving_appearance": "Approved R81 static shield-elbow pose; existing Cataphract head, fists, horse, weapon and shield",
+  "donor_appearance": "Approved complete Vanguard R136, current R125/R134 material treatment",
+  "allowed_changes": [
+    "Import eight full outfit parts",
+    "Bind copies to existing native bones",
+    "Map donor-only sleeve twist group to native forearm",
+    "Hide two old outfit meshes only in candidate",
+    "Imported 3D palette control for red/blue sample"
+  ],
+  "protected": [
+    "All original Cataphract meshes, weights, UVs and materials",
+    "All original poses/rest bones/fist geometry",
+    "Original full model and approved action scenes",
+    "Horse armor, original equipment and opening cloth"
+  ],
+  "runtime": "Appearance-only option requested; no stat, spawn-frequency or runtime implementation inferred."
+}

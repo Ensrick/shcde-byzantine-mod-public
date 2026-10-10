@@ -1,0 +1,108 @@
+{
+  "scene_sha256": "9399bd9bb93d7275e263b692980560beb805b646be918906889224d68b7d4477",
+  "native_samples": 8,
+  "method": "Actual Cycles sprite lighting; cameras only. Last frame changes only imported sleeve tint in memory, restored after render. No image generation/retouch.",
+  "blue_outfit_materials": [
+    "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team_R125_R134",
+    "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team_R125_R134"
+  ],
+  "rows": [
+    {
+      "path": "mounted.png",
+      "sha256": "10103b5303b0973591937efce5f5702b3a04f986e10b41331330c51ddf3d25a6",
+      "camera_target": [
+        0,
+        -0.3,
+        1.2
+      ],
+      "camera_direction": [
+        -0.65,
+        1,
+        -0.45
+      ],
+      "ortho": 3.7,
+      "frame": 1
+    },
+    {
+      "path": "front.png",
+      "sha256": "d71a2f5452f415597d3516f03cf02da675fe62463db4cc87656f169829f0d85e",
+      "camera_target": [
+        0,
+        -0.3,
+        1.61
+      ],
+      "camera_direction": [
+        0,
+        1,
+        -0.12
+      ],
+      "ortho": 1.8,
+      "frame": 1
+    },
+    {
+      "path": "side.png",
+      "sha256": "7f323691394c9d5b879b10bf719dbad932e11585a1e2cf7bcfbc8a69b0d3cd8d",
+      "camera_target": [
+        0,
+        -0.3,
+        1.61
+      ],
+      "camera_direction": [
+        -1,
+        0,
+        -0.12
+      ],
+      "ortho": 1.8,
+      "frame": 1
+    },
+    {
+      "path": "back.png",
+      "sha256": "cb8f787219aafedf4a4262948888d4ee965e71dbb557f75f3021a2abb31ee143",
+      "camera_target": [
+        0,
+        -0.3,
+        1.61
+      ],
+      "camera_direction": [
+        0,
+        -1,
+        -0.12
+      ],
+      "ortho": 1.8,
+      "frame": 1
+    },
+    {
+      "path": "threequarter.png",
+      "sha256": "913a9864f1013b2f4dfb4514923b115ea7d0c7ee3fc564d4da21a6719f78b924",
+      "camera_target": [
+        0,
+        -0.3,
+        1.61
+      ],
+      "camera_direction": [
+        -0.8,
+        1,
+        -0.18
+      ],
+      "ortho": 1.8,
+      "frame": 1
+    },
+    {
+      "path": "sleeves_blue.png",
+      "sha256": "37e5295ef7d64ec11a5762fd55697ea9043331b3854bd8c67529fb1534d4a0db",
+      "camera_target": [
+        0,
+        -0.3,
+        1.75
+      ],
+      "camera_direction": [
+        0,
+        1,
+        -0.1
+      ],
+      "ortho": 1.35,
+      "frame": 1
+    }
+  ],
+  "blue_diagnostic": "Front camera exposes both imported sleeve regions; only imported palette controls change in render memory. Other model regions retain source red. No saved model edits."
+}
