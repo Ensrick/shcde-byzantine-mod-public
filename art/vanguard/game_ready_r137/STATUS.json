@@ -1,6 +1,6 @@
 {
   "schema": "vanguard-r137-current/1",
-  "state": "R135 COMPLETE / CURRENT DIG AND TRIANGLE EXPORT ACTIVE; NOT INSTALLED",
+  "state": "RENDERED / SELF-REVIEWED / INSTALLATION WAITING FOR SHARED GAME",
   "authorApproval": "art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json",
   "finishedR135Banks": 108,
   "expectedR135Banks": 108,
@@ -37,7 +37,7 @@
   },
   "nativeFacingPreflight": "Actual corrected receiving-source RED/GREEN120 complete poses PASS; actions unchanged.",
   "serializedDigQueue": "R138 bounded controller: at most2 own Blender children,8GiB initial/10GiB retry cap and3GiB remaining commit watchdog. CPU finishers overlap rendering. No automatic install.",
-  "promotionReady": false,
+  "promotionReady": true,
   "digQueuePID": null,
   "nativeTriangleLibraryInspection": "Actual projected front geometry inspected:180 team faces/137 boundary edges/76-point exterior. Alpha-preserving red review inspected for7 paintings. Isolated gear only; not actor fit or in-game acceptance.",
   "nativeTriangleLibraries": "All9 native triangular paints27 isolated views checked and inspected. Actual uniformly mounted first alert-javelin actor pose8facings finishes with model masks/shadows and0edge clipping. Full13-action9-paint exports remain pending.",
@@ -49,7 +49,13 @@
   "sceneLoadExperiment": "Full passing-cut128 pairs: masks/alpha/geometry/metadata exact;3RGB channels differ1/255 under explicit8-channel/max1 bound. Peak5.28GiB. Unchanged original cheer224pairs completes5.60GiB. Measured successor uses only these2 sources; original20GiB controller unchanged.",
   "finishedDigBanks": 9,
   "expectedDigBanks": 9,
-  "finishedTriangleBanks": 73,
+  "finishedTriangleBanks": 117,
   "expectedTriangleBanks": 117,
-  "currentDelivery": "art/vanguard/game_ready_r138/DELIVERY.md"
+  "currentDelivery": "art/vanguard/game_ready_r138/DELIVERY.md",
+  "exportActive": false,
+  "exportComplete": true,
+  "packageComplete": true,
+  "visualSelfReview": true,
+  "installationPending": "Foreign cdt-pools shared-install lock and headless game test. No game/process/desktop mutation performed by this session.",
+  "offlineReview": "art/vanguard/game_ready_r138/evidence/offline_review.json"
 }

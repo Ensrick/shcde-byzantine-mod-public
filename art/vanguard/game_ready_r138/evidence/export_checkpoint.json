@@ -2,7 +2,7 @@
   "schema": "vanguard-r138-export-checkpoint/1",
   "R135CompleteBanks": 108,
   "digCompleteBanks": 9,
-  "triangleCompleteBanks": 73,
+  "triangleCompleteBanks": 117,
   "nativeFacing": {
     "schema": "vanguard-r137-native-facing/1",
     "sourceSha256": "763f1bcf8e3c20fc9a9440ea3efdc4e99f207abb7d176f93b2f740d0720c2fd5",
@@ -791,5 +791,7 @@
     "limits": "Actual16 props and all66 native bone world matrices at15 phases/eight directions; no GPU/pixel/full-frame collision/native game claim."
   },
   "installed": false,
-  "authorGameAcceptance": "pending"
+  "authorGameAcceptance": "pending",
+  "exportComplete": true,
+  "offlineReview": "vanguard-r138-offline-review/1"
 }

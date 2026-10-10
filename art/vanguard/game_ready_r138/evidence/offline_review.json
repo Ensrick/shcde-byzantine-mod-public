@@ -1,0 +1,71 @@
+{
+  "schema": "vanguard-r138-offline-review/1",
+  "state": "RENDERED / SELF-REVIEWED / INSTALLATION WAITING FOR SHARED GAME",
+  "checkedAtUtc": "2026-10-10T23:47:37.701162+00:00",
+  "renderBanks": 234,
+  "appearanceBanks": 18,
+  "nativeKeysPerBank": 3288,
+  "renderedPairsPerAppearance": 2776,
+  "visualReview": {
+    "schema": "vanguard-r138-visual-self-review/1",
+    "reviewer": "Sol (ChatGPT Codex)",
+    "checkedAtUtc": "2026-10-10T23:45:30.033846+00:00",
+    "approvedForInstall": true,
+    "scope": "Actual final sprite/mask review, not author in-game acceptance.",
+    "sheetsInspected": [
+      "all18_paints_red.png",
+      "rest_sword_8facings.png",
+      "rest_javelin_8facings.png",
+      "dig_8facings.png",
+      "alert_sword_8facings.png",
+      "alert_javelin_8facings.png",
+      "walk_sword_8facings.png",
+      "walk_javelin_8facings.png",
+      "sprint_sword_8facings.png",
+      "sprint_javelin_8facings.png",
+      "thrust_8facings.png",
+      "overhead_8facings.png",
+      "passing_cut_8facings.png",
+      "cheer_8facings.png"
+    ],
+    "coverage": "All13 actions at start/middle/end in all8 facings for both shield shapes; all18 paint appearances in one front-quarter sample. Complete-frame source/geometry/pixel/key checks are separate receipts. This sheet inspection does not claim visual playback of every final frame/paint/facing combination.",
+    "observations": [
+      "Weapons, shields and the body remain present through the sampled action phases; no missing limbs or detached equipment observed.",
+      "Sword actions return to the sampled guard; movement and idle facing coverage are coherent.",
+      "Both shield shapes carry the nine requested paintings; Chi-Rho is gold, crosses are centered, crescent and flower silhouettes present, bosses restricted to striped/chevron patterns.",
+      "Triangular paint is visibly brighter than the kite paint under the same team tint; author should compare both in-game. This existing material distinction was not silently edited after source approval.",
+      "Worn neutral metal, darker red sleeves, sword and sheath are visible. Shadows are present. No preview ground disk is visible in digging."
+    ],
+    "sourceAuthorApproval": "Approved R135 source and receiving R136 dig; triangular static white-chevron actor fit approved. Full triangular action/paint export is self-reviewed, not newly author-approved.",
+    "authorGameAcceptance": "pending",
+    "legacyScope": "Climbing, javelin throw and death banks retain earlier appearance. Not a full-unit modernization."
+  },
+  "packageVerificationSHA256": "34b2f697f24cbafbd65703e881fdbc36fd797e22ee45b4249a352949374db8dd",
+  "actualProductionReaderLogSHA256": "bf4c0259a018abf4dd7cd265177ddd2c20145dea6a482815f06c1a6d4fd7d5e7",
+  "build": {
+    "sourceCommit": "3132995fe58c6879d65f24795ea324fa53df60c8",
+    "priorVanguardSource": "940052eb1990a065a9aaa03942d5b079395fad3e",
+    "sentinelSource": "958b21f1e8ea7f3c1312c85cd606ba5ebe8810c5",
+    "version": "0.1.66",
+    "dll": "C:\\CodexArtWork\\vanguard-game-r137-runtime_sentinel_r80\\ByzantineUnits.dll",
+    "dllSha256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+    "info": "C:\\CodexArtWork\\vanguard-game-r137-runtime_sentinel_r80\\info.json",
+    "infoSha256": "6819449b0119521c5865a4d132fb916863acbf80152b9b95bf5f22b3033e223f",
+    "rebaseReceiptSha256": "5a979cea219a6fd31bfb8926aa329dd9c18a984f0b7d1b8c3ee740dac7826973"
+  },
+  "compiledScopeSHA256": "926a0198b4c2c33bf7cae712042da8c1e25071290e533773b4a238f3fc448965",
+  "soundPreservationSHA256": "7f8e4876bfeb46ff3ec599205e1f6b22e5fd293f0341ea6d75d0b975e4eedda8",
+  "dependencyStackSHA256": "b79644a972bea709d94f1cc27d5f11f06eaa94884eadbdcab2a7cce08bc3bf9a",
+  "candidateABI": {
+    "Targets": 28,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 6
+  },
+  "bundleFiles": 118,
+  "bundleBytes": 518682922,
+  "installed": false,
+  "blocker": "Foreign cdt-pools shared-install lock and headless game test. No game/process/desktop mutation performed by this session.",
+  "authorGameAcceptance": "pending",
+  "reviewRoot": "C:/CodexArtWork/vanguard-game-r138-final/review"
+}

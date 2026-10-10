@@ -1,7 +1,12 @@
 # Vanguard R138 game checks
 
 **Candidate Units0.1.66; not installed until a current installation receipt is
-linked here.** The author launches and tests the game. Offline checks and source
+linked here.**
+
+All234 render banks, eighteen identical-coverage atlas banks and final sprite
+self-review completed2026-10-10. See `evidence/offline_review.json`. The prepared
+118-file bundle is waiting for the other chat's `cdt-pools` shared-install lock
+and headless game test; no installation occurred during this review. The author launches and tests the game. Offline checks and source
 approval are separate from acceptance of the installed result.
 
 After installation:
