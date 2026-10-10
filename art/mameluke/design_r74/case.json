@@ -1,0 +1,48 @@
+{
+  "status": "READY FOR AUTHOR NATIVE REVIEW",
+  "loadouts": {
+    "saber": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\saber\\Mameluke_R74_Relaxed_saber_Review.blend",
+      "scene_sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+      "gif": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\mameluke_relaxed_saber_r74.gif",
+      "gif_sha256": "082794e0d06ae717fce5d7f726f117ed14536101953f163446ae8f042a390b46",
+      "actual_reopened_pose_and_underlap_samples": 289,
+      "actual_saved_equipped_geometry_samples": 73,
+      "render_only_bow_samples": 73,
+      "rendered_native_phases_per_view": 72,
+      "views": [
+        "game",
+        "right",
+        "back"
+      ],
+      "period_seconds": 3.6
+    },
+    "lance": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\lance\\Mameluke_R74_Relaxed_lance_Review.blend",
+      "scene_sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f",
+      "gif": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\mameluke_relaxed_lance_r74.gif",
+      "gif_sha256": "3d88172e37ea7be59940b085793e70b02474a4ce0362346fc4a49956d8a2c7de",
+      "actual_reopened_pose_and_underlap_samples": 289,
+      "actual_saved_equipped_geometry_samples": 73,
+      "render_only_bow_samples": 73,
+      "rendered_native_phases_per_view": 72,
+      "views": [
+        "game",
+        "right",
+        "back"
+      ],
+      "period_seconds": 3.6
+    }
+  },
+  "intake_sha256": "35e422540b190c62efa9d067872786f49a2e20fbf13ffc951a9f7bfec564cb6f",
+  "recipe_dependencies_sha256": "04a102924c92e05c19de9aa15c717897ba567863a2b141e604d9b09a5918ba60",
+  "visual_review_sha256": "1ab20dfa69d763300f28387c0e5d8e0e50c2b3530bd97f2ab1b0f8e850dadad5",
+  "hand_finger_deformation": false,
+  "protected_assets": "Original meshes/UVs/weights/material bindings/rest and source action keys; original40 finger bases and native arm constraints",
+  "exceptions": "Accepted32-vertex sleeve correction and dedicated derived saddle underlap; rigid weapon mounts, native stow visibility and new idle actions",
+  "source": "Original Quaternius CC0 horse Idle; rider relative spine/head cycle is inherited local adaptation, not human mounted mocap",
+  "limits": "Sampled clearance only; authoring self-review, not independent human approval or actual real-time playback. Current ruddy/gold palette/plain saber and lance only. Remaining variants/alert idle/cheer/movement/export/runtime/install/game acceptance open.",
+  "author_native_approval": false,
+  "sprites_exported": false,
+  "installed": false
+}
