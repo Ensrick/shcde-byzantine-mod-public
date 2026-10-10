@@ -4,6 +4,13 @@ Author request: install the new approved digging/filling and shield/model
 updates for the Hoplite only. Vanguard and Sentinel remain with their owners.
 Approved R47 motion and R49 equipped back shield are immutable inputs.
 
+Runtime release: ByzantinePreview 0.1.9 (BepInPlugin and info.json). The assembly
+identity remains the deployed 0.1.8.0 identity for binary compatibility. The
+scoped patch clones the ABI-migrated deployed baseline and retains every other
+unit method, native hook, movement/combat route and sound setting. New digging
+uses existing guarded identity/alive/native-clock reads and managed sprite
+refresh; no native work counter or game-state writes are introduced.
+
 Delivery includes six spawnable shield patterns, clean/black beards, smooth
 shield faces, brighter cream-gold motifs, white flower/crescent and widened
 crosses. Existing movement/combat poses and timing, scale 0.99, smaller
