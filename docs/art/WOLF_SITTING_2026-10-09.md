@@ -83,3 +83,6 @@ working JSON. HEAD already had10 unrelated Varangian/Vanguard/depot differences
 before this art commit, and they remain unchanged. C-LAND-03 independently
 matches its rendered JSON row in previous HEAD, current HEAD and working files.
 Foreign ledger edits are preserved; no whole-ledger repair or pass is claimed.
+## Current author approval — 2026-10-09
+
+“That looks good. What’s next?”3D-APPROVES the shown complete R7 sit-down, calm seated idle and get-up sequence. Exact scope/hashes: companion art/animals/wolf_sit_r1/AUTHOR_APPROVAL_2026-10-09.json. Previous pending-verdict statements above are historical. Native mapping/export/install/live requirements remain open; no game changes.
