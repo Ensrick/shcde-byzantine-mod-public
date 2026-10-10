@@ -1,0 +1,22 @@
+{
+  "status": "PASS reopened protected static scope",
+  "rows": [
+    {
+      "scene_sha256": "a2bfe01f54508bdfc95d6b143ec20c3668961c032de8eef95a4b437b9e08fd6a",
+      "all_protected_mesh_material_rig_and_attachment_states_match": true,
+      "cape_clasp_chest_attachments_present": true,
+      "drape_height_m": 0.9564523782616512,
+      "actual_surface_pairs": {
+        "Cataphract_R83_Full_Original_Torso": 217,
+        "Cataphract_R83_Full_Original_boots": 0,
+        "Cataphract_Helmet": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0,
+        "Cataphract_R6_Curved_Cantle": 0
+      },
+      "scope": "Static full scale outfit only; not full-motion/other variants/author/game acceptance"
+    }
+  ]
+}

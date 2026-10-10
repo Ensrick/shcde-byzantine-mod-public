@@ -1,0 +1,52 @@
+{
+  "status": "PROPOSED static scale cape/clasp restoration; self-reviewed native appearance, author verdict pending",
+  "reviewer": "Sol (ChatGPT Codex), self-audit only,2026-10-10",
+  "scene_sha256": "a2bfe01f54508bdfc95d6b143ec20c3668961c032de8eef95a4b437b9e08fd6a",
+  "source_sha256": "655ac4b03ab8bc5e8bbae08016fb62d5bb3682d98aea0163b0baf4e5ae32658f",
+  "donor_sha256": "9147d5cb94a118035eb24155982fb0b22e029b830af29268c613656ae258c28e",
+  "inspected": [
+    "before_after.jpg (all four panels)",
+    "restored_angles.jpg (all four panels)",
+    "after_mounted.png"
+  ],
+  "native_images": 8,
+  "observations": [
+    "Previous source cape is compressed into narrow twisted shoulders and gold disk floats above the right shoulder.",
+    "Restored cape visibly hangs behind the rider, with two side hems supported above the horse armor. Original deep red cloth material is retained.",
+    "Gold disk is now seated at the front-right sewn shoulder endpoint, visible against the pauldron instead of suspended in space.",
+    "Tail-closure poke-throughs and thin saddle-cantle line from earlier candidates are absent in final rear/rear-quarter views.",
+    "Original full-scale steel engraving and leather, helmet/plume, body, fists, shield, horse and pose remain as in R88."
+  ],
+  "diagnostics": {
+    "preserved_mesh_objects": 138,
+    "preserved_materials": 235,
+    "preserved_rigs": 2,
+    "drape_height_m": 0.9564523782616512,
+    "raw_final_step_max_m": 0.0004367572437151065,
+    "pinned_error_m": 9.477138540603391e-08,
+    "all_visible_contacts": [
+      {
+        "object": "Cataphract_R83_Full_Original_Torso",
+        "pairs": 217,
+        "bounds_min": [
+          -0.21511075065475674,
+          -0.23204267864519829,
+          1.9369390202755714
+        ],
+        "bounds_max": [
+          -0.14870536887254535,
+          -0.06949888826504821,
+          2.022026908096128
+        ]
+      }
+    ],
+    "tail_closure_pairs": 0,
+    "saddle_cantle_pairs": 0
+  },
+  "limitations": [
+    "217 actual surface pairs remain in the intentionally excluded sewn shoulder fold above1.936m; this is not a collision-free assembly claim.",
+    "Only this saved static full-scale outfit is reviewed. Lamellar outfit, complete moving actions, variants, author verdict, sprites/export/install/game remain open.",
+    "No independent review, desktop or game operation. Numeric gates and source continuity do not certify complete animation quality."
+  ],
+  "preserved_failure_evidence": "INCIDENT.md and _work uniquely named exact recipes/setup/raw/native/media; original R88/R81/R77 sources untouched."
+}

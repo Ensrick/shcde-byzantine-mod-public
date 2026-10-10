@@ -1,0 +1,130 @@
+{
+  "method": "Actual saved-native Cycles views, fixed hoplite-b lighting; matching source before and proposed restoration, no raster retouch",
+  "rows": [
+    {
+      "path": "before_front.png",
+      "sha256": "c29a0a3f7c7e55c1c17461f9c1df18e3cbdc548da04517d7e49bd07ab76e89c3",
+      "phase": "before",
+      "view": "front",
+      "target": [
+        0,
+        -0.21,
+        1.69
+      ],
+      "direction": [
+        0,
+        1,
+        -0.09
+      ],
+      "ortho": 1.9
+    },
+    {
+      "path": "before_rear.png",
+      "sha256": "0322f3226c7b1d2a3582c552f2947305dc7fd140baeb9bbacaccd7e045632592",
+      "phase": "before",
+      "view": "rear",
+      "target": [
+        0,
+        -0.21,
+        1.69
+      ],
+      "direction": [
+        0,
+        -1,
+        -0.09
+      ],
+      "ortho": 1.9
+    },
+    {
+      "path": "after_front.png",
+      "sha256": "497b17f5f24bab922d0ba1370e9b9ef73c9aad3555e03cb2fd8869527b713729",
+      "phase": "after",
+      "view": "front",
+      "target": [
+        0,
+        -0.21,
+        1.69
+      ],
+      "direction": [
+        0,
+        1,
+        -0.09
+      ],
+      "ortho": 1.9
+    },
+    {
+      "path": "after_rear.png",
+      "sha256": "de8979c0a6d4d9ecd7c46aeb9e6a38d9082fe93d56c010db4a9abc71c36cac9d",
+      "phase": "after",
+      "view": "rear",
+      "target": [
+        0,
+        -0.21,
+        1.69
+      ],
+      "direction": [
+        0,
+        -1,
+        -0.09
+      ],
+      "ortho": 1.9
+    },
+    {
+      "path": "after_front_right.png",
+      "sha256": "070b9545deee2773accc7fe74423e7117e6deacbce406df1d199076f0898065f",
+      "phase": "after",
+      "view": "front_right",
+      "target": [
+        0,
+        -0.21,
+        1.69
+      ],
+      "direction": [
+        0.7,
+        0.7,
+        -0.09
+      ],
+      "ortho": 1.9
+    },
+    {
+      "path": "after_rear_left.png",
+      "sha256": "b37265b8b0901adada0dbae905e874d83e874e67a5c261b3b3ba2672098fc9eb",
+      "phase": "after",
+      "view": "rear_left",
+      "target": [
+        0,
+        -0.21,
+        1.69
+      ],
+      "direction": [
+        -0.7,
+        -0.7,
+        -0.09
+      ],
+      "ortho": 1.9
+    },
+    {
+      "path": "after_side.png",
+      "sha256": "23b34fc95232ac523b3c96e170f00fa9138f9fe6bc842602cfde015f6cb03a81",
+      "phase": "after",
+      "view": "side",
+      "target": [
+        0,
+        -0.21,
+        1.69
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.09
+      ],
+      "ortho": 1.9
+    },
+    {
+      "path": "after_mounted.png",
+      "sha256": "6923a7256f084efcdb0e35810b86ca9c38c5dfa8386812b05913e0985ffad9dc",
+      "phase": "after",
+      "view": "mounted rear quarter"
+    }
+  ]
+}
