@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-10",
+  "recorded_utc": "2026-10-10T19:12:26.131135+00:00",
+  "issue": "U-BOR-01",
+  "state": "AUTHOR REJECTED in source review",
+  "author_report": "The spear can't be static. Do some research on how these lance and bow riders would handle their lance. I'd imagine they just leave the lance somewhere they can ride back to or something. I don't know",
+  "failed_candidate": "R144 static saddle carry",
+  "candidate_source_commit": "277056a93e131bf2d66127f6f955af1765902bdc",
+  "candidate_manifest": "art/border_rider/review/stowed_lance_r144/review_manifest.json",
+  "candidate_manifest_sha256": "44726bd81b548a73901330e2ea12e861f39d28402fc66d49a4b367751c5d452b",
+  "candidate_installed": false,
+  "research": "art/border_rider/review/lance_carry_research_r145/README.md",
+  "correction_state": "research complete; dynamic carry reconstruction proposed, no candidate",
+  "models_changed": false,
+  "runtime_changed": false,
+  "sprites_exported": false,
+  "game_or_desktop_used": false,
+  "preserve": [
+    "R143 shown balance approval",
+    "R135 shown saddle bow/case approval",
+    "prior source approvals",
+    "frozen R144 rejected source/media evidence"
+  ],
+  "remaining": "Dynamic supported carry fitting, native motion/clearance review, author source verdict, export/routing and live QA"
+}

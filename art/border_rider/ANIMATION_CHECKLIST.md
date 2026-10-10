@@ -396,3 +396,6 @@ four complete native forward/rear standing/moving actions shown in two views.
 See review/stowed_lance_r144/README.md and review_manifest.json. Source verdict,
 lower-layer exporter/equipment assignment, full accepted variant/facing banks
 and failed R138 game integration remain open. No R144 export or install.
+## R145 lance-carry handling research and R144 source rejection (2026-10-10)
+
+Author rejects static spear carry and asks for historical handling research. R144 rigid saddle fitting remains frozen, uninstalled and AUTHOR REJECTED. R145 documents Byzantine back/shoulder carrying, midshaft thongs and the separate Muslim under-thigh method; sling geometry and natural sway are proposed reconstruction, not a completed candidate. See art/border_rider/review/lance_carry_research_r145/README.md and AUTHOR_REJECTION_2026-10-10.json. R143 balanced riding and R135 saddle bow-case approvals remain protected. Dynamic supported carry/source review, complete variants/layer export and installed acceptance remain OPEN; no weapon-swap animation, manual mode or ground retrieval system requested.
