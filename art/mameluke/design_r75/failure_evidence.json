@@ -1,0 +1,30 @@
+{
+  "stage": "Complete source capture rejected before native save",
+  "failed_baseline_files": {
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r75\\failure_gait_clock\\bake.py": "cf6bfe4f5417f5fcbf9c009c1a79364f2dc58b2c7733704f233474dc22f9c955",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r75\\failure_gait_clock\\gallop.py": "a199cce990fb978fdd91c540814dce1128a8db2e3bcae052d0103eb02ec8ea55",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r75\\failure_gait_clock\\mam_r75_bake.err": "18528b003c404d20338e23800ec02e536fe6bf37dd87bede1e723b47fee76221",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r75\\failure_gait_clock\\mam_r75_bake.log": "76fa9c6d62b427dd35ce375248d8853a7907e31bd83ddadc895f98e41d171ad2",
+    "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r75\\failure_gait_clock\\probe.json": "8edf948f623a8ae764b799602db142a4006b3ba945590685a770e285e0f984ab"
+  },
+  "original_sources": {
+    "approved_idle": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\lance\\Mameluke_R74_Relaxed_lance_Review.blend",
+      "sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f"
+    },
+    "native_gallop_templates": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r51/Captured_Gallop_R51_Templates.blend",
+      "sha256": "a7969de53f3ceb69283739957b3ed2ce2d52bca58496bb75d9dcce1f7821d0a5"
+    },
+    "original_gallop_assembly": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r56/Original_R52_Frozen_Assembly.blend",
+      "sha256": "119c6500085df358bddabdef53d2497ac8d4c74766dab5c6fc463f97bce14ee3"
+    },
+    "native_lance_thrust_reference": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r67/medium/Mameluke_R67_medium_Lance_Thrust_Playable.blend",
+      "sha256": "906c5aa88916b5576f6ac016d45a37687a3ab1a06ea5a97ddcc79d1a0c2e4a5e"
+    }
+  },
+  "negative_fixture": "gait_clock_regression.json: actual primary-only clip mismatches original32-phase torso capture, complete-cycle clip passes unchanged tolerance.",
+  "installed": false
+}

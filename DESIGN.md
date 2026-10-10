@@ -760,3 +760,8 @@ name each style. Existing movement, shadow-free climbing, deaths, audio,
 configuration and all unrelated installed files were retained. For rollback,
 close the game and use `art/hoplite/attacks_game_ready_r2/rollback.ps1`; it checks
 for later installation drift before restoring backup `C:\Users\danjo\source\repos\shcde-byzantine-mod\runtime\preview\backups\20261002-203741-hoplite-three-attacks-r2`.
+
+
+### Mameluke full-speed lance carry, 2026-10-09
+
+Author approves shown relaxed mounted saber/lance loops. At full speed the lance points forward along travel; retain approved relaxed idle. Separate native review before sprites/game.

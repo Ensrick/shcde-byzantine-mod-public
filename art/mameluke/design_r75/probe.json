@@ -1,0 +1,213 @@
+{
+  "sources": {
+    "approved_idle": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\lance\\Mameluke_R74_Relaxed_lance_Review.blend",
+      "sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f"
+    },
+    "native_gallop_templates": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r51/Captured_Gallop_R51_Templates.blend",
+      "sha256": "a7969de53f3ceb69283739957b3ed2ce2d52bca58496bb75d9dcce1f7821d0a5"
+    },
+    "original_gallop_assembly": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r56/Original_R52_Frozen_Assembly.blend",
+      "sha256": "119c6500085df358bddabdef53d2497ac8d4c74766dab5c6fc463f97bce14ee3"
+    },
+    "native_lance_thrust_reference": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r67/medium/Mameluke_R67_medium_Lance_Thrust_Playable.blend",
+      "sha256": "906c5aa88916b5576f6ac016d45a37687a3ab1a06ea5a97ddcc79d1a0c2e4a5e"
+    }
+  },
+  "checks": [
+    {
+      "frame": 0,
+      "gait_phase": 0.0,
+      "seat_error": 5.960464477539063e-08,
+      "finger_basis_error": 5.960464477539063e-08,
+      "native_arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 671,
+        "elbow_outward_m": 0.15144152926222887,
+        "elbow_below_shoulder_m": 0.13467025756835938,
+        "elbow_sleeve_clearance_m": 0.10295548260211945,
+        "forearm_capsule_clearance_m": 0.11295548260211945,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.13994033634662628
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.10068263113498688
+          }
+        }
+      },
+      "weapon_surface_crossings": {},
+      "intentional_grip_crossings": {
+        "Cataphract_Varangian_Gloved_Hands_R2": 77
+      },
+      "lance_axis_world": [
+        0.012999442405998707,
+        -0.994968831539154,
+        -0.0993383601307869
+      ],
+      "forward_alignment": 0.994968831539154,
+      "floor_m": 1.396744966506958,
+      "failed": false
+    },
+    {
+      "frame": 8,
+      "gait_phase": 8.0,
+      "seat_error": 5.960464477539063e-08,
+      "finger_basis_error": 5.960464477539063e-08,
+      "native_arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 689,
+        "elbow_outward_m": 0.1514415584388189,
+        "elbow_below_shoulder_m": 0.14378809928894043,
+        "elbow_sleeve_clearance_m": 0.10295534849166871,
+        "forearm_capsule_clearance_m": 0.1129553484916687,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.13994017243385315
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.1006825864315033
+          }
+        }
+      },
+      "weapon_surface_crossings": {},
+      "intentional_grip_crossings": {
+        "Cataphract_Varangian_Gloved_Hands_R2": 77
+      },
+      "lance_axis_world": [
+        0.012999474070966244,
+        -0.9998913407325745,
+        -0.006954952608793974
+      ],
+      "forward_alignment": 0.9998913407325745,
+      "floor_m": 1.5416179895401,
+      "failed": false
+    },
+    {
+      "frame": 16,
+      "gait_phase": 16.0,
+      "seat_error": 3.725290298461914e-08,
+      "finger_basis_error": 5.960464477539063e-08,
+      "native_arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 686,
+        "elbow_outward_m": 0.15144143730867654,
+        "elbow_below_shoulder_m": 0.15381503105163574,
+        "elbow_sleeve_clearance_m": 0.10295533359050751,
+        "forearm_capsule_clearance_m": 0.11295533359050751,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.1399402618408203
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.10068278014659882
+          }
+        }
+      },
+      "weapon_surface_crossings": {},
+      "intentional_grip_crossings": {
+        "Cataphract_Varangian_Gloved_Hands_R2": 77
+      },
+      "lance_axis_world": [
+        0.012999133206903934,
+        -0.9934608340263367,
+        0.11343085765838623
+      ],
+      "forward_alignment": 0.9934608340263367,
+      "floor_m": 1.407869577407837,
+      "failed": false
+    },
+    {
+      "frame": 24,
+      "gait_phase": 24.0,
+      "seat_error": 5.960464477539063e-08,
+      "finger_basis_error": 5.960464477539063e-08,
+      "native_arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 683,
+        "elbow_outward_m": 0.15144167778271367,
+        "elbow_below_shoulder_m": 0.14031577110290527,
+        "elbow_sleeve_clearance_m": 0.10295531868934632,
+        "forearm_capsule_clearance_m": 0.11295531868934632,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.13994039595127106
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.10068293660879135
+          }
+        }
+      },
+      "weapon_surface_crossings": {},
+      "intentional_grip_crossings": {
+        "Cataphract_Varangian_Gloved_Hands_R2": 77
+      },
+      "lance_axis_world": [
+        0.012998855672776699,
+        -0.9989625215530396,
+        -0.04364658147096634
+      ],
+      "forward_alignment": 0.9989625215530396,
+      "floor_m": 1.5068588256835938,
+      "failed": false
+    }
+  ],
+  "failed_samples": [],
+  "gait_action": "Horse_Gallop",
+  "gait_frames": [
+    0.0,
+    32.0
+  ],
+  "derived_horse_surfaces": [
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Kenchoo_Sphere",
+    "Kenchoo_Sphere.001",
+    "Cataphract_R10_Eye_Blinder_L",
+    "Cataphract_R10_Eye_Blinder_R",
+    "Cataphract_R10_Team_Leather_Bridle",
+    "Cataphract_R12_Leather_Tail_Parting_Edges",
+    "Cataphract_R13_Arched_Tail_Opening_Leather",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+    "Cataphract_R6_Curved_Cantle",
+    "Cataphract_R6_Curved_Leather_Flap_L",
+    "Cataphract_R6_Curved_Leather_Flap_R",
+    "Cataphract_R6_Curved_Pommel",
+    "Cataphract_R6_Curved_Saddle_Seat",
+    "Cataphract_R6_Team_Saddle_Blanket",
+    "Cataphract_R8_Fitted_Throat_Neck_Armor",
+    "Cataphract_R9_Joined_Poll_Face_Armor",
+    "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+    "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+    "R51c_Rehung_R6_Straps_Stirrups",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure_R52_Unchanged_R51j",
+    "Cataphract_R13_Arched_Tail_Opening_Leather_R52_Unchanged_R51j",
+    "Mameluke_R52_Surface_Anchored_Tail_Trim"
+  ],
+  "author_review": "pending",
+  "installed": false
+}

@@ -1,0 +1,45 @@
+{
+  "status": "READY FOR AUTHOR NATIVE REVIEW",
+  "request": "When riding at full speed I want the lance point out",
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r75\\Mameluke_R75_Forward_Lance_Gallop_MaterialsPreserved_Review.blend",
+  "scene_sha256": "48dfc06c6f5378c7ea4896958b5a115ee7fae0b1a76bfefc068cad2c0f0bd6d5",
+  "gif": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r75\\mameluke_forward_lance_gallop_r75.gif",
+  "gif_sha256": "795130c6612c1c8b5fe3cabd44de83d831f7dd45ce5799c776e2d3a590747f1e",
+  "author_native_approval": false,
+  "installed": false,
+  "review_gate": "Native full-speed forward lance only; current original fists, constraints and representative materials. Do not infer sprite/runtime/game acceptance.",
+  "checks": {
+    "source_equipped_half_phases": 65,
+    "saved_reopened_pose_phases": 65,
+    "saved_actual_equipped_half_phases": 65,
+    "exact_original_horse_surface_phases": 65,
+    "original_torso_clock_phases": 32,
+    "detailed_render_only_bow_phases": 33,
+    "native_render_frames_per_view": 32,
+    "fixed_views": 3,
+    "png_framing_checks": 96,
+    "original_fingers": 40
+  },
+  "sources": {
+    "approved_idle": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\lance\\Mameluke_R74_Relaxed_lance_Review.blend",
+      "sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f"
+    },
+    "native_gallop_templates": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r51/Captured_Gallop_R51_Templates.blend",
+      "sha256": "a7969de53f3ceb69283739957b3ed2ce2d52bca58496bb75d9dcce1f7821d0a5"
+    },
+    "original_gallop_assembly": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r56/Original_R52_Frozen_Assembly.blend",
+      "sha256": "119c6500085df358bddabdef53d2497ac8d4c74766dab5c6fc463f97bce14ee3"
+    },
+    "native_lance_thrust_reference": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r67/medium/Mameluke_R67_medium_Lance_Thrust_Playable.blend",
+      "sha256": "906c5aa88916b5576f6ac016d45a37687a3ab1a06ea5a97ddcc79d1a0c2e4a5e"
+    }
+  },
+  "source_limit": "Original R51j rear cloth end/wrap seam retained. No cloth re-simulation/body flattening; source sample32 preserved.",
+  "negative_fixtures": "gait_clock_regression.json rejects primary-only Horse_Gallop_Phases mapping, complete Horse_Gallop matches original capture. material_retention_red.json records actual dropped original shader, then final saved exact shader audit verifies restoration/retention. Exact failed programs/logs/native kept locally.",
+  "visual_self_review_sha256": "4d16190573d6b029e605eef1c04f083c7903a00fe9a05b52d03bac863340c074",
+  "remaining": "Human native verdict, alert idle/cheer/other representative appearances, all variant banks, sprite export/runtime/install/game acceptance."
+}

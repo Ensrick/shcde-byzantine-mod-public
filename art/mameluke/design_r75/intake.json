@@ -1,0 +1,26 @@
+{
+  "request": "When riding at full speed I want the lance point out",
+  "interpretation": "Lance tip forward along horse travel, mounted full-speed carriage rather than thrust; approved relaxed idle unchanged.",
+  "output": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r75",
+  "sources": {
+    "approved_idle": {
+      "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\lance\\Mameluke_R74_Relaxed_lance_Review.blend",
+      "sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f"
+    },
+    "native_gallop_templates": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r51/Captured_Gallop_R51_Templates.blend",
+      "sha256": "a7969de53f3ceb69283739957b3ed2ce2d52bca58496bb75d9dcce1f7821d0a5"
+    },
+    "original_gallop_assembly": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r56/Original_R52_Frozen_Assembly.blend",
+      "sha256": "119c6500085df358bddabdef53d2497ac8d4c74766dab5c6fc463f97bce14ee3"
+    },
+    "native_lance_thrust_reference": {
+      "scene": "D:/CodexArt/shcde-mameluke-design/design_r67/medium/Mameluke_R67_medium_Lance_Thrust_Playable.blend",
+      "sha256": "906c5aa88916b5576f6ac016d45a37687a3ab1a06ea5a97ddcc79d1a0c2e4a5e"
+    }
+  },
+  "allowed_changes": "Separate complete gallop candidate; retain existing native horse stride and approved barding treatment. Guarded whole right-arm fitting and rigid lance mount, original fists/materials/rest/bone lengths/constraints. Native preview only.",
+  "author_native_approval": false,
+  "installed": false
+}
