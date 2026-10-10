@@ -497,3 +497,29 @@ body/gear and the retained helmet envelope. A fit must remove every starting
 self-intersection without adding body contacts. It does not alter simulated
 frames. Any successful input still needs a fresh complete physics run, saved
 contact/floor/structure/preservation audits and whole-action visual review.
+
+### Initial fit result and fresh native rebuild
+
+The fit removes all9 starting self-intersections in three bounded steps;
+largest displacement6mm. Full actual2mm shell/body/gear/proxy contacts remain0.
+The first native rebuild refuses bitwise equality between evaluated attachment
+positions and stored rest before any solve. Those coordinates differ slightly
+through evaluation. V2 applies only the measured free-fabric delta to the
+original stored rest, leaving every fixed support and lower-cape point bitwise
+unchanged. Actual reconstructed starting self/body/shell gates run again.
+
+Fresh reopened setup checks pass43 selected weights/full444 target paths,
+complete controller, actual unchanged cloth/contact/effector/collider settings,
+rest rig, topology, UV/material indices and lower cape. A separate read-only
+starting audit repeats0 nonadjacent crossings. All three approved source scenes
+retain their hashes. Initial two-angle Cycles pictures preserve the Lord's
+appearance; they are unsimulated input only, not action approval.
+
+The separate collision48 trial grows to1645 raw body contacts at60. The retained
+V3 stop collector now meets its guard, captures unchanged shared-read log
+snapshots and stops only the exact matching native process. It remains
+STOPPED_INCOMPLETE, never a completed or approved action.
+
+`self_clear_rest_v2` is the current full native trial with the original43-support
+settings (contact12). Warmup10..60 is body-clear. The input checkpoint freezes
+the correction and failed evidence; it does not promote the death animation.

@@ -1,0 +1,187 @@
+{
+  "state": "CHECKPOINT_ONLY",
+  "authorApproved": false,
+  "exported": false,
+  "installed": false,
+  "stopped_trial": {
+    "directory": "feasible_contact48_v1",
+    "frame": 60,
+    "raw_contacts": 1645,
+    "stop_receipt_sha256": "d15e0af9fa898307ab62df124cab09a41f91f9cd81af329dc87b227a382edc79",
+    "log_snapshots": [
+      {
+        "copiedSha256": "3A35A4CA8BFFE7D6589C36C9B2C040D1F145715E4A4B1775303DD4BFDFBD78AE",
+        "file": "progress.json",
+        "sourceStableDuringCopy": true
+      },
+      {
+        "copiedSha256": "4E7E2CC832C8D8DACEEA74509630EC7BD819893B158B27C1204F5287C7C8F55F",
+        "file": "lord_death_r14_feasible_contact48_v1.log",
+        "sourceStableDuringCopy": true
+      },
+      {
+        "copiedSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "file": "lord_death_r14_feasible_contact48_v1.err",
+        "sourceStableDuringCopy": true
+      }
+    ],
+    "complete_action": false
+  },
+  "failed_input": {
+    "directory": "self_clear_rest_v1",
+    "native_builder_sha256": "ff9af243a94e96b0006e5f8fd3adbeac5670ed5c0bbcd67c283432ff30db127d",
+    "reason": "Bitwise rest assertion failed before physics. Fitted evaluated supports differ slightly from stored rest. V2 applies only measured free delta, preserving stored supports exactly."
+  },
+  "source_rest_defect": {
+    "directory": "initial_self_contact_v1",
+    "nonadjacent_crossings": 9,
+    "receipt_sha256": "16d458a14ff414a22e475fc420e118aa062f3fdc67cf79a9a0d02333ef58a9a8"
+  },
+  "replacement_input": {
+    "directory": "self_clear_rest_v2",
+    "setup": {
+      "pass_setup": true,
+      "pins": 43,
+      "exact_fixed_targets": 43,
+      "target_frames": 444,
+      "full_controller_exact": true,
+      "free_key_positions_match_fit": true,
+      "initial_rest_matches_fit": true,
+      "actual_settings_differences": {
+        "settings": [],
+        "contact": [],
+        "effectors": [],
+        "colliders": []
+      },
+      "rest_rig_exact": true,
+      "topology_uv_material_layout_exact": true,
+      "lower_cape_exact": true,
+      "physical_pins_exact": false,
+      "setup_sha256": "1d4c88ff970f7764cdfb267af0a14defc9ad02ad131cd9c299b71dcc836453df",
+      "baseline_setup_sha256": "45791040d4f31eaa3eefca2fbcc5a98a71bdee55ce82c7cae00edcfc5d97b3e0",
+      "fit_sha256": "305f9c2c7686482d8c02dc3e123c97b7f57f6d7a108cf22a8795524c92f49dd6",
+      "scope": "Reopened actual selected43 targets/all444 keys/controller exact; only free initial cloth coordinates change. Settings/contact/effectors/all active collider settings/rest rig exact. Topology/UV/material indices and lower cape unchanged. Setup proof, not completed simulation or visual acceptance."
+    },
+    "rebuilt": {
+      "pass_initial_input": true,
+      "original_self_pairs": 9,
+      "actual_rebuilt_self_pairs": 0,
+      "actual_shell_body_gear_proxy_contacts": {},
+      "fixed43_exact": true,
+      "lower_cape_exact": true,
+      "maximum_free_displacement_m": 0.005999999999999949,
+      "fit_sha256": "305f9c2c7686482d8c02dc3e123c97b7f57f6d7a108cf22a8795524c92f49dd6",
+      "fit_receipt_sha256": "009806163372da8649f5ec86fae77df52ecf76cd3b48e4d5db1e5c0f8ce13136",
+      "scope": "Initial free-cloth keys/rest changed by at most6mm;43 actual rigid target trajectories and complete controller unchanged. Full2mm shell/body/gear/helmet-proxy and raw nonadjacent self-contact clear after float32 reconstruction. No simulated output editing or source model changes."
+    },
+    "reopened_self_contact": {
+      "source_sha256": "1d4c88ff970f7764cdfb267af0a14defc9ad02ad131cd9c299b71dcc836453df",
+      "frame": 1,
+      "vertices": 2754,
+      "triangles": 5215,
+      "fixed_supports": 43,
+      "nonadjacent_intersecting_triangle_pairs": [],
+      "crossing_vertices": [],
+      "distinct_nonedged_vertex_pairs_under_1mm": [
+        [
+          1462,
+          2721,
+          0.0008684559467698605
+        ],
+        [
+          1463,
+          2716,
+          0.0009004442840382003
+        ],
+        [
+          1463,
+          2717,
+          0.0007902163346908736
+        ],
+        [
+          1464,
+          2712,
+          0.0006784198579875268
+        ],
+        [
+          1464,
+          2713,
+          0.0008314248099382794
+        ],
+        [
+          2621,
+          2715,
+          0.0009153748864351395
+        ],
+        [
+          2646,
+          2689,
+          0.0009730933063416401
+        ],
+        [
+          2647,
+          2671,
+          0.0008468264052622663
+        ],
+        [
+          2654,
+          2672,
+          0.0009407840781262048
+        ],
+        [
+          2655,
+          2672,
+          0.0009402888813575536
+        ],
+        [
+          2673,
+          2710,
+          0.0007751276250815049
+        ],
+        [
+          2673,
+          2711,
+          0.0008600518077920882
+        ]
+      ],
+      "pass_raw_self_intersections": true,
+      "scope": "Actual evaluated starting mid-surface; ignores pairs sharing a vertex, matching connected-face exclusion. Near vertices are diagnostics, not automatic failures or permission to weld. No shell, later motion, simulation or author acceptance claim."
+    },
+    "protected_sources": {
+      "recorded_at_utc": "2026-10-10T04:03:12.640823+00:00",
+      "sources": [
+        {
+          "filename": "Lord_Melee_Death.blend",
+          "sha256": "f7462cde5504027d50479d076e160069e9922a8d3d23d730f46e98447c31cde9",
+          "unchanged": true
+        },
+        {
+          "filename": "Lord_Rest_Idle_Soft_R13.blend",
+          "sha256": "68d0168cf961e3589bb89bfb4911657a09ef0040ee08aa9165a61ab851e9bbd4",
+          "unchanged": true
+        },
+        {
+          "filename": "Lord_Right_Diagonal_Seam_R11.blend",
+          "sha256": "45cdd4437288d5b2bf4f7d46d889dadbc04450a1780f5f587a7b7d5cc5468fca",
+          "unchanged": true
+        }
+      ],
+      "all_unchanged": true,
+      "scope": "Current disk hashes of approved death,R13 rest and prior diagonal sources. Not physical cloth, review or game acceptance."
+    },
+    "simulation_complete": false,
+    "visual_action_review_complete": false
+  },
+  "fit_receipt_sha256": "009806163372da8649f5ec86fae77df52ecf76cd3b48e4d5db1e5c0f8ce13136",
+  "fit_maximum_displacement_m": 0.005999999999999949,
+  "recipes": {
+    "native_self_clear_rest_v1.py": "ff9af243a94e96b0006e5f8fd3adbeac5670ed5c0bbcd67c283432ff30db127d",
+    "native_self_clear_rest_v2.py": "9b5a03520f5ed300cbe8563b7bb0061da66a2079953a4531ee78e6113ef7a4f1",
+    "run_self_clear_rest_v1.ps1": "756eba4a94ac30b54f7fc2a5da79db447c17938cc11ed7582df947f6c2023920",
+    "run_self_clear_rest_v2.ps1": "2edcbdbbe44a006473ab40f61d35e27e888feb0e8c00ff69c7297d70f67900ee",
+    "audit_self_clear_setup_v1.py": "6c815b2f1d8b01622176ecde984e9cbf841c5782a9fddc87105d64895a8c8c51",
+    "fit_self_clear_rest_v1.py": "f071ae84c926288d8f6a41868c03cff7463670e6b2b78c6b8e65ec92cc2f1844",
+    "audit_rest_self_contact_v1.py": "dd892cdfdea1e2834a54af15093a7112b1bac0f23b79bd94380c3a1b01b14365"
+  },
+  "scope": "Initial input regression9->0; actual2mm shell/body/gear/proxy clear;43 targets/controller/lower cape exact; actual settings unchanged. Full native death/corpse hold and saved/visual author review required. No game or desktop."
+}
