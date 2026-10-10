@@ -1,0 +1,139 @@
+{
+  "state": "COMPLETE_FIDGET_LOOP_AUTHOR_PENDING_CARRY_FITTING_OPEN",
+  "candidate_sha256": "04b5cc48d8877ef2d7b6babf88ae2f3c1a585c27097a6be96165be4fd4a2e0fb",
+  "source": "art\\varangian\\review\\sword_fidget_idle_r1\\failures\\waist_turn_r2\\candidate.blend",
+  "source_sha256": "58851918ba82247ba01b1af7949fca70deaae909002aebdc0988c323c00d4752",
+  "checks": {
+    "half_frame_samples": 241,
+    "hand_vertices_per_sample": 1005,
+    "max_hand_skin_relative_error_m": 4.7092148938955314e-07,
+    "max_original_hand_digit_basis_error": 1.0132789611816406e-06,
+    "max_foot_drift": 3.3527612686157227e-07,
+    "weapon_shield_actual_named_contact_maxima": {
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 24,
+        "CC0_Head_Only": 0,
+        "Male_Peasant_Arms": 497
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 57,
+        "Varangian_Armour_BG": 144,
+        "CC0_Head_Only": 0,
+        "Male_Peasant_Arms": 0
+      }
+    },
+    "cloak_actual_named_contact_maxima": {
+      "Walk R2 cloak | Shoulder wrap": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "CC0_Head_Only": 0,
+        "Male_Peasant_Arms": 0,
+        "weapon": 0,
+        "shield": 0,
+        "minimum_z": 1.2311705350875854
+      },
+      "Walk R2 cloak | Back mantle": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "CC0_Head_Only": 0,
+        "Male_Peasant_Arms": 0,
+        "weapon": 0,
+        "shield": 0,
+        "minimum_z": 0.6559165716171265
+      }
+    },
+    "seam_value_error": 6.556510925292969e-07
+  },
+  "regression": {
+    "red_candidate": "e046fa493152d8b1d49d17d29eb7ae0528451ec9031c0878aa5708e85af21a98",
+    "red_actual_cloak_triangle_max": 10,
+    "green_candidate": "04b5cc48d8877ef2d7b6babf88ae2f3c1a585c27097a6be96165be4fd4a2e0fb",
+    "green_actual_cloak_triangle_max": 0,
+    "half_frame_samples_each": 241,
+    "sampled_carry_contact_maximum_increase": false,
+    "grasp_rest_native_feet": "Identical saved-scene validator gates pass, see manifest",
+    "limits": "Sampled named triangle intersections only, not continuous collision or clinical anatomy. Existing physical carry fitting remains open."
+  },
+  "videos": {
+    "game": {
+      "candidate_sha256": "04b5cc48d8877ef2d7b6babf88ae2f3c1a585c27097a6be96165be4fd4a2e0fb",
+      "video": "idle_game.mp4",
+      "sha256": "4bb6f23dbdc24e5b7fa38ba7fb365c92d14f1594eaf9f779e4171ea3e5ea21d2",
+      "fps": 30,
+      "encoded_frames": 240,
+      "duration_seconds": 8,
+      "unique_native_frames": 120,
+      "cycle_repetitions": 2,
+      "native_movieclip_probe": {
+        "frame_duration": 240,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    },
+    "quarter": {
+      "candidate_sha256": "04b5cc48d8877ef2d7b6babf88ae2f3c1a585c27097a6be96165be4fd4a2e0fb",
+      "video": "idle_quarter.mp4",
+      "sha256": "f4115997d333a7dd5a5d730578576edc7b3b9d1fd44ff543b725b9d749267e31",
+      "fps": 30,
+      "encoded_frames": 240,
+      "duration_seconds": 8,
+      "unique_native_frames": 120,
+      "cycle_repetitions": 2,
+      "native_movieclip_probe": {
+        "frame_duration": 240,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    },
+    "side": {
+      "candidate_sha256": "04b5cc48d8877ef2d7b6babf88ae2f3c1a585c27097a6be96165be4fd4a2e0fb",
+      "video": "idle_side.mp4",
+      "sha256": "94a8743bc676f17c8892f58ffb4c3965a39455472600fbcd040defd190453146",
+      "fps": 30,
+      "encoded_frames": 240,
+      "duration_seconds": 8,
+      "unique_native_frames": 120,
+      "cycle_repetitions": 2,
+      "native_movieclip_probe": {
+        "frame_duration": 240,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    }
+  },
+  "visual_review_sha256": "c0d836e978027f8351f1493eff6e6aedfa00d579b14863b50f2c48ab76e0cf09",
+  "reports": {
+    "manifest.json": "1c8d3468d01164d2676aaef1bc67945e7b84fb0e0049c93dd5d08a93f57cb967",
+    "build_receipt.json": "37d906e92b1a4d6a0d627a0c6bb43c2881953d51ec91ad4b9b266018cd123b85",
+    "render_receipt.json": "512b8eb676c33af8be25e3b5963c19ec527f6a3cfdbba54b145a107d90373e15",
+    "media_receipt.json": "8254a86e1e07f9e38878bfd6706c6a2afcbf22af0218a31579ce39ba131922ab",
+    "video_receipt.json": "60fc623da72297bb037a03712fa2e23089d865533cc5b0d607044f3f8cc74c0c",
+    "check_r3.log": "d70f8a5bdddd04f02dd5da8d780bf8e75149d4d0c8c9f11ad945948207ed19a8",
+    "render.log": "9f3ed969b4aa8a3e7a724c288bfa4946df0f53b8e5f868aac81ff29896743ae3",
+    "encode.log": "d22071bcefb4e1cd0fee275646809f5f8a1773849cdc3da6c438034fdd23fd6b",
+    "proof_r2_receipt.json": "160c6ef50815c060eb73876b296ba6f286fe974325ef24da9c25a4192d41572a"
+  },
+  "limits": [
+    "Native guard verification covers calibrated legs; Original hand/wrist/digit local pose is preserved; added arm motion is not a calibrated clinical anatomy certificate.",
+    "Named triangle intersections are actual samples; containment and continuous collision untested.",
+    "Original accepted weapon/hand mount may retain pommel/backing fitting contacts.",
+    "Quiet idle cloak is kinematic fitted rest; free secondary Cloth dynamics remain untested.",
+    "No sprites/export/install/runtime/game/desktop changes.",
+    "Fidgets use fixed pelvis/feet and torso movement; not a stepped weight-transfer action.",
+    "Inherited carry physical fitting remains open; contacts are not waived.",
+    "Numeric pose closure is not a full velocity/continuous-collision certificate."
+  ],
+  "author_verdict": "PENDING",
+  "approval_count": "8/9 motion approvals unchanged",
+  "installation": "NONE"
+}

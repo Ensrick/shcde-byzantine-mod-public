@@ -1,0 +1,27 @@
+{
+  "source_sha256": "58851918ba82247ba01b1af7949fca70deaae909002aebdc0988c323c00d4752",
+  "frame": 35,
+  "rows": [
+    {
+      "left_upperarm_fraction": 0,
+      "cloak_torso_triangle_pairs": 0
+    },
+    {
+      "left_upperarm_fraction": 0.25,
+      "cloak_torso_triangle_pairs": 0
+    },
+    {
+      "left_upperarm_fraction": 0.5,
+      "cloak_torso_triangle_pairs": 0
+    },
+    {
+      "left_upperarm_fraction": 0.75,
+      "cloak_torso_triangle_pairs": 0
+    },
+    {
+      "left_upperarm_fraction": 1,
+      "cloak_torso_triangle_pairs": 10
+    }
+  ],
+  "boundary": "Actual frozen R2 cloak and evaluated torso, controlled left upperarm interpolation. No saved scene mutation; only a peak diagnostic, full new loop check still required."
+}
