@@ -1,0 +1,35 @@
+{
+  "verified": [
+    {
+      "recipe": "motion.py",
+      "sha256": "45e6c0c890f4be83b523f37a1643f555c44dc3dd1aa03e554fb7f16476ffb3b3",
+      "matches_bootstrap_without_writing": true
+    },
+    {
+      "recipe": "bake.py",
+      "sha256": "0c205fbc4343c697697ba50bef2bc880d2dce26075f06bc3beff445537f47ba5",
+      "matches_bootstrap_without_writing": true
+    },
+    {
+      "recipe": "shield_check.py",
+      "sha256": "4da67728dcb0d21bfea4d6cff41311dbd21077f7f24cce9aa5a4bb05fd847b02",
+      "matches_bootstrap_without_writing": true
+    },
+    {
+      "recipe": "render.py",
+      "sha256": "4b9c0243b0b958eb9ec6fdbf6141ae753224b08fab45ad37f0522a24b4f14b4e",
+      "matches_bootstrap_without_writing": true
+    },
+    {
+      "recipe": "compose.py",
+      "sha256": "3b292bdf715286e023222650888dc163fc9beef0273105c4524489d4b8d50aef",
+      "matches_bootstrap_without_writing": true
+    },
+    {
+      "recipe": "inventory.py",
+      "sha256": "2a475b9f8d60d60233e73c67ac48d8ba24b00c4f66fa95204ae3d4e6ad700ee6",
+      "matches_bootstrap_without_writing": true
+    }
+  ],
+  "scope": "Six actual final recipes versus frozen bootstrap transformation; no Blender job, native save or original scene mutation."
+}

@@ -777,3 +777,11 @@ Author requests the next selected/alert mounted idle: sit upright, shield ready,
 weapon attentive and subtle movement. Prepare the lance loadout first for native
 multi-angle review; saber follows separately. Preserve approved R74 relaxed loops
 and approved R76 coordinated gallop. No sprite/game promotion before review.
+
+### Mameluke attentive saber idle, 2026-10-10
+
+Author approves the shown R77 attentive lance idle: "Excelent, next!"
+The next separate native review is the saber loadout with the same upright
+posture, readier shield and subtle complete mounted movement. Preserve its
+original R74 saber grip and all approved relaxed/gallop/lance files. Native
+multi-angle review precedes sprite/runtime/game promotion.

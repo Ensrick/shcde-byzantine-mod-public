@@ -1,0 +1,31 @@
+{
+  "request": "Excelent, next!: attentive/selected mounted saber idle matching the approved R77 lance posture, original drawn saber palm mount and subtle complete horse/rider movement.",
+  "source_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\saber\\Mameluke_R74_Relaxed_saber_Review.blend",
+  "source_scene_sha256": "67f603c573b5fe856d0018abfbadf74a7bdd3794d115b07948cd45905edd4c4a",
+  "attentive_posture_reference": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r77\\Mameluke_R77_Alert_Lance_Review.blend",
+  "attentive_posture_reference_sha256": "a0000f9124982c7862d2c60a400b2eecdc510ed5de11f037a8177292bcfab546",
+  "source_reason": "Original complete approved R74 saber idle; R77 local torso/elbow deltas. Original CC0 horse Idle, not human mounted mocap.",
+  "output": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r78",
+  "period_seconds": 3.6,
+  "frames": [
+    1,
+    145
+  ],
+  "fps": 40,
+  "allowed": "Only intact torso/neck and original whole-arm native hinge rotations; rigid saber follows original right-palm mount.",
+  "protected": "Approved R74 relaxed/R76 gallop/R77 lance scenes; original fists/meshes/materials/horse/saddle/hip/legs/constraints, hidden lance exact source transforms. No sprites/runtime/install/game/desktop.",
+  "dependency_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\idle.py": "e5762563394862577f2ed0dd1d8ab3ce223df1d3e025e8328df5f227905a9185",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\intake.json": "35e422540b190c62efa9d067872786f49a2e20fbf13ffc951a9f7bfec564cb6f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\controls.py": "71b6a505d685777c09663d352be7ea033575d8481d5d8d358f30f8448405e82f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\AUTHOR_APPROVAL_2026-10-09.json": "70515b7304d36b3c5884e8e9d1ef941ab1dab1e07c5df9ffc1c1f905b7fb9182",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r76\\AUTHOR_APPROVAL_2026-10-09.json": "4e271349b00015f68c193ec03a8dfac6f26f8566611236ac877f20e8dd31f6c8",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r77\\motion.py": "04a6a4bce1d28273ed51a126c21fb343a62a862a835a900798e161cc90d86aad",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r77\\AUTHOR_APPROVAL_2026-10-10.json": "85b8c18f7d3ab43c918405042e69f90d282917a1d97c830cc691824bbd1befa6",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r2\\manifest.json": "d36045a45a56817d121abdf989617270c5bc5ca81a30b523553a7a95f15f50bb",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\saber_media_receipt.json": "a237f8639d8ccfcb9d9a80851521bc1fe9714fd7cf109936e6d906059cdc487e"
+  },
+  "author_review": "pending",
+  "installed": false
+}

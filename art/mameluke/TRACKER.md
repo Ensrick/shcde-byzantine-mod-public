@@ -72,3 +72,6 @@ R77 attentive mounted lance idle READY FOR AUTHOR NATIVE REVIEW: separate approv
 
 
 R77 attentive mounted lance idle AUTHOR NATIVE APPROVED2026-10-10: "Excelent, next!" Exact native/GIF hashes and source commit7a65fa9387 in design_r77/AUTHOR_APPROVAL_2026-10-10.json. Scope is the shown representative native lance idle. R74 relaxed/R76 gallop intact. Next R78 attentive saber idle; cheer, remaining appearance/loadout banks, sprites/runtime/game delivery remain open.
+
+
+R78 attentive mounted SABER idle READY FOR AUTHOR NATIVE REVIEW: separate complete R74 approved saber loop with approved R77 torso/neck/whole-elbow posture deltas; intact original right palm mount, all40 original fingers, constraints, hips/legs, horse/tack/saddle, original meshes/shaders/actions/visibility preserved.289 actual saved half-phase comparisons,73 equipped saber audits,146 actual visible shield/chest/horse samples,73 render-only detailed bow samples;216 production native PNGs in game/right/front plus full relaxed/alert comparison and unobstructed arm diagnostics. Exact evidence owning design_r78/case.json. Native author verdict pending. R74 relaxed/R76 gallop/R77 lance approvals remain. Cheer, other appearances/loadout banks, sprites/runtime/install/game remain open. No desktop/game/installation changes.

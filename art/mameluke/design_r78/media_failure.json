@@ -1,0 +1,14 @@
+{
+  "failure": "Presentation size gate, not native animation failure",
+  "gif_sha256": "d5a227d0d7f09118f8cdc6801ad26999580a91f1ac70c7abc4a974dafdd05882",
+  "bytes": 5628570,
+  "frames": 72,
+  "duration_ms": 3600,
+  "resolution": [
+    1080,
+    380
+  ],
+  "red": "Actual full sequence exceeds5,000,000bytes; all72frames and3600ms retained. Saber has no tall lance, so common framing enlarges the body and GIF noise area relative to R77.",
+  "native_scene_sha256": "218f2747355bfa4629c9bbe3ba851cf1824db1c40912e4a21948b06c5dfcc5f9",
+  "proposed": "Three320px cells/305px body height instead of360px cells/345px height; retain every source PNG/phase,128colors,50ms frame durations and exact-camera comparison."
+}
