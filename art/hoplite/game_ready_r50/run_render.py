@@ -25,6 +25,7 @@ def batch(jobs):
    assert result['exit']==0,result
 def missing(jobs):
  for k,p,b in jobs:
+  if k=='dig' and p=='scalloped_star':continue # separate final canonical exporter owns these paths
   raw=OUT/'render'/p/b/'raw';groups=['dig_private'] if k=='dig' else list(json.loads((H/'sprite_config.json').read_bytes())['blocks'])
   if not all((raw/g/'frames.json').exists() for g in groups):yield k,p,b
 batch(list(missing([('body','scalloped_star',b) for b in data['beards']]+[('dig','scalloped_star',b) for b in data['beards']])))
