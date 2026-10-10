@@ -1,0 +1,128 @@
+{
+  "status": "PROPOSED",
+  "source_sha256": "68d0168cf961e3589bb89bfb4911657a09ef0040ee08aa9165a61ab851e9bbd4",
+  "candidate_sha256": "a0f2bc2a275054f3b9ad5a2afb2c1b047ba3d7bc2673615c1ec5c3b1e72dc96a",
+  "raw_mesh_changes": [
+    {
+      "mesh": "Lord_Helmet_Cylinder.001",
+      "fields": [
+        "coordinates"
+      ]
+    },
+    {
+      "mesh": "Lord_Helmet_Sphere.001",
+      "fields": [
+        "coordinates"
+      ]
+    }
+  ],
+  "original_skin_weights_uvs_topology_keys_materials_images_rest_rig_preserved": true,
+  "all_actions_unchanged": 182,
+  "baseline": [
+    {
+      "frame": 660,
+      "head_pairs": {
+        "Lord_Helmet_Circle": 50,
+        "Lord_Helmet_Cylinder": 0,
+        "Lord_Helmet_Cylinder.001": 266,
+        "Lord_Helmet_Lips_Jan_27": 0,
+        "Lord_Helmet_Plane": 243,
+        "Lord_Helmet_Sphere": 0,
+        "Lord_Helmet_Sphere.001": 0,
+        "Lord_Helmet_Sphere.002": 0
+      },
+      "coat_pairs": {
+        "Male_Peasant_Body": 595,
+        "Varangian_Armour_Torso": 215
+      }
+    },
+    {
+      "frame": 750,
+      "head_pairs": {
+        "Lord_Helmet_Circle": 48,
+        "Lord_Helmet_Cylinder": 0,
+        "Lord_Helmet_Cylinder.001": 266,
+        "Lord_Helmet_Lips_Jan_27": 0,
+        "Lord_Helmet_Plane": 243,
+        "Lord_Helmet_Sphere": 0,
+        "Lord_Helmet_Sphere.001": 0,
+        "Lord_Helmet_Sphere.002": 0
+      },
+      "coat_pairs": {
+        "Male_Peasant_Body": 595,
+        "Varangian_Armour_Torso": 214
+      }
+    },
+    {
+      "frame": 840,
+      "head_pairs": {
+        "Lord_Helmet_Circle": 50,
+        "Lord_Helmet_Cylinder": 0,
+        "Lord_Helmet_Cylinder.001": 266,
+        "Lord_Helmet_Lips_Jan_27": 0,
+        "Lord_Helmet_Plane": 243,
+        "Lord_Helmet_Sphere": 0,
+        "Lord_Helmet_Sphere.001": 0,
+        "Lord_Helmet_Sphere.002": 0
+      },
+      "coat_pairs": {
+        "Male_Peasant_Body": 595,
+        "Varangian_Armour_Torso": 215
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "frame": 660,
+      "head_pairs": {
+        "Lord_Helmet_Circle": 0,
+        "Lord_Helmet_Cylinder": 0,
+        "Lord_Helmet_Cylinder.001": 46,
+        "Lord_Helmet_Lips_Jan_27": 0,
+        "Lord_Helmet_Plane": 0,
+        "Lord_Helmet_Sphere": 0,
+        "Lord_Helmet_Sphere.001": 0,
+        "Lord_Helmet_Sphere.002": 0
+      },
+      "coat_pairs": {
+        "Male_Peasant_Body": 430,
+        "Varangian_Armour_Torso": 126
+      }
+    },
+    {
+      "frame": 750,
+      "head_pairs": {
+        "Lord_Helmet_Circle": 0,
+        "Lord_Helmet_Cylinder": 0,
+        "Lord_Helmet_Cylinder.001": 46,
+        "Lord_Helmet_Lips_Jan_27": 0,
+        "Lord_Helmet_Plane": 0,
+        "Lord_Helmet_Sphere": 0,
+        "Lord_Helmet_Sphere.001": 0,
+        "Lord_Helmet_Sphere.002": 0
+      },
+      "coat_pairs": {
+        "Male_Peasant_Body": 430,
+        "Varangian_Armour_Torso": 126
+      }
+    },
+    {
+      "frame": 840,
+      "head_pairs": {
+        "Lord_Helmet_Circle": 0,
+        "Lord_Helmet_Cylinder": 0,
+        "Lord_Helmet_Cylinder.001": 46,
+        "Lord_Helmet_Lips_Jan_27": 0,
+        "Lord_Helmet_Plane": 0,
+        "Lord_Helmet_Sphere": 0,
+        "Lord_Helmet_Sphere.001": 0,
+        "Lord_Helmet_Sphere.002": 0
+      },
+      "coat_pairs": {
+        "Male_Peasant_Body": 430,
+        "Varangian_Armour_Torso": 126
+      }
+    }
+  ],
+  "coverage": "Three idle poses, raw mesh/UV/key/weight hashes, original material node graphs/custom tags, packed images, action keys/handles and rest rig. Front and side render review. No all-action cloth/contact certification, sprites or installation."
+}
