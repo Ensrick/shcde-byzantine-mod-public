@@ -23,6 +23,7 @@ for pattern,entry in data['patterns'].items():
         else:
             for b in sorted(o.data.bones,key=lambda x:x.name):
                 h.update(str((b.name,b.parent.name if b.parent else None)).encode());floats(h,list(b.matrix_local))
+                floats(h,list(o.pose.bones[b.name].matrix_basis))
         records[o.name]=h.hexdigest()
     report[pattern]=records
 base=report['scalloped_star']
