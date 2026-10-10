@@ -1,0 +1,1813 @@
+{
+  "issue": "X-ORDERS-03",
+  "date": "2026-10-10",
+  "status": "PROPOSED; author colour verdict pending",
+  "request": "Red slightly too dark; cloak/mantle slightly darker than coat.",
+  "baseline_commit": "cf1a7b24cc",
+  "material_copies": {
+    "quiet": {
+      "state": "PROPOSED material-only",
+      "source": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\quiet_cloth_b\\inspection_frozen.blend",
+      "source_sha256": "1a2ac8715e3498ebe965d05e1f24c1715ebe91cd234169180c1892fb261b97ad",
+      "candidate": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\quiet_b\\cloth_colour_r15.blend",
+      "candidate_sha256": "7b2446208b217ed02d859daf2e6bfb7477d2e7f6177c9e2f80e6f295fa867d10",
+      "targets": {
+        "Foot R1 | body": {
+          "role": "coat",
+          "slot": 0,
+          "original": "R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail",
+          "candidate": "Foot R15 | coat | R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail"
+        },
+        "R12 | frozen native mantle": {
+          "role": "mantle",
+          "slot": 0,
+          "original": "R16 clean cloth | hospitaller/white_on_team | fitted shoulder mantle",
+          "candidate": "Foot R15 | mantle | R16 clean cloth | hospitaller/white_on_team | fitted shoulder mantle"
+        },
+        "R12 | frozen native cloak": {
+          "role": "cloak",
+          "slot": 0,
+          "original": "R16 clean cloth | hospitaller/white_on_team | fitted back cape",
+          "candidate": "Foot R15 | cloak | R16 clean cloth | hospitaller/white_on_team | fitted back cape"
+        },
+        "R9 board | templar_heater": {
+          "role": "shield",
+          "slot": 5,
+          "original": "R4 paint | hospitaller/white_on_team",
+          "candidate": "Foot R15 | shield | R4 paint | hospitaller/white_on_team"
+        }
+      },
+      "preserved_counts": {
+        "meshes": 143,
+        "actions": 138,
+        "objects": 144,
+        "drivers": 6,
+        "images": 82,
+        "materials": 41
+      },
+      "protected_digest": "d2cd7dda61ea45516b1286394a80129c7507c60e557de1c076b94d192ea77224",
+      "saved_protection_exact": true,
+      "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+      "red_linear_gain": 1.25,
+      "outer_linear_gain": 1.12,
+      "white_cross_native_mask_original_materials_preserved": true,
+      "live_physics": 0
+    },
+    "inspection": {
+      "state": "PROPOSED material-only",
+      "source": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-quiet-idle-r14-20261009\\inspection_cloth_a\\inspection_frozen.blend",
+      "source_sha256": "fa080920760e3565fa2a988d6ec9135a111d28408798edff1a7a98c46bff0916",
+      "candidate": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\inspection_b\\cloth_colour_r15.blend",
+      "candidate_sha256": "a022d73c21047bf518dd734af16fcab39ac209bc71e4e409456853aa25db04d9",
+      "targets": {
+        "Foot R1 | body": {
+          "role": "coat",
+          "slot": 0,
+          "original": "R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail",
+          "candidate": "Foot R15 | coat | R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail"
+        },
+        "R12 | frozen native mantle": {
+          "role": "mantle",
+          "slot": 0,
+          "original": "R16 clean cloth | hospitaller/white_on_team | fitted shoulder mantle",
+          "candidate": "Foot R15 | mantle | R16 clean cloth | hospitaller/white_on_team | fitted shoulder mantle"
+        },
+        "R12 | frozen native cloak": {
+          "role": "cloak",
+          "slot": 0,
+          "original": "R16 clean cloth | hospitaller/white_on_team | fitted back cape",
+          "candidate": "Foot R15 | cloak | R16 clean cloth | hospitaller/white_on_team | fitted back cape"
+        },
+        "R9 board | templar_heater": {
+          "role": "shield",
+          "slot": 5,
+          "original": "R4 paint | hospitaller/white_on_team",
+          "candidate": "Foot R15 | shield | R4 paint | hospitaller/white_on_team"
+        }
+      },
+      "preserved_counts": {
+        "meshes": 143,
+        "actions": 136,
+        "objects": 144,
+        "drivers": 6,
+        "images": 82,
+        "materials": 41
+      },
+      "protected_digest": "77206d21fca39437a31df09189adce9dd6c2b24dd67831a45b268e923dd24b83",
+      "saved_protection_exact": true,
+      "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+      "red_linear_gain": 1.25,
+      "outer_linear_gain": 1.12,
+      "white_cross_native_mask_original_materials_preserved": true,
+      "live_physics": 0
+    }
+  },
+  "comparison": {
+    "native_cameras": [
+      "front",
+      "right",
+      "quarter",
+      "rear",
+      "game"
+    ],
+    "native_renders": 100,
+    "renderer": "Cycles; same native atlas light recipe and pose on both sides",
+    "cloak_mantle_states": [
+      "ON",
+      "OFF"
+    ],
+    "separately_rendered_profiles": [
+      "red",
+      "blue",
+      "black"
+    ],
+    "native_colours": 8,
+    "game_camera_readability_height": 96,
+    "readability_is_installed_scale": false,
+    "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "alpha_and_masks_exact": true,
+    "zero_mask_tint_exact": true,
+    "measured_regions": [
+      {
+        "variant": "before",
+        "team": 1,
+        "view": "front",
+        "regions": {
+          "coat": {
+            "pixels": 8024,
+            "measured": true,
+            "mean_rgb": [
+              64.93407278165503,
+              8.8892073778664,
+              17.776794616151545
+            ],
+            "median_rgb": [
+              70.0,
+              9.0,
+              19.0
+            ]
+          },
+          "cloak": {
+            "pixels": 6396,
+            "measured": true,
+            "mean_rgb": [
+              48.69480925578487,
+              6.644934333958724,
+              13.335209505941213
+            ],
+            "median_rgb": [
+              45.0,
+              6.0,
+              12.0
+            ]
+          },
+          "mantle": {
+            "pixels": 3104,
+            "measured": true,
+            "mean_rgb": [
+              68.24323453608247,
+              9.29188144329897,
+              18.697809278350515
+            ],
+            "median_rgb": [
+              76.0,
+              10.0,
+              21.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 2,
+        "view": "front",
+        "regions": {
+          "coat": {
+            "pixels": 8024,
+            "measured": true,
+            "mean_rgb": [
+              4.764456630109671,
+              46.426221335992025,
+              67.3821036889332
+            ],
+            "median_rgb": [
+              5.0,
+              50.0,
+              72.0
+            ]
+          },
+          "cloak": {
+            "pixels": 6396,
+            "measured": true,
+            "mean_rgb": [
+              3.519543464665416,
+              34.809412132582864,
+              50.56613508442777
+            ],
+            "median_rgb": [
+              3.0,
+              32.0,
+              47.0
+            ]
+          },
+          "mantle": {
+            "pixels": 3104,
+            "measured": true,
+            "mean_rgb": [
+              4.993234536082475,
+              48.80960051546392,
+              70.79381443298969
+            ],
+            "median_rgb": [
+              6.0,
+              54.0,
+              79.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 6,
+        "view": "front",
+        "regions": {
+          "coat": {
+            "pixels": 8024,
+            "measured": true,
+            "mean_rgb": [
+              16.785643070787636,
+              16.77891326021934,
+              16.75560817547358
+            ],
+            "median_rgb": [
+              18.0,
+              18.0,
+              18.0
+            ]
+          },
+          "cloak": {
+            "pixels": 6396,
+            "measured": true,
+            "mean_rgb": [
+              11.888680425265791,
+              11.889305816135085,
+              11.879455909943715
+            ],
+            "median_rgb": [
+              11.0,
+              11.0,
+              11.0
+            ]
+          },
+          "mantle": {
+            "pixels": 3104,
+            "measured": true,
+            "mean_rgb": [
+              18.223260309278352,
+              18.227448453608247,
+              18.2007087628866
+            ],
+            "median_rgb": [
+              20.0,
+              20.0,
+              20.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 1,
+        "view": "right",
+        "regions": {
+          "coat": {
+            "pixels": 1838,
+            "measured": true,
+            "mean_rgb": [
+              60.40533188248096,
+              8.297062023939064,
+              16.522306855277474
+            ],
+            "median_rgb": [
+              72.0,
+              10.0,
+              20.0
+            ]
+          },
+          "cloak": {
+            "pixels": 9175,
+            "measured": true,
+            "mean_rgb": [
+              47.0241961852861,
+              6.42724795640327,
+              12.87400544959128
+            ],
+            "median_rgb": [
+              48.0,
+              7.0,
+              13.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5529,
+            "measured": true,
+            "mean_rgb": [
+              57.8041237113402,
+              7.880810273105444,
+              15.814071260625791
+            ],
+            "median_rgb": [
+              61.0,
+              8.0,
+              17.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 2,
+        "view": "right",
+        "regions": {
+          "coat": {
+            "pixels": 1838,
+            "measured": true,
+            "mean_rgb": [
+              4.492927094668118,
+              43.13601741022851,
+              62.60718171926006
+            ],
+            "median_rgb": [
+              5.0,
+              51.0,
+              75.0
+            ]
+          },
+          "cloak": {
+            "pixels": 9175,
+            "measured": true,
+            "mean_rgb": [
+              3.4264850136239784,
+              33.63564032697548,
+              48.868446866485016
+            ],
+            "median_rgb": [
+              3.0,
+              34.0,
+              50.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5529,
+            "measured": true,
+            "mean_rgb": [
+              4.222644239464641,
+              41.318321577138725,
+              59.972327726532825
+            ],
+            "median_rgb": [
+              4.0,
+              43.0,
+              63.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 6,
+        "view": "right",
+        "regions": {
+          "coat": {
+            "pixels": 1838,
+            "measured": true,
+            "mean_rgb": [
+              16.61207834602829,
+              16.591947769314473,
+              16.562568008705114
+            ],
+            "median_rgb": [
+              20.0,
+              20.0,
+              20.0
+            ]
+          },
+          "cloak": {
+            "pixels": 9175,
+            "measured": true,
+            "mean_rgb": [
+              11.66267029972752,
+              11.67117166212534,
+              11.661362397820163
+            ],
+            "median_rgb": [
+              12.0,
+              12.0,
+              12.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5529,
+            "measured": true,
+            "mean_rgb": [
+              15.13781877373847,
+              15.135467534816422,
+              15.109784771206366
+            ],
+            "median_rgb": [
+              16.0,
+              16.0,
+              16.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 1,
+        "view": "quarter",
+        "regions": {
+          "coat": {
+            "pixels": 2357,
+            "measured": true,
+            "mean_rgb": [
+              60.239711497666526,
+              8.228256257955028,
+              16.506151887993212
+            ],
+            "median_rgb": [
+              68.0,
+              9.0,
+              18.0
+            ]
+          },
+          "cloak": {
+            "pixels": 3853,
+            "measured": true,
+            "mean_rgb": [
+              32.0166104334285,
+              4.369582143784064,
+              8.812613547884766
+            ],
+            "median_rgb": [
+              26.0,
+              4.0,
+              7.0
+            ]
+          },
+          "mantle": {
+            "pixels": 1788,
+            "measured": true,
+            "mean_rgb": [
+              45.73993288590604,
+              6.264541387024608,
+              12.51454138702461
+            ],
+            "median_rgb": [
+              45.0,
+              6.0,
+              12.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 2,
+        "view": "quarter",
+        "regions": {
+          "coat": {
+            "pixels": 2357,
+            "measured": true,
+            "mean_rgb": [
+              4.394145099703012,
+              43.09843020789139,
+              62.54306321595248
+            ],
+            "median_rgb": [
+              5.0,
+              49.0,
+              70.0
+            ]
+          },
+          "cloak": {
+            "pixels": 3853,
+            "measured": true,
+            "mean_rgb": [
+              2.3698416818063848,
+              22.941863483000258,
+              33.27562937970413
+            ],
+            "median_rgb": [
+              2.0,
+              18.0,
+              27.0
+            ]
+          },
+          "mantle": {
+            "pixels": 1788,
+            "measured": true,
+            "mean_rgb": [
+              3.3187919463087248,
+              32.67953020134228,
+              47.38870246085011
+            ],
+            "median_rgb": [
+              3.0,
+              32.0,
+              47.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 6,
+        "view": "quarter",
+        "regions": {
+          "coat": {
+            "pixels": 2357,
+            "measured": true,
+            "mean_rgb": [
+              15.872295290623674,
+              15.872719558761137,
+              15.846839202375902
+            ],
+            "median_rgb": [
+              18.0,
+              18.0,
+              18.0
+            ]
+          },
+          "cloak": {
+            "pixels": 3853,
+            "measured": true,
+            "mean_rgb": [
+              7.7344926031663634,
+              7.731637684920841,
+              7.723072930184272
+            ],
+            "median_rgb": [
+              7.0,
+              7.0,
+              7.0
+            ]
+          },
+          "mantle": {
+            "pixels": 1788,
+            "measured": true,
+            "mean_rgb": [
+              12.68400447427293,
+              12.671140939597315,
+              12.644854586129753
+            ],
+            "median_rgb": [
+              11.0,
+              11.0,
+              11.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 1,
+        "view": "rear",
+        "regions": {
+          "coat": {
+            "pixels": 0,
+            "measured": false,
+            "mean_rgb": null,
+            "median_rgb": null
+          },
+          "cloak": {
+            "pixels": 22347,
+            "measured": true,
+            "mean_rgb": [
+              22.999910502528305,
+              3.2339463910144537,
+              6.2876896227681565
+            ],
+            "median_rgb": [
+              21.0,
+              3.0,
+              6.0
+            ]
+          },
+          "mantle": {
+            "pixels": 9442,
+            "measured": true,
+            "mean_rgb": [
+              27.895784791357762,
+              3.935500953187884,
+              7.577631857657276
+            ],
+            "median_rgb": [
+              21.0,
+              3.0,
+              6.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 2,
+        "view": "rear",
+        "regions": {
+          "coat": {
+            "pixels": 0,
+            "measured": false,
+            "mean_rgb": null,
+            "median_rgb": null
+          },
+          "cloak": {
+            "pixels": 22347,
+            "measured": true,
+            "mean_rgb": [
+              1.848436031682105,
+              16.265986485881776,
+              23.763144941155414
+            ],
+            "median_rgb": [
+              2.0,
+              15.0,
+              22.0
+            ]
+          },
+          "mantle": {
+            "pixels": 9442,
+            "measured": true,
+            "mean_rgb": [
+              2.0517898750264774,
+              19.837004871849185,
+              29.01980512603262
+            ],
+            "median_rgb": [
+              2.0,
+              15.0,
+              22.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 6,
+        "view": "rear",
+        "regions": {
+          "coat": {
+            "pixels": 0,
+            "measured": false,
+            "mean_rgb": null,
+            "median_rgb": null
+          },
+          "cloak": {
+            "pixels": 22347,
+            "measured": true,
+            "mean_rgb": [
+              4.4081532196715445,
+              4.390790710162438,
+              4.387792544860607
+            ],
+            "median_rgb": [
+              4.0,
+              3.0,
+              3.0
+            ]
+          },
+          "mantle": {
+            "pixels": 9442,
+            "measured": true,
+            "mean_rgb": [
+              6.465685236178776,
+              6.436983689896208,
+              6.4463037492056765
+            ],
+            "median_rgb": [
+              3.0,
+              3.0,
+              3.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 1,
+        "view": "game",
+        "regions": {
+          "coat": {
+            "pixels": 7153,
+            "measured": true,
+            "mean_rgb": [
+              63.56745421501468,
+              8.703760659862995,
+              17.40486509156997
+            ],
+            "median_rgb": [
+              70.0,
+              9.0,
+              19.0
+            ]
+          },
+          "cloak": {
+            "pixels": 5991,
+            "measured": true,
+            "mean_rgb": [
+              54.70272074778835,
+              7.483391754298114,
+              14.98430979803038
+            ],
+            "median_rgb": [
+              56.0,
+              8.0,
+              15.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5291,
+            "measured": true,
+            "mean_rgb": [
+              67.24532224532224,
+              9.155925155925155,
+              18.396522396522396
+            ],
+            "median_rgb": [
+              74.0,
+              10.0,
+              20.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 2,
+        "view": "game",
+        "regions": {
+          "coat": {
+            "pixels": 7153,
+            "measured": true,
+            "mean_rgb": [
+              4.660002796029638,
+              45.43450300573186,
+              65.95945757025025
+            ],
+            "median_rgb": [
+              5.0,
+              50.0,
+              72.0
+            ]
+          },
+          "cloak": {
+            "pixels": 5991,
+            "measured": true,
+            "mean_rgb": [
+              3.959272241695877,
+              39.11967951927892,
+              56.82440327157403
+            ],
+            "median_rgb": [
+              4.0,
+              40.0,
+              58.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5291,
+            "measured": true,
+            "mean_rgb": [
+              4.935172935172935,
+              48.04819504819505,
+              69.74069174069174
+            ],
+            "median_rgb": [
+              5.0,
+              53.0,
+              77.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "before",
+        "team": 6,
+        "view": "game",
+        "regions": {
+          "coat": {
+            "pixels": 7153,
+            "measured": true,
+            "mean_rgb": [
+              16.398294421920873,
+              16.386411295959736,
+              16.368237103313295
+            ],
+            "median_rgb": [
+              18.0,
+              18.0,
+              18.0
+            ]
+          },
+          "cloak": {
+            "pixels": 5991,
+            "measured": true,
+            "mean_rgb": [
+              13.904356534802202,
+              13.897679853113003,
+              13.895176097479553
+            ],
+            "median_rgb": [
+              14.0,
+              14.0,
+              14.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5291,
+            "measured": true,
+            "mean_rgb": [
+              17.6000756000756,
+              17.5995085995086,
+              17.571914571914572
+            ],
+            "median_rgb": [
+              20.0,
+              20.0,
+              20.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 1,
+        "view": "front",
+        "regions": {
+          "coat": {
+            "pixels": 8024,
+            "measured": true,
+            "mean_rgb": [
+              71.90179461615155,
+              9.853315054835493,
+              19.69740777666999
+            ],
+            "median_rgb": [
+              77.0,
+              10.0,
+              21.0
+            ]
+          },
+          "cloak": {
+            "pixels": 6396,
+            "measured": true,
+            "mean_rgb": [
+              57.21091307066917,
+              7.812695434646654,
+              15.669324577861163
+            ],
+            "median_rgb": [
+              53.0,
+              7.0,
+              14.0
+            ]
+          },
+          "mantle": {
+            "pixels": 3104,
+            "measured": true,
+            "mean_rgb": [
+              79.31024484536083,
+              10.83569587628866,
+              21.681378865979383
+            ],
+            "median_rgb": [
+              88.0,
+              12.0,
+              24.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 2,
+        "view": "front",
+        "regions": {
+          "coat": {
+            "pixels": 8024,
+            "measured": true,
+            "mean_rgb": [
+              4.766076769690927,
+              46.43382352941177,
+              67.39543868394816
+            ],
+            "median_rgb": [
+              5.0,
+              50.0,
+              72.0
+            ]
+          },
+          "cloak": {
+            "pixels": 6396,
+            "measured": true,
+            "mean_rgb": [
+              3.7640712945590993,
+              36.74828017510944,
+              53.37304565353346
+            ],
+            "median_rgb": [
+              3.0,
+              34.0,
+              49.0
+            ]
+          },
+          "mantle": {
+            "pixels": 3104,
+            "measured": true,
+            "mean_rgb": [
+              5.131765463917525,
+              51.32860824742268,
+              74.49291237113403
+            ],
+            "median_rgb": [
+              6.0,
+              57.0,
+              83.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 6,
+        "view": "front",
+        "regions": {
+          "coat": {
+            "pixels": 8024,
+            "measured": true,
+            "mean_rgb": [
+              16.786515453639083,
+              16.779910269192424,
+              16.75610667996012
+            ],
+            "median_rgb": [
+              18.0,
+              18.0,
+              18.0
+            ]
+          },
+          "cloak": {
+            "pixels": 6396,
+            "measured": true,
+            "mean_rgb": [
+              12.471701063164478,
+              12.47373358348968,
+              12.467010631644778
+            ],
+            "median_rgb": [
+              11.0,
+              11.0,
+              11.0
+            ]
+          },
+          "mantle": {
+            "pixels": 3104,
+            "measured": true,
+            "mean_rgb": [
+              19.00515463917526,
+              19.007409793814432,
+              18.9819587628866
+            ],
+            "median_rgb": [
+              21.0,
+              21.0,
+              21.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 1,
+        "view": "right",
+        "regions": {
+          "coat": {
+            "pixels": 1838,
+            "measured": true,
+            "mean_rgb": [
+              66.65016322089227,
+              9.173014145810663,
+              18.25027203482046
+            ],
+            "median_rgb": [
+              79.0,
+              11.0,
+              22.0
+            ]
+          },
+          "cloak": {
+            "pixels": 9175,
+            "measured": true,
+            "mean_rgb": [
+              55.17351498637602,
+              7.549100817438692,
+              15.114550408719346
+            ],
+            "median_rgb": [
+              57.0,
+              8.0,
+              16.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5529,
+            "measured": true,
+            "mean_rgb": [
+              67.40043407487792,
+              9.221016458672453,
+              18.440586001085187
+            ],
+            "median_rgb": [
+              71.0,
+              10.0,
+              19.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 2,
+        "view": "right",
+        "regions": {
+          "coat": {
+            "pixels": 1838,
+            "measured": true,
+            "mean_rgb": [
+              4.492927094668118,
+              43.1436343852013,
+              62.608813928182805
+            ],
+            "median_rgb": [
+              5.0,
+              51.0,
+              75.0
+            ]
+          },
+          "cloak": {
+            "pixels": 9175,
+            "measured": true,
+            "mean_rgb": [
+              3.642724795640327,
+              35.49307901907357,
+              51.55738419618529
+            ],
+            "median_rgb": [
+              4.0,
+              37.0,
+              53.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5529,
+            "measured": true,
+            "mean_rgb": [
+              4.379634653644421,
+              43.49502622535721,
+              63.151021884608426
+            ],
+            "median_rgb": [
+              5.0,
+              46.0,
+              66.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 6,
+        "view": "right",
+        "regions": {
+          "coat": {
+            "pixels": 1838,
+            "measured": true,
+            "mean_rgb": [
+              16.61207834602829,
+              16.592491838955386,
+              16.5658324265506
+            ],
+            "median_rgb": [
+              20.0,
+              20.0,
+              20.0
+            ]
+          },
+          "cloak": {
+            "pixels": 9175,
+            "measured": true,
+            "mean_rgb": [
+              12.240326975476838,
+              12.24675749318801,
+              12.232806539509538
+            ],
+            "median_rgb": [
+              12.0,
+              12.0,
+              12.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5529,
+            "measured": true,
+            "mean_rgb": [
+              15.805751492132392,
+              15.80177247241816,
+              15.772110689093868
+            ],
+            "median_rgb": [
+              17.0,
+              17.0,
+              17.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 1,
+        "view": "quarter",
+        "regions": {
+          "coat": {
+            "pixels": 2357,
+            "measured": true,
+            "mean_rgb": [
+              66.67670767925328,
+              9.13576580398812,
+              18.2651675859143
+            ],
+            "median_rgb": [
+              74.0,
+              10.0,
+              20.0
+            ]
+          },
+          "cloak": {
+            "pixels": 3853,
+            "measured": true,
+            "mean_rgb": [
+              38.116532572021804,
+              5.1933558266286015,
+              10.437062029587334
+            ],
+            "median_rgb": [
+              31.0,
+              4.0,
+              9.0
+            ]
+          },
+          "mantle": {
+            "pixels": 1788,
+            "measured": true,
+            "mean_rgb": [
+              53.23098434004474,
+              7.282997762863535,
+              14.57158836689038
+            ],
+            "median_rgb": [
+              52.0,
+              7.0,
+              14.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 2,
+        "view": "quarter",
+        "regions": {
+          "coat": {
+            "pixels": 2357,
+            "measured": true,
+            "mean_rgb": [
+              4.3958421722528636,
+              43.10649130250318,
+              62.560033941450996
+            ],
+            "median_rgb": [
+              5.0,
+              49.0,
+              70.0
+            ]
+          },
+          "cloak": {
+            "pixels": 3853,
+            "measured": true,
+            "mean_rgb": [
+              2.5626784323903453,
+              24.266026472878277,
+              35.179081235400986
+            ],
+            "median_rgb": [
+              2.0,
+              19.0,
+              28.0
+            ]
+          },
+          "mantle": {
+            "pixels": 1788,
+            "measured": true,
+            "mean_rgb": [
+              3.499440715883669,
+              34.38646532438479,
+              49.85123042505593
+            ],
+            "median_rgb": [
+              3.0,
+              34.0,
+              49.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 6,
+        "view": "quarter",
+        "regions": {
+          "coat": {
+            "pixels": 2357,
+            "measured": true,
+            "mean_rgb": [
+              15.875689435723377,
+              15.8731438268986,
+              15.848536274925753
+            ],
+            "median_rgb": [
+              18.0,
+              18.0,
+              18.0
+            ]
+          },
+          "cloak": {
+            "pixels": 3853,
+            "measured": true,
+            "mean_rgb": [
+              8.142486374253828,
+              8.13547884765118,
+              8.127692706981573
+            ],
+            "median_rgb": [
+              7.0,
+              7.0,
+              7.0
+            ]
+          },
+          "mantle": {
+            "pixels": 1788,
+            "measured": true,
+            "mean_rgb": [
+              13.164988814317674,
+              13.162192393736017,
+              13.126398210290828
+            ],
+            "median_rgb": [
+              12.0,
+              12.0,
+              12.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 1,
+        "view": "rear",
+        "regions": {
+          "coat": {
+            "pixels": 0,
+            "measured": false,
+            "mean_rgb": null,
+            "median_rgb": null
+          },
+          "cloak": {
+            "pixels": 22347,
+            "measured": true,
+            "mean_rgb": [
+              27.599946301516983,
+              3.6575379245536315,
+              7.526603123461762
+            ],
+            "median_rgb": [
+              26.0,
+              3.0,
+              7.0
+            ]
+          },
+          "mantle": {
+            "pixels": 9442,
+            "measured": true,
+            "mean_rgb": [
+              33.05253124338064,
+              4.327261173480195,
+              9.104321118407118
+            ],
+            "median_rgb": [
+              26.0,
+              3.0,
+              7.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 2,
+        "view": "rear",
+        "regions": {
+          "coat": {
+            "pixels": 0,
+            "measured": false,
+            "mean_rgb": null,
+            "median_rgb": null
+          },
+          "cloak": {
+            "pixels": 22347,
+            "measured": true,
+            "mean_rgb": [
+              2.035172506376695,
+              17.459882758312077,
+              25.180292656732448
+            ],
+            "median_rgb": [
+              2.0,
+              16.0,
+              23.0
+            ]
+          },
+          "mantle": {
+            "pixels": 9442,
+            "measured": true,
+            "mean_rgb": [
+              2.381275153569159,
+              21.00709595424698,
+              30.522452870154627
+            ],
+            "median_rgb": [
+              2.0,
+              16.0,
+              23.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 6,
+        "view": "rear",
+        "regions": {
+          "coat": {
+            "pixels": 0,
+            "measured": false,
+            "mean_rgb": null,
+            "median_rgb": null
+          },
+          "cloak": {
+            "pixels": 22347,
+            "measured": true,
+            "mean_rgb": [
+              4.837025104040811,
+              4.828388598022106,
+              4.827001387210811
+            ],
+            "median_rgb": [
+              4.0,
+              4.0,
+              4.0
+            ]
+          },
+          "mantle": {
+            "pixels": 9442,
+            "measured": true,
+            "mean_rgb": [
+              6.922474052107605,
+              6.890277483583986,
+              6.9003389112476174
+            ],
+            "median_rgb": [
+              4.0,
+              4.0,
+              4.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 1,
+        "view": "game",
+        "regions": {
+          "coat": {
+            "pixels": 7153,
+            "measured": true,
+            "mean_rgb": [
+              70.42471690199916,
+              9.647141059695233,
+              19.288130854187056
+            ],
+            "median_rgb": [
+              77.0,
+              11.0,
+              21.0
+            ]
+          },
+          "cloak": {
+            "pixels": 5991,
+            "measured": true,
+            "mean_rgb": [
+              63.9766316140878,
+              8.752462026372893,
+              17.531296945418127
+            ],
+            "median_rgb": [
+              66.0,
+              9.0,
+              18.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5291,
+            "measured": true,
+            "mean_rgb": [
+              78.26932526932526,
+              10.676620676620677,
+              21.38971838971839
+            ],
+            "median_rgb": [
+              87.0,
+              12.0,
+              24.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 2,
+        "view": "game",
+        "regions": {
+          "coat": {
+            "pixels": 7153,
+            "measured": true,
+            "mean_rgb": [
+              4.661121207884803,
+              45.44834335243954,
+              65.977212358451
+            ],
+            "median_rgb": [
+              5.0,
+              50.0,
+              72.0
+            ]
+          },
+          "cloak": {
+            "pixels": 5991,
+            "measured": true,
+            "mean_rgb": [
+              4.238524453346686,
+              41.21816057419463,
+              59.899682857619766
+            ],
+            "median_rgb": [
+              4.0,
+              42.0,
+              61.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5291,
+            "measured": true,
+            "mean_rgb": [
+              5.081459081459082,
+              50.570969570969574,
+              73.41258741258741
+            ],
+            "median_rgb": [
+              6.0,
+              56.0,
+              81.0
+            ]
+          }
+        }
+      },
+      {
+        "variant": "after",
+        "team": 6,
+        "view": "game",
+        "regions": {
+          "coat": {
+            "pixels": 7153,
+            "measured": true,
+            "mean_rgb": [
+              16.401090451558787,
+              16.388368516706276,
+              16.369774919614148
+            ],
+            "median_rgb": [
+              18.0,
+              18.0,
+              18.0
+            ]
+          },
+          "cloak": {
+            "pixels": 5991,
+            "measured": true,
+            "mean_rgb": [
+              14.530295443164746,
+              14.521281922884327,
+              14.520447337673177
+            ],
+            "median_rgb": [
+              15.0,
+              15.0,
+              15.0
+            ]
+          },
+          "mantle": {
+            "pixels": 5291,
+            "measured": true,
+            "mean_rgb": [
+              18.423360423360425,
+              18.424683424683426,
+              18.39066339066339
+            ],
+            "median_rgb": [
+              20.0,
+              20.0,
+              20.0
+            ]
+          }
+        }
+      }
+    ],
+    "measured_changes": [
+      {
+        "team": 1,
+        "view": "front",
+        "mean_brightness_ratio": {
+          "coat": 1.1075593300126938,
+          "cloak": 1.1749980079454518,
+          "mantle": 1.1620484287278172
+        }
+      },
+      {
+        "team": 2,
+        "view": "front",
+        "mean_brightness_ratio": {
+          "coat": 1.0001902403544987,
+          "cloak": 1.0561370307770506,
+          "mantle": 1.0510177169629835
+        }
+      },
+      {
+        "team": 6,
+        "view": "front",
+        "mean_brightness_ratio": {
+          "coat": 1.0000470566091009,
+          "cloak": 1.049218424571942,
+          "mantle": 1.042873648592886
+        }
+      },
+      {
+        "team": 1,
+        "view": "right",
+        "mean_brightness_ratio": {
+          "coat": 1.1038284506808473,
+          "cloak": 1.1735640948111532,
+          "mantle": 1.1664195930831232
+        }
+      },
+      {
+        "team": 2,
+        "view": "right",
+        "mean_brightness_ratio": {
+          "coat": 1.0000839033827869,
+          "cloak": 1.0554239973212007,
+          "mantle": 1.0522435518347295
+        }
+      },
+      {
+        "team": 6,
+        "view": "right",
+        "mean_brightness_ratio": {
+          "coat": 1.0000765269866954,
+          "cloak": 1.0492835141288335,
+          "mantle": 1.0439935757184473
+        }
+      },
+      {
+        "team": 1,
+        "view": "quarter",
+        "mean_brightness_ratio": {
+          "coat": 1.1071328713227218,
+          "cloak": 1.1891232321376277,
+          "mantle": 1.1637742718446602
+        }
+      },
+      {
+        "team": 2,
+        "view": "quarter",
+        "mean_brightness_ratio": {
+          "coat": 1.0002429112332951,
+          "cloak": 1.058382099522896,
+          "mantle": 1.0521677308579709
+        }
+      },
+      {
+        "team": 6,
+        "view": "quarter",
+        "mean_brightness_ratio": {
+          "coat": 1.0001158913830301,
+          "cloak": 1.0524578054349285,
+          "mantle": 1.0382520899564347
+        }
+      },
+      {
+        "team": 1,
+        "view": "rear",
+        "mean_brightness_ratio": {
+          "cloak": 1.1925658987367203,
+          "mantle": 1.179532866253336
+        }
+      },
+      {
+        "team": 2,
+        "view": "rear",
+        "mean_brightness_ratio": {
+          "cloak": 1.0668085715690108,
+          "mantle": 1.058972828020363
+        }
+      },
+      {
+        "team": 6,
+        "view": "rear",
+        "mean_brightness_ratio": {
+          "cloak": 1.0990145376063851,
+          "mantle": 1.0705007854707078
+        }
+      },
+      {
+        "team": 1,
+        "view": "game",
+        "mean_brightness_ratio": {
+          "coat": 1.1079876467956342,
+          "cloak": 1.1696241629319444,
+          "mantle": 1.1639056970542787
+        }
+      },
+      {
+        "team": 2,
+        "view": "game",
+        "mean_brightness_ratio": {
+          "coat": 1.0002818822021504,
+          "cloak": 1.0545828801328607,
+          "mantle": 1.0516684043472302
+        }
+      },
+      {
+        "team": 6,
+        "view": "game",
+        "mean_brightness_ratio": {
+          "coat": 1.0001279896243076,
+          "cloak": 1.04496253122398,
+          "mantle": 1.0467526699950578
+        }
+      }
+    ]
+  },
+  "media": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\media_b\\Crusader_Cloth_Colour_R15_Red_Before_After.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R15_Red_Before_After.png",
+      "sha256": "460496edf2cd3a1a0bd8b15a68e29be54d53142d03f30e9cec6fd1252758e11b",
+      "dimensions": [
+        1960,
+        1302
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\media_b\\Crusader_Cloth_Colour_R15_Angles.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R15_Angles.png",
+      "sha256": "c5e628211e7bcb29fffe39c7516eed8089495e284192d021129a4fa64b03efea",
+      "dimensions": [
+        1960,
+        1302
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\media_b\\Crusader_Cloth_Colour_R15_Teams.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R15_Teams.png",
+      "sha256": "51fd7d3e3c4b7fc8e849ddb019243b1078eb4ac7d99aed85773c420566fa38b5",
+      "dimensions": [
+        1960,
+        2534
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\media_b\\Crusader_Cloth_Colour_R15_Blue_Black_Before_After.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R15_Blue_Black_Before_After.png",
+      "sha256": "215ba4d52f085b0a58677affb9977d7f9677abc26de1662f3b1aa5eed6f3516d",
+      "dimensions": [
+        1960,
+        1302
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\media_b\\Crusader_Cloth_Colour_R15_Readability.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R15_Readability.png",
+      "sha256": "029ac95bdac4106f717860014ffcc099515d2044bc8535676d0fa79709b80c98",
+      "dimensions": [
+        1000,
+        550
+      ]
+    }
+  ],
+  "receipt_tests": {
+    "actual_receipts_passed": true,
+    "rejected": [
+      "missing original shader protection",
+      "empty original material coverage",
+      "wrong rendered candidate",
+      "mask drift"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\quiet_b\\material.json",
+      "sha256": "4d7fdd7481e8f529f3e827c6deea3b2dedd105d9ee3ffe70a8acc4c14d16ac16"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\inspection_b\\material.json",
+      "sha256": "eaa94a5542e6dfa0a1a98e83d8b1db78e792f25bd96e6d2d2a3a9ce23e05d4ab"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\views_b\\render.json",
+      "sha256": "e1de43aee7913054de1e4c3e6ab96a2f499433705a7599e4b9c5734f35f404ee"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\media_b\\media.json",
+      "sha256": "3868cb4578d14d58df5fe296cd73c88e29948d61f09fb42bf3fb157ab1b5ae55"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\source_materials.json",
+      "sha256": "2c50c412e45cd68bcf5e05142fd44643973e9e1189a6d91505d26807c6decc95"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\quiet_b\\bake.json",
+      "sha256": "07760c28c799bfeb94905f40c5f99d19aaec599ff4e89e451f385868e27d1e05"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\inspection_b\\bake.json",
+      "sha256": "0ddb765b49ebefc34fa2dabb12f85a14b9149eb607893ef4828aea22adbcd179"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\quiet_b.log",
+      "sha256": "4c9158c5072425b89efaa462d72f29b07700aeaff64108f00d7c18034315df62"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\inspection_b.log",
+      "sha256": "1fbe1f3151336c373ed1ba15e5cc8569e350fce71bcede8404c381483f502672"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\views_b.log",
+      "sha256": "719fb3e96cb1c71e672df1142ea39dd3b22924b5fc03cb18ddcb78d3914d1976"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\quiet_a.log",
+      "sha256": "e24bead51216174251597d8f8328fa030738cc5ec7bac16c28e85372ec41905e"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\quiet_a\\cloth_colour_r15.blend",
+      "sha256": "b5867092800189fab2e5fb9eec79f4cdf05f7345100a02fe57e301af379ca189"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\build_a_original_material_loss.py",
+      "sha256": "783d4281ccb678b471d1785504f93c7191c15d461fddbe7ab6a181dbf4aac3c5"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r15-20261010\\receipt_tests.json",
+      "sha256": "fda2e19c5a57cc4feafdca8cd1652c0d0bca8200bd51ebab060eabfc5dc5979b"
+    }
+  ],
+  "review": "Static material self-review is separate from motion/cloth/full-bank acceptance.",
+  "installation": "NONE; no sprites/runtime/config/install/game/desktop",
+  "remaining": [
+    "Author colour verdict",
+    "Full animation/material-bank export and review",
+    "Existing body/cloth and loop debt",
+    "Rights/export/runtime/game"
+  ],
+  "rollback": "Reassign each recorded original material; original shaders/textures retained with fake users.",
+  "failure": "Quiet A omitted orphaned original material during save; rejected before publication. B retains originals and passes full saved mesh/key/UV/weight/action/object/driver/image/shader comparison."
+}
