@@ -247,7 +247,7 @@ Authority: [ISSUES.md](ISSUES.md), [TRACKING.md](TRACKING.md). Owner: See OWNERS
 
 | Work item | State | Evidence/current result | Acceptance / remaining deliverable |
 |---|---|---|---|
-| S-EDITOR-01 - Spear outline and selected red dot | open | E-03, author October 7; connector write denied (403), authenticated CLI issue publication verified through PUB-01 (GitHub #4). | Native matching outline/color/thickness and selected appearance without stray red dot. |
+| S-EDITOR-01 - Spear outline and selected red dot | QA | October 10 asset bundle2026.10.10.1 INSTALLED from d0a2a57ec4: native-style four-state outlines, complete spear-tip alpha mask prevents selected pink-red tint, transparent red fringe removed. Actual old-image RED/new-image GREEN, canonical rebuild and16 native trigger cases pass;26-assembly/native ABI PASS,4440 protected files unchanged. runtime/editor-spear-20261010/INSTALL.json and INCIDENT.md. Author live visual/stock-tab verdict pending; GitHub#6 remains open. | Native matching outline/color/thickness and selected appearance without stray red dot. |
 | S-EDITOR-02 - Actual troop placement ghosts | open | GitHub issue #2: donor walk image. | Correct current idle/facing for every exact Byzantine placement preview. |
 | S-EDITOR-03 - Editor placement speech | open | GitHub issue #3: recruitment voice on editor placement. | No recruitment bark from editor placement; keep actual paid recruitment voices. |
 | S-EDITOR-04 - Catalog/portraits/hover/stock tabs | QA | E-01/custom HUD route exists; whole live acceptance pending. | Agreed order/three Varangian choices, current selected/recruit images and native states; preserve stock controls. |
