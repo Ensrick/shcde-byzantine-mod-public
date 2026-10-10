@@ -1,0 +1,165 @@
+{
+  "schema": "hoplite_r48_equipped_shared_dig/1",
+  "status": "R47_COMPLETE_MOTION_AUTHOR_APPROVED_EQUIPPED_R48_REVIEW",
+  "accepted_motion": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/R47_AUTHOR_APPROVAL.json",
+    "sha256": "e31e40e736aaefa70d26b6347d9f141a846cc084ae970b24ba3b4b1b97f7183f",
+    "bytes": 1079
+  },
+  "candidate": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/hoplite_equipped_dig.blend",
+    "sha256": "dc99fcbd9d86e9742105bed87273f6b251dc0d81a09eb0a48fd072633d0519c0",
+    "bytes": 35219347
+  },
+  "scope": "Approved3.2s R47 motion unchanged; show smooth Chi-Rho shield fixed on back; no ground/spear; exact shared body/shovel/dirt transferred to isolated receivers with their own back kit.",
+  "motion_author_approved": true,
+  "equipped_author_approved": false,
+  "native_source_immutable": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+    "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+    "bytes": 35355768
+  },
+  "native_source_commit": "b178b9ee2e61f2d35e0d035cc56044d1f0cc549a",
+  "shared_bank": {
+    "path": "art/shared_motions/banks/dig_r47_approved.json",
+    "sha256": "8a8f3eda9c7826b0abf7d3d31815f861dd9e4dee37be41441fac261bcd3e7012",
+    "bytes": 2257
+  },
+  "importer": {
+    "path": "art/shared_motions/apply_dense_human_dig.py",
+    "sha256": "5479e095983e90355eb62ab81706614e8398f8d0f8942f8bb911af4c51c97d1a",
+    "bytes": 6674
+  },
+  "equipped_check": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/equipped_checks.json",
+    "sha256": "f27534f7c50d812863836222ae3443e42a9e17ca762b6411ea88fbb0e8c41eee",
+    "bytes": 111125
+  },
+  "receiver_trials": {
+    "vanguard": {
+      "candidate": {
+        "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_dig_trial2.blend",
+        "sha256": "fd7c9299e8f17e94c202525007806dca8e744da3fef97d05273d37f82b204cab"
+      },
+      "transfer": {
+        "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_transfer.json",
+        "sha256": "36c17c99fcb28da232658b49304373dddc686a89140e9329136b63986185cd86",
+        "bytes": 89276
+      },
+      "saved_check": {
+        "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_saved_checks.json",
+        "sha256": "f78d836dfda1bbed5b216bed8c8648346bf21a4e9890b17f3ce483c3be6049d8",
+        "bytes": 126450
+      },
+      "body_source_approved": true,
+      "equipped_author_approved": false,
+      "installed": false
+    },
+    "sentinel": {
+      "candidate": {
+        "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_dig_trial3.blend",
+        "sha256": "77c5f3f4d9fe7e6b59e29786472fc0e82c1fe9a1dacb490bbe961c2e31614bde"
+      },
+      "transfer": {
+        "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_transfer.json",
+        "sha256": "5de04e4051085db0440a53ecf5936fdff093b47cc5d1c040d6eb14f07a0c7c6f",
+        "bytes": 90484
+      },
+      "saved_check": {
+        "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_saved_checks.json",
+        "sha256": "c7fb51102c4f02a634bee700acf524682ab1e127c5ea12461314322dba32062a",
+        "bytes": 126405
+      },
+      "body_source_approved": true,
+      "equipped_author_approved": false,
+      "installed": false
+    }
+  },
+  "renders": [
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/equipped_keys/render_manifest.json",
+      "sha256": "753f39c6a5cabd9ce4d258a47fa3dd9e5550f0b540c0af9b4152fd8b8cc29b41",
+      "bytes": 31294
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/hoplite_loop/render_manifest.json",
+      "sha256": "bc9c1f96c69f2943929e7f54fd4a92105b48e9fda349a0de66180dbde6d19864",
+      "bytes": 150385
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_keys2/render_manifest.json",
+      "sha256": "26ccd9c986b59f26320728d84c4480ce3ffeb801e3c8dd3b5d02a4ccef9dee8d",
+      "bytes": 22169
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_loop/render_manifest.json",
+      "sha256": "86293f0043b2555942aa194335f91b7eb52617117fccb12751af2261e55308a3",
+      "bytes": 96350
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_keys3/render_manifest.json",
+      "sha256": "e1406e90f6e918678861f6058cacba1525dfae6748a39e90173f3dff594a5fe1",
+      "bytes": 22153
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_loop/render_manifest.json",
+      "sha256": "3c238b6b2fd03dcec5f66c94d2cccc5b83a43253c68fa88154eb21be0f01591d",
+      "bytes": 96334
+    }
+  ],
+  "preview": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/motion_4view.gif",
+    "sha256": "41a6626a3d2f9db6c31918d0511db882b3767957a46a050db17f9558f550623e",
+    "bytes": 2505394
+  },
+  "game_preview": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/game_loop.gif",
+    "sha256": "ead96e8a2ad7f127f10c4ed97331c95d7f4ec5f1ffcbca77a6aa7489cf791495",
+    "bytes": 1155017
+  },
+  "video": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/motion_4view.mp4",
+    "sha256": "19b1c23c63c0714364cd7a0b7fa3aed143a720f9271e34c5d2e3caeb2991d29a",
+    "bytes": 441812
+  },
+  "video_check": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/video_receipt.json",
+    "sha256": "b202f3d5fde47dee18dd0d5a23dea9f8bf06512c2b4a97e450ab2aa1e32a31bd",
+    "bytes": 1485
+  },
+  "receiver_preview": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/receivers_game.gif",
+    "sha256": "4c7381162a6cd91976478c509d5848121a608cac626f0c5f42603283609f8e3e",
+    "bytes": 1896268
+  },
+  "receiver_media": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/receiver_media.json",
+    "sha256": "f648f03b5aeb9788b8fd9363307188d9f635890aa4cd1a6523e06193faed31e9",
+    "bytes": 4888
+  },
+  "all_time_overviews": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/overview_manifest.json",
+    "sha256": "0f7a393ee6ffe82d59b26afd228463c1f8098d1e333601a9243f83073d02a2a7",
+    "bytes": 2175
+  },
+  "visual_review": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/VISUAL_REVIEW.md",
+    "sha256": "4a4c334b38a5b4d31f172bb931208677d34b7d8b8432123875e2d9f64b194db3",
+    "bytes": 2594
+  },
+  "timing": {
+    "native_fps": 120,
+    "native_frames": 385,
+    "duration_s": 3.2,
+    "review_fps": 15,
+    "playback_frames": 48
+  },
+  "same_agent_checks": true,
+  "independent_review": false,
+  "installed": false,
+  "known_remaining": [
+    "New equipped appearance author verdict and per-unit sprite/game integration.",
+    "Reverse fill and native phase/timing mapping are not part of this equipment/share review.",
+    "Inherited full outfit/grasp surfaces are separately tracked; sampled back-kit crossing clearance is not a universal contact certificate."
+  ]
+}

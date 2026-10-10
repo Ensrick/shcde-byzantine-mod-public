@@ -1,0 +1,101 @@
+{
+  "schema": "r48_receiver_native_media/1",
+  "render_manifests": [
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_loop/render_manifest.json",
+      "sha256": "86293f0043b2555942aa194335f91b7eb52617117fccb12751af2261e55308a3"
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_loop/render_manifest.json",
+      "sha256": "3c238b6b2fd03dcec5f66c94d2cccc5b83a43253c68fa88154eb21be0f01591d"
+    }
+  ],
+  "units": {
+    "vanguard": {
+      "overview_pages": [
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_overview/all_frames_01.png",
+          "sha256": "ec5eed64bcdf72c814e4f4019aadfebfec780931604a7fa3332b019640dd061e"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_overview/all_frames_02.png",
+          "sha256": "26f550877e1f34f4b64b5aa0a37345731915c543e35924c6cec7d2ad0451560c"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_overview/all_frames_03.png",
+          "sha256": "c9f3913ef4d9cc485ff9261b930514895e2c7089c66440ea58b4d2a0d2dd541b"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_overview/all_frames_04.png",
+          "sha256": "1a9539d633b406588d62a96b84af2819389b01ee52aa056c520176acf1075596"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_overview/all_frames_05.png",
+          "sha256": "98c1e8aaf96e9beaadf95d3fd6e3d47c2164dad65cc7ac70378d648c9193eb19"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_overview/all_frames_06.png",
+          "sha256": "52bce466c704ce8c93a747762929fac6a9ac4356302a592fb98fb3ef94e16292"
+        }
+      ],
+      "source_scene": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_dig_trial2.blend",
+      "source_sha256": "fd7c9299e8f17e94c202525007806dca8e744da3fef97d05273d37f82b204cab"
+    },
+    "sentinel": {
+      "overview_pages": [
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_overview/all_frames_01.png",
+          "sha256": "e5feb19810b1be3ae1399297cae8d5586ac3b26db14c67f3a6ec8388e0691519"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_overview/all_frames_02.png",
+          "sha256": "5b9d46509a2595f4d485ef30941ed8a5deb2b2a3bc05c68bbce030c65a131755"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_overview/all_frames_03.png",
+          "sha256": "4520a42513a1b4ad8a108447791b27e56f54b91f7236ffc300b9d2fb35d8129a"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_overview/all_frames_04.png",
+          "sha256": "b2f5cd52c65d699a68c3b096acf68c34ffc2bae3a6fac1ac57c9450592fd6573"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_overview/all_frames_05.png",
+          "sha256": "6d882b78496e969dcb52be8d57d5128cf7ebf62e651eacdef41edb59dd46d6ff"
+        },
+        {
+          "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_overview/all_frames_06.png",
+          "sha256": "5ea903be5f232c57ed1a64cb8b64da56635df519e2d0473d759525105a81cbad"
+        }
+      ],
+      "source_scene": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_dig_trial3.blend",
+      "source_sha256": "77c5f3f4d9fe7e6b59e29786472fc0e82c1fe9a1dacb490bbe961c2e31614bde"
+    }
+  },
+  "outputs": [
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_game.gif",
+      "sha256": "b13de46988bcdbb3783fdd9059dcfad5faae9e8296c36eb4b9a94f608276e84c"
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_3view.gif",
+      "sha256": "37508396ad35f41b2a25e7901e92cb0190dbc934bb6f2e93ecaf4034ab0be5c0"
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_game.gif",
+      "sha256": "3268aac53770cc03d5d4843bb6330915e14f25b91fee46152087741388226cee"
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_3view.gif",
+      "sha256": "a4326a1404c15bb2e789d458508641374516312eb44f55c922cdd5fabb3fe39c"
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/receivers_game.gif",
+      "sha256": "4c7381162a6cd91976478c509d5848121a608cac626f0c5f42603283609f8e3e"
+    }
+  ],
+  "frames": 48,
+  "fps": 15,
+  "duration_s": 3.2,
+  "scope": "Whole action in three native viewpoints, four-cardinal static keys separately. All49 sampled times represented including exact recovery endpoint. Labelled native renders, resized compact GIFs and overviews. Equipped receiver appearance author-review pending; no install."
+}

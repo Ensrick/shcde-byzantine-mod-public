@@ -1,0 +1,2903 @@
+{
+  "schema": "hoplite_r36_native_motion_render/1",
+  "status": "complete",
+  "static_validation_receipt": null,
+  "source_scene": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_dig_trial2.blend",
+  "source_sha256": "fd7c9299e8f17e94c202525007806dca8e744da3fef97d05273d37f82b204cab",
+  "render_script": "art/hoplite/actions/dig_equipped_shared_r48/render_receivers.py",
+  "render_script_sha256": "da254bff43cfcc60101c3e971452964abed553c0b65b884a18c2b149e267070e",
+  "production_recipe": "art/hoplite/actions/dig_r20/prod_render.py",
+  "production_recipe_sha256": "743fd6cdb488449a6488526927f45f69fe3c20ce7671368328d128af464d3cb1",
+  "sprite_config": "art/hoplite/sprites/candidates/sleeve_match/sprite_config.candidate.json",
+  "sprite_config_path": "art/hoplite/sprites/candidates/sleeve_match/sprite_config.candidate.json",
+  "sprite_config_sha256": "9d64b4449e1a4a34f9242a90c001d210d8f6e6d22cd9dcf62c8793c2d62caed9",
+  "cycle_path": "art/hoplite/actions/dig_equipped_shared_r48/cycle.json",
+  "cycle_sha256": "9406849bc6d4f9c421b91f6001fed2d1d94a7f9ce4d4e56cf6af5a8025d3c0bf",
+  "fps": 120.0,
+  "default_sample_step": 8,
+  "frames": [
+    1,
+    9,
+    17,
+    25,
+    33,
+    41,
+    49,
+    57,
+    65,
+    73,
+    81,
+    89,
+    97,
+    105,
+    113,
+    121,
+    129,
+    137,
+    145,
+    153,
+    161,
+    169,
+    177,
+    185,
+    193,
+    201,
+    209,
+    217,
+    225,
+    233,
+    241,
+    249,
+    257,
+    265,
+    273,
+    281,
+    289,
+    297,
+    305,
+    313,
+    321,
+    329,
+    337,
+    345,
+    353,
+    361,
+    369,
+    377,
+    385
+  ],
+  "views": [
+    "front34",
+    "back",
+    "game"
+  ],
+  "size_px": 480,
+  "samples": 16,
+  "render_device": "OPTIX",
+  "team_rgb": [
+    220,
+    57,
+    46
+  ],
+  "focus": [
+    0.0,
+    -0.4000000059604645,
+    0.7200000286102295
+  ],
+  "ortho_scale": 2.2,
+  "team_regions": [],
+  "diagnostic_hidden_objects": [],
+  "diagnostic_hidden_objects_by_view": {
+    "front34": [],
+    "back": [],
+    "game": []
+  },
+  "view_labels": {
+    "front34": "front34",
+    "back": "back",
+    "game": "game"
+  },
+  "receiving_unit": "vanguard",
+  "actual_deforming_rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "receiver_mask_recipe": "Sentinel R66 per-material mask / Vanguard R132 safe material-slot mask; approved current albedo retained",
+  "preview_soil": {
+    "enabled": false,
+    "top_z_m": 0.0,
+    "bottom_z_m": -0.22,
+    "saved_in_candidate": false
+  },
+  "direction_receipt": "art/hoplite/actions/dig_equipped_shared_r48/out/directions_aj.json",
+  "direction_receipt_sha256": "2031b8684989f89548a0381b00841ef06830431a11403f3f4d779796fa3a5bd2",
+  "camera_heading_basis": "Native neutral root: hip lateral +X, facing -Y; fixed cardinal orthographic cameras",
+  "fixed_anatomical_camera_vectors": {
+    "front": [
+      0,
+      -1,
+      0
+    ],
+    "back": [
+      0,
+      1,
+      0
+    ],
+    "left": [
+      1,
+      0,
+      0
+    ],
+    "right": [
+      -1,
+      0,
+      0
+    ]
+  },
+  "cardinal_views_level": true,
+  "front34_level": true,
+  "game_view": "Original production raised offset (-2.4,-2.4,3.0)",
+  "saved_timeline": {
+    "start": 1,
+    "end": 385,
+    "duration_s": 3.2
+  },
+  "diagnostic_static_checkpoint": false,
+  "phases": [
+    {
+      "t": 0.0,
+      "phase": "initial"
+    },
+    {
+      "t": 0.5333333333333333,
+      "phase": "ready"
+    },
+    {
+      "t": 1.0666666666666667,
+      "phase": "shove"
+    },
+    {
+      "t": 1.5999999999999999,
+      "phase": "lever"
+    },
+    {
+      "t": 1.9,
+      "phase": "lift"
+    },
+    {
+      "t": 2.35,
+      "phase": "toss"
+    },
+    {
+      "t": 2.6666666666666665,
+      "phase": "return"
+    },
+    {
+      "t": 3.2,
+      "phase": "reset"
+    }
+  ],
+  "full_timeline_endpoints_rendered": true,
+  "all_native_frames_rendered": false,
+  "scene_saved": false,
+  "coverage": "Only these native frames; anatomy, contacts, soil physics and author review belong to independent motion reports.",
+  "cameras": {
+    "front34": {
+      "matrix_world": [
+        [
+          0.7071068286895752,
+          7.450235983696984e-08,
+          -0.7071067690849304,
+          -2.8284270763397217
+        ],
+        [
+          -0.7071067690849304,
+          -1.3631958495352592e-07,
+          -0.7071068286895752,
+          -3.2284271717071533
+        ],
+        [
+          -1.490736281084537e-07,
+          1.0,
+          -4.371138828673793e-08,
+          0.7200000286102295
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "offset": [
+        -2.8284270763397217,
+        -2.8284270763397217,
+        0.0
+      ],
+      "projection": "ORTHO",
+      "focus": [
+        0.0,
+        -0.4000000059604645,
+        0.7200000286102295
+      ],
+      "ortho_scale": 2.2
+    },
+    "back": {
+      "matrix_world": [
+        [
+          -1.0,
+          1.5099580252808664e-07,
+          -1.1399865765455465e-14,
+          0.0
+        ],
+        [
+          0.0,
+          7.549790126404332e-08,
+          1.0,
+          3.5999999046325684
+        ],
+        [
+          1.5099580252808664e-07,
+          1.0,
+          -7.549790126404332e-08,
+          0.7200000286102295
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "offset": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "projection": "ORTHO",
+      "focus": [
+        0.0,
+        -0.4000000059604645,
+        0.7200000286102295
+      ],
+      "ortho_scale": 2.2
+    },
+    "game": {
+      "matrix_world": [
+        [
+          0.7071067094802856,
+          0.46829289197921753,
+          -0.5298131108283997,
+          -2.4000000953674316
+        ],
+        [
+          -0.70710688829422,
+          0.4682927131652832,
+          -0.5298129916191101,
+          -2.8000001907348633
+        ],
+        [
+          -5.789675583400822e-08,
+          0.7492687702178955,
+          0.6622660160064697,
+          3.7200000286102295
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "offset": [
+        -2.4000000953674316,
+        -2.4000000953674316,
+        3.0
+      ],
+      "projection": "ORTHO",
+      "focus": [
+        0.0,
+        -0.4000000059604645,
+        0.7200000286102295
+      ],
+      "ortho_scale": 2.2
+    }
+  },
+  "records": [
+    {
+      "frame": 1,
+      "t": 0.0,
+      "phase": "initial",
+      "views": {
+        "front34": {
+          "image": "front34\\f00001.png",
+          "sha256": "33464e2848339115a953486e404158891bd95cd0d18d2ad9e2440e8c48257812",
+          "hand_crop_centres_px": {
+            "l": [
+              270.33090591430664,
+              264.27567958831787
+            ],
+            "r": [
+              210.32399654388428,
+              171.47767066955566
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00001.png",
+          "sha256": "41526a7a221f9020baf97260a9678e0aefbf2aec0d300cb96d230da56648b982",
+          "hand_crop_centres_px": {
+            "l": [
+              198.55562210083008,
+              264.27570819854736
+            ],
+            "r": [
+              267.11036682128906,
+              171.47769927978516
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00001.png",
+          "sha256": "1a8fd78f32a02286e9483a8f9901d77fe1f8af160a765c4c57eb6d24a5dba97a",
+          "hand_crop_centres_px": {
+            "l": [
+              270.3307914733887,
+              239.46006774902344
+            ],
+            "r": [
+              210.32389640808105,
+              194.39626693725586
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "808bb80ccd54368e69bfc0c8b617ea21d5ca90b9439dffa62be5d792c936f18d"
+    },
+    {
+      "frame": 9,
+      "t": 0.06666666666666667,
+      "phase": "ready arms",
+      "views": {
+        "front34": {
+          "image": "front34\\f00009.png",
+          "sha256": "75e5a163891d2b2fa94d6c125faa691506e62f3c370ad44e9e2d2c01e8d19532",
+          "hand_crop_centres_px": {
+            "l": [
+              269.84822273254395,
+              263.6654233932495
+            ],
+            "r": [
+              210.52844524383545,
+              170.36816596984863
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00009.png",
+          "sha256": "4e0cf1adc0d46689f72fb62564024a4e0c48a8d8f8dd4eaffdbf6579320372cd",
+          "hand_crop_centres_px": {
+            "l": [
+              198.97456169128418,
+              263.66543769836426
+            ],
+            "r": [
+              266.932897567749,
+              170.36819458007812
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00009.png",
+          "sha256": "22f5608f27668dc8eab1ef9bbf5c195bed0487e880470469c0fa1a3a9c1f4470",
+          "hand_crop_centres_px": {
+            "l": [
+              269.848108291626,
+              239.07551765441895
+            ],
+            "r": [
+              210.52835941314697,
+              193.53412628173828
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "a379f07cb20921f5bf68bed3f16a54923489fc52019c1aa91351aaacbc987120"
+    },
+    {
+      "frame": 17,
+      "t": 0.13333333333333333,
+      "phase": "ready arms",
+      "views": {
+        "front34": {
+          "image": "front34\\f00017.png",
+          "sha256": "699d1766e5ac0542a479168e30bf98759ec4ec2dd08d70ab7730b664d2f4fe40",
+          "hand_crop_centres_px": {
+            "l": [
+              268.2689666748047,
+              262.1268939971924
+            ],
+            "r": [
+              211.10010623931885,
+              167.4613094329834
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00017.png",
+          "sha256": "8ea471f962627a960b50ade38fb04adadb21a36b265ab1f5d9eaf47d9cdd0ab9",
+          "hand_crop_centres_px": {
+            "l": [
+              200.3452491760254,
+              262.12690830230713
+            ],
+            "r": [
+              266.46108627319336,
+              167.4613380432129
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00017.png",
+          "sha256": "2b93221457df79bb71df2600e44dfe9219ecd82da813c474a2da0dea034f95da",
+          "hand_crop_centres_px": {
+            "l": [
+              268.2688522338867,
+              238.16061973571777
+            ],
+            "r": [
+              211.10000610351562,
+              191.2928009033203
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "fba73359ed616ed872dacccbdb13f0fc78c3d9ca55397bded858ef9dbcb314b8"
+    },
+    {
+      "frame": 25,
+      "t": 0.2,
+      "phase": "ready arms",
+      "views": {
+        "front34": {
+          "image": "front34\\f00025.png",
+          "sha256": "f56717e5792d9af5d03358480921dfa6c9fcc3b9bbff93bb39a4008bb00b335c",
+          "hand_crop_centres_px": {
+            "l": [
+              266.2624740600586,
+              259.88337993621826
+            ],
+            "r": [
+              211.92392349243164,
+              163.40174674987793
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00025.png",
+          "sha256": "426bd253266ec4da77ebd3a94a5a83cd391255d8e6a70a55b7000de1ab6b7b2c",
+          "hand_crop_centres_px": {
+            "l": [
+              202.08738327026367,
+              259.883394241333
+            ],
+            "r": [
+              266.14614486694336,
+              163.40174674987793
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00025.png",
+          "sha256": "06b2635f28f2539ec7a66ce9dd4e28ea7e41c90eb2e221f742d4886db702e869",
+          "hand_crop_centres_px": {
+            "l": [
+              266.2623596191406,
+              236.7824649810791
+            ],
+            "r": [
+              211.92383766174316,
+              188.50170135498047
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "1ff1a4bbc2524ff24a8461adb4a4d28b915e539bbd60f271a0d6c16c936fcf6c"
+    },
+    {
+      "frame": 33,
+      "t": 0.26666666666666666,
+      "phase": "ready arms",
+      "views": {
+        "front34": {
+          "image": "front34\\f00033.png",
+          "sha256": "da3bb05ef99b51611de6100ff0bf1baf49369ef2e47314c3dd4790b7cb87cc45",
+          "hand_crop_centres_px": {
+            "l": [
+              264.01402473449707,
+              257.10283756256104
+            ],
+            "r": [
+              211.11023426055908,
+              159.32979583740234
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00033.png",
+          "sha256": "7f8623f778cea49336c0df7714811fbc6aed55b7751e5660855da48493cb48a9",
+          "hand_crop_centres_px": {
+            "l": [
+              204.20715808868408,
+              257.1028518676758
+            ],
+            "r": [
+              266.88334465026855,
+              159.32982444763184
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00033.png",
+          "sha256": "93acc5d25d7341b9e4bf169788deb1658474568e85ff98d16ce2c54996d15593",
+          "hand_crop_centres_px": {
+            "l": [
+              264.0139102935791,
+              235.19536972045898
+            ],
+            "r": [
+              211.1101484298706,
+              185.6023120880127
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "0972c884ffa6193b40ed1f3a279163c87d7fbfb2905d0783352fb246ed69ad73"
+    },
+    {
+      "frame": 41,
+      "t": 0.3333333333333333,
+      "phase": "ready arms",
+      "views": {
+        "front34": {
+          "image": "front34\\f00041.png",
+          "sha256": "72ab96bd99873c0ba9c3e847ee2d82d25a0bda5c49d8965d4564b8e36dfc8501",
+          "hand_crop_centres_px": {
+            "l": [
+              262.54883766174316,
+              254.06055450439453
+            ],
+            "r": [
+              211.5493869781494,
+              155.0064468383789
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00041.png",
+          "sha256": "347732a05c53f8febf6a52d8eea5f54c196946d2c5611360f9efcefbf0933ce2",
+          "hand_crop_centres_px": {
+            "l": [
+              205.7580327987671,
+              254.06058311462402
+            ],
+            "r": [
+              266.6700267791748,
+              155.0064754486084
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00041.png",
+          "sha256": "38bfa5801f07604c9cdd0b120d4e08ad347bcd0b4186cb0f0928a739a93d27d2",
+          "hand_crop_centres_px": {
+            "l": [
+              262.5487232208252,
+              233.39807510375977
+            ],
+            "r": [
+              211.54930114746094,
+              182.4540138244629
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "8c219ed01c920e2c89010cbfef613bfb9e6ba97d233116e7d5a4e8d5e5f1fe01"
+    },
+    {
+      "frame": 49,
+      "t": 0.4,
+      "phase": "ready arms",
+      "views": {
+        "front34": {
+          "image": "front34\\f00049.png",
+          "sha256": "419d2420d95d0dffb453d86bc53108c065d64442e5fdaff82b92cb41344fc44a",
+          "hand_crop_centres_px": {
+            "l": [
+              260.1369094848633,
+              251.8858766555786
+            ],
+            "r": [
+              212.60507583618164,
+              151.10332489013672
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00049.png",
+          "sha256": "9d03c29d86e84a0fd65567713394c4b47639a546020406e24c4716760f43efbc",
+          "hand_crop_centres_px": {
+            "l": [
+              207.81031608581543,
+              251.88589096069336
+            ],
+            "r": [
+              265.9160614013672,
+              151.10332489013672
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00049.png",
+          "sha256": "483bb69a13ed08cafae19e2fae37186365b91119c1e027c15f1ec8497009c0fa",
+          "hand_crop_centres_px": {
+            "l": [
+              260.1367950439453,
+              232.09344863891602
+            ],
+            "r": [
+              212.60499000549316,
+              179.5224952697754
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "a4db5c3dedb6cd717dcdc665825e35e4a902822ce1001e5386a03b586120dfdd"
+    },
+    {
+      "frame": 57,
+      "t": 0.4666666666666667,
+      "phase": "ready arms",
+      "views": {
+        "front34": {
+          "image": "front34\\f00057.png",
+          "sha256": "90aaf84e01af3142ea1af50ca583e874e4c03b54d81a347ad6fbb84a945b20d1",
+          "hand_crop_centres_px": {
+            "l": [
+              258.6006546020508,
+              250.28380393981934
+            ],
+            "r": [
+              212.82052516937256,
+              148.54774475097656
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00057.png",
+          "sha256": "4d435306601ebe29e02f0c5312207b5a6a76f3e6e84ed6cda1db0fde6a406268",
+          "hand_crop_centres_px": {
+            "l": [
+              209.14368152618408,
+              250.28381824493408
+            ],
+            "r": [
+              265.68732261657715,
+              148.54777336120605
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00057.png",
+          "sha256": "46c6b7b05566266605aeb7f757f1980893e2c637391283cd7373d133a4a7215c",
+          "hand_crop_centres_px": {
+            "l": [
+              258.6005687713623,
+              231.1244773864746
+            ],
+            "r": [
+              212.82043933868408,
+              177.5361728668213
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "704e97ece9c0b3f6cc621b54c8c1023242425ce0740482d6274288dde4f5c539"
+    },
+    {
+      "frame": 65,
+      "t": 0.5333333333333333,
+      "phase": "ready arms",
+      "views": {
+        "front34": {
+          "image": "front34\\f00065.png",
+          "sha256": "9e00f2cb2b786481ddd187b218b11c18e34fa3a339343ce02ed0a4b57d315670",
+          "hand_crop_centres_px": {
+            "l": [
+              258.12875747680664,
+              249.655122756958
+            ],
+            "r": [
+              211.88190937042236,
+              147.93251037597656
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00065.png",
+          "sha256": "67c5f2da0e48a3ae02a025e9ae92a062d7c7bd045d479c10c9bddc55cdae7e60",
+          "hand_crop_centres_px": {
+            "l": [
+              209.55326557159424,
+              249.65513706207275
+            ],
+            "r": [
+              266.1844253540039,
+              147.93253898620605
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00065.png",
+          "sha256": "b177c797689ffd0b502742d3cd03fc5d8916ed6c64cc7c83d69e090af0db6aed",
+          "hand_crop_centres_px": {
+            "l": [
+              258.1286430358887,
+              230.72450637817383
+            ],
+            "r": [
+              211.88180923461914,
+              176.91913604736328
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "be201235cc4326edaeb181a819221fc0c7f27167785ff7a30463f7cb207e534c"
+    },
+    {
+      "frame": 73,
+      "t": 0.6,
+      "phase": "arm-led shove",
+      "views": {
+        "front34": {
+          "image": "front34\\f00073.png",
+          "sha256": "8228e2a88e28e48c44a35599f3df099b0d8ffaa295aea01830a1a8cbd15393a5",
+          "hand_crop_centres_px": {
+            "l": [
+              260.13625144958496,
+              251.6834306716919
+            ],
+            "r": [
+              214.58652019500732,
+              150.439453125
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00073.png",
+          "sha256": "32cc83e22ef482e0134216ba92bd0356b6a37f0b4c0a5f8a7593b515cdf27657",
+          "hand_crop_centres_px": {
+            "l": [
+              208.15857410430908,
+              251.68344497680664
+            ],
+            "r": [
+              264.18222427368164,
+              150.4394817352295
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00073.png",
+          "sha256": "4fa521ac8bf7171b3a9c2a783915c387e0d782142f4000372804dceaa39c22aa",
+          "hand_crop_centres_px": {
+            "l": [
+              260.1361656188965,
+              232.26751327514648
+            ],
+            "r": [
+              214.58643436431885,
+              178.7134552001953
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "5b9bda7620ec507555e86e11e46a058da53eee544528dc44e43c6645fd614c93"
+    },
+    {
+      "frame": 81,
+      "t": 0.6666666666666666,
+      "phase": "arm-led shove",
+      "views": {
+        "front34": {
+          "image": "front34\\f00081.png",
+          "sha256": "910ce40a959464dcab42c00c17734ecd419f5237e9966cbaa0b1e7df79a2d24f",
+          "hand_crop_centres_px": {
+            "l": [
+              265.3538703918457,
+              256.72139167785645
+            ],
+            "r": [
+              221.6883087158203,
+              157.0667839050293
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00081.png",
+          "sha256": "53c81c65969f4dae06ebbf704b681ecc5d8abfd1b5e9812103ab213c8a5679fe",
+          "hand_crop_centres_px": {
+            "l": [
+              204.8706579208374,
+              256.7214059829712
+            ],
+            "r": [
+              258.91530990600586,
+              157.0667839050293
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00081.png",
+          "sha256": "51622a42c3d7b1ebfd147d06b363773f105e9eb47d98d1f04b8185f363d3d40a",
+          "hand_crop_centres_px": {
+            "l": [
+              265.3537845611572,
+              236.41834259033203
+            ],
+            "r": [
+              221.68822288513184,
+              183.44947814941406
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "ab9f4be27e492acd8bd7d874fad67531030a2aca945c40155b84ab698a7876ff"
+    },
+    {
+      "frame": 89,
+      "t": 0.7333333333333333,
+      "phase": "arm-led shove",
+      "views": {
+        "front34": {
+          "image": "front34\\f00089.png",
+          "sha256": "1c4af07ec300f3332c9057f47df33b3377f8f6f3122b9d8357a7c9891f949fa9",
+          "hand_crop_centres_px": {
+            "l": [
+              272.37939834594727,
+              264.17481422424316
+            ],
+            "r": [
+              230.35759449005127,
+              166.99928283691406
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00089.png",
+          "sha256": "ff10f58ba12318f8dcb6d342d91f7bdd729f4daf3abb0fe0a9644ad7b2c73d26",
+          "hand_crop_centres_px": {
+            "l": [
+              200.24109363555908,
+              264.1748285293579
+            ],
+            "r": [
+              252.3266887664795,
+              166.99931144714355
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00089.png",
+          "sha256": "3ab3b2f922041d2c85fcb54330bf5d2a07219b7d7d1df88a43162ef5d3a05a5e",
+          "hand_crop_centres_px": {
+            "l": [
+              272.3792839050293,
+              242.31971740722656
+            ],
+            "r": [
+              230.3575086593628,
+              190.46213150024414
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "e48feb88a643e998a6ba92611ee3dedbf3969a3ebb64dcafa3e78612d9d04d65"
+    },
+    {
+      "frame": 97,
+      "t": 0.8,
+      "phase": "arm-led shove",
+      "views": {
+        "front34": {
+          "image": "front34\\f00097.png",
+          "sha256": "ae7f9d86bcb0fb27631bc57511d101e3bacca158a3b9668af97345e96472b31a",
+          "hand_crop_centres_px": {
+            "l": [
+              280.38994789123535,
+              272.9377555847168
+            ],
+            "r": [
+              240.31047821044922,
+              178.533353805542
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00097.png",
+          "sha256": "038264c60dc957da4ad0a35d56abbd79f692624d14169636e059d7b66a694c92",
+          "hand_crop_centres_px": {
+            "l": [
+              194.73376750946045,
+              272.93776988983154
+            ],
+            "r": [
+              244.94776725769043,
+              178.533353805542
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00097.png",
+          "sha256": "4fee23ad09207734f011cb0899a34e67f4aee0b82a4bde99a2c5ac8e02a6e2fd",
+          "hand_crop_centres_px": {
+            "l": [
+              280.3898334503174,
+              249.032564163208
+            ],
+            "r": [
+              240.31036376953125,
+              198.78470420837402
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "517eeffc08012421fc57df94d2d48148e6351fb228e79aa2ba666720a90b16dd"
+    },
+    {
+      "frame": 105,
+      "t": 0.8666666666666667,
+      "phase": "arm-led shove",
+      "views": {
+        "front34": {
+          "image": "front34\\f00105.png",
+          "sha256": "9c9ba464091f89e70beaf6b9ef7aaf74fad51b43b40d797590c825acb3144ad8",
+          "hand_crop_centres_px": {
+            "l": [
+              288.74759674072266,
+              281.40754222869873
+            ],
+            "r": [
+              251.5908908843994,
+              189.43591117858887
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00105.png",
+          "sha256": "ea2193cf8a73444e6874d68d22bf0453868558c6b1fc2e1c485e83b803239e77",
+          "hand_crop_centres_px": {
+            "l": [
+              189.16015148162842,
+              281.4075565338135
+            ],
+            "r": [
+              236.6650915145874,
+              189.43593978881836
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00105.png",
+          "sha256": "4d6bf646b3949b5f826b724818b03d025f2161cbc3268d0ac8d71f8fba8e7b17",
+          "hand_crop_centres_px": {
+            "l": [
+              288.7474822998047,
+              255.69351196289062
+            ],
+            "r": [
+              251.59080505371094,
+              206.66687965393066
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "3d2fa8b54673a6fa816259ee54523beeac9c1ed396097ee582467065d7ca47d1"
+    },
+    {
+      "frame": 113,
+      "t": 0.9333333333333333,
+      "phase": "arm-led shove",
+      "views": {
+        "front34": {
+          "image": "front34\\f00113.png",
+          "sha256": "9b257f683f4063553fd4fe3eec43bbff928f6ca313f776eee4ad3d1ab6afc25a",
+          "hand_crop_centres_px": {
+            "l": [
+              296.25349044799805,
+              288.60564708709717
+            ],
+            "r": [
+              259.9969482421875,
+              199.8738956451416
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00113.png",
+          "sha256": "b531c7e4c0c3925942c1b998c6cb81ba5baf0790c570702031f5edffbd3e090b",
+          "hand_crop_centres_px": {
+            "l": [
+              184.27614212036133,
+              288.60567569732666
+            ],
+            "r": [
+              230.7652759552002,
+              199.8739242553711
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00113.png",
+          "sha256": "0558921a0050bc669706865dd0ef9144ac48bc8e44e966df259f30bdf93bcb17",
+          "hand_crop_centres_px": {
+            "l": [
+              296.2533473968506,
+              261.48343563079834
+            ],
+            "r": [
+              259.996862411499,
+              214.52908515930176
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "f38a39840891cb24ae3de162ceffedde744645928b49fa265a350cced25b58f2"
+    },
+    {
+      "frame": 121,
+      "t": 1.0,
+      "phase": "arm-led shove",
+      "views": {
+        "front34": {
+          "image": "front34\\f00121.png",
+          "sha256": "7eca1b05fe39589d9e6cc16387f9e7913d6854a74154ddb3f688040d506379a9",
+          "hand_crop_centres_px": {
+            "l": [
+              301.77300453186035,
+              293.821063041687
+            ],
+            "r": [
+              266.5737533569336,
+              206.91518783569336
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00121.png",
+          "sha256": "4ac021169a6643284c199613f16b9ec040772300c79d5cb60c8fd5ce3af9bd8a",
+          "hand_crop_centres_px": {
+            "l": [
+              180.40350437164307,
+              293.8210916519165
+            ],
+            "r": [
+              225.97839832305908,
+              206.91521644592285
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00121.png",
+          "sha256": "e9dcbf14b536b2661b56bd14139a482ea1a6da24127aca1fc5a3d9f6d8ba78a5",
+          "hand_crop_centres_px": {
+            "l": [
+              301.7728900909424,
+              265.4195165634155
+            ],
+            "r": [
+              266.5736389160156,
+              219.677152633667
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "0aac6df41fbe45908311a98c493b689e7f03e946bb74dea3ab3f8b01fd89bdc1"
+    },
+    {
+      "frame": 129,
+      "t": 1.0666666666666667,
+      "phase": "arm-led shove",
+      "views": {
+        "front34": {
+          "image": "front34\\f00129.png",
+          "sha256": "4f5e96abb2e52c2338e69109a05857eb11d5c4b8933a067f60c9202142c73cd4",
+          "hand_crop_centres_px": {
+            "l": [
+              303.89808654785156,
+              295.7916498184204
+            ],
+            "r": [
+              269.28388595581055,
+              209.4316291809082
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00129.png",
+          "sha256": "213c1542aa8591964d4d9105bdb278dc229eb598266f2f63085916e38ac20a8b",
+          "hand_crop_centres_px": {
+            "l": [
+              178.9042568206787,
+              295.7916784286499
+            ],
+            "r": [
+              223.97139072418213,
+              209.4316577911377
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00129.png",
+          "sha256": "58132fa39b8f5255742eab5ed8426013ce8c3c943c9e7cab42dda91c00713f86",
+          "hand_crop_centres_px": {
+            "l": [
+              303.8979721069336,
+              266.8992233276367
+            ],
+            "r": [
+              269.28380012512207,
+              221.4777660369873
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "85a92577fc05a6be41bd7001d1b7686e5592f1e2858e96d56d6989cd6e85a82c"
+    },
+    {
+      "frame": 137,
+      "t": 1.1333333333333333,
+      "phase": "handle down / blade up",
+      "views": {
+        "front34": {
+          "image": "front34\\f00137.png",
+          "sha256": "354f8f28c3579d803f573f8ee871c679e7342436eaa3f6e509b8f926f3b5f8ae",
+          "hand_crop_centres_px": {
+            "l": [
+              302.06193923950195,
+              294.3175220489502
+            ],
+            "r": [
+              265.44888496398926,
+              208.91315460205078
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00137.png",
+          "sha256": "44564ef4c2d76e578b8c576290d0e7219e82fbdf0bc03a0ce46f39017e290287",
+          "hand_crop_centres_px": {
+            "l": [
+              179.6903944015503,
+              294.31753635406494
+            ],
+            "r": [
+              226.49238109588623,
+              208.91318321228027
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00137.png",
+          "sha256": "16458c26592d332bac99f33b22b37d53c309eebdced9b72c5e987a1ab96df33b",
+          "hand_crop_centres_px": {
+            "l": [
+              302.061824798584,
+              265.3149604797363
+            ],
+            "r": [
+              265.4487991333008,
+              220.91062545776367
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "6bee614d0bd10fe67e46aa555821620674006a42c2152fca3795bfe41b6035bc"
+    },
+    {
+      "frame": 145,
+      "t": 1.2,
+      "phase": "handle down / blade up",
+      "views": {
+        "front34": {
+          "image": "front34\\f00145.png",
+          "sha256": "d530557e5bd08d747240fac9587e18968157119229b67873b287e51084162c12",
+          "hand_crop_centres_px": {
+            "l": [
+              297.68898010253906,
+              290.3908681869507
+            ],
+            "r": [
+              257.0595932006836,
+              206.81811332702637
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00145.png",
+          "sha256": "c9fdbf4ef6ad3f84c3b49b4ee0944657f69204476276f38c5c989d0d4663cdac",
+          "hand_crop_centres_px": {
+            "l": [
+              181.35685443878174,
+              290.3908967971802
+            ],
+            "r": [
+              231.64475440979004,
+              206.81814193725586
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00145.png",
+          "sha256": "cadb74e45d815a7fd17e50a541938693ae93201b3083b8026c71dd08654bc2cc",
+          "hand_crop_centres_px": {
+            "l": [
+              297.6888656616211,
+              261.03755950927734
+            ],
+            "r": [
+              257.0594787597656,
+              218.61056327819824
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "1b999de1c3ef8db964c110fac53d9ee2adedece92e2ad4fbb32d453b257b5284"
+    },
+    {
+      "frame": 153,
+      "t": 1.2666666666666666,
+      "phase": "handle down / blade up",
+      "views": {
+        "front34": {
+          "image": "front34\\f00153.png",
+          "sha256": "0a413162fdc80f6ca3524a4eba0e2cac35139124e5b99cb32d9f1238fabd8caa",
+          "hand_crop_centres_px": {
+            "l": [
+              292.10022926330566,
+              284.784836769104
+            ],
+            "r": [
+              245.06383895874023,
+              205.26131629943848
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00153.png",
+          "sha256": "1fb65a9ffdb15da97f53522f89b6f66a83dce6c72ec7cecbbbffaacbaa174f28",
+          "hand_crop_centres_px": {
+            "l": [
+              183.1689977645874,
+              284.78485107421875
+            ],
+            "r": [
+              239.049711227417,
+              205.26131629943848
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00153.png",
+          "sha256": "a57996c6252b44ec133f546ab2186c3af091a465fc3f5022ee5da4774c65d939",
+          "hand_crop_centres_px": {
+            "l": [
+              292.1001148223877,
+              254.83313083648682
+            ],
+            "r": [
+              245.06372451782227,
+              216.4350986480713
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "7ed07255e7e035b013798eb30e629917df28755a327e067e9edaa650688f274b"
+    },
+    {
+      "frame": 161,
+      "t": 1.3333333333333333,
+      "phase": "handle down / blade up",
+      "views": {
+        "front34": {
+          "image": "front34\\f00161.png",
+          "sha256": "09f67391a1e77f77db84dfffc837cc9afed37cb4e8e495c8bb9ea568a61eafbc",
+          "hand_crop_centres_px": {
+            "l": [
+              286.37168884277344,
+              278.3376359939575
+            ],
+            "r": [
+              231.9102430343628,
+              204.83013153076172
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00161.png",
+          "sha256": "2d77c1dac49b23939a9cc2b4c0b38211a8457ca51df28cfa361f33f25068857c",
+          "hand_crop_centres_px": {
+            "l": [
+              184.39950942993164,
+              278.33765029907227
+            ],
+            "r": [
+              247.289400100708,
+              204.8301601409912
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00161.png",
+          "sha256": "c67a5d5c7b8a6e4c275ccca2f329c2a45e525675e35443be7633f583002abfbb",
+          "hand_crop_centres_px": {
+            "l": [
+              286.37157440185547,
+              247.36111164093018
+            ],
+            "r": [
+              231.91014289855957,
+              215.11802673339844
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "f5eab5b9fba8a24edef263fd3aa829fe20e9425c3a8fa0d081c5466c5bcbc086"
+    },
+    {
+      "frame": 169,
+      "t": 1.4,
+      "phase": "handle down / blade up",
+      "views": {
+        "front34": {
+          "image": "front34\\f00169.png",
+          "sha256": "9dd66607120c092fb4f0c7fcaa9e8052709ed9c6f0d687bcede2742f3a2b7b16",
+          "hand_crop_centres_px": {
+            "l": [
+              280.3431987762451,
+              272.093825340271
+            ],
+            "r": [
+              219.95005130767822,
+              205.4897689819336
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00169.png",
+          "sha256": "d9cc17829ff12135d15c8502ce61b6c239f6b50110cd7ec1c28e34d4ae7e676c",
+          "hand_crop_centres_px": {
+            "l": [
+              186.12213134765625,
+              272.09383964538574
+            ],
+            "r": [
+              254.88661766052246,
+              205.4897689819336
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00169.png",
+          "sha256": "574e695bff980be3324189b87d94106f6fb51290ffcca284082ac5b3922c004a",
+          "hand_crop_centres_px": {
+            "l": [
+              280.34308433532715,
+              240.30371189117432
+            ],
+            "r": [
+              219.949951171875,
+              214.8068904876709
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "db8e113f9a2e730ef962f1df5783aaa9e17b43a4fd221486592d891a4d81be08"
+    },
+    {
+      "frame": 177,
+      "t": 1.4666666666666666,
+      "phase": "handle down / blade up",
+      "views": {
+        "front34": {
+          "image": "front34\\f00177.png",
+          "sha256": "9c867ae74b3133bc0d701cebac8634ff7cfbf36c1b380e7a5b5f598872c5a4a8",
+          "hand_crop_centres_px": {
+            "l": [
+              275.32779693603516,
+              266.6063404083252
+            ],
+            "r": [
+              210.8393383026123,
+              206.7264461517334
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00177.png",
+          "sha256": "be1a14800fa1658e8903e6815ca3de1768e65665864dae14ec613664755d1f79",
+          "hand_crop_centres_px": {
+            "l": [
+              187.465238571167,
+              266.60635471343994
+            ],
+            "r": [
+              260.1497554779053,
+              206.7264461517334
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00177.png",
+          "sha256": "8f56a5c782f9368fe42f2d52dd5d7ba9cc41f0f93472260b8def0df82710d1ed",
+          "hand_crop_centres_px": {
+            "l": [
+              275.3276824951172,
+              234.1285514831543
+            ],
+            "r": [
+              210.83923816680908,
+              214.62913513183594
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "aad6976a32d862e40827e85cd369e860403935bb97a4b56efde63c05a524a214"
+    },
+    {
+      "frame": 185,
+      "t": 1.5333333333333334,
+      "phase": "handle down / blade up",
+      "views": {
+        "front34": {
+          "image": "front34\\f00185.png",
+          "sha256": "592f32206d913e6594e3d4e81f9f595b2c0c217e76416a6f70a2962619e1fee7",
+          "hand_crop_centres_px": {
+            "l": [
+              272.57165908813477,
+              261.9472360610962
+            ],
+            "r": [
+              205.6091022491455,
+              207.82636642456055
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00185.png",
+          "sha256": "66636d775cfa124ad6276124689cb147cb4874e45223528f6bf1051d3a0a9f6e",
+          "hand_crop_centres_px": {
+            "l": [
+              187.72840976715088,
+              261.94725036621094
+            ],
+            "r": [
+              262.8344249725342,
+              207.82639503479004
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00185.png",
+          "sha256": "fb5bc8aa9df4b01b7e19f2f81ab5b0d611abab60273fa3026f8a12cb0a706b67",
+          "hand_crop_centres_px": {
+            "l": [
+              272.5715446472168,
+              229.05881881713867
+            ],
+            "r": [
+              205.60900211334229,
+              214.50393676757812
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "b4a85b50511aefbb5332e9e8af85c34c0a059b43273e3cc19cdf04c9811cc0f9"
+    },
+    {
+      "frame": 193,
+      "t": 1.6,
+      "phase": "handle down / blade up",
+      "views": {
+        "front34": {
+          "image": "front34\\f00193.png",
+          "sha256": "3b8ddd937a2cb41ad2d9d248fbbd75db40984edf85e9470e1a5703f90716c63a",
+          "hand_crop_centres_px": {
+            "l": [
+              271.32213592529297,
+              260.4028129577637
+            ],
+            "r": [
+              203.0713176727295,
+              208.51593017578125
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00193.png",
+          "sha256": "3e799857542bef4317c990a232c8364348c315d740aa91c9476947ed2e6fb80c",
+          "hand_crop_centres_px": {
+            "l": [
+              188.0053997039795,
+              260.4028272628784
+            ],
+            "r": [
+              264.2611312866211,
+              208.51593017578125
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00193.png",
+          "sha256": "5e1ac2d4a2179ba17d0fba3de9dc60a571e7649871784c7f6706c8f69a5eaf22",
+          "hand_crop_centres_px": {
+            "l": [
+              271.3219928741455,
+              227.3335075378418
+            ],
+            "r": [
+              203.07121753692627,
+              214.6761131286621
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "dd050868901e76182876b5a4a1e5dc430cd0498f2b2269347aeb0a7f7826b1e6"
+    },
+    {
+      "frame": 201,
+      "t": 1.6666666666666667,
+      "phase": "loaded lift",
+      "views": {
+        "front34": {
+          "image": "front34\\f00201.png",
+          "sha256": "5235a6ffd6df1fe0b6b72e0321e8f4ffce92bc40e4a2ca4c5d01f35c4f9933eb",
+          "hand_crop_centres_px": {
+            "l": [
+              271.7586421966553,
+              259.3737459182739
+            ],
+            "r": [
+              202.2973108291626,
+              207.98601150512695
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00201.png",
+          "sha256": "e12a72d5fe16d5d05f31daad9ab7f161317dd4e02126e69f0aa701223d44d69d",
+          "hand_crop_centres_px": {
+            "l": [
+              187.09178924560547,
+              259.3737602233887
+            ],
+            "r": [
+              264.3981742858887,
+              207.98601150512695
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00201.png",
+          "sha256": "63d4f1c17850e2f1e7d0c84fca0016767eafb79ed050200cd207ac9582f7735e",
+          "hand_crop_centres_px": {
+            "l": [
+              271.7585277557373,
+              225.99589347839355
+            ],
+            "r": [
+              202.29722499847412,
+              213.89482498168945
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "5982fd43f6f2aeeb5eec71647b546e94f6522e6f4d14af45f03677450d3ad430"
+    },
+    {
+      "frame": 209,
+      "t": 1.7333333333333334,
+      "phase": "loaded lift",
+      "views": {
+        "front34": {
+          "image": "front34\\f00209.png",
+          "sha256": "04339a97572f0fc4f5b03f0669a64eac86f8abfe0310cd41613f205040f43fae",
+          "hand_crop_centres_px": {
+            "l": [
+              272.9550361633301,
+              256.58974170684814
+            ],
+            "r": [
+              200.43814659118652,
+              206.59893035888672
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00209.png",
+          "sha256": "a0bcdbb0db3d239e85a5bf2f6884bb1dcc58a5bcddac6fd255fe2103bfc91328",
+          "hand_crop_centres_px": {
+            "l": [
+              184.64364051818848,
+              256.5897560119629
+            ],
+            "r": [
+              264.7405529022217,
+              206.5989589691162
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00209.png",
+          "sha256": "d68d8495386d11526b4ebfc7466606f58bd1f0d49c0cf2bc63647a4b9a2e7b82",
+          "hand_crop_centres_px": {
+            "l": [
+              272.9549217224121,
+              222.40931510925293
+            ],
+            "r": [
+              200.4380464553833,
+              211.9449234008789
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "630f2749133a63e38a6117b068ac32ae17ee3c0d6f464aa2018a547d57d3ff6a"
+    },
+    {
+      "frame": 217,
+      "t": 1.8,
+      "phase": "loaded lift",
+      "views": {
+        "front34": {
+          "image": "front34\\f00217.png",
+          "sha256": "a362b0fd54de50bdb7c615a0bfc5440f5d8133dfbf5bb50d3f42f79fa3df7337",
+          "hand_crop_centres_px": {
+            "l": [
+              274.75172996520996,
+              252.47406005859375
+            ],
+            "r": [
+              199.2630386352539,
+              204.43018913269043
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00217.png",
+          "sha256": "a46f4331b9f98ca89e7cfbdfce2036b94c7519da6620b051fe2093ba09201bc5",
+          "hand_crop_centres_px": {
+            "l": [
+              181.09106540679932,
+              252.4740743637085
+            ],
+            "r": [
+              264.69085693359375,
+              204.43018913269043
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00217.png",
+          "sha256": "747fee86589e53907618b31e9d3f49f7d8dd98789550823824e968adc85d8f62",
+          "hand_crop_centres_px": {
+            "l": [
+              274.751615524292,
+              217.18817710876465
+            ],
+            "r": [
+              199.26293849945068,
+              209.49517250061035
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "24ddd0af85e3dfcc348c8f85d38d95520ee4edf8af362ff9eff5d7e34ca37b36"
+    },
+    {
+      "frame": 225,
+      "t": 1.8666666666666667,
+      "phase": "loaded lift",
+      "views": {
+        "front34": {
+          "image": "front34\\f00225.png",
+          "sha256": "00d9fe0832f71c3b00f94ce7678374da7e59247d97efc2d7e59094a853049d11",
+          "hand_crop_centres_px": {
+            "l": [
+              276.94762229919434,
+              247.48888492584229
+            ],
+            "r": [
+              196.79416179656982,
+              202.2433090209961
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00225.png",
+          "sha256": "a3675cd1c1f7af5e7805f646fa03696f784388f7c1d992be96f89cf293d18694",
+          "hand_crop_centres_px": {
+            "l": [
+              176.90035343170166,
+              247.48889923095703
+            ],
+            "r": [
+              264.7005558013916,
+              202.2433376312256
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00225.png",
+          "sha256": "ada23afa97b77026096abac76d2efaf1d731982311dec7a6c2fb547c19766b47",
+          "hand_crop_centres_px": {
+            "l": [
+              276.94753646850586,
+              210.98224639892578
+            ],
+            "r": [
+              196.79407596588135,
+              206.2306308746338
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "02f64f70d2f65c43c8f61584411e3bf27d9e2173e5ea0bcd904d6937de56b0a0"
+    },
+    {
+      "frame": 233,
+      "t": 1.9333333333333333,
+      "phase": "side toss",
+      "views": {
+        "front34": {
+          "image": "front34\\f00233.png",
+          "sha256": "6a07f817bfbaa1c0c88c4140d290b94874c76ddb744d4622739ee4db0c6043b4",
+          "hand_crop_centres_px": {
+            "l": [
+              279.2698574066162,
+              242.2091817855835
+            ],
+            "r": [
+              194.68003749847412,
+              200.05451202392578
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00233.png",
+          "sha256": "5ae099a2fb9051be4847df2c1a21cbdd91094df52a7bee2c374477b7d2ba64d4",
+          "hand_crop_centres_px": {
+            "l": [
+              172.60000705718994,
+              242.2091817855835
+            ],
+            "r": [
+              264.3211555480957,
+              200.05451202392578
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00233.png",
+          "sha256": "e883078f0311594fa7b5a5903c86a3d6c474ee3e8f5e114f385b0fb449dd8fd6",
+          "hand_crop_centres_px": {
+            "l": [
+              279.26974296569824,
+              204.53661918640137
+            ],
+            "r": [
+              194.6799373626709,
+              202.83519744873047
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "a5d207b3401f53333299ea3cb4f8195e6b277629dedd811ea8d36e0ef81fed69"
+    },
+    {
+      "frame": 241,
+      "t": 2.0,
+      "phase": "side toss",
+      "views": {
+        "front34": {
+          "image": "front34\\f00241.png",
+          "sha256": "a3c0cf06738a80140a60d86eec305d9c9cb2bbc94768b5c622e7635c396475de",
+          "hand_crop_centres_px": {
+            "l": [
+              281.38243675231934,
+              237.35652923583984
+            ],
+            "r": [
+              193.15162181854248,
+              198.14188957214355
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00241.png",
+          "sha256": "484134dd0ab023a9ff5a57df31b47eeebaa75039b97208ab114173c30e8ddb4a",
+          "hand_crop_centres_px": {
+            "l": [
+              168.7732744216919,
+              237.35655784606934
+            ],
+            "r": [
+              263.73101234436035,
+              198.14188957214355
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00241.png",
+          "sha256": "2ad21901ca9501c05e267268ec7a0b3f76c9c9f74d1efb62dc6897a31d658bf3",
+          "hand_crop_centres_px": {
+            "l": [
+              281.38232231140137,
+              198.71572494506836
+            ],
+            "r": [
+              193.15152168273926,
+              199.83718872070312
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "dc1436c7dcc76a75429ea0bd65e695ff241c54ac0d8638ff6dc9ba57905e10a0"
+    },
+    {
+      "frame": 249,
+      "t": 2.066666666666667,
+      "phase": "side toss",
+      "views": {
+        "front34": {
+          "image": "front34\\f00249.png",
+          "sha256": "64b3590de0da3b2a3e26f49420d7b4aa5c44d16528974edf169a77753f14a672",
+          "hand_crop_centres_px": {
+            "l": [
+              282.91749000549316,
+              233.7824535369873
+            ],
+            "r": [
+              191.72764778137207,
+              196.95204734802246
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00249.png",
+          "sha256": "291d079dc05faf75d4d99b1ae6f71f3c288bb123af8656216a6dc2c62150bae1",
+          "hand_crop_centres_px": {
+            "l": [
+              166.03116989135742,
+              233.7824535369873
+            ],
+            "r": [
+              263.55743408203125,
+              196.95207595825195
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00249.png",
+          "sha256": "c67cfa101842b3bedaf7098fb60ee855dda1531063b1a3677a4fd8f6f18fb892",
+          "hand_crop_centres_px": {
+            "l": [
+              282.9173755645752,
+              194.4861602783203
+            ],
+            "r": [
+              191.7275619506836,
+              197.84008026123047
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "670b4e853d9458990c76dd4f98afbb15a45372fbbd9caadd88b57b0f738a811a"
+    },
+    {
+      "frame": 257,
+      "t": 2.1333333333333333,
+      "phase": "side toss",
+      "views": {
+        "front34": {
+          "image": "front34\\f00257.png",
+          "sha256": "22b1d2b42fce18b2d0f6481c6adb77d9863cba842db752921ad825b6a2b065c0",
+          "hand_crop_centres_px": {
+            "l": [
+              283.5073757171631,
+              232.39580154418945
+            ],
+            "r": [
+              191.20882987976074,
+              196.50835990905762
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00257.png",
+          "sha256": "f3e1bda692988e9b7f1b84ff1306834da14f4fba799c708d1b6b53d43afa5515",
+          "hand_crop_centres_px": {
+            "l": [
+              164.984450340271,
+              232.39580154418945
+            ],
+            "r": [
+              263.4730052947998,
+              196.50835990905762
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00257.png",
+          "sha256": "4b8c95e65cc47bafb034eb651077ed6b8027d9a151b2dd43a69a6a39e8696b2a",
+          "hand_crop_centres_px": {
+            "l": [
+              283.5072612762451,
+              192.85749435424805
+            ],
+            "r": [
+              191.20872974395752,
+              197.08491325378418
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "dfc8f5426ef38c282147c2479bb0c100f0f2fbf39cca31fd84a6fbf33d405ce0"
+    },
+    {
+      "frame": 265,
+      "t": 2.2,
+      "phase": "side toss",
+      "views": {
+        "front34": {
+          "image": "front34\\f00265.png",
+          "sha256": "3ee2e19574550dcafc8e66d0ff7c5d05224fd7cf8c4f43c79d5990276fd53a04",
+          "hand_crop_centres_px": {
+            "l": [
+              282.8601837158203,
+              233.50510597229004
+            ],
+            "r": [
+              191.50617599487305,
+              194.98809814453125
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00265.png",
+          "sha256": "1545cb8be03e11e96ffcc0ce21d530e7774ebbfc8020ae2c58b0910b56c839d9",
+          "hand_crop_centres_px": {
+            "l": [
+              166.71582698822021,
+              233.50513458251953
+            ],
+            "r": [
+              264.3541145324707,
+              194.98812675476074
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00265.png",
+          "sha256": "ad0e5f948d40ff1bfc2c9a57262ce51cd597f2e43cc57e3e282806023a496c7d",
+          "hand_crop_centres_px": {
+            "l": [
+              282.86006927490234,
+              194.8816680908203
+            ],
+            "r": [
+              191.50607585906982,
+              196.9680118560791
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "b1a9d8d9bd79582c2d9be894487765ac68c63e1693157b6a71c26638907d8551"
+    },
+    {
+      "frame": 273,
+      "t": 2.2666666666666666,
+      "phase": "side toss",
+      "views": {
+        "front34": {
+          "image": "front34\\f00273.png",
+          "sha256": "7d9e24339eb56931ebffad9acdc9bb260ef509046ea5e68782f1780924e5c76f",
+          "hand_crop_centres_px": {
+            "l": [
+              281.14952087402344,
+              236.42200469970703
+            ],
+            "r": [
+              192.10666179656982,
+              191.02712631225586
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00273.png",
+          "sha256": "5588b7bb1ebbd2ff65db8ee77e2b233bdc2a757935fe1d097042b60411d0ba50",
+          "hand_crop_centres_px": {
+            "l": [
+              171.2766981124878,
+              236.42200469970703
+            ],
+            "r": [
+              265.81252098083496,
+              191.02712631225586
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00273.png",
+          "sha256": "bccc2c14cd49bc158b9479a7296c9a68f0e7f2ec082b8539485703417e0cc22c",
+          "hand_crop_centres_px": {
+            "l": [
+              281.149377822876,
+              200.20591735839844
+            ],
+            "r": [
+              192.1065616607666,
+              195.76377868652344
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "a01b54e80d82fc609da16fbd4b83a73e965afb24d29a1ac6387c3ee667cf92bf"
+    },
+    {
+      "frame": 281,
+      "t": 2.3333333333333335,
+      "phase": "side toss",
+      "views": {
+        "front34": {
+          "image": "front34\\f00281.png",
+          "sha256": "10a27a419eebc2205151cae329b8fe6acb613849457641bb80e11de246efbb9a",
+          "hand_crop_centres_px": {
+            "l": [
+              278.5367202758789,
+              241.16997241973877
+            ],
+            "r": [
+              192.4980640411377,
+              186.25505447387695
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00281.png",
+          "sha256": "ca0188d163f041261ba8bcaf9e693a9b7780e312238e4659098633027e6b2049",
+          "hand_crop_centres_px": {
+            "l": [
+              177.5255584716797,
+              241.16998672485352
+            ],
+            "r": [
+              269.0049648284912,
+              186.25505447387695
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00281.png",
+          "sha256": "2609c8c76669d4855d9f15facf25837201d726e44355dbd8d30fd0c7545938e3",
+          "hand_crop_centres_px": {
+            "l": [
+              278.53660583496094,
+              207.88567543029785
+            ],
+            "r": [
+              192.49797821044922,
+              195.43745040893555
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "185cb77ac0e6734d1dd148fb8a4f1ab7ac2f23b013da25d23a844c1bde3651f1"
+    },
+    {
+      "frame": 289,
+      "t": 2.4,
+      "phase": "empty recovery",
+      "views": {
+        "front34": {
+          "image": "front34\\f00289.png",
+          "sha256": "f7993e177c0e1decdc49a669d314f9cdcdaf5bb5c3bd8e62935b1ceeb52a2ef8",
+          "hand_crop_centres_px": {
+            "l": [
+              275.3731155395508,
+              246.6004228591919
+            ],
+            "r": [
+              195.49797534942627,
+              180.8434009552002
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00289.png",
+          "sha256": "8f8e59b6bc5061079b178f2811e45a2856ed81f0f89a8d43cf341f56ec457be1",
+          "hand_crop_centres_px": {
+            "l": [
+              184.86522674560547,
+              246.60043716430664
+            ],
+            "r": [
+              270.677547454834,
+              180.8434295654297
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00289.png",
+          "sha256": "3c2bbfb36c67e6b28cf3f93cbed6f4ecd15da5c94f4af84cc127c510af092bad",
+          "hand_crop_centres_px": {
+            "l": [
+              275.3730010986328,
+              216.73361778259277
+            ],
+            "r": [
+              195.49787521362305,
+              194.9359130859375
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "0af10425853296c16645bded98e0486866eef7a78865af623d50730abfbc3b55"
+    },
+    {
+      "frame": 297,
+      "t": 2.466666666666667,
+      "phase": "empty recovery",
+      "views": {
+        "front34": {
+          "image": "front34\\f00297.png",
+          "sha256": "ac439fcd2082a23be28ad1f74282c9cc2e14704ed771bdf63cbbb27924bae4e1",
+          "hand_crop_centres_px": {
+            "l": [
+              272.41567611694336,
+              251.12098217010498
+            ],
+            "r": [
+              198.07488441467285,
+              176.44832611083984
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00297.png",
+          "sha256": "7ad73b5e84ec3d492c2dcc88ebbfe5c57e318ceba39e6f56da92a03a8c731bf3",
+          "hand_crop_centres_px": {
+            "l": [
+              192.39797115325928,
+              251.12099647521973
+            ],
+            "r": [
+              272.1896553039551,
+              176.44832611083984
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00297.png",
+          "sha256": "72712356c5c7d1c763832c6ce06f0a8e8886875f45ec60f1549cab15d28ee1b6",
+          "hand_crop_centres_px": {
+            "l": [
+              272.4155616760254,
+              225.2171802520752
+            ],
+            "r": [
+              198.07479858398438,
+              194.765625
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "f427a5269ddc2d97ee92421a5897e4e29679259c5cdcfc0cc83a340415800491"
+    },
+    {
+      "frame": 305,
+      "t": 2.533333333333333,
+      "phase": "empty recovery",
+      "views": {
+        "front34": {
+          "image": "front34\\f00305.png",
+          "sha256": "f53d4823da0cbb3d11f2f579941045e4b863233f285a5b6bf1be3f65380b4c23",
+          "hand_crop_centres_px": {
+            "l": [
+              269.4187545776367,
+              255.71947574615479
+            ],
+            "r": [
+              200.90799808502197,
+              173.14899444580078
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00305.png",
+          "sha256": "07a8bb5d9f4d3ea2ff3f8a89b58eb6e1b5cbc9be565b7ab37d3d21b25b378fc5",
+          "hand_crop_centres_px": {
+            "l": [
+              199.04106616973877,
+              255.71949005126953
+            ],
+            "r": [
+              273.59785079956055,
+              173.14902305603027
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00305.png",
+          "sha256": "764230be769074e81a5c5f58d4a38d430e0c3102cbb71414078801b60789d526",
+          "hand_crop_centres_px": {
+            "l": [
+              269.41864013671875,
+              232.89974212646484
+            ],
+            "r": [
+              200.9079122543335,
+              195.48871994018555
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "8dd26d5a56ec7e6ed914b575ccf9d52d7b02c764f5ffea232841af07be7ce323"
+    },
+    {
+      "frame": 313,
+      "t": 2.6,
+      "phase": "empty recovery",
+      "views": {
+        "front34": {
+          "image": "front34\\f00313.png",
+          "sha256": "2204e456e8a09ae3f551fd9e2c04237c5cd2ecea36e7d6635991f473ba1d4526",
+          "hand_crop_centres_px": {
+            "l": [
+              267.29573249816895,
+              258.7900400161743
+            ],
+            "r": [
+              204.67170238494873,
+              170.8212947845459
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00313.png",
+          "sha256": "260e37b9cff90214460bd6caaed124478a366885684388d23ad8cf1256d16141",
+          "hand_crop_centres_px": {
+            "l": [
+              203.8113784790039,
+              258.79005432128906
+            ],
+            "r": [
+              273.336238861084,
+              170.8213233947754
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00313.png",
+          "sha256": "7bee296865c8610aa28dab51cf0946e2c38908566c8706e33301049771f369ea",
+          "hand_crop_centres_px": {
+            "l": [
+              267.295618057251,
+              238.26221466064453
+            ],
+            "r": [
+              204.67161655426025,
+              195.99223136901855
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "b22ec366c660bd1fcf7ee3c6d045da181663ffba0a8ed60380136bf5b6952b8e"
+    },
+    {
+      "frame": 321,
+      "t": 2.6666666666666665,
+      "phase": "empty recovery",
+      "views": {
+        "front34": {
+          "image": "front34\\f00321.png",
+          "sha256": "c62d2984232d1bdfa88ded0945fc5768c156d08ddd51feeb128a7bfb168df69f",
+          "hand_crop_centres_px": {
+            "l": [
+              266.7686462402344,
+              259.85454082489014
+            ],
+            "r": [
+              206.24436378479004,
+              170.01660346984863
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00321.png",
+          "sha256": "fa5f9c042b1cf330014ab8c4695bc8973a49de4114a7d187bbf20acd446d38de",
+          "hand_crop_centres_px": {
+            "l": [
+              205.26143074035645,
+              259.85456943511963
+            ],
+            "r": [
+              273.1417465209961,
+              170.01663208007812
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00321.png",
+          "sha256": "3793492a32cf853c0bf52818ddbb323c2bcf55f6156a9d5a17a7ec228aa048f2",
+          "hand_crop_centres_px": {
+            "l": [
+              266.7685317993164,
+              240.0688362121582
+            ],
+            "r": [
+              206.24426364898682,
+              196.24863624572754
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "d9c1eba66712128284e8fde14e0b4d5b1ee61c189d0549e6903fff06323f0ce5"
+    },
+    {
+      "frame": 329,
+      "t": 2.7333333333333334,
+      "phase": "recover initial",
+      "views": {
+        "front34": {
+          "image": "front34\\f00329.png",
+          "sha256": "8e7948e34baeba06c1b86c8378e580bd1f0b2e2a792b3df1e1f28437f32e6c8a",
+          "hand_crop_centres_px": {
+            "l": [
+              266.9169330596924,
+              260.00314235687256
+            ],
+            "r": [
+              206.40851497650146,
+              170.048246383667
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00329.png",
+          "sha256": "5c2e084cb1c212a216f35960b2394ababb23d4dfed6124445b6287c7182027a9",
+          "hand_crop_centres_px": {
+            "l": [
+              204.96490001678467,
+              260.0031566619873
+            ],
+            "r": [
+              272.9217338562012,
+              170.04827499389648
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00329.png",
+          "sha256": "323c6cf469d8bcae14fa2d6eb38b08696b3845cd2ebe048ea86f597b1def70c5",
+          "hand_crop_centres_px": {
+            "l": [
+              266.9168186187744,
+              240.00067234039307
+            ],
+            "r": [
+              206.40841484069824,
+              196.17499351501465
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "d1a7d5e7c0274d45c9aabbd2c316bdb2a250937fdff200dfc702a240688d4461"
+    },
+    {
+      "frame": 337,
+      "t": 2.8,
+      "phase": "recover initial",
+      "views": {
+        "front34": {
+          "image": "front34\\f00337.png",
+          "sha256": "aec853598dd01bd6f62ee7d919d02ae1a3845cc365cfe5888190f31bad93ad70",
+          "hand_crop_centres_px": {
+            "l": [
+              267.258882522583,
+              260.4260301589966
+            ],
+            "r": [
+              206.87634944915771,
+              170.14695167541504
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00337.png",
+          "sha256": "6e5e549a965af5fac74dc36bba36524716e200db4b89305908e64cb2894dac64",
+          "hand_crop_centres_px": {
+            "l": [
+              204.25276279449463,
+              260.4260444641113
+            ],
+            "r": [
+              272.2800350189209,
+              170.14698028564453
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00337.png",
+          "sha256": "0b3c96fd06e5df137cb17976c1cdb614b2d52d4b78a23d4840fc70f16ab35b19",
+          "hand_crop_centres_px": {
+            "l": [
+              267.25876808166504,
+              239.8770046234131
+            ],
+            "r": [
+              206.87626361846924,
+              195.95775604248047
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "c7199db672b57f2db7cade5dfa48354e55b209c6183b5192df4e90baba031015"
+    },
+    {
+      "frame": 345,
+      "t": 2.8666666666666667,
+      "phase": "recover initial",
+      "views": {
+        "front34": {
+          "image": "front34\\f00345.png",
+          "sha256": "a2eb4f7d398bb3dcba7a303b0d0695bfd59bd23cf4ec002af8427d08a55ce881",
+          "hand_crop_centres_px": {
+            "l": [
+              267.7712059020996,
+              261.06173515319824
+            ],
+            "r": [
+              207.53821849822998,
+              170.3203010559082
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00345.png",
+          "sha256": "05414ba891cfa5fc1d9706defe8624d7349a92f61d0eb3b903326a638243c6de",
+          "hand_crop_centres_px": {
+            "l": [
+              203.22393894195557,
+              261.061749458313
+            ],
+            "r": [
+              271.3498020172119,
+              170.3203010559082
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00345.png",
+          "sha256": "035c7a4c38c8639a2cc2432282be5cea93e7fad3b59470a078f331cb17076e39",
+          "hand_crop_centres_px": {
+            "l": [
+              267.77109146118164,
+              239.7290325164795
+            ],
+            "r": [
+              207.5381326675415,
+              195.6547451019287
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "c1b039950529733df3e91fe16c8cce09bccc4e386aa1d78b8bfaf1b97eda5384"
+    },
+    {
+      "frame": 353,
+      "t": 2.933333333333333,
+      "phase": "recover initial",
+      "views": {
+        "front34": {
+          "image": "front34\\f00353.png",
+          "sha256": "6ef2b7b3d2ec1a892c3ac30f78945c231e8c9360eb45077f0c3bf8fbf1f9dc3c",
+          "hand_crop_centres_px": {
+            "l": [
+              268.3999729156494,
+              261.84415340423584
+            ],
+            "r": [
+              208.29483032226562,
+              170.56577682495117
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00353.png",
+          "sha256": "8897bf2f39b96a3bf227370957f035c52862640420502a3ca04bd951661e5372",
+          "hand_crop_centres_px": {
+            "l": [
+              202.01335430145264,
+              261.8441677093506
+            ],
+            "r": [
+              270.2531147003174,
+              170.56577682495117
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00353.png",
+          "sha256": "9372855480e794d16274e150123053e1e38aed85efeb3e185769c6506c725caa",
+          "hand_crop_centres_px": {
+            "l": [
+              268.39985847473145,
+              239.5978832244873
+            ],
+            "r": [
+              208.2947301864624,
+              195.31262397766113
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "eaa3d7fcefd2137d48bde96af6b60e04232f28d22a1385a48c42f94ab40e6586"
+    },
+    {
+      "frame": 361,
+      "t": 3.0,
+      "phase": "recover initial",
+      "views": {
+        "front34": {
+          "image": "front34\\f00361.png",
+          "sha256": "f02c59c1d6839d040bec4036cbee899733c7c868a036e506bbd0445391c92ba2",
+          "hand_crop_centres_px": {
+            "l": [
+              269.06965255737305,
+              262.6861381530762
+            ],
+            "r": [
+              209.0489387512207,
+              170.85928916931152
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00361.png",
+          "sha256": "56d60ce5a1897fe4a773b788ddd273b0791b6c35387530af618b7ba3782fb4a0",
+          "hand_crop_centres_px": {
+            "l": [
+              200.772385597229,
+              262.6861524581909
+            ],
+            "r": [
+              269.12243843078613,
+              170.85928916931152
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00361.png",
+          "sha256": "8f6463208539ae5615edd7be2a6d2f6db63978954754d68ce3082026b7b4457d",
+          "hand_crop_centres_px": {
+            "l": [
+              269.0695381164551,
+              239.5099639892578
+            ],
+            "r": [
+              209.04885292053223,
+              194.97296333312988
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "46018ea753b103017f0657e7a10cf4e8cb87bd0e77ecec1b7cd0ff20fc2ee8aa"
+    },
+    {
+      "frame": 369,
+      "t": 3.066666666666667,
+      "phase": "recover initial",
+      "views": {
+        "front34": {
+          "image": "front34\\f00369.png",
+          "sha256": "cff0a390ba44384a9fa118175ec620560b3b26621506786936cdfd0691e20908",
+          "hand_crop_centres_px": {
+            "l": [
+              269.68451499938965,
+              263.4710741043091
+            ],
+            "r": [
+              209.70491409301758,
+              171.1530303955078
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00369.png",
+          "sha256": "c17fa76d95890aeaad1aab8257ea84fada7a421944b0f309567fe50b40fb616a",
+          "hand_crop_centres_px": {
+            "l": [
+              199.66755867004395,
+              263.4710884094238
+            ],
+            "r": [
+              268.1070041656494,
+              171.1530303955078
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00369.png",
+          "sha256": "4cb8d1d743d1171e5be990a75e095c30fa4a64d325502aef34116d1365d43f0a",
+          "hand_crop_centres_px": {
+            "l": [
+              269.6844005584717,
+              239.47053909301758
+            ],
+            "r": [
+              209.70481395721436,
+              194.67644691467285
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "65d62a5f9f3fd851cb9e992ecc02e1a999094a6ba2c7ba41cdf5698df445f8f1"
+    },
+    {
+      "frame": 377,
+      "t": 3.1333333333333333,
+      "phase": "recover initial",
+      "views": {
+        "front34": {
+          "image": "front34\\f00377.png",
+          "sha256": "78e5150aeeb2beea0e8097deecee50777489384180feb624901e96af4f477448",
+          "hand_crop_centres_px": {
+            "l": [
+              270.1369285583496,
+              264.0549087524414
+            ],
+            "r": [
+              210.16636848449707,
+              171.38174057006836
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00377.png",
+          "sha256": "f421706530ee6706062cead7a85795dae82d3dbf816442e1868033b4e5f72727",
+          "hand_crop_centres_px": {
+            "l": [
+              198.87346744537354,
+              264.05492305755615
+            ],
+            "r": [
+              267.3732662200928,
+              171.38176918029785
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00377.png",
+          "sha256": "78a02daec45d064cbbed3102738c93811cab10a7461b9d71677b414cd58f91bc",
+          "hand_crop_centres_px": {
+            "l": [
+              270.13681411743164,
+              239.4638729095459
+            ],
+            "r": [
+              210.1662826538086,
+              194.46624755859375
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "c714ca8d87f26a76c8ed6d67ab94eabf40da63dae4f5946ecb893e4dde0e9835"
+    },
+    {
+      "frame": 385,
+      "t": 3.2,
+      "phase": "complete recovery",
+      "views": {
+        "front34": {
+          "image": "front34\\f00385.png",
+          "sha256": "03b7b7018580954a40124ffdab7b1bb35a9f8a54621cf568f87fa31f7e1f2d1c",
+          "hand_crop_centres_px": {
+            "l": [
+              270.33090591430664,
+              264.27567958831787
+            ],
+            "r": [
+              210.32401084899902,
+              171.47767066955566
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "back": {
+          "image": "back\\f00385.png",
+          "sha256": "142e59de1d1844e4e14dfdbaf3af0ff0633fe80476102439ccc158e5ded12ded",
+          "hand_crop_centres_px": {
+            "l": [
+              198.55562210083008,
+              264.2756938934326
+            ],
+            "r": [
+              267.11036682128906,
+              171.47769927978516
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        },
+        "game": {
+          "image": "game\\f00385.png",
+          "sha256": "78284ebc29b0a9de15358bc62863762fdfec659138038ac1ef7ab48047cdfc0a",
+          "hand_crop_centres_px": {
+            "l": [
+              270.3307914733887,
+              239.46006774902344
+            ],
+            "r": [
+              210.3239107131958,
+              194.39626693725586
+            ]
+          },
+          "hand_crop_limit": "Projected hand-bone centre, not measured palm contact; occlusion may hide fingers."
+        }
+      },
+      "native_pose_basis_sha256": "d54fbb8ea8d4c5030f5cba3af7b547f554018f50ce4be9109f37b7b1dac5a89c"
+    }
+  ],
+  "native_image_count": 147
+}

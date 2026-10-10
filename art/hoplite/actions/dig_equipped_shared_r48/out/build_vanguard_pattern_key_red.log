@@ -1,0 +1,13 @@
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "D:\Codex-art-work\shcde-byzantine-mod\vanguard-javelin-palm-r105\vanguard_relaxed_javelin3_r105.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_smooth_dump_r47\out\hoplite_tgrip_motion.blend"
+Read blend: "D:\Codex-art-work\shcde-byzantine-mod\vanguard-javelin-palm-r105\vanguard_relaxed_javelin3_r105.blend"
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_equipped_shared_r48\build_receivers.py", line 14, in <module>
+    paint=mod('_r48_van_paint',ROOT/'art/vanguard/appearance_r132/pattern_adapter.py');dark=mod('_r48_van_dark',ROOT/'art/vanguard/team_review_r134/materials.py');pattern=next(r for r in json.loads((ROOT/'art/vanguard/appearance_r127/artwork_manifest.json').read_bytes()) if r['key']=='chi_rho');paint.install(pattern);dark.apply();paint.set_team(None)
+                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+Error: script failed, file: 'art/hoplite/actions/dig_equipped_shared_r48/build_receivers.py', exiting.
+
+Blender quit

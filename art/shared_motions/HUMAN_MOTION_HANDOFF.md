@@ -1,5 +1,41 @@
 # Shared human digging and cheer
 
+<!-- HOPLITE_R48_APPROVED_DIG_BEGIN -->
+## Current approved digging (2026-10-09, R47 approval / R48 equipped sharing)
+
+**Use `banks/dig_r47_approved.json` with `apply_dense_human_dig.py`.** The
+author approved the complete 3.2s loaded dig/toss/recovery. Approval is pinned
+in `../hoplite/actions/dig_equipped_shared_r48/R47_AUTHOR_APPROVAL.json`.
+Historical R47 pending metadata is superseded by this verdict; older R4/R5/R13
+entries below are historical/quarantined, not current transfer instructions.
+Cheer remains its separate unchanged catalog entry.
+
+The dense importer preserves all65 original body bones/fingers and coordinated
+shovel/dirt. It requires matching native rests, hierarchy, inheritance and root
+placement; it rejects incompatible rigs rather than re-solving the grips.
+Always specify the actual visible deforming rig. Vanguard uses
+`Vanguard_R73_Original_Motion_Review_Rig` (66bones including its original helper),
+not its hidden70-bone reference. Sentinel uses `Shared_Humanoid_CC0_Rig`.
+
+```powershell
+& 'C:/Program Files/Blender Foundation/Blender 4.4/blender.exe' --factory-startup -b RECEIVER.blend -t 2 --python-exit-code 1 -P art/shared_motions/apply_dense_human_dig.py -- --bank art/shared_motions/banks/dig_r47_approved.json --rig ACTUAL_RIG --out NEW_DIR/dig_body_props.blend --report NEW_DIR/transfer.json
+```
+
+This command transfers body/shovel/dirt only; fit each receiving unit's own
+equipment in that isolated copy. No ground is needed; active weapon may be
+hidden according to the unit's digging convention. Do not rewrite the approved
+arm path to fit a shield. `../hoplite/actions/dig_equipped_shared_r48/README.md`
+and `build_receivers.py` provide completed Vanguard/Sentinel fittings and
+per-unit render/mask recipes. Final Vanguard trial2 and Sentinel trial3 pass
+769 saved body/prop/mount samples and9 actual kit/body surface samples each;
+four-cardinal keys and full three-view/game loops are in their R48 `out/`.
+Their equipped appearance and export/install approval remain separate. This
+handoff does not modify either receiver chat's authority or deploy the game.
+The Hoplite's R48 equipped scene retains its exact approved body/grips/timing,
+shows the smooth Chi-Rho shield on the back, removes ground and hides spear.
+
+<!-- HOPLITE_R48_APPROVED_DIG_END -->
+
 Author direction, 2026-10-03: all characters are human-like; motion should be
 shared across them. Authoring another unit must reuse the body clip first, then
 fit its kit. Do not reconstruct a different elbow/leg path merely to fit a tool.

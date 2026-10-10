@@ -1,0 +1,58 @@
+{
+  "schema": "approved_dense_human_dig_descriptor/1",
+  "id": "dig_r47_approved",
+  "status": "AUTHOR_APPROVED_COMPLETE_3D_MOTION",
+  "approval": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/R47_AUTHOR_APPROVAL.json",
+    "sha256": "e31e40e736aaefa70d26b6347d9f141a846cc084ae970b24ba3b4b1b97f7183f"
+  },
+  "source_scene": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+    "sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+    "bytes": 35355768
+  },
+  "native_bank": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/shared_human_body_bank.json",
+    "sha256": "6d148095c528510d7234826922b8221460160999ca4bd5b95f948b35a08b33ed"
+  },
+  "native_check": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/saved_motion_checks.json",
+    "sha256": "5b975151eee242620d265531fe8680fdac86d74b5fe7bd7c62cb5cf29878bfa3"
+  },
+  "effects_check": {
+    "path": "art/hoplite/actions/dig_smooth_dump_r47/out/effects_checks.json",
+    "sha256": "749d0aefe338fdb1423ba3dc7c602eb3326e56d9ee5138540390c568437cf031"
+  },
+  "fps": 120,
+  "frames": 385,
+  "duration_s": 3.2,
+  "body_bones": 65,
+  "prop_names": [
+    "B3_Shovel",
+    "R47_Dirt_Grain_00",
+    "R47_Dirt_Grain_01",
+    "R47_Dirt_Grain_02",
+    "R47_Dirt_Grain_03",
+    "R47_Dirt_Grain_04",
+    "R47_Dirt_Grain_05",
+    "R47_Dirt_Grain_06",
+    "R47_Dirt_Grain_07",
+    "R47_Dirt_Grain_08",
+    "R47_Dirt_Grain_09",
+    "R47_Dirt_Grain_10",
+    "R47_Dirt_Grain_11",
+    "R47_Dirt_Grain_12",
+    "R47_Dirt_Grain_13"
+  ],
+  "importer": "art/shared_motions/apply_dense_human_dig.py",
+  "receiver_requirements": [
+    "Explicit actual deforming armature, matching65 native rests and hierarchy",
+    "Preserve receiver geometry/materials/weights; extra known forearm twist may follow its original parent without independent twist",
+    "Fit receivers own shield/back kit independently; hide weapons and ground",
+    "Reopened769-time body/prop comparison and multi-angle equipped review",
+    "Sprite phase remapping/reverse fill/game integration remain separate"
+  ],
+  "motion_author_approved": true,
+  "all_receivers_approved": false,
+  "installed": false
+}

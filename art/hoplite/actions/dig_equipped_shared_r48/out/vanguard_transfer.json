@@ -1,0 +1,3947 @@
+{
+  "schema": "approved_dense_dig_receiver_transfer/1",
+  "passed": true,
+  "receiver_source": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+  "receiver_sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "bank_path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_motions\\banks\\dig_r47_approved.json",
+  "bank_sha256": "8a8f3eda9c7826b0abf7d3d31815f861dd9e4dee37be41441fac261bcd3e7012",
+  "approved_source_sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+  "rest_error_max": 0.0,
+  "body_matrix_error_max": 9.5367431640625e-07,
+  "sample_count": 769,
+  "bone_count": 65,
+  "native_frames": 385,
+  "duration_s": 3.2,
+  "extra_helpers_follow_original_parent": [
+    "VANGUARD_R55_ARM_R_Twist"
+  ],
+  "muted_constraints_in_isolated_copy": [],
+  "receiver_bound_geometry_uv_weights_preserved": true,
+  "bound_mesh_hashes": {
+    "Byzantine_Mail_Front_Slit_Liner": "50002ee146157fa786bb4a97154545b40c8acfd7f584b64cdd7d45267eff47f6",
+    "Byzantine_Padded_Sleeve_L": "e31e021efb37533db3671e2343a37bdfa8d1b9bf5e3eb935d1afbfb3b24630cf",
+    "Byzantine_Padded_Sleeve_R": "660e666ff3555bff5d7421d488b8f238d7d807da892a0efda6b557b83195688c",
+    "Byzantine_Quilted_Cuirass": "5db3f2f42e3b16f48553ce97e47e787990e73a10c3ddef5124e1405c2d9210b8",
+    "CC0_Eyebrows": "9c4751c65e04d7d85a6b40238cf88f5cb7f2cedb5d6455be792a7a962ca71c68",
+    "CC0_Eyes": "b2fa66113b87e77dac84b96595a90c64d0c3731434504ecc8838b6e22ce83515",
+    "CC0_Head_Only": "c8fc5d76b4e5439b899c573edcd6a188f15d5f7b0792b0c7e99f038d624db24e",
+    "Male_Peasant_Arms": "725aa9b6c6597db248a55a14ff4ee6de2bf641c85ebd87805470a71f8a6daafa",
+    "Male_Peasant_Body": "efe0d8a9cf91246d8bf46a5247d531e4025942f81fe0ab657625e80068f493a7",
+    "Male_Peasant_Feet": "517abef8a0861a418ce76229bc55950edd81057d0d0c610e973f158f83c68a2c",
+    "Male_Peasant_Legs": "52bfc1ff900b9c4800b120f3628fcd8630898ce28b69f0e7e07b8c1b699a1c12",
+    "Shared_Humanoid_Rectangular_Buckle": "b93536f78acc428e6cdc2c94d7baf20627e1cbe5344d14a998fa2fd25bcbd86c",
+    "Sol_Lamellar_Coat": "2e6f68c0ccca9c8676931cc7f40ac9562a8b8b850203f086e9f8e5668e67bb63",
+    "Sol_Lamellar_Coat__r1_reference": "80701b2d24a683b26f99580c67549bf7d49abe40b12553427f4379e993045d61",
+    "Sol_Lamellar_Plates": "ca146fc3196132a9259cd59eda5e5fac1ae4f8d2828db119ddbf7e3d5b3f508c",
+    "Sol_Lamellar_Plates__r1_reference": "48060da42830d6a297ad18255726bc499c61d0a633b27f20f5dffe9547b44718",
+    "Vanguard_Closed_Brown_Torso_Lining_R60": "daae1eec21c24bc59e665f268b5e8eaada835fa838800752027d9d1048fbfff5",
+    "Vanguard_Fantasy_Scale_Torso_Skirt_R17": "d94fa70d7d937698cab71f006c3c878da35cb0af1d0b9998949b4c7f6e2a5fac",
+    "Vanguard_Fitted_Armhole_Lining_R21": "b5cafecf635551d43f85acf51e4ed56271051da55c566307d4f32ae21c181b73",
+    "Vanguard_Fitted_Armhole_Lining_R22": "88e68ac3ac11b315cdb7e36a31e0f2a8ada6ca176f8584845f564a17ecea1e5d",
+    "Vanguard_Fitted_Padded_Shoulders_R21": "bf02dd68dd514cac6cc26d8631a9960943cafc558d758b01a0046f5a1d45b663",
+    "Vanguard_Fitted_Padded_Shoulders_R22": "b2a39edf5b748efe4d0da8aef1fb12ccaf9071db0660578736cb5bcfebbc8d14",
+    "Vanguard_Neck_Collar_Fit_R29": "7e9089bc3294f4fabe6bb707675ae2bed4f23eaedb1ae36a0f9cc675a305ab01",
+    "Vanguard_r8_Head_With_Coif": "ceecdb49d4feda1781ac51db28e2373ea62e59ea45a5fcd07692e1b3e7298623",
+    "Vanguard_r8_Padded_Coif": "eff3eaa812912d7638a91a1df17d80bd3dbbe57678300616203d0d1aee5b93ab",
+    "Vanguard_Scale_Padded_Armhole_Lining_R17": "d1a8b0a8c18a1e35549c8be8f26c7dcd2f53f7c52ea30562fa8e6af811251a60"
+  },
+  "rows": [
+    {
+      "frame": 1.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 1.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 2.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 2.5,
+      "matrix_error": 8.046627044677734e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 3.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 3.5,
+      "matrix_error": 3.3527612686157227e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 4.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 4.5,
+      "matrix_error": 4.3213367462158203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 5.0,
+      "matrix_error": 6.854534149169922e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 5.5,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 6.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 6.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 7.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 7.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 8.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 8.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 9.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 9.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 10.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 10.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 11.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 11.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 12.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 12.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 13.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 13.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 14.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 14.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 15.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 15.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 16.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 16.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 17.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 17.5,
+      "matrix_error": 6.854534149169922e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 18.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 18.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 19.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 19.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 20.0,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 20.5,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 21.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 21.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 22.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 22.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 23.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 23.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 24.0,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 24.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 25.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 25.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 26.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 26.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 27.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 27.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 28.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 28.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 29.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 29.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 30.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 30.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 31.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 31.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 32.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 32.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 33.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 33.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 34.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 34.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 35.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 35.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 36.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 36.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 37.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 37.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 38.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 38.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 39.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 39.5,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 40.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 40.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 41.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 41.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 42.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 42.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 43.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 43.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 44.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 44.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 45.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 45.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 46.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 46.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 47.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 47.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 48.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 48.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 49.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 49.5,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 50.0,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 50.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 51.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 51.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 52.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 52.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 53.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 53.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 54.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 54.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 55.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 55.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 56.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 56.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 57.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 57.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 58.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 58.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 59.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 59.5,
+      "matrix_error": 4.6193599700927734e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 60.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 60.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 61.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 61.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 62.0,
+      "matrix_error": 7.748603820800781e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 62.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 63.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 63.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 64.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 64.5,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 65.0,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 65.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 66.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 66.5,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 67.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 67.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 68.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 68.5,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 69.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 69.5,
+      "matrix_error": 6.109476089477539e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 70.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 70.5,
+      "matrix_error": 5.21540641784668e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 71.0,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 71.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 72.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 72.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 73.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 73.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 74.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 74.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 75.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 75.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 76.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 76.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 77.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 77.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 78.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 78.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 79.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 79.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 80.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 80.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 81.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 81.5,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 82.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 82.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 83.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 83.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 84.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 84.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 85.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 85.5,
+      "matrix_error": 7.748603820800781e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 86.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 86.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 87.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 87.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 88.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 88.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 89.0,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 89.5,
+      "matrix_error": 5.513429641723633e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 90.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 90.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 91.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 91.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 92.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 92.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 93.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 93.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 94.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 94.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 95.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 95.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 96.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 96.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 97.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 97.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 98.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 98.5,
+      "matrix_error": 6.258487701416016e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 99.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 99.5,
+      "matrix_error": 3.278255533700758e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 100.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 100.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 101.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 101.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 102.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 102.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 103.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 103.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 104.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 104.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 105.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 105.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 106.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 106.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 107.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 107.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 108.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 108.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 109.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 109.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 110.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 110.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 111.0,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 111.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 112.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 112.5,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 113.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 113.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 114.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 114.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 115.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 115.5,
+      "matrix_error": 6.854534149169922e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 116.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 116.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 117.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 117.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 118.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 118.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 119.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 119.5,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 120.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 120.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 121.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 121.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 122.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 122.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 123.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 123.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 124.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 124.5,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 125.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 125.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 126.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 126.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 127.0,
+      "matrix_error": 3.0547380447387695e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 127.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 128.0,
+      "matrix_error": 7.748603820800781e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 128.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 129.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 129.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 130.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 130.5,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 131.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 131.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 132.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 132.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 133.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 133.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 134.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 134.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 135.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 135.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 136.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 136.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 137.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 137.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 138.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 138.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 139.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 139.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 140.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 140.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 141.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 141.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 142.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 142.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 143.0,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 143.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 144.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 144.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 145.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 145.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 146.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 146.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 147.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 147.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 148.0,
+      "matrix_error": 3.5762787220505743e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 148.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 149.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 149.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 150.0,
+      "matrix_error": 6.109476089477539e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 150.5,
+      "matrix_error": 8.344650268554688e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 151.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 151.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 152.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 152.5,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 153.0,
+      "matrix_error": 2.8312206268310547e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 153.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 154.0,
+      "matrix_error": 6.854534149169922e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 154.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 155.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 155.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 156.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 156.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 157.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 157.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 158.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 158.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 159.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 159.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 160.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 160.5,
+      "matrix_error": 5.513429641723633e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 161.0,
+      "matrix_error": 3.278255533700758e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 161.5,
+      "matrix_error": 2.8312206268310547e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 162.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 162.5,
+      "matrix_error": 6.407499313354492e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 163.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 163.5,
+      "matrix_error": 8.940696716308594e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 164.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 164.5,
+      "matrix_error": 6.258487701416016e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 165.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 165.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 166.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 166.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 167.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 167.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 168.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 168.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 169.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 169.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 170.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 170.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 171.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 171.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 172.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 172.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 173.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 173.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 174.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 174.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 175.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 175.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 176.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 176.5,
+      "matrix_error": 4.3213367462158203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 177.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 177.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 178.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 178.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 179.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 179.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 180.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 180.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 181.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 181.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 182.0,
+      "matrix_error": 2.3841858620698986e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 182.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 183.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 183.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 184.0,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 184.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 185.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 185.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 186.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 186.5,
+      "matrix_error": 4.023313522338867e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 187.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 187.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 188.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 188.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 189.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 189.5,
+      "matrix_error": 4.917383193969727e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 190.0,
+      "matrix_error": 3.7997961044311523e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 190.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 191.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 191.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 192.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 192.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 193.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 193.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 194.0,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 194.5,
+      "matrix_error": 6.109476089477539e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 195.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 195.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 196.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 196.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 197.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 197.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 198.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 198.5,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 199.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 199.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 200.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 200.5,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 201.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 201.5,
+      "matrix_error": 3.725290298461914e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 202.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 202.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 203.0,
+      "matrix_error": 2.8312206268310547e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 203.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 204.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 204.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 205.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 205.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 206.0,
+      "matrix_error": 4.1723252053316173e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 206.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 207.0,
+      "matrix_error": 2.2351741790771484e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 207.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 208.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 208.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 209.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 209.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 210.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 210.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 211.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 211.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 212.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 212.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 213.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 213.5,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 214.0,
+      "matrix_error": 3.203749656677246e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 214.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 215.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 215.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 216.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 216.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 217.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 217.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 218.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 218.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 219.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 219.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 220.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 220.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 221.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 221.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 222.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 222.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 223.0,
+      "matrix_error": 4.3213367462158203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 223.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 224.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 224.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 225.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 225.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 226.0,
+      "matrix_error": 4.1723252053316173e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 226.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 227.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 227.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 228.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 228.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 229.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 229.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 230.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 230.5,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 231.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 231.5,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 232.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 232.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 233.0,
+      "matrix_error": 3.2782555514643263e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 233.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 234.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 234.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 235.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 235.5,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 236.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 236.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 237.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 237.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 238.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 238.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 239.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 239.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 240.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 240.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 241.0,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 241.5,
+      "matrix_error": 7.748603820800781e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 242.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 242.5,
+      "matrix_error": 9.5367431640625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 243.0,
+      "matrix_error": 3.203749656677246e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 243.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 244.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 244.5,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 245.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 245.5,
+      "matrix_error": 3.427267074584961e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 246.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 246.5,
+      "matrix_error": 8.344650268554688e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 247.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 247.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 248.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 248.5,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 249.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 249.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 250.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 250.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 251.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 251.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 252.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 252.5,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 253.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 253.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 254.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 254.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 255.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 255.5,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 256.0,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 256.5,
+      "matrix_error": 9.5367431640625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 257.0,
+      "matrix_error": 2.9802322611387905e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 257.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 258.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 258.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 259.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 259.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 260.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 260.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 261.0,
+      "matrix_error": 3.427267074584961e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 261.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 262.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 262.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 263.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 263.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 264.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 264.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 265.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 265.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 266.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 266.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 267.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 267.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 268.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 268.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 269.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 269.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 270.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 270.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 271.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 271.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 272.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 272.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 273.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 273.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 274.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 274.5,
+      "matrix_error": 5.21540641784668e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 275.0,
+      "matrix_error": 3.688037395477295e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 275.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 276.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 276.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 277.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 277.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 278.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 278.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 279.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 279.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 280.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 280.5,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 281.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 281.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 282.0,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 282.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 283.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 283.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 284.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 284.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 285.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 285.5,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 286.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 286.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 287.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 287.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 288.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 288.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 289.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 289.5,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 290.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 290.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 291.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 291.5,
+      "matrix_error": 3.7997961044311523e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 292.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 292.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 293.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 293.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 294.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 294.5,
+      "matrix_error": 3.3527612686157227e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 295.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 295.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 296.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 296.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 297.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 297.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 298.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 298.5,
+      "matrix_error": 4.023313522338867e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 299.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 299.5,
+      "matrix_error": 6.854534149169922e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 300.0,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 300.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 301.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 301.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 302.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 302.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 303.0,
+      "matrix_error": 4.6193599700927734e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 303.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 304.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 304.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 305.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 305.5,
+      "matrix_error": 2.086162567138672e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 306.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 306.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 307.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 307.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 308.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 308.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 309.0,
+      "matrix_error": 2.5331974029541016e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 309.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 310.0,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 310.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 311.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 311.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 312.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 312.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 313.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 313.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 314.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 314.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 315.0,
+      "matrix_error": 3.576278757577711e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 315.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 316.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 316.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 317.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 317.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 318.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 318.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 319.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 319.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 320.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 320.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 321.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 321.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 322.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 322.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 323.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 323.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 324.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 324.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 325.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 325.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 326.0,
+      "matrix_error": 3.427267074584961e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 326.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 327.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 327.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 328.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 328.5,
+      "matrix_error": 4.917383193969727e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 329.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 329.5,
+      "matrix_error": 4.246830940246582e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 330.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 330.5,
+      "matrix_error": 3.7997961044311523e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 331.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 331.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 332.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 332.5,
+      "matrix_error": 2.7567148208618164e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 333.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 333.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 334.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 334.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 335.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 335.5,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 336.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 336.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 337.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 337.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 338.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 338.5,
+      "matrix_error": 3.948807716369629e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 339.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 339.5,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 340.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 340.5,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 341.0,
+      "matrix_error": 4.023313522338867e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 341.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 342.0,
+      "matrix_error": 3.8743019104003906e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 342.5,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 343.0,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 343.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 344.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 344.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 345.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 345.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 346.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 346.5,
+      "matrix_error": 6.854534149169922e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 347.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 347.5,
+      "matrix_error": 6.556510925292969e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 348.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 348.5,
+      "matrix_error": 6.258487701416016e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 349.0,
+      "matrix_error": 7.152557373046875e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 349.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 350.0,
+      "matrix_error": 3.3527612686157227e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 350.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 351.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 351.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 352.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 352.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 353.0,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 353.5,
+      "matrix_error": 6.109476089477539e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 354.0,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 354.5,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 355.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 355.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 356.0,
+      "matrix_error": 3.2782554626464844e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 356.5,
+      "matrix_error": 5.662441253662109e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 357.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 357.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 358.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 358.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 359.0,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 359.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 360.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 360.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 361.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 361.5,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 362.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 362.5,
+      "matrix_error": 4.6193599700927734e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 363.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 363.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 364.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 364.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 365.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 365.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 366.0,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 366.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 367.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 367.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 368.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 368.5,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 369.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 369.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 370.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 370.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 371.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 371.5,
+      "matrix_error": 4.470348358154297e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 372.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 372.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 373.0,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 373.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 374.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 374.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 375.0,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 375.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 376.0,
+      "matrix_error": 3.0547380447387695e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 376.5,
+      "matrix_error": 2.980232238769531e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 377.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 377.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 378.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 378.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 379.0,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 379.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 380.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 380.5,
+      "matrix_error": 5.364418029785156e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 381.0,
+      "matrix_error": 2.384185791015625e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 381.5,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 382.0,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 382.5,
+      "matrix_error": 4.76837158203125e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 383.0,
+      "matrix_error": 4.172325134277344e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 383.5,
+      "matrix_error": 5.960464477539062e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 384.0,
+      "matrix_error": 3.5762786865234375e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 384.5,
+      "matrix_error": 5.066394805908203e-07,
+      "root_error": 0.0
+    },
+    {
+      "frame": 385.0,
+      "matrix_error": 2.682209014892578e-07,
+      "root_error": 0.0
+    }
+  ],
+  "scope": "Exact65-bone source motion at whole/half native times plus original coordinated shovel/grain actions. Extra known twist helper follows its unchanged native parent with identity basis; original mesh weights retained. Receiver shield/outfit/grasp review is separate. No sprites/install. Receiver own shield/back kit fitted with one fixed spine-local assembly. No ground; own weapons hidden per native dig convention. Exact final saved motion and kit clearances still checked separately.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_dig_trial2.blend",
+    "sha256": "fd7c9299e8f17e94c202525007806dca8e744da3fef97d05273d37f82b204cab"
+  },
+  "shield_parts": [
+    "Vanguard_Kite_Shield"
+  ],
+  "spine_mounts": {
+    "Vanguard_Kite_Shield": [
+      [
+        0.9139000773429871,
+        -0.0057672858238220215,
+        -0.40589943528175354,
+        -0.0949249267578125
+      ],
+      [
+        0.403637558221817,
+        -0.09344549477100372,
+        0.9101348519325256,
+        0.1169794350862503
+      ],
+      [
+        -0.04317834973335266,
+        -0.9956079721450806,
+        -0.08307190239429474,
+        -0.3247387409210205
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "hidden_weapons": [
+    "Vanguard_Belt_Scabbard",
+    "Vanguard_Javelin_Left_A",
+    "Vanguard_Javelin_Left_B",
+    "Vanguard_Javelin_Left_C",
+    "Vanguard_Javelin_Throw",
+    "Vanguard_r5_Scabbard_Suspension",
+    "Vanguard_Sword",
+    "Vanguard_Sword_Sheathed"
+  ],
+  "removed_ground": [
+    "Ground"
+  ],
+  "equipped_author_approved": false,
+  "appearance_source": "Approved Sentinel R65 / approved Vanguard R135 paint+brightness recipes; original receiving geometry retained except its approved boss recipe."
+}

@@ -1,0 +1,4683 @@
+{
+  "schema": "r48_saved_receiver_check/1",
+  "passed": false,
+  "candidate": {
+    "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_dig_trial.blend",
+    "sha256": "13d809000c2b5d9d2e3706aa1fe5a7c27d0b1c02f46ae81e9461c88b71c3b4b8"
+  },
+  "approved_source_sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+  "sample_count": 769,
+  "body_bones": 65,
+  "pose_prop_max_error": 9.5367431640625e-07,
+  "rigid_kit_mount_max_error": 0.7752959728240967,
+  "original_bound_mesh_uv_weights_preserved": true,
+  "ground_absent": true,
+  "weapons_hidden": [
+    "Sentinel_Arrow"
+  ],
+  "rows": [
+    {
+      "frame": 1.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5456488132476807
+    },
+    {
+      "frame": 1.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5456289052963257
+    },
+    {
+      "frame": 2.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5456090569496155
+    },
+    {
+      "frame": 2.5,
+      "body_error": 8.046627044677734e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5455502271652222
+    },
+    {
+      "frame": 3.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5454912781715393
+    },
+    {
+      "frame": 3.5,
+      "body_error": 3.3527612686157227e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.545394778251648
+    },
+    {
+      "frame": 4.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.545298159122467
+    },
+    {
+      "frame": 4.5,
+      "body_error": 4.3213367462158203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5451653599739075
+    },
+    {
+      "frame": 5.0,
+      "body_error": 6.854534149169922e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5450324416160583
+    },
+    {
+      "frame": 5.5,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.544864296913147
+    },
+    {
+      "frame": 6.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5446963310241699
+    },
+    {
+      "frame": 6.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5444945693016052
+    },
+    {
+      "frame": 7.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5442928075790405
+    },
+    {
+      "frame": 7.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5440585613250732
+    },
+    {
+      "frame": 8.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5438244342803955
+    },
+    {
+      "frame": 8.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5435588359832764
+    },
+    {
+      "frame": 9.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5432933568954468
+    },
+    {
+      "frame": 9.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5429983139038086
+    },
+    {
+      "frame": 10.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.54270339012146
+    },
+    {
+      "frame": 10.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5423797369003296
+    },
+    {
+      "frame": 11.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5420563817024231
+    },
+    {
+      "frame": 11.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5417057275772095
+    },
+    {
+      "frame": 12.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5413553714752197
+    },
+    {
+      "frame": 12.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5409789681434631
+    },
+    {
+      "frame": 13.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5406028032302856
+    },
+    {
+      "frame": 13.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5402019619941711
+    },
+    {
+      "frame": 14.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5398014187812805
+    },
+    {
+      "frame": 14.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5393776893615723
+    },
+    {
+      "frame": 15.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5389542579650879
+    },
+    {
+      "frame": 15.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5385087132453918
+    },
+    {
+      "frame": 16.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5380635261535645
+    },
+    {
+      "frame": 16.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5375977754592896
+    },
+    {
+      "frame": 17.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5371324419975281
+    },
+    {
+      "frame": 17.5,
+      "body_error": 6.854534149169922e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5366476774215698
+    },
+    {
+      "frame": 18.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5361634492874146
+    },
+    {
+      "frame": 18.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5356609225273132
+    },
+    {
+      "frame": 19.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5351588726043701
+    },
+    {
+      "frame": 19.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5346402525901794
+    },
+    {
+      "frame": 20.0,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5341217517852783
+    },
+    {
+      "frame": 20.5,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5335884094238281
+    },
+    {
+      "frame": 21.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.533055305480957
+    },
+    {
+      "frame": 21.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5325082540512085
+    },
+    {
+      "frame": 22.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5319613814353943
+    },
+    {
+      "frame": 22.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5314019918441772
+    },
+    {
+      "frame": 23.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5308429598808289
+    },
+    {
+      "frame": 23.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5302723050117493
+    },
+    {
+      "frame": 24.0,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5297024846076965
+    },
+    {
+      "frame": 24.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5291221737861633
+    },
+    {
+      "frame": 25.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5285425186157227
+    },
+    {
+      "frame": 25.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5279538035392761
+    },
+    {
+      "frame": 26.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5273661613464355
+    },
+    {
+      "frame": 26.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5267704725265503
+    },
+    {
+      "frame": 27.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5261754393577576
+    },
+    {
+      "frame": 27.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5255738496780396
+    },
+    {
+      "frame": 28.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5249727964401245
+    },
+    {
+      "frame": 28.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5243667960166931
+    },
+    {
+      "frame": 29.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.523761510848999
+    },
+    {
+      "frame": 29.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.523152232170105
+    },
+    {
+      "frame": 30.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5225435495376587
+    },
+    {
+      "frame": 30.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5219321846961975
+    },
+    {
+      "frame": 31.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5213215947151184
+    },
+    {
+      "frame": 31.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5207093954086304
+    },
+    {
+      "frame": 32.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5200978517532349
+    },
+    {
+      "frame": 32.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5194860696792603
+    },
+    {
+      "frame": 33.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5188749432563782
+    },
+    {
+      "frame": 33.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5182645320892334
+    },
+    {
+      "frame": 34.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5176551342010498
+    },
+    {
+      "frame": 34.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5170477032661438
+    },
+    {
+      "frame": 35.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5164410471916199
+    },
+    {
+      "frame": 35.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5158374309539795
+    },
+    {
+      "frame": 36.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5152348279953003
+    },
+    {
+      "frame": 36.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5146363973617554
+    },
+    {
+      "frame": 37.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5140388011932373
+    },
+    {
+      "frame": 37.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5134469270706177
+    },
+    {
+      "frame": 38.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5128558278083801
+    },
+    {
+      "frame": 38.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5122711062431335
+    },
+    {
+      "frame": 39.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5116872787475586
+    },
+    {
+      "frame": 39.5,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5111114382743835
+    },
+    {
+      "frame": 40.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5105361938476562
+    },
+    {
+      "frame": 40.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5099698901176453
+    },
+    {
+      "frame": 41.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.509404182434082
+    },
+    {
+      "frame": 41.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5088489651679993
+    },
+    {
+      "frame": 42.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5082941651344299
+    },
+    {
+      "frame": 42.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5077504515647888
+    },
+    {
+      "frame": 43.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5072076916694641
+    },
+    {
+      "frame": 43.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5066771507263184
+    },
+    {
+      "frame": 44.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5061472058296204
+    },
+    {
+      "frame": 44.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5056305527687073
+    },
+    {
+      "frame": 45.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.505114734172821
+    },
+    {
+      "frame": 45.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5046132206916809
+    },
+    {
+      "frame": 46.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5041124820709229
+    },
+    {
+      "frame": 46.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.503627359867096
+    },
+    {
+      "frame": 47.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5031428337097168
+    },
+    {
+      "frame": 47.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5026748180389404
+    },
+    {
+      "frame": 48.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.502207338809967
+    },
+    {
+      "frame": 48.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5017576217651367
+    },
+    {
+      "frame": 49.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5013084411621094
+    },
+    {
+      "frame": 49.5,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.500878095626831
+    },
+    {
+      "frame": 50.0,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5004479885101318
+    },
+    {
+      "frame": 50.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5000380873680115
+    },
+    {
+      "frame": 51.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49962830543518066
+    },
+    {
+      "frame": 51.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49923962354660034
+    },
+    {
+      "frame": 52.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4988512694835663
+    },
+    {
+      "frame": 52.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49848490953445435
+    },
+    {
+      "frame": 53.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49811893701553345
+    },
+    {
+      "frame": 53.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4977759122848511
+    },
+    {
+      "frame": 54.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49743327498435974
+    },
+    {
+      "frame": 54.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.497114896774292
+    },
+    {
+      "frame": 55.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49679672718048096
+    },
+    {
+      "frame": 55.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4965035319328308
+    },
+    {
+      "frame": 56.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4962107241153717
+    },
+    {
+      "frame": 56.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49594396352767944
+    },
+    {
+      "frame": 57.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49567729234695435
+    },
+    {
+      "frame": 57.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4954380393028259
+    },
+    {
+      "frame": 58.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49519890546798706
+    },
+    {
+      "frame": 58.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49498823285102844
+    },
+    {
+      "frame": 59.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49477770924568176
+    },
+    {
+      "frame": 59.5,
+      "body_error": 4.6193599700927734e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4945965111255646
+    },
+    {
+      "frame": 60.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49441537261009216
+    },
+    {
+      "frame": 60.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4942646026611328
+    },
+    {
+      "frame": 61.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4941140115261078
+    },
+    {
+      "frame": 61.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49399513006210327
+    },
+    {
+      "frame": 62.0,
+      "body_error": 7.748603820800781e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4938761591911316
+    },
+    {
+      "frame": 62.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4937897026538849
+    },
+    {
+      "frame": 63.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4937031865119934
+    },
+    {
+      "frame": 63.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4936507046222687
+    },
+    {
+      "frame": 64.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4935980439186096
+    },
+    {
+      "frame": 64.5,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4935801327228546
+    },
+    {
+      "frame": 65.0,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4935624897480011
+    },
+    {
+      "frame": 65.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4936082661151886
+    },
+    {
+      "frame": 66.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4936540722846985
+    },
+    {
+      "frame": 66.5,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4937899112701416
+    },
+    {
+      "frame": 67.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49392569065093994
+    },
+    {
+      "frame": 67.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4941486418247223
+    },
+    {
+      "frame": 68.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49437183141708374
+    },
+    {
+      "frame": 68.5,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.494679719209671
+    },
+    {
+      "frame": 69.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49498799443244934
+    },
+    {
+      "frame": 69.5,
+      "body_error": 6.109476089477539e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.495378702878952
+    },
+    {
+      "frame": 70.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4957699477672577
+    },
+    {
+      "frame": 70.5,
+      "body_error": 5.21540641784668e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4962414503097534
+    },
+    {
+      "frame": 71.0,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4967137277126312
+    },
+    {
+      "frame": 71.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49726375937461853
+    },
+    {
+      "frame": 72.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4978151321411133
+    },
+    {
+      "frame": 72.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4984422028064728
+    },
+    {
+      "frame": 73.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.499070942401886
+    },
+    {
+      "frame": 73.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49977317452430725
+    },
+    {
+      "frame": 74.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5004775524139404
+    },
+    {
+      "frame": 74.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5012532472610474
+    },
+    {
+      "frame": 75.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5020316243171692
+    },
+    {
+      "frame": 75.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5028791427612305
+    },
+    {
+      "frame": 76.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5037299990653992
+    },
+    {
+      "frame": 76.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.504647970199585
+    },
+    {
+      "frame": 77.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.505569577217102
+    },
+    {
+      "frame": 77.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5065560936927795
+    },
+    {
+      "frame": 78.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5075469017028809
+    },
+    {
+      "frame": 78.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5086004137992859
+    },
+    {
+      "frame": 79.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5096585750579834
+    },
+    {
+      "frame": 79.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.510777473449707
+    },
+    {
+      "frame": 80.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5119013786315918
+    },
+    {
+      "frame": 80.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5130839347839355
+    },
+    {
+      "frame": 81.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5142720341682434
+    },
+    {
+      "frame": 81.5,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5155161619186401
+    },
+    {
+      "frame": 82.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5167659521102905
+    },
+    {
+      "frame": 82.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5180702209472656
+    },
+    {
+      "frame": 83.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5193802118301392
+    },
+    {
+      "frame": 83.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5207422375679016
+    },
+    {
+      "frame": 84.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5221107006072998
+    },
+    {
+      "frame": 84.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5235280394554138
+    },
+    {
+      "frame": 85.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5249523520469666
+    },
+    {
+      "frame": 85.5,
+      "body_error": 7.748603820800781e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5282715559005737
+    },
+    {
+      "frame": 86.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5320461988449097
+    },
+    {
+      "frame": 86.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5359032154083252
+    },
+    {
+      "frame": 87.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5397489070892334
+    },
+    {
+      "frame": 87.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5436673164367676
+    },
+    {
+      "frame": 88.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5475738048553467
+    },
+    {
+      "frame": 88.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5515435338020325
+    },
+    {
+      "frame": 89.0,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5555006265640259
+    },
+    {
+      "frame": 89.5,
+      "body_error": 5.513429641723633e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5595113039016724
+    },
+    {
+      "frame": 90.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5635089874267578
+    },
+    {
+      "frame": 90.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5675511360168457
+    },
+    {
+      "frame": 91.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5715794563293457
+    },
+    {
+      "frame": 91.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5756433606147766
+    },
+    {
+      "frame": 92.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5796930193901062
+    },
+    {
+      "frame": 92.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5837688446044922
+    },
+    {
+      "frame": 93.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5878300666809082
+    },
+    {
+      "frame": 93.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5919085741043091
+    },
+    {
+      "frame": 94.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5959717035293579
+    },
+    {
+      "frame": 94.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6000440716743469
+    },
+    {
+      "frame": 95.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6041009426116943
+    },
+    {
+      "frame": 95.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6081580519676208
+    },
+    {
+      "frame": 96.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.612199068069458
+    },
+    {
+      "frame": 96.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6162323951721191
+    },
+    {
+      "frame": 97.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6202494502067566
+    },
+    {
+      "frame": 97.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6242504715919495
+    },
+    {
+      "frame": 98.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6282346248626709
+    },
+    {
+      "frame": 98.5,
+      "body_error": 6.258487701416016e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6321950554847717
+    },
+    {
+      "frame": 99.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.636138916015625
+    },
+    {
+      "frame": 99.5,
+      "body_error": 3.278255533700758e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6400508880615234
+    },
+    {
+      "frame": 100.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6439464092254639
+    },
+    {
+      "frame": 100.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6478024125099182
+    },
+    {
+      "frame": 101.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6516419649124146
+    },
+    {
+      "frame": 101.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6554345488548279
+    },
+    {
+      "frame": 102.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6592108011245728
+    },
+    {
+      "frame": 102.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6629334092140198
+    },
+    {
+      "frame": 103.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6666391491889954
+    },
+    {
+      "frame": 103.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6702842116355896
+    },
+    {
+      "frame": 104.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6739132404327393
+    },
+    {
+      "frame": 104.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6774746179580688
+    },
+    {
+      "frame": 105.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6810203790664673
+    },
+    {
+      "frame": 105.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6844916343688965
+    },
+    {
+      "frame": 106.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.687947690486908
+    },
+    {
+      "frame": 106.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6913231611251831
+    },
+    {
+      "frame": 107.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6946837902069092
+    },
+    {
+      "frame": 107.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6979576349258423
+    },
+    {
+      "frame": 108.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7012168169021606
+    },
+    {
+      "frame": 108.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7043837308883667
+    },
+    {
+      "frame": 109.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7075366377830505
+    },
+    {
+      "frame": 109.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7105910181999207
+    },
+    {
+      "frame": 110.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.713632345199585
+    },
+    {
+      "frame": 110.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7165696024894714
+    },
+    {
+      "frame": 111.0,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.719494104385376
+    },
+    {
+      "frame": 111.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7223093509674072
+    },
+    {
+      "frame": 112.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7251124978065491
+    },
+    {
+      "frame": 112.5,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7278010249137878
+    },
+    {
+      "frame": 113.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7304784655570984
+    },
+    {
+      "frame": 113.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7330362200737
+    },
+    {
+      "frame": 114.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7355834245681763
+    },
+    {
+      "frame": 114.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7380058765411377
+    },
+    {
+      "frame": 115.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7404187917709351
+    },
+    {
+      "frame": 115.5,
+      "body_error": 6.854534149169922e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7427018880844116
+    },
+    {
+      "frame": 116.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7449765205383301
+    },
+    {
+      "frame": 116.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7471163272857666
+    },
+    {
+      "frame": 117.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.749248206615448
+    },
+    {
+      "frame": 117.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7512408494949341
+    },
+    {
+      "frame": 118.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7532265186309814
+    },
+    {
+      "frame": 118.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7550680041313171
+    },
+    {
+      "frame": 119.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.756903350353241
+    },
+    {
+      "frame": 119.5,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7585897445678711
+    },
+    {
+      "frame": 120.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.760270893573761
+    },
+    {
+      "frame": 120.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7617985010147095
+    },
+    {
+      "frame": 121.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7633217573165894
+    },
+    {
+      "frame": 121.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7646864056587219
+    },
+    {
+      "frame": 122.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7660475373268127
+    },
+    {
+      "frame": 122.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7672454118728638
+    },
+    {
+      "frame": 123.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7684405446052551
+    },
+    {
+      "frame": 123.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7694672346115112
+    },
+    {
+      "frame": 124.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7704917788505554
+    },
+    {
+      "frame": 124.5,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7713426351547241
+    },
+    {
+      "frame": 125.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7721924781799316
+    },
+    {
+      "frame": 125.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.772863507270813
+    },
+    {
+      "frame": 126.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7735337018966675
+    },
+    {
+      "frame": 126.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7740195393562317
+    },
+    {
+      "frame": 127.0,
+      "body_error": 3.0547380447387695e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7745050191879272
+    },
+    {
+      "frame": 127.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7748007774353027
+    },
+    {
+      "frame": 128.0,
+      "body_error": 7.748603820800781e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7750961780548096
+    },
+    {
+      "frame": 128.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7751960754394531
+    },
+    {
+      "frame": 129.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7752959728240967
+    },
+    {
+      "frame": 129.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.775268018245697
+    },
+    {
+      "frame": 130.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7752402424812317
+    },
+    {
+      "frame": 130.5,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7751573324203491
+    },
+    {
+      "frame": 131.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7750745415687561
+    },
+    {
+      "frame": 131.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7749389410018921
+    },
+    {
+      "frame": 132.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7748031616210938
+    },
+    {
+      "frame": 132.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7746161818504333
+    },
+    {
+      "frame": 133.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.774429202079773
+    },
+    {
+      "frame": 133.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.774192214012146
+    },
+    {
+      "frame": 134.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7739553451538086
+    },
+    {
+      "frame": 134.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7736706733703613
+    },
+    {
+      "frame": 135.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7733855247497559
+    },
+    {
+      "frame": 135.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7730542421340942
+    },
+    {
+      "frame": 136.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7727230787277222
+    },
+    {
+      "frame": 136.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7723470330238342
+    },
+    {
+      "frame": 137.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7719706892967224
+    },
+    {
+      "frame": 137.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7715513110160828
+    },
+    {
+      "frame": 138.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7711316347122192
+    },
+    {
+      "frame": 138.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7706708312034607
+    },
+    {
+      "frame": 139.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.770209550857544
+    },
+    {
+      "frame": 139.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.769708514213562
+    },
+    {
+      "frame": 140.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7692071199417114
+    },
+    {
+      "frame": 140.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7686675190925598
+    },
+    {
+      "frame": 141.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.76812744140625
+    },
+    {
+      "frame": 141.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.767551064491272
+    },
+    {
+      "frame": 142.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7669742703437805
+    },
+    {
+      "frame": 142.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7663624882698059
+    },
+    {
+      "frame": 143.0,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7657498717308044
+    },
+    {
+      "frame": 143.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7651041746139526
+    },
+    {
+      "frame": 144.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7644579410552979
+    },
+    {
+      "frame": 144.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7637802362442017
+    },
+    {
+      "frame": 145.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7631016373634338
+    },
+    {
+      "frame": 145.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7623933553695679
+    },
+    {
+      "frame": 146.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7616841197013855
+    },
+    {
+      "frame": 146.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7609466314315796
+    },
+    {
+      "frame": 147.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7602081298828125
+    },
+    {
+      "frame": 147.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7594431638717651
+    },
+    {
+      "frame": 148.0,
+      "body_error": 3.5762787220505743e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7586772441864014
+    },
+    {
+      "frame": 148.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7578867077827454
+    },
+    {
+      "frame": 149.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7570947408676147
+    },
+    {
+      "frame": 149.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7562799453735352
+    },
+    {
+      "frame": 150.0,
+      "body_error": 6.109476089477539e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7554637789726257
+    },
+    {
+      "frame": 150.5,
+      "body_error": 8.344650268554688e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7546262741088867
+    },
+    {
+      "frame": 151.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7537876963615417
+    },
+    {
+      "frame": 151.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7529295682907104
+    },
+    {
+      "frame": 152.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7520699501037598
+    },
+    {
+      "frame": 152.5,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7511926293373108
+    },
+    {
+      "frame": 153.0,
+      "body_error": 2.8312206268310547e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7503137588500977
+    },
+    {
+      "frame": 153.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7494189739227295
+    },
+    {
+      "frame": 154.0,
+      "body_error": 6.854534149169922e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7485226392745972
+    },
+    {
+      "frame": 154.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7476119995117188
+    },
+    {
+      "frame": 155.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.746699869632721
+    },
+    {
+      "frame": 155.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7457752823829651
+    },
+    {
+      "frame": 156.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7448490262031555
+    },
+    {
+      "frame": 156.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7439122796058655
+    },
+    {
+      "frame": 157.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7429738640785217
+    },
+    {
+      "frame": 157.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7420266270637512
+    },
+    {
+      "frame": 158.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7410780191421509
+    },
+    {
+      "frame": 158.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7401220798492432
+    },
+    {
+      "frame": 159.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7391647100448608
+    },
+    {
+      "frame": 159.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7382021546363831
+    },
+    {
+      "frame": 160.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7372382283210754
+    },
+    {
+      "frame": 160.5,
+      "body_error": 5.513429641723633e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7362706661224365
+    },
+    {
+      "frame": 161.0,
+      "body_error": 3.278255533700758e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7353011965751648
+    },
+    {
+      "frame": 161.5,
+      "body_error": 2.8312206268310547e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7343307733535767
+    },
+    {
+      "frame": 162.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7333586812019348
+    },
+    {
+      "frame": 162.5,
+      "body_error": 6.407499313354492e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7323869466781616
+    },
+    {
+      "frame": 163.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7314140796661377
+    },
+    {
+      "frame": 163.5,
+      "body_error": 8.940696716308594e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.730443000793457
+    },
+    {
+      "frame": 164.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7294706702232361
+    },
+    {
+      "frame": 164.5,
+      "body_error": 6.258487701416016e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7285027503967285
+    },
+    {
+      "frame": 165.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7275332808494568
+    },
+    {
+      "frame": 165.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7265702486038208
+    },
+    {
+      "frame": 166.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7256055474281311
+    },
+    {
+      "frame": 166.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7246489524841309
+    },
+    {
+      "frame": 167.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7236908078193665
+    },
+    {
+      "frame": 167.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7227431535720825
+    },
+    {
+      "frame": 168.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7217941880226135
+    },
+    {
+      "frame": 168.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7208573818206787
+    },
+    {
+      "frame": 169.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7199193239212036
+    },
+    {
+      "frame": 169.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.718995213508606
+    },
+    {
+      "frame": 170.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7180697917938232
+    },
+    {
+      "frame": 170.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7171609997749329
+    },
+    {
+      "frame": 171.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7162506580352783
+    },
+    {
+      "frame": 171.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7153590321540833
+    },
+    {
+      "frame": 172.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7144660353660583
+    },
+    {
+      "frame": 172.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7135932445526123
+    },
+    {
+      "frame": 173.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7127195596694946
+    },
+    {
+      "frame": 173.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.711868166923523
+    },
+    {
+      "frame": 174.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.711016058921814
+    },
+    {
+      "frame": 174.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7101881504058838
+    },
+    {
+      "frame": 175.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7093594670295715
+    },
+    {
+      "frame": 175.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.70855712890625
+    },
+    {
+      "frame": 176.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7077541351318359
+    },
+    {
+      "frame": 176.5,
+      "body_error": 4.3213367462158203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7069796323776245
+    },
+    {
+      "frame": 177.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7062045335769653
+    },
+    {
+      "frame": 177.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7054599523544312
+    },
+    {
+      "frame": 178.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7047150135040283
+    },
+    {
+      "frame": 178.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7040027976036072
+    },
+    {
+      "frame": 179.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7032901048660278
+    },
+    {
+      "frame": 179.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7026125192642212
+    },
+    {
+      "frame": 180.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7019340395927429
+    },
+    {
+      "frame": 180.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.701292872428894
+    },
+    {
+      "frame": 181.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7006509900093079
+    },
+    {
+      "frame": 181.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.7000488042831421
+    },
+    {
+      "frame": 182.0,
+      "body_error": 2.3841858620698986e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6994458436965942
+    },
+    {
+      "frame": 182.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6988844275474548
+    },
+    {
+      "frame": 183.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6983227729797363
+    },
+    {
+      "frame": 183.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6978046298027039
+    },
+    {
+      "frame": 184.0,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6972860097885132
+    },
+    {
+      "frame": 184.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6968133449554443
+    },
+    {
+      "frame": 185.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6963403224945068
+    },
+    {
+      "frame": 185.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6959150433540344
+    },
+    {
+      "frame": 186.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6954897046089172
+    },
+    {
+      "frame": 186.5,
+      "body_error": 4.023313522338867e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6951141357421875
+    },
+    {
+      "frame": 187.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6947386264801025
+    },
+    {
+      "frame": 187.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6944152116775513
+    },
+    {
+      "frame": 188.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6940915584564209
+    },
+    {
+      "frame": 188.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.69382244348526
+    },
+    {
+      "frame": 189.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6935527920722961
+    },
+    {
+      "frame": 189.5,
+      "body_error": 4.917383193969727e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6933396458625793
+    },
+    {
+      "frame": 190.0,
+      "body_error": 3.7997961044311523e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6931262016296387
+    },
+    {
+      "frame": 190.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6929712295532227
+    },
+    {
+      "frame": 191.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6928162574768066
+    },
+    {
+      "frame": 191.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.692721962928772
+    },
+    {
+      "frame": 192.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.692627489566803
+    },
+    {
+      "frame": 192.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6925956606864929
+    },
+    {
+      "frame": 193.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6925638318061829
+    },
+    {
+      "frame": 193.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.692490816116333
+    },
+    {
+      "frame": 194.0,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6924179792404175
+    },
+    {
+      "frame": 194.5,
+      "body_error": 6.109476089477539e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6922018527984619
+    },
+    {
+      "frame": 195.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6919856667518616
+    },
+    {
+      "frame": 195.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.691631019115448
+    },
+    {
+      "frame": 196.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6912764310836792
+    },
+    {
+      "frame": 196.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.690787672996521
+    },
+    {
+      "frame": 197.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6902985572814941
+    },
+    {
+      "frame": 197.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6896793842315674
+    },
+    {
+      "frame": 198.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6890596747398376
+    },
+    {
+      "frame": 198.5,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6883144974708557
+    },
+    {
+      "frame": 199.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6875684261322021
+    },
+    {
+      "frame": 199.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6867011785507202
+    },
+    {
+      "frame": 200.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6858327984809875
+    },
+    {
+      "frame": 200.5,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6848470568656921
+    },
+    {
+      "frame": 201.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6838604211807251
+    },
+    {
+      "frame": 201.5,
+      "body_error": 3.725290298461914e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6827596426010132
+    },
+    {
+      "frame": 202.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6816577315330505
+    },
+    {
+      "frame": 202.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6804465651512146
+    },
+    {
+      "frame": 203.0,
+      "body_error": 2.8312206268310547e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6792336106300354
+    },
+    {
+      "frame": 203.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6779154539108276
+    },
+    {
+      "frame": 204.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6765949726104736
+    },
+    {
+      "frame": 204.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6751736402511597
+    },
+    {
+      "frame": 205.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6737496256828308
+    },
+    {
+      "frame": 205.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6722281575202942
+    },
+    {
+      "frame": 206.0,
+      "body_error": 4.1723252053316173e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6707041263580322
+    },
+    {
+      "frame": 206.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6690868139266968
+    },
+    {
+      "frame": 207.0,
+      "body_error": 2.2351741790771484e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6674667000770569
+    },
+    {
+      "frame": 207.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6657572388648987
+    },
+    {
+      "frame": 208.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6640443801879883
+    },
+    {
+      "frame": 208.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6622467637062073
+    },
+    {
+      "frame": 209.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6604451537132263
+    },
+    {
+      "frame": 209.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6585630774497986
+    },
+    {
+      "frame": 210.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.656676709651947
+    },
+    {
+      "frame": 210.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6547137498855591
+    },
+    {
+      "frame": 211.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.652746319770813
+    },
+    {
+      "frame": 211.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6507066488265991
+    },
+    {
+      "frame": 212.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6486623287200928
+    },
+    {
+      "frame": 212.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6465495824813843
+    },
+    {
+      "frame": 213.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6444321274757385
+    },
+    {
+      "frame": 213.5,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6422509551048279
+    },
+    {
+      "frame": 214.0,
+      "body_error": 3.203749656677246e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.640064537525177
+    },
+    {
+      "frame": 214.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6378188133239746
+    },
+    {
+      "frame": 215.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6355676651000977
+    },
+    {
+      "frame": 215.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6332616209983826
+    },
+    {
+      "frame": 216.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.630949854850769
+    },
+    {
+      "frame": 216.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6285874247550964
+    },
+    {
+      "frame": 217.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6262195706367493
+    },
+    {
+      "frame": 217.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6238061785697937
+    },
+    {
+      "frame": 218.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6213868260383606
+    },
+    {
+      "frame": 218.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6189260482788086
+    },
+    {
+      "frame": 219.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6164593696594238
+    },
+    {
+      "frame": 219.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.613956093788147
+    },
+    {
+      "frame": 220.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.611446738243103
+    },
+    {
+      "frame": 220.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.608906090259552
+    },
+    {
+      "frame": 221.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6063590049743652
+    },
+    {
+      "frame": 221.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6037852764129639
+    },
+    {
+      "frame": 222.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.6012052297592163
+    },
+    {
+      "frame": 222.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5986035466194153
+    },
+    {
+      "frame": 223.0,
+      "body_error": 4.3213367462158203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5959957838058472
+    },
+    {
+      "frame": 223.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5933712124824524
+    },
+    {
+      "frame": 224.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5907403230667114
+    },
+    {
+      "frame": 224.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5880980491638184
+    },
+    {
+      "frame": 225.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.58544921875
+    },
+    {
+      "frame": 225.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5827943086624146
+    },
+    {
+      "frame": 226.0,
+      "body_error": 4.1723252053316173e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.580133318901062
+    },
+    {
+      "frame": 226.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.577471137046814
+    },
+    {
+      "frame": 227.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5748029351234436
+    },
+    {
+      "frame": 227.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5721389055252075
+    },
+    {
+      "frame": 228.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5694690346717834
+    },
+    {
+      "frame": 228.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5668085217475891
+    },
+    {
+      "frame": 229.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5641424655914307
+    },
+    {
+      "frame": 229.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5614916086196899
+    },
+    {
+      "frame": 230.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.558834969997406
+    },
+    {
+      "frame": 230.5,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5561990737915039
+    },
+    {
+      "frame": 231.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5535573959350586
+    },
+    {
+      "frame": 231.5,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5509424209594727
+    },
+    {
+      "frame": 232.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5483220219612122
+    },
+    {
+      "frame": 232.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5457338094711304
+    },
+    {
+      "frame": 233.0,
+      "body_error": 3.2782555514643263e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5431405901908875
+    },
+    {
+      "frame": 233.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5405846834182739
+    },
+    {
+      "frame": 234.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5380235910415649
+    },
+    {
+      "frame": 234.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5355063676834106
+    },
+    {
+      "frame": 235.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5329844951629639
+    },
+    {
+      "frame": 235.5,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5305119156837463
+    },
+    {
+      "frame": 236.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5280349254608154
+    },
+    {
+      "frame": 236.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.525613009929657
+    },
+    {
+      "frame": 237.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5231871604919434
+    },
+    {
+      "frame": 237.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5208223462104797
+    },
+    {
+      "frame": 238.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5184532999992371
+    },
+    {
+      "frame": 238.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5161517858505249
+    },
+    {
+      "frame": 239.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5138465762138367
+    },
+    {
+      "frame": 239.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5116145610809326
+    },
+    {
+      "frame": 240.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5093787312507629
+    },
+    {
+      "frame": 240.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5072222948074341
+    },
+    {
+      "frame": 241.0,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5050625801086426
+    },
+    {
+      "frame": 241.5,
+      "body_error": 7.748603820800781e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5029881596565247
+    },
+    {
+      "frame": 242.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5009108781814575
+    },
+    {
+      "frame": 242.5,
+      "body_error": 9.5367431640625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49892473220825195
+    },
+    {
+      "frame": 243.0,
+      "body_error": 3.203749656677246e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49693575501441956
+    },
+    {
+      "frame": 243.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4950447678565979
+    },
+    {
+      "frame": 244.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.493150919675827
+    },
+    {
+      "frame": 244.5,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4913608133792877
+    },
+    {
+      "frame": 245.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.489568293094635
+    },
+    {
+      "frame": 245.5,
+      "body_error": 3.427267074584961e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4878852963447571
+    },
+    {
+      "frame": 246.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4862005412578583
+    },
+    {
+      "frame": 246.5,
+      "body_error": 8.344650268554688e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48463165760040283
+    },
+    {
+      "frame": 247.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48306113481521606
+    },
+    {
+      "frame": 247.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48161202669143677
+    },
+    {
+      "frame": 248.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48016172647476196
+    },
+    {
+      "frame": 248.5,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4788389801979065
+    },
+    {
+      "frame": 249.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.477515310049057
+    },
+    {
+      "frame": 249.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47632530331611633
+    },
+    {
+      "frame": 250.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4751344919204712
+    },
+    {
+      "frame": 250.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47408366203308105
+    },
+    {
+      "frame": 251.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47303199768066406
+    },
+    {
+      "frame": 251.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4721263349056244
+    },
+    {
+      "frame": 252.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.471219927072525
+    },
+    {
+      "frame": 252.5,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47046536207199097
+    },
+    {
+      "frame": 253.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46971040964126587
+    },
+    {
+      "frame": 253.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4691131114959717
+    },
+    {
+      "frame": 254.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46851569414138794
+    },
+    {
+      "frame": 254.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4680819809436798
+    },
+    {
+      "frame": 255.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4676479995250702
+    },
+    {
+      "frame": 255.5,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46738332509994507
+    },
+    {
+      "frame": 256.0,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4671187102794647
+    },
+    {
+      "frame": 256.5,
+      "body_error": 9.5367431640625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4670291841030121
+    },
+    {
+      "frame": 257.0,
+      "body_error": 2.9802322611387905e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4669397175312042
+    },
+    {
+      "frame": 257.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4669452905654907
+    },
+    {
+      "frame": 258.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4669508934020996
+    },
+    {
+      "frame": 258.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4669673442840576
+    },
+    {
+      "frame": 259.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4669839143753052
+    },
+    {
+      "frame": 259.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46701106429100037
+    },
+    {
+      "frame": 260.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46703821420669556
+    },
+    {
+      "frame": 260.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4670756459236145
+    },
+    {
+      "frame": 261.0,
+      "body_error": 3.427267074584961e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46711310744285583
+    },
+    {
+      "frame": 261.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46716028451919556
+    },
+    {
+      "frame": 262.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4672076404094696
+    },
+    {
+      "frame": 262.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.467264324426651
+    },
+    {
+      "frame": 263.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4673210680484772
+    },
+    {
+      "frame": 263.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4673870801925659
+    },
+    {
+      "frame": 264.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46745315194129944
+    },
+    {
+      "frame": 264.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4675278663635254
+    },
+    {
+      "frame": 265.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4676024615764618
+    },
+    {
+      "frame": 265.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46768587827682495
+    },
+    {
+      "frame": 266.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4677692949771881
+    },
+    {
+      "frame": 266.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4678605794906616
+    },
+    {
+      "frame": 267.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4679518938064575
+    },
+    {
+      "frame": 267.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4680509865283966
+    },
+    {
+      "frame": 268.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46815019845962524
+    },
+    {
+      "frame": 268.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46825677156448364
+    },
+    {
+      "frame": 269.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4683634042739868
+    },
+    {
+      "frame": 269.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46847689151763916
+    },
+    {
+      "frame": 270.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46859025955200195
+    },
+    {
+      "frame": 270.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4687105417251587
+    },
+    {
+      "frame": 271.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4688309133052826
+    },
+    {
+      "frame": 271.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4689575731754303
+    },
+    {
+      "frame": 272.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4690842032432556
+    },
+    {
+      "frame": 272.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.46921661496162415
+    },
+    {
+      "frame": 273.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.469349205493927
+    },
+    {
+      "frame": 273.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4694874584674835
+    },
+    {
+      "frame": 274.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4696255922317505
+    },
+    {
+      "frame": 274.5,
+      "body_error": 5.21540641784668e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4697689414024353
+    },
+    {
+      "frame": 275.0,
+      "body_error": 3.688037395477295e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4699123501777649
+    },
+    {
+      "frame": 275.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4700608253479004
+    },
+    {
+      "frame": 276.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47020936012268066
+    },
+    {
+      "frame": 276.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47036224603652954
+    },
+    {
+      "frame": 277.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4705151617527008
+    },
+    {
+      "frame": 277.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4706723690032959
+    },
+    {
+      "frame": 278.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47082945704460144
+    },
+    {
+      "frame": 278.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47099027037620544
+    },
+    {
+      "frame": 279.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.471151202917099
+    },
+    {
+      "frame": 279.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4713156223297119
+    },
+    {
+      "frame": 280.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4714801609516144
+    },
+    {
+      "frame": 280.5,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.471647709608078
+    },
+    {
+      "frame": 281.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4718153178691864
+    },
+    {
+      "frame": 281.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47198566794395447
+    },
+    {
+      "frame": 282.0,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4721561074256897
+    },
+    {
+      "frame": 282.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4723288416862488
+    },
+    {
+      "frame": 283.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4725014865398407
+    },
+    {
+      "frame": 283.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47267645597457886
+    },
+    {
+      "frame": 284.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47285133600234985
+    },
+    {
+      "frame": 284.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4730279743671417
+    },
+    {
+      "frame": 285.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4732046127319336
+    },
+    {
+      "frame": 285.5,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4733825922012329
+    },
+    {
+      "frame": 286.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4738394618034363
+    },
+    {
+      "frame": 286.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4745289981365204
+    },
+    {
+      "frame": 287.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4752185344696045
+    },
+    {
+      "frame": 287.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4759107828140259
+    },
+    {
+      "frame": 288.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4766029715538025
+    },
+    {
+      "frame": 288.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4772965908050537
+    },
+    {
+      "frame": 289.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4779902994632721
+    },
+    {
+      "frame": 289.5,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.47868382930755615
+    },
+    {
+      "frame": 290.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4793774485588074
+    },
+    {
+      "frame": 290.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48006993532180786
+    },
+    {
+      "frame": 291.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4807623028755188
+    },
+    {
+      "frame": 291.5,
+      "body_error": 3.7997961044311523e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4814518690109253
+    },
+    {
+      "frame": 292.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48214155435562134
+    },
+    {
+      "frame": 292.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48282715678215027
+    },
+    {
+      "frame": 293.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4835127592086792
+    },
+    {
+      "frame": 293.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4841930568218231
+    },
+    {
+      "frame": 294.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4848734438419342
+    },
+    {
+      "frame": 294.5,
+      "body_error": 3.3527612686157227e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48554688692092896
+    },
+    {
+      "frame": 295.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4862203896045685
+    },
+    {
+      "frame": 295.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48688578605651855
+    },
+    {
+      "frame": 296.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.48755115270614624
+    },
+    {
+      "frame": 296.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4882071614265442
+    },
+    {
+      "frame": 297.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.488863080739975
+    },
+    {
+      "frame": 297.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4895082116127014
+    },
+    {
+      "frame": 298.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49015331268310547
+    },
+    {
+      "frame": 298.5,
+      "body_error": 4.023313522338867e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49078619480133057
+    },
+    {
+      "frame": 299.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4914190173149109
+    },
+    {
+      "frame": 299.5,
+      "body_error": 6.854534149169922e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49203842878341675
+    },
+    {
+      "frame": 300.0,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4926578998565674
+    },
+    {
+      "frame": 300.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4932624101638794
+    },
+    {
+      "frame": 301.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4938669204711914
+    },
+    {
+      "frame": 301.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4944552779197693
+    },
+    {
+      "frame": 302.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4950435757637024
+    },
+    {
+      "frame": 302.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49561432003974915
+    },
+    {
+      "frame": 303.0,
+      "body_error": 4.6193599700927734e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49618494510650635
+    },
+    {
+      "frame": 303.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.496736615896225
+    },
+    {
+      "frame": 304.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4972882866859436
+    },
+    {
+      "frame": 304.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4978196322917938
+    },
+    {
+      "frame": 305.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49835094809532166
+    },
+    {
+      "frame": 305.5,
+      "body_error": 2.086162567138672e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49886077642440796
+    },
+    {
+      "frame": 306.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.4993705153465271
+    },
+    {
+      "frame": 306.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.49985718727111816
+    },
+    {
+      "frame": 307.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5003438591957092
+    },
+    {
+      "frame": 307.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5008060932159424
+    },
+    {
+      "frame": 308.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5012684464454651
+    },
+    {
+      "frame": 308.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5017049908638
+    },
+    {
+      "frame": 309.0,
+      "body_error": 2.5331974029541016e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5021415948867798
+    },
+    {
+      "frame": 309.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5025508403778076
+    },
+    {
+      "frame": 310.0,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5029601454734802
+    },
+    {
+      "frame": 310.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5033410787582397
+    },
+    {
+      "frame": 311.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5037221312522888
+    },
+    {
+      "frame": 311.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5040732026100159
+    },
+    {
+      "frame": 312.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5044244527816772
+    },
+    {
+      "frame": 312.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5047442317008972
+    },
+    {
+      "frame": 313.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5050641298294067
+    },
+    {
+      "frame": 313.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5053514838218689
+    },
+    {
+      "frame": 314.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5056390166282654
+    },
+    {
+      "frame": 314.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5058923363685608
+    },
+    {
+      "frame": 315.0,
+      "body_error": 3.576278757577711e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.506145715713501
+    },
+    {
+      "frame": 315.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5063639283180237
+    },
+    {
+      "frame": 316.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5065822005271912
+    },
+    {
+      "frame": 316.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5067635774612427
+    },
+    {
+      "frame": 317.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5069451928138733
+    },
+    {
+      "frame": 317.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5070887207984924
+    },
+    {
+      "frame": 318.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5072323679924011
+    },
+    {
+      "frame": 318.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5073367357254028
+    },
+    {
+      "frame": 319.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5074409246444702
+    },
+    {
+      "frame": 319.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.507504403591156
+    },
+    {
+      "frame": 320.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.507567822933197
+    },
+    {
+      "frame": 320.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5075892806053162
+    },
+    {
+      "frame": 321.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5076107978820801
+    },
+    {
+      "frame": 321.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5076242685317993
+    },
+    {
+      "frame": 322.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5076376795768738
+    },
+    {
+      "frame": 322.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.507677435874939
+    },
+    {
+      "frame": 323.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5077171325683594
+    },
+    {
+      "frame": 323.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5077823996543884
+    },
+    {
+      "frame": 324.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5078476071357727
+    },
+    {
+      "frame": 324.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.507937490940094
+    },
+    {
+      "frame": 325.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5080273747444153
+    },
+    {
+      "frame": 325.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5081411600112915
+    },
+    {
+      "frame": 326.0,
+      "body_error": 3.427267074584961e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.508254885673523
+    },
+    {
+      "frame": 326.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5083914995193481
+    },
+    {
+      "frame": 327.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5085282325744629
+    },
+    {
+      "frame": 327.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5086870789527893
+    },
+    {
+      "frame": 328.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5088459253311157
+    },
+    {
+      "frame": 328.5,
+      "body_error": 4.917383193969727e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5090259909629822
+    },
+    {
+      "frame": 329.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5092061758041382
+    },
+    {
+      "frame": 329.5,
+      "body_error": 4.246830940246582e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5094069242477417
+    },
+    {
+      "frame": 330.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5096076726913452
+    },
+    {
+      "frame": 330.5,
+      "body_error": 3.7997961044311523e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5098280310630798
+    },
+    {
+      "frame": 331.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.510048508644104
+    },
+    {
+      "frame": 331.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5102877020835876
+    },
+    {
+      "frame": 332.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5105271339416504
+    },
+    {
+      "frame": 332.5,
+      "body_error": 2.7567148208618164e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.510784387588501
+    },
+    {
+      "frame": 333.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5110418200492859
+    },
+    {
+      "frame": 333.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5113164186477661
+    },
+    {
+      "frame": 334.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5115910768508911
+    },
+    {
+      "frame": 334.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5118820667266846
+    },
+    {
+      "frame": 335.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5121731758117676
+    },
+    {
+      "frame": 335.5,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5124797821044922
+    },
+    {
+      "frame": 336.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5127864480018616
+    },
+    {
+      "frame": 336.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5131080150604248
+    },
+    {
+      "frame": 337.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5134296417236328
+    },
+    {
+      "frame": 337.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5137649774551392
+    },
+    {
+      "frame": 338.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5141005516052246
+    },
+    {
+      "frame": 338.5,
+      "body_error": 3.948807716369629e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5144492983818054
+    },
+    {
+      "frame": 339.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5147980451583862
+    },
+    {
+      "frame": 339.5,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5151589512825012
+    },
+    {
+      "frame": 340.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5155200362205505
+    },
+    {
+      "frame": 340.5,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5158925652503967
+    },
+    {
+      "frame": 341.0,
+      "body_error": 4.023313522338867e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5162651538848877
+    },
+    {
+      "frame": 341.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5166483521461487
+    },
+    {
+      "frame": 342.0,
+      "body_error": 3.8743019104003906e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5170316696166992
+    },
+    {
+      "frame": 342.5,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5174247026443481
+    },
+    {
+      "frame": 343.0,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5178179144859314
+    },
+    {
+      "frame": 343.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5182200074195862
+    },
+    {
+      "frame": 344.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5186222195625305
+    },
+    {
+      "frame": 344.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5190324783325195
+    },
+    {
+      "frame": 345.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5194430351257324
+    },
+    {
+      "frame": 345.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5198605060577393
+    },
+    {
+      "frame": 346.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.52027827501297
+    },
+    {
+      "frame": 346.5,
+      "body_error": 6.854534149169922e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5207023620605469
+    },
+    {
+      "frame": 347.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5211267471313477
+    },
+    {
+      "frame": 347.5,
+      "body_error": 6.556510925292969e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5215566158294678
+    },
+    {
+      "frame": 348.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5219867825508118
+    },
+    {
+      "frame": 348.5,
+      "body_error": 6.258487701416016e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5224213600158691
+    },
+    {
+      "frame": 349.0,
+      "body_error": 7.152557373046875e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5228562951087952
+    },
+    {
+      "frame": 349.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5232946872711182
+    },
+    {
+      "frame": 350.0,
+      "body_error": 3.3527612686157227e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5237334370613098
+    },
+    {
+      "frame": 350.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5241751074790955
+    },
+    {
+      "frame": 351.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5246171355247498
+    },
+    {
+      "frame": 351.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5250610113143921
+    },
+    {
+      "frame": 352.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5255051255226135
+    },
+    {
+      "frame": 352.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.52595055103302
+    },
+    {
+      "frame": 353.0,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5263962149620056
+    },
+    {
+      "frame": 353.5,
+      "body_error": 6.109476089477539e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5268420577049255
+    },
+    {
+      "frame": 354.0,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5272881388664246
+    },
+    {
+      "frame": 354.5,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.527733564376831
+    },
+    {
+      "frame": 355.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5281792283058167
+    },
+    {
+      "frame": 355.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5286235213279724
+    },
+    {
+      "frame": 356.0,
+      "body_error": 3.2782554626464844e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5290679931640625
+    },
+    {
+      "frame": 356.5,
+      "body_error": 5.662441253662109e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5295101404190063
+    },
+    {
+      "frame": 357.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5299524664878845
+    },
+    {
+      "frame": 357.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5303915739059448
+    },
+    {
+      "frame": 358.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5308308601379395
+    },
+    {
+      "frame": 358.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5312660932540894
+    },
+    {
+      "frame": 359.0,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5317015647888184
+    },
+    {
+      "frame": 359.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5321319699287415
+    },
+    {
+      "frame": 360.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5325626730918884
+    },
+    {
+      "frame": 360.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5329874157905579
+    },
+    {
+      "frame": 361.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5334124565124512
+    },
+    {
+      "frame": 361.5,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5338307023048401
+    },
+    {
+      "frame": 362.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5342490077018738
+    },
+    {
+      "frame": 362.5,
+      "body_error": 4.6193599700927734e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5346596240997314
+    },
+    {
+      "frame": 363.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5350704789161682
+    },
+    {
+      "frame": 363.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5354728102684021
+    },
+    {
+      "frame": 364.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5358753800392151
+    },
+    {
+      "frame": 364.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.536268413066864
+    },
+    {
+      "frame": 365.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5366615653038025
+    },
+    {
+      "frame": 365.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5370442867279053
+    },
+    {
+      "frame": 366.0,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5374272465705872
+    },
+    {
+      "frame": 366.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5377990007400513
+    },
+    {
+      "frame": 367.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5381707549095154
+    },
+    {
+      "frame": 367.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5385302901268005
+    },
+    {
+      "frame": 368.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5388899445533752
+    },
+    {
+      "frame": 368.5,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5392367243766785
+    },
+    {
+      "frame": 369.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5395835638046265
+    },
+    {
+      "frame": 369.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5399162769317627
+    },
+    {
+      "frame": 370.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5402491688728333
+    },
+    {
+      "frame": 370.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.54056715965271
+    },
+    {
+      "frame": 371.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.540885329246521
+    },
+    {
+      "frame": 371.5,
+      "body_error": 4.470348358154297e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.541187584400177
+    },
+    {
+      "frame": 372.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5414898991584778
+    },
+    {
+      "frame": 372.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5417754650115967
+    },
+    {
+      "frame": 373.0,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5420611500740051
+    },
+    {
+      "frame": 373.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5423291921615601
+    },
+    {
+      "frame": 374.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5425972938537598
+    },
+    {
+      "frame": 374.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5428468585014343
+    },
+    {
+      "frame": 375.0,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5430964231491089
+    },
+    {
+      "frame": 375.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5433266162872314
+    },
+    {
+      "frame": 376.0,
+      "body_error": 3.0547380447387695e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.543556809425354
+    },
+    {
+      "frame": 376.5,
+      "body_error": 2.980232238769531e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5437665581703186
+    },
+    {
+      "frame": 377.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5439764261245728
+    },
+    {
+      "frame": 377.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5441648960113525
+    },
+    {
+      "frame": 378.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5443534851074219
+    },
+    {
+      "frame": 378.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5445199012756348
+    },
+    {
+      "frame": 379.0,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5446863174438477
+    },
+    {
+      "frame": 379.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5448296070098877
+    },
+    {
+      "frame": 380.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.544972836971283
+    },
+    {
+      "frame": 380.5,
+      "body_error": 5.364418029785156e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5450920462608337
+    },
+    {
+      "frame": 381.0,
+      "body_error": 2.384185791015625e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5452114343643188
+    },
+    {
+      "frame": 381.5,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5453057289123535
+    },
+    {
+      "frame": 382.0,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5454000234603882
+    },
+    {
+      "frame": 382.5,
+      "body_error": 4.76837158203125e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5454684495925903
+    },
+    {
+      "frame": 383.0,
+      "body_error": 4.172325134277344e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5455369353294373
+    },
+    {
+      "frame": 383.5,
+      "body_error": 5.960464477539062e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5455787777900696
+    },
+    {
+      "frame": 384.0,
+      "body_error": 3.5762786865234375e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5456205010414124
+    },
+    {
+      "frame": 384.5,
+      "body_error": 5.066394805908203e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5456346273422241
+    },
+    {
+      "frame": 385.0,
+      "body_error": 2.682209014892578e-07,
+      "prop_error": 0.0,
+      "back_kit_mount_error": 0.5456488132476807
+    }
+  ],
+  "equipped_surface_samples": [
+    {
+      "frame": 1.0,
+      "shield_body_crossings": 69,
+      "entire_back_kit_body_crossings": 69
+    },
+    {
+      "frame": 49.0,
+      "shield_body_crossings": 69,
+      "entire_back_kit_body_crossings": 69
+    },
+    {
+      "frame": 97.0,
+      "shield_body_crossings": 69,
+      "entire_back_kit_body_crossings": 69
+    },
+    {
+      "frame": 145.0,
+      "shield_body_crossings": 70,
+      "entire_back_kit_body_crossings": 70
+    },
+    {
+      "frame": 193.0,
+      "shield_body_crossings": 70,
+      "entire_back_kit_body_crossings": 70
+    },
+    {
+      "frame": 241.0,
+      "shield_body_crossings": 69,
+      "entire_back_kit_body_crossings": 69
+    },
+    {
+      "frame": 289.0,
+      "shield_body_crossings": 69,
+      "entire_back_kit_body_crossings": 69
+    },
+    {
+      "frame": 337.0,
+      "shield_body_crossings": 69,
+      "entire_back_kit_body_crossings": 69
+    },
+    {
+      "frame": 385.0,
+      "shield_body_crossings": 69,
+      "entire_back_kit_body_crossings": 69
+    }
+  ],
+  "equipped_geometry_passed": false,
+  "scope": "769 saved whole/half times:65 world-space bones, coordinated shovel/grain matrices and visibility, fixed spine-local own kit and unchanged bound mesh geometry/UV/weights.9 actual kit/body triangle-crossing samples, recorded separately from body fidelity. No full outfit contact certification; receiving equipped visuals pending author."
+}

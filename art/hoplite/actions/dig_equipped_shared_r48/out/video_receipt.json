@@ -1,0 +1,41 @@
+{
+  "schema": "hoplite_r48_encoded_native_preview/1",
+  "passed": true,
+  "video": "art/hoplite/actions/dig_equipped_shared_r48/out/motion_4view.mp4",
+  "sha256": "19b1c23c63c0714364cd7a0b7fa3aed143a720f9271e34c5d2e3caeb2991d29a",
+  "frames": 48,
+  "fps": 15,
+  "duration_s": 3.2,
+  "size": [
+    960,
+    1008
+  ],
+  "decoded_frames": [
+    {
+      "video_frame": 1,
+      "native_frame": 1,
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/decoded_video_001.png",
+      "sha256": "8bae5332961264726848afd092dc893be95c4f1f1d73d6bc2d7b41afda6cbeb2"
+    },
+    {
+      "video_frame": 15,
+      "native_frame": 113,
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/decoded_video_015.png",
+      "sha256": "deb795abcccec32dc814eec4e6b10531d8037e3978e26807dcac90371778abf9"
+    },
+    {
+      "video_frame": 29,
+      "native_frame": 225,
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/decoded_video_029.png",
+      "sha256": "c42a95a4e83c32539148cd61948cddb90164bf1dde03fa029b3c6e3dc235b2bb"
+    },
+    {
+      "video_frame": 48,
+      "native_frame": 377,
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/decoded_video_048.png",
+      "sha256": "2170e203047beafad5e96913ccdc6795620d1dc45ebee229416702e40a69ed66"
+    }
+  ],
+  "encode_helper": "art/reference_workflow/renderer/encode_video.py",
+  "encode_helper_sha256": "0bebc33dd72d8ecf426702a291235dc5d295366119893ab03a627ef74fde137a"
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\tools\project_work_items.py", line 163, in <module>
+    main()
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\tools\project_work_items.py", line 154, in main
+    assert current == section, 'ISSUES.md delivery section needs --render'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ISSUES.md delivery section needs --render

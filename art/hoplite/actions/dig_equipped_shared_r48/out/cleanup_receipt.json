@@ -1,0 +1,25 @@
+{
+  "schema": "r48_owned_temporary_cleanup/1",
+  "removed": [
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/vanguard_dig_trial.blend",
+      "sha256": "5731d963edfbfac3d243a7534a85a697f40c4c5dfac270fdfad44aecf1edc617",
+      "bytes": 299425116,
+      "attachment_record": "art\\hoplite\\actions\\dig_equipped_shared_r48\\out\\vanguard_bad_orientation_transfer.json"
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_dig_trial.blend",
+      "sha256": "13d809000c2b5d9d2e3706aa1fe5a7c27d0b1c02f46ae81e9461c88b71c3b4b8",
+      "bytes": 138922559,
+      "attachment_record": "art\\hoplite\\actions\\dig_equipped_shared_r48\\out\\sentinel_bad_reference_transfer.json"
+    },
+    {
+      "path": "art/hoplite/actions/dig_equipped_shared_r48/out/sentinel_dig_trial2.blend",
+      "sha256": "bb5314f4dd4b57e093c432e23e26b3d8bd34a31042f5444b4b454cedc05eb58d",
+      "bytes": 139003350,
+      "attachment_record": "art\\hoplite\\actions\\dig_equipped_shared_r48\\out\\sentinel_clearance2_transfer.json"
+    }
+  ],
+  "bytes_recovered": 577351025,
+  "preserved": "Final3 scenes; immutable approved R47 and receiving original scenes; failed attachment matrices/checks/logs/native key boards. replay_equipment_trial.py can reconstruct kit state from final unchanged body, but not original file bytes."
+}

@@ -1,0 +1,5 @@
+- Record the author's complete R47 digging approval without changing its motion.
+- Show Hoplite's smooth Chi-Rho shield on the fixed back mount; remove ground and hide spear.
+- Publish a pinned dense source descriptor/importer preserving original humanoid rigs and grips.
+- Fit and check Vanguard/Sentinel disposable equipped receivers with each unit's own kit.
+- Preserve failed trial evidence and keep receiver appearance/game delivery pending.

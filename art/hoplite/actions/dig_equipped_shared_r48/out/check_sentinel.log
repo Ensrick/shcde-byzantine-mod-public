@@ -1,0 +1,13 @@
+SAVED_RECEIVER sentinel False 9.5367431640625e-07 0.7752959728240967 [{'frame': 1.0, 'shield_body_crossings': 69, 'entire_back_kit_body_crossings': 69}, {'frame': 49.0, 'shield_body_crossings': 69, 'entire_back_kit_body_crossings': 69}, {'frame': 97.0, 'shield_body_crossings': 69, 'entire_back_kit_body_crossings': 69}, {'frame': 145.0, 'shield_body_crossings': 70, 'entire_back_kit_body_crossings': 70}, {'frame': 193.0, 'shield_body_crossings': 70, 'entire_back_kit_body_crossings': 70}, {'frame': 241.0, 'shield_body_crossings': 69, 'entire_back_kit_body_crossings': 69}, {'frame': 289.0, 'shield_body_crossings': 69, 'entire_back_kit_body_crossings': 69}, {'frame': 337.0, 'shield_body_crossings': 69, 'entire_back_kit_body_crossings': 69}, {'frame': 385.0, 'shield_body_crossings': 69, 'entire_back_kit_body_crossings': 69}]
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_smooth_dump_r47\out\hoplite_tgrip_motion.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_equipped_shared_r48\out\sentinel_dig_trial.blend"
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\actions\dig_equipped_shared_r48\check_receivers.py", line 18, in <module>
+    (H/'out'/f'{unit}_saved_checks.json').write_text(json.dumps(r,indent=2)+'\n',encoding='utf-8');print('SAVED_RECEIVER',unit,r['passed'],maximum,kit_max,mesh,flush=True);assert r['passed']
+                                                                                                                                                                                   ~^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'art/hoplite/actions/dig_equipped_shared_r48/check_receivers.py', exiting.
+
+Blender quit

@@ -272,8 +272,38 @@
         2,
         1
       ]
+    },
+    "dig_r47_approved": {
+      "bank": "art/shared_motions/banks/dig_r47_approved.json",
+      "bank_sha256": "8a8f3eda9c7826b0abf7d3d31815f861dd9e4dee37be41441fac261bcd3e7012",
+      "source": "art/hoplite/actions/dig_smooth_dump_r47/out/hoplite_tgrip_motion.blend",
+      "source_sha256": "0ccc371a189cfed12c392df04668ce9cd50c9f04f826801a2520bc9e9d2bf6be",
+      "status": "AUTHOR_APPROVED_COMPLETE_3D_MOTION; equipped receiver trials separately pending",
+      "author_approved": true,
+      "fps": 120,
+      "frames": 385,
+      "duration_s": 3.2,
+      "body_bones": 65,
+      "importer": "art/shared_motions/apply_dense_human_dig.py",
+      "approval": {
+        "path": "art/hoplite/actions/dig_equipped_shared_r48/R47_AUTHOR_APPROVAL.json",
+        "sha256": "e31e40e736aaefa70d26b6347d9f141a846cc084ae970b24ba3b4b1b97f7183f",
+        "bytes": 1079
+      },
+      "review": "art/hoplite/actions/dig_equipped_shared_r48/manifest.json",
+      "blocked_for_new_transfer": false,
+      "installed": false,
+      "receiver_requirements": [
+        "Explicit actual deforming armature, matching65 native rests and hierarchy",
+        "Preserve receiver geometry/materials/weights; extra known forearm twist may follow its original parent without independent twist",
+        "Fit receivers own shield/back kit independently; hide weapons and ground",
+        "Reopened769-time body/prop comparison and multi-angle equipped review",
+        "Sprite phase remapping/reverse fill/game integration remain separate"
+      ]
     }
   },
   "legacy_warning": "sm_dig.py and dig_sentinel.json use B3; do not use as current Hoplite authority. Body motion and kit adapters are separate.",
-  "current_dig_review_candidate": "dig_r4"
+  "current_dig_review_candidate": "art/hoplite/actions/dig_equipped_shared_r48/manifest.json",
+  "current_approved_dig_source": "dig_r47_approved",
+  "active_dig_correction": "art/hoplite/actions/dig_equipped_shared_r48"
 }
