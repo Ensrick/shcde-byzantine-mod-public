@@ -1,0 +1,25 @@
+"""Build scoped gallop recipes without changing approved round scripts."""
+from pathlib import Path
+import ast
+H=Path(__file__).resolve().parent;P=H.parent
+t=(P/'design_r83/build.py').read_text()
+t=t.replace('Complete saber walk: original horse/cloth; approved intact saber posture.','Complete saber gallop: exact coordinated R76 stride; approved saber arm carry.')
+t=t.replace("garments={n:np.array(old.bulk_surface.surface(bpy.data.objects[n])[0]) for n in I['new_display_objects']}","garments={n:np.array(old.bulk_surface.surface(bpy.data.objects[n])[0]) for n in displayed_horse}")
+t=t.replace(",('lance_pose','lance_pose_sha256')",'')
+t=t.replace("sb=pose_source(I['saber_pose']);lb=pose_source(I['lance_pose']);assert sb['rest'].keys()==lb['rest'].keys()\nassert max(err(sb['rest'][n],lb['rest'][n]) for n in sb['rest'])<2e-6\nassert sb['guard']==lb['guard']", "sb=pose_source(I['saber_pose'])\nARM={n for n in sb['bases'] if n.startswith('CAT_R1_ARM_R_')};assert len(ARM)==5,ARM")
+t=t.replace("source=[]\nfor f", "displayed_horse=[o.name for o in s.objects if not o.hide_render and (o.name.startswith('Mameluke_R75_Gallop_') or o.name=='Mameluke_R56_Saddle_Rear_Coverage_Underlap')];assert len(displayed_horse)>=20\nprint('## original gallop rig/assets/guards frozen; visible horse surfaces',len(displayed_horse),flush=True)\nsource=[]\nfor f")
+t=t.replace("posture_differences={n:err(sb['bases'][n],lb['bases'][n]) for n in sb['bases'] if err(sb['bases'][n],lb['bases'][n])>2e-6}", "posture_differences={n:err(sb['bases'][n],source[0]['bases'][n]) for n in ARM if err(sb['bases'][n],source[0]['bases'][n])>2e-6}")
+t=t.replace("(z['bases'][n]@lb['bases'][n].inverted()@m) if n in a.CHAIN else m", "m if n in ARM else z['bases'][n]")
+t=t.replace("max(err(bases[n],sb['bases'][n]) for n in bases if n not in a.CHAIN)", "max(err(bases[n],z['bases'][n]) for n in bases if n not in ARM)")
+t=t.replace("samples.append(dict(frame=z['frame'],bases=bases,world=r.matrix_world.copy(),saber=w.matrix_world.copy()))", "row['finger_error']=max(err(bases[n],sb['bases'][n]) for n in finger);assert row['finger_error']<2e-5\n samples.append(dict(frame=z['frame'],bases=bases,world=r.matrix_world.copy(),saber=w.matrix_world.copy()))")
+t=t.replace('Mameluke_R83_Saber_Walk','Mameluke_R84_Saber_Gallop').replace('Mameluke_R83_Slow_Walk_Saber_Review','Mameluke_R84_Coordinated_Saber_Gallop_Review').replace('saber walk','saber gallop')
+t=t.replace("new_display_objects=I['new_display_objects']", "displayed_horse_surfaces=displayed_horse,changed_right_arm_controls=sorted(ARM)")
+t=t.replace('Complete original human-authored registered Horse_Walk and approved R82 fitted walking cloth exactly preserved at65 whole/half poses. Approved R74 saber full seated limb/fist basis plus existing bounded R82 trunk counter-pitch. Fixed intact original saber palm mount. No new cloth simulation, no arm/wrist/finger fitting.', 'Exact approved R76 registered Horse_Gallop and displayed horse/cloth/tack preserved at65 whole/half poses. Original torso/head riding balance, left shield arm and saddle/hips/legs unchanged. Only five native right-arm carry controls use approved R83 saber posture, with all original40 finger bases and fixed intact saber palm mount. No new cloth simulation or anatomical refitting. Original rear barding wrap seam retained.')
+ast.parse(t);(H/'build.py').write_text(t)
+t=(P/'design_r83/render.py').read_text().replace('saved saber walk','saved saber gallop').replace('Mameluke_R83_Slow_Walk_Saber','Mameluke_R84_Saber_Gallop').replace('Complete saber walk candidate','Complete saber gallop candidate').replace('native complete walk','native complete gallop')
+t=t.replace("(0,0,2.1),d,6.2", "(-.1,-.35,1.4),d,5.5")
+t=t.replace('actual native walk three-view bank complete','actual native gallop three-view bank complete')
+ast.parse(t);(H/'render.py').write_text(t)
+t=(P/'design_r83/compose.py').read_text().replace('saber_r83','saber_r84').replace('mameluke_slow_walk','mameluke_gallop').replace('Saber walk R83','Saber gallop R84').replace('saber walking visual','saber gallop visual').replace('native walking','native gallop').replace('native slow walk','native saber gallop').replace('encode_walk','encode_gallop').replace('Full original 32 phase walk','Full original 32 phase gallop')
+ast.parse(t);(H/'compose.py').write_text(t)
+print('R84 derived build/render/compose scripts AST parsed; source scripts preserved')

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "ual1",
+    "creator": "Quaternius",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "license_file": "art/shared_humanoid/assets/LICENSE_AnimationLibrary.txt",
+    "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "exists": true,
+    "license_file_exists": true,
+    "actual_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "hash_matches": true,
+    "actions": []
+  },
+  {
+    "id": "ual2",
+    "creator": "Quaternius",
+    "path": "art/shared_humanoid/assets/UAL2_Standard.glb",
+    "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "license": "CC0-1.0",
+    "license_file": "art/shared_humanoid/assets/LICENSE_AnimationLibrary2.txt",
+    "url": "https://quaternius.com/packs/universalanimationlibrary2.html",
+    "exists": true,
+    "license_file_exists": true,
+    "actual_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "hash_matches": true,
+    "actions": []
+  },
+  {
+    "id": "kaykit_knight",
+    "creator": "Kay Lousberg / KayKit",
+    "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+    "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "license": "CC0-1.0",
+    "license_file": "art/reference_workflow/sources/kaykit_adventurers_1_0/LICENSE.txt",
+    "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+    "manifest": "art/reference_workflow/sources/kaykit_adventurers_1_0/source_manifest.json",
+    "limitations": "Stylized proportions; requires actual named rig mapping and contact fitting, not direct Quaternius action assignment. No mounted combat clips.",
+    "preview_loadouts": {
+      "sword_shield": {
+        "hide_objects": [
+          "1H_Sword_Offhand",
+          "2H_Sword",
+          "Badge_Shield",
+          "Rectangle_Shield",
+          "Spike_Shield"
+        ]
+      },
+      "two_handed": {
+        "hide_objects": [
+          "1H_Sword_Offhand",
+          "1H_Sword",
+          "Badge_Shield",
+          "Rectangle_Shield",
+          "Spike_Shield",
+          "Round_Shield"
+        ]
+      },
+      "sword_only": {
+        "hide_objects": [
+          "1H_Sword_Offhand",
+          "2H_Sword",
+          "Badge_Shield",
+          "Rectangle_Shield",
+          "Spike_Shield",
+          "Round_Shield"
+        ]
+      }
+    },
+    "exists": true,
+    "license_file_exists": true,
+    "actual_sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "hash_matches": true,
+    "actions": []
+  },
+  {
+    "id": "kaykit_tools",
+    "creator": "Kay Lousberg / KayKit",
+    "path": "art/reference_workflow/sources/kaykit_tools_1_1/Rig_Medium_Tools.glb",
+    "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad",
+    "license": "CC0-1.0",
+    "license_file": "art/reference_workflow/sources/kaykit_tools_1_1/LICENSE_animations.txt",
+    "url": "https://kaylousberg.itch.io/kaykit-character-animations",
+    "manifest": "art/reference_workflow/sources/kaykit_tools_1_1/source_manifest.json",
+    "limitations": "Rig_Medium donor, not a Quaternius action. Shovel is a separate CC0 asset and must be fitted; hand contacts, retarget, and full action remain unapproved.",
+    "exists": true,
+    "license_file_exists": true,
+    "actual_sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad",
+    "hash_matches": true,
+    "actions": []
+  }
+]

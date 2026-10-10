@@ -111,3 +111,19 @@ R80 mounted LANCE cheer AUTHOR NATIVE APPROVED 2026-10-10: "That's good. What's 
 | All appearance / trim / horse / loadout / team combinations, eight facings | Open; requested local review gallery |
 | Mounted bow, independent aim / horse phase / layer ownership | Open; Mameluke-specific audit against recent Border Rider defects |
 | Freeze, sprite export, runtime integration and author in-game QA | Not started; depends on requested native reviews |
+
+2026-10-10 Sol R83 shown native SABER WALK AUTHOR APPROVED by exact scene/GIF hashes; R84 CLAIM saber full-speed gallop with original R76 coordinated rider/horse/cloth and R83 original saber grip/native arm carry. No sprites/game/desktop/install. Full eight-facing variant/team gallery and mounted bow independent aim/gait/layer audit remain OPEN.
+
+2026-10-10 Sol R84 SABER GALLOP ready for author native review: original approved R76 coordinated saddle/torso/head balance and entire horse/cloth/tack preserved at65 saved whole/half poses. Five native right-arm carry controls use approved R83 saber posture; original40 fingers, fixed palm grip, source meshes/shaders/actions/guards retained.65 complete saved equipped saber checks and65 actual shield/chest/visible-horse checks pass. Full32-phase40fps action rendered96 actual Cycles frames in game/right/front, complete64-frame two-cycle GIF self-reviewed and Downloads snapshot verified. Original approved gallop rear wrap seam retained, no new horse-armor clearance certificate. Representative appearance only; native author verdict pending. Next full variant/team/horse/loadout eight-facing local gallery and mounted bow independent aim/gait/layer audit. No sprites/runtime/install/game.
+
+## Remaining movement and pre-integration review checklist (R84)
+
+| Step | Current state |
+|---|---|
+| Lance slow walk | Shown representative native action author approved, R82 |
+| Saber slow walk | Shown representative native action author approved, R83 |
+| Lance full-speed gait | Shown native action author approved, R76 |
+| Saber full-speed gait | Complete native candidate ready; author verdict pending, R84 |
+| All appearance / trim / horse / loadout / team combinations, eight facings | Open; requested local review gallery |
+| Mounted bow, independent aim / horse phase / layer ownership | Open; Mameluke-specific audit against recent Border Rider defects |
+| Freeze, sprite export, runtime integration and author in-game QA | Not started; depends on requested native reviews |
