@@ -1,0 +1,726 @@
+{
+  "collected_utc": "2026-10-10T20:26:59.712534+00:00",
+  "logs": [
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_audit.err",
+      "raw_sha256": "61400dca1736449ed6ca43990b662fd2dc670b4641f033b99ff69f5fcf3be1bb",
+      "bytes": 1229,
+      "mtime_ns": 1791661378535508900,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_audit.err.txt",
+      "sanitized_sha256": "0bb5fff89a4a027380c699565af6699aa6bf36f269a1b24fd9ac2ca97169ec2a",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_audit.log",
+      "raw_sha256": "4f2981d7aa807bdd33255ecc2b64189a040364d1d73b4ae2e0c6d22ab08348f4",
+      "bytes": 1307,
+      "mtime_ns": 1791661378710561200,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_audit.log.txt",
+      "sanitized_sha256": "56164a22fce034f60c805f7a21dce385447734d066af895574636048f2691bdc",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_body_frame.err",
+      "raw_sha256": "686fadaab4719aa895a2dbe54b3a826cc737f63e43064c9d2004faca41291332",
+      "bytes": 735,
+      "mtime_ns": 1791662599355790600,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_body_frame.err.txt",
+      "sanitized_sha256": "82d82611223d8a6a333ab89f304bf2a6c7695e26a4f20db0bae4097608a7b458",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_body_frame.log",
+      "raw_sha256": "5691e245064913a9469e74d1ce74a26db2bc84eb0307edd5e744df9d63b590b6",
+      "bytes": 236,
+      "mtime_ns": 1791662599461822000,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_body_frame.log.txt",
+      "sanitized_sha256": "88004ed73184ead88615d11724d060b574c2b8c85eb0f19d3a1e8fe344eefbd5",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_body_surface.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791662629265882900,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_body_surface.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_body_surface.log",
+      "raw_sha256": "56551b3d7bf51b5aab4f55704f1cd797b201469296885f275fecb0a285393191",
+      "bytes": 1575,
+      "mtime_ns": 1791662631950145000,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_body_surface.log.txt",
+      "sanitized_sha256": "9e5e8257453d77ffc30b94c6be864f1e88cdccfde30777cf248add3256284c16",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_build.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791660992273967100,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_build.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_build.log",
+      "raw_sha256": "379446e15eb66ef4169f1d330d532a753be1a6cd142911c7156b23adb7b858ab",
+      "bytes": 1341,
+      "mtime_ns": 1791661086002616200,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_build.log.txt",
+      "sanitized_sha256": "fb2cc22a110c5aff8732504c10cbe45cf3a316af0d90375a400e92765dbeee3b",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_calibrate.err",
+      "raw_sha256": "610e133622ce30c68be48dedb3790ed99f579861ad1d7835e7bc0aee009264df",
+      "bytes": 1018,
+      "mtime_ns": 1791660509956809500,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_calibrate.err.txt",
+      "sanitized_sha256": "4fd9e3b8fe621d61830b5aa30bf03352cc5e4d9f97ab27a0e86542e846207221",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_calibrate.log",
+      "raw_sha256": "038570a8b3dad4e6e4382757087a83539f776312a7a74a63431fe9787cae2607",
+      "bytes": 2490,
+      "mtime_ns": 1791660510193742900,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_calibrate.log.txt",
+      "sanitized_sha256": "84a71b2b8a0e59093af3da225e5d175b2b9ced89df4a8f0d6894fa645c456b5a",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_calibrate_upper.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791660562722397400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_calibrate_upper.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_calibrate_upper.log",
+      "raw_sha256": "e8d763ff94d2a56aea079592c11952f90902a64517f4dc1801d6cecfcdda334b",
+      "bytes": 5799,
+      "mtime_ns": 1791660644723362300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_calibrate_upper.log.txt",
+      "sanitized_sha256": "7332654912700c42a22e5777f1be90e557ebd3c6967fe7ae4db423d02891ad9e",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_clasp_frame.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791662685267030700,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_clasp_frame.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_clasp_frame.log",
+      "raw_sha256": "35f727988768f103df5d525666d92ecf4b5affa70e16a289fb488c1d28b492c0",
+      "bytes": 4209,
+      "mtime_ns": 1791662723238683200,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_clasp_frame.log.txt",
+      "sanitized_sha256": "9ebc2d5009ab3690839b692439a529a9d49986f21c47138509ab643c52cfbd92",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_frame.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791662378433503300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_frame.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_frame.log",
+      "raw_sha256": "514df839af47bbbaced669257011fec14585af3ab020df575e9e4b3efd03b790",
+      "bytes": 280,
+      "mtime_ns": 1791662380922922800,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_frame.log.txt",
+      "sanitized_sha256": "4ad494358c31b8054263b55b96e61ac121e329e726a71f1cf6e0fa3ae80f7e9b",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_inspect.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791660400257593200,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_inspect.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_inspect.log",
+      "raw_sha256": "9570b5dfa8ecf8ab59d272a007b9f863f505fff974545eb27b855ff61e8257ab",
+      "bytes": 8342,
+      "mtime_ns": 1791660404570245500,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_inspect.log.txt",
+      "sanitized_sha256": "b73a376039aa1fdc356d840c92096acac662789b51e5d9d6873f61669b425a99",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_measured_diagonal.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791662900687065200,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_measured_diagonal.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_measured_diagonal.log",
+      "raw_sha256": "2b09cfeb0149011eedc16cfb16c74abb5b223cb7ac55fbe7b30ed706839b8bf6",
+      "bytes": 4075,
+      "mtime_ns": 1791663019964320300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_measured_diagonal.log.txt",
+      "sanitized_sha256": "93085d984678f72301a5db08a920f3d41213c96527769f805d2d587e99dfd26b",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_measured_probe.err",
+      "raw_sha256": "5a971525bfb16f334a756129aba6736733cc6511009665f5a6dc61d110993748",
+      "bytes": 669,
+      "mtime_ns": 1791662818309786900,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_measured_probe.err.txt",
+      "sanitized_sha256": "67871ceead298965516e0acd11b40a5a1a62c285e165c62ba75a33ebe5b28925",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_measured_probe.log",
+      "raw_sha256": "f660706ba6bf2aebcfaa295ab387c52a5398acfc97f9a1a4fba12c5261ef7601",
+      "bytes": 170,
+      "mtime_ns": 1791662818623861900,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_measured_probe.log.txt",
+      "sanitized_sha256": "85116f64184c411ae8d7174366728e96f5946ca47cdefa7bfd172eec6480c6b4",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_probe.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791660690387918100,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_probe.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_probe.log",
+      "raw_sha256": "3842d79992fe666cfa794b5e5a47246521fbec48af8c47b8951645da7182703c",
+      "bytes": 484,
+      "mtime_ns": 1791660749465145400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_probe.log.txt",
+      "sanitized_sha256": "92666d8f1d8b457d39b82bd6f29572470e844e55227641a265b31dfae6336418",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_probe_diagonal.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791660816105954100,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_probe_diagonal.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_probe_diagonal.log",
+      "raw_sha256": "d8a0fc0e5039fb068224346183fd7196714b4a9ef4983f0e465896f01293b1cd",
+      "bytes": 1238,
+      "mtime_ns": 1791660954137099800,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_probe_diagonal.log.txt",
+      "sanitized_sha256": "200bffcbc4207110c31300790d1d461a57b9a5ad244b4a2c08349701e28d3392",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_proof_a.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791661407470277000,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_proof_a.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_proof_a.log",
+      "raw_sha256": "3c7e37f12b90f24ba5459e830b6648d8306892feafbacffd50662dc42585a598",
+      "bytes": 268850,
+      "mtime_ns": 1791661422802869900,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_proof_a.log.txt",
+      "sanitized_sha256": "2d13b6b08cd6efd15089cb2d519d849ea2647301dd955929796aae6e66009af7",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_revision_probe.err",
+      "raw_sha256": "64cf98de32f8b3ce789fe97530b3b5e66515ab242f3b6dd4350aceed81148edd",
+      "bytes": 647,
+      "mtime_ns": 1791661487785122600,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_revision_probe.err.txt",
+      "sanitized_sha256": "aa715a6a99e5a3c60f4e3fac26196a616e77b53a7826ee6084d0bacff7adc1ce",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_revision_probe.log",
+      "raw_sha256": "325135bc07ab59e50c4096d042a14509f3678328c4efff2ece4ba35a99ec5e06",
+      "bytes": 472,
+      "mtime_ns": 1791661487931661400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_revision_probe.log.txt",
+      "sanitized_sha256": "d6f23d4bfd57c866d72598df611fcd9fb4459be9114a8d169fa28dd8da1b401f",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_revision_probe_b.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791661530359813700,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_revision_probe_b.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146_revision_probe_b.log",
+      "raw_sha256": "4129987a0e3041d00e901840366b47c8677346137d69b2670111a72bd43aad74",
+      "bytes": 505,
+      "mtime_ns": 1791661548959531500,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146_revision_probe_b.log.txt",
+      "sanitized_sha256": "68b98df9f5c4c71b0007701973ca6459099a444f4150d7f0095b8e4f31d47fd2",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146b_audit.err",
+      "raw_sha256": "0a9c629c750b1033a601c708316ee42569f5e0c9fe905c8d3479bce00d5ead84",
+      "bytes": 1259,
+      "mtime_ns": 1791661890647115100,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146b_audit.err.txt",
+      "sanitized_sha256": "de43ab85c3cf528464791b0d24c7ccd5a7f64a3158a0254fda4256c580884140",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146b_audit.log",
+      "raw_sha256": "6f85a2bb825ae61d6e589761e4d6104bb05fa45d27e483244caf894ddc680662",
+      "bytes": 1306,
+      "mtime_ns": 1791661890816690800,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146b_audit.log.txt",
+      "sanitized_sha256": "abb3ccb2656d64ef3bdb546eadf7553a9318ba1693f8860a071304c4a57af3d8",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146b_build.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791661578531739400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146b_build.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146b_build.log",
+      "raw_sha256": "833754fe94af196e71f9b01331b69a4e2d7f64ff909dd42de47a2df3234051c6",
+      "bytes": 1345,
+      "mtime_ns": 1791661654815208400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146b_build.log.txt",
+      "sanitized_sha256": "666389ec1682bc65325f3210fe26cd7dc1ff35515fd171dc0100f19014c2264a",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146b_proof.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791661663122696200,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146b_proof.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146b_proof.log",
+      "raw_sha256": "53bbc308c2346879273b812bcb030aa4556742e383df5001c1c302b2b35b01f2",
+      "bytes": 268237,
+      "mtime_ns": 1791661682178500700,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146b_proof.log.txt",
+      "sanitized_sha256": "0d3e7b2ce8257b1efe137c845c05d33478ffd5ea9193bda9abf85ddc6d9d360d",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_audit.err",
+      "raw_sha256": "58856d47690188e028b43ed4485e4326d6163d6769a5ff541b42872750439cc0",
+      "bytes": 996,
+      "mtime_ns": 1791662215639827800,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_audit.err.txt",
+      "sanitized_sha256": "a97a6d7edb83b0419ccad5c2ce8779724cd2d36c5e74835c809164df4997a3bf",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_audit.log",
+      "raw_sha256": "e4e5c7b4164f914851c72bd8922850d31cfc613afa15e74a04b37f7b114be5bf",
+      "bytes": 385,
+      "mtime_ns": 1791662215813258000,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_audit.log.txt",
+      "sanitized_sha256": "b0d9e1d31f6f837ee99ff31a753dd22120075c59c0961462851d2752270ff75e",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_build.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791662059088327100,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_build.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_build.log",
+      "raw_sha256": "75e8088164d36b9443923525e9922816cfa27023bd76751dcbfb70c51a7e27ff",
+      "bytes": 1345,
+      "mtime_ns": 1791662145244692000,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_build.log.txt",
+      "sanitized_sha256": "15a17f2c7ec7e7103df9ba99efb3f45c1c02c80eb06343c37eecdc4223cfc6c0",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_probe.err",
+      "raw_sha256": "11db72a954607f5a102a1c5055bd373f7cab827be41cbfb9479217b076382d0c",
+      "bytes": 669,
+      "mtime_ns": 1791661873157350700,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_probe.err.txt",
+      "sanitized_sha256": "5b28b5aa4ade88809e98bda850069d570e6c507bb710f3f3e3187f9752a12e27",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_probe.log",
+      "raw_sha256": "fd61880ea293796217ace53cec5edee2c7ea04536dcfd05f87b53e5920e0ad70",
+      "bytes": 148,
+      "mtime_ns": 1791661873495093000,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_probe.log.txt",
+      "sanitized_sha256": "4b7062b9b81ad86167b0288d533a5a5a4ca48039d2277a29a74155f12118b674",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_probe_aft.err",
+      "raw_sha256": "11db72a954607f5a102a1c5055bd373f7cab827be41cbfb9479217b076382d0c",
+      "bytes": 669,
+      "mtime_ns": 1791662019470958500,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_probe_aft.err.txt",
+      "sanitized_sha256": "5b28b5aa4ade88809e98bda850069d570e6c507bb710f3f3e3187f9752a12e27",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_probe_aft.log",
+      "raw_sha256": "d87a44fc4efcdaef402ba00ac84e6e919792dc585c9f8667d2d6040b1c7c3852",
+      "bytes": 123,
+      "mtime_ns": 1791662020017819400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_probe_aft.log.txt",
+      "sanitized_sha256": "138c9cfef61d843497411771054b9b8f8e1d1d3918afb42afa1559c23365c7b0",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_proof.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791662152125169000,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_proof.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146c_proof.log",
+      "raw_sha256": "9079bcb7061a30e568544e573793a2bce12b9dc1e08aea5999d01d3b6a4e2453",
+      "bytes": 267633,
+      "mtime_ns": 1791662171240662200,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146c_proof.log.txt",
+      "sanitized_sha256": "9d89235208b9a700fc717e5e8becd44222504df0db11614d8097b2167895d45f",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146d_probe.err",
+      "raw_sha256": "03fb70a74ae9a92726af8ca374b6a8ae95093cb34b7ab076e524b3f5909dc479",
+      "bytes": 669,
+      "mtime_ns": 1791662367866028700,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146d_probe.err.txt",
+      "sanitized_sha256": "5c9f53d39c5a6e757ebfe5ed0adc60fe4fe936224fd3b03549c46c7f4aa47f05",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146d_probe.log",
+      "raw_sha256": "6a0305c26867e3ee4854358afa6614047ebad5d5bb998ee819db5e2318dec813",
+      "bytes": 170,
+      "mtime_ns": 1791662368202843000,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146d_probe.log.txt",
+      "sanitized_sha256": "7cdcf5b0a14d7885f7abd29838fad33b2adc5129d3351097fc8ad841fabce0e6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_audit.err",
+      "raw_sha256": "3f02ecee81193d76a63a3c6620a735fe9c18316d0399383fbc1ada357923c4f6",
+      "bytes": 1211,
+      "mtime_ns": 1791663213699403300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_audit.err.txt",
+      "sanitized_sha256": "26dc6db29b2896498af9acf5641209587acb7a4ecb7b7f8d31c3ca04b1ac1650",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_audit.log",
+      "raw_sha256": "fbb254c5becbc5a0084a7e02985b3903094cda38170ac8e4e4ce0a6eb7cac3cf",
+      "bytes": 696,
+      "mtime_ns": 1791663213865298400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_audit.log.txt",
+      "sanitized_sha256": "67b0037ebfc5c58b03bcd8dd77abd91d229a065319ffae0371328fd6b762e522",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_before.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663314109431900,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_before.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_before.log",
+      "raw_sha256": "7c3780c69c8f6148cf26429ac3b2111553875302dfe17a62f91cb0659152d7fc",
+      "bytes": 123463,
+      "mtime_ns": 1791663329065223400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_before.log.txt",
+      "sanitized_sha256": "3f9232e8bc1f910ef36a5384014d6da88ec1f1c9b99f13855003b609419fe404",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_build.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663025868708800,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_build.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_build.log",
+      "raw_sha256": "1390bb198e357467f63004dc98177ac58fa63590d7326911abb1466040fe72df",
+      "bytes": 1345,
+      "mtime_ns": 1791663104305758300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_build.log.txt",
+      "sanitized_sha256": "0da7afdfcc37e2a44c27753f4d545b66a3ac4a25aa8e44b7e35c26c657b91100",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_full.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663164322352300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_full.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_full.log",
+      "raw_sha256": "d2dcd0938fd132e59e8430e7b5fe6b3074e9c494d945680e67bda4fcab3fe26f",
+      "bytes": 7768545,
+      "mtime_ns": 1791663267931949200,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_full.log.txt",
+      "sanitized_sha256": "eb0eb0fe299cf6c8101341c1cbd427e277fa21d3fdeea040dbfee3d039d9b35f",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_gameview.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663269632426600,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_gameview.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_gameview.log",
+      "raw_sha256": "b4f0257e20cbf161b8c09b6b18a51c45bdf90326b6b722396eaa6514810753aa",
+      "bytes": 2680572,
+      "mtime_ns": 1791663313015152400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_gameview.log.txt",
+      "sanitized_sha256": "d9255c16444872ba7e2d48fae6ae0c0c91fbd82f22225d0f242e07adcddb4599",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_proof.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663123988593100,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_proof.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146e_proof.log",
+      "raw_sha256": "ed294b28ab38a06d0f028bc620d24fa3f31f8d0c8e595b3391d7e9362a3a2bc1",
+      "bytes": 268114,
+      "mtime_ns": 1791663141402180400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146e_proof.log.txt",
+      "sanitized_sha256": "39c4a0d7ef21058ed9c576376137ba483c6261e4ae78edc6063ee142c4beedf3",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_audit.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663484838297400,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_audit.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_audit.log",
+      "raw_sha256": "0f6db547c3a2a9e586dcc4cd916e5c298c13b297fdb5e55120f3f02ce4caebd1",
+      "bytes": 1305,
+      "mtime_ns": 1791663657884413300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_audit.log.txt",
+      "sanitized_sha256": "6a30276b948597c5949b2cb38fd7627918e440e2bf38a20348fcd63adbf43171",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_build.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663357972313700,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_build.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_build.log",
+      "raw_sha256": "78d2e6ca8417a235c5783e2c113b92a0cd82703f0bea4fc92a46afda6fa90816",
+      "bytes": 1345,
+      "mtime_ns": 1791663432453180300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_build.log.txt",
+      "sanitized_sha256": "797110b56da5d5d8bcdf0c22c7907b08e1c926344ddf8818a23b5979cbd2dd5f",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_full.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663565459973500,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_full.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_full.log",
+      "raw_sha256": "b8735278c28191a8d749570784921bab3314c33001b361fc7913e0ba298e2b7e",
+      "bytes": 7771015,
+      "mtime_ns": 1791663669892681100,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_full.log.txt",
+      "sanitized_sha256": "16f61bc0c49b5ccbc650c01908d0f7bacf38557ee2b25be8d76bb9a60f2fbbf7",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_gameview.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663671708184600,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_gameview.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_gameview.log",
+      "raw_sha256": "01f02c1e04b0f5ca49be4df016c3896254dc7e13d420206a622b5c8436f99e97",
+      "bytes": 2680446,
+      "mtime_ns": 1791663713334956500,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_gameview.log.txt",
+      "sanitized_sha256": "eb3d952eddcd2f35e3c718b7bc2e63f54cae787336a9528b7279576666288d52",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_proof.err",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mtime_ns": 1791663484861238800,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_proof.err.txt",
+      "sanitized_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "maximum_lines": 200
+    },
+    {
+      "raw_log": "art/varangian/_scratch/logs/br_r146f_proof.log",
+      "raw_sha256": "1862b2d144c43f7bf042c50f0ef033b445210f69365bc0ad6cf6298c24f87541",
+      "bytes": 267678,
+      "mtime_ns": 1791663503403875300,
+      "changed_during_collection": false,
+      "sanitized_tail": "diagnostics/br_r146f_proof.log.txt",
+      "sanitized_sha256": "3ed4ee143f5495b8e13fe6b01e238c042eaa77bf6ecf5b90e4488a0b38b200b6",
+      "maximum_lines": 200
+    }
+  ],
+  "raw_retained_locally": true
+}

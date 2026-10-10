@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<repo>\art\border_rider\review\shoulder_sling_r146\audit_saved.py", line 68, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<repo>\art\border_rider\review\shoulder_sling_r146\audit_saved.py", line 66, in main
+    assert not failures,(row['id'],failures[:5]);assert rigidity<.001;assert attach<.00001;assert record['tip_loop_gap_m']<.00001
+           ^^^^^^^^^^^^
+AssertionError: ('standing_aim_4', [{'frame': 774.0, 'part': 'BR_R89_Display_Warrior_Part_Upper', 'pairs': 12, 'test': 'lance_original_mesh'}, {'frame': 774.5, 'part': 'BR_R89_Display_Warrior_Part_Upper', 'pairs': 16, 'test': 'lance_original_mesh'}, {'frame': 775.0, 'part': 'BR_R89_Display_Warrior_Part_Upper', 'pairs': 20, 'test': 'lance_original_mesh'}, {'frame': 775.5, 'part': 'BR_R89_Display_Warrior_Part_Upper', 'pairs': 23, 'test': 'lance_original_mesh'}, {'frame': 776.0, 'part': 'BR_R89_Display_Warrior_Part_Upper', 'pairs': 23, 'test': 'lance_original_mesh'}])
+
+Error: script failed, file: 'art/border_rider/review/shoulder_sling_r146/audit_saved.py', exiting.

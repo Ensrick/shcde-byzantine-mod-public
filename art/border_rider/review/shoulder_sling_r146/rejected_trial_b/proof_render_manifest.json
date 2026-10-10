@@ -1,0 +1,135 @@
+{
+  "schema": "r146-native-review/1",
+  "views": {
+    "front": [
+      0,
+      1,
+      -0.18
+    ],
+    "right_side": [
+      1,
+      0,
+      -0.18
+    ],
+    "rear_quarter": [
+      1,
+      -1,
+      -0.24
+    ]
+  },
+  "lighting": "hoplite-b",
+  "samples": 16,
+  "resolution": [
+    560,
+    760
+  ],
+  "target": [
+    0,
+    -0.2,
+    2.0
+  ],
+  "ortho_scale": 5.3,
+  "fps": 30,
+  "preview_fps": 15,
+  "proof_only": true,
+  "actions": [
+    {
+      "id": "standing_aim_0",
+      "candidate": "art/border_rider/review/shoulder_sling_r146/_work/Border_Rider_standing_aim_0_Shoulder_Sling_R146B.blend",
+      "candidate_sha256": "9cc07bcf5871125b46f8dcce289889e63ba938345f61d2c7efc8f76137d5a830",
+      "frames": [
+        {
+          "view": "front",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames_R146B/standing_aim_0/front/691.png",
+          "sha256": "1811727fa3bb86db92f0576adac86c414d488f990c96703382fa3c510f5db52e"
+        },
+        {
+          "view": "front",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames_R146B/standing_aim_0/front/751.png",
+          "sha256": "5fcc61d477c5de97a6c3f41ff0e5d71bd086cf263c7af3d6a24c8cf47bcac0cf"
+        },
+        {
+          "view": "right_side",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames_R146B/standing_aim_0/right_side/691.png",
+          "sha256": "c87e2446e5a76c73c3ad02478dbc2cd95f1f317d6239b778286828e56adfd139"
+        },
+        {
+          "view": "right_side",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames_R146B/standing_aim_0/right_side/751.png",
+          "sha256": "86e3f98d58bbbab1c7c54843e9b53b7327896c9bebb684f682b93d675f619bda"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames_R146B/standing_aim_0/rear_quarter/691.png",
+          "sha256": "dedbfa03bfef0bcc547470c39373872abd4ed2ace8a18bf82ae2e47fbce40bba"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames_R146B/standing_aim_0/rear_quarter/751.png",
+          "sha256": "620b91a8381cadf213ee110f6e9e791cdbf39b16210af03589b7dd50aa0e8e6e"
+        }
+      ]
+    },
+    {
+      "id": "moving_aim_4",
+      "candidate": "art/border_rider/review/shoulder_sling_r146/_work/Border_Rider_moving_aim_4_Shoulder_Sling_R146B.blend",
+      "candidate_sha256": "3f691a662f7ca26dc5531b01990f3e6d6f54a43edb0898d391a3610bbe472e3d",
+      "frames": [
+        {
+          "view": "front",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames_R146B/moving_aim_4/front/691.png",
+          "sha256": "b27a1e8f98c77475743e93e4609c5f31759db72645b9c745219523412507abe5"
+        },
+        {
+          "view": "front",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames_R146B/moving_aim_4/front/751.png",
+          "sha256": "257c127b4a7b445c7cbc5ad058e139571926983717a8704173eda05857196cde"
+        },
+        {
+          "view": "right_side",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames_R146B/moving_aim_4/right_side/691.png",
+          "sha256": "c535e52764c69c9465708caace70db480fedeb1b8468b8cac287e4cbca63eb05"
+        },
+        {
+          "view": "right_side",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames_R146B/moving_aim_4/right_side/751.png",
+          "sha256": "12ebdf1306f735dbf08fceeef50744e7e7d3383a7c884466c8ffad040ea93552"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames_R146B/moving_aim_4/rear_quarter/691.png",
+          "sha256": "f31b8ce8c98eebddd21e216974cf60a084a8b03790cec2f3ee85488bede17fc4"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames_R146B/moving_aim_4/rear_quarter/751.png",
+          "sha256": "72a5b142bdd148dc62bcb15ffba38e3b4d1f10202ad2d1b07785066558951359"
+        }
+      ]
+    }
+  ]
+}

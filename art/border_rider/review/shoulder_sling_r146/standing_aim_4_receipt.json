@@ -1,0 +1,1511 @@
+{
+  "id": "standing_aim_4",
+  "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_aim_4_Saddle_Fit_R136E.blend",
+  "source_sha256": "e34467e5e1e34be9c6348cd4e4c78892c0c6f6f5b6e5e061b8b1b7e37082689d",
+  "candidate": "art/border_rider/review/shoulder_sling_r146/_work/Border_Rider_standing_aim_4_Shoulder_Sling_R146F.blend",
+  "candidate_sha256": "1eeafbad6af279b83a331e9560081685551a502a8baae4648fecc5cb077be89a",
+  "option": {
+    "below_support": 0.8,
+    "outward": 0.18,
+    "rearward": 0.06,
+    "up": 0.03,
+    "lean_x": 2.0,
+    "lean_y": 1.2,
+    "actual_chest": true,
+    "upright_weight": 0.1
+  },
+  "original_mesh_count": 208,
+  "original_mesh_fingerprints": {
+    "Male_Peasant_Arms": "14cecd2457067aefdc8b260ca0e68bce9e7b286b7a6bf48af02cb23626b1f4d6",
+    "Male_Peasant_Body": "4125019fea857a9961464d0c6868390180fdbfb6966737b21d0fa1ecdd22c391",
+    "Male_Peasant_Feet": "4c7f2aeacbc7c6cc06d44e92a93e11513f94a6884149610677faa23a6043597c",
+    "Male_Peasant_Legs": "38f7c2b87f605a9a17b7de55cf8a2640440b90c592e4c7823e2d0e811e3913b1",
+    "Shared_Humanoid_Rectangular_Buckle": "76734c8c1c84b1efc21a5efd645cf9bd2aa463957e201593d9b0c780235f2600",
+    "CC0_Eyebrows": "e046e03d4431afc5d49433f6784a67ad098acb8db68520aa3ac7b45212739383",
+    "CC0_Eyes": "ea47b1119701c2ba03a6fed7a032f66b1b4e64e7dd1c806b0b2cd659985fee50",
+    "CC0_Head_Only": "f3e27688822e7dc8a4a59212a039e5fe854b2973bebc755d3728921a23181c21",
+    "Ground": "8abd1e5447535f89b55f639de3a980dce22cd4a8a751855160f71c9c4baba8b1",
+    "Byzantine_Padded_Sleeve_L": "45f00d0b6087fbfb6b13fa41a6e0c8ed548a7be0a4ea0b21730dcea43c3c7a7d",
+    "Byzantine_Padded_Sleeve_R": "61642c95a972d57ca1b79793019277b4d8b19f34ffd33c289d9850bd5a8d3c60",
+    "Byzantine_Quilted_Cuirass": "ae5d6184bdc4ff5d8ccf69d15d119bb9285932d89ac250880f44f02c9d1e6f66",
+    "Byzantine_Mail_Gorget": "0bc9f5d05955ae8dbb7517731370308eae153f8dbe224cea293577a806786d6e",
+    "Byzantine_Mail_Front_Slit_Liner": "8a7c09aaddcf52d66962c197cd5809370146a4e75775a24f0b80ef3e5552e41f",
+    "Byzantine_Right_Hand_Spear": "fdcf56c2c826c4aff6f3c9d5470ec4d15c587b42f1aff8c72849b51f01b7e650",
+    "Byzantine_Left_Forearm_Shield": "24f8670d132b6f30cc059134afb83bfff72ba94f5614a6f8d374a063bf487924",
+    "Byzantine_Fitted_Helmet": "ac48f565f227ff75dd784bce26dc31f4b3885d9ee9fd47c4ab77f3939c7b6cad",
+    "Shield_Leather_Forearm_Band": "0b3204a56eec8cdf23cddf83cdfab6a83f6df017534c6aae8f8ba8483fa63e93",
+    "Shield_Band_lower_Rivet": "3c6e4a3c31766c4c4b85291de10e64205a78ac8369faceede5f5bd4d27305cac",
+    "Shield_Band_upper_Rivet": "83f365508264a5b9725fcdf17bb7c3a0ca1e6e80e0ea918d6e90099ccea28eb4",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "b20da80a7d7f08144b12c03199793089c9bcd30c9db4e88dd2ebff327d2be799",
+    "Kenchoo_Sphere": "7876cff7b07e21392cb2f3673b54133b7462ae1bbcf7d45356aad2e74a3752cc",
+    "Kenchoo_Sphere.001": "244cd8bd74bb2380372b641e438d481481137d9186e76aaf2ae219844141b814",
+    "BR_Bow": "6dc15487f65a70e909f451ddbb4d8e00bbe43a4c6e528808365d4f69bedd39f8",
+    "BR_Felt_Cap": "af54c13091aad03b9c11d67bbc348f8e13a128aeef76faeb40d723f0254e82b8",
+    "BR_Quiver": "7a9c703228f15b7a181ea1fb1146051fb5b717e5a3a4832fd58f0d97fbc75c40",
+    "BR_Bow_Case": "7d85dca8096aa9924978343dd2ecc000844b799325f8cf6506acd29872f019ed",
+    "BR_Tack": "ba024db4d6e750e7d5de1fe231ae6a3bd3602ba54833063128090a4d566819b9",
+    "BR_Spear": "925344d2a7b305cff40cb05c1405227f544fbd6334be4af64711f1778b1c4d70",
+    "BR_Spear_Strap": "c7de795582b32f80104ea84c97e344390462acd11298ba1915c1f1af9277c8fa",
+    "BR_Reins": "c6f20594a12550d4d79fc4de37f81f579eacf88115b41245f941003bfbb7b5b2",
+    "Warrior_Outfit": "0dc8e053d450e99d38e2f398b296fa32ca3f1357d0d3af4c0beafa88e3b82066",
+    "Warrior_Bow_String": "d457ad03ad6196b2f398ce1b40792035cb387805afeddf037ab53c5e9587b24a",
+    "Warrior_Outfit_Draped": "4e4aab02e99adb02c6f7a9e786d8daac96cb172d81fe98d0242ec9ccc6dc297d",
+    "BR_Chi_Rho_Shield_Arm": "08ffea8be472486bf4185942f91af61ba00794cc405f5af2ef239b0255854b54",
+    "BR_Chi_Rho_Shield_Saddle": "cbe9c5afefd083b22b40c06c826c401bfcd202c3978c362717bfb1a4e6bccf83",
+    "BR_Death_Arrow": "934d1cc87b9e271f84223cd415e5dc38373b84674f037f14661312563b6a419d",
+    "Warrior_Part_Upper": "a927a4350560c8ec81abb8441dfca0654dca27eebd2247f15424cd1a0fb566d6",
+    "Warrior_Part_Skirt_L": "ea549d59860a6b6f7cc46302ecf8ad36ee204d77418cc049632b244685616595",
+    "Warrior_Part_Skirt_R": "2a77a0116ae9dd16265ea7453e65d8a8f7a1dbd151a0e5fba23617d6d362a5f5",
+    "Warrior_Part_Leg_L": "9fda05b209597825378c5ea3bc3843af2a1572be3e3cb896b603099e286a7984",
+    "Warrior_Part_Leg_R": "3a60ec2bc8b3edad60414e1bf196f5354a8976aceeb17d54f3b4bcd24ffe3573",
+    "BR_R30_Fitted_Harness": "4222b40be769319c3bb7c69dd56c7b8b93b1487931636504f681b78089b8c1b2",
+    "BR_R30_Reins": "a7581531d63f6938a585fab9d46ba522ec4baf76fe929adf8d5a73373a19346b",
+    "BR_R31_Rear_Saddle_Connections": "fc2f7016f2d86ab39d6c15186c8fb0c9440235f5aba037fdd615ed860730887f",
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": "c8b537bebf4c5aac361cc6f383ec7428a1ee1599cd5b42edfd9af4e155a6398c",
+    "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": "7922e9e38cfe296c1032408abeadf6d77542471305e551dc46df4c93459b4934",
+    "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "273c881c7135142e0f122d8111ca40bc305bb9dbc93718a28075bac413aaa367",
+    "BR_R57_Shooting_Arrow": "d74f152ea9d0ca8c920ec66120609ca85c333ca024fbaae03c067db2e8d51b2a",
+    "BR_R57_Drawn_String": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_000": "e73d9d6b626ad2f5307cf3826ba8df953a3cf42aa0adee00feb3bd426d8b5d3d",
+    "BR_R89_Exact_String_001": "7b4dda8f7b2a19fbe4f4f45fc886d2e0982e1ef0afc802e4844aa193ff1afef1",
+    "BR_R89_Exact_String_002": "3e2ec747a577d66b2305aa9c71a85782485813107b9af233e7f9551c0ce85a20",
+    "BR_R89_Exact_String_003": "fd4a10bdd722c5defc4e8c7d9ca6740a0c5fa95db317a118e2b84f4323971039",
+    "BR_R89_Exact_String_004": "acf693fc2f1f4e28e6b46dadd95040e7018f54ba2817972694ad007dc7083bf8",
+    "BR_R89_Exact_String_005": "940d29a8d75184213066abd0041eec2a938734916e24775fe32b6da168aff5b2",
+    "BR_R89_Exact_String_006": "616b45094ff14b9ea976655792548747cf94dc2796f75e8b3719af2e4de3b2ff",
+    "BR_R89_Exact_String_007": "1a17e3325c659ed1dc0e5431e75d0f3f11f5fed4a2e253b5b778ac8900261a92",
+    "BR_R89_Exact_String_008": "5b390ea84c3e2592189982d7e27f7d0f764078630ff6c45623a0bf314bbc8dec",
+    "BR_R89_Exact_String_009": "d16ba8522da7650129169934995341c1d78beae84f05d128d54525900b7a1eb5",
+    "BR_R89_Exact_String_010": "4df0f97a05b0630b1c4375a88ace14f8fbc4f2eddd43262f6bba3edf8f271efb",
+    "BR_R89_Exact_String_011": "38f06490de1777bc4480d737bc816579516a1d7280f574dc5c06c2c835be30fa",
+    "BR_R89_Exact_String_012": "2cf40fbc7fd7fe2a9969560de53c68eeb5d738420ad7f3c801595da2154d5fab",
+    "BR_R89_Exact_String_013": "443dd171072a345efb4ad10e5a0097648328c20b99d110dfd19c22ba1d95ddb4",
+    "BR_R89_Exact_String_014": "a0bdf2a2091b84bd6f290fd96ea3726761df2a723d1c479b9d064fbb18486380",
+    "BR_R89_Exact_String_015": "a893664097d61611f524fd13438735a793bea2df7f45b399c28ed09ed6758e89",
+    "BR_R89_Exact_String_016": "96411af9fd59b9386f0deecaabd329b02b6612d1f1615b9cbcd748a4e861a432",
+    "BR_R89_Exact_String_017": "b21812bfd6941f076a369b68f51b291dbfa7b2eb687c2577c7f9451ae762ea3e",
+    "BR_R89_Exact_String_018": "b29d520e1a7dcce96e611f568cd4d81d5b164f347c193bbb9bd9ea8bc4bd039f",
+    "BR_R89_Exact_String_019": "382dd73208131d1e0851b7aac4b38bbf76fd53954c9130a28d0a07865b6f7ee5",
+    "BR_R89_Exact_String_020": "8d21cb9ea98483c7f8b9cbcc52eef2a4e1f41b430224478be77ada67547fc839",
+    "BR_R89_Exact_String_021": "0222e7b75f585154a89af5bb7b132cdd0385efa84c15a89d69a9e5f0bd7dfab8",
+    "BR_R89_Exact_String_022": "a27c5e240120a420d97aa6dc84d21b8abaf4ae53db69be5e24f9774af34cd744",
+    "BR_R89_Exact_String_023": "35261f21c4d601445ce61c2068c0ac85b236f6d6ae81e4a9af4b710d85cf72a6",
+    "BR_R89_Exact_String_024": "75e9072334c7da6ab1096d016e4e7ec41892364a858fdc0e8fc5a7f76fccf69d",
+    "BR_R89_Exact_String_025": "5f89497cf0118623945b52c815e2983c7e2aecd66d2c76bd5a54c6075f786229",
+    "BR_R89_Exact_String_026": "0b070e073ed271969baca273db544bc24a02035143bdf05e04cd63211d8bda25",
+    "BR_R89_Exact_String_027": "0654eba756efffdae66dd29fe27a4c059daf58047207ebad96552aa09225747a",
+    "BR_R89_Exact_String_028": "0dc8425295d91fed9a2bc87f4150d897a49cee3c3fe629134d88a7cdcb821ac7",
+    "BR_R89_Exact_String_029": "abc2a05c17535f5afbeadb9f50673eede3717b79cd16a30a47268bf1ada20af7",
+    "BR_R89_Exact_String_030": "83d0ceeacb36d867284362c69d139c7672b357acefeec63b634ac4fc0af81f37",
+    "BR_R89_Exact_String_031": "c4bcf5ab9dc46f5207ba32401df4e79ec4cc3e79f1853ebc3d54082a05338c28",
+    "BR_R89_Exact_String_032": "ee9ce39aa5e8b7ae6470c88cca249b637348b2f80c72181b9bb41422275cf9c8",
+    "BR_R89_Exact_String_033": "d2fb33479d376b926a4013eac540e9c872194d9668ee655358495cf5003339ed",
+    "BR_R89_Exact_String_034": "dd1112a824c39a98161bfdd7967267403b2aa67aa318d023ab940a97109859b5",
+    "BR_R89_Exact_String_035": "ff89796942489675211cb109b3cd56ace1899dedaabdd3c3dd25603f2d3aaaea",
+    "BR_R89_Exact_String_036": "8868744d228561e01b8ca6cb52582a2af8ae7711d6cd5995fab76226f2fd61de",
+    "BR_R89_Exact_String_037": "cba449c737278f7adcef0d1f2bb39893b0d343d5218d8daf0857f99520e84b97",
+    "BR_R89_Exact_String_038": "a9e032397ea0d31f1df7e990250621c29bce021da1708ce06c6cf4e5f84bda4d",
+    "BR_R89_Exact_String_039": "fa1e51d9efb20fc2432c8b27083bda576c07147dfc479cea29adf09d717ff9f3",
+    "BR_R89_Exact_String_040": "b3225907ec68b105dd35c038fc17efa2f1ff1bb1b5ad1b7acd513d58653d89ac",
+    "BR_R89_Exact_String_041": "8393bfa6fb53f3e809cd9446fc2df257b61564d6ff65f02b71a7d975d752bf2a",
+    "BR_R89_Exact_String_042": "385afaede5ed8f4b843d89e24d9fb72f1b812804f2a6def367bc59dd422e39b0",
+    "BR_R89_Exact_String_043": "f080a9b4e17a1d71e974df800659a6e38575b0ee7ee920e22a905e9b97d0dd79",
+    "BR_R89_Exact_String_044": "8119164a14a33fa983a3cb037dafe263279d270e7ab6a95198d1ced21f87ae8b",
+    "BR_R89_Exact_String_045": "3565c934365eeaa0fcd848c8ef993bce7395464048c086d5e13f24347a28a014",
+    "BR_R89_Exact_String_046": "fcc481e8c26b89821b59f617f424edbf2deda0f97549331d5e115b39f8d27c92",
+    "BR_R89_Exact_String_047": "897d8e4a19543295026b92261a68c6c693347e800a25e22fa8d6cb71bb168180",
+    "BR_R89_Exact_String_048": "1cdfa8c2f3c17f3ea66fa05443255ffc948f82eb380c760660eac2cbb293b081",
+    "BR_R89_Exact_String_049": "06636f7b2fb2bd9f4f0e8a41229cc219b4f800fe7a5932dc5aed759fdb639aa3",
+    "BR_R89_Exact_String_050": "d1a865f23c3fd96680a0aef9b3cf3836a055a27b0b4ad6e82b4443bbdef3caa6",
+    "BR_R89_Exact_String_051": "1523452faef560f5c616ad7123d439f65f1dd15ff83b060b74e99d53d2a06ff3",
+    "BR_R89_Exact_String_052": "3fe8d387b38d2320db169a1f9673bf8ae1153fc0ba7f5ecda3328119f5beaa27",
+    "BR_R89_Exact_String_053": "addf6d18901a7c0b4cb8f69faeb5603a9caacd43532c7bfeed8be6cf1da620f3",
+    "BR_R89_Exact_String_054": "dae637445b9ab777a962e8ebfcef150a1abec92b3523dd4ce906b6c71c463168",
+    "BR_R89_Exact_String_055": "3a71a5cbc0038136023153fac2eb0e964070d86ac5cd6866687c66e53cae4f24",
+    "BR_R89_Exact_String_056": "686f03041df65c1778f190be3e24129edde52b80d12dc439f3ce6bfc359a06d4",
+    "BR_R89_Exact_String_057": "3629a53a7411a7372d27d186e7170705c69934ddbf39f6c2986811216be8cbf2",
+    "BR_R89_Exact_String_058": "212a2105031e059cd0aea1b70fc239f48943c5efca31ac13a178b4c52a149729",
+    "BR_R89_Exact_String_059": "dd046fb2fcb1c4a2d63f0e8736d5983940c15847a59ab8956511ec13eab1a442",
+    "BR_R89_Exact_String_060": "9cbebacaeddbc76448021c9188c451bf1b509dfb787599e99bcf1a7aebe34981",
+    "BR_R89_Exact_String_061": "19d9a51d7453aa8a5eebf21e5b7062117b65b8222bf7cb9b1763dae32de71a1e",
+    "BR_R89_Exact_String_062": "5ca25372acd200864a1d4970e4f2866f825bfdbfec34c7955c3cc5d375174a9a",
+    "BR_R89_Exact_String_063": "43f1aee8a28db0761c53f8bba123a6cbbeb72a1a57285d887cbf94c40de5fe9d",
+    "BR_R89_Exact_String_064": "6272fcff5f2f6d65356f0a96eaf38c6318b14651970a2364d80c109619bde1cf",
+    "BR_R89_Exact_String_065": "c0d144bc90cf58f808a156217bf194e455b0e63bb8d3696931fcce411626deec",
+    "BR_R89_Exact_String_066": "c90f0eb8314b3227c25f34685bae2e350efc12c92ca6c660856bddfdc997267f",
+    "BR_R89_Exact_String_067": "3b1727e7922ea52d03e981d62a5fc90281387d3070bb39789937d02f11b705fd",
+    "BR_R89_Exact_String_068": "2b16829534b80ede0926caf20f581f1c2f755295af3ee7b6015b1e8319c0aff3",
+    "BR_R89_Exact_String_069": "9c2edb7b040f7c3e4ba625f554e04e1f2c38feb4ee674cdee3ebfb7615b3c9cc",
+    "BR_R89_Exact_String_070": "bc5ad6931cfdba82c91efffeab25a72752c2a1f583869ae47f0c967c44baba1c",
+    "BR_R89_Exact_String_071": "9a622f8f1ccea80493c2d3f16499e798dfb7d3ec3227db1510b4e67683f93824",
+    "BR_R89_Exact_String_072": "ca85f49d4a42e3b0aa496b178a409c38c254fc07a391edb3319f81e705dd4555",
+    "BR_R89_Exact_String_073": "81b8b0ea7f08a75c0df00c572f679dc2a24017fec2414439a1ca5befdd66482f",
+    "BR_R89_Exact_String_074": "a79c061211a26b49a3f62184f280244e9c972087e1284fe6588771c097cd1542",
+    "BR_R89_Exact_String_075": "487f0076670be58d64d4d1e1a2b627ce72312b99b7899808ee6033ab340ffd66",
+    "BR_R89_Exact_String_076": "cc6d6873a1df3ba0a89dc1a3baff63b5465e78efde468051e7c93483c7527a4c",
+    "BR_R89_Exact_String_077": "dc2d2f2299261d133df193b04222a9de6d3f6ffba6f20d3058d01363f0271292",
+    "BR_R89_Exact_String_078": "3668b3df0d0bd8704631d2b5877ec480af2f7e3020189012c9d6227314929687",
+    "BR_R89_Exact_String_079": "fe5a8ca794fbf8ee2e88192f6385f2a98f26ad7b661d322bc16edce2f146b50e",
+    "BR_R89_Exact_String_080": "7f7068b0fb78a34a8ad22eb599044b05c223a16bb57e56801c2cd0196b8edde9",
+    "BR_R89_Exact_String_081": "ba12f3f6f86c8c3404ecfc96e57690b99c4108177ce35e587231d42f9f87b427",
+    "BR_R89_Exact_String_082": "4f3acd65bc142b8ada81cb8c6ff0bae5dd87ade2b08c5f3b2988beeeb97ad9ef",
+    "BR_R89_Exact_String_083": "6d1580b351872e380ab1d7af66643a150cddf1d5dd2db5e5872922fc9c1e5018",
+    "BR_R89_Exact_String_084": "2251ba30dca182362154f4d8dbb78b1d8ed53dd47a07ed1a7ea0e8a2c28224e6",
+    "BR_R89_Exact_String_085": "7aaa9965408fbccd1933d3b61549d16896b69a7ee3e56f9d196b180f665b3a43",
+    "BR_R89_Exact_String_086": "38fafe6bd6df0f1045f196736b775651e62b9196ce575d3e8ab80700493618fb",
+    "BR_R89_Exact_String_087": "0552689e25f0c6c94531253e5627a1fafbd5be5e050f928273e28fdc3c54ee12",
+    "BR_R89_Exact_String_088": "80ad3bb699b2e236cd976f1483be3460a3fef865fdccaae432ada5830280cac6",
+    "BR_R89_Exact_String_089": "84b1ed533c77cd5d0838bacd4abd6bc009c5f9d7c46614a6e372648f4f6ea266",
+    "BR_R89_Exact_String_090": "5c6fe5e9e3a5a022dc04e884a0db76cc9205c727b3e131da41afa1bfec33cbdb",
+    "BR_R89_Exact_String_091": "94a069e3175befea89d82ba7e0f8333b70dc6ff79fbe17c90f0d081884345ba3",
+    "BR_R89_Exact_String_092": "2ffda755666e7cd2275a5f39755b37b0864e7fb1b8638fbb329ab7648cd79206",
+    "BR_R89_Exact_String_093": "fc5d2192aa11c345e6912b3388436532a3ece021b80d8df5d35ec7746fa89fa6",
+    "BR_R89_Exact_String_094": "1b3cab1d502707efcc1fc404a87214fbf1b3cc28f5fb8a4106ca2ae965e051f5",
+    "BR_R89_Exact_String_095": "a4398736c5b1e7c008fc5bd6230bdf6c52ab5cf1194ef91508edba52ba16e3cd",
+    "BR_R89_Exact_String_096": "e6db7f0b0a941ed9dbe695dfe2f4d2bad23cb1f35263f210e8b7ae4ceadb6cfc",
+    "BR_R89_Exact_String_097": "b4878e32e2c9c92bde5660f03c6e33d37defaab9d615ce349e1335411436d990",
+    "BR_R89_Exact_String_098": "90eec91e3d849a5e98c93ced240a3a146fe63aea94b43353b369ee955fb8b254",
+    "BR_R89_Exact_String_099": "36f38b7b4f57fd41c5b929a6306520ffee8533cb70c14ab382ab77ee15c5a94d",
+    "BR_R89_Exact_String_100": "1cea9a03ca4e3c04e446ac302d50fdf62a7df1880e920311039020f119267434",
+    "BR_R89_Exact_String_101": "3e751847cc83475c588392ba82acd0d3695d80b6ede33a44ed85a5a64c64af05",
+    "BR_R89_Exact_String_102": "97d330e6a513ea77e8ef746e395f47063785bc3b9aaf78e641e243075a834183",
+    "BR_R89_Exact_String_103": "52336f46a937dc24a8efb8f7dc57009c8abddc31b6d1cdec2f5dc41139159dfb",
+    "BR_R89_Exact_String_104": "2249946bf4a8b36d76887862169d722b8319297d8b50c1d65ceb1247535ab385",
+    "BR_R89_Exact_String_105": "9590742735683b64ad540778d8d8b18a4849bedea1f23b71902b5d850b476972",
+    "BR_R89_Exact_String_106": "9ed02756d5c7c2f20af9e658ada5a3b9b8ee99e16127db94a23a11f4cca007bd",
+    "BR_R89_Exact_String_107": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_108": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_109": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_110": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_111": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_112": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_113": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_114": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_115": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_116": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_117": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_118": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Exact_String_119": "5cfd735e726293b24aebd23e7e570d6c121af05f1cebe1da4c449edf57b0437f",
+    "BR_R89_Mantle_Native": "7019bd5895036e951f1f0af870668fe0ecdaa09d391b908e387f5336c7933ef1",
+    "BR_R89_Chest_Clasp": "aa0ba724e2e74843f02ee6fda1661c2c146fae24cbdf3100c96a75742d23a328",
+    "BR_R89_Neckline_Closure": "5db6cb2b78fbb2bd3a0794c5af798a5f231d7d544ef1ff8b89fc2760abd1c130",
+    "BR_R89_Display_Male_Peasant_Arms": "bad62fd63078758518ff2d97663caad9b2d516a4ff9a2bda1a4715892533b04d",
+    "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle": "f1b50105b90ce3ab6f9f43ea59857c537d9bdad1fb536056e7546317e6a7ab73",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": "0eaaf65b4630d5f0640275f24f0085c2ee1d7a9df9c3e2b9833bbeaea2f153a7",
+    "BR_R89_Display_Kenchoo_Sphere": "d58f0286e52f7013e2e6cdf392ce5dc7843401fab3f13df86e4a5b7005f24f0a",
+    "BR_R89_Display_Kenchoo_Sphere.001": "3b86c3bec7d5481048216db9dcaca527751c67d3f5df59d6694a800919e037d4",
+    "BR_R89_Display_BR_Bow": "eaf38466f128f992806cd83f5fdf809dd8e1acef7cce7af94c3d1e6c1bf477f3",
+    "BR_R89_Display_BR_Quiver": "de56d4a9e278045c145f1bf3cf5f5daa85fdaca920e1fa5a520e0c4042eca2fc",
+    "BR_R89_Display_BR_Tack": "00e8115f192d666b55e9e8a47702e888d1819e9dfd06d6cb016f5081ce43caa3",
+    "BR_R89_Display_BR_Spear": "54ff80859bcc091c28aec48a98298d1487abb02213fa40572a090aee7e958729",
+    "BR_R89_Display_BR_Spear_Strap": "740fb91e7b165f8b85785f21d136842d88d4c00d5fb9dbd7c2d81a6c8a005a1e",
+    "BR_R89_Display_Warrior_Part_Upper": "f202052e899f3330145f0185e7eab618ec71b1c9f1e0313cd4383dd777350a52",
+    "BR_R89_Display_Warrior_Part_Skirt_L": "7223eaffe2a0a0b745dde4199e0f13e7fe94a7b0f8c2d4e66e1686bd97265cf2",
+    "BR_R89_Display_Warrior_Part_Skirt_R": "90f667b7b748afa7eec95245508cae34687fdd03fc86a609953aba9ab6c8fba7",
+    "BR_R89_Display_Warrior_Part_Leg_L": "1a9ffd8c3e20ab7eea9dc1f78117f39c1b915fc91c236755c496becd65cf84f6",
+    "BR_R89_Display_Warrior_Part_Leg_R": "2c3d0eaf28d7a6108eccf7abde39958d02d002a78b115ec57ac5c0776e84f66b",
+    "BR_R89_Display_BR_R30_Fitted_Harness": "721e83596d06f78fe5f316d0964c3d26c61fbfba67fcabe1e3cde1a8edb9b413",
+    "BR_R89_Display_BR_R30_Reins": "a0c6c4e588e90c6ca6e7d67a076444720de5167175b170c688d92f560971f132",
+    "BR_R89_Display_BR_R31_Rear_Saddle_Connections": "6f0c234edd906ec6a35e36852aed438fe66490daef438fdd62a7118cf822217b",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "f318f36f5b4da5107f759877db9ed128e8e17625bcc093b5aa9e552283801508",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "9b944412d4acbf6af1c131e1ea9862c97a8ad688a05b8dd1164a9c7aa97d3281",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "d460a1a5bcd3f2fed1379338f9033e31d1e456924515ae8be897886a607ce44c",
+    "BR_R89_Display_BR_R57_Shooting_Arrow": "a49eea9904ce56bf08732e6b872669bdd7c6d22057d95c6b9ab4485a677841bf",
+    "BR_R89_Closed_torso": "6c24fc1a73f91fbacf1db3dde224cf9ec764de85c6b5436222e9c252491f612a",
+    "BR_R89_Closed_left_shoulder": "4ccdf175bf8d994d6a79fa6d4f56f794f1d48cdb4004c7c4b194b3952222144c",
+    "BR_R89_Closed_right_shoulder": "8f0ff7b48ea22aa256e5401c26be655643d2a46092ff6bc90995bc4548d67cfc",
+    "BR_R89_Closed_hood_neck": "86a8bb167c4c7ce143d6f582cbfa6eed7023c0483061e95cc8dfcfaf090b160d",
+    "BR_R89_Closed_hood_head": "8562c8959cb320cd6062a798291932ffafd16e32cd0d55554198eb1ccf704379",
+    "BR_R89_Closed_UpperArm_l": "b4e675344f393f0a6ad01ac3d187f05fc894a0f73e152b4f56beaf3cec02ec96",
+    "BR_R89_Closed_UpperArm_r": "7b9d86ae0736da8a4c9019d02d562b2eb5c067889f53f3571a0885f861fa74f6",
+    "BR_R89_Native_Cloth_Display": "349b13fc6fdd59edd92cf59547be91ef20b2b1e4b80cf0235878aedc7d282bc6",
+    "BR_R89_Loop_Fitted_Cloth": "d832627c047f962923363a1b3b1bcf020438977892bd8e9a010eb3773f0e4944",
+    "R136_Case": "da7019fae6259508707ce41f418ac551f35e31d59c6f6e0378cda8e681ced903",
+    "R136_Case_Lip": "32f3a9472fb2ba230c2ccd1f1974eabab0abf1683e3cbdafdd1a4432185e5bdb",
+    "R136_Saddle_Strap_1": "79bc4fa73787b1bf892ca56404392b9788843f73edcc832fc05d0fc9a1015158",
+    "R136_Saddle_Strap_2": "9b3ec8a88ebb74138254682a0532d78ad0993b4e408a7b6d424c4b915877a3b1"
+  },
+  "original_action_count": 32,
+  "original_action_fingerprints": {
+    "BR_R89_Display_BR_BowAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_QuiverAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_R30_Fitted_HarnessAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_R30_ReinsAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_R31_Rear_Saddle_ConnectionsAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_R57_Shooting_ArrowAction": "6798eaad22b19c3898d209b600e1e2b5a681232dbcf05559f84eae1202d2d0da",
+    "BR_R89_Display_BR_Spear_StrapAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_SpearAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_BR_TackAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOFAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Kenchoo_Sphere.001Action": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Kenchoo_SphereAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Male_Peasant_ArmsAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009A": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Shared_Humanoid_Rectangular_BuckleAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_Leg_LAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_Leg_RAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_Skirt_LAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_Skirt_RAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Display_Warrior_Part_UpperAction": "99096fbadd53b3e5d9bc0cf645bc1f10ff8e33146aa49542048c8f614dc53dc3",
+    "BR_R89_Native_ClockAction": "1f5d0ca8ef4c8dd8dac5de712e65b01464d45ce7076abb8bbc643f04c48525a0",
+    "Byzantine_Spear_Guard_Idle": "4c81a881c6fce28fd7fd4a0a356386afa9d4f24c3b0ea5d63c9289738f811a41",
+    "Byzantine_Spear_Underarm_Thrust": "75caba7b5ac93788e17665f64da2e63c6ab28085eaffa1ebac7bbcc7afd7ef73",
+    "Byzantine_Walk_Carry": "6ccb1161e1b31fc3a5f5b616157fa61a15e8eb669eb87ef02f8135c5ae308556",
+    "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": "2adde670b5e642f7115fc242bef7d9404293f51bf2deb37755f7b1f89d52f220",
+    "Idle_Loop_Shared_Retargeted": "119d82eebbd10ec90f5be9c3083d94b56c9d5d4b5bba7274c4ed469aef2cdf5b",
+    "Idle_Loop_Shared_Soldier": "63ac732801a319b4aabab0d2e01f33459abf4368ea1a520e76b252700fdebde3",
+    "Idle_Loop_Shared_Upright": "766a366a26addea5aa27d8634cabadfcef4cf27ae6115e86ed69f533d53e4f6c",
+    "Walk_Loop_Shared_Retargeted": "1530643550696ab7eb3292bb88e8c63f2d981c93200a34fc826f3fb6068ad09b",
+    "Walk_Loop_Shared_Upright": "168f3c9ef3eea350f7c080c245a597b808b000b13a579400479f1757191c5fff"
+  },
+  "upper_frame_max_fit_residual_m": 3.7760271265410127e-07,
+  "body_anchor_roots": {
+    "Upper": [
+      -0.18,
+      -0.4,
+      2.035
+    ],
+    "Lower": [
+      -0.23,
+      -0.39,
+      1.94
+    ]
+  },
+  "torso_clock": "BR_R89_Chest_Clasp",
+  "visibility_replaced": [
+    "BR_R89_Display_BR_Spear",
+    "BR_R89_Display_BR_Spear_Strap"
+  ],
+  "lance_length_m": 2.76,
+  "new_parts": [
+    "R146_Shoulder_Lance",
+    "R146_Upper_Sling_Loop",
+    "R146_Lower_Sling_Loop",
+    "R146_Shoulder_Sling_Upper",
+    "R146_Shoulder_Sling_Lower"
+  ],
+  "sling_lengths": [
+    {
+      "frame": 691,
+      "part": "Upper",
+      "length": 0.9133369969724199
+    },
+    {
+      "frame": 691,
+      "part": "Lower",
+      "length": 0.8250750906478199
+    },
+    {
+      "frame": 692,
+      "part": "Upper",
+      "length": 0.9146568654284494
+    },
+    {
+      "frame": 692,
+      "part": "Lower",
+      "length": 0.7638958546506561
+    },
+    {
+      "frame": 693,
+      "part": "Upper",
+      "length": 0.9155437491605096
+    },
+    {
+      "frame": 693,
+      "part": "Lower",
+      "length": 0.7730684708891422
+    },
+    {
+      "frame": 694,
+      "part": "Upper",
+      "length": 0.9189314366543059
+    },
+    {
+      "frame": 694,
+      "part": "Lower",
+      "length": 0.7824644858947964
+    },
+    {
+      "frame": 695,
+      "part": "Upper",
+      "length": 0.9188864292272865
+    },
+    {
+      "frame": 695,
+      "part": "Lower",
+      "length": 0.7903008774325363
+    },
+    {
+      "frame": 696,
+      "part": "Upper",
+      "length": 0.9234279139187112
+    },
+    {
+      "frame": 696,
+      "part": "Lower",
+      "length": 0.8083519112244626
+    },
+    {
+      "frame": 697,
+      "part": "Upper",
+      "length": 0.8641854671401654
+    },
+    {
+      "frame": 697,
+      "part": "Lower",
+      "length": 0.817807171383669
+    },
+    {
+      "frame": 698,
+      "part": "Upper",
+      "length": 0.8666514404816861
+    },
+    {
+      "frame": 698,
+      "part": "Lower",
+      "length": 0.8149563232025347
+    },
+    {
+      "frame": 699,
+      "part": "Upper",
+      "length": 0.8664755411561404
+    },
+    {
+      "frame": 699,
+      "part": "Lower",
+      "length": 0.8121378391086698
+    },
+    {
+      "frame": 700,
+      "part": "Upper",
+      "length": 0.8649430685944391
+    },
+    {
+      "frame": 700,
+      "part": "Lower",
+      "length": 0.8140467183123355
+    },
+    {
+      "frame": 701,
+      "part": "Upper",
+      "length": 0.8539341447801185
+    },
+    {
+      "frame": 701,
+      "part": "Lower",
+      "length": 0.8061783309128383
+    },
+    {
+      "frame": 702,
+      "part": "Upper",
+      "length": 0.8505398825734596
+    },
+    {
+      "frame": 702,
+      "part": "Lower",
+      "length": 0.7972223244800504
+    },
+    {
+      "frame": 703,
+      "part": "Upper",
+      "length": 0.8455955698711474
+    },
+    {
+      "frame": 703,
+      "part": "Lower",
+      "length": 0.7796564904439564
+    },
+    {
+      "frame": 704,
+      "part": "Upper",
+      "length": 0.9091725919941067
+    },
+    {
+      "frame": 704,
+      "part": "Lower",
+      "length": 0.7575276256063274
+    },
+    {
+      "frame": 705,
+      "part": "Upper",
+      "length": 0.905217203991482
+    },
+    {
+      "frame": 705,
+      "part": "Lower",
+      "length": 0.7977052855705271
+    },
+    {
+      "frame": 706,
+      "part": "Upper",
+      "length": 0.9045711150065561
+    },
+    {
+      "frame": 706,
+      "part": "Lower",
+      "length": 0.7693193635073501
+    },
+    {
+      "frame": 707,
+      "part": "Upper",
+      "length": 0.9052864860914824
+    },
+    {
+      "frame": 707,
+      "part": "Lower",
+      "length": 0.7527285908946969
+    },
+    {
+      "frame": 708,
+      "part": "Upper",
+      "length": 0.905002618804987
+    },
+    {
+      "frame": 708,
+      "part": "Lower",
+      "length": 0.7364704764341083
+    },
+    {
+      "frame": 709,
+      "part": "Upper",
+      "length": 0.9023323231584031
+    },
+    {
+      "frame": 709,
+      "part": "Lower",
+      "length": 0.7141522378924963
+    },
+    {
+      "frame": 710,
+      "part": "Upper",
+      "length": 0.9016884957526486
+    },
+    {
+      "frame": 710,
+      "part": "Lower",
+      "length": 0.692977996810173
+    },
+    {
+      "frame": 711,
+      "part": "Upper",
+      "length": 0.8998715530521724
+    },
+    {
+      "frame": 711,
+      "part": "Lower",
+      "length": 0.72780846993889
+    },
+    {
+      "frame": 712,
+      "part": "Upper",
+      "length": 0.8992011689779142
+    },
+    {
+      "frame": 712,
+      "part": "Lower",
+      "length": 0.7220401548236712
+    },
+    {
+      "frame": 713,
+      "part": "Upper",
+      "length": 0.902309259070787
+    },
+    {
+      "frame": 713,
+      "part": "Lower",
+      "length": 0.6553346105733081
+    },
+    {
+      "frame": 714,
+      "part": "Upper",
+      "length": 0.9018244885310427
+    },
+    {
+      "frame": 714,
+      "part": "Lower",
+      "length": 0.6553022539497513
+    },
+    {
+      "frame": 715,
+      "part": "Upper",
+      "length": 0.9009556261916858
+    },
+    {
+      "frame": 715,
+      "part": "Lower",
+      "length": 0.662922952142098
+    },
+    {
+      "frame": 716,
+      "part": "Upper",
+      "length": 0.9004039587042327
+    },
+    {
+      "frame": 716,
+      "part": "Lower",
+      "length": 0.6728517603042539
+    },
+    {
+      "frame": 717,
+      "part": "Upper",
+      "length": 0.9019658118178441
+    },
+    {
+      "frame": 717,
+      "part": "Lower",
+      "length": 0.6768872502387837
+    },
+    {
+      "frame": 718,
+      "part": "Upper",
+      "length": 0.9004587623482143
+    },
+    {
+      "frame": 718,
+      "part": "Lower",
+      "length": 0.6774413530715355
+    },
+    {
+      "frame": 719,
+      "part": "Upper",
+      "length": 0.901700326928396
+    },
+    {
+      "frame": 719,
+      "part": "Lower",
+      "length": 0.6839495776778348
+    },
+    {
+      "frame": 720,
+      "part": "Upper",
+      "length": 0.9012977008607886
+    },
+    {
+      "frame": 720,
+      "part": "Lower",
+      "length": 0.6933595766262337
+    },
+    {
+      "frame": 721,
+      "part": "Upper",
+      "length": 0.8987550256173908
+    },
+    {
+      "frame": 721,
+      "part": "Lower",
+      "length": 0.697128049524175
+    },
+    {
+      "frame": 722,
+      "part": "Upper",
+      "length": 0.8978309033848648
+    },
+    {
+      "frame": 722,
+      "part": "Lower",
+      "length": 0.7079653828449579
+    },
+    {
+      "frame": 723,
+      "part": "Upper",
+      "length": 0.8994230019888438
+    },
+    {
+      "frame": 723,
+      "part": "Lower",
+      "length": 0.729643919737702
+    },
+    {
+      "frame": 724,
+      "part": "Upper",
+      "length": 0.9020820380545576
+    },
+    {
+      "frame": 724,
+      "part": "Lower",
+      "length": 0.8023322753815106
+    },
+    {
+      "frame": 725,
+      "part": "Upper",
+      "length": 0.9056402927102369
+    },
+    {
+      "frame": 725,
+      "part": "Lower",
+      "length": 0.8110614667929585
+    },
+    {
+      "frame": 726,
+      "part": "Upper",
+      "length": 0.9093472393858522
+    },
+    {
+      "frame": 726,
+      "part": "Lower",
+      "length": 0.8262814558496887
+    },
+    {
+      "frame": 727,
+      "part": "Upper",
+      "length": 0.9116654154119832
+    },
+    {
+      "frame": 727,
+      "part": "Lower",
+      "length": 0.8368156579626913
+    },
+    {
+      "frame": 728,
+      "part": "Upper",
+      "length": 0.9128781628129322
+    },
+    {
+      "frame": 728,
+      "part": "Lower",
+      "length": 0.8380932033302638
+    },
+    {
+      "frame": 729,
+      "part": "Upper",
+      "length": 0.9161559992468864
+    },
+    {
+      "frame": 729,
+      "part": "Lower",
+      "length": 0.8343528741231825
+    },
+    {
+      "frame": 730,
+      "part": "Upper",
+      "length": 0.9176864098032156
+    },
+    {
+      "frame": 730,
+      "part": "Lower",
+      "length": 0.8409210403208028
+    },
+    {
+      "frame": 731,
+      "part": "Upper",
+      "length": 0.9189087461452636
+    },
+    {
+      "frame": 731,
+      "part": "Lower",
+      "length": 0.8441646724452705
+    },
+    {
+      "frame": 732,
+      "part": "Upper",
+      "length": 0.9182280621945955
+    },
+    {
+      "frame": 732,
+      "part": "Lower",
+      "length": 0.8431671049233588
+    },
+    {
+      "frame": 733,
+      "part": "Upper",
+      "length": 0.9186163198507575
+    },
+    {
+      "frame": 733,
+      "part": "Lower",
+      "length": 0.8454990298550468
+    },
+    {
+      "frame": 734,
+      "part": "Upper",
+      "length": 0.9175635161287228
+    },
+    {
+      "frame": 734,
+      "part": "Lower",
+      "length": 0.8420358455056423
+    },
+    {
+      "frame": 735,
+      "part": "Upper",
+      "length": 0.9156842189556513
+    },
+    {
+      "frame": 735,
+      "part": "Lower",
+      "length": 0.8306355431216343
+    },
+    {
+      "frame": 736,
+      "part": "Upper",
+      "length": 0.912220468681306
+    },
+    {
+      "frame": 736,
+      "part": "Lower",
+      "length": 0.8249426794406974
+    },
+    {
+      "frame": 737,
+      "part": "Upper",
+      "length": 0.9094945894102993
+    },
+    {
+      "frame": 737,
+      "part": "Lower",
+      "length": 0.8144193341677466
+    },
+    {
+      "frame": 738,
+      "part": "Upper",
+      "length": 0.9078769223951386
+    },
+    {
+      "frame": 738,
+      "part": "Lower",
+      "length": 0.8009027175873883
+    },
+    {
+      "frame": 739,
+      "part": "Upper",
+      "length": 0.906493168371844
+    },
+    {
+      "frame": 739,
+      "part": "Lower",
+      "length": 0.7850409409060715
+    },
+    {
+      "frame": 740,
+      "part": "Upper",
+      "length": 0.9038045779615405
+    },
+    {
+      "frame": 740,
+      "part": "Lower",
+      "length": 0.7829764480908756
+    },
+    {
+      "frame": 741,
+      "part": "Upper",
+      "length": 0.9019816562533766
+    },
+    {
+      "frame": 741,
+      "part": "Lower",
+      "length": 0.7838956964258174
+    },
+    {
+      "frame": 742,
+      "part": "Upper",
+      "length": 0.8991306992602712
+    },
+    {
+      "frame": 742,
+      "part": "Lower",
+      "length": 0.787735324417114
+    },
+    {
+      "frame": 743,
+      "part": "Upper",
+      "length": 0.8958876544411113
+    },
+    {
+      "frame": 743,
+      "part": "Lower",
+      "length": 0.7244714145084279
+    },
+    {
+      "frame": 744,
+      "part": "Upper",
+      "length": 0.8967796727114571
+    },
+    {
+      "frame": 744,
+      "part": "Lower",
+      "length": 0.7638137377365648
+    },
+    {
+      "frame": 745,
+      "part": "Upper",
+      "length": 0.8939807146066995
+    },
+    {
+      "frame": 745,
+      "part": "Lower",
+      "length": 0.7593280676722861
+    },
+    {
+      "frame": 746,
+      "part": "Upper",
+      "length": 0.8934619683660836
+    },
+    {
+      "frame": 746,
+      "part": "Lower",
+      "length": 0.7576637264209415
+    },
+    {
+      "frame": 747,
+      "part": "Upper",
+      "length": 0.8946360630734679
+    },
+    {
+      "frame": 747,
+      "part": "Lower",
+      "length": 0.7568735418175815
+    },
+    {
+      "frame": 748,
+      "part": "Upper",
+      "length": 0.8929057355744883
+    },
+    {
+      "frame": 748,
+      "part": "Lower",
+      "length": 0.7597809779244752
+    },
+    {
+      "frame": 749,
+      "part": "Upper",
+      "length": 0.8911519870028967
+    },
+    {
+      "frame": 749,
+      "part": "Lower",
+      "length": 0.7662296645623028
+    },
+    {
+      "frame": 750,
+      "part": "Upper",
+      "length": 0.8921065779425856
+    },
+    {
+      "frame": 750,
+      "part": "Lower",
+      "length": 0.7677341725145046
+    },
+    {
+      "frame": 751,
+      "part": "Upper",
+      "length": 0.8890078724573391
+    },
+    {
+      "frame": 751,
+      "part": "Lower",
+      "length": 0.7677267189012914
+    },
+    {
+      "frame": 752,
+      "part": "Upper",
+      "length": 0.8920641665180098
+    },
+    {
+      "frame": 752,
+      "part": "Lower",
+      "length": 0.7622738479147342
+    },
+    {
+      "frame": 753,
+      "part": "Upper",
+      "length": 0.889229259467017
+    },
+    {
+      "frame": 753,
+      "part": "Lower",
+      "length": 0.7582346245536232
+    },
+    {
+      "frame": 754,
+      "part": "Upper",
+      "length": 0.889056851843234
+    },
+    {
+      "frame": 754,
+      "part": "Lower",
+      "length": 0.7022478491312357
+    },
+    {
+      "frame": 755,
+      "part": "Upper",
+      "length": 0.8888086663205135
+    },
+    {
+      "frame": 755,
+      "part": "Lower",
+      "length": 0.7000566675814961
+    },
+    {
+      "frame": 756,
+      "part": "Upper",
+      "length": 0.887196816375134
+    },
+    {
+      "frame": 756,
+      "part": "Lower",
+      "length": 0.7041022429878929
+    },
+    {
+      "frame": 757,
+      "part": "Upper",
+      "length": 0.8869733388396337
+    },
+    {
+      "frame": 757,
+      "part": "Lower",
+      "length": 0.7070728227990604
+    },
+    {
+      "frame": 758,
+      "part": "Upper",
+      "length": 0.8859487149480226
+    },
+    {
+      "frame": 758,
+      "part": "Lower",
+      "length": 0.7098018932062163
+    },
+    {
+      "frame": 759,
+      "part": "Upper",
+      "length": 0.885272631776373
+    },
+    {
+      "frame": 759,
+      "part": "Lower",
+      "length": 0.7181233314174671
+    },
+    {
+      "frame": 760,
+      "part": "Upper",
+      "length": 0.8864194915624768
+    },
+    {
+      "frame": 760,
+      "part": "Lower",
+      "length": 0.7262664062221432
+    },
+    {
+      "frame": 761,
+      "part": "Upper",
+      "length": 0.884507836590439
+    },
+    {
+      "frame": 761,
+      "part": "Lower",
+      "length": 0.7036972548169076
+    },
+    {
+      "frame": 762,
+      "part": "Upper",
+      "length": 0.8870532914883862
+    },
+    {
+      "frame": 762,
+      "part": "Lower",
+      "length": 0.6783605641343327
+    },
+    {
+      "frame": 763,
+      "part": "Upper",
+      "length": 0.8938005168980294
+    },
+    {
+      "frame": 763,
+      "part": "Lower",
+      "length": 0.679848335076276
+    },
+    {
+      "frame": 764,
+      "part": "Upper",
+      "length": 0.9041645163537888
+    },
+    {
+      "frame": 764,
+      "part": "Lower",
+      "length": 0.6772668274379927
+    },
+    {
+      "frame": 765,
+      "part": "Upper",
+      "length": 0.8484123124359977
+    },
+    {
+      "frame": 765,
+      "part": "Lower",
+      "length": 0.6481149085091946
+    },
+    {
+      "frame": 766,
+      "part": "Upper",
+      "length": 0.8620010493672281
+    },
+    {
+      "frame": 766,
+      "part": "Lower",
+      "length": 0.6286758285188586
+    },
+    {
+      "frame": 767,
+      "part": "Upper",
+      "length": 0.8793265922992592
+    },
+    {
+      "frame": 767,
+      "part": "Lower",
+      "length": 0.6149404577232901
+    },
+    {
+      "frame": 768,
+      "part": "Upper",
+      "length": 0.8999953010779993
+    },
+    {
+      "frame": 768,
+      "part": "Lower",
+      "length": 0.59626500400136
+    },
+    {
+      "frame": 769,
+      "part": "Upper",
+      "length": 0.8449029299101922
+    },
+    {
+      "frame": 769,
+      "part": "Lower",
+      "length": 0.5799840545595812
+    },
+    {
+      "frame": 770,
+      "part": "Upper",
+      "length": 0.8496346359772207
+    },
+    {
+      "frame": 770,
+      "part": "Lower",
+      "length": 0.5688578634415302
+    },
+    {
+      "frame": 771,
+      "part": "Upper",
+      "length": 0.8519134791547026
+    },
+    {
+      "frame": 771,
+      "part": "Lower",
+      "length": 0.5669309777128417
+    },
+    {
+      "frame": 772,
+      "part": "Upper",
+      "length": 0.8507710525314115
+    },
+    {
+      "frame": 772,
+      "part": "Lower",
+      "length": 0.5623144837997274
+    },
+    {
+      "frame": 773,
+      "part": "Upper",
+      "length": 0.9129251869820842
+    },
+    {
+      "frame": 773,
+      "part": "Lower",
+      "length": 0.5652848985143414
+    },
+    {
+      "frame": 774,
+      "part": "Upper",
+      "length": 0.9120381050524591
+    },
+    {
+      "frame": 774,
+      "part": "Lower",
+      "length": 0.57303856342882
+    },
+    {
+      "frame": 775,
+      "part": "Upper",
+      "length": 0.9096406674766441
+    },
+    {
+      "frame": 775,
+      "part": "Lower",
+      "length": 0.58649487148218
+    },
+    {
+      "frame": 776,
+      "part": "Upper",
+      "length": 0.9049912185886541
+    },
+    {
+      "frame": 776,
+      "part": "Lower",
+      "length": 0.6109771286228719
+    },
+    {
+      "frame": 777,
+      "part": "Upper",
+      "length": 0.8994166421767046
+    },
+    {
+      "frame": 777,
+      "part": "Lower",
+      "length": 0.6461878612347123
+    },
+    {
+      "frame": 778,
+      "part": "Upper",
+      "length": 0.9592271847209695
+    },
+    {
+      "frame": 778,
+      "part": "Lower",
+      "length": 0.6913738606966526
+    },
+    {
+      "frame": 779,
+      "part": "Upper",
+      "length": 0.9553240244959713
+    },
+    {
+      "frame": 779,
+      "part": "Lower",
+      "length": 0.7416500219709469
+    },
+    {
+      "frame": 780,
+      "part": "Upper",
+      "length": 0.9501441704266222
+    },
+    {
+      "frame": 780,
+      "part": "Lower",
+      "length": 0.8000040317929925
+    },
+    {
+      "frame": 781,
+      "part": "Upper",
+      "length": 0.9447004549025928
+    },
+    {
+      "frame": 781,
+      "part": "Lower",
+      "length": 0.8038275550578105
+    },
+    {
+      "frame": 782,
+      "part": "Upper",
+      "length": 0.9328952008747345
+    },
+    {
+      "frame": 782,
+      "part": "Lower",
+      "length": 0.805508479425227
+    },
+    {
+      "frame": 783,
+      "part": "Upper",
+      "length": 0.929720253893557
+    },
+    {
+      "frame": 783,
+      "part": "Lower",
+      "length": 0.8760802218595058
+    },
+    {
+      "frame": 784,
+      "part": "Upper",
+      "length": 0.911162990446652
+    },
+    {
+      "frame": 784,
+      "part": "Lower",
+      "length": 0.8799540879898788
+    },
+    {
+      "frame": 785,
+      "part": "Upper",
+      "length": 0.9120771112040337
+    },
+    {
+      "frame": 785,
+      "part": "Lower",
+      "length": 0.882456825922287
+    },
+    {
+      "frame": 786,
+      "part": "Upper",
+      "length": 0.9056683368949177
+    },
+    {
+      "frame": 786,
+      "part": "Lower",
+      "length": 0.8821592788305685
+    },
+    {
+      "frame": 787,
+      "part": "Upper",
+      "length": 0.8979266542281166
+    },
+    {
+      "frame": 787,
+      "part": "Lower",
+      "length": 0.8802415945945812
+    },
+    {
+      "frame": 788,
+      "part": "Upper",
+      "length": 0.8978850628358467
+    },
+    {
+      "frame": 788,
+      "part": "Lower",
+      "length": 0.8791095619633786
+    },
+    {
+      "frame": 789,
+      "part": "Upper",
+      "length": 0.9028455892962344
+    },
+    {
+      "frame": 789,
+      "part": "Lower",
+      "length": 0.8759004138925279
+    },
+    {
+      "frame": 790,
+      "part": "Upper",
+      "length": 0.901577126975765
+    },
+    {
+      "frame": 790,
+      "part": "Lower",
+      "length": 0.8750694614623395
+    },
+    {
+      "frame": 791,
+      "part": "Upper",
+      "length": 0.9131013685323432
+    },
+    {
+      "frame": 791,
+      "part": "Lower",
+      "length": 0.8732048849905756
+    },
+    {
+      "frame": 792,
+      "part": "Upper",
+      "length": 0.9152686504086502
+    },
+    {
+      "frame": 792,
+      "part": "Lower",
+      "length": 0.8676856057659879
+    },
+    {
+      "frame": 793,
+      "part": "Upper",
+      "length": 0.9179114462905286
+    },
+    {
+      "frame": 793,
+      "part": "Lower",
+      "length": 0.8640747608587649
+    },
+    {
+      "frame": 794,
+      "part": "Upper",
+      "length": 0.9159738817806808
+    },
+    {
+      "frame": 794,
+      "part": "Lower",
+      "length": 0.8565797557288882
+    },
+    {
+      "frame": 795,
+      "part": "Upper",
+      "length": 0.908323019288996
+    },
+    {
+      "frame": 795,
+      "part": "Lower",
+      "length": 0.8518405295355072
+    },
+    {
+      "frame": 796,
+      "part": "Upper",
+      "length": 0.9048108991967996
+    },
+    {
+      "frame": 796,
+      "part": "Lower",
+      "length": 0.8450402039149408
+    },
+    {
+      "frame": 797,
+      "part": "Upper",
+      "length": 0.9003433323965284
+    },
+    {
+      "frame": 797,
+      "part": "Lower",
+      "length": 0.8409066455155738
+    },
+    {
+      "frame": 798,
+      "part": "Upper",
+      "length": 0.9039364106543875
+    },
+    {
+      "frame": 798,
+      "part": "Lower",
+      "length": 0.8324416221285555
+    },
+    {
+      "frame": 799,
+      "part": "Upper",
+      "length": 0.9043740400583739
+    },
+    {
+      "frame": 799,
+      "part": "Lower",
+      "length": 0.828376217461136
+    },
+    {
+      "frame": 800,
+      "part": "Upper",
+      "length": 0.9043864947148728
+    },
+    {
+      "frame": 800,
+      "part": "Lower",
+      "length": 0.8240362905072135
+    },
+    {
+      "frame": 801,
+      "part": "Upper",
+      "length": 0.9070468550371719
+    },
+    {
+      "frame": 801,
+      "part": "Lower",
+      "length": 0.7622116792570159
+    },
+    {
+      "frame": 802,
+      "part": "Upper",
+      "length": 0.9038778811707777
+    },
+    {
+      "frame": 802,
+      "part": "Lower",
+      "length": 0.7568306169415393
+    },
+    {
+      "frame": 803,
+      "part": "Upper",
+      "length": 0.9029322653527698
+    },
+    {
+      "frame": 803,
+      "part": "Lower",
+      "length": 0.7649645847608368
+    },
+    {
+      "frame": 804,
+      "part": "Upper",
+      "length": 0.9057868894015266
+    },
+    {
+      "frame": 804,
+      "part": "Lower",
+      "length": 0.8232184095819011
+    },
+    {
+      "frame": 805,
+      "part": "Upper",
+      "length": 0.9064566517042425
+    },
+    {
+      "frame": 805,
+      "part": "Lower",
+      "length": 0.8242825759714425
+    },
+    {
+      "frame": 806,
+      "part": "Upper",
+      "length": 0.9129377449799285
+    },
+    {
+      "frame": 806,
+      "part": "Lower",
+      "length": 0.8258423660336559
+    },
+    {
+      "frame": 807,
+      "part": "Upper",
+      "length": 0.9101725059169169
+    },
+    {
+      "frame": 807,
+      "part": "Lower",
+      "length": 0.8273791448275035
+    },
+    {
+      "frame": 808,
+      "part": "Upper",
+      "length": 0.9124576603609184
+    },
+    {
+      "frame": 808,
+      "part": "Lower",
+      "length": 0.8297175322612094
+    },
+    {
+      "frame": 809,
+      "part": "Upper",
+      "length": 0.9156994740111267
+    },
+    {
+      "frame": 809,
+      "part": "Lower",
+      "length": 0.8265296641843777
+    },
+    {
+      "frame": 810,
+      "part": "Upper",
+      "length": 0.9142533274350442
+    },
+    {
+      "frame": 810,
+      "part": "Lower",
+      "length": 0.8232140197108634
+    },
+    {
+      "frame": 811,
+      "part": "Upper",
+      "length": 0.9133369969724199
+    },
+    {
+      "frame": 811,
+      "part": "Lower",
+      "length": 0.8250750906478199
+    }
+  ],
+  "motion": "Periodic damped angular response to original torso orientation, not physical simulation",
+  "frame_range": [
+    691,
+    811
+  ],
+  "fps": 30,
+  "installed": false,
+  "author_review": "pending",
+  "rigid_guide": "R146_Rigid_Lance_Clock",
+  "rigid_method": "Geometry nodes normalize upper-clock guide; no shaft shape interpolation"
+}

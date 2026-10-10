@@ -1,0 +1,512 @@
+{
+  "schema": "r146-sampled-shoulder-carry-search/1",
+  "options": [
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.08,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.5,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 34,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 731,
+          "part": "BR_Quiver",
+          "surface_pairs": 54
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.08,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 26
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.08,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.12,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 34
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.08,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.5,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 49
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.08,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 32
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.08,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.12,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.16,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.5,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 208
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.16,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 27
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.16,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.12,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 42
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.16,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.5,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 111,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 741,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 23
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.16,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 112,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 746,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 24
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.16,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.12,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 24
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.08,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.5,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 24
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.08,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 26
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.08,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.12,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 34
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.08,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.5,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 49
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.08,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 32
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.08,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.12,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.16,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.5,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 208
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.16,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 27
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.16,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.12,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 42
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.16,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.5,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 111,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 741,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 23
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.16,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 112,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 746,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 26
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.16,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.12,
+        "carry_yaw_limit_deg": 25.0
+      },
+      "checked_poses": 134,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 731,
+          "part": "Warrior_Part_Upper",
+          "surface_pairs": 24
+        }
+      ],
+      "clear": false
+    }
+  ],
+  "poses_per_action": 25,
+  "source_count": 16,
+  "original_sources_untouched": true
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<repo>\art\border_rider\review\shoulder_sling_r146\calibrate.py", line 37, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<repo>\art\border_rider\review\shoulder_sling_r146\calibrate.py", line 28, in main
+    read.frame(f);a,t=geo.world(read.obj('BR_Spear_Strap'));rot,off,err=fit.rigid(ref,a)
+                                                                        ^^^^^^^^^^^^^^^^
+  File "<repo>\art\border_rider\review\stowed_lance_r144\fit_carry.py", line 23, in rigid
+    off=bc-rot@ac;err=float(np.abs(a@rot.T+off-b).max());assert err<5e-5,('nonrigid saddle',err)
+                                                                ^^^^^^^^
+AssertionError: ('nonrigid saddle', 0.01839696289695686)
+
+Error: script failed, file: 'art/border_rider/review/shoulder_sling_r146/calibrate.py', exiting.

@@ -1,0 +1,43 @@
+{
+  "schema": "r146-native-review-layout/1",
+  "render_manifest_sha256": "0a79acee15deaae1f909add8c95723d7d1673837c8cee36e06e3bed4f631a12a",
+  "outputs": [
+    {
+      "action": "standing_aim_0",
+      "gif": "standing_aim_0_shoulder_sling.gif",
+      "gif_sha256": "3f90d051f46cbcfbdf302fb00a216ba38ef0485fcfe85c7f8ee2560c7015b251",
+      "size_bytes": 4020325,
+      "gif_resolution": [
+        1260,
+        600
+      ],
+      "duration_s": 4,
+      "native_fps": 30,
+      "preview_fps": 15,
+      "decoded_phases": "standing_aim_0_decoded_phases.jpg",
+      "decoded_sha256": "ecfc1bbd43c6046f166a81772c4fbd9e2babbb8f9b8833bd86ef5206511e8aa6",
+      "still": "standing_aim_0_three_angles.jpg",
+      "still_sha256": "1b53582ff38d51ba8e98bc611b2be46175a989d2cd68f9c3811a54c33acb2fca"
+    },
+    {
+      "action": "moving_aim_4",
+      "gif": "moving_aim_4_shoulder_sling.gif",
+      "gif_sha256": "b96d48c75f360318b2ed5be272c086903e29c55e0dd0ac298563a5778ef8b423",
+      "size_bytes": 4018709,
+      "gif_resolution": [
+        1260,
+        600
+      ],
+      "duration_s": 4,
+      "native_fps": 30,
+      "preview_fps": 15,
+      "decoded_phases": "moving_aim_4_decoded_phases.jpg",
+      "decoded_sha256": "71c84d569cea732ef794a0e35df2b51e1a68760f8bd0d23c60a6f45f789039d5",
+      "still": "moving_aim_4_three_angles.jpg",
+      "still_sha256": "3e6844e26e8cbf3664cfb22929a5183d7f36d247678b94d5492d5c275997cb7b"
+    }
+  ],
+  "grey_backing_only": true,
+  "author_review": "pending",
+  "installed": false
+}

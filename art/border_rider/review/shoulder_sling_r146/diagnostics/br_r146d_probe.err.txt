@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<repo>\art\border_rider\review\shoulder_sling_r146\probe_carry.py", line 59, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<repo>\art\border_rider\review\shoulder_sling_r146\probe_carry.py", line 54, in main
+    assert valid,'No complete shoulder carry option clears sampled equipped actions'
+           ^^^^^
+AssertionError: No complete shoulder carry option clears sampled equipped actions
+
+Error: script failed, file: 'art/border_rider/review/shoulder_sling_r146/probe_carry.py', exiting.

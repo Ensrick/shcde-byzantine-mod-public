@@ -1,0 +1,100 @@
+{
+  "schema": "r146-saved-equipped-audit/1",
+  "sources": [
+    {
+      "id": "standing_aim_0",
+      "candidate_sha256": "2b99107a3b6081a8ca4c9d69bdd46dad334331bc5d1e6351261029c130332c73",
+      "protected_original_meshes": 209,
+      "protected_original_actions": 33,
+      "all_original_data_unchanged": true,
+      "sampled_complete_half_frames": 241,
+      "active_original_meshes_checked": [
+        "BR_R89_Exact_String_000",
+        "BR_R89_Chest_Clasp",
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+        "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+        "BR_R89_Display_Kenchoo_Sphere",
+        "BR_R89_Display_Kenchoo_Sphere.001",
+        "BR_R89_Display_BR_Bow",
+        "BR_R89_Display_BR_Quiver",
+        "BR_R89_Display_BR_Tack",
+        "BR_R89_Display_BR_Spear_Strap",
+        "BR_R89_Display_Warrior_Part_Upper",
+        "BR_R89_Display_Warrior_Part_Skirt_L",
+        "BR_R89_Display_Warrior_Part_Skirt_R",
+        "BR_R89_Display_Warrior_Part_Leg_L",
+        "BR_R89_Display_Warrior_Part_Leg_R",
+        "BR_R89_Display_BR_R30_Fitted_Harness",
+        "BR_R89_Display_BR_R30_Reins",
+        "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+        "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+        "BR_R89_Loop_Fitted_Cloth",
+        "R136_Case",
+        "R136_Case_Lip",
+        "R136_Saddle_Strap_1",
+        "R136_Saddle_Strap_2",
+        "BR_R89_Exact_String_005",
+        "BR_R89_Display_BR_R57_Shooting_Arrow",
+        "BR_R89_Exact_String_010",
+        "BR_R89_Exact_String_015",
+        "BR_R89_Exact_String_020",
+        "BR_R89_Exact_String_025",
+        "BR_R89_Exact_String_030",
+        "BR_R89_Exact_String_035",
+        "BR_R89_Exact_String_040",
+        "BR_R89_Exact_String_045",
+        "BR_R89_Exact_String_050",
+        "BR_R89_Exact_String_055",
+        "BR_R89_Exact_String_060",
+        "BR_R89_Exact_String_065",
+        "BR_R89_Exact_String_070",
+        "BR_R89_Exact_String_075",
+        "BR_R89_Exact_String_080",
+        "BR_R89_Exact_String_085",
+        "BR_R89_Exact_String_090",
+        "BR_R89_Exact_String_095",
+        "BR_R89_Exact_String_100",
+        "BR_R89_Exact_String_105",
+        "BR_R89_Exact_String_110",
+        "BR_R89_Exact_String_115"
+      ],
+      "independent_newgear_horse_pairings": 30125,
+      "maximum_lance_distance_change_m": 7.481248984442246e-05,
+      "maximum_sling_root_gap_m": 3.0989400063582394e-07,
+      "lance_tip_xyz_span_m": [
+        0.3661463037133217,
+        0.1900227665901184,
+        0.035425424575805664
+      ],
+      "lance_angular_span_deg": 10.799497412534617,
+      "tip_loop_gap_m": 0.0,
+      "failures": [
+        {
+          "frame": 791.5,
+          "part": "BR_R89_Display_Male_Peasant_Arms",
+          "pairs": 11,
+          "test": "lance_original_mesh"
+        },
+        {
+          "frame": 792.0,
+          "part": "BR_R89_Display_Male_Peasant_Arms",
+          "pairs": 151,
+          "test": "lance_original_mesh"
+        },
+        {
+          "frame": 792.5,
+          "part": "BR_R89_Display_Male_Peasant_Arms",
+          "pairs": 143,
+          "test": "lance_original_mesh"
+        }
+      ],
+      "visual_acceptance": "pending",
+      "limitations": "Half-frame finite samples and25 independently timed horse poses; no native sprite layer/variant/export/install proof. Strap/body contact is intended and not certified as cloth physics."
+    }
+  ],
+  "author_review": "pending",
+  "installed": false
+}

@@ -1,0 +1,895 @@
+{
+  "schema": "r146-native-review/1",
+  "views": {
+    "game_three_quarter": [
+      0.612372436,
+      0.612372436,
+      -0.5
+    ]
+  },
+  "lighting": "hoplite-b",
+  "samples": 16,
+  "resolution": [
+    560,
+    760
+  ],
+  "target": [
+    0,
+    -0.2,
+    2.0
+  ],
+  "ortho_scale": 5.3,
+  "fps": 30,
+  "preview_fps": 15,
+  "proof_only": false,
+  "actions": [
+    {
+      "id": "standing_aim_0",
+      "candidate": "art/border_rider/review/shoulder_sling_r146/_work/Border_Rider_standing_aim_0_Shoulder_Sling_R146E.blend",
+      "candidate_sha256": "73ad3a4b81fe36c37e336e4f8aa197b91f44833318d3dd0ad1039c30694380f5",
+      "frames": [
+        {
+          "view": "game_three_quarter",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/691.png",
+          "sha256": "96da7ee506ad8c2f0f5dc68404a54b17e85fad35a488b4a717d3c075a3340041"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 693,
+          "time_s": 0.06666666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/693.png",
+          "sha256": "6ff7a642bc4905644fc9c354fe342ce131f7f7ef7168ad7c159cecc84f5caebd"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 695,
+          "time_s": 0.13333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/695.png",
+          "sha256": "f0ede3e03b6181e37992ce58ad4ea19e4c09e9cb42aa585df63f7b389efbd123"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 697,
+          "time_s": 0.2,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/697.png",
+          "sha256": "091d4f2806e91287a8e504eb6225c0ef4da711804861bf3db5c647a19b560a22"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 699,
+          "time_s": 0.26666666666666666,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/699.png",
+          "sha256": "a99e2b254377d5695b2841724cfa21886455102c16940465ed8b50ce67e11b94"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 701,
+          "time_s": 0.3333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/701.png",
+          "sha256": "be08dccd9441c4c5138bd61c01795737419c1406b2dbba2f31817463943dcc84"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 703,
+          "time_s": 0.4,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/703.png",
+          "sha256": "9a8bff399881488b618a9271ec741cb37885f283e4af0826549a10a648c5e886"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 705,
+          "time_s": 0.4666666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/705.png",
+          "sha256": "4245f4fcc999ef194463b560acbf15160614fa38d51e7c9539c7fc99abf01303"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 707,
+          "time_s": 0.5333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/707.png",
+          "sha256": "11dae3c2bcedac191b85722c579180aa1bb547f691f439f7d06c7c89db677f27"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 709,
+          "time_s": 0.6,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/709.png",
+          "sha256": "6dbad2d47ce3594794a24e37ec228a49860245c84863b4fbc7f277e080d3cd80"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 711,
+          "time_s": 0.6666666666666666,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/711.png",
+          "sha256": "332142602ae4b8119013a55dc2e516b9577751369ed302b35419334e0e819962"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 713,
+          "time_s": 0.7333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/713.png",
+          "sha256": "6efbb613759dd2f60bfa1431dabcd499cf3ad091560408802f9d993327c9f8ba"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 715,
+          "time_s": 0.8,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/715.png",
+          "sha256": "eb5748d7938323df077f4e7f73222bb737f32f0b0a6ec3e629fc94dab78da35e"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 717,
+          "time_s": 0.8666666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/717.png",
+          "sha256": "344f3575117a8a27b3bb18f537fb35eef3c20dca7e0debe4ad8faa5c93a55ca7"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 719,
+          "time_s": 0.9333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/719.png",
+          "sha256": "293c505c282d4ec40de4d5c2759fc6bba51e5d305a7893607424a0701fd1ab9e"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 721,
+          "time_s": 1.0,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/721.png",
+          "sha256": "0f0e1dfc7025ae927ccb21bec7ad5610287957389fe08c060430df29d4d16d16"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 723,
+          "time_s": 1.0666666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/723.png",
+          "sha256": "220bc49aed4967d6658f1992d44a2f810f3d6dc4622ea00f37cffcebc550d853"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 725,
+          "time_s": 1.1333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/725.png",
+          "sha256": "783675054189a8749264f9f0ac38b0eea96685d4fd27ee33c068a8c9e79d35a7"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 727,
+          "time_s": 1.2,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/727.png",
+          "sha256": "88bf38364fa305bc0b1b80112ca0198be39f38a072898600824c5bf2e00ad7b5"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 729,
+          "time_s": 1.2666666666666666,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/729.png",
+          "sha256": "9424b65f7a93cc3ec1253ac26cbefc1904c3cdd94c5d100441be3b70df67a42d"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 731,
+          "time_s": 1.3333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/731.png",
+          "sha256": "19a1939a0aa31681023e4d1b3b97a3a707a31fda4b80376ee9095d337a029839"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 733,
+          "time_s": 1.4,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/733.png",
+          "sha256": "d919fc792a031f648e45cb44d287e5fa9227513a028a7e7e5ed631e4c8404cd0"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 735,
+          "time_s": 1.4666666666666666,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/735.png",
+          "sha256": "488e5b6ca7a716481e3048a00918ea7dc9997aade7445c73b46b0f61fc5c0022"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 737,
+          "time_s": 1.5333333333333334,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/737.png",
+          "sha256": "0dd3e8fabdee5096717d05c14445a00f554550cde35f0d514b8d3ca31d9aaa32"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 739,
+          "time_s": 1.6,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/739.png",
+          "sha256": "1a008ba97344f6f8dbc02d6634e62c46a7f5c20a6e6082a0926ea3faf2b6ca39"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 741,
+          "time_s": 1.6666666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/741.png",
+          "sha256": "aa620c90b365d6d6b4548830e74103935fa401f8a8082a03e13d73c48c208322"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 743,
+          "time_s": 1.7333333333333334,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/743.png",
+          "sha256": "2aa8a66cd7309e3720b189d3ec46498b34c58849c773d39b23c120a497e8ccb2"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 745,
+          "time_s": 1.8,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/745.png",
+          "sha256": "16c2abc772fa392a599564ea1e09fef8fa73f6f27acff340df11afe17ad8c5b0"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 747,
+          "time_s": 1.8666666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/747.png",
+          "sha256": "5043e5156bc6d7359ed37d22c65e81373df06d0c42e346151164cc9078d83112"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 749,
+          "time_s": 1.9333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/749.png",
+          "sha256": "d4ce7e4ca036c29bac09288565040f899aeece9b718f52d7adae040f8603f280"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/751.png",
+          "sha256": "7e93bf3d1abff23197fb28890680cb0f897906f9d6d0b70f1ef1d0c118229f3d"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 753,
+          "time_s": 2.066666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/753.png",
+          "sha256": "dd71da2715d0736e74254cd8b9dd11390a53d17c39f7e84110a16cb9b9cca258"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 755,
+          "time_s": 2.1333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/755.png",
+          "sha256": "79ea8ee791c432c8774f3124b19c857ddadc783724bd6a3b704200dffe152e2b"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 757,
+          "time_s": 2.2,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/757.png",
+          "sha256": "5f5d62c0242d8b6ddbac2a94efde42d0aebaf8e59a2b6a1a8be35066d09c088c"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 759,
+          "time_s": 2.2666666666666666,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/759.png",
+          "sha256": "635c85f8e83d48c7c725ee4e7cbacc502e153fc0dc3c6bc82d4cd2a20b4af0e9"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 761,
+          "time_s": 2.3333333333333335,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/761.png",
+          "sha256": "8b8da0053467c327dc3a7cb4798f22919d853804d460e9b9d7be512c66e08fa7"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 763,
+          "time_s": 2.4,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/763.png",
+          "sha256": "df43b5b3b13595dc238423864a10cf47ee588b97af12a35bce3539b8fbc7ba32"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 765,
+          "time_s": 2.466666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/765.png",
+          "sha256": "9b08bb72102e7d364513262db2a50d5575646494196e27dd4c66ab9f10cf4db1"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 767,
+          "time_s": 2.533333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/767.png",
+          "sha256": "075a416650664f940f7d2a9f83392057d1c39759c5b1f182e60ce0df77596fb9"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 769,
+          "time_s": 2.6,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/769.png",
+          "sha256": "e95df24b6a00e5d54926019faec58cc203d198b401f27d802453e6b290b2069e"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 771,
+          "time_s": 2.6666666666666665,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/771.png",
+          "sha256": "f1292dca9038ab2980cef75b6a9987c9ab93640155713e5f77a44e6113c4425c"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 773,
+          "time_s": 2.7333333333333334,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/773.png",
+          "sha256": "6f6d487e1ba398eb26f489096a0556edb69160fa6c29569ba2e970837646cd42"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 775,
+          "time_s": 2.8,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/775.png",
+          "sha256": "20d849f4ee2eb919ea63386cbcde49421ae2db40cba1a92946cec19f9d705d47"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 777,
+          "time_s": 2.8666666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/777.png",
+          "sha256": "f20e2ee37a29fb3241321d4f33b4f9cb129b2a6efa7d6ef07343c99a6cc9376f"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 779,
+          "time_s": 2.933333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/779.png",
+          "sha256": "8e5b44aaec6e1fef550335227f43b228d61d056cb50ed1c6710297c500a0795e"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 781,
+          "time_s": 3.0,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/781.png",
+          "sha256": "19f0c64ab42df4e3c5d2ffb09afe9aecc81b27de848d6f0f2c7eba2af45b6c96"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 783,
+          "time_s": 3.066666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/783.png",
+          "sha256": "5f8a8e8ede5a7eb8a71c999969f418314ad0fe455f3af58d563468ddb9f475e9"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 785,
+          "time_s": 3.1333333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/785.png",
+          "sha256": "ec6b204729fe89dbc689ecbbded9e3c3f4f8b27c4bdb79576a984333b7df0846"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 787,
+          "time_s": 3.2,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/787.png",
+          "sha256": "7ff8c0304dd6ae113bcadad37e4a7bc8fb00053afb09683e49460fb30d090585"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 789,
+          "time_s": 3.2666666666666666,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/789.png",
+          "sha256": "277b9090b2388542ea59664b7f7cbe6d8df92a7002c5cb3668fa316aef9e9cd3"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 791,
+          "time_s": 3.3333333333333335,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/791.png",
+          "sha256": "ab5dd05213b5740453d434a4ab353775c598b27144de72e7d1dd80629380aa47"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 793,
+          "time_s": 3.4,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/793.png",
+          "sha256": "5fd0e57ae7ab9e72a5a0c5cc6291df15b0c7ef3ca183f711fd097d652b6b7a56"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 795,
+          "time_s": 3.466666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/795.png",
+          "sha256": "69c934bb5eb1ea996c75f05f3f8dda72a242eaeb4d497a2b2460bb44e8899ffc"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 797,
+          "time_s": 3.533333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/797.png",
+          "sha256": "8e6d7184fa5e337951adf9df381dff30b98ba48e0a295074a6ecdbd0c57a9041"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 799,
+          "time_s": 3.6,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/799.png",
+          "sha256": "b2b7f3abccdb1f1cf4c042d3c857e88218b0c420943b5b8d432400f2bf3935d9"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 801,
+          "time_s": 3.6666666666666665,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/801.png",
+          "sha256": "d4c2c032d092ba074c32113542612396c82d65a8ca3699eea3e7946080e9c595"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 803,
+          "time_s": 3.7333333333333334,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/803.png",
+          "sha256": "d7fa6277de780b65f4ea63476b7ba68507841219f71d1cc4053296c1f38c7d84"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 805,
+          "time_s": 3.8,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/805.png",
+          "sha256": "0f2a11ad1f32fae6e405e6b18fb831aeae5c2582e02c16c48fb58c423e9cabf5"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 807,
+          "time_s": 3.8666666666666667,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/807.png",
+          "sha256": "d347a696822f435466f748a625aa1527554a6cc3d0496c53444830a0d08f5a5f"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 809,
+          "time_s": 3.933333333333333,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/809.png",
+          "sha256": "54a86d8677bb27e3f2569cf0eee2dab9e9f971f420e66ecc28982493310e768d"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 811,
+          "time_s": 4.0,
+          "file": "_work/frames_R146E/standing_aim_0/game_three_quarter/811.png",
+          "sha256": "4af948bfca97f3a16bac544318b23d6210a9215e7f8a6d75bca0c775d9c6f60c"
+        }
+      ]
+    },
+    {
+      "id": "moving_aim_4",
+      "candidate": "art/border_rider/review/shoulder_sling_r146/_work/Border_Rider_moving_aim_4_Shoulder_Sling_R146E.blend",
+      "candidate_sha256": "935967af92a74ecdb1bdef5ac86ab29f2ff837522bcc4c7a49ec08e137019ced",
+      "frames": [
+        {
+          "view": "game_three_quarter",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/691.png",
+          "sha256": "ae73032d1a0615335974a3d1ca3d8363c75f6b6f53f8d552875439f9860aeead"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 693,
+          "time_s": 0.06666666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/693.png",
+          "sha256": "d81a77578b16dee80243b59a360f3a94979ca86378bdec744329eadbd4321430"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 695,
+          "time_s": 0.13333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/695.png",
+          "sha256": "b0bf6a911fc043a743e88345168155b7dbdf601f6357d2c3449b06e2e72861aa"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 697,
+          "time_s": 0.2,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/697.png",
+          "sha256": "31d9a41a228314a9eba3f5dec47cd5a3aac6f72b2781089453acfdeb007c3d28"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 699,
+          "time_s": 0.26666666666666666,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/699.png",
+          "sha256": "b138213d2d1ea74a881a915f2453dca94fd73c27f68b0c8f598d332e528ce7c1"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 701,
+          "time_s": 0.3333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/701.png",
+          "sha256": "e903d5dc20d7e1ef430886c9fd4bb525ebac007b6f2738be46b34208d3651fce"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 703,
+          "time_s": 0.4,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/703.png",
+          "sha256": "337a9a770f93d7849572ec62e5f0ca6425b8986f75d822c424914697d8329af2"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 705,
+          "time_s": 0.4666666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/705.png",
+          "sha256": "f1e650be250ae8c6287811e4193f4d9ad358550eafb54ea3d7a7fa7bbec3684f"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 707,
+          "time_s": 0.5333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/707.png",
+          "sha256": "b71eea1044df5cc66b9e04354b727558a3d532965fb3f3718afe1193f8f5e06c"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 709,
+          "time_s": 0.6,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/709.png",
+          "sha256": "8ce379ab27b23fd9174197538c459f3042a6f60a0d4cca240ee4aa9fd57b3679"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 711,
+          "time_s": 0.6666666666666666,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/711.png",
+          "sha256": "469ff8fe6fe387c80246c744a918b73900206717b71ea086d31563be7c22e099"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 713,
+          "time_s": 0.7333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/713.png",
+          "sha256": "6fe578725a570cc5710454afe57a9a8f1f64fb27805499de2c5ca4e92bdbd529"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 715,
+          "time_s": 0.8,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/715.png",
+          "sha256": "a1d7b1828745ddb3263bd8f4f90dffdf03a122c65e05228c522cdcc37d93f18e"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 717,
+          "time_s": 0.8666666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/717.png",
+          "sha256": "5c4833590cbb30965008f4e5293de5b40eff5b83dc925c297b41822bcb483f6f"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 719,
+          "time_s": 0.9333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/719.png",
+          "sha256": "bf89876294f103d0da1f81b69dbf04e40709b28d2c4df4282111229294b2e94d"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 721,
+          "time_s": 1.0,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/721.png",
+          "sha256": "b9e2741eab5811d3f95e8ae4a7122e0934c2d963665a577e74de29e1073fe022"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 723,
+          "time_s": 1.0666666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/723.png",
+          "sha256": "7c7f46b38cf35eb2ed30ac652accda3c2514c24dfda7af4b47aeb9f1ae66c598"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 725,
+          "time_s": 1.1333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/725.png",
+          "sha256": "7e23970d84af50ae5921ed921e2666c072173d6e86ddce51bf7f755551a28100"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 727,
+          "time_s": 1.2,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/727.png",
+          "sha256": "316503e1ff11d9f372da9635a21c97732a7496fdf3c5d8c3af5283791cc50e06"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 729,
+          "time_s": 1.2666666666666666,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/729.png",
+          "sha256": "9fd7bd64438505b45bf22860fab9b251b86f36ef70fa782c82815cc012e1dd0a"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 731,
+          "time_s": 1.3333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/731.png",
+          "sha256": "424e5fffee3f691b63f4ecef30b2080c226fbc948a063edd73db977bb91cf888"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 733,
+          "time_s": 1.4,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/733.png",
+          "sha256": "72d88f320b0798128248ba533d2c043c975d90557271ad6ae7f6ad9a86623574"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 735,
+          "time_s": 1.4666666666666666,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/735.png",
+          "sha256": "f6e50b2fbf8df3f16c9c12a570291675c4854b4c22c23e689ca09e722a519f67"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 737,
+          "time_s": 1.5333333333333334,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/737.png",
+          "sha256": "1b0969d0298fb1683408007cf656e3ff14cd1762c53a7248d5a720aa0e17fae9"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 739,
+          "time_s": 1.6,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/739.png",
+          "sha256": "3ef48189cebc6a419dd18653751cb0b7f07b15e54ddde7d3b9d412ed615d7eef"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 741,
+          "time_s": 1.6666666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/741.png",
+          "sha256": "eb583ee6fab4fb180b77b2a436708bd336a12ef71ff79b8de0264cda101bb0aa"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 743,
+          "time_s": 1.7333333333333334,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/743.png",
+          "sha256": "54217c8dfc1c85d7f3abfc02a88e3ece19032d5a6d6f3f75805153eac7f282d6"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 745,
+          "time_s": 1.8,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/745.png",
+          "sha256": "03f08a3301d7660b450226d7e7f93e28a7d2dd025302aa9f37ff58e9d7855edc"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 747,
+          "time_s": 1.8666666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/747.png",
+          "sha256": "f929cd1ad77eb7086ca1442c35d879e018a946c880341bbf8a332ea5b2e230c2"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 749,
+          "time_s": 1.9333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/749.png",
+          "sha256": "6d1e00aedcce0174b7968da5b78f92eb01d73634486b6e32d32621e7daa7decd"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/751.png",
+          "sha256": "5130460cb090ed5971ba3b1c5214a117e9451c26f8c9faa7d73363713615890c"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 753,
+          "time_s": 2.066666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/753.png",
+          "sha256": "b0279e0f201d55d5b14f93a1756db7725e92f6ee45482162ffb118725a36a456"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 755,
+          "time_s": 2.1333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/755.png",
+          "sha256": "74857794d86bd421eea8c63226f30ea6c7cb3215b50fe1cbfffeb1acee90d277"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 757,
+          "time_s": 2.2,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/757.png",
+          "sha256": "8eca15acbd3c243dca86d5719a81c64ddc99da35a0f32f89256f0745e189f9d6"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 759,
+          "time_s": 2.2666666666666666,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/759.png",
+          "sha256": "a7dcc8e4396ea3b845d54078b304ca5ba375bd96b5b2d97219ca5e0f59728ec5"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 761,
+          "time_s": 2.3333333333333335,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/761.png",
+          "sha256": "238ed7a8a92511d9d3a8cb46585f4e590dc4cab3992e3911e4d897d240bda8d5"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 763,
+          "time_s": 2.4,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/763.png",
+          "sha256": "53f66125f89c6902bc77ce187d967adf0337b0c595b58657dff7278a47187eb3"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 765,
+          "time_s": 2.466666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/765.png",
+          "sha256": "4df975256854a15391e9817578a03517313a48dbdd29978bcfa952bb0a75be3b"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 767,
+          "time_s": 2.533333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/767.png",
+          "sha256": "6db1f7bbff6448a519bfa835472d08659f27e19052a909db97e9b0e7c39f8aa5"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 769,
+          "time_s": 2.6,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/769.png",
+          "sha256": "6c1cb373c703730cb460951803c806ce26b1820c1d24aa0b20a91462fed40b68"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 771,
+          "time_s": 2.6666666666666665,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/771.png",
+          "sha256": "17876330d740a3333889611ccbd43996d13530fb70e4395a769f209c905bd37c"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 773,
+          "time_s": 2.7333333333333334,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/773.png",
+          "sha256": "1cb947131af000b138bd7e0b46309bca7d9f3815fdff5734d90cde18afb92d2c"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 775,
+          "time_s": 2.8,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/775.png",
+          "sha256": "c58f437186e742bb04e4103a16baedd0e7593b5051a820c971ff8600633275c2"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 777,
+          "time_s": 2.8666666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/777.png",
+          "sha256": "6a612c7a4bd199312ac196d6b8450273d0642d3df884a9101f35b5113d506f5e"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 779,
+          "time_s": 2.933333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/779.png",
+          "sha256": "b888307e2ea19b77b13589cc01dab5cbc5420425ae491ca3e006831442a416cf"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 781,
+          "time_s": 3.0,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/781.png",
+          "sha256": "9f8d7759348d205c7f3003915e0d6c6c0fb95bd7b641035a8d247d87341f4c4c"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 783,
+          "time_s": 3.066666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/783.png",
+          "sha256": "341a5e2c3053376bf50365234db6460aacbcf057eb850e9cf8955f0001983168"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 785,
+          "time_s": 3.1333333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/785.png",
+          "sha256": "9a5defe2f3a9ffda936c9eb4b5b3990f725d0998da901b17a1d19d77b9758497"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 787,
+          "time_s": 3.2,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/787.png",
+          "sha256": "b0f85886aa5cf82ad7d1c7c663f2780d069dd84a2877e864ec99ba0b187b2ad1"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 789,
+          "time_s": 3.2666666666666666,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/789.png",
+          "sha256": "7fd701c09f4f836d17bae0428180d2b5d5c09ea18a6b203ff083d5065024c916"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 791,
+          "time_s": 3.3333333333333335,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/791.png",
+          "sha256": "4756453fd172df51ba0e3198856d47a117ee5d2cd1e11d5650baeb3a29a4786d"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 793,
+          "time_s": 3.4,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/793.png",
+          "sha256": "e2175401dea85320a91e20f5d94331a270ac088e5ef4a6b2b8e09bdfc25e103f"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 795,
+          "time_s": 3.466666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/795.png",
+          "sha256": "5842f9e7ba304320897dc57ffd4b55191ba7bf545bb75c581cd0d7daa0ffd4b3"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 797,
+          "time_s": 3.533333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/797.png",
+          "sha256": "ff67e29f29a52d5c3ad029b03d28df5ec0639aca3d2cbfbccce6b3f17051d6ef"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 799,
+          "time_s": 3.6,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/799.png",
+          "sha256": "4c574ea6aa079c5b9aa77f6ad950c1831bb851b02076ca909481be6aade13f59"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 801,
+          "time_s": 3.6666666666666665,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/801.png",
+          "sha256": "9ea906a752d108c8ff72f6108dedc66cd4b7801ed177678afaff7d6e5efc8999"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 803,
+          "time_s": 3.7333333333333334,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/803.png",
+          "sha256": "330a8eec622da5fd130555c3ac72ee07d39a3ad109e3c71c4c46f8224b0aab75"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 805,
+          "time_s": 3.8,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/805.png",
+          "sha256": "4109fdcbc7cd7a47627db9c9d284c57c108fd767da97b374009d45810fb12083"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 807,
+          "time_s": 3.8666666666666667,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/807.png",
+          "sha256": "28c2f7d3c00326462eb774513873e3e71c65066af2ff5009d48aa8984f60c4c6"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 809,
+          "time_s": 3.933333333333333,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/809.png",
+          "sha256": "1f61cb466f6837e03aae689f9fc8757fcff7d107f545a434f7630da6497d8687"
+        },
+        {
+          "view": "game_three_quarter",
+          "frame": 811,
+          "time_s": 4.0,
+          "file": "_work/frames_R146E/moving_aim_4/game_three_quarter/811.png",
+          "sha256": "99f971747db58d17d5789a97fd4b53587669e380ee11015dbe52b02789fa8e59"
+        }
+      ]
+    }
+  ]
+}

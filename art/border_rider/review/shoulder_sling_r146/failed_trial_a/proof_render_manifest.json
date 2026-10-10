@@ -1,0 +1,135 @@
+{
+  "schema": "r146-native-review/1",
+  "views": {
+    "front": [
+      0,
+      1,
+      -0.18
+    ],
+    "right_side": [
+      1,
+      0,
+      -0.18
+    ],
+    "rear_quarter": [
+      1,
+      -1,
+      -0.24
+    ]
+  },
+  "lighting": "hoplite-b",
+  "samples": 16,
+  "resolution": [
+    560,
+    760
+  ],
+  "target": [
+    0,
+    -0.2,
+    2.0
+  ],
+  "ortho_scale": 5.3,
+  "fps": 30,
+  "preview_fps": 15,
+  "proof_only": true,
+  "actions": [
+    {
+      "id": "standing_aim_0",
+      "candidate": "art/border_rider/review/shoulder_sling_r146/_work/Border_Rider_standing_aim_0_Shoulder_Sling_R146.blend",
+      "candidate_sha256": "72b93971ef2bacfbd0d32cfd9b09c0c714112fa4e0a230c40581b24632a17606",
+      "frames": [
+        {
+          "view": "front",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames/standing_aim_0/front/691.png",
+          "sha256": "4aed9a57ee10aeabeadda12b25bebf593d2a8b37859b706a5c461998fb8f19cd"
+        },
+        {
+          "view": "front",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames/standing_aim_0/front/751.png",
+          "sha256": "d4e7b94eb9d26b25f904344d6bdfb6c9c99b48af0babbc857b361586d5991d34"
+        },
+        {
+          "view": "right_side",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames/standing_aim_0/right_side/691.png",
+          "sha256": "cae7bb7d2cdc337187d6a964a22ad6cd04080acf0a65ff0fb534f78323aec378"
+        },
+        {
+          "view": "right_side",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames/standing_aim_0/right_side/751.png",
+          "sha256": "441c7e119b80035f8e32622e8e31c921514cee847f17a3e98620ac546475501e"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames/standing_aim_0/rear_quarter/691.png",
+          "sha256": "a453d0f2a2b657f98cc133a8b992ad45490e29e6ea85e2626017043242add1e9"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames/standing_aim_0/rear_quarter/751.png",
+          "sha256": "c22e768bad7cdfa5aae39c6b459abf004c4c001c694b894bdee1b553ebe94a4c"
+        }
+      ]
+    },
+    {
+      "id": "moving_aim_4",
+      "candidate": "art/border_rider/review/shoulder_sling_r146/_work/Border_Rider_moving_aim_4_Shoulder_Sling_R146.blend",
+      "candidate_sha256": "26a5e9ca62dfc959b1f5a3e4d90860e526b1d9e5ea508d7a9bb59884212def5a",
+      "frames": [
+        {
+          "view": "front",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames/moving_aim_4/front/691.png",
+          "sha256": "6bebbb851da1fdd47b02ecc9a138840469824d0b6ae39fe9360d496774e76dc4"
+        },
+        {
+          "view": "front",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames/moving_aim_4/front/751.png",
+          "sha256": "f6a57509de04af689ae7c371e50539779fae3e4bfb2470abe375b2ab94bfdeec"
+        },
+        {
+          "view": "right_side",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames/moving_aim_4/right_side/691.png",
+          "sha256": "23fe0ade136d334a91f2a67d56826fc0a5138160c82e76ac5065500ebea2e331"
+        },
+        {
+          "view": "right_side",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames/moving_aim_4/right_side/751.png",
+          "sha256": "d137f84f4d0a13ebfba897ff1673b40fc0a76ed9224e64f65ff8fa382d33c79a"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 691,
+          "time_s": 0.0,
+          "file": "_work/frames/moving_aim_4/rear_quarter/691.png",
+          "sha256": "453133b640f7df32e099336bb3d793945c64150af3f8c050d1570c657e992b15"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 751,
+          "time_s": 2.0,
+          "file": "_work/frames/moving_aim_4/rear_quarter/751.png",
+          "sha256": "2f1c1a171995f2d6920d5d95b085c14ea848e53fbe48ac82e71e7c0cdad10465"
+        }
+      ]
+    }
+  ]
+}

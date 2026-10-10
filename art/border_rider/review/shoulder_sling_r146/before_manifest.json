@@ -1,0 +1,56 @@
+{
+  "schema": "r146-unchanged-native-before/1",
+  "actions": [
+    {
+      "id": "standing_aim_0",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_shot_Saddle_Fit_R136D.blend",
+      "source_sha256": "096783ec2fce0e8942b5f1380e971fa6823055c1e3c4d53baabceb909b16b38a",
+      "frames": [
+        {
+          "view": "front",
+          "frame": 751,
+          "file": "_work/before/standing_aim_0/front/751.png",
+          "sha256": "8dc09d526b33d1d11dc0856fdf0b0e77ba5c445515524e93cc261a5fa8fcbea4"
+        },
+        {
+          "view": "right_side",
+          "frame": 751,
+          "file": "_work/before/standing_aim_0/right_side/751.png",
+          "sha256": "3330b23e9df1fad71564bd53243767614dc2cacaf538fc60def2568d0983bf63"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 751,
+          "file": "_work/before/standing_aim_0/rear_quarter/751.png",
+          "sha256": "122d0b1fbeb3a93576252c1cc1f3b1e45df3cddebb74536e899298fb628d6f68"
+        }
+      ]
+    },
+    {
+      "id": "moving_aim_4",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_4_Saddle_Fit_R136E.blend",
+      "source_sha256": "d9aea402d18a9ec70aa372b9f6713f4cf5bd407696fd939918fee4621d8c03ce",
+      "frames": [
+        {
+          "view": "front",
+          "frame": 751,
+          "file": "_work/before/moving_aim_4/front/751.png",
+          "sha256": "80258dcd768860643bdd5637d23f0cb5b01bd92cb5fcd4199a9dd283bf740405"
+        },
+        {
+          "view": "right_side",
+          "frame": 751,
+          "file": "_work/before/moving_aim_4/right_side/751.png",
+          "sha256": "2ce10df740b8c66bb69a9907c833833d2158b7387c4849f035aa5221b09a4df0"
+        },
+        {
+          "view": "rear_quarter",
+          "frame": 751,
+          "file": "_work/before/moving_aim_4/rear_quarter/751.png",
+          "sha256": "e5aef561e853fb73285b054f838ce100d0242e0dbbe63f4ba433588272369f97"
+        }
+      ]
+    }
+  ],
+  "same_camera_scale_frame_lighting": true
+}

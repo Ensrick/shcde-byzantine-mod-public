@@ -1,0 +1,3213 @@
+{
+  "schema": "r146-sampled-shoulder-carry-search/1",
+  "options": [
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 10,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 24
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 38
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 58
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 166
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 68
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 200
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 22,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 796,
+          "part": "BR_Quiver",
+          "surface_pairs": 172
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 99
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 224
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 57
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 22,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 796,
+          "part": "BR_Quiver",
+          "surface_pairs": 257
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 52
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 20
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 38
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 53
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 63
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 11,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 146
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 61
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 71
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 51
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 87
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 152
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 120
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 57
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 99
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 111,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 58
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 4
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 32
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 22
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 69
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 52
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 60,
+      "first_failure": [
+        {
+          "action": "moving_aim_0",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 4
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 26
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 54
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 31
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 22
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 142,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 85
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 16
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 34
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 69
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 25
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 116,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 766,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 44
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 142,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 20
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 17
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 51
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 31
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 116,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 766,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 85
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 1.15,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 87,
+      "first_failure": [
+        {
+          "action": "moving_aim_4",
+          "frame": 746,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 22,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 796,
+          "part": "BR_Quiver",
+          "surface_pairs": 46
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 38
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 58
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 168
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 68
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 202
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 22,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 796,
+          "part": "BR_Quiver",
+          "surface_pairs": 168
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 99
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 224
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 31
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 22,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 796,
+          "part": "BR_Quiver",
+          "surface_pairs": 30
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 52
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 20
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 36
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 16
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 63
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 104
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 148
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 61
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 69
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 23
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 20
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 150
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 120
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 21
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 42
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 111,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 38
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 4
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 30
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 16
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 69
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 18
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 71,
+      "first_failure": [
+        {
+          "action": "moving_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 14
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 16
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 24
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 33
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 38
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 142,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 19
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 16
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 18
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 19
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 30
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 116,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 766,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 20
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 142,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 8
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 17
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 51
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 32
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 116,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 766,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 14
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.95,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 87,
+      "first_failure": [
+        {
+          "action": "moving_aim_4",
+          "frame": 746,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 20
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 52
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 58
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 166
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 68
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 200
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 109,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 731,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 14
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 51
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 99
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 224
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 261,
+      "first_failure": [
+        {
+          "action": "moving_aim_1",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 30
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 48
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 42
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 18
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 36
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 261,
+      "first_failure": [
+        {
+          "action": "moving_aim_1",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 38
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.12,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 82
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 104
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 144
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 61
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 69
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 292,
+      "first_failure": [
+        {
+          "action": "moving_aim_2",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 12
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 266,
+      "first_failure": [
+        {
+          "action": "moving_aim_1",
+          "frame": 766,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 27
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 148
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 21,
+      "first_failure": [
+        {
+          "action": "standing_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 120
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 167,
+      "first_failure": [
+        {
+          "action": "standing_aim_3",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 10
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 266,
+      "first_failure": [
+        {
+          "action": "moving_aim_1",
+          "frame": 766,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 34
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 400,
+      "first_failure": [],
+      "clear": true
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 4
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 35,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 30
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 167,
+      "first_failure": [
+        {
+          "action": "standing_aim_3",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 16
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 85
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 266,
+      "first_failure": [
+        {
+          "action": "moving_aim_1",
+          "frame": 766,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 20
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.2,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 8
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 71,
+      "first_failure": [
+        {
+          "action": "moving_aim_0",
+          "frame": 791,
+          "part": "Male_Peasant_Arms",
+          "surface_pairs": 12
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 14
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 142,
+      "first_failure": [
+        {
+          "action": "standing_aim_2",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 167,
+      "first_failure": [
+        {
+          "action": "standing_aim_3",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 14
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 317,
+      "first_failure": [
+        {
+          "action": "moving_aim_3",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 30
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.06,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 400,
+      "first_failure": [],
+      "clear": true
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 14
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 113,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 751,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 18
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 167,
+      "first_failure": [
+        {
+          "action": "standing_aim_3",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 16
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 400,
+      "first_failure": [],
+      "clear": true
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 317,
+      "first_failure": [
+        {
+          "action": "moving_aim_3",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 32
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.14,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 400,
+      "first_failure": [],
+      "clear": true
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": -0.3
+      },
+      "checked_poses": 110,
+      "first_failure": [
+        {
+          "action": "standing_aim_1",
+          "frame": 736,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 8
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.45,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 63
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": -0.3
+      },
+      "checked_poses": 167,
+      "first_failure": [
+        {
+          "action": "standing_aim_3",
+          "frame": 771,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 14
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 0.7,
+        "lean_y": 0.12
+      },
+      "checked_poses": 36,
+      "first_failure": [
+        {
+          "action": "standing_aim_4",
+          "frame": 741,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 6
+        }
+      ],
+      "clear": false
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": -0.3
+      },
+      "checked_poses": 400,
+      "first_failure": [],
+      "clear": true
+    },
+    {
+      "option": {
+        "below_support": 0.75,
+        "outward": 0.28,
+        "rearward": 0.22,
+        "up": 0.03,
+        "lean_x": 1.0,
+        "lean_y": 0.12
+      },
+      "checked_poses": 87,
+      "first_failure": [
+        {
+          "action": "moving_aim_4",
+          "frame": 746,
+          "part": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "surface_pairs": 39
+        }
+      ],
+      "clear": false
+    }
+  ],
+  "poses_per_action": 25,
+  "source_count": 16,
+  "original_sources_untouched": true
+}
