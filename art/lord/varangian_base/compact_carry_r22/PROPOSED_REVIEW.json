@@ -1,0 +1,75 @@
+{
+  "status": "PROPOSED static model/pose; author review pending",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_join_r21\\candidate_v1\\Lord_Elbow_Join_R21.blend",
+  "source_sha256": "647893d61da1358c96745c23663c8dae0428e37c872011fc81384eb38788a7e8",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\compact_carry_r22\\fitted_v3\\Lord_Compact_Carry_R22_Fitted.blend",
+  "candidate_sha256": "236122013c23318be32d459a9da263b7abb8c5bd389576502c020d24c7d8e92e",
+  "audit": {
+    "status": "Static pose review only; author pending",
+    "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_join_r21\\candidate_v1\\Lord_Elbow_Join_R21.blend",
+    "source_sha256": "647893d61da1358c96745c23663c8dae0428e37c872011fc81384eb38788a7e8",
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\compact_carry_r22\\fitted_v3\\Lord_Compact_Carry_R22_Fitted.blend",
+    "candidate_sha256": "236122013c23318be32d459a9da263b7abb8c5bd389576502c020d24c7d8e92e",
+    "actual_saved_grips": {
+      "r": {
+        "position_mm": 0.028713056925423655,
+        "axis_error_deg": 0.0
+      },
+      "l": {
+        "position_mm": 0.013003849367773993,
+        "axis_error_deg": 0.0
+      }
+    },
+    "actual_fist_rigid_error_mm": {
+      "r": 0.00044467312728867746,
+      "l": 0.000331451410818556
+    },
+    "mace_surface_rigid_error_mm": 0.0006223243650953821,
+    "original_actions_preserved": 186,
+    "native_limits_rest_fists_preserved": true,
+    "raw_scope_preserved": true,
+    "body_cape_exact": true,
+    "chest_contacts_before": {
+      "Male_Peasant_Arms": 207,
+      "Varangian_Armour_BG": 0,
+      "Varangian_Armour_Torso": 226,
+      "Lord_Mace": 0
+    },
+    "chest_contacts_candidate": {
+      "Male_Peasant_Arms": 369,
+      "Varangian_Armour_BG": 184,
+      "Varangian_Armour_Torso": 293,
+      "Lord_Mace": 0
+    },
+    "limits": [
+      "Static240 pose only; no complete animation candidate, native cloth rebake or in-game installation.",
+      "Whole-object triangle contacts include sewn shoulder/underarmor overlaps; counts disclosed rather than called collision-free.",
+      "Source palm transforms and actual full mace rigid transport verified; no clinical anatomical certificate."
+    ]
+  },
+  "review_folder": "C:\\Users\\danjo\\Downloads\\Lord_Compact_Carry_R22",
+  "recipes": {
+    "audit_static.py": "ccb85e7d087e4d4a5b7b03342f8fb707dc34518d8cdc675190003a5786117c60",
+    "diagnose_fist.py": "57fbb58348a9a054de36c5aff30d852c81f90caafa009634f17b2e68f1f3eb04",
+    "finalize.py": "808b14c2d4c6dc39c35cabcce56fb45c04d72873a9b219235ff52ffe6c0539bb",
+    "fit_static.py": "fa0ee222f39e08329336f0ff957227c59e70ea33ece94d74df0b9c39efb1f886",
+    "inspect.py": "4c56cca6b9552562b9bae631bfbf0263a87aff679a5a329664c47e53b27cfa2f",
+    "prepare_commit.py": "ff245d5f26ffe36a6d47159e721ec720f82347ff7c3bcc52fe312ed8fd00aa2b",
+    "review.py": "803c17e1b9c21d6866e177c858a4101261ecf8362b07631feb62161ff214a847",
+    "tailor.py": "24fbdfebde33c4860c39cdbc729f0d5f6ea19c0b1349d2bb08871023f4772458"
+  },
+  "visual_inspection": {
+    "reviewer": "Sol, self-review",
+    "views": [
+      "fitted_v3 front/side/other_side",
+      "review_v1 full front/quarter/side",
+      "review_v1 diagnostic front/side/other_side"
+    ],
+    "observations": [
+      "Both elbows are bent; right elbow is lower and nearer his side, left elbow nearer left side; mace closer to chest.",
+      "Sleeve narrowing is modest. Existing underarmor intersections and hand/forearm seams remain visible.",
+      "No claim of complete walk, cloth update or in-game correction."
+    ]
+  },
+  "installation": "Not exported or installed"
+}
