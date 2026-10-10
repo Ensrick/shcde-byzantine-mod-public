@@ -66,3 +66,6 @@ R75 FAILED native author review: rigid rider/head rocking with the horse (exact 
 
 
 R76 shown coordinated full-speed lance gallop AUTHOR NATIVE APPROVED2026-10-09: "Great! What's next?" Exact scene/GIF hashes and source commit in design_r76/AUTHOR_APPROVAL_2026-10-09.json. Historical pending receipts remain unchanged; R75 rejected rider remains retained. Next native review: attentive/alert mounted idle, starting with lance loadout then saber. Cheer, remaining appearance/loadout banks, export/runtime/game delivery still open.
+
+
+R77 attentive mounted lance idle READY FOR AUTHOR NATIVE REVIEW: separate approved R74 whole3.6s loop with upright head/torso correction, original guarded whole elbow-chain lifts for readier shield/lance. Original seated hips/legs, native horse/cloth/tack, meshes/shaders/source actions,40 original fingers and constraints preserved.289 saved half-phase comparisons,73 saved equipped audits,146 actual shield/chest/horse samples and73 render-only detailed bow checks;216 production native PNGs in game/side/front plus unobstructed arm views and complete relaxed/alert comparison. Exact evidence design_r77/case.json; native author verdict pending. R74 relaxed and R76 gallop approval intact. Saber attentive idle, cheer, other palettes/loadouts, sprites/runtime/game remain open; no installation or desktop/game actions.

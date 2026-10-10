@@ -770,3 +770,10 @@ Author approves shown relaxed mounted saber/lance loops. At full speed the lance
 ### Mameluke coordinated riding balance, 2026-10-09
 
 Author rejects rigid full-speed rider/head rocking. Preserve forward lance and seated hips; absorb motion with coordinated spine/neck rotation, without finger deformation or detached body. Native review before sprites. Approved relaxed idle stays unchanged.
+
+### Mameluke attentive mounted idle, 2026-10-09
+
+Author requests the next selected/alert mounted idle: sit upright, shield ready,
+weapon attentive and subtle movement. Prepare the lance loadout first for native
+multi-angle review; saber follows separately. Preserve approved R74 relaxed loops
+and approved R76 coordinated gallop. No sprite/game promotion before review.

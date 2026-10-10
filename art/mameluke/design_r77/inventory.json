@@ -1,0 +1,542 @@
+{
+  "bones": {
+    "spine_01": {
+      "parent": "pelvis",
+      "mode": "QUATERNION",
+      "euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_head": [
+        -2.2271325408884657e-11,
+        -0.28609997034072876,
+        1.6273170709609985
+      ],
+      "world_y": [
+        2.5772650680266906e-09,
+        -0.13763342797756195,
+        0.990483283996582
+      ],
+      "constraints": []
+    },
+    "spine_02": {
+      "parent": "spine_01",
+      "mode": "QUATERNION",
+      "euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_head": [
+        2.657906672531851e-10,
+        -0.2992894947528839,
+        1.7222356796264648
+      ],
+      "world_y": [
+        -0.0005442912224680185,
+        -0.13458994030952454,
+        0.9909012913703918
+      ],
+      "constraints": []
+    },
+    "spine_03": {
+      "parent": "spine_02",
+      "mode": "QUATERNION",
+      "euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_head": [
+        -6.525682692881674e-05,
+        -0.3154260218143463,
+        1.8410389423370361
+      ],
+      "world_y": [
+        -0.001089499332010746,
+        0.05659161135554314,
+        0.9983968734741211
+      ],
+      "constraints": []
+    },
+    "neck_01": {
+      "parent": "spine_03",
+      "mode": "QUATERNION",
+      "euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_head": [
+        -0.00027655941084958613,
+        -0.30445021390914917,
+        2.034672498703003
+      ],
+      "world_y": [
+        -0.00020438617502804846,
+        -0.29838600754737854,
+        0.9544453620910645
+      ],
+      "constraints": []
+    },
+    "Head": {
+      "parent": "neck_01",
+      "mode": "QUATERNION",
+      "euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_head": [
+        -0.00029187550535425544,
+        -0.3268071115016937,
+        2.1061851978302
+      ],
+      "world_y": [
+        -0.007177271880209446,
+        -0.1048305407166481,
+        0.9944642782211304
+      ],
+      "constraints": []
+    },
+    "clavicle_l": {
+      "parent": "spine_03",
+      "mode": "QUATERNION",
+      "euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_head": [
+        0.031219903379678726,
+        -0.373729944229126,
+        1.9994829893112183
+      ],
+      "world_y": [
+        0.9207567572593689,
+        0.389868825674057,
+        -0.01446883287280798
+      ],
+      "constraints": []
+    },
+    "MAM_R19_ARM_L_Proximal": {
+      "parent": "clavicle_l",
+      "mode": "XYZ",
+      "euler_deg": [
+        -51.12676290001056,
+        -52.482941355946195,
+        9.295754271698538
+      ],
+      "world_head": [
+        0.1977584958076477,
+        -0.286519855260849,
+        1.9629279375076294
+      ],
+      "world_y": [
+        0.3400302231311798,
+        -0.10000757873058319,
+        -0.9350818395614624
+      ],
+      "constraints": [
+        "Mameluke calibrated joint bounds",
+        "Mameluke no joint translation",
+        "Mameluke no limb stretch"
+      ]
+    },
+    "MAM_R19_ARM_L_Hinge": {
+      "parent": "upperarm_l",
+      "mode": "XYZ",
+      "euler_deg": [
+        2.6141934331198504,
+        -0.0,
+        0.0
+      ],
+      "world_head": [
+        0.27989688515663147,
+        -0.31067797541618347,
+        1.7370483875274658
+      ],
+      "world_y": [
+        0.08004362136125565,
+        -0.9405171275138855,
+        -0.330182820558548
+      ],
+      "constraints": [
+        "Mameluke calibrated joint bounds",
+        "Mameluke no joint translation",
+        "Mameluke no limb stretch"
+      ]
+    },
+    "hand_l": {
+      "parent": "lowerarm_l",
+      "mode": "XYZ",
+      "euler_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "world_head": [
+        0.29912716150283813,
+        -0.5366349220275879,
+        1.6577228307724
+      ],
+      "world_y": [
+        0.08086300641298294,
+        -0.9295146465301514,
+        -0.35981082916259766
+      ],
+      "constraints": [
+        "Mameluke calibrated joint bounds",
+        "Mameluke no joint translation",
+        "Mameluke no limb stretch",
+        "VG calibrated end driver"
+      ]
+    },
+    "MAM_R19_ARM_L_Twist": {
+      "parent": "lowerarm_l",
+      "mode": "XYZ",
+      "euler_deg": [
+        0.0,
+        25.000003541600535,
+        0.0
+      ],
+      "world_head": [
+        0.27989694476127625,
+        -0.31067800521850586,
+        1.7370483875274658
+      ],
+      "world_y": [
+        0.08004345744848251,
+        -0.940517008304596,
+        -0.3301830589771271
+      ],
+      "constraints": [
+        "Mameluke calibrated joint bounds",
+        "Mameluke no joint translation",
+        "Mameluke no limb stretch"
+      ]
+    },
+    "MAM_R19_ARM_L_End": {
+      "parent": "MAM_R19_ARM_L_Twist",
+      "mode": "XYZ",
+      "euler_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "world_head": [
+        0.29912716150283813,
+        -0.5366349220275879,
+        1.6577228307724
+      ],
+      "world_y": [
+        0.08004350960254669,
+        -0.9405169486999512,
+        -0.3301831781864166
+      ],
+      "constraints": [
+        "Mameluke calibrated joint bounds",
+        "Mameluke no joint translation",
+        "Mameluke no limb stretch"
+      ]
+    },
+    "MAM_R19_ARM_L_EndDriver": {
+      "parent": "MAM_R19_ARM_L_End",
+      "mode": "XYZ",
+      "euler_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "world_head": [
+        0.29912716150283813,
+        -0.5366349220275879,
+        1.6577228307724
+      ],
+      "world_y": [
+        0.08086300641298294,
+        -0.9295146465301514,
+        -0.35981082916259766
+      ],
+      "constraints": [
+        "Mameluke calibrated joint bounds",
+        "Mameluke no joint translation",
+        "Mameluke no limb stretch"
+      ]
+    },
+    "clavicle_r": {
+      "parent": "spine_03",
+      "mode": "QUATERNION",
+      "euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_head": [
+        -0.03157994523644447,
+        -0.3737851083278656,
+        1.9994287490844727
+      ],
+      "world_y": [
+        -0.8229755759239197,
+        0.567845344543457,
+        0.016208982095122337
+      ],
+      "constraints": []
+    },
+    "CAT_R1_ARM_R_Proximal": {
+      "parent": "clavicle_r",
+      "mode": "XYZ",
+      "euler_deg": [
+        4.115245750880158,
+        -16.69038856717385,
+        -20.753674934603605
+      ],
+      "world_head": [
+        -0.1782909333705902,
+        -0.2544073462486267,
+        1.9684630632400513
+      ],
+      "world_y": [
+        -0.45065462589263916,
+        -0.050072669982910156,
+        -0.8912930488586426
+      ],
+      "constraints": [
+        "Cataphract anatomical bounds",
+        "Cataphract no joint translation",
+        "Cataphract no limb stretch"
+      ]
+    },
+    "CAT_R1_ARM_R_Hinge": {
+      "parent": "upperarm_r",
+      "mode": "XYZ",
+      "euler_deg": [
+        16.905667592076192,
+        -0.0,
+        0.0
+      ],
+      "world_head": [
+        -0.2805519104003906,
+        -0.2657696306705475,
+        1.76621413230896
+      ],
+      "world_y": [
+        -0.10184954851865768,
+        -0.977760910987854,
+        -0.1833309829235077
+      ],
+      "constraints": [
+        "Cataphract anatomical bounds",
+        "Cataphract no joint translation",
+        "Cataphract no limb stretch"
+      ]
+    },
+    "hand_r": {
+      "parent": "lowerarm_r",
+      "mode": "XYZ",
+      "euler_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "world_head": [
+        -0.3046903610229492,
+        -0.49750056862831116,
+        1.7227646112442017
+      ],
+      "world_y": [
+        -0.180044487118721,
+        -0.9600936770439148,
+        -0.21401900053024292
+      ],
+      "constraints": [
+        "Cataphract anatomical bounds",
+        "Cataphract no joint translation",
+        "Cataphract no limb stretch",
+        "VG calibrated end driver"
+      ]
+    },
+    "CAT_R1_ARM_R_Twist": {
+      "parent": "lowerarm_r",
+      "mode": "XYZ",
+      "euler_deg": [
+        0.0,
+        19.999994295543964,
+        0.0
+      ],
+      "world_head": [
+        -0.2805520296096802,
+        -0.2657696008682251,
+        1.7662142515182495
+      ],
+      "world_y": [
+        -0.10184934735298157,
+        -0.9777610301971436,
+        -0.18333065509796143
+      ],
+      "constraints": [
+        "Cataphract anatomical bounds",
+        "Cataphract no joint translation",
+        "Cataphract no limb stretch"
+      ]
+    },
+    "CAT_R1_ARM_R_End": {
+      "parent": "CAT_R1_ARM_R_Twist",
+      "mode": "XYZ",
+      "euler_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "world_head": [
+        -0.304690420627594,
+        -0.49750056862831116,
+        1.7227646112442017
+      ],
+      "world_y": [
+        -0.10184937715530396,
+        -0.9777610301971436,
+        -0.18333066999912262
+      ],
+      "constraints": [
+        "Cataphract anatomical bounds",
+        "Cataphract no joint translation",
+        "Cataphract no limb stretch"
+      ]
+    },
+    "CAT_R1_ARM_R_EndDriver": {
+      "parent": "CAT_R1_ARM_R_End",
+      "mode": "XYZ",
+      "euler_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "world_head": [
+        -0.3046903610229492,
+        -0.49750056862831116,
+        1.7227646112442017
+      ],
+      "world_y": [
+        -0.180044487118721,
+        -0.9600936770439148,
+        -0.21401900053024292
+      ],
+      "constraints": [
+        "Cataphract anatomical bounds",
+        "Cataphract no joint translation",
+        "Cataphract no limb stretch"
+      ]
+    }
+  },
+  "props": {
+    "Mameluke_Seljuk_Eagle_Shield_R28": {
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "hand_l",
+      "world": [
+        [
+          0.002178030554205179,
+          -0.1811525523662567,
+          -0.05624013394117355,
+          0.3611339032649994
+        ],
+        [
+          0.1528601050376892,
+          0.034977324306964874,
+          -0.10674400627613068,
+          -0.5191327929496765
+        ],
+        [
+          0.1123073548078537,
+          -0.04409393295645714,
+          0.1463785320520401,
+          1.681757926940918
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Mameluke_Original_Round_VikingShieldHandle_R16": {
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "hand_l",
+      "world": [
+        [
+          -0.02876117452979088,
+          -0.6966687440872192,
+          -0.01842944510281086,
+          0.2654778063297272
+        ],
+        [
+          0.5499614477157593,
+          -0.011359432712197304,
+          -0.4288674592971802,
+          -0.6290740966796875
+        ],
+        [
+          0.4280525743961334,
+          -0.03221482038497925,
+          0.5497698783874512,
+          1.6209741830825806
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Mameluke_Arabic_Lance_R42": {
+      "parent": null,
+      "parent_bone": "",
+      "world": [
+        [
+          0.04562009125947952,
+          -0.9586941003799438,
+          0.2807566225528717,
+          -0.6665508151054382
+        ],
+        [
+          0.8227615356445312,
+          -0.12333593517541885,
+          -0.5548431277275085,
+          0.15182845294475555
+        ],
+        [
+          0.5665519833564758,
+          0.2563079297542572,
+          0.783150315284729,
+          0.646864116191864
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "rig_properties": {
+    "right_spear_grip_elbow_swing_deg": 30.0,
+    "right_spear_grip_wrist_shift_m": 3e-07,
+    "right_spear_grip_spear_x_shift_m": -0.015,
+    "right_spear_grip_finger_max_edge_strain": 0.010871,
+    "right_spear_grip_palm_max_edge_strain": 0.010718,
+    "source_finger_pose_preserved": true,
+    "right_spear_grip_pose_applied": true,
+    "VG_anatomical_arm_r": true,
+    "cataphract_arm_guard_setup": "{\"kind\": \"arm\", \"side\": \"r\", \"controls\": {\"Proximal\": \"CAT_R1_ARM_R_Proximal\", \"Hinge\": \"CAT_R1_ARM_R_Hinge\", \"Twist\": \"CAT_R1_ARM_R_Twist\", \"End\": \"CAT_R1_ARM_R_End\", \"EndDriver\": \"CAT_R1_ARM_R_EndDriver\"}, \"originals\": [\"upperarm_r\", \"lowerarm_r\", \"hand_r\"], \"limits_deg\": {\"Proximal\": [[-110, -75, -100], [110, 75, 100]], \"Hinge\": [[-53.127532629449796, 0, 0], [71.8724673705502, 0, 0]], \"End\": [[-70, 0, -20], [70, 0, 30]], \"EndDriver\": [[0, 0, 0], [0, 0, 0]], \"Twist\": [[0, -80, 0], [0, 80, 0]]}, \"rest_flex_deg\": 58.127532629449796, \"rest_hinge\": [-0.9544973373413086, 0.2904369831085205, 0.0676836147904396], \"skin\": [{\"mesh\": \"Byzantine_Padded_Sleeve_R\", \"vertices\": 128}, {\"mesh\": \"Cataphract_Varangian_Torso_R1\", \"vertices\": 486}, {\"mesh\": \"Male_Peasant_Arms\", \"vertices\": 474}, {\"mesh\": \"Male_Peasant_Body\", \"vertices\": 105}, {\"mesh\": \"Sol_Lamellar_Coat\", \"vertices\": 11}, {\"mesh\": \"Sol_Lamellar_Plates\", \"vertices\": 4}], \"parents\": {\"CAT_R1_ARM_R_Proximal\": \"clavicle_r\", \"CAT_R1_ARM_R_Hinge\": \"upperarm_r\", \"CAT_R1_ARM_R_Twist\": \"lowerarm_r\", \"CAT_R1_ARM_R_End\": \"CAT_R1_ARM_R_Twist\", \"CAT_R1_ARM_R_EndDriver\": \"CAT_R1_ARM_R_End\", \"upperarm_r\": \"CAT_R1_ARM_R_Proximal\", \"lowerarm_r\": \"CAT_R1_ARM_R_Hinge\", \"hand_r\": \"lowerarm_r\"}, \"original_rest\": {\"upperarm_r\": [[-0.9846147894859314, -0.1201401799917221, -0.1268869936466217, -0.1782909631729126], [0.14601273834705353, -0.1667679101228714, -0.9751250743865967, 0.0579209066927433], [0.09599091112613678, -0.9786496758460999, 0.18174394965171814, 1.3013969659805298], [0.0, 0.0, 0.0, 1.0]], \"lowerarm_r\": [[-0.9414300322532654, -0.2952333688735962, 0.16293202340602875, -0.2055528610944748], [0.20763403177261353, -0.8882411122322083, -0.40977558493614197, 0.020078586414456367], [0.2657022774219513, -0.35194510221481323, 0.8975173234939575, 1.0793254375457764], [0.0, 0.0, 0.0, 1.0]], \"hand_r\": [[-0.9661449790000916, -0.16207566857337952, 0.20073741674423218, -0.2755235433578491], [0.11691448837518692, -0.968614935874939, -0.21935436129570007, -0.19043606519699097], [0.229989156126976, -0.18845929205417633, 0.9547714591026306, 0.9959138631820679], [0.0, 0.0, 0.0, 1.0]]}}",
+    "cataphract_arm_guard_profile": "mounted mace rest; no historical action migration",
+    "cataphract_rest_forearm_meshes": "[\"Cataphract_Varangian_Bracers_Greaves_Boots_R2\", \"Cataphract_Varangian_Torso_R1\"]",
+    "VG_anatomical_arm_l": true,
+    "mameluke_left_arm_r19": "{\"kind\": \"arm\", \"side\": \"l\", \"controls\": {\"Proximal\": \"MAM_R19_ARM_L_Proximal\", \"Hinge\": \"MAM_R19_ARM_L_Hinge\", \"Twist\": \"MAM_R19_ARM_L_Twist\", \"End\": \"MAM_R19_ARM_L_End\", \"EndDriver\": \"MAM_R19_ARM_L_EndDriver\"}, \"originals\": [\"upperarm_l\", \"lowerarm_l\", \"hand_l\"], \"limits_deg\": {\"Proximal\": [[-110, -75, -100], [110, 75, 100]], \"Hinge\": [[-56.9167098451086, 0, 0], [68.0832901548914, 0, 0]], \"End\": [[-25, 0, -15], [25, 0, 15]], \"EndDriver\": [[0, 0, 0], [0, 0, 0]], \"Twist\": [[0, -50, 0], [0, 50, 0]]}, \"rest_flex_deg\": 61.9167098451086, \"rest_hinge\": [-0.3454970419406891, 0.524202287197113, -0.7783596515655518], \"skin\": [{\"mesh\": \"Byzantine_Padded_Sleeve_L\", \"vertices\": 128}, {\"mesh\": \"Cataphract_Varangian_Bracers_Greaves_Boots_R2\", \"vertices\": 1288}, {\"mesh\": \"Cataphract_Varangian_Gloved_Hands_R2\", \"vertices\": 418}, {\"mesh\": \"Cataphract_Varangian_Torso_R1\", \"vertices\": 495}, {\"mesh\": \"Male_Peasant_Arms\", \"vertices\": 451}, {\"mesh\": \"Male_Peasant_Body\", \"vertices\": 105}, {\"mesh\": \"Mameluke_Dark_Metal_Lamellar_R8\", \"vertices\": 495}, {\"mesh\": \"Mameluke_Lamellar_Without_Diagonal_Belt_R5\", \"vertices\": 495}, {\"mesh\": \"Mameluke_Original_Lamellar_Leather_R3\", \"vertices\": 495}, {\"mesh\": \"Mameluke_Scale_Armor_Backing\", \"vertices\": 495}, {\"mesh\": \"Sol_Lamellar_Coat\", \"vertices\": 16}, {\"mesh\": \"Sol_Lamellar_Plates\", \"vertices\": 7}], \"parents\": {\"MAM_R19_ARM_L_Proximal\": \"clavicle_l\", \"MAM_R19_ARM_L_Hinge\": \"upperarm_l\", \"MAM_R19_ARM_L_Twist\": \"lowerarm_l\", \"MAM_R19_ARM_L_End\": \"MAM_R19_ARM_L_Twist\", \"MAM_R19_ARM_L_EndDriver\": \"MAM_R19_ARM_L_End\", \"upperarm_l\": \"MAM_R19_ARM_L_Proximal\", \"lowerarm_l\": \"MAM_R19_ARM_L_Hinge\", \"hand_l\": \"lowerarm_l\"}, \"original_rest\": {\"upperarm_l\": [[-0.9657521843910217, 0.10186289995908737, -0.2386348843574524, 0.1977584809064865], [0.06152327358722687, -0.8035861253738403, -0.591999888420105, 0.025457682088017464], [-0.252066433429718, -0.5864068269729614, 0.769798219203949, 1.2985681295394897], [0.0, 0.0, 0.0, 1.0]], \"lowerarm_l\": [[-0.6142375469207764, -0.775088369846344, -0.14815647900104523, 0.22236491739749908], [0.7767100930213928, -0.6269931197166443, 0.06000858545303345, -0.1686577945947647], [-0.13940495252609253, -0.07821495831012726, 0.9871416091918945, 1.1569148302078247], [0.0, 0.0, 0.0, 1.0]], \"hand_l\": [[0.9272547960281372, -0.26311638951301575, 0.266399085521698, 0.03615160286426544], [0.25288647413253784, 0.9647641181945801, 0.07265396416187286, -0.3192911446094513], [-0.2761288583278656, 7.450580596923828e-09, 0.9611205458641052, 1.1381237506866455], [0.0, 0.0, 0.0, 1.0]]}}",
+    "mameluke_left_arm_scope": "Static shield-side carry review; bounded hinge + distal twist. Fingers and original bind unchanged; other actions untested."
+  }
+}
