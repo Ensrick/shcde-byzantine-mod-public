@@ -1,0 +1,21 @@
+{
+  "BeforeSHA256": "d06b1fc4cab16c5a6bf0afff858e447ba620a173cc732f91cce42959fd373396",
+  "BeforeVersion": "0.5.5",
+  "AfterVersion": "0.5.5.1",
+  "Edits": [
+    {
+      "Type": "StrongholdStaticPreview.NativeRuinsPage",
+      "Method": "ToggleNext",
+      "Kind": "remove-call",
+      "Call": "System.Void CrusaderDE.HUD_Main::StartScrollSwish()",
+      "Count": 1
+    },
+    {
+      "Type": "StrongholdStaticPreview.NativeRuinsPage",
+      "Method": "ToggleBack",
+      "Kind": "remove-call",
+      "Call": "System.Void CrusaderDE.HUD_Main::StartScrollSwish()",
+      "Count": 1
+    }
+  ]
+}

@@ -136,3 +136,12 @@ main branch upstream to the converted GitLab branch. The provenance branch and
 restoration tool preserve original source IDs for approvals and receipts.
 Keep other owners' dirty/untracked/ignored work outside a backup until they
 commit it; record the actual mirrored source head and verification results.
+Sound quarantine (author, 2026-10-09): all mod non-dialogue sound changes are
+withdrawn except the 10% nonfatal melee/projectile hurt filters. Greek troop
+dialogue remains enabled. Read runtime/combat-audio/quarantine/README.md before
+any runtime/audio build or install. Do not restore the four archived SFX packs,
+bow/sword swaps, Sentinel kill substitutions, Vanguard pitch cue or custom page
+swishes. OPEN sound issues are deferred work, not permission to reactivate them.
+Shared unit/Garrison rebuilds must carry the six compiled removals forward and
+update their scope/receipt. New sound design or rollback restoring these effects
+requires the author's explicit reopening.

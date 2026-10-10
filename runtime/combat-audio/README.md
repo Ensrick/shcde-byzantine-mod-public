@@ -1,4 +1,13 @@
 # Combat audio
+## Hurt-only sound quarantine — 2026-10-09
+
+All mod non-dialogue sound changes are withdrawn except **10% ordinary nonfatal
+melee/projectile hurt filtering**. Troop dialogue remains enabled. Prior active
+bow/shield/spear/armor/weapon/UI sections below are historical and superseded.
+See [quarantine scope, release and rollback](quarantine/README.md) and
+[missed-withdrawal incident](quarantine/INCIDENT_2026-10-09.md). Installation is
+recorded separately; author listening remains pending. Do not restore withdrawn
+effects without explicit author direction.
 
 ## Hurt reduction installed - 2026-10-08 17:06 CDT
 
