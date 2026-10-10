@@ -1,0 +1,24 @@
+{
+  "status": "PROPOSED",
+  "source_sha256": "02d463f36682b28093e7bd7fbee6f7f5786b5c8e6570574ad57627d066acdd18",
+  "candidate_sha256": "68d7d26878dc8403acedd355b2e8d1c3803426d9ef7018e42d16518dbf83daa8",
+  "reference_frame": 660,
+  "original_objects_preserved": 86,
+  "original_actions_preserved": 182,
+  "original_displayed_meshes_preserved": 29,
+  "collar_self_crossings": 0,
+  "collar_surface_pairs": {
+    "CC0_Head_Only": 16,
+    "Male_Peasant_Body": 698,
+    "Varangian_Armour_Torso": 52,
+    "Lord_R14_Lamellar_Torso": 231,
+    "Lord_R16_Close_Back_Cloak": 837,
+    "Lord_Helmet_Cylinder.001": 1054
+  },
+  "limitations": [
+    "Static reference-pose audit only; original geometry/UVs/weights/attachments/actions preserved.",
+    "Surface-pair counts include layered joins; not an all-contact or all-animation pass.",
+    "Existing collar/cloak/helmet seam contacts require action-specific fit/cloth review before sprites.",
+    "No sprites/export/game installation."
+  ]
+}
