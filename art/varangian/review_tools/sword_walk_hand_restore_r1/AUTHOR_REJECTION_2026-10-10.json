@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-10-10T05:49:07.657077+00:00",
+  "author_report": [
+    "I think I see the problem, are you warping his hand and twisting his wrist out?",
+    "Return his hand back to the way it was before any of this nonsense you idiot"
+  ],
+  "state": "FAILED author visual review, not installed",
+  "reason": "Last two helpers deliberately rotated hand_r with sword, -30 then-60deg about weapon axis. Original finger basis preservation did not protect posed wrist/skin. Prior natural-grip claims were inadequate.",
+  "failed_files_sha256": {
+    "art/varangian/review_tools/sword_walk_blade_roll_r2/preview_wrist_r4.py": "86215e0ffddbec014d4de1f4979817d340da4adcc48c275da4a0c5f6c3a742a9",
+    "art/varangian/review_tools/sword_walk_blade_roll_r3/preview.py": "ce3934b91fd92c7eddf64d0946a6f2cd9b0ca3d83f08c78698f8af65158d8770",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/report.json": "0544e1c759ddb9801422e73810b8538d7d8304a83404f755eb79af5aa5b8958e",
+    "art/varangian/review/sword_walk_blade_roll_r3/candidate/report.json": "34bc65bd53d1ee0f482dcb4478bd94b112d10b6d005e2362f0a46c25723ed046",
+    "art/varangian/review/sword_walk_blade_roll_r3/render.log": "8d89d52463ef826b57650c39e3b52dc9f6c43fdb6dd28d1b1ec1569c3109d823"
+  },
+  "retention": "All existing candidates/helpers/logs/media/receipts retained unchanged, separate rejection record."
+}

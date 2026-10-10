@@ -1,0 +1,15 @@
+# U-VAR-01: rejected wrist twisting
+
+Author2026-10-10: "I think I see the problem, are you warping his hand and twisting his wrist out?" then "Return his hand back to the way it was before any of this nonsense you idiot". FAILED author visual review, no installation involved. Reviewed by Sol/Codex, self-audit only. Existing issue remains open.
+
+Contract: restore original complete sword-hand/wrist pose, preserve source and earlier approvals, no more hand deformation to satisfy sword-angle fitting. Finger-local pose preservation is insufficient; posed parent hand/wrist and actual skin must match original too. Sword orientation remains a separate unresolved item.
+
+Root cause, high confidence: preview_wrist_r4.py and subsequent preview.py deliberately assigned hand_r matrices after -30/-60degree rotations about the weapon's world axis. The axis was not an established forearm-pronation axis. Skinning therefore rotated/deformed the wrist junction. The preservation test excluded hand_r and asserted only original local finger bases. This proved neither original hand shape nor natural wrist anatomy. Previous claims of natural grip were not established. Actual code/report/source/log hashes preserved in AUTHOR_REJECTION_2026-10-10.json; older receipts remain immutable historical evidence.
+
+RED: preceding selected preview reports wrist_roll_degrees=-60 and hand_r assignment. The new original-hand matrix/skin contract rejects that result. Correction: reload protected source frame15; freeze only sampled action in memory preserving all native constraints/drivers and bone bases. Change no right-arm/hand/finger bone; use earlier blade-only carry rather than preserving the offending coupled wrist angles. Shield proposal stays separate. All approved scene bytes remain untouched.
+
+Restoration helper's first actual skin probe failed before render because original mesh indices were applied to evaluated MASK topology. Source mesh, failed helper/log/worker preserved under failed_vertex_probe after process exit. Reproducer IndexError retained. Revised restore_r2.py selects actual evaluated weighted vertices, uses identical evaluated topology for both arrays and refuses empty selections.
+
+GREEN:1005 actual right-hand/finger vertices,0m max source-to-restored displacement; hand basis5.96e-8, world2.38e-7; right-arm/fingers preserve1e-6 and wrist roll0. Original triangle contact/grip gates pass; no widened wrist constraints or new skin/mesh shape. Four complete native still views self-inspected, source/prior report hashes unchanged after exited worker. Rendering checks do not approve the full walk or source anatomy. No clinical anatomy/full containment/all-frame or fresh cloth certification.
+
+Author rejection is recorded for both coupled wrist versions. Original source never overwritten; rollback/current review checkpoint is this original-hand restoration. The original issue remains open for blade-only orientation and full motion. No export/install/game/runtime/desktop interaction, no author approval manufactured. Self-audit applies ENGINEERING_REVIEW.md and FAILED_CHANGE_REVIEW.md.
