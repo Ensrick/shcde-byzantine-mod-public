@@ -1,0 +1,9 @@
+{
+  "candidate": "R86",
+  "status": "PROPOSED static native review; author verdict pending",
+  "inspected": ["lamellar_after_front.png", "lamellar_after_side.png", "lamellar_after_rear.png", "lamellar_after_mounted.png", "lamellar_before_front.png", "lamellar_before_side.png", "scale_after_front.png", "scale_after_side.png", "scale_after_rear.png", "scale_after_mounted.png", "scale_before_front.png", "scale_before_side.png", "helmet_before_after.jpg", "both_body_versions.jpg"],
+  "findings": "Original tall rounded crown/crest shape restored; no R85 top squash. Original plume folds retained under uniform scaling. Helmet serves as visible head per author, original head hidden rather than gear projected around skull. Mail remains continuous with original shapes, lower placement seats its hem at collar. Native front/side/rear and mounted context inspected on both outfits. Existing static cape bunching retained separately from approved action cloth; no unrelated equipment/armor/material/pose edit.",
+  "regression": "Actual saved R85 helmet/plume fail uniform-shape preservation on both bodies (expected RED); actual R86 helmet/plume and all194 shape keys pass (expected GREEN). Protected scene signatures and exact original baseline restoration pass. Body/head/fists/horse meshes unchanged; underlying head visibility changes per author.",
+  "contacts": "Hidden-head contacts413 on both candidates are expected under author helmet-as-head rule. Mail/coat pairs lamellar186->180, scale35->65; static appearance reviewed, not claimed contact-free. Other actions/cloth fitting remain open.",
+  "limits": "Static phase only. Full action plume root fitting/rebakes and affected outfit/motion/export/game checks remain open. No install or author acceptance inferred; original failed R85 evidence and approved action sources preserved."
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-10",
+  "rejected_commit": "ce6761842cf178480327e82b9a758301beea0f62",
+  "rejected_review": "art/cataphract/review/helmet_fit_r85/README.md",
+  "author_rejection": "Something strange has happened, the plume is deformed, and the helmet is misshapen",
+  "latest_scope": "Don't worry about clipping, we'll use the helmet as the head.",
+  "allowed_changes": "Similarity transform on original helmet and all original plume shape keys, hide underlying CC0_Head_Only. Both lamellar and full scale body candidates.",
+  "protected": "Original helmet and plume proportions/topology/materials, actual original head mesh, pose/fists/rig/body/horse/shield/weapons/cape and every unrelated object transform/visibility.",
+  "review_requirements": "Matched native close front/side/rear and mounted context; R85 negative and R86 positive similarity regression. Static author verdict pending; full actions/export/game distinct and pending.",
+  "deployment": "No game/dependency/runtime/desktop operation. Source, rejected candidates and logs preserved; no installed bytes or live launch log for this static change."
+}
