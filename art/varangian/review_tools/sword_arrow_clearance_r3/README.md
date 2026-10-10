@@ -20,5 +20,8 @@ source/check/media hashes in REVIEW_RECEIPT.json. All489 native frames in three
 views were self-reviewed; each packaged clip has163 samples at30fps. Saved321
 half-frame arrow contact checks pass. Original source data and five evaluated
 pose/display phases are preserved; inherited contacts and actual limits remain
-reported. Independent review and author verdict are pending. No sprites/export,
+reported. Author approved selected R5 on2026-10-09: "Great! What's next?"
+Exact scope/hashes are in AUTHOR_APPROVAL_2026-10-09.json; historical pending
+preparation/failure receipts are retained. Independent review and game acceptance
+remain pending. No sprites/export,
 installation, runtime, game or desktop changes.
