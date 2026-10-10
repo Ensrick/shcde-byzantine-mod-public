@@ -1,0 +1,298 @@
+{
+  "recorded_utc": "2026-10-10T05:26:17.738495+00:00",
+  "request": "rotate it about30degrees more from the topside toward him",
+  "state": "PROPOSED_STILL_ONLY",
+  "author_review": "pending",
+  "selected": "wrist_r4",
+  "actual_checks": {
+    "state": "PROPOSED_STILL_ONLY",
+    "author_review": "pending",
+    "source": "art/varangian/review/onehand_walk_r2/Varangian_OneHand_Walk_R2_sword.blend",
+    "source_sha256": "300906a0923ebd5f13c51bfb8727ef399c69c87ede2657a16c107fbbc08c96b3",
+    "prior_shield_report_sha256": "9725b657e2a2addcd4512840137353f626cdecc4a5e87d6b7e24ece7bd4e4858",
+    "prior_appearance": "sword flat shown outward/upward in shield carry R2; all prior media/reports retained",
+    "frame": 15,
+    "roll_degrees": 60,
+    "relative_to_previous_degrees": -30,
+    "sword_matrix_before": [
+      [
+        0.10218203812837601,
+        0.9607913494110107,
+        0.2577572464942932,
+        -0.38990551233291626
+      ],
+      [
+        0.5919514894485474,
+        0.1495150625705719,
+        -0.7919844388961792,
+        0.07916168123483658
+      ],
+      [
+        -0.7994715571403503,
+        0.23350627720355988,
+        -0.5534635186195374,
+        0.8533850312232971
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "sword_matrix_after": [
+      [
+        0.8831605911254883,
+        0.39190423488616943,
+        0.257757306098938,
+        -0.42019718885421753
+      ],
+      [
+        0.4254595637321472,
+        -0.43788763880729675,
+        -0.7919845581054688,
+        0.05190405249595642
+      ],
+      [
+        -0.19751298427581787,
+        0.8091159462928772,
+        -0.5534638166427612,
+        0.8782822489738464
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "axis_before": [
+      0.2577572464942932,
+      -0.7919844388961792,
+      -0.5534635186195374
+    ],
+    "axis_after": [
+      0.2577572464942932,
+      -0.7919843792915344,
+      -0.5534636974334717
+    ],
+    "broad_face_normal_before": [
+      0.10184063762426376,
+      0.5929308533668518,
+      -0.7987874150276184
+    ],
+    "broad_face_normal_after": [
+      0.8828312754631042,
+      0.42645272612571716,
+      -0.1968429833650589
+    ],
+    "origin_error_m": 0.047753904641040235,
+    "axis_error": 1.884864366154897e-07,
+    "source_weapon_geometry_sha256": "fdad95ac18f6a5668577034aa8a2d53a83966b0afc42dbccbda0feef754ab785",
+    "geometry_unchanged": true,
+    "unrelated_bone_basis_max_error": 2.384185791015625e-07,
+    "original_finger_pose_unchanged": true,
+    "wrist_roll_degrees": -30,
+    "wrist_pivot_error_m": 4.7706993203109864e-08,
+    "grip_relation_error": 2.0563602447509766e-06,
+    "hand_transport_error": 2.2351741790771484e-06,
+    "source_action_frozen_for_static_pose": "Varangian_OneHand_Walk_R2",
+    "before_contacts": {
+      "Varangian_Armour_Torso": 0,
+      "Varangian_Armour_BG": 0,
+      "Male_Peasant_Arms": 565,
+      "CC0_Head_Only": 0,
+      "Varangian_Core_sword_shield_Shield": 0
+    },
+    "after_contacts": {
+      "Varangian_Armour_Torso": 0,
+      "Varangian_Armour_BG": 0,
+      "Male_Peasant_Arms": 608,
+      "CC0_Head_Only": 0,
+      "Varangian_Core_sword_shield_Shield": 0
+    },
+    "before_grip_classification": {
+      "intentional_handle_pairs": 565,
+      "intentional_pommel_rim_pairs": 0,
+      "unexpected_pairs": 0
+    },
+    "after_grip_classification": {
+      "intentional_handle_pairs": 540,
+      "intentional_pommel_rim_pairs": 68,
+      "unexpected_pairs": 0
+    },
+    "minimum_weapon_z_before_m": 0.36319851875305176,
+    "minimum_weapon_z_after_m": 0.3883751630783081,
+    "limits": [
+      "One pose only, no walk-loop authoring or fresh cloak bake.",
+      "Axial grip line preserved; not a full palm/handle pressure or clinical anatomy test.",
+      "Named mesh triangle contacts do not establish full containment or all-frame clearance.",
+      "Proposed shield setting retained; source walk cloak sampled at frame15, no transfer of the later fitted death cloak.",
+      "No sprite export/install/game/desktop changes or automatic author approval."
+    ],
+    "images": {
+      "blade_edge_front.png": "740920521e7f12575d5df5248d0db6e8ee6dcc03e973fded27f338fce5fc2925",
+      "blade_edge_grip.png": "61f7f75321a72ff90680233993716fbd35e4a5df3e3715d9d0c90869b3cab07a",
+      "blade_edge_quarter.png": "03485f42c148f2f61c3972e13588f4515b27f3f0c4b6d951d577e52a6547c3c7",
+      "blade_edge_side.png": "74e95f665f69884553f521a041f4f31d0775a5c218a9742f5c82b40c59f592c4"
+    },
+    "renderer_sha256": "4522a44052e0b57282f46d1844276b7e64ffd7e75609515693fba226b350e070",
+    "helper_sha256": "86215e0ffddbec014d4de1f4979817d340da4adcc48c275da4a0c5f6c3a742a9",
+    "source_unchanged": true,
+    "shield_matrix_preserved": [
+      [
+        -0.4662347137928009,
+        0.6332638263702393,
+        -0.6177417039871216,
+        0.40232276916503906
+      ],
+      [
+        -0.2702507972717285,
+        -0.766854465007782,
+        -0.5821526646614075,
+        -0.09440693259239197
+      ],
+      [
+        -0.8423730134963989,
+        -0.10447457432746887,
+        0.5286729335784912,
+        1.0566078424453735
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "previous_still_report_sha256": "36e24c469583fe69720bfb41ae75ac64bd5d84ff91ef3098e30e1e8a9461aee2",
+  "helper_hashes": {
+    "audit.py": "8ff0f623df383efa28552616a50c95cb952fc0ef6b72f0241951b7ad54a0f366",
+    "dependency_probe.py": "62fe2eb196bbb306c790ddea5716278adcc027cc08c9497a0e349efb350592e6",
+    "hand_probe.py": "6a7e5db19e4b3720707f2e913e1c615b3776405758b4916679f90ae049542413",
+    "preview.py": "6fb91e450c0d1c220f18c80e048d295209e3fded55c18328e22674eebc535231",
+    "preview_fit.py": "626a08409d8679f2b863394903a2f6c99365f2ae23a83d9a45b926d57973a017",
+    "preview_fit_r2.py": "1360c9ec534480e2a2bbadbc02b53b242b0b1156e1ce8056d40136fa378ba281",
+    "preview_wrist_r3.py": "dadd87e454ca29a8b706f3c1b9e973c9016c4367f9de547e3923e9e768fbaaad",
+    "preview_wrist_r4.py": "86215e0ffddbec014d4de1f4979817d340da4adcc48c275da4a0c5f6c3a742a9"
+  },
+  "evidence_hashes": {
+    "art/varangian/review/sword_walk_blade_roll_r2/audit.log": "22424be4f2c94d208a9fa4ad01316c3e63128710d840f871d29939d611d62642",
+    "art/varangian/review/sword_walk_blade_roll_r2/audit_preflight.json": "7665dfcf1a276da505ab49045ab3a5a3097ed8307427dfd54bbb842c101198d6",
+    "art/varangian/review/sword_walk_blade_roll_r2/audit_worker.json": "2b875208d1d4690afcfdbbae0537b48f8777ed047ae4c9a2199f957913b8b497",
+    "art/varangian/review/sword_walk_blade_roll_r2/dependency.log": "317c348f9efbc57411316a8f272e679441adc037359ed54d525163f16e0e4f84",
+    "art/varangian/review/sword_walk_blade_roll_r2/dependency_probe.json": "e4fe2dbdd58cac2328184ed3f751574163ac36deea3a0fa463ddff2dbe22ea87",
+    "art/varangian/review/sword_walk_blade_roll_r2/dependency_worker.json": "6239db6afb604576bc2c05343a64e7f524c3927e3511d4a0f4bf7f8fe0887d7c",
+    "art/varangian/review/sword_walk_blade_roll_r2/hand_probe.log": "3399baced424e27eaf9122f184b795e53761694e1d5b616c772d83aefa0a6f83",
+    "art/varangian/review/sword_walk_blade_roll_r2/hand_probe_worker.json": "c30e369c8793239087a8edab799a73ffda134f8eb0b824ba714fcb68f2d01579",
+    "art/varangian/review/sword_walk_blade_roll_r2/preflight.json": "7665dfcf1a276da505ab49045ab3a5a3097ed8307427dfd54bbb842c101198d6",
+    "art/varangian/review/sword_walk_blade_roll_r2/region_audit.json": "3d8a1aade027be1cd8344b951057b2aa3444bb69f61794af470fe73700b0b820",
+    "art/varangian/review/sword_walk_blade_roll_r2/render.log": "25a344c435e660309fc4dc94a42d5e99e0ee76c1e0106b3edb3e1a647798ad1b",
+    "art/varangian/review/sword_walk_blade_roll_r2/render_fit.log": "0aca5775a394002c3ec07b2735f3683dcd8e541d42672eadc373923b13e84483",
+    "art/varangian/review/sword_walk_blade_roll_r2/render_fit_r2.log": "15aba583320bd87caace323d313e30553eada6ba7c75132235b0d3ea65fae6a9",
+    "art/varangian/review/sword_walk_blade_roll_r2/render_wrist_r3.log": "8a4c6ba32b58147b323431f2a21d0ef122b032cee6e05969d94d0e121865fede",
+    "art/varangian/review/sword_walk_blade_roll_r2/render_wrist_r4.log": "c432902d8eed6c103590ba09d264ff019632ea236ea8c7af5528437c523234bf",
+    "art/varangian/review/sword_walk_blade_roll_r2/repair_reason.json": "0c5863afc2bb54455740973873e771460503616052851e1b4ab7a36bac5b96e1",
+    "art/varangian/review/sword_walk_blade_roll_r2/worker.json": "c05eddcda42f7954a7dd19292d0a0b35bcc11331ecad5baaf4ae7f698f020501",
+    "art/varangian/review/sword_walk_blade_roll_r2/worker_fit.json": "f063571c631076c95ab556979394e8a73e46cf873b0e56cfd350c5418769d053",
+    "art/varangian/review/sword_walk_blade_roll_r2/worker_fit_r2.json": "eb9dde26fde58bd0aa0f337b8d92c45cbbab9650f4492cdb055a4e40e1eb6e61",
+    "art/varangian/review/sword_walk_blade_roll_r2/worker_wrist_r3.json": "d01e24a8b8fecd6f9905200db0bf76a1e5c7c92fe889b38477ecf7319af3ad1e",
+    "art/varangian/review/sword_walk_blade_roll_r2/worker_wrist_r4.json": "f238909797ab9d32b0798c68e1797def35fc50c0a0d3d862b73edfeb7e2d7edd",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_probe_resolution.json": "e0fac6712573abaf8f791eb203f6e51545c52e8c6910850c9d67de4019ea9049",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_carry_fit/carry_trials.json": "7fa26ce58dfc844dfc11c407fa63d3f5717f47d6937d26db258bbf20e62e9328",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_carry_fit/failure_record.json": "edf0a38504a87610e711757b6ba402bea0373cdcf0eaeb69e61e59d284836209",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_carry_fit/preview_fit.py": "626a08409d8679f2b863394903a2f6c99365f2ae23a83d9a45b926d57973a017",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_carry_fit/render_fit.log": "0aca5775a394002c3ec07b2735f3683dcd8e541d42672eadc373923b13e84483",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_carry_fit/worker_fit.json": "f063571c631076c95ab556979394e8a73e46cf873b0e56cfd350c5418769d053",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_frozen_carry_fit/carry_trials.json": "269ae91a0ab5e638fae1ec99474f6cefed8cb81574090a0aab1ee3858b6b0555",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_frozen_carry_fit/failure_record.json": "fa3b3210cbdbb32f6daa04325b4ffd476f1604ec6551e66bd140e66ab3bace06",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_frozen_carry_fit/preview_fit_r2.py": "1360c9ec534480e2a2bbadbc02b53b242b0b1156e1ce8056d40136fa378ba281",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_frozen_carry_fit/render_fit_r2.log": "15aba583320bd87caace323d313e30553eada6ba7c75132235b0d3ea65fae6a9",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_frozen_carry_fit/worker_fit_r2.json": "eb9dde26fde58bd0aa0f337b8d92c45cbbab9650f4492cdb055a4e40e1eb6e61",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_inward_roll/failure_record.json": "4fe553a4a4aaee5c3c2952557b36c39e5dfbb500344bc874d7301fe9a43a2087",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_inward_roll/preflight.json": "7665dfcf1a276da505ab49045ab3a5a3097ed8307427dfd54bbb842c101198d6",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_inward_roll/preview.py": "6fb91e450c0d1c220f18c80e048d295209e3fded55c18328e22674eebc535231",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_inward_roll/render.log": "25a344c435e660309fc4dc94a42d5e99e0ee76c1e0106b3edb3e1a647798ad1b",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_inward_roll/worker.json": "c05eddcda42f7954a7dd19292d0a0b35bcc11331ecad5baaf4ae7f698f020501",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_wrist_r3/failure_record.json": "a69a6d2421c3fa449feab7825c47df13cabc9545a2ecc744c5bf17f02de557e0",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_wrist_r3/preview_wrist_r3.py": "dadd87e454ca29a8b706f3c1b9e973c9016c4367f9de547e3923e9e768fbaaad",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_wrist_r3/render_wrist_r3.log": "8a4c6ba32b58147b323431f2a21d0ef122b032cee6e05969d94d0e121865fede",
+    "art/varangian/review/sword_walk_blade_roll_r2/failed_wrist_r3/worker_wrist_r3.json": "d01e24a8b8fecd6f9905200db0bf76a1e5c7c92fe889b38477ecf7319af3ad1e",
+    "art/varangian/review/sword_walk_blade_roll_r2/fitted/carry_trials.json": "7fa26ce58dfc844dfc11c407fa63d3f5717f47d6937d26db258bbf20e62e9328",
+    "art/varangian/review/sword_walk_blade_roll_r2/fitted_r2/carry_trials.json": "269ae91a0ab5e638fae1ec99474f6cefed8cb81574090a0aab1ee3858b6b0555",
+    "art/varangian/review/sword_walk_blade_roll_r2/hand_probe/native_hand_probe.json": "7fc1af2c7d1ff6c168f108f0d9c96047f17d76701989856fc04726640c28337b",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/blade_edge_front.png": "740920521e7f12575d5df5248d0db6e8ee6dcc03e973fded27f338fce5fc2925",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/blade_edge_grip.png": "61f7f75321a72ff90680233993716fbd35e4a5df3e3715d9d0c90869b3cab07a",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/blade_edge_quarter.png": "03485f42c148f2f61c3972e13588f4515b27f3f0c4b6d951d577e52a6547c3c7",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/blade_edge_side.png": "74e95f665f69884553f521a041f4f31d0775a5c218a9742f5c82b40c59f592c4",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/contact_classification.json": "93e5fa9fce8cd7a295c5117d37c6bc5c28500ab06b96e84b8b3e94841e90884a",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/fit_checks.json": "a647d5e7ca9d45cda7e11b10a7beafb970bd7b699b4e5bb640b1b1d8792e8fa8",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/preflight.json": "abf3d5b78e846514b54c27ce95aa4429d84e102423a2e9d49e1b6431afbe8376",
+    "art/varangian/review/sword_walk_blade_roll_r2/wrist_r4/report.json": "0544e1c759ddb9801422e73810b8538d7d8304a83404f755eb79af5aa5b8958e"
+  },
+  "render_bounds": {
+    "blade_edge_front.png": {
+      "size": [
+        600,
+        600
+      ],
+      "bbox": [
+        174,
+        79,
+        494,
+        528
+      ]
+    },
+    "blade_edge_grip.png": {
+      "size": [
+        600,
+        600
+      ],
+      "bbox": [
+        170,
+        0,
+        600,
+        600
+      ]
+    },
+    "blade_edge_quarter.png": {
+      "size": [
+        600,
+        600
+      ],
+      "bbox": [
+        197,
+        110,
+        408,
+        482
+      ]
+    },
+    "blade_edge_side.png": {
+      "size": [
+        600,
+        600
+      ],
+      "bbox": [
+        206,
+        80,
+        473,
+        522
+      ]
+    }
+  },
+  "visual_inspection": {
+    "reviewer": "Sol/Codex self-review, not independent",
+    "views": [
+      "front",
+      "side",
+      "quarter",
+      "grip"
+    ],
+    "observations": "Blade upper side tilted inward compared to preceding R3; edge direction and sword/cuff gap read in front/grip views. Sword remains gripped as wrist rotates with it; fingertips, blade and guard visually checked. Side/quarter retain complete boots/blade margins. No obvious guard crossing of cuff or torso. Old cloak appearance remains sampled, no new cloth solve."
+  },
+  "source_changed": false,
+  "full_action_applied": false,
+  "game_changes": false,
+  "approval_count": "7/9 unchanged"
+}
