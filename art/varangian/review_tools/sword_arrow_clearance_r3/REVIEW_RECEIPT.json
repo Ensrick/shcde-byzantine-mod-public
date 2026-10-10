@@ -1,0 +1,224 @@
+{
+  "recorded_utc": "2026-10-10T03:00:39.827235+00:00",
+  "revision": "r5",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review\\sword_arrow_clearance_r3\\r5\\Varangian_Sword_Arrow_Clearance_R5.blend",
+  "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+  "source_sha256": "517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b",
+  "author_review": "pending",
+  "game_installed": false,
+  "protected_source_hashes": {
+    "art/varangian/review/sword_melee_cloak_join_r1/r10/Varangian_Sword_Melee_Joined_Cloak_R10.blend": "517d7a0a1127a5db04db771abfc81ca6f3cf723bfcb20980278b858ad9cb464b",
+    "art/varangian/review/sword_remaining_overnight_r1/arrow/Varangian_Sword_Arrow_Overnight_R1.blend": "73127a7f9396ef87a55295c02617ab86e6d2214392915f14af499f7a31673cf6",
+    "art/varangian/review/sword_disease_r5/Varangian_Sword_Disease_R5.blend": "611922f1e821886692a96fcc20a4dc283f08288e875ea06d8ea19331eebaf69a",
+    "art/varangian/review/sword_climb_cloak_fit_r1/r25/Varangian_Sword_Climb_Fitted_Cloak_R25.blend": "8052b68d13b91d7fc0a7ea13d27dfcc733c557531d4cbf01d036d8f6681ca8a8"
+  },
+  "evidence_hashes": {
+    "manifest.json": "39c085dd33c4e5c04a1bbaeba28b826dbdbe9f12319285855d939d82e7d262b4",
+    "asset_checks.json": "17f26a68f7e2c8af42eec2f7dd877e7dffa165e8378048e4846cbdfa5a59c4b1",
+    "contact_checks.json": "5bb922ec12c0884f3b5fd969d07cec1987252bb3572bdada3331cbaa8a81857a",
+    "bg_contact_checks.json": "3adb91ceb33e92fa71eba25a8fba5659bacc13515dfff2e00cca64cea9952497",
+    "pose_preservation.json": "0b98858b13245ae02acc323fdcfef5acd18a222eaa42d0006f35c3dee1bd0f97",
+    "native_checks.json": "8cbfdbe37837e625aa82a40fa08d0081f9f078f782b7f16ca28eb60faae86fd0",
+    "source_contact_audit.json": "3658cfb077fb0a431371e687e506266970c3a26faeeda5f03407b7600403ab48",
+    "render_receipt.json": "0250d6b06f3771b4ffe3f96554df69cb72f89e95c0aadd6f538905cb551e0816",
+    "media_receipt.json": "5aa3f42772f090dfdbfa59c430eb269b6ae1f9c13423918b461363b22a5f50bd",
+    "media_checks.json": "e08c9ad4b01c8b8bb549a4e346cca870d4c887b1e0a4fc4aede8a2d7a4fbdaeb",
+    "visual_review.json": "24a1c50a7dd04065b9347fc7237c0f954f0fd19a69777d01caab17e7c34a9663",
+    "video_receipt.json": "752b1389d24669aef9c5e5fefd5a85ba64e75c897791e4efa3862557b6e42cbd",
+    "video_checks.json": "e9f02336c1d3af0496d355c142f7bb6a42fa792f838fe7867fa625babbd8a75e"
+  },
+  "asset_counts": {
+    "source_mesh_objects": 77,
+    "material_graphs": 54,
+    "images": 33,
+    "complete_source_action_curves": 192,
+    "native_bones": 65
+  },
+  "arrow_contacts": {
+    "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+    "samples": 321,
+    "frames": [
+      2,
+      162
+    ],
+    "step": 0.5,
+    "full_arrow_gear_floor_issues": [],
+    "exterior_cloth_contacts": [],
+    "exterior_torso_contacts": [],
+    "minimum_arrow_z": 0.007429888471961021,
+    "max_basis_error": 0,
+    "maximum_entry_surface_distance": 0.0018501364393159747,
+    "passed": true,
+    "limits": "Actual shaft/fletching vs selected props/arms/head/helmet/floor. Full arrow exterior beyond50mm entry neighbourhood vs torso and rendered garment. Intended chest puncture excluded only within that neighbourhood; nearest surface distance is not depth or full containment. Other inherited garment contacts remain disclosed. Integer and half-frame coverage, not all continuous time."
+  },
+  "unchanged_evaluated_pose_phases": [
+    0,
+    2,
+    24,
+    54,
+    162
+  ],
+  "inherited_native_shield_sleeve_rows": 19,
+  "source_contact_pairs_identical": true,
+  "native_visual_review": {
+    "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+    "reviewer": "Sol/Codex, self-review",
+    "author_review": "pending",
+    "views": {
+      "quarter": {
+        "utc": "2026-10-10T02:44:26.814404+00:00",
+        "frames": [
+          0,
+          162
+        ],
+        "native_frames_inspected": 163,
+        "banks": {
+          "quarter_bank_01.jpg": "53fbcf0b0caaa7d88e750a0afc616b12d148f9a27428adea722d0e1275a5ff7b",
+          "quarter_bank_02.jpg": "abcc1a2d253d2b79704f5002b364270ac829b5e0722ed10217874ae453f3c29e",
+          "quarter_bank_03.jpg": "53401cb9376c7094be8bd415110e8b2186fc2254dec414415726f34172bae144",
+          "quarter_bank_04.jpg": "84ec8f5e36f9c17c3952675e009af736623dbe53280f9e6835f63120ec4d3f39",
+          "quarter_bank_05.jpg": "51273030a753542e7bc354dc790d87050c67ee47c0d586e732ab1cf522680336",
+          "quarter_bank_06.jpg": "f8d7211a2b532d0ac9d8f005d14aedeacf42e2b371a751b660f1bac9153bdc8b",
+          "quarter_bank_07.jpg": "547484d3267a0f08b65e5de2bb2491bcfb909c4abd4e654f772dc637af615e86"
+        },
+        "observations": "Inspected all seven native banks, frames0-162, plus native400px frames12,45,54,162. Arrow enters at2 and stays attached to torso, unobstructed oblique shaft early; naturally occluded by shield/body after collapse. No new exposed-arrow crossing seen. Sword releases atstart and settles beside body; cloak stays visually continuous and deep red throughout collapse/settling/final hold. Source knee/roll/passive shield motion retained; no altered finger/appearance anomaly seen. Banks reviewed sequentially, not realtime playback."
+      },
+      "side": {
+        "utc": "2026-10-10T02:52:16.227272+00:00",
+        "frames": [
+          0,
+          162
+        ],
+        "native_frames_inspected": 163,
+        "banks": {
+          "side_bank_01.jpg": "18be7663114c45261d23e59dc3eaa7d79cc31fbbfdfef96deaa29366619d8c8d",
+          "side_bank_02.jpg": "51a1c307e661e3d97b4104e89dc46e26b581c57205f2498ed20a5363b4ef5666",
+          "side_bank_03.jpg": "552ceee3949716141bc3e286c6780828928e0c60b6cb261ab509ef8131d3e063",
+          "side_bank_04.jpg": "c5b5363f46b524d4d7114cf1b25edbd0ad866f226be766feef2b2c38f228377a",
+          "side_bank_05.jpg": "a9d3debb0f23f5b0b9a8250cf9cf03b136a9c3861ca91974674fecf7a3bd2e1b",
+          "side_bank_06.jpg": "18dc7254f373b5e4089076fd49b11923f1ec958b6f1b3fba8733b445c2a41ebb",
+          "side_bank_07.jpg": "bd6f2609dd327a47c357028809b9da8211bdacf4145736089dad0d39b368f686"
+        },
+        "observations": "Inspected all seven native banks frames0-162 and native400px frames0,12,45,54,162. Arrow readable at front torso in early phases; fixed entry follows fall, largely naturally hidden by cloak/body/shield after roll. No new exterior arrow crossing apparent. Sword releases promptly; approved knee collapse, passive shield turnover, body settling and stable final hold retained. Cloak stays visually continuous with source folds and deep red appearance; no new limb/finger/armor anomaly seen. Sequential pixel review, no realtime playback."
+      },
+      "game": {
+        "utc": "2026-10-10T03:00:23.807679+00:00",
+        "frames": [
+          0,
+          162
+        ],
+        "native_frames_inspected": 163,
+        "banks": {
+          "game_bank_01.jpg": "dc9f18661a07cb089bb80aebab729f32edf4f2f0cf22f6e7ef6fc8174aa3348a",
+          "game_bank_02.jpg": "9fae70f2a877b60626afee57241c3f25e65ac3534deabee0b3d04efc4b0288b1",
+          "game_bank_03.jpg": "6127565bb3f443243688fdb943ee62ceda573845c92a4835497c7f60a0708dc9",
+          "game_bank_04.jpg": "ab8b7405a9f7c617a6ea437c96e14be26c5b7f29e24288e268ac9fb5803e4654",
+          "game_bank_05.jpg": "34e2c8bd8a2a489af0f973c594519b1984f871ea8d1188f6f4f52ae1e8decebd",
+          "game_bank_06.jpg": "b5967e1d1378c6dd1d22031c16745959e5604feb308752179db1c8f099a57543",
+          "game_bank_07.jpg": "59a7b0c7e2cfd57dabdbf5d6d54e5399b223ed1e358e00d58049fadaaafc068a"
+        },
+        "observations": "Inspected all seven native banks frames0-162 and native400px frames0,12,45,54,162. Early torso arrow readable and stays attached; largely occluded by body/shield later, without new visible surface crossing. Immediate knee collapse and released sword, passive shield/body roll, settling and stable final hold consistent with approved motion. Cloak continuous and deep red across the complete fall, fingers and guard appearance retained; no new geometry defect seen. Full sequential native pixel self-review, not realtime playback."
+      }
+    },
+    "native_frames_inspected": 489,
+    "banks_inspected": {
+      "quarter_bank_01.jpg": "53fbcf0b0caaa7d88e750a0afc616b12d148f9a27428adea722d0e1275a5ff7b",
+      "quarter_bank_02.jpg": "abcc1a2d253d2b79704f5002b364270ac829b5e0722ed10217874ae453f3c29e",
+      "quarter_bank_03.jpg": "53401cb9376c7094be8bd415110e8b2186fc2254dec414415726f34172bae144",
+      "quarter_bank_04.jpg": "84ec8f5e36f9c17c3952675e009af736623dbe53280f9e6835f63120ec4d3f39",
+      "quarter_bank_05.jpg": "51273030a753542e7bc354dc790d87050c67ee47c0d586e732ab1cf522680336",
+      "quarter_bank_06.jpg": "f8d7211a2b532d0ac9d8f005d14aedeacf42e2b371a751b660f1bac9153bdc8b",
+      "quarter_bank_07.jpg": "547484d3267a0f08b65e5de2bb2491bcfb909c4abd4e654f772dc637af615e86",
+      "side_bank_01.jpg": "18be7663114c45261d23e59dc3eaa7d79cc31fbbfdfef96deaa29366619d8c8d",
+      "side_bank_02.jpg": "51a1c307e661e3d97b4104e89dc46e26b581c57205f2498ed20a5363b4ef5666",
+      "side_bank_03.jpg": "552ceee3949716141bc3e286c6780828928e0c60b6cb261ab509ef8131d3e063",
+      "side_bank_04.jpg": "c5b5363f46b524d4d7114cf1b25edbd0ad866f226be766feef2b2c38f228377a",
+      "side_bank_05.jpg": "a9d3debb0f23f5b0b9a8250cf9cf03b136a9c3861ca91974674fecf7a3bd2e1b",
+      "side_bank_06.jpg": "18dc7254f373b5e4089076fd49b11923f1ec958b6f1b3fba8733b445c2a41ebb",
+      "side_bank_07.jpg": "bd6f2609dd327a47c357028809b9da8211bdacf4145736089dad0d39b368f686",
+      "game_bank_01.jpg": "dc9f18661a07cb089bb80aebab729f32edf4f2f0cf22f6e7ef6fc8174aa3348a",
+      "game_bank_02.jpg": "9fae70f2a877b60626afee57241c3f25e65ac3534deabee0b3d04efc4b0288b1",
+      "game_bank_03.jpg": "6127565bb3f443243688fdb943ee62ceda573845c92a4835497c7f60a0708dc9",
+      "game_bank_04.jpg": "ab8b7405a9f7c617a6ea437c96e14be26c5b7f29e24288e268ac9fb5803e4654",
+      "game_bank_05.jpg": "34e2c8bd8a2a489af0f973c594519b1984f871ea8d1188f6f4f52ae1e8decebd",
+      "game_bank_06.jpg": "b5967e1d1378c6dd1d22031c16745959e5604feb308752179db1c8f099a57543",
+      "game_bank_07.jpg": "59a7b0c7e2cfd57dabdbf5d6d54e5399b223ed1e358e00d58049fadaaafc068a"
+    },
+    "limits": "Sequential native-bank pixel self-review; 2000x2000 banks displayed at1600x1600, final13-frame banks at2000x1200. Key initial/impact/settling native PNGs viewed at400px as listed per view. No independent review or real-time video playback; no subframe/depth/self-contact or game certification."
+  },
+  "videos": {
+    "game": {
+      "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+      "file": "varangian_sword_arrow_game_clearance_r5.mp4",
+      "video_sha256": "a5e47083adca8cc195071192e9c0bb20ecb1da128f42c7fd0ed1f9423ffdc514",
+      "frames": 163,
+      "fps": 30,
+      "duration_seconds": 5.433333333333334
+    },
+    "quarter": {
+      "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+      "file": "varangian_sword_arrow_quarter_clearance_r5.mp4",
+      "video_sha256": "26b50487807da4d56012355bc74da9b1da5753913a79d22224fd1cb0669ddd25",
+      "frames": 163,
+      "fps": 30,
+      "duration_seconds": 5.433333333333334
+    },
+    "side": {
+      "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+      "file": "varangian_sword_arrow_side_clearance_r5.mp4",
+      "video_sha256": "a4c4fb0608ca7e7d4f86359acd57ba26b985e2c6aa342aac1a2d859cff8c0e41",
+      "frames": 163,
+      "fps": 30,
+      "duration_seconds": 5.433333333333334
+    }
+  },
+  "video_checks": {
+    "game": {
+      "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+      "video_sha256": "a5e47083adca8cc195071192e9c0bb20ecb1da128f42c7fd0ed1f9423ffdc514",
+      "decoded_timing_table_sample_count": 163,
+      "media_timescale": 15360,
+      "media_duration": 83456,
+      "constant_fps": 30,
+      "duration_seconds": 5.433333333333334,
+      "limits": "Container timing/sample verification; rendered native frames inspected separately, no claim of real-time playback."
+    },
+    "quarter": {
+      "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+      "video_sha256": "26b50487807da4d56012355bc74da9b1da5753913a79d22224fd1cb0669ddd25",
+      "decoded_timing_table_sample_count": 163,
+      "media_timescale": 15360,
+      "media_duration": 83456,
+      "constant_fps": 30,
+      "duration_seconds": 5.433333333333334,
+      "limits": "Container timing/sample verification; rendered native frames inspected separately, no claim of real-time playback."
+    },
+    "side": {
+      "candidate_sha256": "0126201cedc9506353eaa854a0b7f9de8e114b8b85f06a871cfcbe418cf70091",
+      "video_sha256": "a4c4fb0608ca7e7d4f86359acd57ba26b985e2c6aa342aac1a2d859cff8c0e41",
+      "decoded_timing_table_sample_count": 163,
+      "media_timescale": 15360,
+      "media_duration": 83456,
+      "constant_fps": 30,
+      "duration_seconds": 5.433333333333334,
+      "limits": "Container timing/sample verification; rendered native frames inspected separately, no claim of real-time playback."
+    }
+  },
+  "inherited_cloth_limits": "R10 original all163-frame whole garment contact report retained662 rows. New arrow exterior gate is not a whole-garment collision-free certification; original neck/head/mail/wrap contacts were not repaired here. Preserved approved cloth display, no fresh physics solve.",
+  "legacy_report_labels": "Source contact audit opens pinned R10 scene as shown by source_sha256; its legacy disease-R5 wording describes inherited motion. Asset check legacy climb-transform wording does not apply to this arrow action; five actual source pose/display phases match exactly.",
+  "image_pixel_limits": [
+    {
+      "path": "images/petals_red.png",
+      "reason": "unpacked_or_generated_image_pixels_not_hashed"
+    },
+    {
+      "path": "images/petals_roughness.png",
+      "reason": "unpacked_or_generated_image_pixels_not_hashed"
+    }
+  ],
+  "allowed_changes": [
+    "Original arrow torso mount/visibility",
+    "15mm nock-only shaft trim",
+    "Remove five melee-only blood objects; historical actions retained"
+  ]
+}

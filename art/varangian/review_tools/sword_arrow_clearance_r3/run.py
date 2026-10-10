@@ -12,7 +12,7 @@ for stage in stages:
     args=[blender,'--factory-startup','-b','-t','2','--python-exit-code','1','--python',str(H/(script+'.py'))]+(['--','proof'] if stage=='proof' else [])
     with log.open('w',encoding='utf-8') as stream:
         child=subprocess.Popen(args,stdout=stream,stderr=subprocess.STDOUT,creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS)
-        state.update(child_pid=child.pid,child_command_line=args);state['stages'][stage]={'status':'running','started_utc':datetime.now(timezone.utc).isoformat()};record('runner_progress.json',state)
+        state.update(child_pid=child.pid,child_command_line=args);state['stages'][stage]={'status':'running','started_utc':datetime.now(timezone.utc).isoformat(),'helper_sha256':sha(H/(script+'.py'))};record('runner_progress.json',state)
         code=child.wait()
     state['stages'][stage].update(status='complete' if code==0 else 'failed',exit_code=code,log_sha256=sha(log));state.update(child_pid=None,child_command_line=None);record('runner_progress.json',state)
     print(stage,code,flush=True)

@@ -36,3 +36,65 @@ resource correction, not permission to relax placement checks.
 Final coverage, actual visual limits, source-preservation results and author
 verdict remain pending until the review record exists. A self-audit is not an
 independent review, and numerical clearance does not establish natural motion.
+
+R2 saved scene `80bb52fa` passed gear/floor and torso attachment (maximum entry
+distance1.18mm), but failed46 exterior cloak contact rows at integer/half phases,
+mostly early loss of support and roll. Its entire321-sample report, native scene,
+27 diagnostic stills, helper copies and exact logs remain untouched. The prior
+fitter had omitted the garment from selection. R3 adds its actual rendered
+surface, tests the same explicit50mm entry neighbourhood, includes all46 failed
+phases in selection and uses full native finalist checks before save. The
+independent saved checker keeps321 samples; lazy BVH construction changes only
+resource usage, with the same actual triangle tests. Removed melee blood actions
+are retained as unused historical actions in new candidates, with fake-user
+retention; original body/cloak/gear actions and costume stay unchanged.
+
+| Requirement | Acceptance evidence | Limit |
+|---|---|---|
+| Arrow stays embedded | Saved torso nearest-surface distance and constant chest mount through321 half-frame samples | Surface distance is not penetration depth |
+| Gear and floor clear | Complete actual shaft/fletching triangles vs named gear/head/arms and floor | No continuous-time or full containment certificate |
+| No exposed arrow/cloth crossings | Saved exterior shaft/fletching vs rendered garment;50mm entry region explicit | Intentional puncture and inherited garment/body contacts remain separate |
+| Fall, fingers and outfit preserved | Complete source mesh/material/decoded image/rest-rig/action comparisons plus five actual pose/display checkpoints | Checkpoint poses do not substitute for complete native visual review |
+| Complete readable fall | All163 native frames from each of game/quarter/side views inspected and packaged at30fps | Self-review; author verdict and in-game acceptance remain pending |
+| Shared state protected | Approved source file hashes retained; only owned scene/output/helper/ledger rows | No sprite/export/install/runtime/game/desktop work |
+
+R3 `e4616282` cleared gear/floor and the moving cloak, but its independent saved
+check found338 exterior torso contact rows, and the costume supplement found6
+shaft/fletching vs backing contacts at48-51. Earlier selection excluded the
+armored torso wholesale as an intentional puncture and only tested bare arms;
+that omitted actual exterior armor and clothed sleeve surfaces. R3 native,
+27 proof stills, reports, logs and helper copies are retained. Its verified
+supervisor60304 alone was stopped before asset/render stages; child51420 was
+allowed to finish the saved321-sample report and exited. No other worker stopped.
+
+R4 combines all these actual exterior armor/garment/sleeve/fitting surfaces with
+gear/floor selection and carries the exact48-51 failed phases and neighbouring
+half frames into the regression. Its saved321-sample checker measures those
+costume surfaces in the same pass, avoiding repeated native pose evaluation.
+Only the bounded50mm entry neighbourhood is omitted; no torso/backing object is
+wholesale waived. Original body and costume are unchanged; each candidate is
+kept separately even when appearance proof seems superficially suitable.
+
+R4's sole finalist cleared sampled gear/costume checks but its full-native gate
+failed at45: rear shaft endpoint1.566mm below floor. No scene was saved. Its
+exact trial, failed log and helper are retained. A native endpoint probe showed
+that a15mm nock-only trim clears the floor; R5 preserves the fletching, radius,
+topology and embedded end. Saved R5 independently passed321 half-frame samples,
+minimum floor clearance7.430mm and maximum entry distance1.850mm. All named
+exterior garment/armor/sleeve/fitting and gear contacts were empty. Original
+source data and five actual evaluated pose/display phases passed preservation.
+The original sources remain hash-identical. Complete visual packaging and the
+author's verdict are separate gates, recorded in REVIEW_RECEIPT.json/REVIEW.md.
+
+R5 reuses the exact cached R4 world entry/axis, not a new ray-origin offset:
+entry[-.02733294665813446,-.1200043335556984,1.0340914726257324],
+axis[.16317591071128845,-.9254165887832642,-.3420201539993286]. The R5 placement
+record's dx/dz are ranking placeholders; R4 actual ray offset was dx=-.06,dz=0.
+The source contact audit compares R10 as pinned in its source_sha256; its legacy
+limits text saying disease R5 describes the inherited motion, not the actual
+opened source. Preserve that raw receipt; R10 is the evaluated comparison source.
+
+An early R5 quarter-packaging request correctly refused an incomplete163-frame
+input while rendering continued. Its readiness failure is retained as
+package_early_readiness_failure.txt; no partial bank or receipt was written.
+Packaging resumes only after exactly000..162 native PNGs exist in that view.

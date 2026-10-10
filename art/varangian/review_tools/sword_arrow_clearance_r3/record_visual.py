@@ -14,6 +14,6 @@ assert state['candidate_sha256']==r['candidate_sha256'] and view not in state['v
 state['views'][view]={'utc':datetime.now(timezone.utc).isoformat(),'frames':[0,162],'native_frames_inspected':163,'banks':{bank['path']:bank['sha256'] for bank in rec['banks']},'observations':observations}
 record('visual_review_progress.json',state)
 if set(state['views'])=={'game','quarter','side'}:
- state.update(native_frames_inspected=489,banks_inspected={name:digest for item in state['views'].values() for name,digest in item['banks'].items()},limits='Sequential native-bank pixel self-review; 2000x2000 banks displayed at1600x1600, final13-frame banks at2000x1200. Key initial/impact/settling proof PNGs viewed at native400px. No independent review or real-time video playback; no subframe/depth/self-contact or game certification.')
+ state.update(native_frames_inspected=489,banks_inspected={name:digest for item in state['views'].values() for name,digest in item['banks'].items()},limits='Sequential native-bank pixel self-review; 2000x2000 banks displayed at1600x1600, final13-frame banks at2000x1200. Key initial/impact/settling native PNGs viewed at400px as listed per view. No independent review or real-time video playback; no subframe/depth/self-contact or game certification.')
  record('visual_review.json',state)
 print('EXPLICIT_VISUAL_REVIEW_RECORDED',view)

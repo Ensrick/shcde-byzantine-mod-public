@@ -20,12 +20,30 @@ report={'candidate_sha256':r['candidate_sha256'],'original_mesh_names':list(a['m
 for section in ('meshes','materials'):
  for n,v in a[section].items():
   if section=='meshes' and n.startswith('Overnight melee'):continue  # Intentional melee-only blood removal
+  if section=='materials' and n.startswith('Overnight melee') and n not in b[section]:continue
   assert n in b[section],('Lost source asset',section,n)
   diff,count=p.field_differences(v,b[section][n]);assert not count,(section,n,diff[:5])
 assert ai==bi,('Decoded source texture pixels changed',ai,bi)
 diff,count=p.field_differences(a['rig'],b['rig']);assert not count,('Original rig rest/modes changed',diff[:5])
-for n,curves in a['native_actions'].items():assert b['native_actions'].get(n)==curves,('Original approved action curves changed',n)
-report['original_complete_action_curves_preserved']=len(a['native_actions']) if ACTION!='climb' else None
+removed_blood_actions=[]
+for n,curves in a['native_actions'].items():
+ if n.startswith('OVERLAY Overnight melee') and n not in b['native_actions']:
+  removed_blood_actions.append(n);continue
+ assert b['native_actions'].get(n)==curves,('Original approved action curves changed',n)
+report['original_complete_action_curves_preserved']=len(a['native_actions'])-len(removed_blood_actions)
+report['intentional_removed_melee_blood_actions']=removed_blood_actions
 report['original_native_bone_count']=len(a['rig']['bones'])
 report['intentional_removed_source_objects']=[n for n in a['meshes'] if n.startswith('Overnight melee')];report['passed']=True;report['source_snapshot_unsupported']=au;report['candidate_snapshot_unsupported']=bu
+assert sha(OLD)==OLD_SHA
+bpy.ops.wm.open_mainfile(filepath=str(OLD),load_ui=False)
+original_arrow={n:{'vertices':[list(v.co) for v in bpy.data.objects[n].data.vertices],'faces':[list(p.vertices) for p in bpy.data.objects[n].data.polygons],'material_count':len(bpy.data.objects[n].data.materials)} for n in ('Overnight arrow shaft','Overnight arrow fletching')}
+bpy.ops.wm.open_mainfile(filepath=str(OUT/r['candidate']),load_ui=False)
+candidate_arrow={n:{'vertices':[list(v.co) for v in bpy.data.objects[n].data.vertices],'faces':[list(p.vertices) for p in bpy.data.objects[n].data.polygons],'material_count':len(bpy.data.objects[n].data.materials)} for n in original_arrow}
+expected_arrow=json.loads(json.dumps(original_arrow))
+if int(REV[1:])>=5:
+ for v in expected_arrow['Overnight arrow shaft']['vertices']:v[2]=min(.26,v[2])
+ for v in expected_arrow['Overnight arrow shaft']['vertices']:v[2]=array.array('f',[v[2]])[0]
+assert expected_arrow==candidate_arrow,'Arrow geometry changed beyond declared nock-end trim'
+report['original_arrow_geometry_preserved']=int(REV[1:])<5;report['original_arrow_source_sha256']=OLD_SHA
+report['arrow_geometry_change']='Original shaft vertices/topology/radius and all fletching unchanged except nock-end Z capped at0.26m (15mm trim)' if int(REV[1:])>=5 else 'none'
 record('asset_checks.json',report);print('ORIGINAL_ASSETS_PRESERVED',len(a['meshes']),len(a['materials']),len(ai),flush=True)

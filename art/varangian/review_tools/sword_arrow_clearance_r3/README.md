@@ -11,5 +11,14 @@ then fit the original arrow shaft/fletching to an actual torso surface entry.
 Full native placement checks precede complete production-material review.
 An arrow placement pass does not certify the inherited garment/body contacts.
 
-Selected review and exact coverage remain pending. Independent review and
-author verdict are not implied by helper tests. No sprites/export/installation.
+R5 permits a15mm nock-end shaft trim on the unapproved arrow, after measuring
+R4's1.6mm brief floor crossing. Fletching, radius, topology and the embedded end
+stay unchanged. The original soldier geometry, motion and cloth stay protected.
+
+Selected R5 complete review is in [REVIEW.md](REVIEW.md), with exact candidate,
+source/check/media hashes in REVIEW_RECEIPT.json. All489 native frames in three
+views were self-reviewed; each packaged clip has163 samples at30fps. Saved321
+half-frame arrow contact checks pass. Original source data and five evaluated
+pose/display phases are preserved; inherited contacts and actual limits remain
+reported. Independent review and author verdict are pending. No sprites/export,
+installation, runtime, game or desktop changes.
