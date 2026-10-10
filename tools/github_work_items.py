@@ -142,6 +142,9 @@ def bodies(data, refs):
               'The detailed lettered defect ledgers remain with those repositories. '
               'No game fix or tester release is implied by publishing these work items.']
     result = {'PROJECT': wrap('PROJECT', index)}
+    editor_icon = next(i for i in by_parent['S-EDITOR']['items'] if i['id'] == 'S-EDITOR-01')
+    icon_state = editor_icon['status']
+    icon_checked = 'x' if icon_state in ('accepted', 'moot') else ' '
     result['E-03'] = wrap('E-03', [
         '## Author report — 2026-10-07', '',
         'In the troop placement menu, the Byzantine spear icon lacks an outline matching '
@@ -151,11 +154,10 @@ def bodies(data, refs):
         '2. Compare the Byzantine spear icon with adjacent native icons.',
         '3. Select the Byzantine icon and inspect its selected state.', '',
         '## Acceptance', '',
-        '- [ ] Outline matches native icons in style, color and thickness.',
-        '- [ ] Selected appearance follows the native menu without a stray red dot.',
-        '- [ ] Normal, hovered and selected states are consistent and readable.', '',
-        '**State: open.** Author reported in game; cause not established. '
-        'No independent reproduction, correction or installation is claimed.', '',
+        f'- [{icon_checked}] Outline matches native icons in style, color and thickness.',
+        f'- [{icon_checked}] Selected appearance follows the native menu without a stray red dot.',
+        f'- [{icon_checked}] Normal, hovered and selected states are consistent and readable.', '',
+        f'**Local work-item state: {icon_state}.** {editor_icon["evidence"]}', '',
         f'Local defect `E-03`, related to `E-01`; delivery parent {link("S-EDITOR", refs)} '
         f'and scope index {link("PROJECT", refs)}.'
     ])

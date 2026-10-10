@@ -1,5 +1,6 @@
 """Offline safety checks for publication; actual GitHub readback is separate."""
 import json
+import copy
 from pathlib import Path
 import tempfile
 import unittest
@@ -60,6 +61,19 @@ class PublicationSafety(unittest.TestCase):
                 checked = 'x' if item['status'] in ('accepted', 'moot') else ' '
                 token = f'- [{checked}] **{item["id"]} — '
                 self.assertEqual(rendered[parent['id']].count(token), 1)
+
+    def test_editor_defect_uses_owned_current_evidence_without_accepting_qa(self):
+        data = copy.deepcopy(self.data)
+        # Keep this regression scoped to the owned editor deliverable. Other
+        # owners' unpublished evidence may deliberately fail the path gate.
+        data['deliverables'] = [p for p in data['deliverables'] if p['id'] == 'S-EDITOR']
+        item = next(i for p in data['deliverables'] for i in p['items'] if i['id'] == 'S-EDITOR-01')
+        item.update(status='QA', evidence='Corrected assets installed; author verdict pending.')
+        body = publisher.bodies(data, {})['E-03']
+        self.assertIn('Corrected assets installed; author verdict pending.', body)
+        self.assertIn('Local work-item state: QA', body)
+        self.assertEqual(body.count('- [ ]'), 3)
+        self.assertNotIn('No independent reproduction', body)
 
     def test_unknown_successful_creates_recovered_without_writes(self):
         refs = self.remote()

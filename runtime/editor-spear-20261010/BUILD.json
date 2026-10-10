@@ -1,0 +1,166 @@
+{
+  "schema": "byzantine_editor_spear_build/1",
+  "sourceCommit": "d0a2a57ec46e9cfb858ad1df465bb28cfd41a776",
+  "assetBundleVersion": "2026.10.10.1",
+  "files": [
+    {
+      "source": "tab_normal.png",
+      "target": "BepInEx/plugins/ByzantineUnits/assets/tab_normal.png",
+      "sha256": "bd05b54350c1e1ace4f28222768a47061594ca5b29bfe082a488b11eba9b6f21",
+      "replaces": "92dd1e960560007a959349db14fc1217ba00d776d94aea60f9baa676d30863ec",
+      "version": "2026.10.10.1",
+      "sourceCommit": "d0a2a57ec46e9cfb858ad1df465bb28cfd41a776"
+    },
+    {
+      "source": "tab_hover.png",
+      "target": "BepInEx/plugins/ByzantineUnits/assets/tab_hover.png",
+      "sha256": "84eb56e2fb90d1e44f0fd016e15522dcfdc9bb1637e71099e33529ce6ce35062",
+      "replaces": "44f6af1efcd692a65e8cf65e0088d06efb51107bcea02e9cecd1199d8b7c73f3",
+      "version": "2026.10.10.1",
+      "sourceCommit": "d0a2a57ec46e9cfb858ad1df465bb28cfd41a776"
+    },
+    {
+      "source": "tab_active.png",
+      "target": "BepInEx/plugins/ByzantineUnits/assets/tab_active.png",
+      "sha256": "b087b3dbad43cd2f43839461b5fbafc3d9fbef4d9552028908b5d666d96e2681",
+      "replaces": "0ecc571bc6325f918b32c6f03aead6f8bc689beac850ecacab35497f062a24a9",
+      "version": "2026.10.10.1",
+      "sourceCommit": "d0a2a57ec46e9cfb858ad1df465bb28cfd41a776"
+    },
+    {
+      "source": "tab_disabled.png",
+      "target": "BepInEx/plugins/ByzantineUnits/assets/tab_disabled.png",
+      "sha256": "e3da700127213f9671c52f397a8e8fd62d007ac7661aed4595c4fe0c14137b81",
+      "replaces": "f7ae1bfdc93d56ace55c9190dab486a43b387713549fd108f0543298db660dc8",
+      "version": "2026.10.10.1",
+      "sourceCommit": "d0a2a57ec46e9cfb858ad1df465bb28cfd41a776"
+    }
+  ],
+  "recipe": {
+    "schema": "byzantine_editor_spear_recipe/1",
+    "assetBundleVersion": "2026.10.10.1",
+    "before": {
+      "BepInEx/plugins/ByzantineUnits/assets/tab_normal.png": "92dd1e960560007a959349db14fc1217ba00d776d94aea60f9baa676d30863ec",
+      "BepInEx/plugins/ByzantineUnits/assets/tab_hover.png": "44f6af1efcd692a65e8cf65e0088d06efb51107bcea02e9cecd1199d8b7c73f3",
+      "BepInEx/plugins/ByzantineUnits/assets/tab_active.png": "0ecc571bc6325f918b32c6f03aead6f8bc689beac850ecacab35497f062a24a9",
+      "BepInEx/plugins/ByzantineUnits/assets/tab_disabled.png": "f7ae1bfdc93d56ace55c9190dab486a43b387713549fd108f0543298db660dc8"
+    },
+    "protected": {
+      "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+      "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+      "BepInEx/config/ByzantineCombatAudio.cfg": "3a17b73b2aad0f51cc9fe4501d4019deef4a94a98849638beab18851cdca1416",
+      "BepInEx/plugins/ByzantineUnits/info.json": "0eeb086eadc5ea0dee981939339567db9dc748c3c80e42a07ed00bffc6627264",
+      "BepInEx/plugins/000shcdese/SHCDESE.dll": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+      "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+      "BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/HUD_Main.xaml": "b84c40b60ac4b790f9ecb5ae712234664ddedb3c73a69988dd5a8b8187a4ab74",
+      "BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/BTN_RADIO_Image.xaml": "fe118b88611804da657db5c19a27b056dd0c7f1913530faf65742b5be62a559d",
+      "BepInEx/plugins/000shcdese/Override/Assets/GUI/Sprites/UI-MasterAtlas.xaml": "b4092a81bdef00449f65b37d3988c432c1862f409d085ff84c039a71007cfb88",
+      "Stronghold Crusader Definitive Edition_Data/globalgamemanagers.assets": "ace9a4ecfa52d2c5ed364e2a03dbca370d9e88a3a43a8b6ef82a3869adf40167",
+      "BepInEx/plugins/ByzantineCombatAudio/BowShots.dat": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb",
+      "BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839"
+    },
+    "remainAbsent": [
+      "BepInEx/plugins/ByzantineCombatAudio/ShieldHits.dat",
+      "BepInEx/plugins/ByzantineUnits/ArmorOrders.dat",
+      "BepInEx/plugins/ByzantinePreview/SpearAudio/SpearImpacts.dat"
+    ],
+    "pluginVersionsPreserved": {
+      "Units": "0.1.60.3",
+      "Garrison": "0.5.5.3",
+      "SE": "2.14.1"
+    }
+  },
+  "sourceFiles": {
+    "runtime/editor-spear-20261010/render_states.py": {
+      "blobSHA256": "f137c3bc5a9ccc2541c1a6df5e884c5c83224683e8d8cd990e8105fd7bf842e9",
+      "exportSHA256": "fd5fdf2a18e108ddda0a77cdebd0aecfae5a0210ca90061bba1fd932f641bdd6"
+    },
+    "runtime/editor-spear-20261010/checks.py": {
+      "blobSHA256": "2e70a438613e27e9e4fa0d1c91af4f3f7933ac3217583cfdf22c2f380f83a48c",
+      "exportSHA256": "8be8dccc431ba6502bc184b83279b095c283538978902b66f7ec5270596f2357"
+    },
+    "runtime/editor-spear-20261010/build.py": {
+      "blobSHA256": "3ee05cb368f541bad3f2316f60df4f6663b36ead42432d54f71f860bfb158009",
+      "exportSHA256": "f3fd92fd499177c0166178260139660d971f63fd1183e7e50fa83a791dc33caa"
+    },
+    "runtime/editor-spear-20261010/recipe.json": {
+      "blobSHA256": "b57253cd579cd89fcd6f069a503dc225e4007f2216be48d9bc05b142efb98c12",
+      "exportSHA256": "8b409c0d7dd5d6c16e20ff6c2a1fe925256d37eb959f05b72487fd5d070f98b4"
+    },
+    "runtime/editor-spear-20261010/README.md": {
+      "blobSHA256": "e1b19f2c7fbcc03c176e42f03d0b7f8dcbe7ea673bda1fc41819ac8d11d18c82",
+      "exportSHA256": "a226db9fa8be090fa53423eee0a1540bd4845a2448fce842ef59840befa4c0bc"
+    },
+    "runtime/editor-spear-20261010/baseline/evidence.json": {
+      "blobSHA256": "a63375e24d793c50556d4a33d48279aa2fdbdc2aa3a767d9d10f9efc370f9fa4",
+      "exportSHA256": "0c72907c9fbc3b62ff5e8855d8c5235ae7e577f9208710715603771e7021fcb8"
+    },
+    "runtime/editor-spear-20261010/baseline/tab_normal.png": {
+      "blobSHA256": "92dd1e960560007a959349db14fc1217ba00d776d94aea60f9baa676d30863ec",
+      "exportSHA256": "92dd1e960560007a959349db14fc1217ba00d776d94aea60f9baa676d30863ec"
+    },
+    "runtime/editor-spear-20261010/baseline/tab_hover.png": {
+      "blobSHA256": "44f6af1efcd692a65e8cf65e0088d06efb51107bcea02e9cecd1199d8b7c73f3",
+      "exportSHA256": "44f6af1efcd692a65e8cf65e0088d06efb51107bcea02e9cecd1199d8b7c73f3"
+    },
+    "runtime/editor-spear-20261010/baseline/tab_active.png": {
+      "blobSHA256": "0ecc571bc6325f918b32c6f03aead6f8bc689beac850ecacab35497f062a24a9",
+      "exportSHA256": "0ecc571bc6325f918b32c6f03aead6f8bc689beac850ecacab35497f062a24a9"
+    },
+    "runtime/editor-spear-20261010/baseline/tab_disabled.png": {
+      "blobSHA256": "f7ae1bfdc93d56ace55c9190dab486a43b387713549fd108f0543298db660dc8",
+      "exportSHA256": "f7ae1bfdc93d56ace55c9190dab486a43b387713549fd108f0543298db660dc8"
+    },
+    "runtime/units/tools/build_editor_menu_art.py": {
+      "blobSHA256": "c80be4a92bb190b0b3e06dcba0e464586b91d055f3018902b53c3e71dd2e8588",
+      "exportSHA256": "fc98cb422d48bf9caa53eb74bea4df817d76258e3ca18f4dd45bcab8751221ed"
+    },
+    "runtime/units/tools/polish_tab_shield.py": {
+      "blobSHA256": "c67e1b3e0508cc342077033e5fa5b1cf81b22671b3cb2aeca8d55a65412afe40",
+      "exportSHA256": "3771b74fb56adb51fca2646b2a930887b422ed1a62b10df8495d938057aa2700"
+    },
+    "runtime/units/art_sources/user_byzantine_shield_cutout.png": {
+      "blobSHA256": "82d8b7d76b35a05af77beac9d8103c47f94ba68d8757112d7b830455e2a36ce9",
+      "exportSHA256": "82d8b7d76b35a05af77beac9d8103c47f94ba68d8757112d7b830455e2a36ce9"
+    },
+    "runtime/units/assets/tab_normal.png": {
+      "blobSHA256": "bd05b54350c1e1ace4f28222768a47061594ca5b29bfe082a488b11eba9b6f21",
+      "exportSHA256": "bd05b54350c1e1ace4f28222768a47061594ca5b29bfe082a488b11eba9b6f21"
+    },
+    "runtime/units/assets/tab_hover.png": {
+      "blobSHA256": "84eb56e2fb90d1e44f0fd016e15522dcfdc9bb1637e71099e33529ce6ce35062",
+      "exportSHA256": "84eb56e2fb90d1e44f0fd016e15522dcfdc9bb1637e71099e33529ce6ce35062"
+    },
+    "runtime/units/assets/tab_active.png": {
+      "blobSHA256": "b087b3dbad43cd2f43839461b5fbafc3d9fbef4d9552028908b5d666d96e2681",
+      "exportSHA256": "b087b3dbad43cd2f43839461b5fbafc3d9fbef4d9552028908b5d666d96e2681"
+    },
+    "runtime/units/assets/tab_disabled.png": {
+      "blobSHA256": "e3da700127213f9671c52f397a8e8fd62d007ac7661aed4595c4fe0c14137b81",
+      "exportSHA256": "e3da700127213f9671c52f397a8e8fd62d007ac7661aed4595c4fe0c14137b81"
+    }
+  },
+  "dependencyCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-10T22:28:06.8790115+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "beforeABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "candidateABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "dllsChanged": false,
+  "liveAcceptance": "pending author visual verdict"
+}
