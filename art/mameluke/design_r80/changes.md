@@ -1,0 +1,1 @@
+Complete mounted lance cheer, separate from approved R79 saber cheer. Original R77 appearance, lance dimensions/palm mount, fists, guards and horse/seat preserved. Whole action and recovery; full native review before sprites/game.
