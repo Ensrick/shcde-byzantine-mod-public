@@ -29,6 +29,7 @@ def main():
  assert json.loads((build/'sequence_RED.json').read_text())['failures']>0
  run(['dotnet',tool,'sequence',game,candidate,build/'sequence.json'],build/'sequence.log')
  run(['dotnet',tool,'melee',game,baseline,candidate,build/'melee_preserved.json'],build/'melee_preserved.log')
+ run(['dotnet',tool,'pipeline',game,candidate,build/'selector_pipeline.json'],build/'selector_pipeline.log')
  abi=delta/'tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll'
  cmd=['dotnet',abi,'--game',game,'--native','--quiet','--json',build/'abi_candidate.json','--env',candidate,'--plugin',candidate]
  for file in (game/'BepInEx/plugins').rglob('*.dll'):

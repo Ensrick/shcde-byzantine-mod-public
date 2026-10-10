@@ -64,6 +64,15 @@ if(args[0]=="sequence"){
  }
  File.WriteAllText(args[3],JsonSerializer.Serialize(new{calls,failures,passed=failures==0,scope="Actual compiled selector; no Unity/native hooks"},new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine($"SEQUENCE {calls} calls / {failures} failures");alc.Unload();Environment.ExitCode=failures==0?0:2;return;
 }
+if(args[0]=="pipeline"){
+ var context=new AssemblyLoadContext("pipeline",true);context.Resolving+=(c,n)=>{var paths=Directory.GetFiles(Path.Combine(game,"BepInEx"),n.Name+".dll",SearchOption.AllDirectories).Concat(Directory.GetFiles(Path.Combine(game,"Stronghold Crusader Definitive Edition_Data/Managed"),n.Name+".dll"));return paths.Any()?c.LoadFromAssemblyPath(paths.First()):null;};
+ var assembly=context.LoadFromAssemblyPath(Path.GetFullPath(args[2]));var slots=assembly.GetType("ByzantineUnits.SentinelSlots",true);var melee=assembly.GetType("ByzantineUnits.SentinelMeleeAnimation",true);var ranged=assembly.GetType("ByzantineUnits.SentinelRangedAnimation",true);int calls=0;Func<int,bool> has=_=>true;
+ for(int global=1;global<=42;global++)for(int facing=0;facing<8;facing++)foreach(int owner in new[]{12,13,124,125})foreach(int band in new[]{-1,0,1})foreach(bool target in new[]{false,true}){
+  object ms=Activator.CreateInstance(assembly.GetType(melee.FullName+"+State",true)),rs=Activator.CreateInstance(assembly.GetType(ranged.FullName+"+State",true));int bank=(int)slots.GetMethod("Pattern").Invoke(null,new object[]{global})*2048;bool back=owner==13||owner==125;
+  for(int tick=0;tick<128;tick++){int phase=tick%64,native=1048+(back?15-phase/4:phase/4)*8+facing;int fallback=(int)slots.GetMethod("ArtSlot").Invoke(null,new object[]{native,native,owner,band,global,false,has});object[] mp={ms,(long)tick,global,owner,native,facing,fallback,has};int dense=(int)melee.GetMethod("ArtSlot").Invoke(null,mp);ms=mp[0];object[] rp={rs,(long)tick,global,owner,native,facing,band,target,dense,has,owner};int result=(int)ranged.GetMethod("ArtSlot").Invoke(null,rp);rs=rp[0];Check(result==29952+bank+(back?63-phase:phase)*8+facing,"Ranged selector overwrote dense dig");calls++;}
+ }
+ File.WriteAllText(args[3],JsonSerializer.Serialize(new{passed=true,calls,scope="Actual compiled SentinelSlots -> Melee -> Ranged composition, as preserved production callers; Unity/native hook invocation not executed"}));Console.WriteLine("SELECTOR COMPOSITION PASS "+calls);context.Unload();return;
+}
 if(args[0]=="corruption"){
  Directory.CreateDirectory(args[4]);int rejected=0;
  foreach(string scenario in new[]{"foreign-method","selector-body","field-layout","plugin-version","dependency"}){
