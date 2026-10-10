@@ -1,0 +1,446 @@
+{
+  "issue": "X-ORDERS-03",
+  "status": "PROPOSED complete inspection idle; author review pending",
+  "source": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-equipment-size-r11-20261009\\candidate_n\\equipment_size_r11.blend",
+    "sha256": "6ae120ab3c9a7a17e839768c29eb8d4a62fa1b99e1c2c8c0cf9d4860882a86d1"
+  },
+  "candidate": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\cloth_c\\inspection_frozen.blend",
+    "sha256": "c495dbfc8079138db8a3ed270c03d3f382b876040fed8d634219fa8bd14ebdb4"
+  },
+  "action": "Foot R12 | slow sword inspection with blade-aware gaze",
+  "frames": [
+    61,
+    301
+  ],
+  "fps": 30,
+  "duration_seconds": 8,
+  "reference": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL2_Standard.glb",
+    "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "action": "Idle_Shield_Loop",
+    "contribution": "Small spine-only relative motion around protected stance; arms/gaze are newly authored, not copied from donor"
+  },
+  "authored_bones": [
+    "mixamorig:Head",
+    "mixamorig:Neck",
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:Spine2"
+  ],
+  "protected_counts": {
+    "meshes": 126,
+    "materials": 41,
+    "images": 82,
+    "rig": 78
+  },
+  "source_actions_preserved": 107,
+  "native_check": {
+    "joint_phases": 481,
+    "surface_phases": 25,
+    "negative_tests": 2,
+    "maximum_half_frame_step_degrees": 1.2771555151161165,
+    "maximum_mount_error": 3.814697265625e-06,
+    "frozen_native_error": {
+      "mantle": 6.0558319091796875e-05,
+      "cloak": 7.867813110351562e-05
+    },
+    "build_pre_turn_eye_gaze_error_degrees": 0.06255725571100383,
+    "saved_gaze_error_degrees": 2.11090539459876,
+    "frozen_precision": {
+      "mantle": [
+        {
+          "frame": 61,
+          "key_error": 0,
+          "evaluated_error": 3.814697265625e-06,
+          "actual_time": 610.0,
+          "key_time": 609.9996337890625,
+          "rounding_bound": 6.116623313166202e-06
+        },
+        {
+          "frame": 121,
+          "key_error": 0,
+          "evaluated_error": 3.039836883544922e-06,
+          "actual_time": 1210.0,
+          "key_time": 1210.0009765625,
+          "rounding_bound": 5.088597441092134e-06
+        },
+        {
+          "frame": 181,
+          "key_error": 0,
+          "evaluated_error": 6.0558319091796875e-05,
+          "actual_time": 1810.0,
+          "key_time": 1810.0032958984375,
+          "rounding_bound": 6.361233177408576e-05
+        },
+        {
+          "frame": 241,
+          "key_error": 0,
+          "evaluated_error": 2.574920654296875e-05,
+          "actual_time": 2410.0,
+          "key_time": 2410.005615234375,
+          "rounding_bound": 2.811269592307508e-05
+        },
+        {
+          "frame": 301,
+          "key_error": 0,
+          "evaluated_error": 3.0040740966796875e-05,
+          "actual_time": 3010.0,
+          "key_time": 3010.0078125,
+          "rounding_bound": 3.205107864737511e-05
+        }
+      ],
+      "cloak": [
+        {
+          "frame": 61,
+          "key_error": 0,
+          "evaluated_error": 1.7881393432617188e-06,
+          "actual_time": 610.0,
+          "key_time": 609.9996337890625,
+          "rounding_bound": 3.9191153114661574e-06
+        },
+        {
+          "frame": 121,
+          "key_error": 0,
+          "evaluated_error": 1.990795135498047e-05,
+          "actual_time": 1210.0,
+          "key_time": 1210.0009765625,
+          "rounding_bound": 2.2387838594615462e-05
+        },
+        {
+          "frame": 181,
+          "key_error": 0,
+          "evaluated_error": 2.0384788513183594e-05,
+          "actual_time": 1810.0,
+          "key_time": 1810.0032958984375,
+          "rounding_bound": 2.2705566566903148e-05
+        },
+        {
+          "frame": 241,
+          "key_error": 0,
+          "evaluated_error": 3.844499588012695e-05,
+          "actual_time": 2410.0,
+          "key_time": 2410.005615234375,
+          "rounding_bound": 4.107138016074896e-05
+        },
+        {
+          "frame": 301,
+          "key_error": 0,
+          "evaluated_error": 7.867813110351562e-05,
+          "actual_time": 3010.0,
+          "key_time": 3010.0078125,
+          "rounding_bound": 8.060511541366577e-05
+        }
+      ]
+    }
+  },
+  "cloth": {
+    "garments": [
+      {
+        "role": "mantle",
+        "object": "R12 | native mantle",
+        "display": "R12 | frozen native mantle",
+        "vertices": 1425,
+        "pin_vertices": 181,
+        "native_settings": {
+          "goal_min": 0.0,
+          "goal_max": 1.0,
+          "goal_default": 0.0,
+          "goal_spring": 5.0,
+          "goal_friction": 0.0,
+          "internal_friction": 0.0,
+          "collider_friction": 0.0,
+          "density_target": 0.0,
+          "density_strength": 0.0,
+          "mass": 0.23000000417232513,
+          "gravity": [
+            0.0,
+            0.0,
+            -9.8100004196167
+          ],
+          "air_damping": 2.5,
+          "pin_stiffness": 5.0,
+          "quality": 12,
+          "time_scale": 1.0,
+          "shrink_min": 0.0,
+          "shrink_max": 0.0,
+          "voxel_cell_size": 0.10000000149011612,
+          "tension_damping": 5.0,
+          "compression_damping": 5.0,
+          "shear_damping": 5.0,
+          "tension_stiffness": 15.0,
+          "tension_stiffness_max": 15.0,
+          "compression_stiffness": 15.0,
+          "compression_stiffness_max": 15.0,
+          "shear_stiffness": 5.0,
+          "shear_stiffness_max": 5.0,
+          "sewing_force_max": 0.0,
+          "bending_stiffness": 1.5,
+          "bending_stiffness_max": 1.5,
+          "bending_damping": 4.0,
+          "use_sewing_springs": false,
+          "use_dynamic_mesh": false,
+          "use_internal_springs": false,
+          "internal_spring_normal_check": true,
+          "internal_spring_max_length": 0.0,
+          "internal_spring_max_diversion": 0.7853981852531433,
+          "internal_tension_stiffness": 15.0,
+          "internal_tension_stiffness_max": 15.0,
+          "internal_compression_stiffness": 15.0,
+          "internal_compression_stiffness_max": 15.0,
+          "use_pressure": false,
+          "use_pressure_volume": false,
+          "uniform_pressure_force": 0.0,
+          "target_volume": 0.0,
+          "pressure_factor": 1.0,
+          "fluid_density": 0.0
+        },
+        "collision_settings": {
+          "use_collision": true,
+          "distance_min": 0.019999999552965164,
+          "friction": 0.800000011920929,
+          "damping": 0.0,
+          "collision_quality": 8,
+          "impulse_clamp": 0.0,
+          "use_self_collision": false,
+          "self_distance_min": 0.014999999664723873,
+          "self_friction": 5.0,
+          "self_impulse_clamp": 0.0
+        },
+        "guided_support": {
+          "group": "R12 | graded native rest support",
+          "minimum": 0.6039690450259618,
+          "maximum": 1,
+          "pin_stiffness": 3,
+          "goal_damping": 40,
+          "air_damping": 20,
+          "hard_attachment_vertices": 181,
+          "source_upper_seam_z": 4.035886287689209,
+          "attachment_band": 0.2,
+          "rest_support": true
+        },
+        "quality": 10,
+        "collision_quality": 8,
+        "self_collision": true,
+        "raw_frames": 301,
+        "maximum_step": 0.285576730966568,
+        "end_start_max_delta": 0.32136663794517517
+      },
+      {
+        "role": "cloak",
+        "object": "R12 | native cloak",
+        "display": "R12 | frozen native cloak",
+        "vertices": 1353,
+        "pin_vertices": 10,
+        "native_settings": {
+          "goal_min": 0.0,
+          "goal_max": 1.0,
+          "goal_default": 0.0,
+          "goal_spring": 5.0,
+          "goal_friction": 0.0,
+          "internal_friction": 0.0,
+          "collider_friction": 0.0,
+          "density_target": 0.0,
+          "density_strength": 0.0,
+          "mass": 0.30000001192092896,
+          "gravity": [
+            0.0,
+            0.0,
+            -9.8100004196167
+          ],
+          "air_damping": 5.0,
+          "pin_stiffness": 5.0,
+          "quality": 18,
+          "time_scale": 1.0,
+          "shrink_min": 0.0,
+          "shrink_max": 0.0,
+          "voxel_cell_size": 0.10000000149011612,
+          "tension_damping": 5.0,
+          "compression_damping": 5.0,
+          "shear_damping": 5.0,
+          "tension_stiffness": 15.0,
+          "tension_stiffness_max": 15.0,
+          "compression_stiffness": 15.0,
+          "compression_stiffness_max": 15.0,
+          "shear_stiffness": 5.0,
+          "shear_stiffness_max": 5.0,
+          "sewing_force_max": 0.0,
+          "bending_stiffness": 3.0,
+          "bending_stiffness_max": 3.0,
+          "bending_damping": 3.0,
+          "use_sewing_springs": false,
+          "use_dynamic_mesh": false,
+          "use_internal_springs": false,
+          "internal_spring_normal_check": true,
+          "internal_spring_max_length": 0.0,
+          "internal_spring_max_diversion": 0.7853981852531433,
+          "internal_tension_stiffness": 15.0,
+          "internal_tension_stiffness_max": 15.0,
+          "internal_compression_stiffness": 15.0,
+          "internal_compression_stiffness_max": 15.0,
+          "use_pressure": false,
+          "use_pressure_volume": false,
+          "uniform_pressure_force": 0.0,
+          "target_volume": 0.0,
+          "pressure_factor": 1.0,
+          "fluid_density": 0.0
+        },
+        "collision_settings": {
+          "use_collision": true,
+          "distance_min": 0.03999999910593033,
+          "friction": 0.15000000596046448,
+          "damping": 0.0,
+          "collision_quality": 12,
+          "impulse_clamp": 0.0,
+          "use_self_collision": false,
+          "self_distance_min": 0.019999999552965164,
+          "self_friction": 1.0,
+          "self_impulse_clamp": 0.0
+        },
+        "guided_support": {
+          "group": "R12 | graded native rest support",
+          "minimum": 0.35,
+          "maximum": 1,
+          "pin_stiffness": 3,
+          "goal_damping": 40,
+          "air_damping": 20,
+          "hard_attachment_vertices": 10,
+          "source_upper_seam_z": 3.520136594772339,
+          "attachment_band": 0.2,
+          "rest_support": true
+        },
+        "quality": 10,
+        "collision_quality": 8,
+        "self_collision": true,
+        "raw_frames": 301,
+        "maximum_step": 1.0612943172454834,
+        "end_start_max_delta": 0.8410949110984802
+      }
+    ],
+    "wind": {
+      "direction": [
+        0,
+        1,
+        0.02
+      ],
+      "strength": 5.0,
+      "noise": 0,
+      "isolated": true
+    },
+    "live_physics": false,
+    "postfilter": false,
+    "postprojection": false
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\body_d\\build.json",
+      "sha256": "0f0c1e1bae55fda9ecf03141570beec1427a9394a0dddf2c54209b3b33fec551"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\cloth_c\\bake.json",
+      "sha256": "f3f3cbc7e5f51b11e0ad77b1781bc649b2a617def75f9242d09937f683854e4c"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\audit_c.json",
+      "sha256": "5ce9d18a87e37d9e3094087a06f05accbc2290725857a864317895a3304e87f7"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\views_c\\render.json",
+      "sha256": "4ec6021980e3eefc7408d6489e4b52c9e22466c7f290d04cd148c72901b9777b"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\media_c\\media.json",
+      "sha256": "7f079efb9c765687630216d1f37b73eba35370e12eaaba8ee4415eab6a455bd4"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\return_c.json",
+      "sha256": "a1a2757d9c3b18f280089b183812b2ae20effe09202e7e4c264fdfdf825235c1"
+    }
+  ],
+  "media": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\media_c\\Crusader_Sword_Inspection_R12_clothed.gif",
+      "sha256": "c8755e16f9907a30a5fde6b08ccaa270316859251eefda8edcf4eb7fb9c83c46",
+      "bytes": 8708170,
+      "encoded_frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Inspection_R12_clothed.gif"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\media_c\\Crusader_Sword_Inspection_R12_bare.gif",
+      "sha256": "d638015e61af9881d5db0548fe728097c9cf0e95fe0d8e2f5c45816bb2ba120b",
+      "bytes": 8806698,
+      "encoded_frames": 121,
+      "duration_ms": 8120,
+      "decoded_pixels_verified": true,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Inspection_R12_bare.gif"
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-sword-inspection-r12-20261009\\media_c\\Crusader_Sword_Inspection_R12_Paired.png",
+      "sha256": "5969034868abe83fc2b50342bf96e4a3b1ac9ead1576606090fd20b2fa570143",
+      "bytes": 536746,
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Sword_Inspection_R12_Paired.png"
+    }
+  ],
+  "render": {
+    "views": [
+      "front",
+      "right",
+      "quarter",
+      "game",
+      "rear",
+      "left"
+    ],
+    "states": [
+      "clothed",
+      "bare"
+    ],
+    "frames": 121,
+    "images": 2904,
+    "engine": "CYCLES",
+    "samples": 32,
+    "native_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ]
+  },
+  "review_debt": {
+    "garment_loop_max_delta": {
+      "mantle": 0.32136663794517517,
+      "cloak": 0.8410949110984802
+    },
+    "garment_loop_world": {
+      "mantle": {
+        "maximum_world_delta": 0.32135712481618883,
+        "mean_world_delta": 0.011948858523863778,
+        "height_world": 1.1710233688354492,
+        "vertices": 1425
+      },
+      "cloak": {
+        "maximum_world_delta": 0.8410960855377578,
+        "mean_world_delta": 0.12781168524822462,
+        "height_world": 2.971376359462738,
+        "vertices": 1353
+      }
+    },
+    "sampled_garment_body_max": {
+      "mantle": 13,
+      "cloak": 1227
+    },
+    "sampled_mantle_arm_max": {
+      "Right": 0,
+      "Left": 0
+    },
+    "sampled_weapon_garment_max": {
+      "mantle": 0,
+      "cloak": 1818
+    },
+    "coverage": "Sampled actual surfaces, not continuous containment/strap deformation/clinical ROM. Heater1 only; other shield motion coverage pending.",
+    "author_motion_review": "pending",
+    "complete_bank_and_game": "open"
+  },
+  "deployment": "None: no sprites, runtime, config, install, game or desktop changes."
+}

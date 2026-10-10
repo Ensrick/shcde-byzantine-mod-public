@@ -203,3 +203,13 @@ confirmed scope, pending work items and recommendation. No new actions or instal
 ## R8B Wrist And Sword-Down Rest (2026-10-09)
 Author: "Good, let's see the clothed variant, with the other shields, and try to fix clipping with the mantle. The arms in the clothed variants are going through mantle."
 Credit is limited to the shown R8B body/wrist/sword rest in commit5af721e97f, scene 2abc5d3d38818ac426a5468c1a38800726245a2eb4f4829230f9b0f5be32c950. The same message rejects inherited mantle clipping and requests the four shield review. R9 garment/alternate shields and full one-handed motion are proposed, not approved. Evidence: rest_wrist_r8/manifest.json and rest_cloth_shields_r9/manifest.json.
+## On-Foot Equipment And Rest R11, 2026-10-09
+
+State: 3D-APPROVED, shown R11 static equipment/rest appearance only.
+Author: "Very good, I like it. Looks good from all angles".
+Source commit: `020016f1432bf2c4164deab5cd89d8cac42bccb4`.
+Exact scene SHA256: `6ae120ab3c9a7a17e839768c29eb8d4a62fa1b99e1c2c8c0cf9d4860882a86d1`.
+Exact shown-file hashes and words: sword_inspection_idle_r12/author_verdict_r11.json.
+No completed extra R11 arm tuck is claimed; this actual source retains R10 pose/cloth.
+The new paired ON/OFF inspection idle is a separate PROPOSED R12 action; its motion,
+fresh garment contacts, full action bank, rights and game are not approved here.
