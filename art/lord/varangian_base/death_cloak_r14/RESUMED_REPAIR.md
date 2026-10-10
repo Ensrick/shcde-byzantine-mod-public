@@ -412,3 +412,24 @@ check all120 actual evaluated goals at649 half-frame times against5.5mm margin,
 then the actual complete initial2mm garment shell against all body/gear and the
 core, including contained shell points. Unsafe inputs must be rejected before
 physics. Every previous failed source and output stays unchanged.
+
+The helmet-only core is REJECTED_INPUT:921 unsafe goal samples (minimum gap
+0.019mm), though its initial shell is clear. Extra rear-collar points1310,
+1359,1360,1361,1408,1409 all have unsafe full-action neck/chest trajectories;
+neither binding is used. The first binding checker hits an empty evaluated
+triangle set; V2 skips only actual empty triangle sets and completes the unsafe
+verdict. REJECTED_INPUT_STUDIES_V1.json retains the scripts/logs/receipts.
+
+## Collision-solving iterations only
+
+The first spring failure's deformed-quad contact audit locates four free faces,
+six vertices, no original goal vertices or vertices one edge from the neck.
+This motivates a contact-solver study rather than forcing more unsafe anchors.
+`native_collision_quality_v1.py` retains the safe refined spring input and changes
+only collision_quality12 to48. Saved RNA regression requires exactly this one
+contact setting to differ; all settings, effectors, private collider settings,
+target keys and rest rig equal. Original120 goals/controller, connected2754
+input/seam and saved810-vertex envelope audits pass. Actual evaluated targets
+at768 times also pass, maximum error0.146micrometres. This is still a native
+trial, not a review-ready repair. Complete action/contact/floor and visual gates
+remain mandatory, with a60-minute hidden/two-thread process limit.
