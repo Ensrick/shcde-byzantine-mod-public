@@ -5,8 +5,9 @@ no preview soil in the saved digging character. Optional scenery must remain
 hidden if supplied. Do not alter the model to satisfy an exporter assumption.
 
 R135108 banks completed. Corrected original-shape digging and117 triangular
-shield banks are exported by `export_bounded.py`, with10GiB bounds on owned
-Blender children and3GiB remaining system commit. It never touches foreign
+shield banks are exported by `export_bounded.py`, with at most2 independent owned
+Blender children,10GiB bounds per child and3GiB remaining system commit. Starts
+reserve12GiB for the first or22GiB when another child is active. It never touches foreign
 processes. Completed sources/frames/shadows are verified before reuse. Resource
 interruptions preserve partial outputs; unexpected failures stop for review.
 
