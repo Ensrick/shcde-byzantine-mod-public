@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-10",
+  "state": "OLDER_B4_DIG_ATLAS_INSTALLED_NEW_R47_R48_NOT_INSTALLED",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "manifest_path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantinePreview\\units\\Hoplite\\body_pikeman_dig\\manifest.json",
+  "manifest_sha256": "7531c3e670ba622a1f5ba71b09a1f7333ed7299ef99077c1faf6072df5918077",
+  "file": "body_pikeman_dig",
+  "frames": 120,
+  "sprite_scale": 0.99,
+  "dig_provenance": [
+    {
+      "group": "dig_private",
+      "frames": 120,
+      "sources": [
+        {
+          "source": "b4_dig\\dig.json",
+          "action": "Hoplite_B4_Dig_Phases",
+          "sha256": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+          "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+        }
+      ],
+      "lightingPreset": "hoplite-b",
+      "samples": 64,
+      "shaftScale": 1.4,
+      "framesJsonSha256": "4CE69E785C38ADC7A0FF25F25CB012277C3631E24F36866038C8A5D045B4B6D1",
+      "framesHere": 120
+    }
+  ],
+  "page_hash_checks": [
+    {
+      "name": "page0.png",
+      "sha256": "e4fe73442bf22f1b9ae433899fc3fd998fe175a9d7c1d0126b703aa6c0f75a73"
+    },
+    {
+      "name": "page0_m.png",
+      "sha256": "15ea21fffccdeb2ff320284f4bff24cf2cde01a1805c6eedfadb2f3b2e0c0354"
+    }
+  ],
+  "frames_sha256": "df7962bcb31922e608eb59874d41b9ce2714d4d395134055bf9570a55cef2a31",
+  "current_runtime_route": "runtime/preview/src/HopliteDigSequence.cs",
+  "route_contract": "15 phases / eight facings, native slots482..601; fill reverses native slots",
+  "game_writes": false,
+  "new_motion_live_verified": false
+}

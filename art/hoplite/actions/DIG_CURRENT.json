@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-09: Hoplite back shield is hard to see; other-unit floating shield fits belong to their own agents.",
-  "dig_motion_status": "R47_COMPLETE_MOTION_AUTHOR_APPROVED_EQUIPPED_R48_REVIEW",
+  "latest_request": "2026-10-10: author approves equipped Hoplite dig and asks whether it is wired into the game.",
+  "dig_motion_status": "R47_COMPLETE_MOTION_EQUIPPED_R49_AUTHOR_APPROVED",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -28,14 +28,14 @@
     "bytes": 111125
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art\\hoplite\\review\\back_shield_r49\\README.md",
+  "current_review_notes": "art/hoplite/review/back_shield_r49/approval_20261010/README.md",
   "manifest": {
-    "path": "art/hoplite/review/back_shield_r49/manifest.json",
-    "sha256": "a06da4b47ab1943f7a0f8c7b99b927627407f094e72bc38a4ccdc741bc5c5289"
+    "path": "art/hoplite/review/back_shield_r49/approval_20261010/AUTHOR_APPROVAL.json",
+    "sha256": "18765908df9d83645e87b59fae2be8a56f8e4897bf1e864efc1d7e70e2c65df4"
   },
   "current_dig_candidate": {
     "revision": "R49 closer review of unchanged R48 Hoplite back shield",
-    "state": "R47_COMPLETE_MOTION_AUTHOR_APPROVED_EQUIPPED_R48_REVIEW",
+    "state": "R47_COMPLETE_MOTION_EQUIPPED_R49_AUTHOR_APPROVED",
     "scene": {
       "path": "art/hoplite/actions/dig_equipped_shared_r48/out/hoplite_equipped_dig.blend",
       "sha256": "dc99fcbd9d86e9742105bed87273f6b251dc0d81a09eb0a48fd072633d0519c0",
@@ -52,12 +52,16 @@
     },
     "mechanical_passed": true,
     "body_source_author_approved": true,
-    "equipped_author_approved": false,
-    "author_approved": false,
+    "equipped_author_approved": true,
+    "author_approved": true,
     "installed": false,
     "scope": "Approved3.2s R47 motion unchanged; show smooth Chi-Rho shield fixed on back; no ground/spear; exact shared body/shovel/dirt transferred to isolated receivers with their own back kit.",
     "review_only": true,
-    "scene_unchanged": true
+    "scene_unchanged": true,
+    "author_approval": {
+      "path": "art/hoplite/review/back_shield_r49/approval_20261010/AUTHOR_APPROVAL.json",
+      "sha256": "18765908df9d83645e87b59fae2be8a56f8e4897bf1e864efc1d7e70e2c65df4"
+    }
   },
   "current_shared_dig_candidate": {
     "state": "AUTHOR_APPROVED_R47_SHARED_BODY_SHOVEL_DIRT",
@@ -135,7 +139,7 @@
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Author close Hoplite back-shield appearance review. Keep approved R47 digging unchanged; do no further Vanguard/Sentinel fitting in this chat. Reverse fill/native phase/sprite/game work remains separate.",
+  "next_work": "Hoplite-only approved digging: map smooth motion into native dig/fill windows, export all required appearance/facing sprites, install from a committed checked package, then await author in-game verdict. Actual current private dig atlas remains older B4.",
   "current_direction_review": {
     "path": "art/hoplite/actions/dig_equipped_shared_r48/out/r49_shield_loop/render_manifest.json",
     "sha256": "3e50c76403d448ccdd5f4ee0eec07a7d141dba035d959a198bda08991fcdc211"
@@ -161,10 +165,9 @@
   ],
   "quarantine_retained": true,
   "author_feedback": {
-    "date": "2026-10-09",
-    "on": "R48 equipment demonstration and preview framing",
-    "quote": "I didn't ask you to do the sentinel or vanguard. Thanks for showing me it works though. The back position for the hoplites shield is hard to see, it's floating on  the vanguard and sentinel. I have agents who will handle the vanguard and sentinel.",
-    "verdict": "Hoplite fit difficult to see; show close views. Other-unit floating shield fits not approved and owned by their agents."
+    "date": "2026-10-10",
+    "quote": "It's good, did we ever wire things up proper in-game",
+    "verdict": "Equipped Hoplite R49 approved in3D; game integration status queried, new motion not installed."
   },
   "current_grip_study": {
     "state": "AUTHOR_APPROVED_R47_GRIPS_PRESERVED",

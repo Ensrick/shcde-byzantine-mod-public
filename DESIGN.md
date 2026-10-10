@@ -1309,3 +1309,5 @@ Review the colours against a dark neutral background and try a slightly brighter
 ## Hospitaller R16 Colour Approval (2026-10-10)
 Keep the shown R16 colour pass: author "Ok, that's good." Native red gain1.40 and outer balance1.12 are approved in the shown material appearance, with native RGB/deep-black policy retained. Exact scope/hashes: art/hospitaller/cloth_colour_r16/author_verdict_r16.json. Further action/cloth/export/game review remains separate.
 2026-10-10 author trial direction: test a near-upright left-shoulder carried lance during bow states, naturally tilting across the back with torso rotation, kept clear of horse/rider (collision physics may help). This is an unapproved source prototype; R147 hidden-lance bow bank remains the fallback. Do not revive rejected R146 sling or deploy without 3D review.
+
+2026-10-10 Hoplite R49 approval direction: Author approves equipped Hoplite: "It's good, did we ever wire things up proper in-game". Preserve approved motion/back shield. Old B4 remains installed; native mapping/sprites/install and live acceptance of new dig are pending, separate from this3D approval.
