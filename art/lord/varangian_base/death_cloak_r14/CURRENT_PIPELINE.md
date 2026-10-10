@@ -7,9 +7,28 @@ No desktop/game/sprites/install. Headless Blender4.4, two CPU threads per job.
 
 **Resumed repair:** author **"ok, do it"**. The independent head-envelope
 diagnostic is corrected but still fails attachment clearance and is not used.
-A mass-only native trial is now in progress, with reopened actual settings
-verifying a0.05-to0.001kg-per-vertex change and no other setting/controller/rest
-change. See `RESUMED_REPAIR.md`. It is not a completed or approved candidate.
+The mass-only trial is REJECTED: actual helmet contacts regress at130/140,
+despite a reopened audit confirming only the mass setting changed. A separate
+43-support trial is also REJECTED at140. A thicker helmet margin is rejected
+by a649-time clasp-support clearance sweep, before any simulation. A new
+120-support resolution trial was stopped incomplete during warmup contact
+growth. Actual initial garment intersects torso/clasp before physics. A new
+free-mantle3D rest fit clears the entire actual2mm initial shell while keeping
+120 anchors and lower cape exact. `native_fitted_rest_v1.py` repeats that gate
+on its rebuilt garment. That fixed-attachment trial is REJECTED at140:
+102 actual helmet pairs. Elastic weights .999 reduce this to8 pairs, but
+also fail at140; clasp drift24.014mm, no full candidate. A quality-only48-step
+elastic retry is running in `soft_resolution_v1`; it is not a passed result.
+No raw/display projection or source model/action change. See `RESUMED_REPAIR.md`.
+No completed or approved candidate.
+
+The numbered historical route below remains reproduction evidence for the
+rejected unified_v4 recipe, not the current elastic trial. For a surviving
+elastic replay, use the full saved shell/floor/structure/preservation and
+complete two-angle review gates, plus actual attachment-drift inspection.
+Rigid-weight target audits cannot certify .999 physical attachments. Reopened
+`audit_soft_resolution_setup_v1.py` and `audit_soft_resolution_targets_v1.py`
+check the new actual setup. A source-preserving initial fit is not a full fall.
 
 **Latest state:** no review-ready death-cloak candidate. `single_outward_v2`
 was stopped and REJECTED: helmet contacts at140 and head/helmet contacts at210

@@ -59,3 +59,150 @@ experiment, not actual garment quality.
 author proposal. Full saved cloak/body/equipment/floor/structure/preservation
 audits and actual complete two-angle visual review are still required. Safe
 early standing frames do not establish a corrected fall or corpse hold.
+
+### Mass-trial result: rejected
+
+The native garment-mass trial regresses helmet contacts:46 pairs at130 and220
+at140, versus the baseline's clear130 and34 pairs at140. It is stopped; raw
+snapshots, actual setting audit, logs and failed setup remain. The authoring
+agent inspected matched quarter-view140 pictures. Both contain raised folds
+around the neck opening; neither is a complete or approved action. Correcting
+an implausible numerical mass alone does not establish the clipping cause.
+
+`inspect_failed_neck_contacts_v1.py` classifies the baseline140 raw contacts:
+six cloth triangles, all with zero pinned vertices, none of their ten vertices
+being a neck pin or one-edge neighbour of a neck pin. Thus a directly fixed
+contact face is not reproduced; contact classification is not unique causation.
+The independent read-only count is30 pairs, versus the live solver log's34;
+this discrepancy remains disclosed rather than silently equating entry paths.
+
+###43-support trial: in progress
+
+`native_shoulder_only_v1.py` retains33 back-seam, six front-clasp and four actual
+skin-shoulder supports. It frees77 neck-tracked points as physical cloth.
+Every retained goal and the rest/world mesh match the already audited fixture
+subset. All unchanged body/action and whole-cloth acceptance gates remain.
+Baseline0.05 vertex mass and original single-outward collider recipe are
+retained so support selection is the controlled change. No collision exception,
+projection, smoothing, wind, noise, body/weapon/material or source-file edit.
+
+The43-support recipe tests whether freeing the neck opening helps; it is not
+a proven diagnosis or improvement. A new saved43-point audit preserves the
+649-time actual body/gear/archived guard/floor distances and surface bindings.
+A native solve, complete saved/displayed garment gate and whole-action visual
+review are required independently. The head-envelope and mass trials stay
+rejected. No sprites, export, installation, game or desktop.
+
+The43-support trial also fails helmet contacts at140 (51 live pairs) and is
+stopped/rejected. A subsequent actual43-goal/helmet clearance sweep finds the
+six clasp supports too close for a10mm outer collision margin:165 unsafe
+samples against the15mm aggregate criterion, minimum6.619194mm at192.5. No
+thicker collider is inserted. A read-only head proximity/winding diagnostic
+puts the actual140 helmet-contact vertices91-131mm from head skin, with near
+zero generalized winding. Therefore expanding/rebuilding the skull is not
+justified by those contact witnesses; the collision is with helmet geometry
+well away from the actual skin. The cut head surface is not certified closed,
+so winding is diagnostic, not a definitive interior test.
+
+### Native resolution trial: in progress
+
+Return to the exact120-support single-outward baseline. `native_resolution_v1.py`
+changes only native cloth quality24 to96, retaining collider properties,
+supports, mass, rest, source motion, materials and every body/contact gate.
+This is a solver-resolution hypothesis, not an established cause. A failed
+native body/gear contact at a review checkpoint stops the candidate immediately
+with its raw snapshot and explicit rejection; no failed full-action movie.
+Fresh60-minute hidden two-thread runner, frozen prior bytes/logs.
+
+Resolution V1 was stopped incomplete during warmup, not certified as a full
+fall failure: raw contacts grow to1559 at40. The saved actual settings confirm
+quality is the only parameter changed. No complete replay/movie exists.
+
+## Starting garment defect and separate3D rest correction
+
+`audit_initial_garment_v1.py` reproduces an initial, unsimulated mid-surface
+intersection before any fall:20 torso pairs and60 clasp pairs. This establishes
+an invalid starting garment, not sole causation of every later helmet contact.
+`audit_anchor_volume_v1.py` finds no inside anchor witnesses at120/140/192.5;
+clasp/helmet are geometrically closed after1micrometre welding, torso is cut/open.
+Thus no anchored interior point was reproduced at those three poses. The old
+goal-distance audits alone did not inspect the complete starting surface.
+
+Only free initial mantle geometry changes in the new fit; never project or
+smooth raw solved trajectories. Original120 anchor positions and the lower
+cape stay exact. Whole original model, body/action/materials remain read-only.
+
+- Rest V1 clears the clasp but leaves11 torso pairs. Normals alone did not
+  resolve the patch around the arm. V2 back-direction fit exceeds the3cm bound
+  and is rejected; no bound is relaxed.
+- V3 small continuous patch search clears raw mid-surface contacts, but a
+  reopened actual2mm shell still has5 torso,10 clasp and6 helmet pairs. That
+  shape is not promoted on a raw-only pass.
+- V4 searches only permitted small free-mantle patch movements against the
+  **actual2mm shell** and all displayed body/equipment. Each accepted step
+  lowers total contacts. Reopened whole-shell contact count is0;120 anchors
+  and lower cape exact; maximum source-rest displacement24.103951mm within
+  the3cm bound. No source scene or body/weapon pose changed. Still no native
+  fall/self-contact certification.
+
+`audit_fitted_rest_v3.py` reopens the source independently of the fitter's live
+state and verifies the V4 proposed shell. Its V3 failure remains retained.
+The one initial quarter-view production-material preview is inspected by the
+authoring agent. It preserves the overall mantle/clasp silhouette; this is
+one still, not complete motion or independent review.
+
+`native_fitted_rest_v1.py` now rebuilds the physical garment from V4 free-mantle
+rest changes, preserving exact original source coordinates on120 anchors and
+the entire lower cape. Actual444-frame goals remain bitwise identical to the
+previously649-time audited fixture. It repeats the actual whole2mm initial
+shell gate on its newly rebuilt garment before physics. Baseline solver24,
+mass, collision settings and source body/action remain. All saved whole-cloak
+contact/floor/structure/preservation and full visual gates still required.
+Native contact checkpoints fail closed and preserve evidence. No post-solve
+display correction, wind/noise, contact exception, sprites, export/install.
+
+**Fitted-rest result:** REJECTED at140,102 actual helmet contacts. Starting
+shell correction alone does not fix motion. Its inputs/logs remain frozen.
+
+Process correction: inspect the entire proposed starting cloth **with its
+actual shell**, not just goal distances or raw centre-surface intersections,
+before a physical bake. Report initial-fit and full-motion results separately.
+Safe anchors, a cleared starting shape or a diagnostic image do not certify
+the complete animation.
+
+## Elastic supports and exact deformed-face diagnostics
+
+Blender4.4 cloth.cc raises group weights to the fourth power and classifies
+values at SOFTGOALSNAP .999 as rigidly pinned. `native_soft_goals_v1.py` changes
+only120 group weights1 to.999, retaining the fitted rest, nominal targets,
+body, colliders, margins, solver quality and all source assets. Actual saved
+weights imply elastic goal springs by source inspection; no direct C-memory
+flag observation is claimed. Nominal input targets stay bitwise exact, but
+physical fabric is allowed to drift. `audit_soft_native_setup_v1.py` reopens
+and verifies all444 nominal targets/controller/rest and actual weights .999;
+it never claims physical pin equality.
+
+Initial raw contact checks are clear through130. At140 the trial fails with
+8 actual helmet pairs and maximum clasp drift24.014379mm. It remains REJECTED,
+not a complete fall. Quarter130 is an inspected diagnostic still only; the
+shoulder fabric is angular and the clasp fit/full action remain unapproved.
+
+The first retained contact locator finds0 because it uses resting triangle
+indices for quads after deformation. `inspect_soft_contact_v2.py` re-tessellates
+unchanged source faces using actual retained positions. It reproduces all8
+native pairs, in2 triangles on vertices1162/1163/1211/1212; none are support
+vertices or within one edge of neck supports. This is an implemented diagnostic
+correction, not proof of the physical cause. Never certify a deformed quad mesh
+using unexamined rest-pose triangulation. Saved evaluated-shell checks already
+use evaluated tessellation.
+
+`native_soft_resolution_v1.py` changes only quality24 to48 from that rejected
+elastic trial. Same starting fabric, mass, nominal goals, actual .999 weights,
+collision response/margins and no exclusions/wind/noise. Full complete-native
+and saved whole-shell/visual requirements remain; finer resolution is a test,
+not a proven fix. The private `soft_resolution_v1` run is currently underway.
+No complete death candidate, author proposal, sprite export or installation.
+
+Primary source for the classification (read against Blender4.4, not latest):
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/cloth.cc
+https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/BKE_cloth.hh
