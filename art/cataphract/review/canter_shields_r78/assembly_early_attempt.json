@@ -1,0 +1,15 @@
+{
+  "collected_utc": "2026-10-10T00:51:04.609440+00:00",
+  "scope": "Offline preview assembly invocation only; no installed bytes or game session touched.",
+  "failed_stage": "compose.py --view kite_right before renderer finished",
+  "observed_frames_at_invocation": 61,
+  "expected_frames": 64,
+  "observed_result": "AssertionError at compose.py line 11, len(files)==64. Exit 1 before movie/GIF creation.",
+  "source_sha256": "2baed29ecd40b56df64c6932aa46f435ffbfea6c2cc9c79554c9699350fddf76",
+  "cause": "Agent scheduled the side composition before all native frames existed. Existing completeness gate correctly refused an incomplete preview.",
+  "protected_behavior": "No model/renderer/cloth changes, no gate weakening; main native render continues.",
+  "correction": "Wait for observed 64 files, then call same production composer and inspect every decoded frame.",
+  "recheck_status": "Completed: unchanged composer accepted 64 native frames, decoded 64 frames at 20fps, all three side sheets visually inspected. Original incomplete-input gate preserved.",
+  "reviewer": "Sol self-audit; no independent review implied.",
+  "recheck_receipt": "video_decode_check_kite_right.json"
+}

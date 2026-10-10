@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-09",
+  "status": "PROPOSED complete native self-review; author verdict pending",
+  "scene_sha256": "7afa2729450a28a6e3ebbf4966c551e14cb9431a17863b1e39817422dccedef4",
+  "source_receipt": "art/cataphract/review/canter_armor_review_r64/author_approval.json",
+  "shield_master_receipt": "art/cataphract/review/shared_shield_drop_r72/scene_receipt.json",
+  "coverage": {
+    "complete_native_views": 3,
+    "frames_per_view": 64,
+    "period_seconds": 3.2,
+    "decoded_frames_inspected": 192,
+    "complete_decoded_sheets_inspected": 9,
+    "additional_round_comparison_phases_inspected": 7,
+    "full_size_native_stills_inspected": [
+      "kite_game/0",
+      "kite_right/0",
+      "kite_right/32",
+      "kite_opposite/64"
+    ]
+  },
+  "observations": [
+    "Large white-chevron kite follows the approved native carrier through the entire gait.",
+    "Rider/horse motion and cape/plume style retained in front, side and rear temporal image sequences.",
+    "No obvious shield/horse penetration or disappearing geometry in inspected frames.",
+    "Round and kite comparison uses seven matched phases on the unchanged approved canter."
+  ],
+  "numeric": {
+    "integer_half_phases": 257,
+    "shield_pose_samples": 4112,
+    "sampled_forbidden_crossings": 0,
+    "protected_rider_horse_weapon_cloth_max_error": 0.0,
+    "native_guard_failures": [],
+    "native_guard_scope": "Original controls.validate and guard.inspect retained; rest elbow too high is excluded as a rest-style heuristic, not a canter joint limit. No native bounds changed.",
+    "original_base_mesh_uv_weight_shape_keys_material_values_preserved": true
+  },
+  "limits": [
+    "Temporal decoded-sheet inspection, not interactive real-time playback by the agent.",
+    "Surface tests are finite and do not establish containment/continuous clearance.",
+    "Inherited R64 fractional rear/leg contacts 4.5/6.5 and fitted-shell flags remain recorded; not a new physics correction.",
+    "Only the displayed steel/mace/Black canter is visually reviewed with the larger kite; other actions/lance/coats/gold, sprites/export/install/game remain open."
+  ],
+  "media": {
+    "kite_game.gif": "2de8b81e9656659867d90d93c6c79f0b6e182cf1cfc6fe0807fb695f808f6c47",
+    "kite_game.mp4": "8e8bff582e93e266b4131cb128762030844da3acb45f75bfb2a904c46130efd8",
+    "kite_right.mp4": "779fb2b7b99a07f2b70537e0dcf62465a0b376769b543905e8fb7fb3e9206889",
+    "kite_opposite.mp4": "905e7aa80a8c99b6bb2ed8651e46c7e61e10058b698037aeef40fba93b03f104",
+    "shield_comparison.jpg": "5462f1833b65eb170d99c335030f665e7b8766cfe46e6522dbb60fbd32599e28"
+  }
+}
