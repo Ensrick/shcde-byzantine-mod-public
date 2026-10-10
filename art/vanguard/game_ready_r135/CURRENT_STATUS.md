@@ -1,18 +1,16 @@
-# R135: approved installation still pending
+# R135: export and installation held by author
 
-No game files from R135 have been written. The author has authorized installation;
-no further appearance approval is needed for the unchanged approved source.
-See PENDING_RELEASE.json for the last export snapshot. All work is headless.
+The author said “Hold off” and redirected this chat to the approved Hoplite
+moat-digging transfer and an additional triangular Vanguard shield shape. No
+R135 game files have been written. The previous idle owned exporter
+(session70883/PID54396) was stopped only after checking its command line and
+confirming it had no child process. All50 complete banks and source inputs are
+retained. Do not restart export or installation until the author resumes it.
 
-Staging and plan are at `C:/CodexArtWork/vanguard-game-r135/`. The single-pattern
-controller (last exec session70883/PID54396) waits for20GiB available system
-commit, stable across three reads ten seconds apart. It holds about16MB while
-waiting and never touches other apps. Do not start a second exporter; first
-check whether this controller is still active. Completed/partial source banks
-are retained and verified on resume. Do not lower the reserve to force a run:
-captured concurrent memory bursts caused multiple guard exits and earlier
-Windows1450 write failures. The author was offered pausing other render chats
-or continuing to wait; no choice was received as of this checkpoint.
+Staging and plan remain at `C:/CodexArtWork/vanguard-game-r135/`. The previous
+20GiB system-commit reserve remains unchanged for a future bulk-export resume;
+other apps and other chats were not stopped. New R136 work is a separate
+headless3D preview under `art/vanguard/dig_shared_r136`, with no runtime writes.
 
 50/108 complete banks contain12,800/23,904 finished beauty/mask pairs. All four
 movement groups/all nine paints and alert-javelin/all nine paints are complete;

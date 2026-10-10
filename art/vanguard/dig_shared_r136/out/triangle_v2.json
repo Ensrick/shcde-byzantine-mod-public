@@ -1,0 +1,103 @@
+{
+  "schema": "vanguard_r136_triangular_shape/1",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\vanguard_sword_attentive_r121.blend",
+  "source_sha256": "97dc8e88dfc331579bfc055e2a94ce2164922ad3a3e3a9ac6cdc8cd1b45afc5f",
+  "donor": {
+    "key": "long_kite/chevrons_white",
+    "shape": "long_kite",
+    "pattern": "chevrons",
+    "paint_color": "white",
+    "boss_removed": false,
+    "source_scene": "art\\cataphract\\review\\shield_broad_r18\\_work\\cataphract_broad_chevrons_white_r18.blend",
+    "source_scene_sha256": "bb73ed1d8987c525603a4dffdfef03351b980c8cfaf96af7119c3f56c1d8d131",
+    "geometry_checks": "art\\cataphract\\review\\shield_broad_r18\\saved_checks.json",
+    "library": "art\\cataphract\\shields\\_work\\long_kite\\chevrons_white.blend",
+    "library_sha256": "77982bb101886c2a2847076a9bf0890de15359e4acd1dd1b1b745699680d854f",
+    "objects": {
+      "anchor": "Cataphract_Shield_Anchor",
+      "board": "Cataphract_Variant_Board",
+      "paint": "Cataphract_Variant_Paint"
+    },
+    "meshes": {
+      "Cataphract_Variant_Board": "ab4f76177a545f313d16be3f5f14073e634027ebab4ca9ddc717b844b926e168",
+      "Cataphract_Variant_Paint": "ce14019fe2764eca032d487c06c9a0db8a203480624f98d677f0d25f39620002"
+    },
+    "materials": {
+      "CatShield_Cataphract_Shield_Team": "4aa5c798db2b345f8de69b8176a7fac598a919a44284c5415ab5f8058beb351a",
+      "CatShield_Cataphract_Shield_Steel": "24e619cb5a7593301b18b7422e52020161238df692fe30b9ee18c16e0223846d",
+      "CatShield_Cataphract_Shield_Leather": "cc93a4a28ccf0c05f76f52fbce8d773cb744cdeb4639e60c8fed361abddedcb4",
+      "CatShield_Cataphract_Broad_Painted_White_R18": "c54295f00ab8c79f2493cd491dc0a1c5d9afdf393a3c83f514710dc83de7c5d5"
+    },
+    "author_review": "static shape and broader paint accepted",
+    "atlas_exported": false,
+    "installed": false
+  },
+  "candidate": {
+    "path": "art/vanguard/dig_shared_r136/out/vanguard_triangular_shape_r136_v2.blend",
+    "sha256": "4263d786d9d48fddbe9d17f4e8835998eeef163d73b12eb3b85a62965cde8e39"
+  },
+  "uniform_scale": 1.164540453859694,
+  "old_local_bounds": [
+    [
+      -0.2639367878437042,
+      0.263936847448349
+    ],
+    [
+      -0.09127470850944519,
+      0.06615184992551804
+    ],
+    [
+      -0.8178658485412598,
+      0.3521341383457184
+    ]
+  ],
+  "donor_local_bounds": [
+    [
+      0.2430526316165924,
+      0.7376682162284851
+    ],
+    [
+      -0.07204171270132065,
+      0.039192091673612595
+    ],
+    [
+      -0.5023440718650818,
+      0.5023440718650818
+    ]
+  ],
+  "carrier_local_matrix": [
+    [
+      -1.164540410041809,
+      -1.7584071088094788e-07,
+      0.0,
+      0.5710445642471313
+    ],
+    [
+      1.7584071088094788e-07,
+      -1.164540410041809,
+      0.0,
+      -0.04563397914171219
+    ],
+    [
+      0.0,
+      0.0,
+      1.164540410041809,
+      -0.2328658550977707
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "appearance_only": true,
+  "body_pose_unchanged": true,
+  "original_pad_and_straps_uv_preserved": true,
+  "team_gain": 0.8,
+  "team_mask_strength": 0.94,
+  "pattern_scope": "White chevrons first shape review; existing nine Vanguard paintings retained. Other paintings require geometry-aware layout review on this shape.",
+  "review_scope": "Static frame1 equipped shape proposal; no complete motion collision/attachment certification or native export/variant routing.",
+  "author_approved": false,
+  "installed": false
+}

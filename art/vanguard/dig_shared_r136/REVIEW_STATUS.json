@@ -1,0 +1,41 @@
+{
+  "schema": "vanguard_r136_review_status/1",
+  "author_request": "Hold install; prepare approved Hoplite digging transfer preview and original Cataphract triangular additional shield shape.",
+  "dig_motion_source_approved": true,
+  "dig_receiver_author_approved": false,
+  "triangular_shape_author_approved": false,
+  "installation_held": true,
+  "export_held": true,
+  "own_R135_controller_stopped": true,
+  "retained_R135_banks": 50,
+  "game_writes": false,
+  "r135_final_candidate_promoted": false,
+  "candidate_scenes": [
+    {
+      "path": "art/vanguard/dig_shared_r136/out/vanguard_dig_r136_fit2.blend",
+      "sha256": "763f1bcf8e3c20fc9a9440ea3efdc4e99f207abb7d176f93b2f740d0720c2fd5"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/vanguard_triangular_shape_r136_v2.blend",
+      "sha256": "4263d786d9d48fddbe9d17f4e8835998eeef163d73b12eb3b85a62965cde8e39"
+    }
+  ],
+  "pixel_review": "Self-review:all13 level/6 game overview pages, five triangle stills (front/front34/left/right/back), original render metadata/hash checks. Source motion remains exact; this does not certify gear contact or live acceptance.",
+  "open": [
+    "Back shield real suspension/attachment and author verdict",
+    "Triangular shape author fit/appearance verdict, other eight paint layouts",
+    "Triangular full-action and stowed gear fit, masks/all facings, independent shape variant pool/save routing",
+    "Native digging/fill phase/cadence/mask/shadow export and live QA"
+  ],
+  "logs_retained": "C:/CodexArtWork/vanguard-game-r135/dig_*r136*.log and triangle_*r136*.log",
+  "sources": {
+    "prepare.py": "e6e1dab70232a2b3296625c54f80b7136681d2f0d42474eeaaf624b7b67c5622",
+    "render.py": "8d053419d9f8a76f407bb613dd9dac0dd99a966c3cb63df365e4915d5e3b9e41",
+    "prepare_triangle.py": "ffc175fece60013ad431eb925738ec5ef46676ad9844a09782000c634f340501",
+    "assemble.py": "7a388dee0e189058e52b34c84efbb9c163fa383b4e4ef343beafd170ac5a841c",
+    "assemble_game.py": "40fcbe77f2a7b45a6690fdc86c2d9f7e75ea614b8b925035d475c722c1195a21"
+  },
+  "native_scenes_retained_locally": true,
+  "native_scenes_committed": false,
+  "reproduction_note": "Native scene candidates remain in ignored out; committed recipes/scene hash receipts and complete rendered review package preserve this proposal. Source receiver and donor locations are pinned in fit/triangle receipts; retain those source files."
+}

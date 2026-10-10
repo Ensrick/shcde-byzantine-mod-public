@@ -1,0 +1,81 @@
+{
+  "schema": "vanguard_r136_native_review_media/1",
+  "native_manifest": {
+    "path": "art/vanguard/dig_shared_r136/out/complete/render_manifest.json",
+    "sha256": "70a2e93bd46d926896753e9fdf5e58fbe3b3b99af61fbbf88a499b4bafab742d"
+  },
+  "gif": {
+    "path": "art/vanguard/dig_shared_r136/out/vanguard_dig_r136_3view.gif",
+    "sha256": "eb73020d909e05e50f312f90a04c6bae0b3053011410c79cac7a218643ebb266"
+  },
+  "pages": [
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_01.png",
+      "sha256": "a3ac3a1504f5015448f79aac3804e7c823520592dc059b0926dff4660f4f09fa"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_02.png",
+      "sha256": "3b14c127ed2a9ba89d137a65d46ed02c08a9569bacda6ab80d349ad36787e847"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_03.png",
+      "sha256": "04257b22d57913aad5d4b1e6d7e89d1c9c0e839eeeb811bb958110971a3e5373"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_04.png",
+      "sha256": "a1c8ddb96103fa020555acc35e61d4732a7f9e78fa08f3d6b4b9469f2d3df6b5"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_05.png",
+      "sha256": "16c2180220648d91f4cf04be87dff7d27490da655fb5fa1edcd44e181987587f"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_06.png",
+      "sha256": "ede4839644e66543bf1f76008075f792856ba74c4deac56dc2015997b51534cf"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_07.png",
+      "sha256": "6e1bd6bf72fd1d792394251db4addb96fd6924fcb6ddb9ffe5ed7e3e91c085e1"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_08.png",
+      "sha256": "95e0a4864972b8f4559558c9cc7f2c3a45ff12fd4e99475ffb6261ee16953657"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_09.png",
+      "sha256": "cb9898bf7b9fb1dc63010bfe169dadd11337513cfe188e7076ef0e59090e6f02"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_10.png",
+      "sha256": "a254b01162621c31e6a3ea3557ee8daa1aa368196951d883f516b3b630abf8da"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_11.png",
+      "sha256": "cc56946a41cc0a42920a45ab61475eadb6f449599c6f42d40bf48e5e45c832d5"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_12.png",
+      "sha256": "7065ba5ed406eef787f39d239790e931a2b19be985e0c6822656d601fdfd49a1"
+    },
+    {
+      "path": "art/vanguard/dig_shared_r136/out/overview/all_frames_13.png",
+      "sha256": "0d0ac771865e43c7e8dbbdd4bc7c44c0f418d13ea783ab9edd4451302c745823"
+    }
+  ],
+  "sampled_times": 49,
+  "views": [
+    "front34",
+    "right",
+    "back"
+  ],
+  "duration_s": 3.2,
+  "body_motion": "approved Hoplite R47 unchanged; fitted receiving rigid back shield only",
+  "team": "native red palette, approved R134 material gain retained",
+  "review_status": "Sol inspected all13 overview pages:49 actual native times/3 views, including dirt release, landing and exact recovery. Three480px key views inspected for receiving fit. Author review pending.",
+  "installed": false,
+  "observations": [
+    "Approved65-bone full-body motion and15 shovel/dirt matrices unchanged at769 whole/half times; receiver shield only moved.",
+    "Rigid shield follows upper back; lower edge remains clear of hips as body bends. Mean original forearm-pad-to-torso distance is83mm, not proof of a suspension strap or zero floating. Shield attachment author review remains pending.",
+    "No whole-action joint edits or hand/finger deformation; no game writes."
+  ]
+}
