@@ -20,14 +20,19 @@ def transaction(game,rows,backup,after,fail_at=None):
  for row in rows:
   if row['before'] is not None:
    dst=backup/row['target'];dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(safe(game,row['target']),dst);assert sha(dst)==row['before']
- changed=[]
+ changed=[];staged_files=[]
  try:
   for i,row in enumerate(rows):
    target=safe(game,row['target']);target.parent.mkdir(parents=True,exist_ok=True);staged=target.with_name(target.name+'.r80-staging');assert not staged.exists()
-   shutil.copy2(row['source'],staged);assert sha(staged)==row['sha256'];os.replace(staged,target);changed.append(row)
+   staged_files.append(staged);shutil.copy2(row['source'],staged)
+   if fail_at=='stage'+str(i):raise RuntimeError('Injected partial staging failure')
+   assert sha(staged)==row['sha256'];os.replace(staged,target);changed.append(row)
    if fail_at==i:raise RuntimeError('Injected copy failure')
   after()
  except BaseException:
+  for staged in staged_files:
+   if staged.exists():
+    dst=backup/'failed_staging'/staged.relative_to(game);dst.parent.mkdir(parents=True,exist_ok=True);os.replace(staged,dst)
   for row in reversed(changed):
    target=safe(game,row['target']);assert sha(target)==row['sha256'],'Foreign change during transaction'
    if row['before'] is None:
@@ -38,7 +43,7 @@ def transaction(game,rows,backup,after,fail_at=None):
 def tests():
  # Synthetic file/process/ABI boundaries. Actual installer calls game guards,
  # official network checks and whole-install ABI separately.
- for failure in (0,1,2,'abi',None):
+ for failure in (0,1,2,'stage0','stage1','stage2','abi',None):
   with tempfile.TemporaryDirectory(prefix='sentinel-r80-') as d:
    root=Path(d);game=root/'game';own=game/'BepInEx/plugins/ByzantineUnits';own.mkdir(parents=True);(own/'old').write_bytes(b'old');other=game/'BepInEx/config/other.cfg';other.parent.mkdir(parents=True);other.write_bytes(b'protected')
    rows=[]
@@ -46,11 +51,12 @@ def tests():
     source=root/name;source.write_bytes(('candidate '+name).encode());rows.append({'target':'BepInEx/plugins/ByzantineUnits/'+name,'source':str(source),'sha256':sha(source),'before':sha(own/name) if (own/name).exists() else None})
    def after():
     if failure=='abi':raise RuntimeError('Injected ABI failure')
-   try:transaction(game,rows,root/'backup',after,failure if isinstance(failure,int) else None)
+   try:transaction(game,rows,root/'backup',after,failure if isinstance(failure,int) or isinstance(failure,str) and failure.startswith('stage') else None)
    except RuntimeError:assert failure is not None
    assert other.read_bytes()==b'protected'
+   assert not list(game.rglob('*.r80-staging'))
    for row in rows:assert (sha(safe(game,row['target'])) if safe(game,row['target']).exists() else None)==(row['sha256'] if failure is None else row['before'])
- print('INSTALLER FIXTURES PASS: copy failures0/1/2, post-ABI failure, success; old files restored/new files archived/protected config unchanged')
+ print('INSTALLER FIXTURES PASS: copy and staging failures0/1/2, post-ABI failure, success; old files restored/new files archived/no partial staging/protected config unchanged')
 def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path);p.add_argument('--test',action='store_true');p.add_argument('--prepare',action='store_true');a=p.parse_args()
  if a.test:tests();return
@@ -65,6 +71,8 @@ def main():
   def row(source,target,before):rows.append({'source':str(source),'target':target,'before':before,'sha256':sha(source)})
   row(Path(plan['candidate']),relative+'/ByzantineUnits.dll',base['dll_sha256']);row(out/'info.json',relative+'/info.json',sha(out/'baseline/info.json'))
   for name in ('frames.tsv','manifest.json'):row(atlas/name,relative+'/units/Sentinel/body_archer/'+name,sha(out/'baseline'/name))
+  for name in ('coverage.json','sentinel_r80.json'):
+   target=relative+'/units/Sentinel/body_archer/'+name;row(atlas/name,target,base['installed_inventory'].get(target))
   for page in manifest['pages'][len(oldatlas['pages']):]:
    for name in (page['name'],page['mask']):row(atlas/name,relative+'/units/Sentinel/body_archer/'+name,None)
   plan['rows']=rows;plan['atlas_sha256']=sha(atlas/'manifest.json');write(out/'install_plan.json',plan);print('R80 INSTALL PLAN',len(rows),'files');return
@@ -80,6 +88,9 @@ def main():
   guard.game_closed();run(['pwsh','-NoProfile','-File',plan['dependency_checker'],'-GamePath',game,'-OutputPath',out/'dependencies_deploy.json'],out/'dependencies_deploy.log')
   latest=read(out/'dependencies_deploy.json');assert latest['passed'] and latest['members']==plan['stack']['members'],'Dependency stack advanced after build'
   run(['dotnet',plan['abi'],'--game',game,'--native','--quiet','--json',out/'abi_preinstall.json'],out/'abi_preinstall.log')
+  assert read(out/'abi_preinstall.json')['NativeSha256']==plan['native_sha256'],'Game native build advanced after candidate checks'
+  for page in oldatlas['pages']:
+   assert sha(game/relative/'units/Sentinel/body_archer'/page['name'])==page['sha256'].lower() and sha(game/relative/'units/Sentinel/body_archer'/page['mask'])==page['maskSha256'].lower(),'Old atlas pixels advanced'
   guard.game_closed()
   def after():
    for row in plan['rows']:assert sha(safe(game,row['target']))==row['sha256']
