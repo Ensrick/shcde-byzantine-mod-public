@@ -63,3 +63,6 @@ R74 shown saber/lance relaxed idles are AUTHOR NATIVE APPROVED by exact scene/GI
 ## R76 coordinated riding balance (2026-10-09)
 
 R75 FAILED native author review: rigid rider/head rocking with the horse (exact quote and native hashes in design_r76/intake.json). R76 separate additive lower-back/chest/neck counter-pitch on the complete original stride; exact original saddle/hip/leg/finger poses, arm guards, native meshes/materials/source actions retained. Actual saved65 half-phase checks and motion regression; see design_r76/case.json for measured reduction. No horse/barding simulation or appearance changes. Complete3-view native loop and exact source/candidate comparison ready; author verdict pending. R74 relaxed approval remains. No sprites/runtime/install/game. Alert idle/other appearances/banks remain open.
+
+
+R76 shown coordinated full-speed lance gallop AUTHOR NATIVE APPROVED2026-10-09: "Great! What's next?" Exact scene/GIF hashes and source commit in design_r76/AUTHOR_APPROVAL_2026-10-09.json. Historical pending receipts remain unchanged; R75 rejected rider remains retained. Next native review: attentive/alert mounted idle, starting with lance loadout then saber. Cheer, remaining appearance/loadout banks, export/runtime/game delivery still open.
