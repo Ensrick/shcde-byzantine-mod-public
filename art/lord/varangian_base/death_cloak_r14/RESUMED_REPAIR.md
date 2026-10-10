@@ -277,5 +277,32 @@ colliders including floor, original thin helmet inactive, proxy closed,
 confirms all444 nominal targets/controller/world matrix equal the old audited
 fixture; only permitted initial free rest uses V5. Physical attachments are
 elastic, not exact pins. Both setup gates pass; complete physics/contact/floor/
-structure/source-preservation/visual gates remain. Current native run is active.
+structure/source-preservation/visual gates remain. This native run is REJECTED
+at250:252 actual2mm shell/helmet pairs. Complete candidate not saved.
 This is not a single-variable causal experiment or a completed proposal.
+
+## Remove a redundant interior collision surface
+
+`audit_helmet_world_orientation_v1.py` finds positive world volume on the
+actual original helmet, so reversed original normals are not reproduced.
+`inspect_helmet_components_v1.py` instead finds two closed disconnected
+810-vertex/1616-face surfaces in the solidified private proxy. They have no
+boundary crossings. `inspect_proxy_material_coverage_v1.py` samples990 source
+vertices and1616 source triangle centroids: one positive closed component
+covers all2606; the other covers1760. Positive net volume alone missed this.
+
+`outer_guard_envelope.py` requires a unique full-coverage component, no
+cross-component crossings and every removed vertex inside the retained one.
+It copies the exact810 outer local coordinates/faces into a private collider,
+without expanding them or changing visible source equipment.
+`preflight_outer_guard_v1.py` checks120 actual nominal goals at649 times,
+both nearest-surface distance and closed-envelope winding. All are outside
+and at least5.880908mm away (required5.5mm). This is finite sample coverage,
+not proof about arbitrary continuous surface points or physical attachment drift.
+
+`native_outer_guard_v1.py` wraps the frozen sole-proxy route with only this
+private collision geometry correction. V5 initial garment,120 elastic .999
+goals,48 steps,all body/material/action inputs and complete original-visible
+body/gear/shell/floor checks remain. Its native run is active; whether the
+redundant surface caused the failed fall is still a hypothesis. No completed
+or author-approved death result, sprite export or installation yet.

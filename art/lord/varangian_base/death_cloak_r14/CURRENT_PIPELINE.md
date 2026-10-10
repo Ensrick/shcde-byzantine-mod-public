@@ -21,8 +21,11 @@ also fail at140; clasp drift24.014mm, no full candidate. A quality-only48-step
 elastic retry in `soft_resolution_v1` is REJECTED: actual2mm shell has8
 helmet pairs at150, raw cloth later reaches head/helmet at180. A3mm private
 head/helmet-buffer trial in `head_margin_v1` is also REJECTED: actual2mm
-shell reaches helmet8 at160. The next construction is `guard_only_v1`, using
-only the thicker helmet proxy with a separately clear V5 starting fit; active,
+shell reaches helmet8 at160. `guard_only_v1`, using only the thicker helmet
+proxy with a separately clear V5 starting fit, is REJECTED at250:252 actual
+helmet shell crossings. Geometry diagnosis finds two nested closed proxy
+surfaces. `outer_guard_v1` retains the exact source-covering outer component
+only; its649-time outside/clearance input gate passes. Native test active,
 not a passed or review-ready result.
 No raw/display projection or source model/action change. See `RESUMED_REPAIR.md`.
 No completed or approved candidate.

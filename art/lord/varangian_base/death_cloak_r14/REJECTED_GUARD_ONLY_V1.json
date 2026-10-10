@@ -1,0 +1,49 @@
+{
+  "state": "REJECTED",
+  "case": "guard_only_v1",
+  "failure": {
+    "state": "REJECTED",
+    "frame": 250,
+    "crossings": {
+      "Lord_Helmet_Cylinder.001": 252
+    },
+    "minimum_z_m": 0.0028652916662395,
+    "reason": "Actual2mm display shell fails body/gear/floor during native bake"
+  },
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "artifacts": {
+    "effective_recipe.py": "056b7164375d919bc9f00e1c2f4843b46235d5be48ed960b9730e8ae2ddc4b46",
+    "guard_only_scene_audit.json": "27a87dd0c2a2ca664af41ff960459985def7e1dfd14497d00331e9d892851f19",
+    "helmet_components.json": "bf775b14f487559a331a54251016b28e4b3238f3eae6d7dec20d9e84d11d6f5f",
+    "helmet_world_orientation.json": "6a4b8e4c7ba2bf605012b2667549e1d215ba04c9a48f5b75112e5919ffbf63f0",
+    "initial_fitted_rest_gate.json": "2aba182e8da8b32190e32d3fa3e9b377df763d21ed1a00b63bbaf562f14ea01a",
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "2b84590552d9df3bf7ba89625f395d899e0f4d3a170000f992e4b113d2eb022d",
+    "native_shell_checkpoints.json": "de2749d9e880ad06917161089475d5a9b034f00f8bb9d0f3b145849b452aa062",
+    "outer_guard_preflight.json": "d70b70f2fe24d3c73f412537c7b8794a22c7e6a6dc20347c19608e26ea94f62f",
+    "preview_120.json": "a2b3494bfe44576b74b84e241c46e5b3f211405ba1460b872647f82f18aff78d",
+    "preview_130.json": "412eb92cf5d54480536aabfe1ab2263010a85fd5f27f82267a6bbfa59e602ccf",
+    "preview_140.json": "1894328d12f0118f1a05b540f7f83d2af2ed40dd615183f6a15e7deaf186f67e",
+    "preview_150.json": "977503e77e21c148ce8ed87f7f5731c8b0fe5458314850ad9cf3192c24d5c981",
+    "preview_160.json": "c90827b6f27abda7237d4eb98d8067814aaa7cb7bdd9fa406e51be09c89553d3",
+    "preview_170.json": "21aeab980d037ee457f68ba434440f4f8a74eaed5286172f5f458562173c8fd0",
+    "preview_180.json": "e234c1d20c90b16375ec647d76139da0a8fe0fb19c56c0016bd22eec7f3d45f9",
+    "preview_190.json": "a7ed3efb8b74d18498c5492aa5b455eda7b0244e45f23e6cfd8a5188ac91ce00",
+    "preview_200.json": "34c1bfee07d454d02a15527739bbf3708a3c427c0dd2d2ebb4a2a177d2d5e8b5",
+    "preview_210.json": "8a4dddcf8849ec173f27b2c83465f4e7748e5e0ff5da295d83594913d401f3ec",
+    "preview_220.json": "cb845632ff87b5111c2c1016393273a81d79dfe04bda817d19adda2392b0559a",
+    "preview_230.json": "ff027f3fa5e56dd5e230121d57bb9e3166118a095899fcb8ec664c72f7b1dbd1",
+    "preview_240.json": "e40e086f7aceb54dcd4d0ea77ae054cb50dbee43d92821c19199e64f186af398",
+    "preview_250.json": "282a4ec5e1ff784f02eedc90161842dc57ccd80ac15b1a9dfc938471773d1bd6",
+    "preview_250.npz": "806abe45976ce9f8e76764919377202c577e4a74e594b237c730062e08266b55",
+    "progress.json": "d1df45b72863cc2640e929e2c454a1e104853fe0672539f8f83719bfcbfa7225",
+    "proxy_material_coverage.json": "88ca880297d7b81320edac6820e76bc37f15631cadefca7692ac9371793ace6f",
+    "rejection.json": "728c7fb652fb2eca77edaf0398e528fc7954e507f3590ab417a5ecef547ded7f",
+    "shoulder_target_audit.json": "c0d082d7c626b757449a92ec30a5ce60fd153ac4188be1a72e4a517f2b80c9c4",
+    "soft_goal_setup.json": "3e8f9bc5ea7c235e6a09ec8e6103ed07514e5fa43f5e02b07ecd9c15eb95e867"
+  },
+  "diagnostic_finding": "Private solidified helmet has two separate positive closed nested components. Only one covers all2606 rendered source vertex/face-centroid samples; the other is wholly inside it with no surface crossings.",
+  "causal_status": "Redundant nested collision surface reproduced. Whether removing it repairs the full death action is unproven.",
+  "next_candidate": "outer_guard_v1",
+  "scope": "Death cloak only; source body/actions/art and approved idle untouched. No sprites/export/install."
+}
