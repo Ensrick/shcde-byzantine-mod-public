@@ -1,0 +1,35 @@
+{
+  "status": "PASS reopened protected scope; reference images copied from preserved R86",
+  "variants": [
+    {
+      "variant": "lamellar",
+      "scene_sha256": "b433c8837684f0a58e6f04989d8374c530bbec12d961846efdc0b557a89c1614",
+      "original_rig_fists_body_horse_armor_and_equipment_preserved": true,
+      "all_original_materials_unchanged": true,
+      "all_object_attachment_transforms_unchanged": true,
+      "original_head_hidden_per_author": true,
+      "helmet_plume_topology_uv_weights_material_indices_preserved": true,
+      "helmet_plume_similarity_and_original_head_visibility_only": true,
+      "actual_surface_diagnostics": {
+        "hidden_head_helmet_pairs": 1103,
+        "mail_torso_pairs": 322
+      },
+      "scope": "Static phase; not complete-action containment/cloth or game certification."
+    },
+    {
+      "variant": "scale",
+      "scene_sha256": "f055e626c0d60f5d023544a777e18e46c2823979fc359947920f32aa02cf50a2",
+      "original_rig_fists_body_horse_armor_and_equipment_preserved": true,
+      "all_original_materials_unchanged": true,
+      "all_object_attachment_transforms_unchanged": true,
+      "original_head_hidden_per_author": true,
+      "helmet_plume_topology_uv_weights_material_indices_preserved": true,
+      "helmet_plume_similarity_and_original_head_visibility_only": true,
+      "actual_surface_diagnostics": {
+        "hidden_head_helmet_pairs": 1103,
+        "mail_torso_pairs": 278
+      },
+      "scope": "Static phase; not complete-action containment/cloth or game certification."
+    }
+  ]
+}

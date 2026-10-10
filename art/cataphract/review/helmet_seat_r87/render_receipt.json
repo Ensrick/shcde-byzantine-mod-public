@@ -1,0 +1,165 @@
+{
+  "method": "Actual native Cycles geometry with hoplite-b lighting; exact previous-fit R86 native front/side images copied unchanged for matched baseline. No image generation or retouch.",
+  "rows": [
+    {
+      "path": "lamellar_after_front.png",
+      "sha256": "62d64508a7ff50655e19557036b8f3f718bdd9b4e06453bb366ef0e1348a7f90",
+      "variant": "lamellar",
+      "label": "after_front",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        0,
+        1,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "lamellar_after_side.png",
+      "sha256": "e90714be7386a7be248457c6284e1860a5f08ff85c643a26a81dd75a7bee99d4",
+      "variant": "lamellar",
+      "label": "after_side",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "lamellar_after_mounted.png",
+      "sha256": "9299f05e63e2b13de0fef34766297a3d5be7e293a52aa48b943f281a5f21351d",
+      "variant": "lamellar",
+      "label": "after_mounted",
+      "target": [
+        0,
+        -0.3,
+        1.18
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 3.5
+    },
+    {
+      "path": "lamellar_after_rear.png",
+      "sha256": "6552b420d7910be0b23bec2af8099a6b892a54e8401776b4120d977e21d7654f",
+      "variant": "lamellar",
+      "label": "after_rear",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        0,
+        -1,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "scale_after_front.png",
+      "sha256": "bfa408f272f9b0e02f4290cd5162e853812c12dbbc10825897900bce625ce876",
+      "variant": "scale",
+      "label": "after_front",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        0,
+        1,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "scale_after_side.png",
+      "sha256": "216c12490ff7909473b4154275149c5bdcc2aa411c47c711388edb299a6e22e6",
+      "variant": "scale",
+      "label": "after_side",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "scale_after_mounted.png",
+      "sha256": "36a7f63145e95bd774deb3c2be9f08c2a7464a7e78501326703d3dc8c823a1a5",
+      "variant": "scale",
+      "label": "after_mounted",
+      "target": [
+        0,
+        -0.3,
+        1.18
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 3.5
+    },
+    {
+      "path": "scale_after_rear.png",
+      "sha256": "963045c430ea2d826a3d6be5b2e68d6913c558dbf8262ea2cda935dac7b9786c",
+      "variant": "scale",
+      "label": "after_rear",
+      "target": [
+        0,
+        -0.335,
+        2.245
+      ],
+      "direction": [
+        0,
+        -1,
+        -0.08
+      ],
+      "ortho": 0.78
+    },
+    {
+      "path": "lamellar_before_front.png",
+      "sha256": "e50b26286cbae0d5b886e1b607f9c52b903ad8a9e2cd383d7cae8dbc5bb4779a",
+      "baseline_source": "art/cataphract/review/helmet_fit_r86/lamellar_after_front.png",
+      "label": "R86 previous-fit pixels unchanged"
+    },
+    {
+      "path": "lamellar_before_side.png",
+      "sha256": "68629b081e9415dd4bd8c9d097289efc869e5ea0b348e7ddac6cbc032dda2c5b",
+      "baseline_source": "art/cataphract/review/helmet_fit_r86/lamellar_after_side.png",
+      "label": "R86 previous-fit pixels unchanged"
+    },
+    {
+      "path": "scale_before_front.png",
+      "sha256": "395a208f92d8b337eae754c64b6b0ecfe2c40127f2e92f4cc45f82bcde9e4a39",
+      "baseline_source": "art/cataphract/review/helmet_fit_r86/scale_after_front.png",
+      "label": "R86 previous-fit pixels unchanged"
+    },
+    {
+      "path": "scale_before_side.png",
+      "sha256": "fc86442c1f6dd68fdab3cfb7cffb06e3909d283289222db518e22f687cd3ee77",
+      "baseline_source": "art/cataphract/review/helmet_fit_r86/scale_after_side.png",
+      "label": "R86 previous-fit pixels unchanged"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "role": "Helmet serves as complete visible head and armored neck",
+  "helmet_object": "Cataphract_Helmet",
+  "plume_object": "Cataphract_Plume",
+  "retained_attachment": {"rig": "Shared_Humanoid_CC0_Rig", "parent_type": "BONE", "bone": "Head"},
+  "actual_head_joint_world": [-0.0002918755, -0.3268071115, 2.1061851978],
+  "underlying_head": {"object": "CC0_Head_Only", "hide_render": true, "geometry_edit_allowed": false},
+  "original_helmet_neck_geometry": "Existing material-slot1 connected hanging-scale hood, no added neck or throat mesh",
+  "pivot_world": [-0.002, -0.38, 2.24],
+  "uniform_scale_from_original_R81_R84": 0.85,
+  "world_translation_m": [0.0, 0.02, -0.075],
+  "shape_constraints": "Same uniform similarity for entire helmet and every original plume shape key. No separate Z scale, local taper or cavity projection.",
+  "seat_constraints": "Original hood overlaps unchanged visible garment collar; body/head clipping explicitly permitted. Inspect actual front/side/rear join. Global Z overlap or zero crossings is not proof of attachment.",
+  "scope": "Static source phase; secure original helmet Head-bone parent unchanged. Full-motion plume/cloth attachment validation and export pending author review."
+}

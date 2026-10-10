@@ -109,10 +109,10 @@
   "shield_elbow_status": "R81 shown static elbow pose 3D-APPROVED 2026-10-10: author Much better, what do we need to do next? Scene 0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1. Next: fit shield handle/straps to original fist/forearm, carry the accepted coupled elbow calibration into affected animations and review full actions. Restore triangular shield catalog before sprite export. No export/install/game acceptance. Latest equipped/cutaway static shield previews also accepted 2026-10-10, author Looks good; existing handle offset remains documented, not positive-contact certification.",
   "shield_elbow_author_approval": "art/cataphract/review/shield_elbow_r81/author_approval.json",
   "equipped_shield_author_approval": "art/cataphract/review/shield_elbow_r81/equipped_shield_approval.json",
-  "scale_outfit_review": "art/cataphract/review/helmet_fit_r86/README.md",
-  "scale_outfit_scene": "art/cataphract/review/helmet_fit_r86/_work/Cataphract_Scale_Original_Proportions_Helmet_R86.blend",
-  "scale_outfit_scene_sha256": "b2c960a7a2b1a3c45ad325274501e155ea6c53aaea8ede41ab97443711f6252a",
-  "scale_outfit_status": "PROPOSED R86 original-proportion helmet,2026-10-10: R85 crown/plume shape REJECTED by author; source/failed evidence preserved. Exact original R81 helmet/plume uniformly90% scaled and25mm lower on both lamellar/full scale bodies. Underlying original head hidden per latest author instruction, geometry unchanged. RED saved R85/GREEN R86 similarity regression includes helmet/plume/all194 keys. Reopened unrelated mesh/material/rig/pose/attachment checks and12 native matched/close/mounted views inspected. Author/full-motion plume/cape fitting/export/game OPEN; no install. Full original scale body retained unchanged.",
+  "scale_outfit_review": "art/cataphract/review/helmet_seat_r87/README.md",
+  "scale_outfit_scene": "art/cataphract/review/helmet_seat_r87/_work/Cataphract_Scale_Original_Proportions_Helmet_R87.blend",
+  "scale_outfit_scene_sha256": "f055e626c0d60f5d023544a777e18e46c2823979fc359947920f32aa02cf50a2",
+  "scale_outfit_status": "PROPOSED R87 helmet collar seating,2026-10-10: R86 floating placement REVISE by author; exact evidence preserved. Original helmet/plume85% uniform scale,75mm down/20mm back relative R81/R84; original hanging neck armor seats into collar, overlap allowed and no added neck mesh. About5.56% smaller/5cm lower than R86. Head hidden, original Head-bone parent and all body/head/fist/pose/horse/equipment/cape/material signatures retained. Shape regression and reopened checks; eight new native close/context renders plus four exact R86 comparison references inspected. Author/full-motion plume/cloth/variants/export/game OPEN; no installation. Full original scale BODY unchanged.",
   "scale_outfit_rejected_r82": {
     "review": "art/cataphract/review/vanguard_scale_r82/README.md",
     "status": "REVISE author explicitly wants FULL original scale model, not Vanguard variant",
@@ -128,7 +128,7 @@
     "feedback": "art/cataphract/review/full_body_original_helmet_r84/author_correction.json",
     "status": "REVISE donor helmet only; retain original Cataphract helmet/plume, full body armor review pending"
   },
-  "scale_body_helmet_rule": "Original Cataphract helmet design/plume on both body outfits, uniform fit only; latest author2026-10-10 says use helmet as head, underlying head hidden. R85 distorted crown/plume REVISE, R86 static fit PROPOSED. Complete original scale BODY and prior source approvals retained.",
+  "scale_body_helmet_rule": "Original Cataphract helmet/plume serves as complete head/armored neck on both outfits; uniform smaller/lower seating only, collar overlap allowed, original head hidden. R86 floating placement REVISE; R87 PROPOSED native review. Do not add a neck patch or distort crown/plume. Original full scale BODY and production action approvals retained.",
   "scale_outfit_r84_helmet_fit_superseded": {
     "review": "art/cataphract/review/full_body_original_helmet_r84/README.md",
     "scene": "art/cataphract/review/full_body_original_helmet_r84/_work/Cataphract_Full_Scale_Body_Original_Helmet_R84.blend",
@@ -136,16 +136,24 @@
     "feedback": "art/cataphract/review/helmet_fit_r85/author_correction.json",
     "status": "REVISE helmet size/height only; original full body preserved, no body rejection inferred"
   },
-  "shared_helmet_fit_review": "art/cataphract/review/helmet_fit_r86/README.md",
-  "shared_helmet_fit_receipt": "art/cataphract/review/helmet_fit_r86/scene_receipt.json",
-  "shared_helmet_fit_status": "PROPOSED R86 original-proportion helmet,2026-10-10: R85 crown/plume shape REJECTED by author; source/failed evidence preserved. Exact original R81 helmet/plume uniformly90% scaled and25mm lower on both lamellar/full scale bodies. Underlying original head hidden per latest author instruction, geometry unchanged. RED saved R85/GREEN R86 similarity regression includes helmet/plume/all194 keys. Reopened unrelated mesh/material/rig/pose/attachment checks and12 native matched/close/mounted views inspected. Author/full-motion plume/cape fitting/export/game OPEN; no install.",
-  "lamellar_helmet_fit_scene": "art/cataphract/review/helmet_fit_r86/_work/Cataphract_Lamellar_Original_Proportions_Helmet_R86.blend",
-  "lamellar_helmet_fit_scene_sha256": "f04063fb2611d4a06aed64fe69b212643921e4d4cf685ab1f2a8c5f6be2b2bc8",
+  "shared_helmet_fit_review": "art/cataphract/review/helmet_seat_r87/README.md",
+  "shared_helmet_fit_receipt": "art/cataphract/review/helmet_seat_r87/scene_receipt.json",
+  "shared_helmet_fit_status": "PROPOSED R87 helmet collar seating,2026-10-10: R86 floating placement REVISE by author; exact evidence preserved. Original helmet/plume85% uniform scale,75mm down/20mm back relative R81/R84; original hanging neck armor seats into collar, overlap allowed and no added neck mesh. About5.56% smaller/5cm lower than R86. Head hidden, original Head-bone parent and all body/head/fist/pose/horse/equipment/cape/material signatures retained. Shape regression and reopened checks; eight new native close/context renders plus four exact R86 comparison references inspected. Author/full-motion plume/cloth/variants/export/game OPEN; no installation.",
+  "lamellar_helmet_fit_scene": "art/cataphract/review/helmet_seat_r87/_work/Cataphract_Lamellar_Original_Proportions_Helmet_R87.blend",
+  "lamellar_helmet_fit_scene_sha256": "b433c8837684f0a58e6f04989d8374c530bbec12d961846efdc0b557a89c1614",
   "shared_helmet_fit_incident": "art/cataphract/review/helmet_fit_r86/INCIDENT.md",
   "shared_helmet_fit_r85_rejected": {
     "review": "art/cataphract/review/helmet_fit_r85/README.md",
     "receipt": "art/cataphract/review/helmet_fit_r85/scene_receipt.json",
     "feedback": "art/cataphract/review/helmet_fit_r86/author_feedback.json",
     "status": "REVISE deformed plume and misshapen helmet; originals and failed native scenes preserved"
-  }
+  },
+  "shared_helmet_seat_feedback": "art/cataphract/review/helmet_seat_r87/author_feedback.json",
+  "shared_helmet_fit_r86_seating_rejected": {
+    "review": "art/cataphract/review/helmet_fit_r86/README.md",
+    "receipt": "art/cataphract/review/helmet_fit_r86/scene_receipt.json",
+    "feedback": "art/cataphract/review/helmet_seat_r87/author_feedback.json",
+    "status": "REVISE floating collar connection; original shapes preserved, earlier gear evidence intact"
+  },
+  "shared_helmet_seat_controls": "art/cataphract/review/helmet_seat_r87/seat_controls.json"
 }

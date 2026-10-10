@@ -1,0 +1,3958 @@
+{
+  "status": "PASS: rejected R85 fails; R87 passes on both bodies and every shape key",
+  "scope": "Similarity shape preservation only; no motion/game or author acceptance inferred",
+  "rows": [
+    {
+      "candidate": "rejected_R85",
+      "body": "lamellar",
+      "scene_sha256": "19d7dacbce59e3f5423426f32fea40dba33e9d9e029279ad0d4d1086e436a769",
+      "expected_outcome": "RED",
+      "checks": {
+        "Cataphract_Helmet": {
+          "best_uniform_scale": 0.8936519372746843,
+          "nonuniform_residual_max_m": 0.055506451171254925,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume": {
+          "best_uniform_scale": 0.7995199207553381,
+          "nonuniform_residual_max_m": 0.026145747885900687,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/Basis": {
+          "best_uniform_scale": 0.7995199207553381,
+          "nonuniform_residual_max_m": 0.026145747885900687,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_001": {
+          "best_uniform_scale": 0.7995199207553381,
+          "nonuniform_residual_max_m": 0.026145747885900687,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_002": {
+          "best_uniform_scale": 0.7974449687700907,
+          "nonuniform_residual_max_m": 0.026298533718035255,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_003": {
+          "best_uniform_scale": 0.7956603359376568,
+          "nonuniform_residual_max_m": 0.026650245833477745,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_004": {
+          "best_uniform_scale": 0.7975350722411769,
+          "nonuniform_residual_max_m": 0.027047566569554704,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_005": {
+          "best_uniform_scale": 0.8051591543597908,
+          "nonuniform_residual_max_m": 0.027248254234876507,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_006": {
+          "best_uniform_scale": 0.8178133062305026,
+          "nonuniform_residual_max_m": 0.027248610311385084,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_007": {
+          "best_uniform_scale": 0.8323976710836157,
+          "nonuniform_residual_max_m": 0.026537662312113554,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_008": {
+          "best_uniform_scale": 0.8461595397512252,
+          "nonuniform_residual_max_m": 0.025500577124136913,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_009": {
+          "best_uniform_scale": 0.8580285063892678,
+          "nonuniform_residual_max_m": 0.024631269015923513,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_010": {
+          "best_uniform_scale": 0.8685899918466744,
+          "nonuniform_residual_max_m": 0.02434456304075803,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_011": {
+          "best_uniform_scale": 0.8781723167714122,
+          "nonuniform_residual_max_m": 0.0236441672562246,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_012": {
+          "best_uniform_scale": 0.8860209497001509,
+          "nonuniform_residual_max_m": 0.02182074387048126,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_013": {
+          "best_uniform_scale": 0.8899969120219281,
+          "nonuniform_residual_max_m": 0.018383526339216326,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_014": {
+          "best_uniform_scale": 0.8852416056955947,
+          "nonuniform_residual_max_m": 0.014298349709764466,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_015": {
+          "best_uniform_scale": 0.8667376691898683,
+          "nonuniform_residual_max_m": 0.01737477317983632,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_016": {
+          "best_uniform_scale": 0.8376471702640926,
+          "nonuniform_residual_max_m": 0.020833452221095495,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_017": {
+          "best_uniform_scale": 0.8097340161516277,
+          "nonuniform_residual_max_m": 0.022423656356570655,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_018": {
+          "best_uniform_scale": 0.7898039738964389,
+          "nonuniform_residual_max_m": 0.022919272010535105,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_019": {
+          "best_uniform_scale": 0.7764320251711254,
+          "nonuniform_residual_max_m": 0.022861732506377134,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_020": {
+          "best_uniform_scale": 0.7667580869019222,
+          "nonuniform_residual_max_m": 0.022514146087576244,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_021": {
+          "best_uniform_scale": 0.7591335980295751,
+          "nonuniform_residual_max_m": 0.022056210682427083,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_022": {
+          "best_uniform_scale": 0.7525529385767057,
+          "nonuniform_residual_max_m": 0.02155844621408098,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_023": {
+          "best_uniform_scale": 0.7463795789483281,
+          "nonuniform_residual_max_m": 0.02101784449637878,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_024": {
+          "best_uniform_scale": 0.7404075822430591,
+          "nonuniform_residual_max_m": 0.020449964881166658,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_025": {
+          "best_uniform_scale": 0.7348543743258569,
+          "nonuniform_residual_max_m": 0.019943110113560023,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_026": {
+          "best_uniform_scale": 0.7305640185635609,
+          "nonuniform_residual_max_m": 0.01954259164580113,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_027": {
+          "best_uniform_scale": 0.7291323641774539,
+          "nonuniform_residual_max_m": 0.019369772866825168,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_028": {
+          "best_uniform_scale": 0.7321721580428978,
+          "nonuniform_residual_max_m": 0.0193415249267202,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_029": {
+          "best_uniform_scale": 0.7403875260565084,
+          "nonuniform_residual_max_m": 0.019364430933860127,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_030": {
+          "best_uniform_scale": 0.7554386240415194,
+          "nonuniform_residual_max_m": 0.019243289853850973,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_031": {
+          "best_uniform_scale": 0.7856592119581775,
+          "nonuniform_residual_max_m": 0.01875883985408073,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_032": {
+          "best_uniform_scale": 0.8404039836407274,
+          "nonuniform_residual_max_m": 0.0171053245681821,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_033": {
+          "best_uniform_scale": 0.8881570401126148,
+          "nonuniform_residual_max_m": 0.012881695217573725,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_034": {
+          "best_uniform_scale": 0.8932406200241593,
+          "nonuniform_residual_max_m": 0.012745696748702465,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_035": {
+          "best_uniform_scale": 0.8837710317719633,
+          "nonuniform_residual_max_m": 0.01716978652018847,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_036": {
+          "best_uniform_scale": 0.8799726763635942,
+          "nonuniform_residual_max_m": 0.01767029557902195,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_037": {
+          "best_uniform_scale": 0.8815560813575573,
+          "nonuniform_residual_max_m": 0.016461872719715373,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_038": {
+          "best_uniform_scale": 0.8835810372045361,
+          "nonuniform_residual_max_m": 0.016373188830790374,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_039": {
+          "best_uniform_scale": 0.8836059863759961,
+          "nonuniform_residual_max_m": 0.017037766282818598,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_040": {
+          "best_uniform_scale": 0.8797727665431252,
+          "nonuniform_residual_max_m": 0.01778562497532297,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_041": {
+          "best_uniform_scale": 0.8711134417378676,
+          "nonuniform_residual_max_m": 0.018156736347280465,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_042": {
+          "best_uniform_scale": 0.8610661125985553,
+          "nonuniform_residual_max_m": 0.017868729382541793,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_043": {
+          "best_uniform_scale": 0.8629840720664891,
+          "nonuniform_residual_max_m": 0.016871266405755297,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_044": {
+          "best_uniform_scale": 0.8758963277837984,
+          "nonuniform_residual_max_m": 0.01547866495802174,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_045": {
+          "best_uniform_scale": 0.8598572593613906,
+          "nonuniform_residual_max_m": 0.015003139458937454,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_046": {
+          "best_uniform_scale": 0.8243539847306913,
+          "nonuniform_residual_max_m": 0.015397564642484984,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_047": {
+          "best_uniform_scale": 0.7827973002497497,
+          "nonuniform_residual_max_m": 0.017006474194332075,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_048": {
+          "best_uniform_scale": 0.7992400289310301,
+          "nonuniform_residual_max_m": 0.017898622189583352,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_049": {
+          "best_uniform_scale": 0.8199610768359312,
+          "nonuniform_residual_max_m": 0.01815467598707006,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_050": {
+          "best_uniform_scale": 0.8375590329796765,
+          "nonuniform_residual_max_m": 0.018366354826924763,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_051": {
+          "best_uniform_scale": 0.8432602858287758,
+          "nonuniform_residual_max_m": 0.01806031224305264,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_052": {
+          "best_uniform_scale": 0.8417788147540072,
+          "nonuniform_residual_max_m": 0.017710773236789292,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_053": {
+          "best_uniform_scale": 0.8325087932351615,
+          "nonuniform_residual_max_m": 0.017715583186308292,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_054": {
+          "best_uniform_scale": 0.8171276215002774,
+          "nonuniform_residual_max_m": 0.017797561537558116,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_055": {
+          "best_uniform_scale": 0.7982526646271497,
+          "nonuniform_residual_max_m": 0.017845987899391163,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_056": {
+          "best_uniform_scale": 0.7807246369392181,
+          "nonuniform_residual_max_m": 0.01798722358893846,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_057": {
+          "best_uniform_scale": 0.7698356465376822,
+          "nonuniform_residual_max_m": 0.017997024601878416,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_058": {
+          "best_uniform_scale": 0.7668085046557019,
+          "nonuniform_residual_max_m": 0.017996564404290406,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_059": {
+          "best_uniform_scale": 0.7680446159148591,
+          "nonuniform_residual_max_m": 0.018070099829520642,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_060": {
+          "best_uniform_scale": 0.7708569474854884,
+          "nonuniform_residual_max_m": 0.018214079348294807,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_061": {
+          "best_uniform_scale": 0.7732951955349731,
+          "nonuniform_residual_max_m": 0.018359940293517608,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_062": {
+          "best_uniform_scale": 0.7739309255456687,
+          "nonuniform_residual_max_m": 0.018439889012201244,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_063": {
+          "best_uniform_scale": 0.7718788857379203,
+          "nonuniform_residual_max_m": 0.01845770043304327,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_064": {
+          "best_uniform_scale": 0.7665259050130152,
+          "nonuniform_residual_max_m": 0.01844015975587874,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_065": {
+          "best_uniform_scale": 0.7580498839377225,
+          "nonuniform_residual_max_m": 0.01833824405826842,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_066": {
+          "best_uniform_scale": 0.7510645758072504,
+          "nonuniform_residual_max_m": 0.01823267564983628,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_067": {
+          "best_uniform_scale": 0.7463850046768923,
+          "nonuniform_residual_max_m": 0.01813508703645749,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_068": {
+          "best_uniform_scale": 0.7420991805103107,
+          "nonuniform_residual_max_m": 0.018207874998135268,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_069": {
+          "best_uniform_scale": 0.7385495285636832,
+          "nonuniform_residual_max_m": 0.018230901552668006,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_070": {
+          "best_uniform_scale": 0.7352010145744825,
+          "nonuniform_residual_max_m": 0.0181956406766679,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_071": {
+          "best_uniform_scale": 0.7307580457955699,
+          "nonuniform_residual_max_m": 0.01810213625009998,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_072": {
+          "best_uniform_scale": 0.7245873161206603,
+          "nonuniform_residual_max_m": 0.017966853059222385,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_073": {
+          "best_uniform_scale": 0.7178690558212416,
+          "nonuniform_residual_max_m": 0.017837998058448462,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_074": {
+          "best_uniform_scale": 0.7108913042974927,
+          "nonuniform_residual_max_m": 0.01773459206619485,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_075": {
+          "best_uniform_scale": 0.7055946310135596,
+          "nonuniform_residual_max_m": 0.01771815655302432,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_076": {
+          "best_uniform_scale": 0.7020928132536375,
+          "nonuniform_residual_max_m": 0.01777051630686503,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_077": {
+          "best_uniform_scale": 0.7005110894080966,
+          "nonuniform_residual_max_m": 0.017863116908331075,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_078": {
+          "best_uniform_scale": 0.7009486991564011,
+          "nonuniform_residual_max_m": 0.01797899274343603,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_079": {
+          "best_uniform_scale": 0.702314070163279,
+          "nonuniform_residual_max_m": 0.018076142112307982,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_080": {
+          "best_uniform_scale": 0.7024948618670135,
+          "nonuniform_residual_max_m": 0.01808495797847045,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_081": {
+          "best_uniform_scale": 0.7004584471855588,
+          "nonuniform_residual_max_m": 0.017959617220487972,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_082": {
+          "best_uniform_scale": 0.6971237335453018,
+          "nonuniform_residual_max_m": 0.017726540126388014,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_083": {
+          "best_uniform_scale": 0.6940461628570128,
+          "nonuniform_residual_max_m": 0.017481387703080244,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_084": {
+          "best_uniform_scale": 0.6923540072356726,
+          "nonuniform_residual_max_m": 0.01732562875214049,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_085": {
+          "best_uniform_scale": 0.6925850437316109,
+          "nonuniform_residual_max_m": 0.01730690843742378,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_086": {
+          "best_uniform_scale": 0.6947723754727033,
+          "nonuniform_residual_max_m": 0.01742378829666197,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_087": {
+          "best_uniform_scale": 0.6985130435282515,
+          "nonuniform_residual_max_m": 0.017645515192404697,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_088": {
+          "best_uniform_scale": 0.7029516602416384,
+          "nonuniform_residual_max_m": 0.01790376093325561,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_089": {
+          "best_uniform_scale": 0.70688216595818,
+          "nonuniform_residual_max_m": 0.018102622294985896,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_090": {
+          "best_uniform_scale": 0.709266902315659,
+          "nonuniform_residual_max_m": 0.018162142360528755,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_091": {
+          "best_uniform_scale": 0.7101144884384034,
+          "nonuniform_residual_max_m": 0.01807700093932881,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_092": {
+          "best_uniform_scale": 0.7110891698022561,
+          "nonuniform_residual_max_m": 0.01794478928804459,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_093": {
+          "best_uniform_scale": 0.7147064553980744,
+          "nonuniform_residual_max_m": 0.017907744965828674,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_094": {
+          "best_uniform_scale": 0.7218330256876159,
+          "nonuniform_residual_max_m": 0.01800194956397857,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_095": {
+          "best_uniform_scale": 0.7303684313191819,
+          "nonuniform_residual_max_m": 0.018125550818980277,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_096": {
+          "best_uniform_scale": 0.737004993873463,
+          "nonuniform_residual_max_m": 0.018209751335340706,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_097": {
+          "best_uniform_scale": 0.7393769943237045,
+          "nonuniform_residual_max_m": 0.018302335006598575,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_098": {
+          "best_uniform_scale": 0.7375494353432408,
+          "nonuniform_residual_max_m": 0.018314782003781477,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_099": {
+          "best_uniform_scale": 0.7344034738645371,
+          "nonuniform_residual_max_m": 0.01830210556137678,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_100": {
+          "best_uniform_scale": 0.7334832912356367,
+          "nonuniform_residual_max_m": 0.018257059655261833,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_101": {
+          "best_uniform_scale": 0.7367497188022516,
+          "nonuniform_residual_max_m": 0.018264070809557602,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_102": {
+          "best_uniform_scale": 0.744237574960609,
+          "nonuniform_residual_max_m": 0.018223133700382595,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_103": {
+          "best_uniform_scale": 0.7538559325971932,
+          "nonuniform_residual_max_m": 0.018100833981136055,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_104": {
+          "best_uniform_scale": 0.7618307181116429,
+          "nonuniform_residual_max_m": 0.018039620514060457,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_105": {
+          "best_uniform_scale": 0.7654772837664666,
+          "nonuniform_residual_max_m": 0.01815511264385808,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_106": {
+          "best_uniform_scale": 0.764796048600705,
+          "nonuniform_residual_max_m": 0.01821511460608264,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_107": {
+          "best_uniform_scale": 0.761726572925152,
+          "nonuniform_residual_max_m": 0.018229005246741457,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_108": {
+          "best_uniform_scale": 0.7586345386790923,
+          "nonuniform_residual_max_m": 0.01825205259439765,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_109": {
+          "best_uniform_scale": 0.7568691673406709,
+          "nonuniform_residual_max_m": 0.01826386357278189,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_110": {
+          "best_uniform_scale": 0.7564180445004207,
+          "nonuniform_residual_max_m": 0.01827979797282103,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_111": {
+          "best_uniform_scale": 0.7563303572643656,
+          "nonuniform_residual_max_m": 0.018301812837904972,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_112": {
+          "best_uniform_scale": 0.7554476960515133,
+          "nonuniform_residual_max_m": 0.01832632420832194,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_113": {
+          "best_uniform_scale": 0.753387660415555,
+          "nonuniform_residual_max_m": 0.018344433200035194,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_114": {
+          "best_uniform_scale": 0.7508816284697774,
+          "nonuniform_residual_max_m": 0.01834111172053529,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_115": {
+          "best_uniform_scale": 0.7489328286880437,
+          "nonuniform_residual_max_m": 0.01830946075427603,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_116": {
+          "best_uniform_scale": 0.7478294049064705,
+          "nonuniform_residual_max_m": 0.018258523319825942,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_117": {
+          "best_uniform_scale": 0.7469776139557356,
+          "nonuniform_residual_max_m": 0.01820592784385254,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_118": {
+          "best_uniform_scale": 0.7455253054259176,
+          "nonuniform_residual_max_m": 0.01816736838372795,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_119": {
+          "best_uniform_scale": 0.7433255520561711,
+          "nonuniform_residual_max_m": 0.01814493466442187,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_120": {
+          "best_uniform_scale": 0.7412166944930175,
+          "nonuniform_residual_max_m": 0.01813183340047715,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_121": {
+          "best_uniform_scale": 0.7401757217247217,
+          "nonuniform_residual_max_m": 0.018125060739163538,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_122": {
+          "best_uniform_scale": 0.7403182387746913,
+          "nonuniform_residual_max_m": 0.01812207451739884,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_123": {
+          "best_uniform_scale": 0.7408686192659346,
+          "nonuniform_residual_max_m": 0.018116875954362777,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_124": {
+          "best_uniform_scale": 0.7410944330863349,
+          "nonuniform_residual_max_m": 0.018108687998452725,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_125": {
+          "best_uniform_scale": 0.7411267645522006,
+          "nonuniform_residual_max_m": 0.01809818353674307,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_126": {
+          "best_uniform_scale": 0.7417856007500179,
+          "nonuniform_residual_max_m": 0.018083784762390313,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_127": {
+          "best_uniform_scale": 0.7437016620822136,
+          "nonuniform_residual_max_m": 0.018060982022754763,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_128": {
+          "best_uniform_scale": 0.7467861098248462,
+          "nonuniform_residual_max_m": 0.018028584358610864,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_129": {
+          "best_uniform_scale": 0.750502421782789,
+          "nonuniform_residual_max_m": 0.0181182350592958,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_130": {
+          "best_uniform_scale": 0.7543452245951225,
+          "nonuniform_residual_max_m": 0.01818497042418124,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_131": {
+          "best_uniform_scale": 0.7579422275527933,
+          "nonuniform_residual_max_m": 0.018250623438163978,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_132": {
+          "best_uniform_scale": 0.7610652997750458,
+          "nonuniform_residual_max_m": 0.018341794990406918,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_133": {
+          "best_uniform_scale": 0.7637996154722657,
+          "nonuniform_residual_max_m": 0.018451056638953404,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_134": {
+          "best_uniform_scale": 0.7664220744338223,
+          "nonuniform_residual_max_m": 0.018542603187709842,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_135": {
+          "best_uniform_scale": 0.7689519500874656,
+          "nonuniform_residual_max_m": 0.01859022584813972,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_136": {
+          "best_uniform_scale": 0.7710491243260207,
+          "nonuniform_residual_max_m": 0.018598547044712456,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_137": {
+          "best_uniform_scale": 0.7724552362991854,
+          "nonuniform_residual_max_m": 0.018584305539798722,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_138": {
+          "best_uniform_scale": 0.7732870775759563,
+          "nonuniform_residual_max_m": 0.018556095741080837,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_139": {
+          "best_uniform_scale": 0.7737718340983138,
+          "nonuniform_residual_max_m": 0.01851821753412921,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_140": {
+          "best_uniform_scale": 0.7740333336942159,
+          "nonuniform_residual_max_m": 0.01847837490883643,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_141": {
+          "best_uniform_scale": 0.7742497857173616,
+          "nonuniform_residual_max_m": 0.018440783662250663,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_142": {
+          "best_uniform_scale": 0.7746644962691858,
+          "nonuniform_residual_max_m": 0.018401648802624012,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_143": {
+          "best_uniform_scale": 0.7753066582693469,
+          "nonuniform_residual_max_m": 0.018383633610233183,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_144": {
+          "best_uniform_scale": 0.7758958663419226,
+          "nonuniform_residual_max_m": 0.018388732811342588,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_145": {
+          "best_uniform_scale": 0.77615123710161,
+          "nonuniform_residual_max_m": 0.018387724705701474,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_146": {
+          "best_uniform_scale": 0.7760511604352778,
+          "nonuniform_residual_max_m": 0.018382211876458353,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_147": {
+          "best_uniform_scale": 0.7757541964329372,
+          "nonuniform_residual_max_m": 0.01837554748413665,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_148": {
+          "best_uniform_scale": 0.7754371900657948,
+          "nonuniform_residual_max_m": 0.01837097105170091,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_149": {
+          "best_uniform_scale": 0.7752290582524912,
+          "nonuniform_residual_max_m": 0.018369499828043565,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_150": {
+          "best_uniform_scale": 0.7751638779886151,
+          "nonuniform_residual_max_m": 0.01837036554733227,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_151": {
+          "best_uniform_scale": 0.7751701618793375,
+          "nonuniform_residual_max_m": 0.018371580550951585,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_152": {
+          "best_uniform_scale": 0.7751654881450593,
+          "nonuniform_residual_max_m": 0.018371751860238796,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_153": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_154": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_155": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_156": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_157": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_158": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_159": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_160": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_161": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_162": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_163": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_164": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_165": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_166": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_167": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_168": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_169": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_170": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_171": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_172": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_173": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_174": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_175": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_176": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_177": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_178": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_179": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_180": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_181": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_182": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_183": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_184": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_185": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_186": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_187": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_188": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_189": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_190": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_191": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_192": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_193": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        }
+      }
+    },
+    {
+      "candidate": "rejected_R85",
+      "body": "scale",
+      "scene_sha256": "b94bdb564b91b5f2214dd480dd26d2b24b8430a14eb0772b8d4b6d5c60f9ae12",
+      "expected_outcome": "RED",
+      "checks": {
+        "Cataphract_Helmet": {
+          "best_uniform_scale": 0.8936519372746843,
+          "nonuniform_residual_max_m": 0.055506451171254925,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume": {
+          "best_uniform_scale": 0.7995199207553381,
+          "nonuniform_residual_max_m": 0.026145747885900687,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/Basis": {
+          "best_uniform_scale": 0.7995199207553381,
+          "nonuniform_residual_max_m": 0.026145747885900687,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_001": {
+          "best_uniform_scale": 0.7995199207553381,
+          "nonuniform_residual_max_m": 0.026145747885900687,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_002": {
+          "best_uniform_scale": 0.7974449687700907,
+          "nonuniform_residual_max_m": 0.026298533718035255,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_003": {
+          "best_uniform_scale": 0.7956603359376568,
+          "nonuniform_residual_max_m": 0.026650245833477745,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_004": {
+          "best_uniform_scale": 0.7975350722411769,
+          "nonuniform_residual_max_m": 0.027047566569554704,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_005": {
+          "best_uniform_scale": 0.8051591543597908,
+          "nonuniform_residual_max_m": 0.027248254234876507,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_006": {
+          "best_uniform_scale": 0.8178133062305026,
+          "nonuniform_residual_max_m": 0.027248610311385084,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_007": {
+          "best_uniform_scale": 0.8323976710836157,
+          "nonuniform_residual_max_m": 0.026537662312113554,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_008": {
+          "best_uniform_scale": 0.8461595397512252,
+          "nonuniform_residual_max_m": 0.025500577124136913,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_009": {
+          "best_uniform_scale": 0.8580285063892678,
+          "nonuniform_residual_max_m": 0.024631269015923513,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_010": {
+          "best_uniform_scale": 0.8685899918466744,
+          "nonuniform_residual_max_m": 0.02434456304075803,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_011": {
+          "best_uniform_scale": 0.8781723167714122,
+          "nonuniform_residual_max_m": 0.0236441672562246,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_012": {
+          "best_uniform_scale": 0.8860209497001509,
+          "nonuniform_residual_max_m": 0.02182074387048126,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_013": {
+          "best_uniform_scale": 0.8899969120219281,
+          "nonuniform_residual_max_m": 0.018383526339216326,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_014": {
+          "best_uniform_scale": 0.8852416056955947,
+          "nonuniform_residual_max_m": 0.014298349709764466,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_015": {
+          "best_uniform_scale": 0.8667376691898683,
+          "nonuniform_residual_max_m": 0.01737477317983632,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_016": {
+          "best_uniform_scale": 0.8376471702640926,
+          "nonuniform_residual_max_m": 0.020833452221095495,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_017": {
+          "best_uniform_scale": 0.8097340161516277,
+          "nonuniform_residual_max_m": 0.022423656356570655,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_018": {
+          "best_uniform_scale": 0.7898039738964389,
+          "nonuniform_residual_max_m": 0.022919272010535105,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_019": {
+          "best_uniform_scale": 0.7764320251711254,
+          "nonuniform_residual_max_m": 0.022861732506377134,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_020": {
+          "best_uniform_scale": 0.7667580869019222,
+          "nonuniform_residual_max_m": 0.022514146087576244,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_021": {
+          "best_uniform_scale": 0.7591335980295751,
+          "nonuniform_residual_max_m": 0.022056210682427083,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_022": {
+          "best_uniform_scale": 0.7525529385767057,
+          "nonuniform_residual_max_m": 0.02155844621408098,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_023": {
+          "best_uniform_scale": 0.7463795789483281,
+          "nonuniform_residual_max_m": 0.02101784449637878,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_024": {
+          "best_uniform_scale": 0.7404075822430591,
+          "nonuniform_residual_max_m": 0.020449964881166658,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_025": {
+          "best_uniform_scale": 0.7348543743258569,
+          "nonuniform_residual_max_m": 0.019943110113560023,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_026": {
+          "best_uniform_scale": 0.7305640185635609,
+          "nonuniform_residual_max_m": 0.01954259164580113,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_027": {
+          "best_uniform_scale": 0.7291323641774539,
+          "nonuniform_residual_max_m": 0.019369772866825168,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_028": {
+          "best_uniform_scale": 0.7321721580428978,
+          "nonuniform_residual_max_m": 0.0193415249267202,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_029": {
+          "best_uniform_scale": 0.7403875260565084,
+          "nonuniform_residual_max_m": 0.019364430933860127,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_030": {
+          "best_uniform_scale": 0.7554386240415194,
+          "nonuniform_residual_max_m": 0.019243289853850973,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_031": {
+          "best_uniform_scale": 0.7856592119581775,
+          "nonuniform_residual_max_m": 0.01875883985408073,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_032": {
+          "best_uniform_scale": 0.8404039836407274,
+          "nonuniform_residual_max_m": 0.0171053245681821,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_033": {
+          "best_uniform_scale": 0.8881570401126148,
+          "nonuniform_residual_max_m": 0.012881695217573725,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_034": {
+          "best_uniform_scale": 0.8932406200241593,
+          "nonuniform_residual_max_m": 0.012745696748702465,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_035": {
+          "best_uniform_scale": 0.8837710317719633,
+          "nonuniform_residual_max_m": 0.01716978652018847,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_036": {
+          "best_uniform_scale": 0.8799726763635942,
+          "nonuniform_residual_max_m": 0.01767029557902195,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_037": {
+          "best_uniform_scale": 0.8815560813575573,
+          "nonuniform_residual_max_m": 0.016461872719715373,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_038": {
+          "best_uniform_scale": 0.8835810372045361,
+          "nonuniform_residual_max_m": 0.016373188830790374,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_039": {
+          "best_uniform_scale": 0.8836059863759961,
+          "nonuniform_residual_max_m": 0.017037766282818598,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_040": {
+          "best_uniform_scale": 0.8797727665431252,
+          "nonuniform_residual_max_m": 0.01778562497532297,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_041": {
+          "best_uniform_scale": 0.8711134417378676,
+          "nonuniform_residual_max_m": 0.018156736347280465,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_042": {
+          "best_uniform_scale": 0.8610661125985553,
+          "nonuniform_residual_max_m": 0.017868729382541793,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_043": {
+          "best_uniform_scale": 0.8629840720664891,
+          "nonuniform_residual_max_m": 0.016871266405755297,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_044": {
+          "best_uniform_scale": 0.8758963277837984,
+          "nonuniform_residual_max_m": 0.01547866495802174,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_045": {
+          "best_uniform_scale": 0.8598572593613906,
+          "nonuniform_residual_max_m": 0.015003139458937454,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_046": {
+          "best_uniform_scale": 0.8243539847306913,
+          "nonuniform_residual_max_m": 0.015397564642484984,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_047": {
+          "best_uniform_scale": 0.7827973002497497,
+          "nonuniform_residual_max_m": 0.017006474194332075,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_048": {
+          "best_uniform_scale": 0.7992400289310301,
+          "nonuniform_residual_max_m": 0.017898622189583352,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_049": {
+          "best_uniform_scale": 0.8199610768359312,
+          "nonuniform_residual_max_m": 0.01815467598707006,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_050": {
+          "best_uniform_scale": 0.8375590329796765,
+          "nonuniform_residual_max_m": 0.018366354826924763,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_051": {
+          "best_uniform_scale": 0.8432602858287758,
+          "nonuniform_residual_max_m": 0.01806031224305264,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_052": {
+          "best_uniform_scale": 0.8417788147540072,
+          "nonuniform_residual_max_m": 0.017710773236789292,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_053": {
+          "best_uniform_scale": 0.8325087932351615,
+          "nonuniform_residual_max_m": 0.017715583186308292,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_054": {
+          "best_uniform_scale": 0.8171276215002774,
+          "nonuniform_residual_max_m": 0.017797561537558116,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_055": {
+          "best_uniform_scale": 0.7982526646271497,
+          "nonuniform_residual_max_m": 0.017845987899391163,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_056": {
+          "best_uniform_scale": 0.7807246369392181,
+          "nonuniform_residual_max_m": 0.01798722358893846,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_057": {
+          "best_uniform_scale": 0.7698356465376822,
+          "nonuniform_residual_max_m": 0.017997024601878416,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_058": {
+          "best_uniform_scale": 0.7668085046557019,
+          "nonuniform_residual_max_m": 0.017996564404290406,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_059": {
+          "best_uniform_scale": 0.7680446159148591,
+          "nonuniform_residual_max_m": 0.018070099829520642,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_060": {
+          "best_uniform_scale": 0.7708569474854884,
+          "nonuniform_residual_max_m": 0.018214079348294807,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_061": {
+          "best_uniform_scale": 0.7732951955349731,
+          "nonuniform_residual_max_m": 0.018359940293517608,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_062": {
+          "best_uniform_scale": 0.7739309255456687,
+          "nonuniform_residual_max_m": 0.018439889012201244,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_063": {
+          "best_uniform_scale": 0.7718788857379203,
+          "nonuniform_residual_max_m": 0.01845770043304327,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_064": {
+          "best_uniform_scale": 0.7665259050130152,
+          "nonuniform_residual_max_m": 0.01844015975587874,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_065": {
+          "best_uniform_scale": 0.7580498839377225,
+          "nonuniform_residual_max_m": 0.01833824405826842,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_066": {
+          "best_uniform_scale": 0.7510645758072504,
+          "nonuniform_residual_max_m": 0.01823267564983628,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_067": {
+          "best_uniform_scale": 0.7463850046768923,
+          "nonuniform_residual_max_m": 0.01813508703645749,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_068": {
+          "best_uniform_scale": 0.7420991805103107,
+          "nonuniform_residual_max_m": 0.018207874998135268,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_069": {
+          "best_uniform_scale": 0.7385495285636832,
+          "nonuniform_residual_max_m": 0.018230901552668006,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_070": {
+          "best_uniform_scale": 0.7352010145744825,
+          "nonuniform_residual_max_m": 0.0181956406766679,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_071": {
+          "best_uniform_scale": 0.7307580457955699,
+          "nonuniform_residual_max_m": 0.01810213625009998,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_072": {
+          "best_uniform_scale": 0.7245873161206603,
+          "nonuniform_residual_max_m": 0.017966853059222385,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_073": {
+          "best_uniform_scale": 0.7178690558212416,
+          "nonuniform_residual_max_m": 0.017837998058448462,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_074": {
+          "best_uniform_scale": 0.7108913042974927,
+          "nonuniform_residual_max_m": 0.01773459206619485,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_075": {
+          "best_uniform_scale": 0.7055946310135596,
+          "nonuniform_residual_max_m": 0.01771815655302432,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_076": {
+          "best_uniform_scale": 0.7020928132536375,
+          "nonuniform_residual_max_m": 0.01777051630686503,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_077": {
+          "best_uniform_scale": 0.7005110894080966,
+          "nonuniform_residual_max_m": 0.017863116908331075,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_078": {
+          "best_uniform_scale": 0.7009486991564011,
+          "nonuniform_residual_max_m": 0.01797899274343603,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_079": {
+          "best_uniform_scale": 0.702314070163279,
+          "nonuniform_residual_max_m": 0.018076142112307982,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_080": {
+          "best_uniform_scale": 0.7024948618670135,
+          "nonuniform_residual_max_m": 0.01808495797847045,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_081": {
+          "best_uniform_scale": 0.7004584471855588,
+          "nonuniform_residual_max_m": 0.017959617220487972,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_082": {
+          "best_uniform_scale": 0.6971237335453018,
+          "nonuniform_residual_max_m": 0.017726540126388014,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_083": {
+          "best_uniform_scale": 0.6940461628570128,
+          "nonuniform_residual_max_m": 0.017481387703080244,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_084": {
+          "best_uniform_scale": 0.6923540072356726,
+          "nonuniform_residual_max_m": 0.01732562875214049,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_085": {
+          "best_uniform_scale": 0.6925850437316109,
+          "nonuniform_residual_max_m": 0.01730690843742378,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_086": {
+          "best_uniform_scale": 0.6947723754727033,
+          "nonuniform_residual_max_m": 0.01742378829666197,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_087": {
+          "best_uniform_scale": 0.6985130435282515,
+          "nonuniform_residual_max_m": 0.017645515192404697,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_088": {
+          "best_uniform_scale": 0.7029516602416384,
+          "nonuniform_residual_max_m": 0.01790376093325561,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_089": {
+          "best_uniform_scale": 0.70688216595818,
+          "nonuniform_residual_max_m": 0.018102622294985896,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_090": {
+          "best_uniform_scale": 0.709266902315659,
+          "nonuniform_residual_max_m": 0.018162142360528755,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_091": {
+          "best_uniform_scale": 0.7101144884384034,
+          "nonuniform_residual_max_m": 0.01807700093932881,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_092": {
+          "best_uniform_scale": 0.7110891698022561,
+          "nonuniform_residual_max_m": 0.01794478928804459,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_093": {
+          "best_uniform_scale": 0.7147064553980744,
+          "nonuniform_residual_max_m": 0.017907744965828674,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_094": {
+          "best_uniform_scale": 0.7218330256876159,
+          "nonuniform_residual_max_m": 0.01800194956397857,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_095": {
+          "best_uniform_scale": 0.7303684313191819,
+          "nonuniform_residual_max_m": 0.018125550818980277,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_096": {
+          "best_uniform_scale": 0.737004993873463,
+          "nonuniform_residual_max_m": 0.018209751335340706,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_097": {
+          "best_uniform_scale": 0.7393769943237045,
+          "nonuniform_residual_max_m": 0.018302335006598575,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_098": {
+          "best_uniform_scale": 0.7375494353432408,
+          "nonuniform_residual_max_m": 0.018314782003781477,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_099": {
+          "best_uniform_scale": 0.7344034738645371,
+          "nonuniform_residual_max_m": 0.01830210556137678,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_100": {
+          "best_uniform_scale": 0.7334832912356367,
+          "nonuniform_residual_max_m": 0.018257059655261833,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_101": {
+          "best_uniform_scale": 0.7367497188022516,
+          "nonuniform_residual_max_m": 0.018264070809557602,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_102": {
+          "best_uniform_scale": 0.744237574960609,
+          "nonuniform_residual_max_m": 0.018223133700382595,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_103": {
+          "best_uniform_scale": 0.7538559325971932,
+          "nonuniform_residual_max_m": 0.018100833981136055,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_104": {
+          "best_uniform_scale": 0.7618307181116429,
+          "nonuniform_residual_max_m": 0.018039620514060457,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_105": {
+          "best_uniform_scale": 0.7654772837664666,
+          "nonuniform_residual_max_m": 0.01815511264385808,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_106": {
+          "best_uniform_scale": 0.764796048600705,
+          "nonuniform_residual_max_m": 0.01821511460608264,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_107": {
+          "best_uniform_scale": 0.761726572925152,
+          "nonuniform_residual_max_m": 0.018229005246741457,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_108": {
+          "best_uniform_scale": 0.7586345386790923,
+          "nonuniform_residual_max_m": 0.01825205259439765,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_109": {
+          "best_uniform_scale": 0.7568691673406709,
+          "nonuniform_residual_max_m": 0.01826386357278189,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_110": {
+          "best_uniform_scale": 0.7564180445004207,
+          "nonuniform_residual_max_m": 0.01827979797282103,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_111": {
+          "best_uniform_scale": 0.7563303572643656,
+          "nonuniform_residual_max_m": 0.018301812837904972,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_112": {
+          "best_uniform_scale": 0.7554476960515133,
+          "nonuniform_residual_max_m": 0.01832632420832194,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_113": {
+          "best_uniform_scale": 0.753387660415555,
+          "nonuniform_residual_max_m": 0.018344433200035194,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_114": {
+          "best_uniform_scale": 0.7508816284697774,
+          "nonuniform_residual_max_m": 0.01834111172053529,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_115": {
+          "best_uniform_scale": 0.7489328286880437,
+          "nonuniform_residual_max_m": 0.01830946075427603,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_116": {
+          "best_uniform_scale": 0.7478294049064705,
+          "nonuniform_residual_max_m": 0.018258523319825942,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_117": {
+          "best_uniform_scale": 0.7469776139557356,
+          "nonuniform_residual_max_m": 0.01820592784385254,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_118": {
+          "best_uniform_scale": 0.7455253054259176,
+          "nonuniform_residual_max_m": 0.01816736838372795,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_119": {
+          "best_uniform_scale": 0.7433255520561711,
+          "nonuniform_residual_max_m": 0.01814493466442187,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_120": {
+          "best_uniform_scale": 0.7412166944930175,
+          "nonuniform_residual_max_m": 0.01813183340047715,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_121": {
+          "best_uniform_scale": 0.7401757217247217,
+          "nonuniform_residual_max_m": 0.018125060739163538,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_122": {
+          "best_uniform_scale": 0.7403182387746913,
+          "nonuniform_residual_max_m": 0.01812207451739884,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_123": {
+          "best_uniform_scale": 0.7408686192659346,
+          "nonuniform_residual_max_m": 0.018116875954362777,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_124": {
+          "best_uniform_scale": 0.7410944330863349,
+          "nonuniform_residual_max_m": 0.018108687998452725,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_125": {
+          "best_uniform_scale": 0.7411267645522006,
+          "nonuniform_residual_max_m": 0.01809818353674307,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_126": {
+          "best_uniform_scale": 0.7417856007500179,
+          "nonuniform_residual_max_m": 0.018083784762390313,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_127": {
+          "best_uniform_scale": 0.7437016620822136,
+          "nonuniform_residual_max_m": 0.018060982022754763,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_128": {
+          "best_uniform_scale": 0.7467861098248462,
+          "nonuniform_residual_max_m": 0.018028584358610864,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_129": {
+          "best_uniform_scale": 0.750502421782789,
+          "nonuniform_residual_max_m": 0.0181182350592958,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_130": {
+          "best_uniform_scale": 0.7543452245951225,
+          "nonuniform_residual_max_m": 0.01818497042418124,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_131": {
+          "best_uniform_scale": 0.7579422275527933,
+          "nonuniform_residual_max_m": 0.018250623438163978,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_132": {
+          "best_uniform_scale": 0.7610652997750458,
+          "nonuniform_residual_max_m": 0.018341794990406918,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_133": {
+          "best_uniform_scale": 0.7637996154722657,
+          "nonuniform_residual_max_m": 0.018451056638953404,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_134": {
+          "best_uniform_scale": 0.7664220744338223,
+          "nonuniform_residual_max_m": 0.018542603187709842,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_135": {
+          "best_uniform_scale": 0.7689519500874656,
+          "nonuniform_residual_max_m": 0.01859022584813972,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_136": {
+          "best_uniform_scale": 0.7710491243260207,
+          "nonuniform_residual_max_m": 0.018598547044712456,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_137": {
+          "best_uniform_scale": 0.7724552362991854,
+          "nonuniform_residual_max_m": 0.018584305539798722,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_138": {
+          "best_uniform_scale": 0.7732870775759563,
+          "nonuniform_residual_max_m": 0.018556095741080837,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_139": {
+          "best_uniform_scale": 0.7737718340983138,
+          "nonuniform_residual_max_m": 0.01851821753412921,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_140": {
+          "best_uniform_scale": 0.7740333336942159,
+          "nonuniform_residual_max_m": 0.01847837490883643,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_141": {
+          "best_uniform_scale": 0.7742497857173616,
+          "nonuniform_residual_max_m": 0.018440783662250663,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_142": {
+          "best_uniform_scale": 0.7746644962691858,
+          "nonuniform_residual_max_m": 0.018401648802624012,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_143": {
+          "best_uniform_scale": 0.7753066582693469,
+          "nonuniform_residual_max_m": 0.018383633610233183,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_144": {
+          "best_uniform_scale": 0.7758958663419226,
+          "nonuniform_residual_max_m": 0.018388732811342588,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_145": {
+          "best_uniform_scale": 0.77615123710161,
+          "nonuniform_residual_max_m": 0.018387724705701474,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_146": {
+          "best_uniform_scale": 0.7760511604352778,
+          "nonuniform_residual_max_m": 0.018382211876458353,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_147": {
+          "best_uniform_scale": 0.7757541964329372,
+          "nonuniform_residual_max_m": 0.01837554748413665,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_148": {
+          "best_uniform_scale": 0.7754371900657948,
+          "nonuniform_residual_max_m": 0.01837097105170091,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_149": {
+          "best_uniform_scale": 0.7752290582524912,
+          "nonuniform_residual_max_m": 0.018369499828043565,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_150": {
+          "best_uniform_scale": 0.7751638779886151,
+          "nonuniform_residual_max_m": 0.01837036554733227,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_151": {
+          "best_uniform_scale": 0.7751701618793375,
+          "nonuniform_residual_max_m": 0.018371580550951585,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_152": {
+          "best_uniform_scale": 0.7751654881450593,
+          "nonuniform_residual_max_m": 0.018371751860238796,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_153": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_154": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_155": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_156": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_157": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_158": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_159": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_160": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_161": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_162": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_163": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_164": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_165": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_166": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_167": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_168": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_169": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_170": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_171": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_172": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_173": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_174": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_175": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_176": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_177": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_178": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_179": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_180": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_181": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_182": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_183": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_184": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_185": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_186": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_187": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_188": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_189": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_190": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_191": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_192": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_193": {
+          "best_uniform_scale": 0.7751516829159454,
+          "nonuniform_residual_max_m": 0.018371433861010613,
+          "passes_2micrometer_bound": false
+        }
+      }
+    },
+    {
+      "candidate": "proposed_R87",
+      "body": "lamellar",
+      "scene_sha256": "b433c8837684f0a58e6f04989d8374c530bbec12d961846efdc0b557a89c1614",
+      "expected_outcome": "GREEN",
+      "checks": {
+        "Cataphract_Helmet": {
+          "best_uniform_scale": 0.8499999784141598,
+          "nonuniform_residual_max_m": 3.124676659064267e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume": {
+          "best_uniform_scale": 0.8499999685072307,
+          "nonuniform_residual_max_m": 1.6288775041369615e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/Basis": {
+          "best_uniform_scale": 0.8499999685072307,
+          "nonuniform_residual_max_m": 1.6288775041369615e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_001": {
+          "best_uniform_scale": 0.8499999685072307,
+          "nonuniform_residual_max_m": 1.6288775041369615e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_002": {
+          "best_uniform_scale": 0.8499999867299393,
+          "nonuniform_residual_max_m": 1.158832055126394e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_003": {
+          "best_uniform_scale": 0.8500000601651926,
+          "nonuniform_residual_max_m": 1.88931368150014e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_004": {
+          "best_uniform_scale": 0.8499999526108284,
+          "nonuniform_residual_max_m": 1.8099486982697218e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_005": {
+          "best_uniform_scale": 0.8500001593948611,
+          "nonuniform_residual_max_m": 2.0551691847763454e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_006": {
+          "best_uniform_scale": 0.8499999829332172,
+          "nonuniform_residual_max_m": 1.7627981104169876e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_007": {
+          "best_uniform_scale": 0.8499999654953111,
+          "nonuniform_residual_max_m": 1.4763930548733923e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_008": {
+          "best_uniform_scale": 0.8499999590352567,
+          "nonuniform_residual_max_m": 1.6912039899343675e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_009": {
+          "best_uniform_scale": 0.8500000224217167,
+          "nonuniform_residual_max_m": 1.6819348668213437e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_010": {
+          "best_uniform_scale": 0.8500000699717062,
+          "nonuniform_residual_max_m": 1.6832411137731604e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_011": {
+          "best_uniform_scale": 0.8499999750205515,
+          "nonuniform_residual_max_m": 1.623761052609431e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_012": {
+          "best_uniform_scale": 0.8499999979876555,
+          "nonuniform_residual_max_m": 1.786893260773512e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_013": {
+          "best_uniform_scale": 0.8499999647167289,
+          "nonuniform_residual_max_m": 1.9153574172522015e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_014": {
+          "best_uniform_scale": 0.8499999497027697,
+          "nonuniform_residual_max_m": 1.838448714325437e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_015": {
+          "best_uniform_scale": 0.8499999727891958,
+          "nonuniform_residual_max_m": 1.7060728316342112e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_016": {
+          "best_uniform_scale": 0.8500002083404958,
+          "nonuniform_residual_max_m": 1.8734807996763166e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_017": {
+          "best_uniform_scale": 0.8500000782435791,
+          "nonuniform_residual_max_m": 1.83652188661412e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_018": {
+          "best_uniform_scale": 0.8500000535724398,
+          "nonuniform_residual_max_m": 1.8014956546037315e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_019": {
+          "best_uniform_scale": 0.8499999379594402,
+          "nonuniform_residual_max_m": 1.9869829785133502e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_020": {
+          "best_uniform_scale": 0.8499999495747642,
+          "nonuniform_residual_max_m": 1.8704793900480242e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_021": {
+          "best_uniform_scale": 0.8500001439038822,
+          "nonuniform_residual_max_m": 1.68812001495065e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_022": {
+          "best_uniform_scale": 0.849999953484768,
+          "nonuniform_residual_max_m": 1.6656340017606165e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_023": {
+          "best_uniform_scale": 0.8499999629243716,
+          "nonuniform_residual_max_m": 1.7847234878302172e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_024": {
+          "best_uniform_scale": 0.8499999685579924,
+          "nonuniform_residual_max_m": 1.781900422703757e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_025": {
+          "best_uniform_scale": 0.8500000501994821,
+          "nonuniform_residual_max_m": 1.7154641463215852e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_026": {
+          "best_uniform_scale": 0.8499999597871785,
+          "nonuniform_residual_max_m": 1.4992331534113724e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_027": {
+          "best_uniform_scale": 0.8500000817331951,
+          "nonuniform_residual_max_m": 8.714560104232375e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_028": {
+          "best_uniform_scale": 0.850000009390284,
+          "nonuniform_residual_max_m": 7.818072069441797e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_029": {
+          "best_uniform_scale": 0.8500000467942035,
+          "nonuniform_residual_max_m": 7.459838320490852e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_030": {
+          "best_uniform_scale": 0.8500000937218218,
+          "nonuniform_residual_max_m": 7.280452016447904e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_031": {
+          "best_uniform_scale": 0.8500000729872592,
+          "nonuniform_residual_max_m": 7.612405901923092e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_032": {
+          "best_uniform_scale": 0.8500000322623286,
+          "nonuniform_residual_max_m": 7.08167882689261e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_033": {
+          "best_uniform_scale": 0.8500000401907026,
+          "nonuniform_residual_max_m": 7.895222698797725e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_034": {
+          "best_uniform_scale": 0.8499999402794485,
+          "nonuniform_residual_max_m": 8.04917733610098e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_035": {
+          "best_uniform_scale": 0.850000028951941,
+          "nonuniform_residual_max_m": 8.193465936857308e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_036": {
+          "best_uniform_scale": 0.849999938131545,
+          "nonuniform_residual_max_m": 8.242206158342456e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_037": {
+          "best_uniform_scale": 0.8500000071434922,
+          "nonuniform_residual_max_m": 9.411841390173175e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_038": {
+          "best_uniform_scale": 0.8500001361479392,
+          "nonuniform_residual_max_m": 9.749821743834137e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_039": {
+          "best_uniform_scale": 0.8500001063158558,
+          "nonuniform_residual_max_m": 9.275434259592493e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_040": {
+          "best_uniform_scale": 0.8499999668087608,
+          "nonuniform_residual_max_m": 8.921998641251295e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_041": {
+          "best_uniform_scale": 0.8500001211498206,
+          "nonuniform_residual_max_m": 1.6536381967953687e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_042": {
+          "best_uniform_scale": 0.8500005097385686,
+          "nonuniform_residual_max_m": 1.3515396928968645e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_043": {
+          "best_uniform_scale": 0.8500001701706181,
+          "nonuniform_residual_max_m": 1.2549975983607168e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_044": {
+          "best_uniform_scale": 0.8500001736334565,
+          "nonuniform_residual_max_m": 1.2217192763031855e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_045": {
+          "best_uniform_scale": 0.8499999777060113,
+          "nonuniform_residual_max_m": 1.2028945160906867e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_046": {
+          "best_uniform_scale": 0.8500000759836833,
+          "nonuniform_residual_max_m": 1.1621733388407561e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_047": {
+          "best_uniform_scale": 0.8499999797383021,
+          "nonuniform_residual_max_m": 1.1863959470492428e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_048": {
+          "best_uniform_scale": 0.8499998564186435,
+          "nonuniform_residual_max_m": 1.3039307255205064e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_049": {
+          "best_uniform_scale": 0.8500000363985731,
+          "nonuniform_residual_max_m": 1.270502970145182e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_050": {
+          "best_uniform_scale": 0.8499999737419467,
+          "nonuniform_residual_max_m": 1.2586766479462522e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_051": {
+          "best_uniform_scale": 0.8500000257015364,
+          "nonuniform_residual_max_m": 1.3254029453934196e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_052": {
+          "best_uniform_scale": 0.8499998887251473,
+          "nonuniform_residual_max_m": 1.2487970921561977e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_053": {
+          "best_uniform_scale": 0.8499998633037198,
+          "nonuniform_residual_max_m": 1.1956764789504883e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_054": {
+          "best_uniform_scale": 0.850000011986939,
+          "nonuniform_residual_max_m": 1.1629411489646132e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_055": {
+          "best_uniform_scale": 0.8500000137809143,
+          "nonuniform_residual_max_m": 1.3484064068949234e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_056": {
+          "best_uniform_scale": 0.8500000275971844,
+          "nonuniform_residual_max_m": 1.1702676678531453e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_057": {
+          "best_uniform_scale": 0.8500000390704019,
+          "nonuniform_residual_max_m": 1.216465655175471e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_058": {
+          "best_uniform_scale": 0.850000028641088,
+          "nonuniform_residual_max_m": 1.241282654021417e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_059": {
+          "best_uniform_scale": 0.8500001677432992,
+          "nonuniform_residual_max_m": 1.4249083404467094e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_060": {
+          "best_uniform_scale": 0.8500001183544496,
+          "nonuniform_residual_max_m": 1.2978048350821126e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_061": {
+          "best_uniform_scale": 0.8499999083336524,
+          "nonuniform_residual_max_m": 1.3157980011047767e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_062": {
+          "best_uniform_scale": 0.8499999996052037,
+          "nonuniform_residual_max_m": 1.177077430569064e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_063": {
+          "best_uniform_scale": 0.8500000430862635,
+          "nonuniform_residual_max_m": 1.2804561195976652e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_064": {
+          "best_uniform_scale": 0.8500000240350838,
+          "nonuniform_residual_max_m": 1.232343749470739e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_065": {
+          "best_uniform_scale": 0.8500000565419645,
+          "nonuniform_residual_max_m": 1.195311056546952e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_066": {
+          "best_uniform_scale": 0.8500001427890742,
+          "nonuniform_residual_max_m": 1.2480985001339787e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_067": {
+          "best_uniform_scale": 0.8500000981581521,
+          "nonuniform_residual_max_m": 1.3815425119292384e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_068": {
+          "best_uniform_scale": 0.8500000570658925,
+          "nonuniform_residual_max_m": 1.3082987288985925e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_069": {
+          "best_uniform_scale": 0.8500000267001877,
+          "nonuniform_residual_max_m": 1.2055514361734045e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_070": {
+          "best_uniform_scale": 0.850000054820176,
+          "nonuniform_residual_max_m": 1.2994736286616963e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_071": {
+          "best_uniform_scale": 0.849999927184115,
+          "nonuniform_residual_max_m": 1.1822835063537084e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_072": {
+          "best_uniform_scale": 0.8500000310279157,
+          "nonuniform_residual_max_m": 1.1780604884225685e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_073": {
+          "best_uniform_scale": 0.8500000173353018,
+          "nonuniform_residual_max_m": 1.152260988442991e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_074": {
+          "best_uniform_scale": 0.8500000576780978,
+          "nonuniform_residual_max_m": 1.239269812825432e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_075": {
+          "best_uniform_scale": 0.8500001231407814,
+          "nonuniform_residual_max_m": 1.1725562158317818e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_076": {
+          "best_uniform_scale": 0.8499999885754214,
+          "nonuniform_residual_max_m": 1.235488735520855e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_077": {
+          "best_uniform_scale": 0.8500000207413297,
+          "nonuniform_residual_max_m": 1.2844175845032173e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_078": {
+          "best_uniform_scale": 0.8500000546948171,
+          "nonuniform_residual_max_m": 1.3563601597959512e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_079": {
+          "best_uniform_scale": 0.8499999693035118,
+          "nonuniform_residual_max_m": 1.2054139875740027e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_080": {
+          "best_uniform_scale": 0.8499999606096701,
+          "nonuniform_residual_max_m": 1.0431629649870614e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_081": {
+          "best_uniform_scale": 0.8500000254964932,
+          "nonuniform_residual_max_m": 1.1771679091491155e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_082": {
+          "best_uniform_scale": 0.8500000477536541,
+          "nonuniform_residual_max_m": 1.279449258230053e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_083": {
+          "best_uniform_scale": 0.8500000182325278,
+          "nonuniform_residual_max_m": 1.1830055125791568e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_084": {
+          "best_uniform_scale": 0.850000110131958,
+          "nonuniform_residual_max_m": 1.20762456542429e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_085": {
+          "best_uniform_scale": 0.8500000976867972,
+          "nonuniform_residual_max_m": 1.1035430822388054e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_086": {
+          "best_uniform_scale": 0.8500000095791683,
+          "nonuniform_residual_max_m": 1.1715076077340562e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_087": {
+          "best_uniform_scale": 0.8500000630253209,
+          "nonuniform_residual_max_m": 1.1896148623883616e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_088": {
+          "best_uniform_scale": 0.8500000375494909,
+          "nonuniform_residual_max_m": 1.2315970995177183e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_089": {
+          "best_uniform_scale": 0.8500000216399203,
+          "nonuniform_residual_max_m": 1.23860504464009e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_090": {
+          "best_uniform_scale": 0.8500000290376414,
+          "nonuniform_residual_max_m": 1.282940758505288e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_091": {
+          "best_uniform_scale": 0.8500000439202483,
+          "nonuniform_residual_max_m": 1.2346762076297864e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_092": {
+          "best_uniform_scale": 0.8500000183398352,
+          "nonuniform_residual_max_m": 1.2408457486092652e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_093": {
+          "best_uniform_scale": 0.8499999712194007,
+          "nonuniform_residual_max_m": 1.2084458947914845e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_094": {
+          "best_uniform_scale": 0.849999982499996,
+          "nonuniform_residual_max_m": 1.205935025003578e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_095": {
+          "best_uniform_scale": 0.8500000450930386,
+          "nonuniform_residual_max_m": 1.201118290903341e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_096": {
+          "best_uniform_scale": 0.8500000732730365,
+          "nonuniform_residual_max_m": 1.3160109099555808e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_097": {
+          "best_uniform_scale": 0.8500000169018789,
+          "nonuniform_residual_max_m": 1.2735182339080698e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_098": {
+          "best_uniform_scale": 0.849999890564454,
+          "nonuniform_residual_max_m": 1.2107588244066922e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_099": {
+          "best_uniform_scale": 0.8499999952876728,
+          "nonuniform_residual_max_m": 1.236526319342863e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_100": {
+          "best_uniform_scale": 0.8500001192369255,
+          "nonuniform_residual_max_m": 1.2477540109165672e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_101": {
+          "best_uniform_scale": 0.8499999687220975,
+          "nonuniform_residual_max_m": 1.199437686434994e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_102": {
+          "best_uniform_scale": 0.8500000082889666,
+          "nonuniform_residual_max_m": 1.2119446134349438e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_103": {
+          "best_uniform_scale": 0.8499999491163588,
+          "nonuniform_residual_max_m": 1.2310601866827948e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_104": {
+          "best_uniform_scale": 0.8500000450141679,
+          "nonuniform_residual_max_m": 1.1916774042212673e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_105": {
+          "best_uniform_scale": 0.8500000148996136,
+          "nonuniform_residual_max_m": 1.2023688412728965e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_106": {
+          "best_uniform_scale": 0.8499999504069484,
+          "nonuniform_residual_max_m": 1.1857109036515926e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_107": {
+          "best_uniform_scale": 0.8500000150424107,
+          "nonuniform_residual_max_m": 1.3353648272960884e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_108": {
+          "best_uniform_scale": 0.8499999711054618,
+          "nonuniform_residual_max_m": 1.1728734740925538e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_109": {
+          "best_uniform_scale": 0.8500000581666157,
+          "nonuniform_residual_max_m": 1.2319308482175626e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_110": {
+          "best_uniform_scale": 0.8500000097082843,
+          "nonuniform_residual_max_m": 1.1699893115096376e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_111": {
+          "best_uniform_scale": 0.8499999446233676,
+          "nonuniform_residual_max_m": 1.1661195501526205e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_112": {
+          "best_uniform_scale": 0.8500000276971479,
+          "nonuniform_residual_max_m": 1.2681247373749134e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_113": {
+          "best_uniform_scale": 0.850000191940643,
+          "nonuniform_residual_max_m": 1.2925994860735934e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_114": {
+          "best_uniform_scale": 0.8500000418737678,
+          "nonuniform_residual_max_m": 1.2799656527149856e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_115": {
+          "best_uniform_scale": 0.8499999828636451,
+          "nonuniform_residual_max_m": 1.3336025778152485e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_116": {
+          "best_uniform_scale": 0.8499999874556202,
+          "nonuniform_residual_max_m": 1.3135255270179053e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_117": {
+          "best_uniform_scale": 0.8500000524239147,
+          "nonuniform_residual_max_m": 1.269633563203833e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_118": {
+          "best_uniform_scale": 0.8500000159003127,
+          "nonuniform_residual_max_m": 1.2997413378064772e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_119": {
+          "best_uniform_scale": 0.8500000978856705,
+          "nonuniform_residual_max_m": 1.2773724085162535e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_120": {
+          "best_uniform_scale": 0.8499999520386425,
+          "nonuniform_residual_max_m": 1.2760109339204173e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_121": {
+          "best_uniform_scale": 0.8499999973457106,
+          "nonuniform_residual_max_m": 1.2191364882844397e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_122": {
+          "best_uniform_scale": 0.8500000921286793,
+          "nonuniform_residual_max_m": 1.2700595159325277e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_123": {
+          "best_uniform_scale": 0.8499999905652227,
+          "nonuniform_residual_max_m": 1.2298456475678116e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_124": {
+          "best_uniform_scale": 0.8500000284642961,
+          "nonuniform_residual_max_m": 1.2095517783574345e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_125": {
+          "best_uniform_scale": 0.8500000068064232,
+          "nonuniform_residual_max_m": 1.3245739426673338e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_126": {
+          "best_uniform_scale": 0.8499999903088881,
+          "nonuniform_residual_max_m": 1.3948874678930095e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_127": {
+          "best_uniform_scale": 0.8499999795443244,
+          "nonuniform_residual_max_m": 1.3861104005510202e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_128": {
+          "best_uniform_scale": 0.8500000532453711,
+          "nonuniform_residual_max_m": 1.206544228716493e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_129": {
+          "best_uniform_scale": 0.8500000339318423,
+          "nonuniform_residual_max_m": 1.4130741285240215e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_130": {
+          "best_uniform_scale": 0.8500000646761202,
+          "nonuniform_residual_max_m": 1.237787390502215e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_131": {
+          "best_uniform_scale": 0.8499999441965269,
+          "nonuniform_residual_max_m": 1.2887135879669962e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_132": {
+          "best_uniform_scale": 0.8499999852176449,
+          "nonuniform_residual_max_m": 1.2064746001412206e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_133": {
+          "best_uniform_scale": 0.8500000055495883,
+          "nonuniform_residual_max_m": 1.1844306930026542e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_134": {
+          "best_uniform_scale": 0.84999997003279,
+          "nonuniform_residual_max_m": 1.1910781521650459e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_135": {
+          "best_uniform_scale": 0.8500000158705063,
+          "nonuniform_residual_max_m": 1.2608896379235484e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_136": {
+          "best_uniform_scale": 0.8499999808961325,
+          "nonuniform_residual_max_m": 1.2259486566416473e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_137": {
+          "best_uniform_scale": 0.8499999926383826,
+          "nonuniform_residual_max_m": 1.283488357358089e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_138": {
+          "best_uniform_scale": 0.8499999500336399,
+          "nonuniform_residual_max_m": 1.2212223290024044e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_139": {
+          "best_uniform_scale": 0.8499998871784449,
+          "nonuniform_residual_max_m": 1.2116593504908094e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_140": {
+          "best_uniform_scale": 0.8499999981614221,
+          "nonuniform_residual_max_m": 1.1755516909670419e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_141": {
+          "best_uniform_scale": 0.8499999467549362,
+          "nonuniform_residual_max_m": 1.195303925168691e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_142": {
+          "best_uniform_scale": 0.850000064578845,
+          "nonuniform_residual_max_m": 1.2070287248038863e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_143": {
+          "best_uniform_scale": 0.8499999049125647,
+          "nonuniform_residual_max_m": 1.3320082980336172e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_144": {
+          "best_uniform_scale": 0.8500000679178357,
+          "nonuniform_residual_max_m": 1.2203552274452585e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_145": {
+          "best_uniform_scale": 0.8500000247375283,
+          "nonuniform_residual_max_m": 1.1970325154928444e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_146": {
+          "best_uniform_scale": 0.8500000623861674,
+          "nonuniform_residual_max_m": 1.1514502380885024e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_147": {
+          "best_uniform_scale": 0.850000043516335,
+          "nonuniform_residual_max_m": 1.2818657578255625e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_148": {
+          "best_uniform_scale": 0.8500000653854527,
+          "nonuniform_residual_max_m": 1.2198391002038997e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_149": {
+          "best_uniform_scale": 0.8499999053135938,
+          "nonuniform_residual_max_m": 1.1958533502485602e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_150": {
+          "best_uniform_scale": 0.8499999583578246,
+          "nonuniform_residual_max_m": 1.2681347463152229e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_151": {
+          "best_uniform_scale": 0.8499999560335576,
+          "nonuniform_residual_max_m": 1.263869864775865e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_152": {
+          "best_uniform_scale": 0.8499999566572555,
+          "nonuniform_residual_max_m": 1.1916121413834953e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_153": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_154": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_155": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_156": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_157": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_158": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_159": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_160": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_161": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_162": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_163": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_164": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_165": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_166": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_167": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_168": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_169": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_170": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_171": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_172": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_173": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_174": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_175": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_176": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_177": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_178": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_179": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_180": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_181": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_182": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_183": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_184": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_185": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_186": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_187": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_188": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_189": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_190": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_191": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_192": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_193": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        }
+      }
+    },
+    {
+      "candidate": "proposed_R87",
+      "body": "scale",
+      "scene_sha256": "f055e626c0d60f5d023544a777e18e46c2823979fc359947920f32aa02cf50a2",
+      "expected_outcome": "GREEN",
+      "checks": {
+        "Cataphract_Helmet": {
+          "best_uniform_scale": 0.8499999784141598,
+          "nonuniform_residual_max_m": 3.124676659064267e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume": {
+          "best_uniform_scale": 0.8499999685072307,
+          "nonuniform_residual_max_m": 1.6288775041369615e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/Basis": {
+          "best_uniform_scale": 0.8499999685072307,
+          "nonuniform_residual_max_m": 1.6288775041369615e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_001": {
+          "best_uniform_scale": 0.8499999685072307,
+          "nonuniform_residual_max_m": 1.6288775041369615e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_002": {
+          "best_uniform_scale": 0.8499999867299393,
+          "nonuniform_residual_max_m": 1.158832055126394e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_003": {
+          "best_uniform_scale": 0.8500000601651926,
+          "nonuniform_residual_max_m": 1.88931368150014e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_004": {
+          "best_uniform_scale": 0.8499999526108284,
+          "nonuniform_residual_max_m": 1.8099486982697218e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_005": {
+          "best_uniform_scale": 0.8500001593948611,
+          "nonuniform_residual_max_m": 2.0551691847763454e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_006": {
+          "best_uniform_scale": 0.8499999829332172,
+          "nonuniform_residual_max_m": 1.7627981104169876e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_007": {
+          "best_uniform_scale": 0.8499999654953111,
+          "nonuniform_residual_max_m": 1.4763930548733923e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_008": {
+          "best_uniform_scale": 0.8499999590352567,
+          "nonuniform_residual_max_m": 1.6912039899343675e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_009": {
+          "best_uniform_scale": 0.8500000224217167,
+          "nonuniform_residual_max_m": 1.6819348668213437e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_010": {
+          "best_uniform_scale": 0.8500000699717062,
+          "nonuniform_residual_max_m": 1.6832411137731604e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_011": {
+          "best_uniform_scale": 0.8499999750205515,
+          "nonuniform_residual_max_m": 1.623761052609431e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_012": {
+          "best_uniform_scale": 0.8499999979876555,
+          "nonuniform_residual_max_m": 1.786893260773512e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_013": {
+          "best_uniform_scale": 0.8499999647167289,
+          "nonuniform_residual_max_m": 1.9153574172522015e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_014": {
+          "best_uniform_scale": 0.8499999497027697,
+          "nonuniform_residual_max_m": 1.838448714325437e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_015": {
+          "best_uniform_scale": 0.8499999727891958,
+          "nonuniform_residual_max_m": 1.7060728316342112e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_016": {
+          "best_uniform_scale": 0.8500002083404958,
+          "nonuniform_residual_max_m": 1.8734807996763166e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_017": {
+          "best_uniform_scale": 0.8500000782435791,
+          "nonuniform_residual_max_m": 1.83652188661412e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_018": {
+          "best_uniform_scale": 0.8500000535724398,
+          "nonuniform_residual_max_m": 1.8014956546037315e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_019": {
+          "best_uniform_scale": 0.8499999379594402,
+          "nonuniform_residual_max_m": 1.9869829785133502e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_020": {
+          "best_uniform_scale": 0.8499999495747642,
+          "nonuniform_residual_max_m": 1.8704793900480242e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_021": {
+          "best_uniform_scale": 0.8500001439038822,
+          "nonuniform_residual_max_m": 1.68812001495065e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_022": {
+          "best_uniform_scale": 0.849999953484768,
+          "nonuniform_residual_max_m": 1.6656340017606165e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_023": {
+          "best_uniform_scale": 0.8499999629243716,
+          "nonuniform_residual_max_m": 1.7847234878302172e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_024": {
+          "best_uniform_scale": 0.8499999685579924,
+          "nonuniform_residual_max_m": 1.781900422703757e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_025": {
+          "best_uniform_scale": 0.8500000501994821,
+          "nonuniform_residual_max_m": 1.7154641463215852e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_026": {
+          "best_uniform_scale": 0.8499999597871785,
+          "nonuniform_residual_max_m": 1.4992331534113724e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_027": {
+          "best_uniform_scale": 0.8500000817331951,
+          "nonuniform_residual_max_m": 8.714560104232375e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_028": {
+          "best_uniform_scale": 0.850000009390284,
+          "nonuniform_residual_max_m": 7.818072069441797e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_029": {
+          "best_uniform_scale": 0.8500000467942035,
+          "nonuniform_residual_max_m": 7.459838320490852e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_030": {
+          "best_uniform_scale": 0.8500000937218218,
+          "nonuniform_residual_max_m": 7.280452016447904e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_031": {
+          "best_uniform_scale": 0.8500000729872592,
+          "nonuniform_residual_max_m": 7.612405901923092e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_032": {
+          "best_uniform_scale": 0.8500000322623286,
+          "nonuniform_residual_max_m": 7.08167882689261e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_033": {
+          "best_uniform_scale": 0.8500000401907026,
+          "nonuniform_residual_max_m": 7.895222698797725e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_034": {
+          "best_uniform_scale": 0.8499999402794485,
+          "nonuniform_residual_max_m": 8.04917733610098e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_035": {
+          "best_uniform_scale": 0.850000028951941,
+          "nonuniform_residual_max_m": 8.193465936857308e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_036": {
+          "best_uniform_scale": 0.849999938131545,
+          "nonuniform_residual_max_m": 8.242206158342456e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_037": {
+          "best_uniform_scale": 0.8500000071434922,
+          "nonuniform_residual_max_m": 9.411841390173175e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_038": {
+          "best_uniform_scale": 0.8500001361479392,
+          "nonuniform_residual_max_m": 9.749821743834137e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_039": {
+          "best_uniform_scale": 0.8500001063158558,
+          "nonuniform_residual_max_m": 9.275434259592493e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_040": {
+          "best_uniform_scale": 0.8499999668087608,
+          "nonuniform_residual_max_m": 8.921998641251295e-08,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_041": {
+          "best_uniform_scale": 0.8500001211498206,
+          "nonuniform_residual_max_m": 1.6536381967953687e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_042": {
+          "best_uniform_scale": 0.8500005097385686,
+          "nonuniform_residual_max_m": 1.3515396928968645e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_043": {
+          "best_uniform_scale": 0.8500001701706181,
+          "nonuniform_residual_max_m": 1.2549975983607168e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_044": {
+          "best_uniform_scale": 0.8500001736334565,
+          "nonuniform_residual_max_m": 1.2217192763031855e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_045": {
+          "best_uniform_scale": 0.8499999777060113,
+          "nonuniform_residual_max_m": 1.2028945160906867e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_046": {
+          "best_uniform_scale": 0.8500000759836833,
+          "nonuniform_residual_max_m": 1.1621733388407561e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_047": {
+          "best_uniform_scale": 0.8499999797383021,
+          "nonuniform_residual_max_m": 1.1863959470492428e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_048": {
+          "best_uniform_scale": 0.8499998564186435,
+          "nonuniform_residual_max_m": 1.3039307255205064e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_049": {
+          "best_uniform_scale": 0.8500000363985731,
+          "nonuniform_residual_max_m": 1.270502970145182e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_050": {
+          "best_uniform_scale": 0.8499999737419467,
+          "nonuniform_residual_max_m": 1.2586766479462522e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_051": {
+          "best_uniform_scale": 0.8500000257015364,
+          "nonuniform_residual_max_m": 1.3254029453934196e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_052": {
+          "best_uniform_scale": 0.8499998887251473,
+          "nonuniform_residual_max_m": 1.2487970921561977e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_053": {
+          "best_uniform_scale": 0.8499998633037198,
+          "nonuniform_residual_max_m": 1.1956764789504883e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_054": {
+          "best_uniform_scale": 0.850000011986939,
+          "nonuniform_residual_max_m": 1.1629411489646132e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_055": {
+          "best_uniform_scale": 0.8500000137809143,
+          "nonuniform_residual_max_m": 1.3484064068949234e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_056": {
+          "best_uniform_scale": 0.8500000275971844,
+          "nonuniform_residual_max_m": 1.1702676678531453e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_057": {
+          "best_uniform_scale": 0.8500000390704019,
+          "nonuniform_residual_max_m": 1.216465655175471e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_058": {
+          "best_uniform_scale": 0.850000028641088,
+          "nonuniform_residual_max_m": 1.241282654021417e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_059": {
+          "best_uniform_scale": 0.8500001677432992,
+          "nonuniform_residual_max_m": 1.4249083404467094e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_060": {
+          "best_uniform_scale": 0.8500001183544496,
+          "nonuniform_residual_max_m": 1.2978048350821126e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_061": {
+          "best_uniform_scale": 0.8499999083336524,
+          "nonuniform_residual_max_m": 1.3157980011047767e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_062": {
+          "best_uniform_scale": 0.8499999996052037,
+          "nonuniform_residual_max_m": 1.177077430569064e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_063": {
+          "best_uniform_scale": 0.8500000430862635,
+          "nonuniform_residual_max_m": 1.2804561195976652e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_064": {
+          "best_uniform_scale": 0.8500000240350838,
+          "nonuniform_residual_max_m": 1.232343749470739e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_065": {
+          "best_uniform_scale": 0.8500000565419645,
+          "nonuniform_residual_max_m": 1.195311056546952e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_066": {
+          "best_uniform_scale": 0.8500001427890742,
+          "nonuniform_residual_max_m": 1.2480985001339787e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_067": {
+          "best_uniform_scale": 0.8500000981581521,
+          "nonuniform_residual_max_m": 1.3815425119292384e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_068": {
+          "best_uniform_scale": 0.8500000570658925,
+          "nonuniform_residual_max_m": 1.3082987288985925e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_069": {
+          "best_uniform_scale": 0.8500000267001877,
+          "nonuniform_residual_max_m": 1.2055514361734045e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_070": {
+          "best_uniform_scale": 0.850000054820176,
+          "nonuniform_residual_max_m": 1.2994736286616963e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_071": {
+          "best_uniform_scale": 0.849999927184115,
+          "nonuniform_residual_max_m": 1.1822835063537084e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_072": {
+          "best_uniform_scale": 0.8500000310279157,
+          "nonuniform_residual_max_m": 1.1780604884225685e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_073": {
+          "best_uniform_scale": 0.8500000173353018,
+          "nonuniform_residual_max_m": 1.152260988442991e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_074": {
+          "best_uniform_scale": 0.8500000576780978,
+          "nonuniform_residual_max_m": 1.239269812825432e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_075": {
+          "best_uniform_scale": 0.8500001231407814,
+          "nonuniform_residual_max_m": 1.1725562158317818e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_076": {
+          "best_uniform_scale": 0.8499999885754214,
+          "nonuniform_residual_max_m": 1.235488735520855e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_077": {
+          "best_uniform_scale": 0.8500000207413297,
+          "nonuniform_residual_max_m": 1.2844175845032173e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_078": {
+          "best_uniform_scale": 0.8500000546948171,
+          "nonuniform_residual_max_m": 1.3563601597959512e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_079": {
+          "best_uniform_scale": 0.8499999693035118,
+          "nonuniform_residual_max_m": 1.2054139875740027e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_080": {
+          "best_uniform_scale": 0.8499999606096701,
+          "nonuniform_residual_max_m": 1.0431629649870614e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_081": {
+          "best_uniform_scale": 0.8500000254964932,
+          "nonuniform_residual_max_m": 1.1771679091491155e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_082": {
+          "best_uniform_scale": 0.8500000477536541,
+          "nonuniform_residual_max_m": 1.279449258230053e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_083": {
+          "best_uniform_scale": 0.8500000182325278,
+          "nonuniform_residual_max_m": 1.1830055125791568e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_084": {
+          "best_uniform_scale": 0.850000110131958,
+          "nonuniform_residual_max_m": 1.20762456542429e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_085": {
+          "best_uniform_scale": 0.8500000976867972,
+          "nonuniform_residual_max_m": 1.1035430822388054e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_086": {
+          "best_uniform_scale": 0.8500000095791683,
+          "nonuniform_residual_max_m": 1.1715076077340562e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_087": {
+          "best_uniform_scale": 0.8500000630253209,
+          "nonuniform_residual_max_m": 1.1896148623883616e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_088": {
+          "best_uniform_scale": 0.8500000375494909,
+          "nonuniform_residual_max_m": 1.2315970995177183e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_089": {
+          "best_uniform_scale": 0.8500000216399203,
+          "nonuniform_residual_max_m": 1.23860504464009e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_090": {
+          "best_uniform_scale": 0.8500000290376414,
+          "nonuniform_residual_max_m": 1.282940758505288e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_091": {
+          "best_uniform_scale": 0.8500000439202483,
+          "nonuniform_residual_max_m": 1.2346762076297864e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_092": {
+          "best_uniform_scale": 0.8500000183398352,
+          "nonuniform_residual_max_m": 1.2408457486092652e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_093": {
+          "best_uniform_scale": 0.8499999712194007,
+          "nonuniform_residual_max_m": 1.2084458947914845e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_094": {
+          "best_uniform_scale": 0.849999982499996,
+          "nonuniform_residual_max_m": 1.205935025003578e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_095": {
+          "best_uniform_scale": 0.8500000450930386,
+          "nonuniform_residual_max_m": 1.201118290903341e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_096": {
+          "best_uniform_scale": 0.8500000732730365,
+          "nonuniform_residual_max_m": 1.3160109099555808e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_097": {
+          "best_uniform_scale": 0.8500000169018789,
+          "nonuniform_residual_max_m": 1.2735182339080698e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_098": {
+          "best_uniform_scale": 0.849999890564454,
+          "nonuniform_residual_max_m": 1.2107588244066922e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_099": {
+          "best_uniform_scale": 0.8499999952876728,
+          "nonuniform_residual_max_m": 1.236526319342863e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_100": {
+          "best_uniform_scale": 0.8500001192369255,
+          "nonuniform_residual_max_m": 1.2477540109165672e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_101": {
+          "best_uniform_scale": 0.8499999687220975,
+          "nonuniform_residual_max_m": 1.199437686434994e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_102": {
+          "best_uniform_scale": 0.8500000082889666,
+          "nonuniform_residual_max_m": 1.2119446134349438e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_103": {
+          "best_uniform_scale": 0.8499999491163588,
+          "nonuniform_residual_max_m": 1.2310601866827948e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_104": {
+          "best_uniform_scale": 0.8500000450141679,
+          "nonuniform_residual_max_m": 1.1916774042212673e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_105": {
+          "best_uniform_scale": 0.8500000148996136,
+          "nonuniform_residual_max_m": 1.2023688412728965e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_106": {
+          "best_uniform_scale": 0.8499999504069484,
+          "nonuniform_residual_max_m": 1.1857109036515926e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_107": {
+          "best_uniform_scale": 0.8500000150424107,
+          "nonuniform_residual_max_m": 1.3353648272960884e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_108": {
+          "best_uniform_scale": 0.8499999711054618,
+          "nonuniform_residual_max_m": 1.1728734740925538e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_109": {
+          "best_uniform_scale": 0.8500000581666157,
+          "nonuniform_residual_max_m": 1.2319308482175626e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_110": {
+          "best_uniform_scale": 0.8500000097082843,
+          "nonuniform_residual_max_m": 1.1699893115096376e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_111": {
+          "best_uniform_scale": 0.8499999446233676,
+          "nonuniform_residual_max_m": 1.1661195501526205e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_112": {
+          "best_uniform_scale": 0.8500000276971479,
+          "nonuniform_residual_max_m": 1.2681247373749134e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_113": {
+          "best_uniform_scale": 0.850000191940643,
+          "nonuniform_residual_max_m": 1.2925994860735934e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_114": {
+          "best_uniform_scale": 0.8500000418737678,
+          "nonuniform_residual_max_m": 1.2799656527149856e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_115": {
+          "best_uniform_scale": 0.8499999828636451,
+          "nonuniform_residual_max_m": 1.3336025778152485e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_116": {
+          "best_uniform_scale": 0.8499999874556202,
+          "nonuniform_residual_max_m": 1.3135255270179053e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_117": {
+          "best_uniform_scale": 0.8500000524239147,
+          "nonuniform_residual_max_m": 1.269633563203833e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_118": {
+          "best_uniform_scale": 0.8500000159003127,
+          "nonuniform_residual_max_m": 1.2997413378064772e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_119": {
+          "best_uniform_scale": 0.8500000978856705,
+          "nonuniform_residual_max_m": 1.2773724085162535e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_120": {
+          "best_uniform_scale": 0.8499999520386425,
+          "nonuniform_residual_max_m": 1.2760109339204173e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_121": {
+          "best_uniform_scale": 0.8499999973457106,
+          "nonuniform_residual_max_m": 1.2191364882844397e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_122": {
+          "best_uniform_scale": 0.8500000921286793,
+          "nonuniform_residual_max_m": 1.2700595159325277e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_123": {
+          "best_uniform_scale": 0.8499999905652227,
+          "nonuniform_residual_max_m": 1.2298456475678116e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_124": {
+          "best_uniform_scale": 0.8500000284642961,
+          "nonuniform_residual_max_m": 1.2095517783574345e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_125": {
+          "best_uniform_scale": 0.8500000068064232,
+          "nonuniform_residual_max_m": 1.3245739426673338e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_126": {
+          "best_uniform_scale": 0.8499999903088881,
+          "nonuniform_residual_max_m": 1.3948874678930095e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_127": {
+          "best_uniform_scale": 0.8499999795443244,
+          "nonuniform_residual_max_m": 1.3861104005510202e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_128": {
+          "best_uniform_scale": 0.8500000532453711,
+          "nonuniform_residual_max_m": 1.206544228716493e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_129": {
+          "best_uniform_scale": 0.8500000339318423,
+          "nonuniform_residual_max_m": 1.4130741285240215e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_130": {
+          "best_uniform_scale": 0.8500000646761202,
+          "nonuniform_residual_max_m": 1.237787390502215e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_131": {
+          "best_uniform_scale": 0.8499999441965269,
+          "nonuniform_residual_max_m": 1.2887135879669962e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_132": {
+          "best_uniform_scale": 0.8499999852176449,
+          "nonuniform_residual_max_m": 1.2064746001412206e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_133": {
+          "best_uniform_scale": 0.8500000055495883,
+          "nonuniform_residual_max_m": 1.1844306930026542e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_134": {
+          "best_uniform_scale": 0.84999997003279,
+          "nonuniform_residual_max_m": 1.1910781521650459e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_135": {
+          "best_uniform_scale": 0.8500000158705063,
+          "nonuniform_residual_max_m": 1.2608896379235484e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_136": {
+          "best_uniform_scale": 0.8499999808961325,
+          "nonuniform_residual_max_m": 1.2259486566416473e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_137": {
+          "best_uniform_scale": 0.8499999926383826,
+          "nonuniform_residual_max_m": 1.283488357358089e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_138": {
+          "best_uniform_scale": 0.8499999500336399,
+          "nonuniform_residual_max_m": 1.2212223290024044e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_139": {
+          "best_uniform_scale": 0.8499998871784449,
+          "nonuniform_residual_max_m": 1.2116593504908094e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_140": {
+          "best_uniform_scale": 0.8499999981614221,
+          "nonuniform_residual_max_m": 1.1755516909670419e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_141": {
+          "best_uniform_scale": 0.8499999467549362,
+          "nonuniform_residual_max_m": 1.195303925168691e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_142": {
+          "best_uniform_scale": 0.850000064578845,
+          "nonuniform_residual_max_m": 1.2070287248038863e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_143": {
+          "best_uniform_scale": 0.8499999049125647,
+          "nonuniform_residual_max_m": 1.3320082980336172e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_144": {
+          "best_uniform_scale": 0.8500000679178357,
+          "nonuniform_residual_max_m": 1.2203552274452585e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_145": {
+          "best_uniform_scale": 0.8500000247375283,
+          "nonuniform_residual_max_m": 1.1970325154928444e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_146": {
+          "best_uniform_scale": 0.8500000623861674,
+          "nonuniform_residual_max_m": 1.1514502380885024e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_147": {
+          "best_uniform_scale": 0.850000043516335,
+          "nonuniform_residual_max_m": 1.2818657578255625e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_148": {
+          "best_uniform_scale": 0.8500000653854527,
+          "nonuniform_residual_max_m": 1.2198391002038997e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_149": {
+          "best_uniform_scale": 0.8499999053135938,
+          "nonuniform_residual_max_m": 1.1958533502485602e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_150": {
+          "best_uniform_scale": 0.8499999583578246,
+          "nonuniform_residual_max_m": 1.2681347463152229e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_151": {
+          "best_uniform_scale": 0.8499999560335576,
+          "nonuniform_residual_max_m": 1.263869864775865e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_152": {
+          "best_uniform_scale": 0.8499999566572555,
+          "nonuniform_residual_max_m": 1.1916121413834953e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_153": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_154": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_155": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_156": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_157": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_158": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_159": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_160": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_161": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_162": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_163": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_164": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_165": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_166": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_167": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_168": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_169": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_170": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_171": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_172": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_173": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_174": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_175": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_176": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_177": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_178": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_179": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_180": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_181": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_182": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_183": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_184": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_185": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_186": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_187": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_188": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_189": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_190": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_191": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_192": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        },
+        "Cataphract_Plume/R68_Native_One_Shot_193": {
+          "best_uniform_scale": 0.8499999646963277,
+          "nonuniform_residual_max_m": 1.208129537982231e-07,
+          "passes_2micrometer_bound": true
+        }
+      }
+    }
+  ]
+}

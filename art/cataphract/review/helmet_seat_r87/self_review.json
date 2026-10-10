@@ -1,0 +1,27 @@
+{
+  "reviewer": "Sol (ChatGPT Codex)",
+  "status": "PROPOSED; static self-review completed, author verdict pending",
+  "inspected_media": [
+    "lamellar_after_front.png", "lamellar_after_side.png", "lamellar_after_rear.png", "lamellar_after_mounted.png",
+    "scale_after_front.png", "scale_after_side.png", "scale_after_rear.png", "scale_after_mounted.png",
+    "lamellar_before_front.png", "lamellar_before_side.png", "scale_before_front.png", "scale_before_side.png",
+    "helmet_before_after.jpg", "both_body_versions.jpg"
+  ],
+  "findings": [
+    "Existing hanging neck armor now overlaps the garment collar in both outfits; side views reduce the previous floating gap.",
+    "Original crown profile and plume folds retained; no squash, added neck patch or altered body anatomy.",
+    "Rear-view projecting triangle is the unchanged held lance tip, not part of the helmet.",
+    "Static cloak bunching at the upper back is inherited from protected source; this correction does not replace approved action cloth."
+  ],
+  "checks": {
+    "saved_scene_invariants": "PASS; saved_checks.json",
+    "shape_regression": "PASS; rejected R85 RED and proposed R87 GREEN, including all194 plume keys",
+    "allowed_overlap_diagnostics": {
+      "hidden_original_head_triangle_pairs": 1103,
+      "lamellar_hood_body_triangle_pairs": 322,
+      "scale_hood_body_triangle_pairs": 278,
+      "interpretation": "Overlap permitted by author; counts are diagnostics, not proof of visual seating."
+    }
+  },
+  "coverage": "Two saved native static scenes, eight new native views and four byte-exact R86 references. No full-motion plume/cloth fitting, appearance-combination coverage, sprite export, game installation or live acceptance."
+}
