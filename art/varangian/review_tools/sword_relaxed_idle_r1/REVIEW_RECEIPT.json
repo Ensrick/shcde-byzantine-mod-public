@@ -1,0 +1,141 @@
+{
+  "state": "COMPLETE_RELAXED_IDLE_AUTHOR_PENDING_CARRY_FITTING_OPEN",
+  "recorded_utc": "2026-10-10T19:36:50.444188+00:00",
+  "candidate_sha256": "f6eee937cd17293d72211dc9f5b4338623f4d47991b3fedaab9b7d7439ac3648",
+  "source_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+  "checks": {
+    "samples": 181,
+    "hand_vertices_per_sample": 1005,
+    "max_hand_relative_skin_error_m": 5.016985523901089e-07,
+    "max_protected_arm_basis_error": 8.344650268554688e-07,
+    "max_foot_matrix_drift": 2.682209014892578e-07,
+    "minimum_sole_z": -0.0004514451138675213,
+    "maximum_sole_min_z": -0.0004239319823682308,
+    "actual_contact_maxima": {
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 24,
+        "CC0_Head_Only": 0,
+        "Male_Peasant_Arms": 497
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 57,
+        "Varangian_Armour_BG": 144,
+        "CC0_Head_Only": 0,
+        "Male_Peasant_Arms": 0
+      }
+    },
+    "actual_cloak_contact_maxima": {
+      "Walk R2 cloak | Shoulder wrap": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "CC0_Head_Only": 0,
+        "Male_Peasant_Arms": 0,
+        "weapon": 0,
+        "shield": 0,
+        "minimum_z": 1.2244383096694946
+      },
+      "Walk R2 cloak | Back mantle": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "CC0_Head_Only": 0,
+        "Male_Peasant_Arms": 0,
+        "weapon": 0,
+        "shield": 0,
+        "minimum_z": 0.654120922088623
+      }
+    },
+    "carry_physical_fitting": "OPEN:24pommel/backing and57torso/144backing shield pairs, not waived"
+  },
+  "videos": {
+    "game": {
+      "candidate_sha256": "f6eee937cd17293d72211dc9f5b4338623f4d47991b3fedaab9b7d7439ac3648",
+      "video": "idle_game.mp4",
+      "sha256": "880b51a706e531aa24249ea54303ca5c52d7b70366822b8f7bb06d84ea6a9d42",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 90,
+      "cycle_repetitions": 2,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    },
+    "quarter": {
+      "candidate_sha256": "f6eee937cd17293d72211dc9f5b4338623f4d47991b3fedaab9b7d7439ac3648",
+      "video": "idle_quarter.mp4",
+      "sha256": "08eb435a34f7ab5544b9a6cb1327bf6e8cb3a521a57030b900cfcae3d8e3ec25",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 90,
+      "cycle_repetitions": 2,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    },
+    "side": {
+      "candidate_sha256": "f6eee937cd17293d72211dc9f5b4338623f4d47991b3fedaab9b7d7439ac3648",
+      "video": "idle_side.mp4",
+      "sha256": "2ca9decd1750ee92b054801dc110c8015f73b5a697786c700ff9529b041fb25c",
+      "fps": 30,
+      "encoded_frames": 180,
+      "duration_seconds": 6,
+      "unique_native_frames": 90,
+      "cycle_repetitions": 2,
+      "native_movieclip_probe": {
+        "frame_duration": 180,
+        "size": [
+          420,
+          480
+        ]
+      },
+      "probe_limit": "Native MovieClip verifies count and dimensions; fps comes from exact VSE encoding settings."
+    }
+  },
+  "visual_review_sha256": "29ffc6d2b087bb9d77f00caf7d7141624ab0c250aaa6bc7c7f5a46f8f2b274d0",
+  "reports": {
+    "manifest.json": "48b03cd7714cf1e350bcc703e29eff23fa9ad2f84edc368745834aa5335e0171",
+    "inventory.json": "6b87716a8bd41adebf2a92e3cd9ac908c0f74d67782a286a53ecae59a319b91f",
+    "fitted.json": "97b2cbb02b892dce2d3e92ddd0ec9032d0acf508802900508f17893b2b1bb634",
+    "build_receipt.json": "aeff50c74d916759415164a34555c132a28c19d787f9f4c8ede7733d2de1b24c",
+    "continuity.json": "9646ef9ff930a0e9f7378a8b9e132a8c6e999225aefda0dc1dbba281bc673583",
+    "render_receipt.json": "e9548d18abe2a1c4919118495a2714d3e1976c40d30cec789591408b994ea507",
+    "media_receipt.json": "ed4982e5496f03a0ae019e29f26de735bfcbb90bbd1d290ae247799db6601cd5",
+    "video_receipt.json": "1b2b426bcfad8eae14913f610268ae694ea79c06d36ab69e1bc055f4b6625b30",
+    "check_r2.log": "ff2e8c552daa4c43fed77d48d414319c724297ee5b7f7af96d7be768619a0a1c",
+    "render.log": "61653f17db79a913747bf494efde4a8733c52457f1e8732246b6f5786c643079",
+    "encode.log": "084ecfa394b6a5e7dbfe04c8faa0ff4e43bf6227d984f2e7510022254e292b3c"
+  },
+  "helpers": {
+    "build.py": "2d0f2d624429578332525bc17c6fdf254878c26a354c98f0802c3ca8cbdc4990",
+    "check.py": "b2cbbfb298b8139b5c75ee4e66d09444a539a0919b9830f81ad7938244608c4a",
+    "check_r2.py": "bcabb85a34adaae39ee1a9319876b9f5e1fc166ab3e45f1b096c01d2f345e853",
+    "continuity.py": "35880c3c86d339a45e72f74de3661388be1c934ee6dc026d1447e3c01e4cb891",
+    "encode.py": "9ce99d015aa4d216f810793314cdbe88335a5392f01d30ca7d21b782dc087bae",
+    "fit.py": "7014a16c2b62090f4302c125938e9660fbde2e3f30d4898e8408329cd46ccef0",
+    "inventory.py": "101bb6606472a17738335b42d0a8f776f9d4849bdd33d44f44430e21650916d9",
+    "package.py": "0f54a19529c517d46859528a700bfa3f1e305919c7c7d49b2f70f7a614e3cbd9",
+    "pose_review.py": "e534635e738a6735724f6d520b2e7ef16f2c0fc9c07bbe7139a211f343af75c3",
+    "render.py": "12bd1f1d74bba46eb95d0df89c14ef124821cd7f4b6d86274eaa329886aa443a"
+  },
+  "limits": [
+    "Native guard verification covers calibrated legs; unchanged arm local pose is source-relative preservation, not a clinical anatomy certificate.",
+    "Named triangle intersections are actual samples; containment and continuous collision untested.",
+    "Original accepted weapon/hand mount may retain pommel/backing fitting contacts.",
+    "Quiet idle cloak is kinematic fitted rest; free secondary Cloth dynamics remain untested.",
+    "No sprites/export/install/runtime/game/desktop changes."
+  ],
+  "approval_count": "8/9 motion approvals unchanged",
+  "installation": "NONE"
+}

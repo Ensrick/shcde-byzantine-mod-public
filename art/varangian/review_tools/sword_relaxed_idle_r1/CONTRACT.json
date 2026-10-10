@@ -1,0 +1,30 @@
+{
+  "request": "Get started on it",
+  "scope": "Relaxed sword/shield breathing idle first; alert follows a separate author review",
+  "source": "art\\varangian\\review\\sword_walk_carry_loop_r1\\candidate.blend",
+  "source_sha256": "ab8377bc804c546ccedb4e750d7d2c6e73fa13355fcfb091bfe862cf56a9e4b0",
+  "rest_source": "art\\varangian\\composite_review\\gold_trim_candidate\\helmet_bright_r2\\varangian_gold_trim_helmet_r2_rest_still.blend",
+  "rest_source_sha256": "f601c05eb9771b3084c712abb931a94a7984714fc44b391e792dc90e16944b8e",
+  "human_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb",
+  "human_source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "human_action": "Idle_Loop",
+  "allowed": [
+    "New relaxed action and coupled hand/forearm mounted props",
+    "Guarded fixed relaxed legs, planted boots at bind toe angle",
+    "Quiet human-reference spine/head variation",
+    "Separate fitted rest-cloak snapshot transported by chest, existing meshes preserved"
+  ],
+  "protected": [
+    "Accepted original right hand/wrist/fingers and weapon axial orientation",
+    "Original mesh coordinates/edges/UVs/weights/material slots/rest/modes and calibrated native leg bounds",
+    "Every approved source scene and prior approval",
+    "Shared game/runtime state"
+  ],
+  "unknowns": [
+    "Native guard verification covers calibrated legs; unchanged arm local pose is source-relative preservation, not a clinical anatomy certificate.",
+    "Named triangle intersections are actual samples; containment and continuous collision untested.",
+    "Original accepted weapon/hand mount may retain pommel/backing fitting contacts.",
+    "Quiet idle cloak is kinematic fitted rest; free secondary Cloth dynamics remain untested.",
+    "No sprites/export/install/runtime/game/desktop changes."
+  ]
+}
