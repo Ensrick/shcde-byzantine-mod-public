@@ -1,6 +1,6 @@
 # R81: shield elbow correction
 
-**PROPOSED static pose; author's visual verdict pending.** The upper arm now hangs down with the elbow away from the torso, and the forearm bends forward instead of remaining almost straight. The actual hand/finger shape, neutral wrist basis, mesh coordinates, weights, UVs, materials and other body joints stay unchanged.
+**Shown static pose 3D-APPROVED, 2026-10-10:** author "Much better, what do we need to do next?" See `author_approval.json`. Shield fitting and affected-animation transfer remain open. The upper arm now hangs down with the elbow away from the torso, and the forearm bends forward instead of remaining almost straight. The actual hand/finger shape, neutral wrist basis, mesh coordinates, weights, UVs, materials and other body joints stay unchanged.
 
 The source is the exact R72 opening pose shown in R80. `baseline_and_reference.json` pins it and the actual human-authored CC0 Quaternius UAL2 `Idle_Shield_Loop` frame12 reference. Its bone frames calibrate the physical elbow hinge; this is one reference pose, not a complete mounted animation retarget. Discovery doctor/source checks passed; the old Cataphract route was unresolved and was overridden explicitly by the R72/R80 evidence and current author direction.
 
