@@ -25,8 +25,12 @@ shell reaches helmet8 at160. `guard_only_v1`, using only the thicker helmet
 proxy with a separately clear V5 starting fit, is REJECTED at250:252 actual
 helmet shell crossings. Geometry diagnosis finds two nested closed proxy
 surfaces. `outer_guard_v1` retains the exact source-covering outer component
-only; its649-time outside/clearance input gate passes. Native test active,
-not a passed or review-ready result.
+only; its649-time outside/clearance input gate passes, but native test is
+REJECTED180 with12 actual shell/helmet pairs. The contact triangle's three
+vertices are outside the envelope by5.135–23.701mm; the face crosses it.
+`refined_patch_v1` adds174 genuinely free physical collar vertices while
+original2580 vertex/key coordinates and120 goals remain exact. Initial shell
+is clear; native test active, not a passed or review-ready result.
 No raw/display projection or source model/action change. See `RESUMED_REPAIR.md`.
 No completed or approved candidate.
 

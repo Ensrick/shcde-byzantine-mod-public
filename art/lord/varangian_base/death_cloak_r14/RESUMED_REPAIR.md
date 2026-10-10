@@ -303,6 +303,39 @@ not proof about arbitrary continuous surface points or physical attachment drift
 `native_outer_guard_v1.py` wraps the frozen sole-proxy route with only this
 private collision geometry correction. V5 initial garment,120 elastic .999
 goals,48 steps,all body/material/action inputs and complete original-visible
-body/gear/shell/floor checks remain. Its native run is active; whether the
-redundant surface caused the failed fall is still a hypothesis. No completed
-or author-approved death result, sprite export or installation yet.
+body/gear/shell/floor checks remain. Its native run is REJECTED180:12 actual
+shell/helmet pairs. The redundant surface correction alone is insufficient.
+No completed or author-approved death result, sprite export or installation.
+
+## More collision samples in the actual failing collar patch
+
+`inspect_outer_failure_v1.py` reproduces4 raw cloth/helmet and4 raw cloth/
+outer-envelope pairs at180. The actual2mm shell has12 helmet pairs. All three
+native vertices of that contact triangle (1413,1462,1463) remain outside the
+closed envelope,5.135–23.701mm from it; the face between them crosses it.
+Guard/source surface crossings0. This is sampled geometry evidence, not proof
+of a unique solver cause or a licence to ignore the contact.
+Blender4.4's official `blenkernel/intern/collision.cc` implements triangle
+intersections, closest-point and closest-edge checks; this is not a claim
+that native cloth only tests vertices. Local mesh refinement changes the
+physical face size/flexibility and is a testable hypothesis for this case.
+Source: https://raw.githubusercontent.com/blender/blender/v4.4.0/source/blender/blenkernel/intern/collision.cc
+
+`refine_collar_patch.py` starts from that frozen seed and expands by two edge
+rings.49 copied-cloth edges get two cuts, adding174 free simulation vertices.
+All original2580 coordinates in the fixed-rest and444 target keys remain
+bitwise exact. Original120 .999 goals remain; all added goal weights are zero.
+`preflight_refined_patch_v1.py` confirms these and an actual2mm initial shell
+clear of the original body/gear and sole outer helmet envelope. Source garment
+and protected model/action remain archived untouched; copied-cloth UVs/materials
+interpolate, so source face/UV-layout equality is superseded by exact new-input
+layout checks, with unchanged donor material graphs and full seam gates.
+
+`native_refined_patch_v1.py` adds only this initial physical sampling change
+to the frozen outer-envelope route. It records exact physical input separately
+from raw simulation/replay and retains complete actual body/gear/shell/floor
+checks. New input is2754 vertices, not2580; reports/audits must use that count.
+`audit_refined_targets_v1.py` reopens all original supports/controller/rest and
+the complete new input face/UV/material layout. The refined native run is
+active. Full saved preservation/floor/structure and multi-angle review remain;
+no numerical setup pass establishes a complete action or author acceptance.

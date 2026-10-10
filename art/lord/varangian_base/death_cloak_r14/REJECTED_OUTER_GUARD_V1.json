@@ -1,0 +1,70 @@
+{
+  "state": "REJECTED",
+  "case": "outer_guard_v1",
+  "failure": {
+    "state": "REJECTED",
+    "frame": 180,
+    "crossings": {
+      "Lord_Helmet_Cylinder.001": 12
+    },
+    "minimum_z_m": 0.0030035418458282948,
+    "reason": "Actual2mm display shell fails body/gear/floor during native bake"
+  },
+  "contact_diagnosis": {
+    "frame": 180,
+    "shell_helmet_pairs": 12,
+    "raw_helmet_pairs": 4,
+    "raw_guard_pairs": 4,
+    "shell_guard_pairs": 12,
+    "guard_source_pairs": 0,
+    "contact_vertices": [
+      {
+        "vertex": 1413,
+        "nominal_goal": false,
+        "nearest_guard_distance_m": 0.012991927564144135,
+        "guard_winding": -5.300924469105861e-17
+      },
+      {
+        "vertex": 1462,
+        "nominal_goal": false,
+        "nearest_guard_distance_m": 0.005135116167366505,
+        "guard_winding": 1.766974823035287e-17
+      },
+      {
+        "vertex": 1463,
+        "nominal_goal": false,
+        "nearest_guard_distance_m": 0.023701287806034088,
+        "guard_winding": -1.766974823035287e-17
+      }
+    ],
+    "raw_sha256": "e9af5707fdb48d34634f52ed767228cdc4a16da6f8b68c7872c0b1993f3b14d1",
+    "scope": "Actual deformed geometry and2mm shell at one retained native frame. Locations/distances/winding only; not unique cause or full-motion correction."
+  },
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "artifacts": {
+    "effective_recipe.py": "056b7164375d919bc9f00e1c2f4843b46235d5be48ed960b9730e8ae2ddc4b46",
+    "guard_only_scene_audit.json": "406f632ed24743171f77f2897737355f9a91a0c9b4376720dd494a4f7ed202d7",
+    "initial_fitted_rest_gate.json": "2aba182e8da8b32190e32d3fa3e9b377df763d21ed1a00b63bbaf562f14ea01a",
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "51a5bd8e27b09f8589795be7e2357cd9438a04d185537d0a3786e97c25885181",
+    "native_shell_checkpoints.json": "50e442b66bde8eb3dd3d99e58376f256dbd85f9903cc0e1c212d654257afc425",
+    "outer_contact_180.json": "122288fc681e519056d1b26d1043c18979b48cfa6edd5bf798c4a4a6e7dac72a",
+    "outer_guard_saved_audit.json": "924002783767cde22c0f9e1e84eeacb9cfd72b567f4efce509dff7375330a7f8",
+    "preview_120.json": "9a5dd4461a2c794a2d07e2a26145cb526b2c91af0ad205599adca602fbd54aeb",
+    "preview_130.json": "dcc2ce693196d0efd09236f712a08be8c00b9e6c1a75861d13b49f1554d20214",
+    "preview_140.json": "eca9ce7628b270fa1175422cb9fed7a661b283c6bb48ab5973d620f7b62867f0",
+    "preview_150.json": "26c09625cb2d24a66ce69855bd527aca17536caf2afba3ae66a6d41dec748f0d",
+    "preview_160.json": "909bbde4c2b075e6fb13a8109cb1e7594c871b741d7991a76bce7ea3f5127c4f",
+    "preview_170.json": "898d780ea98f4e5406738b561951ec9fa9f53b8da54e502939c72b0fd7a579e7",
+    "preview_180.json": "1a46acd7084043738f8e65fe24e5d090844af5c5315cd0c2cea6f572e4fabd52",
+    "preview_180.npz": "e9af5707fdb48d34634f52ed767228cdc4a16da6f8b68c7872c0b1993f3b14d1",
+    "progress.json": "08f3754e43351fd8bdc5286705a77c98c748950fc2a6b441e38170b8b49602a9",
+    "refined_patch_preflight.json": "09f305c3dde927a2431c3d900abad32caa90ddd460a54b250b8ce2ac90916db8",
+    "rejection.json": "483d53bfb1e6e767f8d751b36d7bb3216a88c60904d8795952d5b0b377eec2dc",
+    "shoulder_target_audit.json": "3d5c1036f258c1d225fe5b6f128f63dd482100c0a01a10171ae8880e2cde0422",
+    "soft_goal_setup.json": "3e8f9bc5ea7c235e6a09ec8e6103ed07514e5fa43f5e02b07ecd9c15eb95e867"
+  },
+  "hypothesis": "A free collar triangle crosses helmet although its three sampled vertices lie outside. Extra local native collision samples may prevent this; not yet a proven correction.",
+  "next_candidate": "refined_patch_v1",
+  "scope": "Original visible body/actions/assets unchanged. Numerical setup proof does not establish complete cloth success; no sprite/export/install."
+}
