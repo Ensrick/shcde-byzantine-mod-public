@@ -231,3 +231,6 @@ R15 copies the exact R14 quiet/inspection scenes with removable native-team-mask
 ## Dark Background And Colour R16, 2026-10-10
 
 Author: "Put them on a darker background, I think it needs to be slightly brighter". R15 colour remains unapproved; this requests another comparison, not motion/cloth/game acceptance. R16 keeps the current native lighting and outer-cloth balance, adds a small red-only material increase and composites the transparent native renders onto charcoal. Paired ON/OFF and eight-team sheets in Downloads; actual source/candidate hashes and checks: cloth_colour_r16/manifest.json. PROPOSED, X-ORDERS-03 OPEN. R15 source/media and inspection scene remain unchanged; no install.
+## R16 Colour Author Verdict, 2026-10-10
+
+Author: "Ok, that's good. What's next?" Shown R16 colour/material appearance at commit `58e3e79d7cf93ffa703974e2203f069186e38642` is 3D-APPROVED: small red lift and cloak/coat colour balance shown on charcoal. Exact scene and verified shown-media hashes: cloth_colour_r16/author_verdict_r16.json. Approval does not extend to new quiet motion, all cloth contacts, alternate combinations, the full one-handed action bank or game integration. X-ORDERS-03 OPEN; original proposal receipts retained. No source/media or installation changes.

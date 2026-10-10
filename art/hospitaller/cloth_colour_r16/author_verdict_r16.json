@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-10",
+  "state": "3D-APPROVED; shown colour/material appearance only",
+  "author_words": "Ok, that's good. What's next?",
+  "issue": "X-ORDERS-03",
+  "issue_status": "open",
+  "candidate_commit": "58e3e79d7cf93ffa703974e2203f069186e38642",
+  "candidate": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\quiet_a\\cloth_colour_r16.blend",
+  "candidate_sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6",
+  "scope": [
+    "Shown R16 red dye and cloak/coat colour balance",
+    "Charcoal comparison presentation"
+  ],
+  "native_rgb_unchanged": true,
+  "black_policy_unchanged": true,
+  "red_linear_gain": 1.4,
+  "outer_linear_gain": 1.12,
+  "proposal_manifest_sha256": "fcea867fd9671460d72a27741c0cca8f5c74a0e3834e8bf2bf8d1a6f8d2a928c",
+  "media": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\media_a\\Crusader_Cloth_Colour_R16_Dark_Comparison.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R16_Dark_Comparison.png",
+      "sha256": "1e9674e7ddbedefc5f5b2db3556eea864cc4696670650dcc40958acb97a4a22c",
+      "dimensions": [
+        1960,
+        1302
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\media_a\\Crusader_Cloth_Colour_R16_Dark_Angles.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R16_Dark_Angles.png",
+      "sha256": "534279a757d924c2d84c27e21a850012661d2d37ac5ecf0f5dbfaad2ed62df59",
+      "dimensions": [
+        1960,
+        1302
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\media_a\\Crusader_Cloth_Colour_R16_Dark_Teams.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R16_Dark_Teams.png",
+      "sha256": "8cb90b58ab6a63cdec8cad0d105dd1125db9d7dacf776ce0c33d771c9111b08f",
+      "dimensions": [
+        1960,
+        2534
+      ]
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\media_a\\Crusader_Cloth_Colour_R16_Dark_Readability.png",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Cloth_Colour_R16_Dark_Readability.png",
+      "sha256": "7af249a16772a7044b5d64aece3bd8dfdd0c417492754b36ddba0d448c947f42",
+      "dimensions": [
+        1000,
+        550
+      ]
+    }
+  ],
+  "not_approved": [
+    "New R14 quiet motion or all cloth contacts",
+    "Complete one-handed action bank",
+    "Every alternate cosmetic/material combination",
+    "Export/runtime/game acceptance"
+  ],
+  "installation": "NONE; documentation-only verdict record; no scene/media/runtime changes"
+}

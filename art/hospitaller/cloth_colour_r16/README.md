@@ -1,8 +1,9 @@
 # Dark Background And Small Red Lift R16
 
-X-ORDERS-03 OPEN. PROPOSED, author colour verdict pending. Author: "Put them on a
-darker background, I think it needs to be slightly brighter". No action/cloth or
-game acceptance inferred. Historical scoped approvals remain unchanged.
+X-ORDERS-03 OPEN. Shown R16 colour/material appearance 3D-APPROVED2026-10-10.
+Author: "Ok, that's good. What's next?" Exact candidate and media hashes:
+author_verdict_r16.json. This does not approve motion/cloth/full-bank/game work.
+The original proposal manifest and source/media remain unchanged.
 
 ## Controlled Change
 
@@ -44,7 +45,7 @@ Measured red lift excludes occluded garment regions; numbers are not acceptance.
 Four PNG sheets in Downloads, prefix `Crusader_Cloth_Colour_R16_Dark_`: comparison
 (R15 above/R16 below), cloak/mantle ON/OFF, eight native teams, game-camera
 readability. The96px strip is a reduced proof, not an exported/installed sprite.
-Actual opened visual review is recorded separately. New colours must still be
-approved and propagated through all actions/material choices before export.
+Actual opened visual review is recorded separately. Approved colours must still
+be propagated/reviewed through all actions/material choices before export.
 No sprites/runtime/config/install/game launch/desktop. Existing cloth/loop debt
 and full-bank/game acceptance stay OPEN.
