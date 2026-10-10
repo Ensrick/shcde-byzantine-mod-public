@@ -45,3 +45,15 @@ After Windows1450 interrupted two sprint jobs, the runner uses one worker with
 commit-memory/disk gates and immediate failure stop. Completed raw/finished
 banks are verified and reused. See RESOURCE_AND_FIT_REVIEW_2026-10-09.md;
 equipment contacts there remain an explicit open review item.
+
+Repeated resource-reserve exits during concurrent work use
+`resume_pattern_banks.py` instead. It runs the renderer's existing `--patterns`
+option for one complete painting/action bank per Blender process, releasing
+Blender memory between banks. All source samples/eight facings/render settings
+remain unchanged; the complete geometry is independently calculated for that
+bank. Verified finished/raw banks are reused. A parent waits for12GiB available
+commit before Blender and3GiB before the finisher. Only an explicit resource
+gate exit can wait/retry, with the log/hash/resources retained; other failures
+stop. Partial PNGs are verified before reuse. This scheduler does not alter the
+renderer, finisher, model, masks, poses or game. The actual single-pattern Chi-Rho
+resume completed256 frames and its finished native-colour sheet was inspected.
