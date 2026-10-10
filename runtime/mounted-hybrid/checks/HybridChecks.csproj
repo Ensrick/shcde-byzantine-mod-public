@@ -8,6 +8,7 @@
   <ItemGroup>
     <Compile Include="Program.cs"/><Compile Include="TestEnvironment.cs"/>
     <Compile Include="ExistingQueryOwner.cs"/>
+    <Compile Include="LateCallbackChecks.cs"/>
     <Compile Include="../src/HybridController.cs"/><Compile Include="../src/NativeWorld.cs"/><Compile Include="../src/HybridUnits.cs"/><Compile Include="../src/BorderIdentity.cs"/>
     <Compile Include="../src/Plugin.cs"/>
     <Compile Include="../src/NativeCallerRoutes.cs"/>

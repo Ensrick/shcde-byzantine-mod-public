@@ -14,6 +14,7 @@ internal static unsafe class Program
 {
  [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void Book(IntPtr p);
  [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate long Two(IntPtr p,int id);
+ [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void ContactFn(IntPtr manager,int id);
  private static int passed;
  private static void Need(bool b,string text) { if(!b)throw new Exception("FAIL "+text);passed++;Console.WriteLine("PASS "+text); }
  private static void W(GameUnit* u,int off,ushort v)=>NativeWorld.W(u,off,v);
@@ -127,6 +128,13 @@ internal static unsafe class Program
    bool refused=false;try{using var badController=new HybridController(new ManualLogSource());badController.Install(module,image);}catch(InvalidOperationException){refused=true;}
    Need(refused&&RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength).AsSpan().SequenceEqual(conflicted),"unknown caller-site owner is refused before any other caller is changed");
   }
+  using(var interior=new RedBird.X64.Hooks.X64AssemblyPatch((ulong)(module+HybridController.UpdateRva+0x120).ToInt64(),2)){
+   interior.Generate((asm,_)=>asm.nop());interior.Enable();
+   var changed=RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength);
+   bool refused=false;try{using var badController=new HybridController(new ManualLogSource());badController.Install(module,image);}catch(InvalidOperationException){refused=true;}
+   Need(refused&&RedBird.Core.Memory.CodePatch.Read((ulong)(module+HybridController.UpdateRva).ToInt64(),NativeCallerRoutes.FunctionLength).AsSpan().SequenceEqual(changed),
+       "unknown interior controller owner is refused without changing any native bytes");
+  }
   SHCDESE.Detours.BulkUnitDetours.c_game_unit_issueorder_movehere_hook.IsInstalled=false;
   bool plannerMissing=false;try{_=new NativePlanner(new ManualLogSource(),manager);}catch(InvalidOperationException){plannerMissing=true;}
   Need(plannerMissing,"missing Script Extender planner capability refuses activation");
@@ -188,9 +196,52 @@ internal static unsafe class Program
   byte[] queryInitial=new ReadOnlySpan<byte>(stock,0x490).ToArray();int priorQueryCount=priorQueryOwner?.Calls??0;long queryResult=qn(manager,3);
   if(coexistence)Need(priorQueryOwner.Calls==priorQueryCount+1,"unscoped query reaches existing RedBird shared entry owner exactly once");
   byte[] queryOutput=new ReadOnlySpan<byte>(stock,0x490).ToArray();
+  // Independent review supplied this sparse real-native contact continuation.
+  // Unit positions are set by the fixture; actual traversal remains live QA.
+  Attack();Position(u,14,10);Position(e,15,10);u->r_AIState=101;W(u,0xF2,0);W(u,0xF4,8);W(u,0xF8,0);
+  W(u,0x2A2,0);W(u,0x33A,0);I(u,0x33C,0);W(u,0x3CE,0);
+  int[] offsets={-800,-799,1,801,800,799,-1,-801};
+  for(int y=8;y<=18;y++)for(int d=0;d<8;d++)Marshal.WriteInt32(module+0x405EDB0+(y*8+d)*4,offsets[d]);
+  Marshal.WriteInt16(module+0x4C559B0+(10*800+14)*2,1);Marshal.WriteInt16(module+0x4C559B0+(10*800+15)*2,2);
+  Marshal.WriteByte(module+0x51D75F0+(10*800+15),2);
+  Marshal.WriteInt32(module+0x9302C4,1);
+  I(u,0x3C4,100000);I(u,0x3C8,100000);I(e,0x3C4,100000);I(e,0x3C8,100000);
+  var contactNative=Marshal.GetDelegateForFunctionPointer<ContactFn>(module+0x195170);
+  var completionNative=ch.Trampoline;
+  Position(u,10,10);W(u,0xF2,2);W(u,0xF8,4);W(u,0x33A,0);I(u,0x33C,0);
+  Marshal.WriteInt16(module+0x4C559B0+(10*800+14)*2,0);
+  Marshal.WriteInt16(module+0x4C559B0+(10*800+10)*2,1);
+  contactNative(manager,1);
+  Need(u->r_AIState==101&&NativeWorld.U(u,0x33A)==0&&completionNative(manager,1)==0,"actual distant contact rejects melee and actual completion retains unfinished path");
+  Attack();Call(1,300);int replanMoves=moves;Call(1,301);Call(1,312);
+  Need(moves==replanMoves+1&&u->r_AIState==101,"explicit engagement replans only after the twelve-beat bound");
+  Position(u,14,10);W(u,0xF2,0);W(u,0xF8,0);
+  Marshal.WriteInt16(module+0x4C559B0+(10*800+10)*2,0);
+  Marshal.WriteInt16(module+0x4C559B0+(10*800+14)*2,1);
+  Need(completionNative(manager,1)==1,"actual native completion acknowledges terminal path flags");
+  W(u,0xF4,0);contactNative(manager,1);
+  Need(u->r_AIState==101&&NativeWorld.U(u,0x33A)==2&&NativeWorld.I(u,0x33C)==102&&NativeWorld.U(u,0x3CE)==1,"actual contact publishes victim/global and pending melee before the native movement boundary");
+  W(u,0xF4,8);contactNative(manager,1);
+  Need(u->r_AIState==106&&NativeWorld.U(u,0x33A)==2&&NativeWorld.I(u,0x33C)==102,"actual native contact enters melee at adjacent enemy with correct victim/global");
+  int contactMoves=moves;Call(1,130);
+  Need(u->r_AIState==106&&moves==contactMoves,"hybrid preserves actual native contact edge without replanning");
+  Position(u,10,10);Position(e,15,10);moves=before;
   Attack();u->r_AIState=106;W(u,0x33A,2);Call(1,130);Need(u->r_AIState==106&&moves==before,"native melee state is retained without extra movement or damage dispatch");
   c.Clear();Attack();u->r_AIState=0;moveWorks=false;Call(1,140);Need(NativeWorld.U(u,0x420)==0,"temporary path crowding keeps melee commitment and suppresses new bow sequence");moveWorks=true;
-  c.Dispose();
+  c.Clear();moveWorks=true;
+  for(int generation=201;generation<233;generation++){
+   u->r_GlobalId=(uint)generation;tags[1]=generation;u->r_AIState=0;
+   W(u,0x398,4);W(u,0x39A,2);I(u,0x39C,102);Call(1,generation+1000);
+  }
+  var singleGeneration=c.Save();
+  Need(BitConverter.ToInt32(singleGeneration,4)==1,"recycled source slot retains only current engagement rather than historical globals");
+  byte[] duplicateSlot=new byte[singleGeneration.Length*2-8];singleGeneration.CopyTo(duplicateSlot,0);
+  Array.Copy(singleGeneration,8,duplicateSlot,singleGeneration.Length,singleGeneration.Length-8);
+  BitConverter.GetBytes(2).CopyTo(duplicateSlot,4);BitConverter.GetBytes((uint)233).CopyTo(duplicateSlot,singleGeneration.Length);
+  bool duplicateRejected=false;try{c.Load(duplicateSlot);}catch(InvalidDataException){duplicateRejected=true;}
+  Need(duplicateRejected&&c.Save().Length==8,"save payload cannot reintroduce duplicate generations of a source slot");
+  u->r_GlobalId=101;tags[1]=101;c.Clear();
+  LateCallbackChecks.Run(c,module,(IntPtr)stock,stockInitial,priorQueryOwner,Need,()=>shots);
   byte[] sharedQueryAfter=new byte[32];Marshal.Copy(module+HybridController.QueryRva,sharedQueryAfter,0,32);
   Need(sharedQueryBefore.AsSpan().SequenceEqual(sharedQueryAfter),"hybrid disposal preserves pre-existing shared query entry bytes");
   stockInitial.CopyTo(new Span<byte>(stock,0x490));Call(3,122);

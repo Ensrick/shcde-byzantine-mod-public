@@ -1,7 +1,7 @@
 # Mounted melee-priority hybrid prototype
 
-Version 0.1.1 candidate. Owner: Sol, 2026-10-09.
-State: **corrected source candidate; not installed; default disabled**.
+Version 0.1.2 candidate. Owner: Sol, 2026-10-09.
+State: **corrected source candidate; not installed; defaults enabled for the guarded author trial**.
 Contract: [shared cavalry design](../../docs/design/MOUNTED_HYBRID_COMBAT.md).
 
 The author's October9 attack-order failure is confirmed: the installed R138
@@ -11,6 +11,17 @@ only eight CALL instructions inside Horse Archer's controller, preserving shared
 query/shoot entry hooks and their forwarding. It uses the named SE planner with
 mutable Pre/Post validation, actual path evidence and post-callback identity/order
 checks. [Correction, regressions and remaining release gates](review_20261009/README.md).
+
+Independent review caught a queued-callback shutdown fault in0.1.1 before any
+installation. The0.1.2 correction serializes publication/detachment, preserves
+query/shot forwarders and routes a late update to the restored native entry.
+It refuses to restore an entry or interior body another owner changed. Retired
+callback targets remain rooted for process lifetime; no freed trampoline is
+reused. The exact old production fails the new test. The native contact victim,
+pending boundary and completion edge execute in the sparse console fixture;
+actual path traversal, full gameplay and author acceptance remain pending.
+Existing `General.Enabled=false` configurations are respected; the installer
+must check that the enabled route will actually activate before requesting QA.
 
 This is executable gameplay code, not another animation or design proposal.
 It wraps the native Horse Archer simulation controller for exact tagged units.

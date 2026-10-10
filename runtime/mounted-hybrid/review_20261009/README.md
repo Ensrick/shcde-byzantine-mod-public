@@ -1,4 +1,54 @@
-# Attack-order correction candidate0.1.1
+# Attack-order correction candidate 0.1.2
+
+## Current 0.1.2 correction
+
+Independent read-only reviewer: Codex agent `mounted_native_review`, authorized
+by the author. Review is in progress, not a promotion verdict. The reviewer
+reproduced an actual callback queued on the engine lock before disposal:
+old0.1.1 nulled `update`, swallowed its later null-reference fault and failed to
+forward the native update. The repository regression independently reproduces
+this on unchanged commit75c11513; see `prepare_lifetime_red.py` and
+`queued-callback-RED.txt`.
+
+0.1.2 publishes and detaches under the same lock. Its handle is owned before
+manual hook activation. Caller patches restore before the outer update hook;
+the entry is checked against our published bytes before restoration. A late
+callback forwards once to the restored native entry after detach. It never
+calls the freed trampoline. On refused detach it retains the still-owned
+trampoline and all callback roots. Query/shot forwarding delegates are not
+nulled. Retired targets remain rooted for process lifetime; this intentional
+retention avoids claiming the lock retracts already-entered callbacks.
+
+The installed managed PolyHook wrapper clears its trampoline during `UnHook`.
+[Upstream native unHook](https://github.com/stevemk14ebr/PolyHook_2_0/blob/master/sources/ADetour.cpp)
+also frees it; retaining only a copied trampoline pointer is not an acceptable
+fix. The fixture uses the actual installed backend and restored native function.
+
+The development run passes 100 checks. In addition to queued entry, original
+output equivalence and exact late forwarding, it rejects an unknown interior
+controller owner before any write. The old 0.1.1 accepted that owner in the
+reviewer's isolated RED probe. The new guard compares the complete live 4427-byte
+body with its pinned canonical bytes; shared query/shoot entry owners outside
+that body remain supported.
+
+The reviewer traced the common native contact check at RVA195170, called before
+the carrier FSM. It publishes victim/global identity, then enters state106 at
+a movement boundary or sets the pending contact word for the next boundary.
+The integrated console probe executes that actual function, the pending edge
+and native path-completion at RVA188340. It does not invent a state106 write in
+the production controller. Fixture units are positioned manually; named planner
+hosting and path construction/traversal remain doubles. Full navigation on a
+real map, full Fire Siphoner behavior, damage, audio and author acceptance remain
+unverified. Native contact observation is diagnostic, not a damage assertion.
+
+The correction also prevents recycled slot generations accumulating in the
+engagement save and rejects duplicate source IDs on load. Callback cleanup
+restores the prior nested scope inside the engine lock. Configuration defaults
+enabled for the guarded author trial and respects existing Enabled=false.
+Committed rebuild and the independent final verdict are still required. No
+game/config files have been changed by this candidate.
+
+## Historical 0.1.1 evidence
 
 Owner: Sol. Self-audit only. Uninstalled, disabled by default; author acceptance
 pending. Root failure: the R138 installed package had no melee-first controller.
@@ -55,15 +105,16 @@ shot is a counting sentinel, not real projectiles or audio. The prior RedBird
 entry callback forwards; it does not implement Fire Siphoner identity/gameplay.
 No game process, desktop input or game file write occurs in these checks.
 
-## Release blockers for the next reviewer
+## Promotion and author-QA gates
 
 1. Audit native callback ABI/relay lifetime, partial-initialization cleanup,
    threading and coexistence against actual installed SE/Units. This document
    is a self-audit, not the required second technical review.
-2. Exercise or resolve real navigation/path completion/contact at walls,
-   gates, blocked/crowded routes and moving targets. These are not certified by
-   a path-builder double. Verify repeated identical high-level orders and real
-   map/save lifecycle. Do not label a moving state as a completed lance attack.
+2. The actual contact/completion probes resolve the missing native continuation
+   for a bounded author-QA trial. Real navigation at walls, gates, blocked or
+   crowded routes, moving targets, repeated high-level orders and map/save
+   lifecycle require author QA after controlled installation. They are not
+   certified by a path-builder double. A moving state is not a lance strike.
 3. Gate installation from the committed source on fresh dependency currency,
    complete installed ABI/native composition, closed-game lock, exact payload,
    protected hashes and rollback. Never rebuild the shared dirty Preview/Units

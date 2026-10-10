@@ -28,6 +28,12 @@ namespace ByzantineMountedHybrid
             queryRoot = query; shootRoot = shoot;
             ByzantineUnits.NativeGuard.RequireImageBytes(image, HybridController.UpdateRva, FunctionLength,
                 "569b2e3458fcb4e77e204427284623f84c13cc04ec6a8318886d1383b0d287af", "complete Horse Archer controller");
+            // A pristine snapshot does not prove live ownership. Reject any
+            // unknown interior patch, not only changes at our eight CALL sites.
+            var liveFunction=CodePatch.Read(unchecked((ulong)(module+HybridController.UpdateRva).ToInt64()),FunctionLength);
+            for(int n=0;n<FunctionLength;n++)
+                if(liveFunction[n]!=image[HybridController.UpdateRva+n])
+                    throw new InvalidOperationException("Mounted hybrid live controller conflict at RVA "+(HybridController.UpdateRva+n).ToString("X"));
             ulong entry = unchecked((ulong)(module + HybridController.UpdateRva).ToInt64());
             var decoder = Decoder.Create(64, new ByteArrayCodeReader(image.Slice(HybridController.UpdateRva, FunctionLength).ToArray()), entry);
             var found = new Dictionary<int, int>();

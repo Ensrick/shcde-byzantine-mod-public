@@ -17,7 +17,8 @@ namespace ByzantineMountedHybrid
             {"r_CurrentPositionTileId",0xD0},{"r_TargetTilePositionX2",0xE8},{"r_TargetTilePositionY2",0xEA},
             {"r_PathPlanStateBitFlags",0xF2},{"r_PathPlanLength",0xF8},
             {"r_IsKilledByProjectile",0x29C},{"r_AnimationTimer",0x2AC},{"r_AIState",0x2BC},{"r_TribeId",0x2D4},
-            {"N000000B9_2",0x332},{"r_RangedAttackTargetUnitId",0x340},{"r_PathConnectionMode",0x35C},
+            {"N000000B9_2",0x332},{"r_AttackingUnitId",0x33A},{"N000001C2",0x33C},
+            {"r_RangedAttackTargetUnitId",0x340},{"r_PathConnectionMode",0x35C},
             {"r_AI_LastIssuedTribeCommand",0x398},{"r_AI_ContextTargetUnitId",0x39A},
             {"r_AI_ContextTargetUnitGlobalId",0x39C},{"r_AI_ContextTargetBuildingTileId",0x3A4},{"N000000D7",0x420}
         };
@@ -27,11 +28,12 @@ namespace ByzantineMountedHybrid
             foreach(var row in UnitFields)
                 if(Marshal.OffsetOf<GameUnit>(row.Key).ToInt32()!=row.Value)
                     throw new InvalidOperationException("Mounted hybrid field contract changed: "+row.Key);
-            // The three currently unnamed members are explicit, version-pinned
+            // The four currently unnamed members are explicit, version-pinned
             // bindings, also compared to actual installed SE metadata by checks.
             if(typeof(GameUnit).GetField("N0000006A")?.FieldType!=typeof(short) ||
                typeof(GameUnit).GetField("N000000B9_2")?.FieldType!=typeof(ushort) ||
-               typeof(GameUnit).GetField("N000000D7")?.FieldType!=typeof(uint))
+               typeof(GameUnit).GetField("N000000D7")?.FieldType!=typeof(uint) ||
+               typeof(GameUnit).GetField("N000001C2")?.FieldType!=typeof(uint))
                 throw new InvalidOperationException("Mounted hybrid unnamed field type changed.");
         }
     }

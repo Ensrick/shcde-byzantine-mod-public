@@ -22,6 +22,9 @@ namespace ByzantineMountedHybrid
         private IntPtr module, manager;
         private NativeWorld world;
         private X64ManagedFunctionDetour<UpdateFn> update;
+        private UpdateFn nativeUpdate, nativeTrampoline;
+        private byte[] publishedUpdate;
+        private bool updateDetached;
         private QueryFn query;
         private ShootFn shoot;
         private NativeCallerRoutes callers;
@@ -29,8 +32,12 @@ namespace ByzantineMountedHybrid
         private readonly QueryFn queryCallback;
         private readonly ShootFn shootCallback;
         private readonly Dictionary<uint, Engagement> active = new Dictionary<uint, Engagement>();
+        private readonly uint[] sourceGlobals = new uint[10000];
         private static readonly List<HybridController> FailedRoots = new List<HybridController>();
-        private int scopedId, records, pathNotes;
+        // Detachment restores native code but cannot retract a callback already
+        // entered and waiting on engineLock. Keep its target and forwarders alive.
+        private static readonly List<HybridController> RetiredRoots = new List<HybridController>();
+        private int scopedId, records, pathNotes, contactNotes;
         private bool suppress, disposed, faulted;
         internal sealed class Engagement
         {
@@ -48,6 +55,15 @@ namespace ByzantineMountedHybrid
             updateCallback = OnUpdate; queryCallback = OnQuery; shootCallback = OnShoot;
         }
         internal void Install(IntPtr m, ReadOnlySpan<byte> image)
+        {
+            lock(engineLock)
+            {
+                if(disposed || module!=IntPtr.Zero)throw new InvalidOperationException("Mounted controller cannot be reused.");
+                try { InstallCore(m,image); }
+                catch { Dispose(); throw; }
+            }
+        }
+        private void InstallCore(IntPtr m, ReadOnlySpan<byte> image)
         {
             ByzantineUnits.NativeGuard.RequirePinnedDll(m);
             NativeLayoutContracts.Validate();
@@ -68,11 +84,17 @@ namespace ByzantineMountedHybrid
             module = m; manager = m + 0x67E8400; world = new NativeWorld(m,log);
             query = Marshal.GetDelegateForFunctionPointer<QueryFn>(m+QueryRva);
             shoot = Marshal.GetDelegateForFunctionPointer<ShootFn>(m+ShootRva);
+            nativeUpdate = Marshal.GetDelegateForFunctionPointer<UpdateFn>(m+UpdateRva);
             callers = new NativeCallerRoutes(m,image,queryCallback,shootCallback);
-            update = new X64ManagedFunctionDetour<UpdateFn>((ulong)(m + UpdateRva).ToInt64(), updateCallback, true);
-            if (!update.IsHooked() || update.Trampoline == null)
+            // Own the handle before enabling it. A newly entered callback waits
+            // on this installation lock until its forwarding route is published.
+            update = new X64ManagedFunctionDetour<UpdateFn>((ulong)(m + UpdateRva).ToInt64(), updateCallback, false);
+            bool attached=update.Hook();
+            nativeTrampoline=update.Trampoline;
+            if(update.IsHooked())publishedUpdate=RedBird.Core.Memory.CodePatch.Read((ulong)(m+UpdateRva).ToInt64(),32);
+            if (!attached || !update.IsHooked() || nativeTrampoline == null)
                 throw new InvalidOperationException("Mounted hybrid detours failed to attach.");
-            log.LogInfo("[HYBRID] controller-installed version=0.1.1 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
+            log.LogInfo("[HYBRID] controller-installed version=0.1.2 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending");
         }
         private static void Check(IntPtr m, ReadOnlySpan<byte> image, int rva, string hash)
         {
@@ -94,11 +116,17 @@ namespace ByzantineMountedHybrid
         private void OnShoot(int id) { if (!suppress || id != scopedId) shoot(id); }
         private void OnUpdate()
         {
-            bool called = false;
-            try
+            lock(engineLock)
             {
-                lock (engineLock)
+                bool called=false, previousSuppress=suppress;int previousId=scopedId;
+                try
                 {
+                    if(disposed)
+                    {
+                        // PolyHook frees its trampoline when unhooking. A late
+                        // callback must use the restored native entry instead.
+                        called=true; ForwardNative(); return;
+                    }
                     int id = Marshal.ReadInt32(module + 0x9302C4);
                     if (Exact(id, out var u, out var settings))
                     {
@@ -113,16 +141,23 @@ namespace ByzantineMountedHybrid
                             if (u->r_AIState == 4) { u->r_AIState = 0; u->r_AnimationTimer = 0; }
                         }
                     }
-                    called = true; update.Trampoline();
+                    called = true; ForwardNative();
                 }
+                catch (Exception ex)
+                {
+                    faulted = true; log.LogError("[HYBRID] failed closed; disabled for this session: " + ex);
+                    // Do not dispatch native update twice if it already began.
+                    if (!called) { called=true; ForwardNative(); }
+                }
+                finally { scopedId=previousId; suppress=previousSuppress; }
             }
-            catch (Exception ex)
-            {
-                faulted = true; log.LogError("[HYBRID] failed closed; disabled for this session: " + ex);
-                // Do not dispatch native update twice if it already began.
-                if (!called) update.Trampoline();
-            }
-            finally { scopedId = 0; suppress = false; }
+        }
+        private void ForwardNative()
+        {
+            // Called only under engineLock. On refused detach the old trampoline
+            // remains owned/rooted; on successful detach it must never be used.
+            if(updateDetached)nativeUpdate();
+            else (nativeTrampoline??throw new InvalidOperationException("Mounted update forwarder is unavailable."))();
         }
         private bool Matches(GameUnit* u, Engagement e) => e.Command == NativeWorld.U(u, 0x398) &&
             e.CommandTarget == NativeWorld.U(u, 0x39A) && e.CommandGlobal == NativeWorld.I(u, 0x39C) &&
@@ -130,6 +165,11 @@ namespace ByzantineMountedHybrid
         private bool Decide(int id, GameUnit* u, HybridSettings s)
         {
             uint beat = unchecked((uint)NativeWorld.I(u, 0x3C));
+            // At most one generation of each native slot can own an engagement.
+            // Reused IDs must not accumulate historical globals until the cap.
+            uint oldGlobal=sourceGlobals[id];
+            if(oldGlobal!=0 && oldGlobal!=u->r_GlobalId)active.Remove(oldGlobal);
+            sourceGlobals[id]=u->r_GlobalId;
             active.TryGetValue(u->r_GlobalId, out var e);
             if (e != null && (e.Id != id || beat < e.LastBeat || !Matches(u, e)))
             { active.Remove(u->r_GlobalId); e = null; } // New order/recycled slot/load: never restore an obsolete order.
@@ -161,7 +201,7 @@ namespace ByzantineMountedHybrid
                     LastAccess = beat, HasAccess = true, ContactX = x, ContactY = y };
                 e.ExpectedX = NativeWorld.U(u, 0xE8); e.ExpectedY = NativeWorld.U(u, 0xEA);
                 active.Add(u->r_GlobalId, e);
-                if (records++ < 32) log.LogInfo("[HYBRID] melee-decision id=" + id + " global=" + u->r_GlobalId + " target=" + target + " explicit=" + explicitOrder + " path_pending=true");
+                if (records < 32) {records++;log.LogInfo("[HYBRID] melee-decision id=" + id + " global=" + u->r_GlobalId + " target=" + target + " explicit=" + explicitOrder + " path_pending=true");}
             }
             e.LastBeat = beat;
             bool valid = e.Building || world.Enemy(id, u, e.Target, e.TargetGlobal, out enemy);
@@ -185,14 +225,20 @@ namespace ByzantineMountedHybrid
                 else if (u->r_AIState == 4) u->r_AIState = 0;
                 return false;
             }
-            if (u->r_AIState == 106 || u->r_AIState == 107) return true;
+            if (u->r_AIState == 106 || u->r_AIState == 107)
+            {
+                if(contactNotes<32){contactNotes++;log.LogInfo("[HYBRID] native-melee-observed id="+id+" global="+u->r_GlobalId+
+                    " state="+u->r_AIState+" victim="+u->r_AttackingUnitId+" victim_global="+u->N000001C2+
+                    " command="+u->r_AI_LastIssuedTribeCommand+" damage_dispatch=native authorQA=pending");}
+                return true;
+            }
             if (unchecked(beat - e.LastPlan) >= 12)
             {
                 e.LastPlan = beat;
                 bool routed=world.Move(id, x, y,out bool respected);
                 if(!respected || !StillOwnOrder(id,e,out u))
                 {
-                    if(pathNotes++<32)log.LogInfo("[HYBRID] melee-path-refused id="+id+" global="+e.SourceGlobal+" request_respected="+respected+" reason=observer-request-or-identity-order-changed");
+                    if(pathNotes<32){pathNotes++;log.LogInfo("[HYBRID] melee-path-refused id="+id+" global="+e.SourceGlobal+" request_respected="+respected+" reason=observer-request-or-identity-order-changed");}
                     active.Remove(unchecked((uint)e.SourceGlobal));return false;
                 }
                 if (routed)
@@ -200,9 +246,9 @@ namespace ByzantineMountedHybrid
                     u->r_AIState = 101;
                     e.ExpectedX = NativeWorld.U(u, 0xE8); e.ExpectedY = NativeWorld.U(u, 0xEA);
                 }
-                if(pathNotes++<32)log.LogInfo("[HYBRID] melee-path id="+id+" global="+e.SourceGlobal+" target="+e.Target+
+                if(pathNotes<32){pathNotes++;log.LogInfo("[HYBRID] melee-path id="+id+" global="+e.SourceGlobal+" target="+e.Target+
                     " destination="+x+","+y+" accepted="+routed+" command="+u->r_AI_LastIssuedTribeCommand+
-                    " state="+u->r_AIState+" path_flags="+u->r_PathPlanStateBitFlags+" path_length="+u->r_PathPlanLength);
+                    " state="+u->r_AIState+" path_flags="+u->r_PathPlanStateBitFlags+" path_length="+u->r_PathPlanLength);}
                 // Crowding is not loss of access: keep the melee commitment until next route retry.
             }
             return true;
@@ -232,8 +278,9 @@ namespace ByzantineMountedHybrid
         {
             lock (engineLock)
             {
-                active.Clear(); if (bytes == null || bytes.Length == 0) return;
+                active.Clear();Array.Clear(sourceGlobals,0,sourceGlobals.Length); if (bytes == null || bytes.Length == 0) return;
                 var parsed = new Dictionary<uint, Engagement>();
+                var sourceIds=new HashSet<int>();
                 using (var stream = new MemoryStream(bytes)) using (var reader = new BinaryReader(stream))
                 {
                     if (reader.ReadInt32() != 1) throw new InvalidDataException("Unknown hybrid save version.");
@@ -250,24 +297,49 @@ namespace ByzantineMountedHybrid
                             e.AnchorX < 0 || e.AnchorX >= 800 || e.AnchorY < 0 || e.AnchorY >= 800)
                             throw new InvalidDataException("Invalid hybrid engagement.");
                         // Access is always revalidated in the loaded world; never persist a route assumption.
+                        if(!sourceIds.Add(e.Id))throw new InvalidDataException("Duplicate hybrid source slot.");
                         e.LastAccess = e.LastBeat - 12;
                         parsed.Add(global, e);
                     }
                     if (stream.Position != stream.Length) throw new InvalidDataException("Trailing hybrid save bytes.");
                 }
-                foreach (var pair in parsed) active.Add(pair.Key, pair.Value);
+                foreach (var pair in parsed){active.Add(pair.Key,pair.Value);sourceGlobals[pair.Value.Id]=pair.Key;}
             }
         }
-        internal void Clear() { lock (engineLock) active.Clear(); }
+        internal void Clear() { lock (engineLock){active.Clear();Array.Clear(sourceGlobals,0,sourceGlobals.Length);} }
         public void Dispose()
         {
             lock (engineLock)
             {
-                disposed = true; bool failed = false;
-                foreach (var h in new IDisposable[] { update, callers })
-                    try { h?.Dispose(); } catch (Exception ex) { failed = true; log.LogError("[HYBRID] detach failed: " + ex.Message); }
-                if (failed) { FailedRoots.Add(this); return; }
-                update = null; callers = null; shoot = null; query = null; active.Clear();
+                if(disposed)return;
+                disposed = true; suppress=false; scopedId=0; bool failed = false;
+                // Restore inner calls while new update callbacks are still
+                // serialized through our entry. Keep relay forwarders valid.
+                try { callers?.Dispose(); }
+                catch(Exception ex){failed=true;log.LogError("[HYBRID] caller detach failed: "+ex.Message);}
+                try
+                {
+                    if(update!=null)
+                    {
+                        if(update.IsHooked())
+                        {
+                            var live=RedBird.Core.Memory.CodePatch.Read((ulong)(module+UpdateRva).ToInt64(),32);
+                            if(publishedUpdate==null || !live.AsSpan().SequenceEqual(publishedUpdate))
+                                throw new InvalidOperationException("Mounted update entry changed by another owner; refusing restoration.");
+                            if(!update.UnHook() || update.IsHooked())
+                                throw new InvalidOperationException("Mounted update entry did not detach.");
+                        }
+                        updateDetached=true;
+                        update.Dispose();
+                    }
+                }
+                catch(Exception ex){failed=true;log.LogError("[HYBRID] update detach failed: "+ex.Message);}
+                if(update!=null || callers!=null)RetiredRoots.Add(this);
+                if(failed)FailedRoots.Add(this);
+                // Do not clear delegates/native entry: queued update/query/shot
+                // callbacks must still forward exactly once after detachment.
+                active.Clear();
+                Array.Clear(sourceGlobals,0,sourceGlobals.Length);
             }
         }
     }

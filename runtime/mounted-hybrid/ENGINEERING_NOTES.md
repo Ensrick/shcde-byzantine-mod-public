@@ -78,3 +78,27 @@ The metadata checker initially did not support fixed buffers; it failed before
 running native tests. It now reads their element type/count from the installed
 FixedBufferAttribute. This is a harness correction, not a production-layout
 change or a waived gate.
+
+## October 9 correction: 0.1.2
+
+The prototype results above describe 0.1.0 only. The installed R138 art bank
+omitted any controller. Its correction now intercepts eight pinned five-byte
+CALLs inside the Horse Archer FSM, leaving shared query/shoot entry owners
+intact. See review_20261009 for the preserved RED startup, queued callback
+failure, historical 82-check 0.1.1 build and current 100-check development run.
+
+Independent review identified queued teardown forwarding and unknown interior
+patch ownership. Publication/detachment and callback scope cleanup now share
+the simulation lock. Late callbacks forward to the restored native entry;
+no pointer to a freed PolyHook trampoline is reused. Retired delegate targets
+remain rooted for process lifetime. Full live controller bytes are checked
+before any caller write. Exact source generations cannot accumulate in saves.
+
+The native common contact routine, pending movement-boundary handoff and native
+completion check execute in the console probe. Contact publication comes from
+native code rather than invented controller writes. Manual fixture placement
+and planner/path doubles cannot establish real navigation or live damage/audio.
+The 0.1.2 default is enabled for a guarded author-QA trial; any existing disabled
+configuration is respected. Final independent review, committed build and the
+controlled installation gates precede that trial. Art and variant failures
+remain separate open issues; no complete Border Rider acceptance is implied.

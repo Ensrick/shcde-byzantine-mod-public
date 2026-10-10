@@ -1,0 +1,62 @@
+PASS installed Script Extender metadata confirms actual command/global offsets despite inaccurate source comments
+PASS installed building metadata confirms audited global/alive offsets
+PASS actual installed metadata field: r_TicksAlive2
+PASS actual installed metadata field: r_AliveState
+PASS actual installed metadata field: r_UnitChimp
+PASS actual installed metadata field: r_ControllableForPlayerId
+PASS actual installed metadata field: r_GlobalId
+PASS actual installed metadata field: r_CurrentWorldPositionX
+PASS actual installed metadata field: r_CurrentWorldPositionY
+PASS actual installed metadata field: r_HeightElevation
+PASS actual installed metadata field: N0000006A
+PASS actual installed metadata field: r_CurrentTilePositionX
+PASS actual installed metadata field: r_CurrentTilePositionY
+PASS actual installed metadata field: r_CurrentPositionTileId
+PASS actual installed metadata field: r_TargetTilePositionX2
+PASS actual installed metadata field: r_TargetTilePositionY2
+PASS actual installed metadata field: r_PathPlanStateBitFlags
+PASS actual installed metadata field: r_PathPlanLength
+PASS actual installed metadata field: r_IsKilledByProjectile
+PASS actual installed metadata field: r_AnimationTimer
+PASS actual installed metadata field: r_AIState
+PASS actual installed metadata field: r_TribeId
+PASS actual installed metadata field: N000000B9_2
+PASS actual installed metadata field: r_RangedAttackTargetUnitId
+PASS actual installed metadata field: r_PathConnectionMode
+PASS actual installed metadata field: r_AI_LastIssuedTribeCommand
+PASS actual installed metadata field: r_AI_ContextTargetUnitId
+PASS actual installed metadata field: r_AI_ContextTargetUnitGlobalId
+PASS actual installed metadata field: r_AI_ContextTargetBuildingTileId
+PASS actual installed metadata field: N000000D7
+REVIEW installed contact field r_AttackingUnitId System.UInt16 offset=33A
+REVIEW installed contact field N000001C2 System.UInt32 offset=33C
+REVIEW installed contact field r_CurrentHealth System.UInt32 offset=3C4
+REVIEW installed contact field r_MaxHealth System.UInt32 offset=3C8
+REVIEW installed contact field N000001E6 System.UInt32 offset=3CC
+REVIEW installed contact field N000000CD System.UInt16 offset=3D0
+PASS installed Border Rider identity owner exposes the production adapter ABI
+PASS missing Border Rider owner waits
+PASS delayed placement Active waits despite managed owner shell
+PASS production reflection adapter reads exact tags and preserves stock carriers
+PASS overlapping identity owners fail closed
+PASS duplicate owner key rejected
+PASS Mameluk can register independent exact identity and pursuit settings
+PASS provider unload releases Mameluk identity
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+PASS actual native enemy eligibility accepts enemy and rejects recycled target global
+PASS actual native PCL graph plus mounted contact selects closest valid contact tile
+PASS elevated wall enemy is not mounted-reachable
+PASS all obstructed contact tiles reject melee instead of charging wall
+PASS actual graph rejects disconnected ground rather than comparing height alone
+PASS reachable building preserves the engine's already chosen contact tile
+PASS recycled building global refuses melee
+PASS invalid building slot is bounded before pointer read
+PASS partial caller installation failure restores the complete native controller bytes
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+PASS unknown caller-site owner is refused before any other caller is changed
+[HYBRID] planner route=SE.BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl return=Int64 hook_installed=true; combat subscriptions initialize next.
+[HYBRID] controller-installed version=0.1.1 exact-identities only; caller-scoped bow suppression; live movement/contact QA pending
+System.Exception: FAIL unrecognized interior FSM patch refuses installation before replacing callers
+   at Program.Need(Boolean b, String text) in <isolated-review>\interior_owner_probe\runtime\mounted-hybrid\checks\Program.cs:line 19
+   at Program.Run(String game, Boolean coexistence) in <isolated-review>\interior_owner_probe\runtime\mounted-hybrid\checks\Program.cs:line 141
+   at Program.Main(String[] args) in <isolated-review>\interior_owner_probe\runtime\mounted-hybrid\checks\Program.cs:line 24

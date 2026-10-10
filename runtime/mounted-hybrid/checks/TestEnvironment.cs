@@ -46,6 +46,8 @@ namespace SHCDESE.Interop {
   [FieldOffset(0x2BE)] public ushort r_ResumeAIState;
   [FieldOffset(0x2D4)] public ushort r_TribeId;
   [FieldOffset(0x332)] public ushort N000000B9_2;
+  [FieldOffset(0x33A)] public ushort r_AttackingUnitId;
+  [FieldOffset(0x33C)] public uint N000001C2;
   [FieldOffset(0x340)] public ushort r_RangedAttackTargetUnitId;
   [FieldOffset(0x35C)] public ushort r_PathConnectionMode;
   [FieldOffset(0x398)] public ushort r_AI_LastIssuedTribeCommand;
