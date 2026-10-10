@@ -31,8 +31,11 @@ vertices are outside the envelope by5.135–23.701mm; the face crosses it.
 `refined_patch_v1` adds174 genuinely free physical collar vertices while
 original2580 vertex/key coordinates and120 goals remain exact. Initial shell
 is clear, but native test is REJECTED140 with8 helmet shell pairs.
-`refined_light_v1` tests only per-vertex mass .05 to.001 on that frozen refined
-elastic construction. Native test active, not a passed or review-ready result.
+`refined_light_v1` tested only per-vertex mass .05 to.001 on that frozen refined
+elastic construction. STOPPED_INCOMPLETE after warmup90 develops712 raw
+body/gear crossings and109mm clasp drift; no complete fall/replay judgement.
+`refined_spring_v1` retains stable .05 mass and tests only elastic goal spring
+stiffness1 to50. Native test active, not a passed or review-ready result.
 No raw/display projection or source model/action change. See `RESUMED_REPAIR.md`.
 No completed or approved candidate.
 

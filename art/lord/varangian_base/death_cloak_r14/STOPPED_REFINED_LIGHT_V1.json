@@ -1,0 +1,48 @@
+{
+  "state": "STOPPED_INCOMPLETE",
+  "case": "refined_light_v1",
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "stop": {
+    "nativeProcess": 58104,
+    "lastObservedFrame": 90,
+    "reason": "Standing warmup developed712 raw body/gear crossings and109mm clasp drift; no complete death/half-frame/display judgement",
+    "logBeforeStop": "C6EC23BE8570787856035850D2052380FA95D1A255B3FD192333132E1FFA1EC7",
+    "stoppedAtUtc": "2026-10-10T02:20:26.6353372Z",
+    "verifiedParent": 6992,
+    "state": "STOPPED_INCOMPLETE"
+  },
+  "last_warmup": {
+    "frame": 90,
+    "crossings": {
+      "Male_Peasant_Body": 153,
+      "Varangian_Armour_Torso": 2,
+      "Lord_Helmet_Cylinder.001": 504,
+      "Lord_R14_Lamellar_Torso": 53
+    },
+    "minimum_z": 0.25758621096611023,
+    "maximum_goal_error_m": 0.10906746310984804,
+    "maximum_clasp_goal_error_m": 0.10906746310984804
+  },
+  "artifacts": {
+    "attachment_goal_volume_120.json": "61e37de91d541cc1ac13c790b4db21e73cbab0d479dc80df7c85da5be519ad6a",
+    "effective_recipe.py": "056b7164375d919bc9f00e1c2f4843b46235d5be48ed960b9730e8ae2ddc4b46",
+    "evaluated_attachment_targets.json": "b7fc593c03430a336b3a7c3d0a9fe2c724071882cf29d0ca6c1efaa819a18e69",
+    "evaluated_attachment_targets_full.json": "3d22aad9fadfe860568c3ae040e14d2a27c97c7362e512016331d2c2ca20464a",
+    "guard_only_scene_audit.json": "5f59728e3047cf88ae1f4ad711deb2d464ed718553f4f57fafba1acb1041b03a",
+    "initial_fitted_rest_gate.json": "2aba182e8da8b32190e32d3fa3e9b377df763d21ed1a00b63bbaf562f14ea01a",
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "ef74a185dde4826c94b1f7b3bee890c98684e1b8ec557c537ea08574b58cb1ef",
+    "mass_setup_audit.json": "96a5afc54e24f419900c927e288716635ef1dc79f74e988804964283895fed4b",
+    "outer_guard_saved_audit.json": "5dd2cd3fad000579a342cf987e2b9cac854a2111b106d4d0844367742e3af4c4",
+    "progress.json": "75653eb6e8f6a60015865a51db15e176767c70bd768772a65490f79fec35ad69",
+    "refined_initial_structure.json": "56acb7f300e6d760b2113ebbb1aaf908d55c17f8c12a2aa048b1c368c601f646",
+    "refined_patch_setup.json": "7c740edee13cb5fca71d453df88224e5d89d456b804ff55172d3095821dbe834",
+    "refined_physical_input.npz": "6d2aa6c78de0dcb647fb82870be1e8497b7c7d6c72e4df00549b44b0b74fedb5",
+    "shoulder_target_audit.json": "17af68ec0af99d335319570633b8e868a88c8deabe9d3f221ecf2bfa1aab4ea2",
+    "soft_goal_setup.json": "3e8f9bc5ea7c235e6a09ec8e6103ed07514e5fa43f5e02b07ecd9c15eb95e867",
+    "stopped_owned_process.json": "ff0928adc085e676fdd43d233f036f754e0ee1bc365e97ae1842d06d702e2b93"
+  },
+  "findings": "Lighter mass does not reduce warmup attachment drift; raw warmup90 has712 source body/gear crossings, clasp drift109mm. No complete fall, saved native raw or displayed thickness verdict.",
+  "next_candidate": "refined_spring_v1",
+  "scope": "Stable .05 mass retained for a separate controlled spring-stiffness test. Original approved models/actions unchanged; no sprites/export/install."
+}

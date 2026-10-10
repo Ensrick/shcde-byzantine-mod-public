@@ -360,5 +360,32 @@ collisions, margins,48 steps and complete rendered contact gates remain.
 `audit_refined_light_mass_v1.py` reopens both actual setups and requires only
 the mass RNA setting to differ, with full shape-key arrays/rest rig exact.
 `audit_refined_light_targets_v1.py` keeps the complete refined target/input
-checks with the new expected mass. Native solve is active, not a completed
-candidate. No raw/display projection, sprite export or installation.
+checks with the new expected mass. Native solve is STOPPED_INCOMPLETE at
+warmup90:712 raw body/gear crossings, clasp drift109mm. No full fall/replay
+judgement, and no raw full action was saved. The first owned stop wrapper
+refuses on the active log's sharing lock before terminating anything; V2
+reads with FileShare.ReadWrite, verifies the exact native child/waiting parent
+commands, and stops only that owned child. Source/setup/progress/logs retained.
+No raw/display projection, sprite export or installation.
+
+## Controlled stronger elastic attachment springs
+
+`audit_attachment_goal_volumes_v1.py` finds no static120-target winding
+containment witnesses in visible body/gear; closed/open mesh metadata retained.
+This is one pose, not a full volume certificate. Three target pairs are closer
+than2mm, one lacks a shared mesh edge; not a self-collision causality claim.
+`audit_evaluated_attachment_targets_v1.py` directly tests the cloth-disabled
+evaluated mesh against nominal input (not just stored key/controller metadata).
+V2 extends this to444 integer and324 half-frame poses,768 total; all below
+1e-6m error. It certifies evaluated target motion only, never physical anchors.
+The V2 scope sentence has a wording defect; these explicit limits govern its
+interpretation. Complete source-body and physical-cloth checks stay separate.
+
+`native_refined_spring_v1.py` uses the frozen refined input and stable .05 mass,
+changing only elastic goal stiffness1 to50.120 original .999 supports remain
+nonrigid; targets, body/action/gear, initial garment and collisions unchanged.
+`audit_refined_spring_settings_v1.py` requires that single actual RNA difference
+against the frozen refined setup, with full shape-key arrays/rest rig exact.
+This is a test of inadequate attachment response, not a proven root cause or
+completed repair. Native run active; all complete contact/floor/preservation/
+topology/visual and source-approval protection gates remain.
