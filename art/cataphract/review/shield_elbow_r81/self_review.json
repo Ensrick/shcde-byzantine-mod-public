@@ -1,0 +1,25 @@
+{
+  "status": "PROPOSED static candidate; author review pending",
+  "scene_sha256": "0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1",
+  "reviewer": "Sol (ChatGPT Codex, Cataphract chat)",
+  "inspected": [
+    "elbow_review.jpg",
+    "before_arm.png",
+    "arm_outer.png",
+    "arm_front.png",
+    "arm_inner.png",
+    "hand.png",
+    "shield_on.png",
+    "mounted.png"
+  ],
+  "observations": [
+    "Clear forward forearm bend in side view, original near-straight stance shown alongside.",
+    "Wrist remains longitudinally aligned and the original fist shape is retained.",
+    "Materials and equipment details are present in inspected views.",
+    "Original round handle offset remains visibly separate from glove; it was not repaired in this arm-only candidate. Inner-quarter view is partly occluded by original horse/lance."
+  ],
+  "coverage": "Seven static images at source opening phase, not complete motion or containment certification.",
+  "saved_checks": "saved_checks.json",
+  "native_images_hash_verified": 7,
+  "installed": false
+}

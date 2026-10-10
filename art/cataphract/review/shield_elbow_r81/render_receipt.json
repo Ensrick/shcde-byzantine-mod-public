@@ -1,0 +1,122 @@
+{
+  "scene_sha256": "0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1",
+  "source_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "reopened_pose_and_shield_match": true,
+  "original_meshes_preserved_during_import_pruning_and_render": true,
+  "native_samples": 8,
+  "rows": [
+    {
+      "path": "before_arm.png",
+      "sha256": "fce12c8bcd9cc100ac9ed34dee69c0233f37bb45630a593700657d0f74591c75",
+      "target": [
+        0.28,
+        -0.49,
+        1.77
+      ],
+      "direction": [
+        -1,
+        0.2,
+        -0.1
+      ],
+      "ortho": 0.9,
+      "frame": 1
+    },
+    {
+      "path": "mounted.png",
+      "sha256": "b11f13b7039f03768a895ca727dc7e086897d6edbacbb9971afd02f613ed8e1b",
+      "target": [
+        0,
+        -0.3,
+        1.2
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.45
+      ],
+      "ortho": 3.7,
+      "frame": 1
+    },
+    {
+      "path": "shield_on.png",
+      "sha256": "f4ea51d3efaf27cbb9d7c584e928940615ed7e82cf17ad8243d5032cf4cb5e59",
+      "target": [
+        0.29,
+        -0.5,
+        1.8
+      ],
+      "direction": [
+        -0.8,
+        0.9,
+        -0.14
+      ],
+      "ortho": 1.0,
+      "frame": 1
+    },
+    {
+      "path": "arm_front.png",
+      "sha256": "7010164a3b15f76a8941ecd801fc4eb0f5d18654fca580493f6cbd1a5edaab42",
+      "target": [
+        0.29,
+        -0.5,
+        1.8
+      ],
+      "direction": [
+        0,
+        1,
+        -0.1
+      ],
+      "ortho": 0.9,
+      "frame": 1
+    },
+    {
+      "path": "arm_outer.png",
+      "sha256": "42e831a6de7ce8ab3e4fdc44b1f8f91ab5044d56a4797f05539cbd9ee126b743",
+      "target": [
+        0.29,
+        -0.5,
+        1.8
+      ],
+      "direction": [
+        -1,
+        0.2,
+        -0.1
+      ],
+      "ortho": 0.9,
+      "frame": 1
+    },
+    {
+      "path": "arm_inner.png",
+      "sha256": "1dacbef5ce89d9c0acc808ca64de281303c403ad87fa371eec4bde4a2dd997bc",
+      "target": [
+        0.29,
+        -0.5,
+        1.8
+      ],
+      "direction": [
+        0.6,
+        1,
+        -0.25
+      ],
+      "ortho": 0.9,
+      "frame": 1
+    },
+    {
+      "path": "hand.png",
+      "sha256": "76fe32944a94e12a8654530a6bc2d06619dd6c42130b35ee98126dead58328b0",
+      "target": [
+        0.36,
+        -0.61,
+        1.69
+      ],
+      "direction": [
+        -0.8,
+        1,
+        -0.15
+      ],
+      "ortho": 0.43,
+      "frame": 1
+    }
+  ],
+  "scope": "Seven static native images. Round grip retained in cutaways; board/rim hidden only. Original actor geometry/lighting/materials. Not animation or game acceptance."
+}

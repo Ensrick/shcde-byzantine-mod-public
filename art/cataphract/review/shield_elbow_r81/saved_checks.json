@@ -1,0 +1,18 @@
+{
+  "status": "PASS static source preservation and rigid-fist checks only",
+  "scene_sha256": "0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1",
+  "source_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "original_meshes": 136,
+  "original_materials": 230,
+  "original_actions_keyframes_preserved": 29,
+  "all_raw_meshes_weights_uv_materials_rest_preserved": true,
+  "unchanged_non_owned_bone_basis_max_error": 1.1920928955078125e-07,
+  "rigid_fist_vertices": 1054,
+  "rigid_fist_local_max_error_m": 2.7151003518689596e-07,
+  "neutral_wrist_longitudinal_angle_deg": 1.811537349503455,
+  "baseline_rest_guard_pass": false,
+  "candidate_flex_deg": 66.39275820446056,
+  "reversed_native_hinge_alignment": -0.9999999348074198,
+  "fist_mapping": "Source vertex IDs preserved by temporarily disabling MASK only for diagnostic evaluation, then restoring original visibility. Native rendered previews retain actual MASK.",
+  "scope": "One static pose, no action/cloth refit, full surface/containment certification, grip correction, export or game acceptance."
+}

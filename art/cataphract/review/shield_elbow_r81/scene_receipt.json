@@ -1,0 +1,192 @@
+{
+  "status": "PROPOSED static shield-arm correction; visual review pending",
+  "source": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\Cataphract_Shared_Shield_Drop_R72_Review.blend",
+  "source_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "scene": "art\\cataphract\\review\\shield_elbow_r81\\_work\\Cataphract_Shield_Elbow_R81_Static.blend",
+  "scene_sha256": "0aa9b3c2f1b3a2b1cbab54b05f1875a5512be22b4e6e2ddbd0751c7cd7a8a9c1",
+  "baseline": {
+    "flex_deg": 10.44472271746256,
+    "source_hinge_alignment": 0.9947077333927155,
+    "upper_length_m": 0.24156121398511288,
+    "lower_length_m": 0.24024770571776027,
+    "points": {
+      "upperarm_l": [
+        0.19775860011577606,
+        -0.2865198254585266,
+        1.9629278182983398
+      ],
+      "lowerarm_l": [
+        0.23626375198364258,
+        -0.4273391664028168,
+        1.7704724073410034
+      ],
+      "hand_l": [
+        0.3139224648475647,
+        -0.5741564631462097,
+        1.5968844890594482
+      ]
+    },
+    "requested_rest_guard_pass": false
+  },
+  "candidate": {
+    "flex_deg": 66.39275820446056,
+    "source_hinge_alignment": 1.0000000838190317,
+    "upper_length_m": 0.24156113832226914,
+    "lower_length_m": 0.2402478467257612,
+    "points": {
+      "upperarm_l": [
+        0.19775858521461487,
+        -0.286519855260849,
+        1.9629278182983398
+      ],
+      "lowerarm_l": [
+        0.30295529961586,
+        -0.33649107813835144,
+        1.7512953281402588
+      ],
+      "hand_l": [
+        0.35000014305114746,
+        -0.5699999928474426,
+        1.7200000286102295
+      ]
+    }
+  },
+  "forearm_roll_deg": 46.01598241507905,
+  "hand_basis_unchanged": true,
+  "original_finger_bases_unchanged": true,
+  "meshes_weights_uv_materials_and_rest_unchanged": true,
+  "protected_meshes": 136,
+  "protected_materials": 230,
+  "rigid_hand_vertices": 1063,
+  "forearm_capsule_min_clearance_m": 0.07939905107021332,
+  "chest_reference_vertices": 692,
+  "reversed_upper_roll_negative": {
+    "flex_deg": 66.39278552521725,
+    "source_hinge_alignment": -0.9999999348074198,
+    "upper_length_m": 0.24156103856294212,
+    "lower_length_m": 0.24024786998480493,
+    "points": {
+      "upperarm_l": [
+        0.19775857031345367,
+        -0.28652000427246094,
+        1.9629278182983398
+      ],
+      "lowerarm_l": [
+        0.30295535922050476,
+        -0.33649110794067383,
+        1.7512954473495483
+      ],
+      "hand_l": [
+        0.35000020265579224,
+        -0.5700000524520874,
+        1.720000147819519
+      ]
+    }
+  },
+  "candidate_upper_basis": [
+    [
+      0.939812183380127,
+      -0.2220667153596878,
+      -0.25969162583351135,
+      0.0
+    ],
+    [
+      0.33233198523521423,
+      0.7707250118255615,
+      0.5436352491378784,
+      1.1920928955078125e-07
+    ],
+    [
+      0.07942748069763184,
+      -0.5972188711166382,
+      0.7981364727020264,
+      -2.384185791015625e-07
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "candidate_lower_basis": [
+    [
+      0.7979922890663147,
+      -0.5619304776191711,
+      0.21781255304813385,
+      3.725290298461914e-07
+    ],
+    [
+      0.6003143787384033,
+      0.7092416286468506,
+      -0.3695929944515228,
+      0.0
+    ],
+    [
+      0.053203798830509186,
+      0.4256885051727295,
+      0.9033043384552002,
+      3.5762786865234375e-07
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "candidate_hand_basis": [
+    [
+      -0.3346427083015442,
+      -0.842758059501648,
+      -0.4216320514678955,
+      1.4901161193847656e-08
+    ],
+    [
+      0.9109583497047424,
+      -0.40382450819015503,
+      0.0841512382030487,
+      -3.5762786865234375e-07
+    ],
+    [
+      -0.24118444323539734,
+      -0.35592854022979736,
+      0.902853786945343,
+      5.960464477539063e-08
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "candidate_shield_world": [
+    [
+      0.4741244912147522,
+      -1.2024741172790527,
+      -0.061813052743673325,
+      0.2548734247684479
+    ],
+    [
+      0.8777164816856384,
+      0.29968640208244324,
+      0.9024196863174438,
+      -1.1818904876708984
+    ],
+    [
+      -0.8242450952529907,
+      -0.372562438249588,
+      0.9254060983657837,
+      1.8462218046188354
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_rig_action_retained_as_data": "CAT_R68_Shared_Humanoid_CC0_Rig",
+  "limits": "Single static pose. Forearm capsule is a conservative torso proxy, not full equipped surface coverage. Rest-specific flex guard is not a clinical ROM claim. Source handle offset retained; no independent shield geometry/position fit. Source actions unchanged; rig/carrier assignment removed only in static candidate."
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PROPOSED static elbow correction",
+  "request": [
+    "OOh, I see the issue, his arm is locked out, almost with the elbow double jointed. His shield-arm is bending the wrong way,",
+    "We need to fix that"
+  ],
+  "source_scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\Cataphract_Shared_Shield_Drop_R72_Review.blend",
+  "source_sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+  "reference": "CC0 UAL2 Idle_Shield_Loop frame12, source frames calibrate elbow orientation only",
+  "allowed_changes": [
+    "Coupled left upper-arm/forearm rotation",
+    "Rigid shield follows forearm",
+    "Static candidate freezes rig/carrier assignments",
+    "Review cameras/visibility only"
+  ],
+  "protected": [
+    "Actual original fist and finger bases",
+    "Neutral wrist basis and joint anchors/lengths",
+    "All meshes/weights/UV/materials/rest bones",
+    "Other body poses, original horse/cloth/equipment opening phase",
+    "Original source scene/actions"
+  ],
+  "source_reason": "R72/R80 actual shown scene and latest author correction override unresolved early route."
+}
