@@ -1,0 +1,72 @@
+{
+  "schema": "mounted-hybrid-committed-verification/1",
+  "source_commit": "75c11513fff605e6e5c3dd9aded6806cf379a16e",
+  "version": "0.1.1",
+  "state": "committed correction; independent native review in progress; uninstalled",
+  "installed": false,
+  "enabled_by_default": false,
+  "author_live_acceptance": "pending",
+  "checks_passed": 82,
+  "build_warnings": 0,
+  "build_errors": 0,
+  "dll_sha256": "fd57e8cdd953726b16743431a14302b63c16511d0b0eb53e8e5f37d96e0c1886",
+  "dependency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-10T01:09:52.7625002+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "native_dll_sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "candidate_abi": {
+    "assemblies": 1,
+    "errors": 0,
+    "warnings": 0,
+    "native_sites_reported": 3,
+    "limit": "ABI scanner reports constants; complete eight caller sites are pinned and tested separately. Not a whole-install promotion receipt."
+  },
+  "logs": {
+    "dependency": {
+      "exit": 0,
+      "log_sha256": "a703606050884c709e8daac051af278a977ca2e1ef6a503e8e68f1edf3c778ca"
+    },
+    "release": {
+      "exit": 0,
+      "log_sha256": "794ffd3498427d75edf12e1439df34dda74cf102c1375ae9f55c97071ef0a170"
+    },
+    "checks": {
+      "exit": 0,
+      "log_sha256": "51ef7ec5a597d031f549b26f9cd092a245af44736257455428c1bad535832fd6"
+    },
+    "dll_sha256": "fd57e8cdd953726b16743431a14302b63c16511d0b0eb53e8e5f37d96e0c1886",
+    "source_commit": "75c11513fff605e6e5c3dd9aded6806cf379a16e",
+    "installed": false
+  },
+  "named_test_boundaries": [
+    "Unity/BepInEx/save hosting doubles",
+    "tribe stance API",
+    "SE mutable planner event host; actual installed wrapper independently inspected",
+    "native path builder, idle, path completion and tribe housekeeping",
+    "native shot counting sentinel, not actual projectile or audio",
+    "real RedBird existing query entry owner with forwarding gameplay callback"
+  ],
+  "remaining": [
+    "independent native review",
+    "real pursuit completion and lance contact",
+    "live map/save and repeated identical player orders",
+    "closed-game committed-source install and whole ABI",
+    "R138 full bank correction, stowed lance clearance, six coats and seven shield patterns"
+  ]
+}
