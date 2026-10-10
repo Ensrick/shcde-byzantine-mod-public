@@ -95,3 +95,22 @@ These are source/recipe checks; no rendered or installed result is inferred.
 original triangular donor bounds, face material counts, shader links and tags.
 This small source-only probe loaded no actor and used no GPU. It does not
 certify the full Vanguard action fit or the other painting layouts.
+
+`triangle.py` prepares the same uniform approved mount for the seven existing
+native long-kite paint libraries, preserving the actual carrier's original pads,
+straps and visibility keys. Its frame-refresh hook is not yet wired into exports.
+The separate keyed mask shader retains the transparent branch and .94 team gain.
+`check_triangle_libraries.py` ran in actual Blender on all seven isolated donors:
+mount dimensions, shader transparency and material-index restoration pass. It
+loads no actor, performs no render, and does not certify full motion fitting.
+Flower/crescent layouts explicitly refuse rather than borrowing stretched borders.
+The exact provider hashes and native result are in
+`evidence/triangle_libraries_checked.json`; full actor/action checks remain open.
+
+The Sentinel chat installed0.1.60.3 while exports waited. The previous.66
+candidate is retained as historical evidence and **invalidated for delivery**.
+`rebase_sentinel.py` must be committed before use. It verifies that actual
+installed change against the committed R80 selector, carries that exact method
+into the Vanguard candidate, then checks both owners' compiled paths and foreign
+method preservation. It writes only an external offline workspace. New native
+ABI/graphics/promotion checks still apply.
