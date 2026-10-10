@@ -17,7 +17,7 @@ for queued work, so later idle jobs started after the two failures. That is a
 separate reproducible control-flow defect, not proof that those idle jobs failed.
 
 Correction: one render worker;8GB available commit/4GB disk before a new group;
-2GB commit/1GB disk checks at every beauty source sample. Windows memory is read
+2GB commit/1GB disk checks at every beauty source sample and mask frame. Windows memory is read
 through GetPerformanceInfo; no paging setting or other app changes. The actual
 resource function passes six injected low-memory/low-disk/exact-boundary cases
 and a live read-only snapshot. The coordinator now stops at the first failure,

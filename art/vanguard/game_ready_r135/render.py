@@ -75,6 +75,7 @@ for pattern in patterns:
   print('R135',pattern['key'],g['name'],'beauty',phase+1,'/',len(samples),flush=True)
  saved=paint.apply_mask(visible);assert all(tuple(f.material_index for f in d.polygons)==v for d,v in indices.items());rs.set_view(scene,'Raw','None')
  for rec in rows:
+  resources.require(O,minimum_commit=2*2**30,minimum_disk=2**30)
   scene.frame_set(math.floor(rec['source_frame']),subframe=rec['source_frame']%1);table.rotation_euler.z=math.radians((3-rec['facing'])*45);bpy.context.view_layer.update();dest=out/rec['raw_mask']
   if not dest.exists():scene.render.filepath=str(dest);bpy.ops.render.render(write_still=True)
  paint.restore_mask(saved);rs.set_view(scene,'Standard','None');assert all(tuple(f.material_index for f in d.polygons)==v for d,v in indices.items())
