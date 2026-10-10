@@ -1,0 +1,21 @@
+"""Only owned R24 artifacts and exact Lord tracking rows."""
+import json,copy,importlib.util,sys
+from pathlib import Path
+own=Path(__file__).resolve().parent;repo=own.parents[3];out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
+sp=importlib.util.spec_from_file_location('board',repo/'tools/project_work_items.py');board=importlib.util.module_from_spec(sp);sp.loader.exec_module(board)
+data=json.loads((repo/'PROJECT_WORK_ITEMS.json').read_text(encoding='utf-8'));before=copy.deepcopy(data)
+adds={'U-LORD-01':' Author2026-10-10 rejects R23 left shoulder clipping. R24 stable sleeve layer correction PROPOSED in art/lord/varangian_base/shoulder_r24/PROPOSED_REVIEW.json: duplicate donor upper sleeves hidden, original continuous jacket sleeves use existing red cloth shader. Original geometry/weights/UV/body/fists/carry/cape preserved at241 half-native walking samples; duplicate left sleeve intersections reproduced on baseline and checked on121 candidate frames. Multi-angle closeups and complete quarter/side walking review in Downloads/Lord_Left_Shoulder_R24; author review pending, no export/install.', 'U-LORD-03':' R24 fixes visible sleeve-layer shoulder interpenetration without changing native cape replay. New actual cape contact inventory is in shoulder_r24/PROPOSED_REVIEW.json: donor sleeves0, original jacket611 and bracer/background97 maximum triangle contacts. Jacket was omitted from R23 inventory; its geometry/motion and cape remain unchanged. These contacts and other cloth cases remain open. This is not complete cape clearance or export approval.'}
+replacements=[]
+for parent in data['deliverables']:
+ for item in parent['items']:
+  if item['id'] in adds:
+   old=item['evidence'];item['evidence']+=adds[item['id']];replacements.append([json.dumps(old,ensure_ascii=False),json.dumps(item['evidence'],ensure_ascii=False)])
+def row(d,key):return next(s for s in board.render(d).decode('utf-8').splitlines() if s.startswith('| '+key+' - '))
+issues=[[row(before,k),row(data,k)] for k in adds]
+check=(repo/'art/lord/varangian_base/CHECKLIST.md').read_text(encoding='utf-8');old=next(s for s in check.splitlines() if s.startswith('| 2 | Armed walk |'));new=old[:-1].rstrip()+'; R23 left shoulder rejected, [R24 stable sleeve correction](shoulder_r24/PROPOSED_REVIEW.json) PROPOSED complete walking review, author verdict pending |'
+claim=next(s for s in (repo/'WORK_LOG.md').read_text(encoding='utf-8').splitlines() if s.startswith('- Sol 2026-10-10 CLAIM: Lord left shoulder R24,'))
+result='- Sol 2026-10-10 Lord R24 PROPOSED left shoulder correction: isolated actual R23 shoulder layers, preserved failed trial A. Stable redundant red donor sleeve trim plus existing red shader on original continuous jacket sleeves removes visible jagged shoulder/plate overlap in inspected closeups and complete quarter/side walking sequences. Reopened241 half-native-frame all-bone/action/geometry/weights/UV/fist/mace/cape preservation checks and121-frame baseline/candidate duplicate sleeve regression (184 to0 maximum left duplicate-layer pairs). Cape replay unchanged; original jacket/cape611 and bracer/cape97 maximum triangle contacts remain open, no complete cloth or author approval claim. Downloads/Lord_Left_Shoulder_R24; owned art/lord/varangian_base/shoulder_r24. No game/desktop/sprites/export/install.'
+rows=[dict(path='PROJECT_WORK_ITEMS.json',text='',replace=replacements),dict(path='ISSUES.md',text='',replace=issues),dict(path='art/lord/varangian_base/CHECKLIST.md',text='',replace=[[old,new]]),dict(path='WORK_LOG.md',after=None,text=claim),dict(path='WORK_LOG.md',after=None,text=result)]
+whole=[str(p.relative_to(repo)).replace('\\','/') for p in sorted(own.iterdir()) if p.is_file()]
+(out/'spec.json').write_text(json.dumps(dict(whole=whole,rows=rows),indent=2));(out/'message.txt').write_text('Fix Lord shoulder sleeve layer interpenetration\n\nPreserve compact carry and original complete walk. Compare actual overlapping layers, retain native sleeves and stable trim of redundant donor shoulder. Multi-angle review and saved full-cycle preservation/regression checks; author pending. No deployment.\n\nAgent: Sol (ChatGPT Codex)\n')
+print('Prepared exact owned R24 rows.')
