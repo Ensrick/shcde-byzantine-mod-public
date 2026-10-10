@@ -1,2 +1,5 @@
 
 2026-10-10: Author approved R78 attentive saber idle ("Excellent! Next?"). Continue action checklist with a complete mounted cheer, first the saber loadout; preview in native 3D before sprites/game.
+
+
+R79 mounted SABER cheer AUTHOR NATIVE APPROVED 2026-10-10: "Good, next". Exact native/GIF hashes and source commit af8bec1f4eac in design_r79/AUTHOR_APPROVAL_2026-10-10.json. Approval covers only the shown representative native saber cheer. Next R80 mounted lance cheer; other appearances/loadout banks, sprites/runtime/install/game remain open.
