@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "actualBeautyAndMaskPairs": 128,
+  "shadowGeometryAndMetadataIdentical": true,
+  "alphaAndMasksIdentical": true,
+  "boundedRGBQuantizationDifferences": [
+    {
+      "key": "p003_d6",
+      "differentRGBChannels": 1,
+      "maxDelta": 1
+    },
+    {
+      "key": "p009_d5",
+      "differentRGBChannels": 1,
+      "maxDelta": 1
+    },
+    {
+      "key": "p013_d3",
+      "differentRGBChannels": 1,
+      "maxDelta": 1
+    }
+  ],
+  "scope": "Actual specified source phases and all8 facings. Other sources not certified.",
+  "baseline": "C:\\CodexArtWork\\vanguard-game-r135\\raw\\chevrons_white\\passing_cut",
+  "candidate": "C:\\CodexArtWork\\vanguard-r138-render-equivalence_full\\raw\\chevrons_white\\passing_cut",
+  "baselineReceiptSHA256": "2c49a0846042fbd9a653ec949d877645998be424adc6e41f7ff7c396b1b98c15",
+  "candidateReceiptSHA256": "2c49a0846042fbd9a653ec949d877645998be424adc6e41f7ff7c396b1b98c15",
+  "evidencePath": "C:/CodexArtWork/vanguard-r138-render-equivalence_full/equivalence_bounded.json"
+}

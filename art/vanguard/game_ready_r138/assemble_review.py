@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 ap = argparse.ArgumentParser()
 ap.add_argument('--input', type=Path, required=True)
 ap.add_argument('--out', type=Path, required=True)
+ap.add_argument('--additional',type=Path,action='append',default=[])
 a = ap.parse_args()
 a.out.mkdir(parents=True, exist_ok=False)
 keys = ['chevrons_white', 'chevrons_gold', 'diagonal_white', 'diagonal_gold',
@@ -20,10 +21,13 @@ sheet = Image.new('RGB', (3*300, len(keys)*330), (37, 39, 43))
 draw = ImageDraw.Draw(sheet)
 for i, key in enumerate(keys):
     for j, view in enumerate(['front', 'quarter', 'edge']):
-        p = a.input/(key+'_'+view+'.png')
-        if not p.exists():
+        files=[d/(key+'_'+view+'.png') for d in [a.input,*a.additional]
+               if (d/(key+'_'+view+'.png')).exists()]
+        assert len(files)<=1,('Ambiguous actual review source',key,view)
+        if not files:
             draw.text((j*300+10, i*330+15), key+' / '+view+': NOT RENDERED', fill='white')
             continue
+        p=files[0]
         m = p.with_name(key+'_'+view+'_m.png')
         beauty = Image.open(p).convert('RGBA')
         mask = Image.open(m).convert('RGBA')

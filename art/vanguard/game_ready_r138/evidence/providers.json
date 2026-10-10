@@ -1,0 +1,20 @@
+{
+  "sha256": {
+    "art/vanguard/game_ready_r138/assemble_review.py": "4d0af271e212d36fa8ce4bbfaec9382a6464caadfb1061017b669b2a2b85f0cc",
+    "art/vanguard/game_ready_r138/boundary.py": "df6b02a8e4d48332d3a15b4a2ebd2b7cea42399c948df8a48daa7f90cf1ded5f",
+    "art/vanguard/game_ready_r138/bounded_blender.py": "c4e893626a37e609f1bd07f6d3fcde633111d96f384f2a91ed6db444df4526e3",
+    "art/vanguard/game_ready_r138/check_render_equivalence.py": "0d044d8fbab4a819fb5d2a72032a58c381ee92f8d74d06fbc4f27b0955a44287",
+    "art/vanguard/game_ready_r138/inspect_front.py": "307d93beaf0807368f37029fb0acef77d5df3c30ee7e5228739c6ee7669d0a57",
+    "art/vanguard/game_ready_r138/probe_scene_load.py": "5c0b5a7f77b52d81fa9ca0eaf71a3301d4cd3d9fde0f6850b69a09ac9bb20211",
+    "art/vanguard/game_ready_r138/render_scene_only.py": "aa2c47a206eb326a3b619bea24f5924a8f8f1516ec3541d2e3a4dfc788d9436a",
+    "art/vanguard/game_ready_r138/render_triangle.py": "5670c4c15f4e5f77be3572f3bf57a79c16115edd345787da755df6fc2335b1a7",
+    "art/vanguard/game_ready_r138/resume_r135_bounded.py": "5c2b5cd5e6ae37262e2d94ddb99e2898d62d763158254e18fef100b15bbfee2e",
+    "art/vanguard/game_ready_r138/review_patterns.py": "a85037c4aa98468cbf1e8b7b07a578526550e7e4fb57f86504b586695f7c77fe",
+    "art/vanguard/game_ready_r138/scene_loader.py": "e052957346cd27fb9cfc1a08adc3f5167f1179772a72b8a0da48388dd2f4c796",
+    "art/vanguard/game_ready_r138/triangle_patterns.py": "b9d327af7a95572e597442e5c275a323f1a160c25887fbfbc02be9411b2ebfc8"
+  },
+  "originalProvidersUnchanged": true,
+  "passingCutProof": "passing_cut_full_equivalence.json",
+  "cheerOriginalFullRun": "cheer_original_bounded_run.json",
+  "scope": "Measured successor route only for these2 action sources; all other R135 banks reused and source-checked."
+}

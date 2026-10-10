@@ -11,7 +11,8 @@ H=Path(__file__).resolve().parent;R=H.parents[2]
 sys.path.insert(0,str(H.parent/'game_ready_r135'));import resources
 ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--script',type=Path,required=True);ap.add_argument('--private-gib',type=float,default=4);ap.add_argument('args',nargs=argparse.REMAINDER);a=ap.parse_args()
 a.out.mkdir(exist_ok=False,parents=True);resources.require(a.out,minimum_commit=8*2**30,minimum_disk=2**30)
-command=['C:/Program Files/Blender Foundation/Blender 4.4/blender.exe','--factory-startup','-b','-t','2','--python-exit-code','1','--python',str(a.script.resolve()),'--',*a.args]
+child_args=a.args[1:] if a.args[:1]==['--'] else a.args
+command=['C:/Program Files/Blender Foundation/Blender 4.4/blender.exe','--factory-startup','-b','-t','2','--python-exit-code','1','--python',str(a.script.resolve()),'--',*child_args]
 api=ctypes.windll.kernel32;api.OpenProcess.argtypes=[ctypes.c_ulong,ctypes.c_bool,ctypes.c_ulong];api.OpenProcess.restype=ctypes.c_void_p;api.CloseHandle.argtypes=[ctypes.c_void_p]
 get=ctypes.windll.psapi.GetProcessMemoryInfo;get.argtypes=[ctypes.c_void_p,ctypes.c_void_p,ctypes.c_ulong]
 peak=0;minimum=None;reason=None

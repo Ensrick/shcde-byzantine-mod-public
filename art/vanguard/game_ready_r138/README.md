@@ -38,3 +38,34 @@ installation with backup/receipt. Author performs all game testing.
 Do not stop another chat's processes, alter the pagefile, launch the game, or
 control the desktop. A priority question is pending with the author. No game
 files were changed by this work.
+
+## Measured route update
+
+The waiting old controller was stopped with zero children, preserving all96
+finished banks, old logs and provider bytes. The old serialized queue correctly
+refused its stopped predecessor. No failure or stop touched another chat.
+
+The exact-scene passing-cut import completed at2.13GiB. Its full128 rendered
+beauty/mask pairs match original masks, alpha, geometry and frame metadata
+exactly. Three RGB channels differ by1/255; the explicit bounded comparison
+permits at most8 such channels and no mask/alpha/geometry delta. Original strict
+comparison failure/diagnostics remain external. Full render peak5.28GiB.
+
+The unchanged original cheer renderer completed all224 pairs at5.60GiB peak.
+Its checked raw output is copied into retained R135/chevrons_white/cheer without
+overwriting differing existing bytes. It still needs normal shadow finishing.
+
+resume_r135_bounded.py is a measured successor: passing_cut alone uses the
+certified scene-only route (6GiB owned-child cap,12GiB stable startup budget),
+cheer uses unchanged original provider (10GiB cap,16GiB startup budget). Both
+retain3GiB system commit through the watchdog. Unmeasured incomplete sources
+refuse; finished old banks retain the exact original verification functions.
+The original20GiB controller/gates are untouched. No automatic install.
+
+All9 triangular gear paints now have27 native beauty/mask views with preserved
+alpha, inspected in red. This still does not establish full actor-action fit.
+render_triangle.py is prepared; its production integration and all thirteen
+action exports are pending. It retains source motion and arm pads/straps,
+refreshes native visibility after every frame, and includes new gear in actual
+geometry/shadow/model-derived masks. Dig still requires its exact native-facing
+receipt. No game files changed.

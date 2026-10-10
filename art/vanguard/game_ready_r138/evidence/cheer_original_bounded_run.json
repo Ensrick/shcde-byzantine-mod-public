@@ -1,0 +1,27 @@
+{
+  "command": [
+    "C:/Program Files/Blender Foundation/Blender 4.4/blender.exe",
+    "--factory-startup",
+    "-b",
+    "-t",
+    "2",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\game_ready_r135\\render.py",
+    "--",
+    "--plan",
+    "C:/CodexArtWork/vanguard-r138-cheer-original_full_plan.json",
+    "--group",
+    "cheer",
+    "--patterns",
+    "chevrons_white"
+  ],
+  "ownedChildPID": 33312,
+  "exit": 0,
+  "peakPrivateBytes": 6015045632,
+  "minimumAvailableCommitBytes": 15654416384,
+  "stoppedReason": null,
+  "scope": "Only this subprocess handle may be stopped. No other process/game/desktop/source mutation.",
+  "evidencePath": "C:/CodexArtWork/vanguard-r138-cheer-original_full_watchdog/run.json"
+}
