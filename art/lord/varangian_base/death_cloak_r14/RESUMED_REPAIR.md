@@ -395,5 +395,20 @@ all other actual settings/contacts/effectors/colliders equal and full shape-key
 arrays/rest rig exact. It passes. Failed checkers/logs are preserved; the native
 recipe did not change during these checker corrections.
 This is a test of inadequate attachment response, not a proven root cause or
-completed repair. Native run active; all complete contact/floor/preservation/
-topology/visual and source-approval protection gates remain.
+completed repair. Native run is REJECTED: actual2mm shell crosses the original
+visible helmet22 times at frame130. No complete replay saved. The stronger
+spring improves standing clasp drift to about2-3mm but does not repair the fall.
+REJECTED_REFINED_SPRING_V1.json freezes that evidence. All complete contact/
+floor/preservation/topology/visual and source-approval protection gates remain.
+
+## Helmet-only solid-core input investigation
+
+The existing closed outer helmet proxy still follows a concave helmet shape.
+Whether its cavity permits the observed contact is a hypothesis, not a proven
+cause. A new QHull over its actual810 vertices fills that concavity without
+expanding extrema. This is not the earlier rejected Head hull. No visible
+helmet/body, material or motion changes. Export/read-only preflight scripts
+check all120 actual evaluated goals at649 half-frame times against5.5mm margin,
+then the actual complete initial2mm garment shell against all body/gear and the
+core, including contained shell points. Unsafe inputs must be rejected before
+physics. Every previous failed source and output stays unchanged.

@@ -1,0 +1,39 @@
+{
+  "state": "REJECTED",
+  "case": "refined_spring_v1",
+  "failure": {
+    "state": "REJECTED",
+    "frame": 130,
+    "crossings": {
+      "Lord_Helmet_Cylinder.001": 22
+    },
+    "minimum_z_m": 0.15497006475925446,
+    "reason": "Actual2mm display shell fails body/gear/floor during native bake"
+  },
+  "authorApproved": false,
+  "fullCandidateSaved": false,
+  "artifacts": {
+    "effective_recipe.py": "056b7164375d919bc9f00e1c2f4843b46235d5be48ed960b9730e8ae2ddc4b46",
+    "evaluated_attachment_targets_full_v3.json": "7b823d705acde2474e6b3b132a7768e62a427690013e73ffce1c3d99c81fdd0e",
+    "guard_only_scene_audit.json": "5d65df3536d3b0538ecf8e194dd26ed0a6f7753056c392f8dc9e64aa2935e146",
+    "initial_fitted_rest_gate.json": "2aba182e8da8b32190e32d3fa3e9b377df763d21ed1a00b63bbaf562f14ea01a",
+    "Lord_Death_Unified_NATIVE_SETUP.blend": "6fb5047981d50a205ff9fa937f7ae3437645427844f35343d5812f62b8baec6f",
+    "native_shell_checkpoints.json": "0ca200c012ef580c52cf4e8d0ae3717f635bd03ca04dc98ad002ca27e77cbfc7",
+    "outer_guard_saved_audit.json": "83ddd46a8d569dfc2b1f41cdaf2f5974263ce13af5ab66f86200f4cfd9e54af1",
+    "preview_120.json": "065901cd474fc9e8991e321f3e0a602b6904dd9896fa68ce8c2a4128f19574e4",
+    "preview_120.npz": "d0eb9b6bc382a0a581d3e08aee9de77fd583ade4328e070446476a8894d6d7a0",
+    "preview_130.json": "ace21b89d54a5c98f2a98fb5c4ab258eff73f83b60d55d45e6f8a70f8bf1f536",
+    "preview_130.npz": "8c0440be1b4569ca8eac35b22b6fc1195ee97772c8be8a76e0af64fabdf63a94",
+    "progress.json": "3e44f9b487fc0f8915d9d9970861df3302461d299ec7e2dc75de3f27749d5c91",
+    "refined_initial_structure.json": "56acb7f300e6d760b2113ebbb1aaf908d55c17f8c12a2aa048b1c368c601f646",
+    "refined_patch_setup.json": "7c740edee13cb5fca71d453df88224e5d89d456b804ff55172d3095821dbe834",
+    "refined_physical_input.npz": "6d2aa6c78de0dcb647fb82870be1e8497b7c7d6c72e4df00549b44b0b74fedb5",
+    "rejection.json": "a088e88438de016f3c9dff9a8ea7a27edf019ab456373e6dacc9213dae34c7aa",
+    "shoulder_target_audit.json": "fa9770f286de14462992b89dd46fe34e31c83142bccdd49164e1e3d7a9a253d3",
+    "soft_goal_setup.json": "3e8f9bc5ea7c235e6a09ec8e6103ed07514e5fa43f5e02b07ecd9c15eb95e867",
+    "spring_setup_audit.json": "b69be4663aedb3a30149039d828687e605dd86a2a079a5f1b76e512c2e4dac41"
+  },
+  "finding": "Stronger elastic goals reduce clasp drift but do not prevent actual shell/helmet contact at frame130.",
+  "next_investigation": "Independent convex core of the helmet proxy; full target/initial-shell gates before any native test.",
+  "scope": "Private cloak study only. Approved body/action/materials and other approved clips preserved. No sprites, game export or install."
+}

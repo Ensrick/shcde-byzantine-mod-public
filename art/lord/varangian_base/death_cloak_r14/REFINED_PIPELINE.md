@@ -1,6 +1,9 @@
 # Refined death-cloak candidate
 
-**Status: native test in progress; not review-ready or approved.** All prior
+**Status: REJECTED; no complete review candidate.** The refined patch fails at
+frame140; the stronger-spring retry fails actual helmet contact at frame130.
+A separate helmet-only convex-core input study is in progress, with no physics
+launch permitted before complete target and initial-shell clearance. All prior
 failed native folders remain evidence. See RESUMED_REPAIR.md for the failed
 baseline and reproduced collar-face contact, rather than inferring success
 from the earlier setup checks. This procedure is headless and changes no

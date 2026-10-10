@@ -1,5 +1,10 @@
 # Current death-cloak construction
 
+Latest checkpoint: refined_spring_v1 is REJECTED at130 (22 actual visible
+helmet intersections). No complete new death replay or author-review proposal
+exists. See RESUMED_REPAIR.md and REJECTED_REFINED_SPRING_V1.json. The separate
+helmet-only convex-core study is input diagnostics; no successful solve claimed.
+
 This supersedes the static join/fit route in REPRODUCE.md. All earlier recipes
 and rejected output folders remain evidence, not current review candidates.
 The author approved R13 idle with **"Good, next!"**; this pass is death only.

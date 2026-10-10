@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "helmet_core_v1": {
+      "artifacts": {
+        "core_build.json": "d477b32a49b1515326e1767bb8ad1d86816bbca246a00edcc70ab226fdd605e0",
+        "core_geometry.npz": "beb9c223df5b01e4fccce373991e8c9776024f48f478029a171d9f61ea6b79ce",
+        "preflight.json": "b29c20b5c1f637a1ba1d91077a3053fa9779149c2a15dd28d82d561065511061",
+        "source_cloud.json": "0e4cef4fc4d0092196dbbb95f4ca33db0db305b60c2492da6cf3ddb9ff7a9a4e",
+        "source_cloud.npz": "64896d799af1d8bc7446e318e4d29be4f6c8060837aa72bae9d18a886df7d901"
+      },
+      "physics": false,
+      "state": "REJECTED_INPUT"
+    },
+    "rear_collar_bind_v1": {
+      "artifacts": {},
+      "physics": false,
+      "state": "CHECKER_ERROR_BEFORE_VERDICT"
+    },
+    "rear_collar_bind_v2": {
+      "artifacts": {
+        "binding_targets.npz": "0ec878048bdcbef425c90a0e38b5b393c83c2adc1ee98c95ab3151e3f676512d",
+        "preflight.json": "4b6ce1f23b19e757054315ea343cd9239b06cb70a03e82c605f08ce7fdba0d04"
+      },
+      "physics": false,
+      "state": "REJECTED_INPUT"
+    }
+  },
+  "logs": {
+    "lord_death_r14_helmet_cloud_v1.log": "e453dffa578c24e6033e87e0001a14381f838c50719f227aaad61d29167186cb",
+    "lord_death_r14_helmet_cloud_v1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lord_death_r14_helmet_preflight_v1.log": "9238b71ea88f5346cca8835e4c724ef841b511544a32bfe1b5ab782994c57dd1",
+    "lord_death_r14_helmet_preflight_v1.err": "8dacf53f65a6d89ba8938003c8d46813a24f423bab7b3e99125fb5e8beb5c5ba",
+    "lord_death_r14_rear_binding_preflight_v1.log": "dc9581ad36ab7644f35f1cc6715300249eb4d11c3c65ba377a0491134e7dd943",
+    "lord_death_r14_rear_binding_preflight_v1.err": "734bcc49ec7be3010fe3892f5e83883903ee984c56ecccc625e42b0550150762",
+    "lord_death_r14_rear_binding_preflight_v2.log": "626a421e1ed6df377bada1b473da7531389d0c2305a375c45c45d28f5dd5221d",
+    "lord_death_r14_rear_binding_preflight_v2.err": "df6a263b7eda8326610db3042c400d0d682f5aa148e4b89b2b2d5e1bd15628c8",
+    "lord_death_r14_spring_contact_v1.log": "d7250c2558c9f6183da51e2426edc38fec80a163241a7f6c721d0ed7410a33ab",
+    "lord_death_r14_spring_contact_v1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "finding": "Filled helmet violates921 attachment samples; rear collar neck/chest bindings both cross actual body/gear. Neither is used. Empty evaluated triangle sets caused V1 checker error; V2 tests all nonempty surfaces and rejects actual unsafe trajectories.",
+  "scope": "Private read-only input/contact evidence, not a full action or approved repair. All prior scripts retained."
+}
