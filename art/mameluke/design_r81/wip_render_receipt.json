@@ -1,0 +1,513 @@
+{
+  "scene_sha256": "e3e435d3d7544ccdb470954154a81bc3ff9756a6292d12c4ee5fb071ca824acf",
+  "views": [
+    "game",
+    "right",
+    "front"
+  ],
+  "native_frames_per_view": 32,
+  "fps": 40,
+  "step": 1,
+  "period_seconds": 0.8,
+  "resolution": [
+    540,
+    540
+  ],
+  "samples": 6,
+  "render_pose_checks": [
+    {
+      "frame": 1,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 1,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 1,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 2,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 2,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 2,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 3,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 3,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 3,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 4,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 4,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 4,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 5,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 5,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 5,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 6,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 6,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 6,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 7,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 7,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 7,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 8,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 8,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 8,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 9,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 9,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 9,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 10,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 10,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 10,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 11,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 11,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 11,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 12,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 12,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 12,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 13,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 13,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 13,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 14,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 14,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 14,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 15,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 15,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 15,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 16,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 16,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 16,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 17,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 17,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 17,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 18,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 18,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 18,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 19,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 19,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 19,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 20,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 20,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 20,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 21,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 21,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 21,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 22,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 22,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 22,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 23,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 23,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 23,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 24,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 24,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 24,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 25,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 25,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 25,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 26,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 26,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 26,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 27,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 27,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 27,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 28,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 28,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 28,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 29,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 29,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 29,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 30,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 30,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 30,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 31,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 31,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 31,
+      "view": "front",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 32,
+      "view": "game",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 32,
+      "view": "right",
+      "render_pose_error": 0.0
+    },
+    {
+      "frame": 32,
+      "view": "front",
+      "render_pose_error": 0.0
+    }
+  ],
+  "resolved_helpers": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\idle.py": "e5762563394862577f2ed0dd1d8ab3ce223df1d3e025e8328df5f227905a9185",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\rear_trim_r7\\common.py": "0e9e74a9d9c88f528b5cfa66e87d9833d853faac79312dd0e2bb9b784b022ae1",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\controls.py": "71b6a505d685777c09663d352be7ea033575d8481d5d8d358f30f8448405e82f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r67\\bulk_surface.py": "0b44280541c1d9804f68d0fdea25ede65efb077ab1d5e623b8a7ab8a134d3500",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15"
+  },
+  "private_bow_substitution_in_memory_only": true,
+  "review_state": "WIP diagnostic; rear armor/leg gate failed, not final action/export/install ready",
+  "author_review": "pending",
+  "installed": false
+}

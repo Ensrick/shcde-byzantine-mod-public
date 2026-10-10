@@ -1,0 +1,6 @@
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r81\hind_native_walk.py", line 13
+    s.frame_set(f+1);bpy.context.view_layer.update();q=np.array(a.old.bulk_surface.surface(bpy.data.objects['Kenchoo_Body_CC0_Gaits_PROOF'])[0]));assert q.shape==reference[f].shape;delta=float(np.abs(q-reference[f]).max());horse_error.append(delta);assert delta<2e-5,('common gait surface differs',f,delta)
+                                                                                                                                                ^
+SyntaxError: unmatched ')'
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design/art/mameluke/design_r81/hind_native_walk.py', exiting.

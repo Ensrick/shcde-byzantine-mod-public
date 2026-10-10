@@ -1,0 +1,131 @@
+{
+  "scene_sha256": "e3e435d3d7544ccdb470954154a81bc3ff9756a6292d12c4ee5fb071ca824acf",
+  "source_sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f",
+  "checks": [
+    {
+      "source": "approved_relaxed",
+      "frame": 1,
+      "surface_crossings": 0,
+      "point_count": 0,
+      "contact_bounds": null,
+      "contact_centroid": null
+    },
+    {
+      "source": "approved_relaxed",
+      "frame": 37,
+      "surface_crossings": 0,
+      "point_count": 0,
+      "contact_bounds": null,
+      "contact_centroid": null
+    },
+    {
+      "source": "approved_relaxed",
+      "frame": 73,
+      "surface_crossings": 0,
+      "point_count": 0,
+      "contact_bounds": null,
+      "contact_centroid": null
+    },
+    {
+      "source": "approved_relaxed",
+      "frame": 109,
+      "surface_crossings": 0,
+      "point_count": 0,
+      "contact_bounds": null,
+      "contact_centroid": null
+    },
+    {
+      "source": "walking_candidate",
+      "frame": 1,
+      "surface_crossings": 187,
+      "point_count": 374,
+      "contact_bounds": [
+        [
+          -0.15078263428294045,
+          0.5688629343557737,
+          0.4659960618929218
+        ],
+        [
+          0.2165164622578582,
+          0.6503387020932654,
+          0.6919545297018681
+        ]
+      ],
+      "contact_centroid": [
+        0.04503986927579872,
+        0.6132239877831512,
+        0.5849506094545512
+      ]
+    },
+    {
+      "source": "walking_candidate",
+      "frame": 9,
+      "surface_crossings": 65,
+      "point_count": 130,
+      "contact_bounds": [
+        [
+          0.12432547723956004,
+          0.49584469515001944,
+          0.47971855410112807
+        ],
+        [
+          0.16532064349569137,
+          0.5278243160772634,
+          0.5504626264471769
+        ]
+      ],
+      "contact_centroid": [
+        0.14718088403642848,
+        0.5130159917536398,
+        0.5175254552629633
+      ]
+    },
+    {
+      "source": "walking_candidate",
+      "frame": 17,
+      "surface_crossings": 185,
+      "point_count": 370,
+      "contact_bounds": [
+        [
+          -0.21143858296137086,
+          0.5795389902780201,
+          0.48711197093316894
+        ],
+        [
+          0.14374455135846995,
+          0.6652011492676747,
+          0.6944329159189174
+        ]
+      ],
+      "contact_centroid": [
+        -0.07179892905475405,
+        0.6195727908015356,
+        0.5840850729609061
+      ]
+    },
+    {
+      "source": "walking_candidate",
+      "frame": 25,
+      "surface_crossings": 29,
+      "point_count": 58,
+      "contact_bounds": [
+        [
+          -0.15952022591462414,
+          0.48563021494931147,
+          0.4995432143123801
+        ],
+        [
+          -0.1368487986245188,
+          0.5062095708066522,
+          0.5466500869257516
+        ]
+      ],
+      "contact_centroid": [
+        -0.14974415453523546,
+        0.49675228802310284,
+        0.5221677037676362
+      ]
+    }
+  ],
+  "scope": "Actual source and saved candidate evaluated rear-armor/lower-leg surface tests, unchanged threshold. Source approval is not a contact exemption. No model changes or passed equipment-gate claim."
+}

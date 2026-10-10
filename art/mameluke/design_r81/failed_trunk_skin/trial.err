@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r81\hind_trunk_trial.py", line 13, in <module>
+    horse.animation_data.action=bpy.data.actions[source_idle];s.frame_set(1);bpy.context.view_layer.update();before=np.array(a.old.bulk_surface.surface(hind)[0]);repair=env['install'](horse);after=np.array(a.old.bulk_surface.surface(hind)[0]);reference_fit_error=float(np.abs(before-after).max());assert reference_fit_error<2e-5,reference_fit_error
+                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.019808992743492126
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design/art/mameluke/design_r81/hind_trunk_trial.py', exiting.

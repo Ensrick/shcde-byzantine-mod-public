@@ -1,0 +1,4037 @@
+{
+  "source": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\lance\\Mameluke_R74_Relaxed_lance_Review.blend",
+  "sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f",
+  "objects": [
+    {
+      "name": "Shared_Humanoid_CC0_Rig",
+      "type": "ARMATURE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_Height",
+      "bone": "",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": "Mameluke_R74_Relaxed_lance_Shared_Humanoid_CC0_Rig",
+      "groups": []
+    },
+    {
+      "name": "Male_Peasant_Arms",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 3315,
+      "modifiers": [
+        {
+          "name": "Covered_arm_underlayer_only",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r",
+        "Cataphract_Donor_Torso_Keep_Hands",
+        "CAT_R1_ARM_R_Twist",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Male_Peasant_Body",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 2932,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r",
+        "CAT_R1_ARM_R_Twist",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Male_Peasant_Feet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 1878,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r"
+      ]
+    },
+    {
+      "name": "Male_Peasant_Legs",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 656,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r"
+      ]
+    },
+    {
+      "name": "Shared_Humanoid_Rectangular_Buckle",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 88,
+      "modifiers": [
+        {
+          "name": "Follow shared rig",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "spine_01",
+        "spine_02",
+        "pelvis"
+      ]
+    },
+    {
+      "name": "CC0_Eyebrows",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 646,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r"
+      ]
+    },
+    {
+      "name": "CC0_Eyes",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 556,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r"
+      ]
+    },
+    {
+      "name": "CC0_Head_Only",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 1603,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Hide_scalp_covered_by_helmet_R26",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r",
+        "Keep_exposed_face_ears_neck_R26"
+      ]
+    },
+    {
+      "name": "Ground",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "verts": 4,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Byzantine_Padded_Sleeve_L",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 144,
+      "modifiers": [
+        {
+          "name": "Shared humanoid skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Thin quilt thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Smooth sleeve",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Byzantine_Padded_Sleeve_R",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 144,
+      "modifiers": [
+        {
+          "name": "Shared humanoid skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Thin quilt thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Smooth sleeve",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "CAT_R1_ARM_R_Twist"
+      ]
+    },
+    {
+      "name": "Byzantine_Quilted_Cuirass",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 912,
+      "modifiers": [
+        {
+          "name": "Shared 65 bone skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03"
+      ]
+    },
+    {
+      "name": "Byzantine_Mail_Gorget",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 68,
+      "modifiers": [
+        {
+          "name": "Shared 65 bone skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "spine_03",
+        "neck_01"
+      ]
+    },
+    {
+      "name": "Byzantine_Mail_Front_Slit_Liner",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 24,
+      "modifiers": [
+        {
+          "name": "Shared humanoid skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Hide_mail_covered_by_waist_sash_R26",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis",
+        "spine_01",
+        "Keep_visible_lower_mail_R26"
+      ]
+    },
+    {
+      "name": "Byzantine_Right_Hand_Spear",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_r",
+      "verts": 179,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Byzantine_Left_Forearm_Shield",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "lowerarm_l",
+      "verts": 1258,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Byzantine_Fitted_Helmet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 806,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "head"
+      ]
+    },
+    {
+      "name": "Shield_Leather_Forearm_Band",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "verts": 532,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Shield_Band_lower_Rivet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "verts": 62,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Shield_Band_upper_Rivet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "verts": 62,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Sol_Lamellar_Coat",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 1120,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r",
+        "CAT_R1_ARM_R_Twist",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Sol_Lamellar_Plates",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 540,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r",
+        "CAT_R1_ARM_R_Twist",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "AnimalArmature",
+      "type": "ARMATURE",
+      "hidden": true,
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": "Mameluke_R74_Relaxed_lance_AnimalArmature",
+      "groups": []
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "verts": 7422,
+      "modifiers": [
+        {
+          "name": "CC0_Gait_Rig",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Back",
+        "BackLeg.L",
+        "BackLeg.R",
+        "BackLowerLeg.L",
+        "BackLowerLeg.R",
+        "BackShoulder.L",
+        "BackShoulder.R",
+        "BackUpperLeg.L",
+        "BackUpperLeg.R",
+        "Body",
+        "Ear1.L",
+        "Ear1.R",
+        "Ear4.L",
+        "Ear4.R",
+        "FF.L",
+        "FF.R",
+        "FFB.L",
+        "FFB.R",
+        "FrontLowerLeg.L",
+        "FrontLowerLeg.R",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Head",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Torso",
+        "Torso2",
+        "Torso3"
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "verts": 553,
+      "modifiers": [
+        {
+          "name": "CC0_Gait_Rig",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere.001",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "verts": 553,
+      "modifiers": [
+        {
+          "name": "CC0_Gait_Rig",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "BR_Tack",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "Torso2",
+      "verts": 160,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Barding",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "verts": 2322,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Kenchoo_Room",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Kenchoo_Room_Resolve",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Back",
+        "BackLeg.L",
+        "BackLeg.R",
+        "BackLowerLeg.L",
+        "BackLowerLeg.R",
+        "BackShoulder.L",
+        "BackShoulder.R",
+        "BackUpperLeg.L",
+        "BackUpperLeg.R",
+        "Body",
+        "Ear1.L",
+        "Ear1.R",
+        "Ear4.L",
+        "Ear4.R",
+        "FF.L",
+        "FF.R",
+        "FFB.L",
+        "FFB.R",
+        "FrontLowerLeg.L",
+        "FrontLowerLeg.R",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Head",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Torso",
+        "Torso2",
+        "Torso3",
+        "Back.001",
+        "BackLeg.L.001",
+        "BackLeg.R.001",
+        "BackLowerLeg.L.001",
+        "BackLowerLeg.R.001",
+        "BackShoulder.L.001",
+        "BackShoulder.R.001",
+        "BackUpperLeg.L.001",
+        "BackUpperLeg.R.001",
+        "Body.001",
+        "Ear1.L.001",
+        "Ear1.R.001",
+        "Ear4.L.001",
+        "Ear4.R.001",
+        "FF.L.001",
+        "FF.R.001",
+        "FFB.L.001",
+        "FFB.R.001",
+        "FrontLowerLeg.L.001",
+        "FrontLowerLeg.R.001",
+        "FrontShoulder.L.001",
+        "FrontShoulder.R.001",
+        "FrontUpperLeg.L.001",
+        "FrontUpperLeg.R.001",
+        "Head.001",
+        "Neck1.001",
+        "Neck2.001",
+        "Neck3.001",
+        "Torso.001",
+        "Torso2.001",
+        "Torso3.001",
+        "Kenchoo_Room_Hide"
+      ]
+    },
+    {
+      "name": "Kenchoo_Barding_Collider",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "verts": 7422,
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Back",
+        "BackLeg.L",
+        "BackLeg.R",
+        "BackLowerLeg.L",
+        "BackLowerLeg.R",
+        "BackShoulder.L",
+        "BackShoulder.R",
+        "BackUpperLeg.L",
+        "BackUpperLeg.R",
+        "Body",
+        "Ear1.L",
+        "Ear1.R",
+        "Ear4.L",
+        "Ear4.R",
+        "FF.L",
+        "FF.R",
+        "FFB.L",
+        "FFB.R",
+        "FrontLowerLeg.L",
+        "FrontLowerLeg.R",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Head",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Torso",
+        "Torso2",
+        "Torso3",
+        "Back.001",
+        "BackLeg.L.001",
+        "BackLeg.R.001",
+        "BackLowerLeg.L.001",
+        "BackLowerLeg.R.001",
+        "BackShoulder.L.001",
+        "BackShoulder.R.001",
+        "BackUpperLeg.L.001",
+        "BackUpperLeg.R.001",
+        "Body.001",
+        "Ear1.L.001",
+        "Ear1.R.001",
+        "Ear4.L.001",
+        "Ear4.R.001",
+        "FF.L.001",
+        "FF.R.001",
+        "FFB.L.001",
+        "FFB.R.001",
+        "FrontLowerLeg.L.001",
+        "FrontLowerLeg.R.001",
+        "FrontShoulder.L.001",
+        "FrontShoulder.R.001",
+        "FrontUpperLeg.L.001",
+        "FrontUpperLeg.R.001",
+        "Head.001",
+        "Neck1.001",
+        "Neck2.001",
+        "Neck3.001",
+        "Torso.001",
+        "Torso2.001",
+        "Torso3.001"
+      ]
+    },
+    {
+      "name": "Cataphract_Skirt",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 404,
+      "modifiers": [
+        {
+          "name": "Kenchoo_Room_Resolve",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Kenchoo_Room_Hide"
+      ]
+    },
+    {
+      "name": "Cataphract_Mace",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Right_Palm_Socket_R1",
+      "bone": "",
+      "verts": 7766,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Lance",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Review_Turntable",
+      "bone": "",
+      "verts": 56,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Pennant",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Review_Turntable",
+      "bone": "",
+      "verts": 17,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Reins",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Review_Turntable",
+      "bone": "",
+      "verts": 40,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Helmet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 2206,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Plume",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Review_Turntable",
+      "bone": "",
+      "verts": 52,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Shield",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Review_Turntable",
+      "bone": "",
+      "verts": 2381,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Cloak",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Review_Turntable",
+      "bone": "",
+      "verts": 285,
+      "modifiers": [
+        {
+          "name": "thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Cloak_Brooch",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Review_Turntable",
+      "bone": "",
+      "verts": 32,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R3_Full_Croup_Flanks_Tail_Split",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 4257,
+      "modifiers": [
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_upper_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_upper_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Body",
+        "Torso",
+        "Torso2",
+        "BackShoulder.L",
+        "Torso3",
+        "BackShoulder.R",
+        "Back",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.R",
+        "Ear1.L",
+        "BackLeg.L",
+        "BackLeg.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Full_upper_barding",
+        "Tail_parting_edges",
+        "Free_lower_hem",
+        "Saddle_cut_boundary",
+        "Neck_overlap_boundary"
+      ]
+    },
+    {
+      "name": "Cataphract_R3_Full_Neck_Scale_Hood",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 1323,
+      "modifiers": [
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_neck_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_neck_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Torso3",
+        "FrontShoulder.R",
+        "Neck1",
+        "FrontShoulder.L",
+        "Torso2",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.L",
+        "Ear1.R",
+        "Jaw_and_face_mask_boundary"
+      ]
+    },
+    {
+      "name": "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 1519,
+      "modifiers": [
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head",
+        "Eye_opening_edges"
+      ]
+    },
+    {
+      "name": "Cataphract_Varangian_Torso_R1",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 4304,
+      "modifiers": [
+        {
+          "name": "Cataphract_shared_skeleton",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "CAT_R1_ARM_R_Twist",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Cataphract_Native_Cloth_Cloak_R1",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Review_Turntable",
+      "bone": "",
+      "verts": 285,
+      "modifiers": [
+        {
+          "name": "Native_Blender_Cloth_no_wind",
+          "type": "CLOTH",
+          "enabled": false,
+          "render": false,
+          "object": null
+        },
+        {
+          "name": "Wool_thickness_after_physics",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Cloak_surface_smoothing",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Sewn_top_edge_15_vertices",
+        "Sewn_seam_contact_exclusion"
+      ]
+    },
+    {
+      "name": "Cataphract_Cloak_Flat_Pattern_Reference",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "verts": 285,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Native_cloak_collider_Rider_torso_helmet_limbs",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "verts": 4187,
+      "modifiers": [
+        {
+          "name": "Enabled_native_cloak_collision",
+          "type": "COLLISION",
+          "enabled": false,
+          "render": false,
+          "object": null
+        }
+      ],
+      "keys": [
+        "Basis",
+        "Rider_torso_helmet_limbs_01",
+        "Rider_torso_helmet_limbs_02",
+        "Rider_torso_helmet_limbs_03",
+        "Rider_torso_helmet_limbs_04",
+        "count=13"
+      ],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Native_cloak_collider_Horse_barding_saddle",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "verts": 6649,
+      "modifiers": [
+        {
+          "name": "Enabled_native_cloak_collision",
+          "type": "COLLISION",
+          "enabled": false,
+          "render": false,
+          "object": null
+        }
+      ],
+      "keys": [
+        "Basis",
+        "Horse_barding_saddle_01",
+        "Horse_barding_saddle_02",
+        "Horse_barding_saddle_03",
+        "Horse_barding_saddle_04",
+        "count=13"
+      ],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Native_cloak_collider_Shield",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "verts": 2381,
+      "modifiers": [
+        {
+          "name": "Enabled_native_cloak_collision",
+          "type": "COLLISION",
+          "enabled": false,
+          "render": false,
+          "object": null
+        }
+      ],
+      "keys": [
+        "Basis",
+        "Shield_01",
+        "Shield_02",
+        "Shield_03",
+        "Shield_04",
+        "count=13"
+      ],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Native_cloak_collider_Weapon_reins",
+      "type": "MESH",
+      "hidden": true,
+      "parent": null,
+      "bone": "",
+      "verts": 7806,
+      "modifiers": [
+        {
+          "name": "Enabled_native_cloak_collision",
+          "type": "COLLISION",
+          "enabled": false,
+          "render": false,
+          "object": null
+        }
+      ],
+      "keys": [
+        "Basis",
+        "Weapon_reins_01",
+        "Weapon_reins_02",
+        "Weapon_reins_03",
+        "Weapon_reins_04",
+        "count=13"
+      ],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 5455,
+      "modifiers": [
+        {
+          "name": "Cataphract_native_shared_rig_R2",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "upperarm_l",
+        "lowerarm_l",
+        "upperarm_r",
+        "lowerarm_r",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "CAT_R1_ARM_R_Twist",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Cataphract_Varangian_Gloved_Hands_R2",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 3315,
+      "modifiers": [
+        {
+          "name": "Varangian_Armour_Shown_Only",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Cataphract_native_shared_rig_R2",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "root",
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "hand_l",
+        "index_01_l",
+        "index_02_l",
+        "index_03_l",
+        "index_04_leaf_l",
+        "middle_01_l",
+        "middle_02_l",
+        "middle_03_l",
+        "middle_04_leaf_l",
+        "pinky_01_l",
+        "pinky_02_l",
+        "pinky_03_l",
+        "pinky_04_leaf_l",
+        "ring_01_l",
+        "ring_02_l",
+        "ring_03_l",
+        "ring_04_leaf_l",
+        "thumb_01_l",
+        "thumb_02_l",
+        "thumb_03_l",
+        "thumb_04_leaf_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "hand_r",
+        "index_01_r",
+        "index_02_r",
+        "index_03_r",
+        "index_04_leaf_r",
+        "middle_01_r",
+        "middle_02_r",
+        "middle_03_r",
+        "middle_04_leaf_r",
+        "pinky_01_r",
+        "pinky_02_r",
+        "pinky_03_r",
+        "pinky_04_leaf_r",
+        "ring_01_r",
+        "ring_02_r",
+        "ring_03_r",
+        "ring_04_leaf_r",
+        "thumb_01_r",
+        "thumb_02_r",
+        "thumb_03_r",
+        "thumb_04_leaf_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "ball_l",
+        "ball_leaf_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "ball_r",
+        "ball_leaf_r",
+        "Varangian_Armour_Shown",
+        "CAT_R1_ARM_R_Twist",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Cataphract_R5_Front_Quarter_Armor",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 4257,
+      "modifiers": [
+        {
+          "name": "Saddle_Gap_Fixed_Rest_Selection",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_upper_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_upper_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Body",
+        "Torso",
+        "Torso2",
+        "BackShoulder.L",
+        "Torso3",
+        "BackShoulder.R",
+        "Back",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.R",
+        "Ear1.L",
+        "BackLeg.L",
+        "BackLeg.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Full_upper_barding",
+        "Tail_parting_edges",
+        "Free_lower_hem",
+        "Saddle_cut_boundary",
+        "Neck_overlap_boundary",
+        "Saddle_Gap_R5_Keep_Front"
+      ]
+    },
+    {
+      "name": "Cataphract_R5_Hind_Quarter_Armor",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 4257,
+      "modifiers": [
+        {
+          "name": "Saddle_Gap_Fixed_Rest_Selection",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_upper_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_upper_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Body",
+        "Torso",
+        "Torso2",
+        "BackShoulder.L",
+        "Torso3",
+        "BackShoulder.R",
+        "Back",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.R",
+        "Ear1.L",
+        "BackLeg.L",
+        "BackLeg.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Full_upper_barding",
+        "Tail_parting_edges",
+        "Free_lower_hem",
+        "Saddle_cut_boundary",
+        "Neck_overlap_boundary",
+        "Saddle_Gap_R5_Keep_Hind"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Front_Quarter_Armor",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 4274,
+      "modifiers": [
+        {
+          "name": "R6_Curved_Saddle_Opening",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_upper_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_upper_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Body",
+        "Torso",
+        "Torso2",
+        "BackShoulder.L",
+        "Torso3",
+        "BackShoulder.R",
+        "Back",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.R",
+        "Ear1.L",
+        "BackLeg.L",
+        "BackLeg.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Full_upper_barding",
+        "Tail_parting_edges",
+        "Free_lower_hem",
+        "Saddle_cut_boundary",
+        "Neck_overlap_boundary",
+        "R6_Anatomical_Front",
+        "R15_Upper_Armor_Attachment",
+        "R15_Free_Split_Edges"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Hind_Quarter_Armor",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 4257,
+      "modifiers": [
+        {
+          "name": "R6_Curved_Saddle_Opening",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_upper_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_upper_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Body",
+        "Torso",
+        "Torso2",
+        "BackShoulder.L",
+        "Torso3",
+        "BackShoulder.R",
+        "Back",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.R",
+        "Ear1.L",
+        "BackLeg.L",
+        "BackLeg.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Full_upper_barding",
+        "Tail_parting_edges",
+        "Free_lower_hem",
+        "Saddle_cut_boundary",
+        "Neck_overlap_boundary",
+        "R6_Anatomical_Hind"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Original_Straps_Stirrups",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "Torso2",
+      "verts": 56,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R6_Team_Saddle_Blanket",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "bone": "",
+      "verts": 1225,
+      "modifiers": [
+        {
+          "name": "Blanket_Padded_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Saddle_Seat",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "bone": "",
+      "verts": 1026,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Pommel",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "bone": "",
+      "verts": 738,
+      "modifiers": [
+        {
+          "name": "Rounded_Leather_Edges",
+          "type": "BEVEL",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Cantle",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "bone": "",
+      "verts": 738,
+      "modifiers": [
+        {
+          "name": "Rounded_Leather_Edges",
+          "type": "BEVEL",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Leather_Flap_R",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "bone": "",
+      "verts": 74,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Leather_Flap_L",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "bone": "",
+      "verts": 74,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 4257,
+      "modifiers": [
+        {
+          "name": "R7_Rear_Leading_Edge_Trim",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_upper_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_upper_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Body",
+        "Torso",
+        "Torso2",
+        "BackShoulder.L",
+        "Torso3",
+        "BackShoulder.R",
+        "Back",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.R",
+        "Ear1.L",
+        "BackLeg.L",
+        "BackLeg.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Full_upper_barding",
+        "Tail_parting_edges",
+        "Free_lower_hem",
+        "Saddle_cut_boundary",
+        "Neck_overlap_boundary",
+        "R6_Anatomical_Hind"
+      ]
+    },
+    {
+      "name": "Cataphract_R8_Poll_Cheek_Face_Armor",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 3577,
+      "modifiers": [
+        {
+          "name": "Follow_original_horse_weights",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_skin_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Steel_shell_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Ear1.L",
+        "Ear1.R",
+        "Head",
+        "Neck3",
+        "Neck2",
+        "Poll_between_ears",
+        "Cheek_protection",
+        "Eye_aperture_edges"
+      ]
+    },
+    {
+      "name": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 1323,
+      "modifiers": [
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_neck_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_neck_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Armor_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Torso3",
+        "FrontShoulder.R",
+        "Neck1",
+        "FrontShoulder.L",
+        "Torso2",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.L",
+        "Ear1.R",
+        "Jaw_and_face_mask_boundary",
+        "Added_front_throat_coverage"
+      ]
+    },
+    {
+      "name": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 4838,
+      "modifiers": [
+        {
+          "name": "Original_Horse_Head_Weights",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_skin_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Steel_shell_thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head",
+        "Neck3",
+        "Neck2",
+        "Ear1.L",
+        "Ear1.R"
+      ]
+    },
+    {
+      "name": "Cataphract_R9_Eye_Blinder_L",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 779,
+      "modifiers": [
+        {
+          "name": "Rigid_Horse_Head_Binding",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Blinder_Steel_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Cataphract_R9_Eye_Blinder_R",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 779,
+      "modifiers": [
+        {
+          "name": "Rigid_Horse_Head_Binding",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Blinder_Steel_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Eye_Blinder_L",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 779,
+      "modifiers": [
+        {
+          "name": "Rigid_Horse_Head_Binding",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Blinder_Steel_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Eye_Blinder_R",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 779,
+      "modifiers": [
+        {
+          "name": "Rigid_Horse_Head_Binding",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Blinder_Steel_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Team_Leather_Bridle",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 5013,
+      "modifiers": [
+        {
+          "name": "Native_Horse_Head_Binding",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head",
+        "R10_poll_crown_behind_ears",
+        "R10_brow_front_of_ears",
+        "R10_nose_band",
+        "R10_cheek_-1",
+        "R10_cheek_1"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Leather_Reins",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 564,
+      "modifiers": [
+        {
+          "name": "Follow_Kenchoo_Body_CC0_Gaits_PROOF",
+          "type": "SURFACE_DEFORM",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R10_Front_Leather_Hem",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 159,
+      "modifiers": [
+        {
+          "name": "Follow_Cataphract_R6_Front_Quarter_Armor",
+          "type": "SURFACE_DEFORM",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "R10_Lower_Hem"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Hind_Leather_Hem",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 486,
+      "modifiers": [
+        {
+          "name": "Follow_Cataphract_R7_Hind_Quarter_Armor",
+          "type": "SURFACE_DEFORM",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "R10_Lower_Hem"
+      ]
+    },
+    {
+      "name": "Cataphract_R12_Paired_Front_Leather_Seam",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 1000,
+      "modifiers": [
+        {
+          "name": "Follow_Cataphract_R6_Front_Quarter_Armor",
+          "type": "SURFACE_DEFORM",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 630,
+      "modifiers": [
+        {
+          "name": "Native_Horse_Leather_Edge_Skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "R13_Upper_Binding_Replaced_By_Arch",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Back",
+        "BackShoulder.R",
+        "Torso",
+        "BackLeg.R",
+        "BackLeg.L",
+        "BackShoulder.L",
+        "R13_Lower_Tail_Trim_Preserved"
+      ]
+    },
+    {
+      "name": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 1330,
+      "modifiers": [
+        {
+          "name": "Native_Horse_Leather_Edge_Skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Torso",
+        "BackShoulder.R",
+        "BackShoulder.L",
+        "Body",
+        "Back",
+        "BackLeg.R",
+        "BackLeg.L"
+      ]
+    },
+    {
+      "name": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 295,
+      "modifiers": [
+        {
+          "name": "Native_Horse_Leather_Edge_Skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Back",
+        "BackLeg.R",
+        "BackShoulder.R",
+        "BackLeg.L",
+        "BackShoulder.L"
+      ]
+    },
+    {
+      "name": "Cataphract_White_Chevrons_R14",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 1092,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_R15_Unthickened_Front_Driver",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 4274,
+      "modifiers": [
+        {
+          "name": "R6_Curved_Saddle_Opening",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Follow_verified_horse_skin",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "AnimalArmature"
+        },
+        {
+          "name": "Dense_upper_fit",
+          "type": "SUBSURF",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Evaluated_upper_surface_fit",
+          "type": "SHRINKWRAP",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Body",
+        "Torso",
+        "Torso2",
+        "BackShoulder.L",
+        "Torso3",
+        "BackShoulder.R",
+        "Back",
+        "FrontShoulder.L",
+        "FrontShoulder.R",
+        "Neck1",
+        "Neck2",
+        "Neck3",
+        "Head",
+        "Ear1.R",
+        "Ear1.L",
+        "BackLeg.L",
+        "BackLeg.R",
+        "FrontUpperLeg.L",
+        "FrontUpperLeg.R",
+        "Full_upper_barding",
+        "Tail_parting_edges",
+        "Free_lower_hem",
+        "Saddle_cut_boundary",
+        "Neck_overlap_boundary",
+        "R6_Anatomical_Front",
+        "R15_Upper_Armor_Attachment",
+        "R15_Free_Split_Edges"
+      ]
+    },
+    {
+      "name": "Cataphract_R15_Split_Front_Leather_Hem",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 162,
+      "modifiers": [
+        {
+          "name": "Follow_Cataphract_R15_Unthickened_Front_Driver",
+          "type": "SURFACE_DEFORM",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "R10_Lower_Hem"
+      ]
+    },
+    {
+      "name": "Cataphract_R15_Open_Front_Seam_Leather",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "AnimalArmature",
+      "bone": "",
+      "verts": 350,
+      "modifiers": [
+        {
+          "name": "Follow_Cataphract_R15_Unthickened_Front_Driver",
+          "type": "SURFACE_DEFORM",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Leather_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Hoplite_chi_rho_R19",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 771,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Hoplite_cross_bs_R19",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 5582,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_No_Boss_Shield_R20",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 2381,
+      "modifiers": [
+        {
+          "name": "R20_Remove_Central_Steel_Boss",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "R20_Central_Boss_And_Front_Rivets"
+      ]
+    },
+    {
+      "name": "Cataphract_long_kite_Cross_Bs_R22",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 4886,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_long_kite_Cross_Bs_R23",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 5063,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_long_kite_Four_Discs_R24",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 529,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_long_kite_Four_Discs_R25",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 430,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Sentinel_Round_crescent_star_board_R26",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 211,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Sentinel_Round_crescent_star_rim_R26",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 195,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Cataphract_Sentinel_Round_crescent_star_grip_R26",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Cataphract_Shield",
+      "bone": "",
+      "verts": 77,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Scale_Armor_Backing",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 4304,
+      "modifiers": [
+        {
+          "name": "Cataphract_shared_skeleton",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Replace_waist_belt_with_cloth_wrap",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "CAT_R1_ARM_R_Twist",
+        "Mameluke_Preserve_Armor_Without_Waist_Belt",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Mameluke_Overlapping_Scale_Plates",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 4040,
+      "modifiers": [
+        {
+          "name": "Same_shared_rider_skinning",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "CAT_R1_ARM_R_Twist"
+      ]
+    },
+    {
+      "name": "Mameluke_Cloth_Waist_Wrap",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 864,
+      "modifiers": [
+        {
+          "name": "Pelvis_Attachment",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Cloth_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis"
+      ]
+    },
+    {
+      "name": "Mameluke_Seljuk_Eagle_Helmet",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 138451,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Broad_Folded_Cloth_Wrap_R2",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 4752,
+      "modifiers": [
+        {
+          "name": "Pelvis_Attachment",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Cloth_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis"
+      ]
+    },
+    {
+      "name": "Mameluke_Sabre",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_r",
+      "verts": 1520,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Original_Lamellar_Leather_R3",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 4304,
+      "modifiers": [
+        {
+          "name": "Cataphract_shared_skeleton",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Replace_waist_belt_with_cloth_wrap",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "CAT_R1_ARM_R_Twist",
+        "Mameluke_Preserve_Armor_Without_Waist_Belt",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Mameluke_Fitted_Tapered_Sash_R4",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 4752,
+      "modifiers": [
+        {
+          "name": "Pelvis_Attachment",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Cloth_Thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis"
+      ]
+    },
+    {
+      "name": "Mameluke_Lamellar_Without_Diagonal_Belt_R5",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 4304,
+      "modifiers": [
+        {
+          "name": "Cataphract_shared_skeleton",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Replace_waist_belt_with_cloth_wrap",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Remove_Front_Back_Shoulder_Belt_And_Fittings_R5",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "CAT_R1_ARM_R_Twist",
+        "Mameluke_Preserve_Armor_Without_Waist_Belt",
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Mameluke_Seljuk_Helmet_Uniform_Head_Fit_R7",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 138451,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Centered_Uniform_Helmet_R8",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 138451,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Dark_Metal_Lamellar_R8",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 4304,
+      "modifiers": [
+        {
+          "name": "Cataphract_shared_skeleton",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        },
+        {
+          "name": "Replace_waist_belt_with_cloth_wrap",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        },
+        {
+          "name": "Remove_Front_Back_Shoulder_Belt_And_Fittings_R5",
+          "type": "MASK",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "pelvis",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "neck_01",
+        "Head",
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "thigh_l",
+        "calf_l",
+        "foot_l",
+        "thigh_r",
+        "calf_r",
+        "foot_r",
+        "CAT_R1_ARM_R_Twist",
+        "Mameluke_Preserve_Armor_Without_Waist_Belt",
+        "Keep_Armor_Without_Front_Back_Diagonal_Belt_R5",
+        "MAM_R19_ARM_L_Twist"
+      ]
+    },
+    {
+      "name": "Mameluke_Sabre_Facing_Corrected_R9",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_r",
+      "verts": 1520,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Sabre_Roll_Corrected_R10",
+      "type": "MESH",
+      "hidden": false,
+      "parent": null,
+      "bone": "",
+      "verts": 1520,
+      "modifiers": [
+        {
+          "name": "Mameluke_Stowed_Blade_R42",
+          "type": "NODES",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [],
+      "action": "Mameluke_R74_Relaxed_lance_Mameluke_Sabre_Roll_Corrected_R10",
+      "groups": []
+    },
+    {
+      "name": "Mameluke_CC0_Black_Beard_R11",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "verts": 596,
+      "modifiers": [
+        {
+          "name": "Hoplite head follow",
+          "type": "ARMATURE",
+          "enabled": true,
+          "render": true,
+          "object": "Shared_Humanoid_CC0_Rig"
+        }
+      ],
+      "keys": [],
+      "action": null,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Mameluke_Helmet_Nasal_Clearance_R12",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 138451,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Complete_Nasal_Outward_Bend_R13",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 138451,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Lower_Helmet_R14",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 138451,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Original_Round_VikingShieldHandle_R16",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_l",
+      "verts": 77,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Original_Round_VikingShieldMiddle_R16",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_l",
+      "verts": 219,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Original_Round_VikingShieldWood_R16",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_l",
+      "verts": 178,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Original_Round_VikingShielRIm_R16",
+      "type": "MESH",
+      "hidden": true,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_l",
+      "verts": 195,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Folded_Helmet_Rim_Wrap_R24",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "verts": 52992,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Seljuk_Eagle_Shield_R28",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_l",
+      "verts": 77068,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_BR_Braced_Bowstring",
+      "type": "CURVE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_BR_Cavalry_Bow",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": 150,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_BR_Riding_Quiver",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": 2354,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Bow_Case_Rolled_Lip",
+      "type": "CURVE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Curved_Leather_Bow_Case",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": 672,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_1",
+      "type": "CURVE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_2",
+      "type": "CURVE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_3",
+      "type": "CURVE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_4",
+      "type": "CURVE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Kit_Suspension_5",
+      "type": "CURVE",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": null,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Matching_Sabre_Scabbard",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": 1281,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Scabbard_Suspension_Ring_1",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": 120,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R38_Scabbard_Suspension_Ring_2",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "verts": 120,
+      "modifiers": [],
+      "keys": [],
+      "action": null,
+      "groups": []
+    },
+    {
+      "name": "Mameluke_Arabic_Lance_R42",
+      "type": "MESH",
+      "hidden": false,
+      "parent": null,
+      "bone": "",
+      "verts": 460,
+      "modifiers": [],
+      "keys": [],
+      "action": "Mameluke_R74_Relaxed_lance_Mameluke_Arabic_Lance_R42",
+      "groups": []
+    },
+    {
+      "name": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+      "type": "MESH",
+      "hidden": false,
+      "parent": null,
+      "bone": "",
+      "verts": 2009,
+      "modifiers": [
+        {
+          "name": "Matching outward armor thickness",
+          "type": "SOLIDIFY",
+          "enabled": true,
+          "render": true,
+          "object": null
+        }
+      ],
+      "keys": [
+        "Basis",
+        "R74_Idle_000",
+        "R74_Idle_001",
+        "R74_Idle_002",
+        "R74_Idle_003",
+        "count=290"
+      ],
+      "action": null,
+      "groups": []
+    }
+  ],
+  "gait_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\horse\\Horse_Gaits.blend",
+  "gait_sha256": "8aca5c116754e1964639ee3041697c1a654934a0880cee9501fb9f0a98484632",
+  "gait_actions": [
+    "Walk",
+    "Jump_toIdle",
+    "Idle_HitReact_Right",
+    "Idle_HitReact_Left",
+    "Idle_Headlow",
+    "Idle_2",
+    "Idle",
+    "Horse_Walk_X",
+    "Horse_Walk_Phases",
+    "Horse_Walk",
+    "Horse_Idle_Phases",
+    "Horse_Idle",
+    "Horse_Gallop_X",
+    "Horse_Gallop_Phases",
+    "Horse_Gallop",
+    "Horse_Canter_X",
+    "Horse_Canter_Phases",
+    "Horse_Canter",
+    "Gallop_Jump",
+    "Gallop",
+    "Eating",
+    "Death",
+    "Attack_Kick",
+    "Attack_Headbutt"
+  ]
+}

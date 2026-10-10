@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r81\walk.py", line 73, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r81\walk.py", line 67, in main
+    (H/'probe.json').write_text(json.dumps(dict(checks=rows,failed=[r for r in rows if r['failed']],horse_rest_error=x['rest_error']),indent=2));assert not any(r['failed'] for r in rows)
+                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design/art/mameluke/design_r81/walk.py', exiting.

@@ -1,0 +1,25 @@
+{
+  "request": "Let us see a preview of slow riding/walking.",
+  "baseline": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r74\\lance\\Mameluke_R74_Relaxed_lance_Review.blend",
+  "baseline_sha256": "08cb611284775bb2cf53d2933c6693299ebacf4c2871a086e9980e3de0e4d23f",
+  "reference": {
+    "creator": "Quaternius",
+    "license": "CC0 1.0 pack License.txt preserved in shared art/horse/assets",
+    "action": "Original Walk, locally registered Horse_Walk",
+    "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\horse\\Horse_Gaits.blend",
+    "sha256": "8aca5c116754e1964639ee3041697c1a654934a0880cee9501fb9f0a98484632"
+  },
+  "allowed": "Native original horse walk, saddle transport and bounded source-relative trunk pitch absorption. Refit the existing rear underlap to actual moving horse. Original upright lance palm mount. No pose edits to arms, wrists or fingers.",
+  "protected": "Approved source files, original model/material/UV/weights/rest rig/constraints/actions, both original fists, all leg and arm local bases, exact equipped lance/saber mounts and visibility. No game/export/install.",
+  "coverage": "Full saved32-phase gait plus65 whole/half samples. Full native three-angle render and decoded phase review required. Other appearances/facings, installed native clocks and arbitrary subframe cloth checks out of scope.",
+  "remaining_requests": "Full variant/team-color eight-direction local review gallery and recent Border Rider mounted-bow audit remain pending before integration.",
+  "recipe_sha256": {
+    "walk.py": "33ecc10959a458fb8702c76ca503db55d0e5321932438a0a8ef0d6880a6abab8",
+    "bake.py": "2d5719b0f9118f043021263e838a0c48b386294dcbe55e12b3a8758ed2868806",
+    "render.py": "556d9e1b97e350e1333197b281f1fd0b3860f8a756cbc07e266bff55ed5fece7",
+    "saved_contacts.py": "bf4bcb7c7f3cdaf35ad26005d2fef3dabb986f0f8926bbe983d1c83b45895dc9",
+    "compose.py": "41e2862685cf1cfe5bdcbfb267ef744fc4de51cf12a3f440db1c4e6efaa1c666"
+  },
+  "author_review": "pending",
+  "installed": false
+}
