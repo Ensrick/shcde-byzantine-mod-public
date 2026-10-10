@@ -1,0 +1,183 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-09T22:37:39.708840-05:00",
+  "toolsCommit": "a1c6154640636ddf16af3596073e9f5cc96c3853",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": null,
+  "seSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261009-223713",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+      "sha256": "6E40723B1347A3D8A3F44C87157C63C25ED350A3CB07607060EBEB3B4F8B567C",
+      "inputSha256": "ee6d75d6fe50a0de3f00250d74e381bbaf8005ff76554bde8a628709aca6dfc3",
+      "sourceCommit": "f91659331e4514b6743b17db38780549a4b3fc76",
+      "version": "0.5.5.3",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    }
+  ],
+  "otherFilesPreserved": 4436,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification",
+  "sourceCommit": "f91659331e4514b6743b17db38780549a4b3fc76",
+  "diagnostic": {
+    "state": "INSTALLED diagnostics only; gameplay cause and author acceptance UNKNOWN",
+    "beforeVersion": "0.5.5.2",
+    "version": "0.5.5.3",
+    "scope": {
+      "schema": "garrison_click_scope/1",
+      "result": "PASS",
+      "beforeSHA256": "ee6d75d6fe50a0de3f00250d74e381bbaf8005ff76554bde8a628709aca6dfc3",
+      "afterSHA256": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+      "beforeVersion": "0.5.5.2",
+      "afterVersion": "0.5.5.3",
+      "preservedMethods": 261,
+      "changedOriginalMethods": 1,
+      "helperMethods": 2,
+      "originalLayoutsPreserved": 53,
+      "nativeHooksAdded": false,
+      "placementSemanticsChanged": false,
+      "budget": 64
+    },
+    "sourceBindings": {
+      "DiagnosticsTool.csproj": {
+        "blobSHA256": "7bca599e58e0b10255ec5089103ccad59f11f91ca4b2c4a1739b3bd3bc759260",
+        "exportSHA256": "c93784352edec3163d55c2f466a98b28743240f32626bd8275593697d33fa33c"
+      },
+      "Program.cs": {
+        "blobSHA256": "47f1d4c01a5ebba3039d4d3e8b00fa3b8ad78c10be93cab0a7c4c5dda33b27a1",
+        "exportSHA256": "2043b46cf383f14e67f1811ae918b35f57ccab6ade1fa726564fa16235962a81"
+      },
+      "recipe.json": {
+        "blobSHA256": "f44f343a71f89cef80a70935a4f03d8cb292e8fc2d99195378ba953de78bc7f1",
+        "exportSHA256": "07ec5807063ed1a9bb210a0a2429fc10e86b7a479e2fee1cb9ba9b11600ea4fb"
+      },
+      "TraceProbe.csproj": {
+        "blobSHA256": "1caa92c276b670354ff6e3fdfd0b4d81473d34f6bcd793660dd0af8d7ad8c34f",
+        "exportSHA256": "870a65b32b28c2378e8b49a5ff45ba309728fd0a6526a1fb2e8b0e7d92776951"
+      },
+      "TraceProbe.cs": {
+        "blobSHA256": "c3babb25b05382d5aafa6448b5a4d73326f0c7b9d9c8d276ca50967735103b5d",
+        "exportSHA256": "7ad54d9498c1b0e1a5052f9713fdd002d81aacfc7dae1e1ce70ef25ca87cb6cf"
+      },
+      "release.py": {
+        "blobSHA256": "057ffd02513090c5d3128263baaaa8e64c432a94618271f6d861394919f63057",
+        "exportSHA256": "747df26c41104346cb48e6003dbe5629b75eb9a3916af6537a4fd6be17285a6a"
+      },
+      "collect.py": {
+        "blobSHA256": "d49c67c61049ff91face849727469e14c87527f86f0c9560a0ebedec231be0bb",
+        "exportSHA256": "36fbabbc6ac159dac639dda452aa8f41d36c1b4293899cf10a8aed27560932ec"
+      },
+      "README.md": {
+        "blobSHA256": "e1b4f6e870ccd0724a9a01f634d6ad148d4e2b1afeb8985e4b26f81fd5082b6a",
+        "exportSHA256": "1659e32418fe1b1a0de8b89066dd623924b9b8f9c3dfd181fe6c1e59c6c4722a"
+      },
+      "CHANGELOG.md": {
+        "blobSHA256": "f9774959122cc732b8795d4527a89be18dd7164f412e8a7e52718533cb81dfe2",
+        "exportSHA256": "9d0a68dcda2a6a96e51531fcb5a15093aa29ce7705cf07e247c6c644cd0a7c66"
+      },
+      "INCIDENT.md": {
+        "blobSHA256": "78ba72c5ee6c772714fd5d80873caaa27c9f40d1903b871ef11b4bcc21423df2",
+        "exportSHA256": "7602509987f66946911b5586fd697eafdb9e060b035a955946abef154a3c72ba"
+      }
+    },
+    "dependencyCurrency": {
+      "schema": 1,
+      "checkedAtUtc": "2026-10-10T03:37:02.9091912+00:00",
+      "policy": "exact latest official published stable assembly version; fail closed when unknown",
+      "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+      "latestTag": "v2.14.1",
+      "latestVersion": "2.14.1.0",
+      "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+      "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+      "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+      "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+      "installedVersion": "2.14.1.0",
+      "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+      "state": "CURRENT",
+      "passed": true,
+      "current": true,
+      "reason": "Installed assembly version equals the latest official published stable release.",
+      "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+    },
+    "beforeABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "candidateABI": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "tests": [
+      "PASS exact diagnostic delta: 261 other methods and all original layouts/resources/references preserved.",
+      "RED: old production Place has no click/gate diagnostic; candidate contract rejects it.",
+      "GREEN: 16 actual before/candidate Place IL paths preserve gate evaluation, Begin exactly once and original warning. UI and native callees simulated.",
+      "PASS rejects foreign-method",
+      "PASS rejects place-method",
+      "PASS rejects helper",
+      "PASS rejects field-layout",
+      "PASS rejects version"
+    ],
+    "actualHelperProbe": [
+      "PASS actual candidate helper: cap64/200 calls, exact prefix, throwing and missing logger contained. No UI/native/game startup."
+    ],
+    "sdkSmoke": "8 checks PASS; actual installed reflection/event routes, no native hook initialization",
+    "sdkSHA256": "fcfdaf11545500048af11db82a815113433ce59beb4edeaf69e8de1661db8471",
+    "rollbackDryRun": "PASS one exact DLL; no rollback performed",
+    "sounds": "Current bow rotation,10% melee/projectile hurt and all dialogue preserved. Other quarantined sounds remain absent/inert.",
+    "authorReport": [
+      "Visible editor Garrison button did not look disabled and did nothing.",
+      "Ordinary buildings could still be selected and placed."
+    ],
+    "baselineEvidence": {
+      "sourceCommit": "ea78ad894a71b9a8a871042d8b2e03d0dfc549d4",
+      "files": [
+        {
+          "target": "BepInEx/LogOutput.log",
+          "sha256": "a667ad2c930c0bf0e2a788a0ec7f1cca6fe7ba698f77e6478165f7626f177dc7",
+          "stable": true,
+          "bytes": 231613
+        },
+        {
+          "target": "BepInEx/config/StrongholdStaticPreview.cfg",
+          "sha256": "78b5a8c61b0232ad382fb32a2a8f68c44f6f9ca47b9ce33c050ce095a3947042",
+          "stable": true,
+          "bytes": 805
+        },
+        {
+          "target": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+          "sha256": "ee6d75d6fe50a0de3f00250d74e381bbaf8005ff76554bde8a628709aca6dfc3",
+          "stable": true,
+          "bytes": 93696
+        },
+        {
+          "target": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+          "sha256": "fcfdaf11545500048af11db82a815113433ce59beb4edeaf69e8de1661db8471",
+          "stable": true,
+          "bytes": 59904
+        },
+        {
+          "target": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "sha256": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+          "stable": true,
+          "bytes": 1583104
+        },
+        {
+          "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+          "sha256": "7791e0e35ba4a25902a0de5bdc998aaa9943474453bb53eef2848e6458edf734",
+          "stable": true,
+          "bytes": 333312
+        },
+        {
+          "target": "BepInEx/config/ByzantineCombatAudio.cfg",
+          "sha256": "3a17b73b2aad0f51cc9fe4501d4019deef4a94a98849638beab18851cdca1416",
+          "stable": true,
+          "bytes": 1020
+        }
+      ]
+    },
+    "baselineLogSession": "Oct9 20:09 loaded0.5.5, before disk0.5.5.2; not identified failed attempt",
+    "desktopInputOrFocus": false,
+    "issueIds": [
+      "S-GARRISON-01",
+      "G-01"
+    ]
+  }
+}

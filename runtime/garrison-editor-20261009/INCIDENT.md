@@ -1,7 +1,7 @@
 # S-GARRISON-01 / G-01: editor click has no apparent effect
 
 State: OPEN, author-reported failed live review; failed play version unknown.
-0.5.5.3 is a diagnostic candidate, not a gameplay correction or acceptance.
+0.5.5.3 is installed diagnostics, not a gameplay correction or acceptance.
 
 ## Author evidence
 
@@ -95,3 +95,15 @@ investigate hit testing/routed-event delivery; if a reject gate appears, trace t
 gate's actual state; if cursor-not-armed appears, inspect native/SDK startup and
 mapper state. A successful cursor is still separate from actual building placement.
 Keep this issue open until the cause is reproduced, corrected and accepted.
+
+## Installation result
+
+Installed0.5.5.3 at2026-10-09T22:37:39-05:00 from
+`f91659331e4514b6743b17db38780549a4b3fc76`, SHA256
+6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c.
+`INSTALL.json` preserves scope/tests/dependency currency and the original shared
+installer receipt. Other4436 plugin/config files preserved; whole native ABI
+PASS26/5. Previous DLL retained in
+`BepInEx/plugins_archive/abi-migration-20261009-223713`; exact one-file rollback
+dry-run PASS, no restore performed. Shared install lock released. No game start
+or input. Loaded-version/click trace and author placement verdict remain pending.
