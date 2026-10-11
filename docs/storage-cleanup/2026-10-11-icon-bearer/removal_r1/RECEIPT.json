@@ -1,0 +1,29 @@
+{
+  "state": "REMOVED_AND_VERIFIED",
+  "startedUtc": "2026-10-11T17:28:58.691978+00:00",
+  "completedUtc": "2026-10-11T17:39:22.691368+00:00",
+  "filesRemoved": 71077,
+  "bytesRemoved": 3044718397,
+  "GiBRemoved": 2.836,
+  "skipped": [],
+  "remaining": [],
+  "protectedFilesVerified": 512,
+  "stopError": null,
+  "protectedVerificationError": null,
+  "sourceCommit": "cef5d77deee1b002b18b931bb49890edae455169",
+  "manifestSha256": "5734DB3BD0D3F486BED4A3690EB1283516DDFD5DCEE0A487BBAB420BBAFA2896",
+  "freeBefore": {
+    "C": 9744355328,
+    "D": 159685541888
+  },
+  "freeAfter": {
+    "C": 15978737664,
+    "D": 179603243008
+  },
+  "freeDeltaLimit": "Other art chats can change drive space concurrently.",
+  "nativeSourcesCachesTexturesRemoved": false,
+  "packedBanksRollbackChanged": false,
+  "gameWrites": false,
+  "directoriesRemoved": 0,
+  "regeneration": "Use original protected model scenes and committed export_all.py with a new output folder. Packed banks stay available for exact reinstall. Intermediate hashes remain historical; new Cycles pixels are not promised bit-identical."
+}

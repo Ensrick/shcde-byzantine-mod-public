@@ -28,3 +28,18 @@ and a **new output directory**. The retained packed banks support exact reinstal
 without rendering. Historical intermediate hash records are deliberately kept;
 their absence after this cleanup is intentional. A new Cycles render is not
 promised to reproduce every historical pixel hash.
+
+## Completed 2026-10-11
+
+[`RECEIPT.json`](RECEIPT.json) records **71,077 files removed**, totaling
+**3,044,718,397 bytes (3.04 GB / 2.836 GiB)**. No planned files remain and none
+were skipped. All **512 protected files** passed the final size/hash check.
+The current source model, rendering and installation inputs, packed sprite banks
+and latest rollback remain intact. No directories were removed and no game files
+were written. [`REMOVED.jsonl.gz`](REMOVED.jsonl.gz) is the actual per-file journal;
+its compressed-file SHA-256 is recorded in the receipt.
+
+The original audit remains a record of the candidates before removal. Drive free
+space is also recorded, but other art chats were active during this operation,
+so its net change must not be attributed entirely to this batch. This storage
+cleanup does not change the unit's pending in-game review status.
