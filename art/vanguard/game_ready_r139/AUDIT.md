@@ -92,3 +92,35 @@ Crossbowman delay. Native speed numbers are **delays: smaller is faster**.
 The separate R139 presentation correction is read-only and gates exact current
 base delay against the live Crossbowman baseline. It shares one decision in
 both actual painting and refresh. No ammunition/depot activation is included.
+
+## Narrow correction progress (October11)
+
+The separate **gait-only QA candidate** does not represent completion of this
+incident or permission to waive its other requirements. Actual compiled .66
+produces8,960 failures in25,088 gait calls; the .67 selector passes31,245 cases.
+The compiled reader executes24 additional checks using the real installed SE
+native-array/default-speed APIs and actual candidate identity/catalog code.
+Its constructor/singleton and memory are private fixture boundaries; Unity and
+the author's game are not executed. The existing production startup, hook
+installation, original forwarding, refresh and cleanup remain byte/IL-preserved.
+887 existing methods are preserved; only two drawing/refresh callers change.
+
+[Independent gait review](evidence/gait_independent_review.md) found no new
+native-write/hook/identity safety blocker for a guarded gait-only author test.
+The observation now calls object-reference reuse **baseBankReuse**, not legacy:
+the base bank itself contains current and legacy actions, so reuse alone cannot
+date the art. The full coverage failure above remains separately authoritative.
+Actual .67 native ABI overlay:26 assemblies,0broken,0errors,5existing warnings.
+
+[Independent ammunition review](evidence/ammo_independent_review.md) found the
+source depot prototype unsafe to activate as required finite ammo. In addition
+to its missing Units bridge and incorrect SDK GUID, ground-target javelin type
+0x27 bypasses the guard, readiness tracking is unregistered, and disposal
+restores unlimited behavior. A successful release after a Hold transition can
+also fail to spend ammunition. The prototype remains disabled/uninstalled.
+These are concrete production defects; its existing core checks are insufficient.
+
+R140 is a separate proposed 3D-material correction (.55 instead of .80 team
+region gain, same mask/texture/light/pose). R141 is the separate triangular
+shield rear/diagonal-source correction. Both require actual image inspection
+and author review before sprite export. No new live acceptance is claimed.

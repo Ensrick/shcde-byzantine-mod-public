@@ -1,0 +1,287 @@
+{
+  "state": "PROPOSED; author review pending; not exported or installed",
+  "source": {
+    "kit": "rest_javelin",
+    "path": "C:\\CodexArtReviews\\vanguard-r129\\rest_javelin_spathion_r129.blend",
+    "sha256": "56dfb3766c6c37bdc4781527f89bbf4256c4591387dc22bf1099ffebadc6f830"
+  },
+  "baselineGain": 0.8,
+  "candidateGain": 0.55,
+  "formula": "mainRGB*((1-maskR)+maskR*paletteRGB)",
+  "palette": {
+    "Red": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "Blue": [
+      0.058,
+      0.572,
+      0.831
+    ]
+  },
+  "metrics": [
+    {
+      "team": "Red",
+      "material": "Installed R134 (.80)",
+      "teamPixels": 898,
+      "medianLuma": 36.5214
+    },
+    {
+      "team": "Red",
+      "material": "Candidate R140 (.55)",
+      "teamPixels": 898,
+      "medianLuma": 31.0384
+    },
+    {
+      "team": "Blue",
+      "material": "Installed R134 (.80)",
+      "teamPixels": 898,
+      "medianLuma": 59.97559999999999
+    },
+    {
+      "team": "Blue",
+      "material": "Candidate R140 (.55)",
+      "teamPixels": 898,
+      "medianLuma": 51.3876
+    }
+  ],
+  "images": [
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r140-team\\red_0_close.png",
+      "sha256": "7cd2deb2b2f5e1bc4e51fbaa9d27b57781602970fed90a18a17d3d33fddaab2c"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r140-team\\red_0_native.png",
+      "sha256": "551e288bc8b9bcee5745990477bcb2bf37de29f85cb2125fcbee038e6f704ae1"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r140-team\\red_1_close.png",
+      "sha256": "997cbb21d952cf1b5f0bfce8f44b69d9d093df406e0b14e015275e417c557c1e"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r140-team\\red_1_native.png",
+      "sha256": "d1be4a79d16b29258b09bac22fd3081ed97e933098c38d3321a9c8d5211933d6"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r140-team\\blue_0_close.png",
+      "sha256": "4359de79978815ad3d7bf61dea23a1f070e47063c266e2f7ad85c196ccb9b577"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r140-team\\blue_0_native.png",
+      "sha256": "bddb068c82c91b82fb6fc228b1f4bc7d76da582b78f5942411074efcf1ffcae6"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r140-team\\blue_1_close.png",
+      "sha256": "1089be2b7e752d4368b8f1660dcbc669141bad6c7668f49767464e75023950b8"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r140-team\\blue_1_native.png",
+      "sha256": "400723856bf93e8edbb57ab3b5711c3bdd2fedf26d7610227226496b9df9773a"
+    }
+  ],
+  "sheet": "D:\\CodexArtWork\\vanguard-r140-team\\team_comparison.png",
+  "sheetSHA256": "5748b947077421c4a657a0dffe50ab6e89d825816786d4ea2c4a9a9829d34ba4",
+  "source3DRenderReceipt": {
+    "state": "PROPOSED R140 darker 3D team materials; author review pending; no sprite export/install",
+    "brightness_changes": [
+      {
+        "original": "Vanguard_Look2_Skirt_Team_R125",
+        "candidate": "Vanguard_Look2_Skirt_Team_R125_R134",
+        "linear_gain": 0.55,
+        "region": "whole team material",
+        "mask_strength": 0.94
+      },
+      {
+        "original": "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team_R125",
+        "candidate": "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team_R125_R134",
+        "linear_gain": 0.55,
+        "region": "whole team material",
+        "mask_strength": 0.94
+      },
+      {
+        "original": "Vanguard_Look2_Linen_Team_R125",
+        "candidate": "Vanguard_Look2_Linen_Team_R125_R134",
+        "linear_gain": 0.55,
+        "region": "whole team material",
+        "mask_strength": 0.94
+      },
+      {
+        "original": "Kite_Shield_Back_R125",
+        "candidate": "Kite_Shield_Back_R125_R134",
+        "linear_gain": 0.55,
+        "region": "whole team material",
+        "mask_strength": 0.94
+      },
+      {
+        "original": "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team_R125",
+        "candidate": "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team_R125_R134",
+        "linear_gain": 0.55,
+        "region": "whole team material",
+        "mask_strength": 0.94
+      },
+      {
+        "original": "Kite_Shield_Leather_R125",
+        "candidate": "Kite_Shield_Leather_R125_R134",
+        "linear_gain": 0.55,
+        "region": "R125_TeamRegion",
+        "mask_strength": 0.94
+      },
+      {
+        "original": "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team_R125",
+        "candidate": "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team_R125_R134",
+        "linear_gain": 0.55,
+        "region": "whole team material",
+        "mask_strength": 0.94
+      },
+      {
+        "original": "Kite_Shield_Straps_R125",
+        "candidate": "Kite_Shield_Straps_R125_R134",
+        "linear_gain": 0.55,
+        "region": "whole team material",
+        "mask_strength": 0.94
+      },
+      {
+        "original": "Kite_Shield_Pad_R125",
+        "candidate": "Kite_Shield_Pad_R125_R134",
+        "linear_gain": 0.55,
+        "region": "whole team material",
+        "mask_strength": 0.94
+      }
+    ],
+    "original_materials_preserved": true,
+    "source": {
+      "kit": "rest_javelin",
+      "path": "C:\\CodexArtReviews\\vanguard-r129\\rest_javelin_spathion_r129.blend",
+      "sha256": "56dfb3766c6c37bdc4781527f89bbf4256c4591387dc22bf1099ffebadc6f830"
+    },
+    "attachment": {
+      "root": "SPATHION_SHEATHED__mouth_grip_origin",
+      "outward_m": 0.03,
+      "tilt_degrees": 7,
+      "pivot_world": [
+        0.1811140775680542,
+        0.06601057946681976,
+        0.9229699969291687
+      ],
+      "before": [
+        [
+          0.2181256264448166,
+          0.9678630232810974,
+          0.12514878809452057,
+          0.16909979283809662
+        ],
+        [
+          0.9209938645362854,
+          -0.2465638816356659,
+          0.30162370204925537,
+          0.03705470636487007
+        ],
+        [
+          0.3227877914905548,
+          0.049469370394945145,
+          -0.9451773166656494,
+          1.0137070417404175
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "after": [
+        [
+          0.25583764910697937,
+          0.9666774272918701,
+          0.009027756750583649,
+          0.21024739742279053
+        ],
+        [
+          0.9209938049316406,
+          -0.2465638667345047,
+          0.30162373185157776,
+          0.03705473616719246
+        ],
+        [
+          0.29379895329475403,
+          -0.06885218620300293,
+          -0.9533839821815491,
+          1.014494776725769
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "pattern": "flower_border",
+    "lighting": "hoplite-b",
+    "native_camera": {
+      "elevation_deg": 30.0,
+      "looks_from": "-Y",
+      "distance_m": 30.0
+    },
+    "native_ppm": 57.37,
+    "team_materials": [
+      {
+        "name": "Vanguard_r2_Byzantine_Padded_Sleeve_L_Sleeves_Team_R125_R134",
+        "strength": 0.94,
+        "region": "whole material"
+      },
+      {
+        "name": "Kite_Shield_Leather_R125_R134",
+        "strength": 0.94,
+        "region": "R125_TeamRegion"
+      },
+      {
+        "name": "Kite_Shield_Pad_R125_R134",
+        "strength": 0.94,
+        "region": "whole material"
+      },
+      {
+        "name": "Kite_Shield_Back_R125_R134",
+        "strength": 0.94,
+        "region": "whole material"
+      },
+      {
+        "name": "Vanguard_r2_Male_Peasant_Arms_Sleeves_Team_R125_R134",
+        "strength": 0.94,
+        "region": "whole material"
+      },
+      {
+        "name": "Vanguard_r2_Byzantine_Padded_Sleeve_R_Sleeves_Team_R125_R134",
+        "strength": 0.94,
+        "region": "whole material"
+      },
+      {
+        "name": "Kite_Shield_Straps_R125_R134",
+        "strength": 0.94,
+        "region": "whole material"
+      }
+    ],
+    "mask_index_roundtrip": "pass",
+    "body_meshes_rigs_source_bytes_preserved": true,
+    "images": [
+      {
+        "name": "close_neutral.png",
+        "sha256": "04c4fac33867a6414cd41408217cdd5f199c103d65cd9acca23653e99e9e5517"
+      },
+      {
+        "name": "close_mask.png",
+        "sha256": "5689de153b9223fec57b2a98e2cd00402b9339f70e1872e3b80540bcbcd1d49e"
+      },
+      {
+        "name": "native_neutral.png",
+        "sha256": "26c0ef96e7083c73076a6c0f657a0508f69353e1dc8d516494391b9c4f0c6a6d"
+      },
+      {
+        "name": "native_mask.png",
+        "sha256": "2e8749be4dac80a0dee599852d70607dc96faabcf60e1b24e7c560964e7626b0"
+      }
+    ]
+  },
+  "limits": "Source material preview of one equipped idle; not a complete action/facing atlas or live game acceptance."
+}

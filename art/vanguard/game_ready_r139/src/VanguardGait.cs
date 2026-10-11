@@ -32,21 +32,21 @@ namespace ByzantineUnits
         /// hook, not the camera or a later competing hook.</summary>
         public static void Observe(ManualLogSource log, int global, int nativeSlot, int artSlot,
             int owner, int facing, bool alternate, int delay, int standardDelay,
-            bool motionRead, bool legacy, bool assigned)
+            bool motionRead, bool baseBankReuse, bool assigned)
         {
             if (log == null || observations.Count >= ObservationLimit) return;
             string action = nativeSlot < 512 ? "movement" : nativeSlot < 768 ? "melee" :
                 nativeSlot < 888 ? "dig" : nativeSlot < 984 ? "climb" :
                 nativeSlot < 1496 ? "idle" : nativeSlot < 1752 ? "throw" : "death_or_other";
             string gait = artSlot >= 0 && artSlot < 512 ? (artSlot < 256 ? "walk" : "run") : "other";
-            string key = action + ":" + owner + ":" + gait + ":" + legacy + ":" + alternate;
+            string key = action + ":" + owner + ":" + gait + ":" + baseBankReuse + ":" + alternate;
             if (!observations.Add(key)) return;
             log.LogInfo("VANGUARD_ROUTE {\"global\":" + global + ",\"native\":" + nativeSlot +
                 ",\"art\":" + artSlot + ",\"owner\":" + owner + ",\"facing\":" + facing +
                 ",\"alternate\":" + alternate.ToString().ToLowerInvariant() +
                 ",\"delay\":" + delay + ",\"crossbowDelay\":" + standardDelay +
                 ",\"motionRead\":" + motionRead.ToString().ToLowerInvariant() +
-                ",\"legacy\":" + legacy.ToString().ToLowerInvariant() +
+                ",\"baseBankReuse\":" + baseBankReuse.ToString().ToLowerInvariant() +
                 ",\"assignedAtHook\":" + assigned.ToString().ToLowerInvariant() +
                 ",\"action\":\"" + action + "\",\"gait\":\"" + gait + "\"}");
         }

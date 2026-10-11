@@ -30,6 +30,25 @@ if(args[0]=="references"){
     using var m=Read(args[2]);Console.WriteLine(string.Join("\n",m.AssemblyReferences.Select(r=>r.FullName)));return;
 }
 
+// Failure-injection outputs are private fixtures, never deployment candidates.
+if(args[0]=="corrupt"){
+    using var m=Read(args[2]);
+    switch(args[4]){
+        case "sentinel":
+            var foreign=Types(m).Single(t=>t.Name=="SentinelGameplay").Methods.Single(x=>x.Name=="OnMelee");
+            foreign.Body.Instructions.Insert(0,Instruction.Create(OpCodes.Nop));break;
+        case "identity_layout":
+            m.GetType(Placement).Fields.Single(f=>f.Name=="engineLock").IsInitOnly=false;break;
+        case "reader":
+            var reader=m.GetType(Placement).Methods.Single(x=>x.Name=="TryReadVanguardMotion");
+            reader.Body.Instructions.Insert(0,Instruction.Create(OpCodes.Nop));break;
+        case "dependency":
+            m.AssemblyReferences.Add(new AssemblyNameReference("RejectedUnknownDependency",new Version(1,0)));break;
+        default:throw new ArgumentException("Unknown corruption control");
+    }
+    m.Write(args[3]);return;
+}
+
 if(args[0]=="patch"){
     Check(Sha(args[2])=="eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c","Unexpected failed baseline; rebase required");
     using var b=Read(args[2]);using var donor=Read(args[3]);
