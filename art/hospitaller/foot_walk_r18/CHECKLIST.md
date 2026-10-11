@@ -15,7 +15,7 @@
 - [x] Separate cloth-contact failure and cycle drift retained, not marked clear.
 - [x] Native Cycles/game RGB six-angle ON/OFF full chronology inspected (12 sheets).
 - [x] Decode/read back paired Downloads GIFs and bind actual source/evidence hashes.
-- [ ] Update own work item, scoped commit and validate delivery board.
+- [x] Own work-item evidence committed in b8b779b035; delivery board validates.
 - [ ] Author approves current complete walk and deferred cloth observations.
 - [ ] Cloth cycle seams corrected/accepted, idle joins, remaining bank and native mapping.
 - [ ] FINAL/export/install and author in-game acceptance.
@@ -30,3 +30,8 @@ cloth clearance or approval.
 
 Known local tooling failures: FAILURE_REVIEW.md. R17 cloth contacts remain
 deferred under the latest direction; no old failure record is rewritten.
+
+Delivery readback: 27 parents/174 children validate after the owned row update.
+The unmodified personal-path check passes against the isolated owned-file index
+with PowerShell 7. Workbench integrity passes, package/author approval remain
+false for documented gait-label coverage and cloth failures.
