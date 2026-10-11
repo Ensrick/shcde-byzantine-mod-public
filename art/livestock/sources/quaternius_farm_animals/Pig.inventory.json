@@ -1,0 +1,135 @@
+{
+  "blend": "Pig.blend",
+  "objects": [
+    {
+      "name": "Armature",
+      "type": "ARMATURE",
+      "parent": null,
+      "bones": [
+        "root",
+        "FrontFoot.R",
+        "Body",
+        "FrontLeg.R",
+        "FrontUpLeg.R",
+        "FrontLowLeg.R",
+        "BackLeg.R",
+        "BackUpLeg.R",
+        "BackLowLeg.R",
+        "FrontLeg.L",
+        "FrontUpLeg.L",
+        "FrontLowLeg.L",
+        "BackLeg.L",
+        "BackUpLeg.L",
+        "BackLowLeg.L",
+        "Back",
+        "Shoulders",
+        "Neck",
+        "Head",
+        "Hips",
+        "Torso",
+        "BackFoot.R",
+        "FrontFoot.L",
+        "BackFoot.L"
+      ]
+    },
+    {
+      "name": "Pig",
+      "type": "MESH",
+      "parent": "Armature",
+      "vertices": 283,
+      "polygons": 298,
+      "dimensions": [
+        3.30363,
+        9.77046,
+        4.57504
+      ],
+      "material_slots": [
+        "Material.003",
+        "Material"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "name": "Death",
+      "frame_range": [
+        0.0,
+        26.0
+      ]
+    },
+    {
+      "name": "Idle",
+      "frame_range": [
+        0.0,
+        150.0
+      ]
+    },
+    {
+      "name": "Jump",
+      "frame_range": [
+        0.0,
+        36.0
+      ]
+    },
+    {
+      "name": "Run",
+      "frame_range": [
+        0.0,
+        22.0
+      ]
+    },
+    {
+      "name": "Walk",
+      "frame_range": [
+        0.0,
+        64.0
+      ]
+    },
+    {
+      "name": "WalkSlow",
+      "frame_range": [
+        0.0,
+        48.0
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "852-07610936en_Masterfile.jpg",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "path": "//../../../../852-07610936en_Masterfile.jpg"
+    },
+    {
+      "name": "Render Result",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "path": ""
+    },
+    {
+      "name": "Texture.png",
+      "size": [
+        0,
+        0
+      ],
+      "packed": false,
+      "path": "//\u00a0/Blender/DavidThorn/Library/Large/Texture.png"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Material",
+      "nodes": false
+    },
+    {
+      "name": "Material.003",
+      "nodes": false
+    }
+  ]
+}
