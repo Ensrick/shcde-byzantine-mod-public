@@ -1,6 +1,6 @@
 {
   "schema": "vanguard-r137-current/1",
-  "state": "RENDERED / SELF-REVIEWED / INSTALLATION WAITING FOR SHARED GAME",
+  "state": "RENDERED / SELF-REVIEWED / INSTALL RETRY WAITING FOR CDT TEST",
   "authorApproval": "art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json",
   "finishedR135Banks": 108,
   "expectedR135Banks": 108,
@@ -16,7 +16,7 @@
     "meaning": "Author closed SHCDE; no desktop/game/foreign process mutation. Actual bounded child receipts retained."
   },
   "triangularState": "Shown static white-chevron fit approved; complete-action paint bank/native export remains open.",
-  "gameWrites": false,
+  "gameWrites": true,
   "authorGameAcceptance": "pending",
   "runtimeBuildSource": "940052eb19",
   "runtimeCandidateSHA256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
@@ -37,7 +37,7 @@
   },
   "nativeFacingPreflight": "Actual corrected receiving-source RED/GREEN120 complete poses PASS; actions unchanged.",
   "serializedDigQueue": "R138 bounded controller: at most2 own Blender children,8GiB initial/10GiB retry cap and3GiB remaining commit watchdog. CPU finishers overlap rendering. No automatic install.",
-  "promotionReady": true,
+  "promotionReady": false,
   "digQueuePID": null,
   "nativeTriangleLibraryInspection": "Actual projected front geometry inspected:180 team faces/137 boundary edges/76-point exterior. Alpha-preserving red review inspected for7 paintings. Isolated gear only; not actor fit or in-game acceptance.",
   "nativeTriangleLibraries": "All9 native triangular paints27 isolated views checked and inspected. Actual uniformly mounted first alert-javelin actor pose8facings finishes with model masks/shadows and0edge clipping. Full13-action9-paint exports remain pending.",
@@ -56,6 +56,8 @@
   "exportComplete": true,
   "packageComplete": true,
   "visualSelfReview": true,
-  "installationPending": "Foreign cdt-pools shared-install lock and headless game test. No game/process/desktop mutation performed by this session.",
-  "offlineReview": "art/vanguard/game_ready_r138/evidence/offline_review.json"
+  "installationPending": "Author says wait for foreign cdt-pools iteration2. Attempt1 inventory guard detected mistaken unlocked CDT deployment; all118 Vanguard targets restored exactly, whole native ABI passed.",
+  "offlineReview": "art/vanguard/game_ready_r138/evidence/offline_review.json",
+  "installed": false,
+  "installConflict": "art/vanguard/game_ready_r138/evidence/install_conflict_r1.json"
 }

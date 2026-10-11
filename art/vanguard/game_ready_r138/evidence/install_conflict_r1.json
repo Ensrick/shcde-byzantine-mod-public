@@ -1,0 +1,760 @@
+{
+  "schema": "vanguard-r138-install-conflict-review/1",
+  "collectedAtUtc": "2026-10-11T00:09:04.542078+00:00",
+  "state": "FAILED INSTALL; ALL118 TARGETS VERIFIED RESTORED",
+  "cause": "Actual foreign CDT deploy happened while Vanguard installer held shared lock; inventory guard rejected changes. CDT owner journal confirms refused acquisition and mistaken deploy, then removal of its own files.",
+  "failureLogSHA256": "75023426343AC345CB95008988CFCBD2183012D1B9B4C59E25ED88476F4FAE5F",
+  "candidateSHA256": "EB57A0A55FD6CA439E6D5DA5D1B00A1ED98FAC2D1422FF390F6A1F35C90F223C",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261010-190743",
+  "rollbackChecks": [
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/assets/menu_vanguard.png",
+      "expectedPriorSHA256": "0CF8CE4C067A5146078BEE828F9E33238B3B644DDA6B3E9A8E27E64FE0D5F58E",
+      "actualSHA256": "0CF8CE4C067A5146078BEE828F9E33238B3B644DDA6B3E9A8E27E64FE0D5F58E",
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/button.png",
+      "expectedPriorSHA256": "4D08FA78621899B78A29D83E3FB8E90C11AF2E358DB704131DCE2D26429A5899",
+      "actualSHA256": "4D08FA78621899B78A29D83E3FB8E90C11AF2E358DB704131DCE2D26429A5899",
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": "CC4BB2A1C891987D72E83098702A2273647AA07B2E60653C840112258AEAA4D9",
+      "actualSHA256": "CC4BB2A1C891987D72E83098702A2273647AA07B2E60653C840112258AEAA4D9",
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": "E43689D0BA0CFD397C56BE8CDCB61A4BC56E95CFBAE095058E16C29AE05B7295",
+      "actualSHA256": "E43689D0BA0CFD397C56BE8CDCB61A4BC56E95CFBAE095058E16C29AE05B7295",
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page4.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page4_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page5.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page5_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/frames.tsv",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/manifest.json",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/page0.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/page0_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/page1.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/page1_m.png",
+      "expectedPriorSHA256": null,
+      "actualSHA256": null,
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "expectedPriorSHA256": "5D23026E091A14BD752E1D127843EAC49FADB4245A24DDF4FC67C2AF657D0473",
+      "actualSHA256": "5D23026E091A14BD752E1D127843EAC49FADB4245A24DDF4FC67C2AF657D0473",
+      "passed": true
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/info.json",
+      "expectedPriorSHA256": "0EEB086EADC5EA0DEE981939339567DB9DC748C3C80E42A07ED00BFFC6627264",
+      "actualSHA256": "0EEB086EADC5EA0DEE981939339567DB9DC748C3C80E42A07ED00BFFC6627264",
+      "passed": true
+    }
+  ],
+  "foreignOwnerCorrection": [
+    {
+      "at": "2026-10-10T19:08:05-05:00",
+      "session": "cdt-pools",
+      "action": "change",
+      "summary": "installed CrusaderDETweaker (feature/pools build, iteration 2) for a windowless self-test",
+      "receipt": null,
+      "abicheck": null
+    },
+    {
+      "at": "2026-10-10T19:08:19-05:00",
+      "session": "cdt-pools",
+      "action": "change",
+      "summary": "CORRECTION: the 19:08:05 CDT deploy ran by mistake while install_abi_migration 20261010-190743 held the lock (my acquire was refused); undone at 19:08:12 by moving BepInEx/plugins/CrusaderDETweaker to plugins_archive. CDT is not installed; no other file touched.",
+      "receipt": null,
+      "abicheck": null
+    },
+    {
+      "at": "2026-10-10T19:08:41-05:00",
+      "session": "cdt-pools",
+      "action": "acquire",
+      "purpose": "CDT feature/pools: deploy, windowless self-test (pools iteration 2), archive plugin"
+    },
+    {
+      "at": "2026-10-10T19:08:42-05:00",
+      "session": "cdt-pools",
+      "action": "change",
+      "summary": "installed CrusaderDETweaker (feature/pools build) for a windowless self-test (pools iteration 2)",
+      "receipt": null,
+      "abicheck": null
+    }
+  ],
+  "sourceCorrection": "None: actual inventory guard and rollback behaved correctly. Retry the same approved package only after test exits and shared lock releases, with fresh gates.",
+  "authorAcceptance": "pending",
+  "rollbackABI": {
+    "Targets": 28,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 6
+  },
+  "recoveryState": "All118 Vanguard target hashes/absences restored, whole native ABI passed. Foreign owner withdrew mistaken unlocked deployment then legitimately acquired lock and started iteration2. Author says wait for its test to finish."
+}

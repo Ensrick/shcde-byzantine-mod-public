@@ -5,8 +5,11 @@ linked here.**
 
 All234 render banks, eighteen identical-coverage atlas banks and final sprite
 self-review completed2026-10-10. See `evidence/offline_review.json`. The prepared
-118-file bundle is waiting for the other chat's `cdt-pools` shared-install lock
-and headless game test; no installation occurred during this review. The author launches and tests the game. Offline checks and source
+118-file bundle is awaiting a retry after the other chat's `cdt-pools`
+iteration2 headless test. Attempt1 detected a conflicting unlocked CDT deploy
+and rolled back all118 targets to their exact prior hashes/absence; whole
+native ABI passed afterwards. See `evidence/install_conflict_r1.json`.
+The author explicitly chose to wait for the test to finish. The author launches and tests the game. Offline checks and source
 approval are separate from acceptance of the installed result.
 
 After installation:
