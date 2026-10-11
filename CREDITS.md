@@ -342,3 +342,6 @@ Local personal preview only; not cleared for public distribution or shipped spri
 | Farm Animal Pack - Pig | Quaternius | CC0-1.0 | https://quaternius.com/packs/farmanimal.html |
 
 Original Pig.blend complete actions inspected as a possible boar motion donor; no pig mesh or incidental unverified images used. Exact intake and hashes are in the companion landscape art/animals/native_actions_r2/PIG_INTAKE.json. Boar model public-release restriction remains unchanged.
+## Lord donor arms R30 - 2026-10-11
+
+Actual Fantasy Scaled armor shoulders, upper arms and elbow/forearm sleeves by nordwar (CC BY4.0) fitted to the Lord. Existing Viking lamellar bracers by nordwar (CC BY4.0), Chinese torso/skirt by ghostnoface (CC BY4.0), and Quaternius CC0 body/outfit/animation remain. Original UV/PBR textures retained; new metal tint and small fitted proximal supports are documented adaptations. Source URLs, donor component proof and exact hashes: art/lord/varangian_base/donor_arms_r30/audit_donor/DONOR_INVESTIGATION.md and PROPOSED_REVIEW.json. This is native art review, not deployed game sprites.
