@@ -195,24 +195,24 @@
       "id": "dig_moat",
       "label": "Dig moat",
       "slots": "1048-1175",
-      "status": "current_equipped_3d_review_pending",
+      "status": "author_approved_3d",
       "historical_action": null,
       "historical_evidence": "art/shared_motions/HUMAN_MOTION_HANDOFF.md",
-      "note": "Author-approved R47 shared motion preserved. R48 floating shield rejected; R79 hides bow/string and seats the original round shield on actual back. Complete Sentinel equipment review awaits author; shared body approval does not approve this fit.",
-      "sprite_stage": "R66 visible stationary placeholder installed; final motion pending",
-      "review": "review/dig_back_shield_r79",
-      "candidate": "review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
-      "candidate_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
+      "note": "R81 v3 equipped source AUTHOR-APPROVED: Looks good, let's get the corrected digging animation in-game. R79 approved body/shield/tool unchanged; axe now follows actual rear-left belt. R82 replaces existing dense bank; filling uses it in reverse. art/sentinel/game_ready_r82/install_receipt.json. Author in-game verdict pending; do not reopen the retained 3D approval.",
+      "sprite_stage": "R82 art package0.1.66.1 INSTALLED,64 poses/eight facings/seven shields; author live dig/fill review pending",
+      "review": "review/dig_belt_axe_r81",
+      "candidate": "review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+      "candidate_sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
     },
     {
       "id": "fill_moat",
       "label": "Fill moat (reverse dig)",
       "slots": "1048-1175",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "status": "author_approved_3d",
       "historical_action": null,
       "historical_evidence": "art/shared_motions/HUMAN_MOTION_HANDOFF.md",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit.",
-      "sprite_stage": "R66 visible stationary placeholder installed; final motion pending"
+      "note": "R81 v3 equipped source AUTHOR-APPROVED: Looks good, let's get the corrected digging animation in-game. R79 approved body/shield/tool unchanged; axe now follows actual rear-left belt. R82 replaces existing dense bank; filling uses it in reverse. art/sentinel/game_ready_r82/install_receipt.json. Author in-game verdict pending; do not reopen the retained 3D approval.",
+      "sprite_stage": "R82 art package0.1.66.1 INSTALLED,64 poses/eight facings/seven shields; author live dig/fill review pending"
     },
     {
       "id": "death_arrow",
