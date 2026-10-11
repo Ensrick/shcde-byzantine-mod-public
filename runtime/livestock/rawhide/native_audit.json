@@ -1,0 +1,217 @@
+{
+  "schema": "rawhide_native_audit/1",
+  "sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "signatures": {
+    "tanner_store_hide": [
+      {
+        "rva": "0x13ea53",
+        "file_offset": 1302099,
+        "nearby_sha256": "3ee022c4f60efb942624079f28a78501545c5f1606ab10d22289bc2048e64d4b",
+        "function": [
+          "0x13e7b4",
+          "0x13f537"
+        ],
+        "instructions_from_match": [
+          "0x13ea53: imul rcx, rax, 0x490",
+          "0x13ea5a: mov dword ptr [rcx + r12 + 0x918], 0x6006d",
+          "0x13ea66: mov word ptr [rcx + r12 + 0x986], 0x200",
+          "0x13ea71: jmp 0x13e6c2",
+          "0x13ea76: cmp di, 4",
+          "0x13ea7a: jne 0x13eb69",
+          "0x13ea80: xor edx, edx",
+          "0x13ea82: mov ecx, esi",
+          "0x13ea84: call 0x193a70",
+          "0x13ea89: xor edi, edi",
+          "0x13ea8b: cmp word ptr [rbx + r12 + 0x9cc], di",
+          "0x13ea94: je 0x13eb01",
+          "0x13ea96: mov ecx, esi",
+          "0x13ea98: call 0x191050",
+          "0x13ea9d: test eax, eax",
+          "0x13ea9f: jne 0x13e6c2",
+          "0x13eaa5: mov r8d, r13d",
+          "0x13eaa8: mov edx, esi",
+          "0x13eaaa: mov rcx, r12",
+          "0x13eaad: call 0x19b930",
+          "0x13eab2: test eax, eax",
+          "0x13eab4: je 0x13eb48",
+          "0x13eaba: movsxd rdx, dword ptr [rip + 0x7f1803]"
+        ]
+      }
+    ],
+    "tanner_process_hide": [
+      {
+        "rva": "0x13ecee",
+        "file_offset": 1302766,
+        "nearby_sha256": "335d3f011095f7e85891c739f95cb05c2713a47b6795bd04ed15485543f4be3e",
+        "function": [
+          "0x13e7b4",
+          "0x13f537"
+        ],
+        "instructions_from_match": [
+          "0x13ecee: imul rcx, rax, 0x490",
+          "0x13ecf5: xor edi, edi",
+          "0x13ecf7: mov word ptr [rcx + r12 + 0x920], di",
+          "0x13ed00: mov word ptr [rcx + r12 + 0x918], bx",
+          "0x13ed09: jmp 0x13e6c2",
+          "0x13ed0e: xor edi, edi",
+          "0x13ed10: mov word ptr [rbx + r12 + 0x920], di",
+          "0x13ed19: mov word ptr [rbx + r12 + 0x91a], di",
+          "0x13ed22: jmp 0x13e6c2",
+          "0x13ed27: cmp di, 7",
+          "0x13ed2b: jne 0x13ee4c",
+          "0x13ed31: mov dword ptr [rbx + r12 + 0x660], 0xe1",
+          "0x13ed3d: mov dword ptr [rbx + r12 + 0x688], 0x10",
+          "0x13ed49: inc word ptr [rbx + r12 + 0x920]",
+          "0x13ed52: cmp word ptr [rbx + r12 + 0x920], 0xa"
+        ]
+      }
+    ],
+    "tanner_dropoff": [
+      {
+        "rva": "0x13ef88",
+        "file_offset": 1303432,
+        "nearby_sha256": "a338dc1a03718668de9932535e6e10e6d29e14878fdf2fe82641b1c6ae5aa92d",
+        "function": [
+          "0x13e7b4",
+          "0x13f537"
+        ],
+        "instructions_from_match": [
+          "0x13ef88: imul rcx, rbx, 0x490",
+          "0x13ef8f: dec word ptr [rcx + r12 + 0x9e0]",
+          "0x13ef98: cmp byte ptr [rcx + r12 + 0xaa6], dil",
+          "0x13efa0: jne 0x13f0bc",
+          "0x13efa6: movsx r8d, word ptr [rcx + r12 + 0x71e]",
+          "0x13efaf: lea r9d, [rdi + 0x27]",
+          "0x13efb3: movsx edx, word ptr [rcx + r12 + 0x71c]",
+          "0x13efbc: lea rcx, [rip + 0x63854cd]",
+          "0x13efc3: call 0x2960",
+          "0x13efc8: movsxd rbx, dword ptr [rip + 0x7f12f5]",
+          "0x13efcf: imul rcx, rbx, 0x490",
+          "0x13efd6: mov byte ptr [rcx + r12 + 0xaa6], r13b",
+          "0x13efde: jmp 0x13f0bc",
+          "0x13efe3: movsxd rax, dword ptr [rip + 0x7f12da]",
+          "0x13efea: xor edx, edx",
+          "0x13efec: imul rcx, rax, 0x490"
+        ]
+      }
+    ],
+    "stockpile_add_good": [
+      {
+        "rva": "0xb6100",
+        "file_offset": 742656,
+        "nearby_sha256": "5c639267541c6971fe3a53e962497f95fe1cc943f41c3a992e5f65b4a33d85a2",
+        "function": [
+          "0xb6100",
+          "0xb6219"
+        ],
+        "instructions_from_match": [
+          "0xb6100: mov qword ptr [rsp + 8], rbx",
+          "0xb6105: mov qword ptr [rsp + 0x10], rbp",
+          "0xb610a: mov qword ptr [rsp + 0x18], rsi",
+          "0xb610f: mov qword ptr [rsp + 0x20], rdi",
+          "0xb6114: push r14",
+          "0xb6116: sub rsp, 0x20",
+          "0xb611a: mov r14d, dword ptr [rsp + 0x50]",
+          "0xb611f: mov rbx, rcx",
+          "0xb6122: movsxd rbp, r9d",
+          "0xb6125: movsxd rsi, edx",
+          "0xb6128: imul rax, rsi, 0xcb",
+          "0xb612f: imul r11, rsi, 0x32c",
+          "0xb6136: add rax, rbp",
+          "0xb6139: lea r10, [rcx + rax*4]",
+          "0xb613d: mov r9d, dword ptr [r10 + 0x17c]",
+          "0xb6144: add r11, rcx",
+          "0xb6147: add r9d, r14d",
+          "0xb614a: movsx rdi, word ptr [r11 + 0x132]",
+          "0xb6152: cmp dword ptr [r11 + 0x134], r8d",
+          "0xb6159: jne 0xb616a",
+          "0xb615b: mov eax, dword ptr [rsp + 0x58]",
+          "0xb615f: test eax, eax",
+          "0xb6161: jne 0xb6187",
+          "0xb6163: mov dword ptr [r10 + 0x17c], eax",
+          "0xb616a: xor eax, eax"
+        ]
+      }
+    ],
+    "player_add_resources": [
+      {
+        "rva": "0xb58b0",
+        "file_offset": 740528,
+        "nearby_sha256": "a6173ed5ba811d88ee689d7b356c87f42aa9496633b3161092f4d7714b8c73e2",
+        "function": [
+          "0xb58b0",
+          "0xb58e8"
+        ],
+        "instructions_from_match": [
+          "0xb58b0: mov dword ptr [rsp + 0x10], edx",
+          "0xb58b4: mov qword ptr [rsp + 8], rcx",
+          "0xb58b9: push rbx",
+          "0xb58ba: push rbp",
+          "0xb58bb: push rsi",
+          "0xb58bc: push r12",
+          "0xb58be: sub rsp, 0x68",
+          "0xb58c2: movsxd r12, r8d",
+          "0xb58c5: mov esi, r9d",
+          "0xb58c8: movsxd rbp, edx",
+          "0xb58cb: mov r8d, r12d",
+          "0xb58ce: mov edx, ebp",
+          "0xb58d0: mov rbx, rcx",
+          "0xb58d3: call 0xc5ad0",
+          "0xb58d8: cmp eax, esi",
+          "0xb58da: jge 0xb58e8",
+          "0xb58dc: xor eax, eax",
+          "0xb58de: add rsp, 0x68",
+          "0xb58e2: pop r12",
+          "0xb58e4: pop rsi",
+          "0xb58e5: pop rbp",
+          "0xb58e6: pop rbx",
+          "0xb58e7: ret ",
+          "0xb58e8: mov qword ptr [rsp + 0xa0], rdi",
+          "0xb58f0: mov qword ptr [rsp + 0x60], r13",
+          "0xb58f5: mov qword ptr [rsp + 0x58], r14",
+          "0xb58fa: mov qword ptr [rsp + 0x50], r15",
+          "0xb58ff: test esi, esi",
+          "0xb5901: jle 0xb5938",
+          "0xb5903: mov edx, r12d",
+          "0xb5906: mov rcx, rbx",
+          "0xb5909: call 0xbfd30",
+          "0xb590e: xor r14d, r14d",
+          "0xb5911: mov dword ptr [rsp + 0xa8], eax",
+          "0xb5918: mov r9d, eax",
+          "0xb591b: cmp eax, 0x28"
+        ]
+      }
+    ]
+  },
+  "storage_categories": {
+    "rva": "0x2e76d0",
+    "values": [
+      0,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      19,
+      19,
+      19,
+      19,
+      10,
+      40,
+      10,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "cowhide_good_5": 10
+  }
+}
