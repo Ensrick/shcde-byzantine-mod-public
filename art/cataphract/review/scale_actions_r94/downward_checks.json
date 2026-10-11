@@ -1,0 +1,2253 @@
+{
+  "status": "PASS sampled fidelity; contacts/guard observations separate",
+  "action": "downward",
+  "scene_sha256": "7883fd8eefdea361d7e43f05efbfa8109f8c734fa0af7c26e79ad2c655b1de36",
+  "integer_samples": 101,
+  "contact_samples": 51,
+  "max_fidelity_error": {
+    "cape": 1.191914424936158e-07,
+    "plume": 1.1918706999125561e-07,
+    "horse": 0,
+    "weapon": 0,
+    "shield": 4.172325134277344e-07,
+    "free_cape": 0
+  },
+  "native_source_flags": [],
+  "contacts": [
+    {
+      "frame": 0,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 6
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 6
+      }
+    },
+    {
+      "frame": 2,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 4,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 6,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 8,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 10,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 12,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 14,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 97
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 97
+      }
+    },
+    {
+      "frame": 16,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 18,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 20,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 22,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 24,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 26,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 28,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 30,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 32,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 34,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 36,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 38,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 40,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 42,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 44,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 46,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 48,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 50,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 52,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 54,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 56,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 58,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 60,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 62,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 64,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 66,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 68,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 70,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 72,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 74,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 76,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 78,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 80,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 82,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 84,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 86,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 215
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 215
+      }
+    },
+    {
+      "frame": 88,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 10
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 10
+      }
+    },
+    {
+      "frame": 90,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 92,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 94,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 96,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 98,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 100,
+      "shield_contacts": {
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_board_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_rim_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Helmet": 0,
+        "Cataphract_Round_flower_border_grip_R40 vs R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R94_downward_Cataphract_R83_Full_Original_Torso": 0,
+        "R94_downward_Cataphract_Helmet": 0,
+        "R94_downward_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 6
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 6
+      }
+    }
+  ],
+  "framing": {
+    "quarter": {
+      "target": [
+        -0.3083279077140132,
+        -0.6339671846360496,
+        1.2586446672529261
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.3
+      ],
+      "ortho": 2.9358696872980055
+    },
+    "side": {
+      "target": [
+        0.03970287738241168,
+        -0.6529188851865574,
+        1.1869909624454886
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.18
+      ],
+      "ortho": 4.057287227319068
+    },
+    "opposite": {
+      "target": [
+        -0.5088033784977133,
+        -0.5294217383121148,
+        1.1474773234336977
+      ],
+      "direction": [
+        0.7,
+        -0.7,
+        -0.32
+      ],
+      "ortho": 2.991687376838768
+    }
+  },
+  "limits": "Native profile is source-specific. Finite surface intersections do not certify containment or continuous clearance. Complete visual review required. Original death arm/drop preserved."
+}

@@ -1,0 +1,21 @@
+{
+  "status": "RED original source reproduced; rest envelope not applicable to fallen pose",
+  "reproduction": {
+    "frame": 70,
+    "exception": "Empty/unverified chest core",
+    "source": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shared_shield_drop_r72\\Cataphract_Shared_Shield_Drop_R72_Review.blend",
+    "sha256": "f29e6fd9dd36f61d6d9e4373c82460dfa1898268253f2bac700e0f84b03b0e8c",
+    "native_limb_controls_valid": true,
+    "shoulder_world": [
+      2.3439629077911377,
+      -0.32706835865974426,
+      0.5439548492431641
+    ],
+    "hip_world": [
+      1.9806240797042847,
+      -0.19648858904838562,
+      0.3583289384841919
+    ],
+    "cause": "Rest-only envelope selects chest by world-Z interval hip.z+.08 .. shoulder.z-.015; that interval becomes invalid as the body falls horizontally. Original approved R72 also fails."
+  }
+}
