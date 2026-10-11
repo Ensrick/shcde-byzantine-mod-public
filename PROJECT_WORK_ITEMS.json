@@ -1020,7 +1020,7 @@
         "../stronghold-static-preview/review/GARRISON_NATIVE_UI_2026-10-04.md",
         "../stronghold-static-preview/native-integration-installed.json"
       ],
-      "current_parts": "Garrison0.5.5.3 click diagnostics installed from f91659331e, preserving actual0.5.5.2 placement and sound quarantine. Eight-slot/native integration exists; editor click and Skirmish placement remain failed/unaccepted. runtime/garrison-editor-20261009/INSTALL.json records26-target ABI PASS/5 warnings and4436 protected files.",
+      "current_parts": "Garrison0.5.5.3 remains installed; October11 captured click reaches placement begin but leaves action0/no cursor and emits no OnStarted callback. Actual SDK1.0.0, Units0.1.66 and native mapper/hook chain audited. Targeted SDK diagnostic candidate is being prepared; no gameplay correction established or installed. Eight-slot integration exists; editor/Skirmish placement remains failed/unaccepted. Prior runtime/garrison-editor-20261009/INSTALL.json preserved as history.",
       "remaining": "Identify the editor no-op from actual click/mapper traces and correct it; retain the unresolved Skirmish placement, resources/elevation/flatten/UI/recruitment/crash/save acceptance.",
       "items": [
         {
@@ -1028,7 +1028,7 @@
           "title": "Placement/resources/elevation/flatten",
           "status": "open",
           "required": true,
-          "evidence": "Author2026-10-09 clarified editor button was visible, did not look disabled, but clicking did nothing; ordinary buildings worked. Failed play version/session unknown. Preserved older0.5.5 log has enabled editor button but no Garrison attempt. Actual installed Place had3 silent gates.0.5.5.3 diagnostics installed from f91659331e;16 controlled production-IL cases, actual bounded logger and SDK reflection/events PASS; whole ABI26/5. No gameplay cause/fix claimed. runtime/garrison-editor-20261009/INCIDENT.md and INSTALL.json; author next-click trace pending. Skirmish remains unaccepted.",
+          "evidence": "Author2026-10-11 confirms editor button still does nothing. Preserved actual SDK1.0.0/Garrison0.5.5.3/Units0.1.66 log and bytes: shown/enabled editor click reaches entry, native-unpaused and begin, then cursor-not-armed; action0, StartMapper false, no Garrison OnStarted callback. Actual native mapper87 and installed hook forwarding audited; no causal gameplay fix established. Bounded diagnostic candidate inside actual SDK is being prepared to distinguish early API/Unity rejection, native dispatch and hook/event lifecycle. Prior0.5.5.3 diagnostic receipt remains history. Editor/Skirmish placement and full live acceptance OPEN.",
           "acceptance": "Accept editor click-to-cursor-to-placement and ordinary building coexistence, actual Skirmish cost rejection/payment, high-ground position, previews and synchronized flatten states."
         },
         {
@@ -1262,9 +1262,9 @@
         {
           "id": "S-EDITOR-01",
           "title": "Spear outline and selected red dot",
-          "status": "QA",
+          "status": "open",
           "required": true,
-          "evidence": "October 10 asset bundle2026.10.10.1 INSTALLED from d0a2a57ec4: native-style four-state outlines, complete spear-tip alpha mask prevents selected pink-red tint, transparent red fringe removed. Actual old-image RED/new-image GREEN, canonical rebuild and16 native trigger cases pass;26-assembly/native ABI PASS,4440 protected files unchanged. runtime/editor-spear-20261010/INSTALL.json and INCIDENT.md. Author live visual/stock-tab verdict pending; GitHub#6 remains open.",
+          "evidence": "Author2026-10-11 REJECTED installed2026.10.10.1: highlight mismatch, noisy shaft and spear over the shield edge. Installed bytes/log/native states preserved. Actual Units0.1.66 routes Sprite1..4 correctly; old renderer incorrectly enforced identical state alpha, while native hover/selected use an outward halo. New clean continuous inset spear and matching halo proposal committed cef5d77dee; complete five-column/four-state native comparison, corrected native premultiplied-alpha display and independent offline review recorded in runtime/editor-spear-20261011/README.md and REVIEW.json. PROPOSED artwork only; shipping PNGs/Units untouched. Author preview approval and corrected installed/live verdict remain OPEN; GitHub#6 OPEN.",
           "acceptance": "Native matching outline/color/thickness and selected appearance without stray red dot."
         },
         {
