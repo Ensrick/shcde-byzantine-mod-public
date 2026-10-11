@@ -11,6 +11,11 @@ The R3 material calibration is a **source candidate awaiting the author's
 visual verdict**, not an installed update. Preserve existing motion/geometry
 approvals; approval of a color sheet does not establish live acceptance.
 
+Author clarification, 2026-10-11: "Get those in-game before I approve, and we'll
+use this from now on if it looks good in-game". R4 test export/installation is
+authorized before the usual source gate. The look and standard remain
+provisional until that in-game verdict; the earlier praise is not final approval.
+
 ## Native color behavior
 
 Use the resolved `SpriteRenderer.color` after native palette remapping. Player

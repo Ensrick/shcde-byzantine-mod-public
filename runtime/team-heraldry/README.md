@@ -18,6 +18,13 @@ The source material policy and standalone palette selector are implemented.
 **Full paired atlases, production draw integration, deployment and live QA are
 pending. This directory does not activate a game feature by itself.**
 
+2026-10-11 author clarification: "Get those in-game before I approve, and we'll
+use this from now on if it looks good in-game". Test export and installation
+are explicitly authorized before the usual source-verdict gate. R3 materials
+and the shared standard remain provisional; see
+[game_r4](../../art/team_heraldry/game_r4/README.md). No test installation has
+yet occurred at this preparation stage.
+
 ## Export and runtime contract
 
 1. Apply the current unit's approved appearance/brightness/equipment adapters.
