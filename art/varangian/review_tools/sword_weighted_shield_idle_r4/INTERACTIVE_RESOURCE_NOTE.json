@@ -1,0 +1,6 @@
+{
+  "scope": "Only exact owned scoped runner/child commands, verified by Win32_Process parent and full command",
+  "actual": "CPU phase child27008 and parent15944 moved from below-normal to normal scheduling for current interactive author request. Current full render child also normal; serial2thread native workers retained, no other sessions altered.",
+  "reason": "Slow source-file reads/initialization under concurrent machine load. This scheduling adjustment is not a measured root cause of every earlier delay. No preview/source content change.",
+  "full_render_pid": 26140
+}
