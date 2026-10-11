@@ -1,0 +1,41 @@
+{
+  "state": "FOUR_NATIVE_STATIC_VIEWS_SELF_INSPECTED_AUTHOR_PENDING",
+  "reviewer": "Sol (ChatGPT Codex), self-review",
+  "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+  "method": "Each exact E native PNG opened with view_image at960x900 after fresh Cycles8 CPU render; all4 inspected. No proxy/re-used D media. Self-review, author pending.",
+  "views": [
+    {
+      "view": "wrist_connection",
+      "file": "art/varangian/review/left_arm_connection_r1/native_e/wrist_connection.png",
+      "sha256": "1601834adb18c8adfa2486d8fe2d9211208fe99b3af3fdf9b1c6809eeef686d7",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "Actual evaluated left sleeve/bracer/glove surfaces with source UV/materials; torso/cloak/opposite arm hidden only for this diagnostic. No fake wrist geometry. Shield omitted only for wrist_connection.",
+      "inspection": "Continuous original glove/wrist below cuff, no detached hand appearance. Normal closed-fist shape retained; cuff overlays glove root. Shield removed diagnostically only."
+    },
+    {
+      "view": "inner_grip",
+      "file": "art/varangian/review/left_arm_connection_r1/native_e/inner_grip.png",
+      "sha256": "137ac9b8a9ce0238857d1e724998facf7c5999484ea298dd64ff4ea6e82a3f2a",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "Actual evaluated left sleeve/bracer/glove surfaces with source UV/materials; torso/cloak/opposite arm hidden only for this diagnostic. No fake wrist geometry. Shield omitted only for wrist_connection.",
+      "inspection": "Actual wood/leather handle seated in curled grip; no visible finger stabbing or distorted fingers. Two mounts reach board; taut forearm band follows bracer. Mounts/grip and strap all have zero actual hand crossings in five saved poses. Final E band moved4mm outward to clear raised bracer edges; smooth band rests around actual bracer, no visible detached hand/strap or protruding fingers."
+    },
+    {
+      "view": "inner_strap",
+      "file": "art/varangian/review/left_arm_connection_r1/native_e/inner_strap.png",
+      "sha256": "790bd9a908f75bc6eea17c71f8b5e1e1b51cf224f026b876bfd5c13c2ab7c11f",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "Actual evaluated left sleeve/bracer/glove surfaces with source UV/materials; torso/cloak/opposite arm hidden only for this diagnostic. No fake wrist geometry. Shield omitted only for wrist_connection.",
+      "inspection": "Opposite inside view confirms grip ends/board anchors and fitted forearm strap. Upper sleeve/arm cut is diagnostic selection, not a saved source hole. Cuff layers glove root; no global armor/contact-free certification. Final opposite view shows board leads/strap wrapping the bracer with no visible bracer edge stabbing; full sampled new hardware/body crossing check is0."
+    },
+    {
+      "view": "whole_quarter",
+      "file": "art/varangian/review/left_arm_connection_r1/native_e/whole_quarter.png",
+      "sha256": "df0bb21a8db32bbcf8bdb50d93f33e3d52e8fdeaf515cebc2dd99ce5752ff5c4",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "Full outfit",
+      "inspection": "Complete original outfit/carry shown; shield face/paint and original right hand/sword retained. Rear fittings mostly occluded here; inside views provide attachment evidence."
+    }
+  ],
+  "limits": "Staticf0 views and five saved pose samples; no continuous full idle/cloth/clinical anatomy/game approval. Accepted normal fist shape preserved. Existing layered glove-root/bracer crossings36,includes digit-root weights, remain disclosed; not counted as new hardware clearance pass."
+}

@@ -1,0 +1,51 @@
+import json,hashlib,subprocess,tempfile
+from pathlib import Path
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/left_arm_connection_r1';py='C:/Users/danjo/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
+def sha(p):return hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+manifest=json.loads((O/'manifest_d.json').read_text());native=json.loads((O/'render_d_receipt.json').read_text());contact=json.loads((O/'contact_samples_d.json').read_text());pres=json.loads((O/'preservation_d.json').read_text());visual=json.loads((H/'VISUAL_REVIEW.json').read_text());assert visual['candidate_sha256']==manifest['candidate_sha256'];assert sha(O/'candidate_d.blend')==manifest['candidate_sha256'];assert len(native)==4 and len(contact['rows'])==5 and len(pres['all_original_bones'])==5
+for rec in native:assert rec['candidate_sha256']==manifest['candidate_sha256'] and sha(R/rec['file'])==rec['sha256']
+for row in contact['rows']:assert all(n==0 for n in row['hand_hardware_surface_pairs'].values()) and row['hand_board_surface_pairs']==0 and all(n==0 for n in row['board_named_surface_pairs'].values())
+readme="""# Restored fist, wrist and shield connection R1
+
+Author: “Yeah, now connect it properly.” The preceding native fist shape is approved separately in AUTHOR_SHAPE_APPROVAL.json. Candidate D is the connected fitting proposal; author review pending. Two rejected adjustment motions remain open; existing8/9 motion approvals retained.
+
+Frozen source normal-fist R2 is 0d6f8b33564dd371038563794a99dc7d8515e97aa7511b3335771baafad4189e. audit.py inspects the actual inherited missing wrist skin, native straight-wrist calibration, palm socket and original human-authored shield donor. AUDIT.json pins calibration and shield donor provenance. Quaternius original human glove topology is retained. Local restored hand is a preservation reference, not independent anatomical proof. Shield wood/leather/iron fitting is newly authored local geometry; original Shield.blend human donor hardware/style/dimensions are reference only.
+
+fit.py uses the native calibrated whole-left-wrist basis and restores18 original visibility entries to connect glove/wrist beneath the existing cuff. No replacement wrist mesh; no finger/accepted hand-shape deformation. Shield board is rigidly attached to native lowerarm_l with original mesh/paint preserved. Added wood grip, leather wrap, two mounted grip ends and actual bracer-ray-fitted forearm band/board leads. Original right hand, sword, other body poses/rest/UV/materials and protected source scenes stay unchanged.
+
+A is preserved in FAILED_A.json: grip mount overlap and faceted non-taut band. B bounded hardware search failed before saving, preserved in FAILED_B.json. C smooth convex-envelope band and corrected grip direction clear the mounts, but central68mm-only clearance missed outer finger crossings; complete native four-angle C inspection and failed exact hashes in FAILED_C.json. D changes only handle/wrap geometry to an arced grip fitted against the actual full native hand opening.121 centerline samples,23.634mm maximum local centerline correction; endpoints remain on original mounts. No hand movement to accommodate hardware.
+
+Fresh saved D readback: original mesh geometry/UV/materials/weights/masks and all original bone matrices identical to A at0,18,26,40,90. A separately pins preservation of1018 accepted hand-local skin vertices against the approved shape (max below0.001mm), original digits and right weapon. All new hardware/hand triangle crossings0 at those five phases. Board/hand and named torso/cloak/head triangle crossings0. Existing glove-root/cuff layered crossings remain36 (16 hand triangles, includes digit-root weights); no claimed global contact-free armor certification. Both exposed wrist/hand images visually checked for protruding or obscured fingers. Numeric checks alone do not certify visual quality or clinical joint limits.
+
+Four fresh native960x900 Cycles16-sample views are in review/left_arm_connection_r1/native_d: wrist_connection, inner_grip, inner_strap, whole_quarter. All opened and self-inspected; scope/findings in VISUAL_REVIEW.json. Arm closeups expose actual evaluated left sleeve/bracer/glove with original UV/materials, hiding torso/cloak/opposite arm only diagnostically. The upper-arm cut is diagnostic. Whole view has the complete original outfit. Native receipts bind every pixel bank to exact D hash; no reuse of C pixels. REVIEW_RECEIPT.json pins sources, helpers, failures, checks, logs and final views.
+
+This is a static fitting correction with five sampled carry poses, not new idle motion or continuous collision/cloth/full-animation approval. Shared production geometry/attachment recipes remain unchanged. Later outfit rebuild may overwrite the194 prior+18 current restored mask entries: propagate/freeze/read back selected mask and native bone mount/hardware before promotion. Author review of this connection, two weighty idles, other physical carry concerns, complete export/install/game acceptance remain open. No game/desktop interaction, runtime edits, sprite export or installation.
+"""
+(H/'README.md').write_text(readme,encoding='utf-8')
+# Freeze final evidence after final notes; never include the receipt itself.
+files=[p for p in H.iterdir() if p.is_file() and p.suffix in ['.py','.json','.md','.txt'] and p.name!='REVIEW_RECEIPT.json']+[O/x for x in ['candidate_d.blend','manifest_d.json','contact_samples_d.json','preservation_d.json','render_d_receipt.json','repair_d.log','repair_d.err','inspect_d.log','inspect_d.err']]+[R/rec['file'] for rec in native]
+(H/'REVIEW_RECEIPT.json').write_text(json.dumps({'state':'SELF_INSPECTED_STATIC_CONNECTION_AUTHOR_PENDING','candidate_sha256':manifest['candidate_sha256'],'author_shape_approval':'AUTHOR_SHAPE_APPROVAL.json','coverage':'Five reopened carry phases, four native still views; original shape protected, all new hand/hardware crossing counts zero. Existing cuff-root overlaps disclosed; no complete motion/cloth/clinical/global collision certification.','evidence':{p.relative_to(R).as_posix():sha(p) for p in files}},indent=2)+'
+',encoding='utf-8')
+def head(path):return subprocess.check_output(['git','-C',str(R),'show','HEAD:'+path]).decode('utf-8')
+claim=next(x for x in head('WORK_LOG.md').splitlines() if x.startswith('2026-10-10 Sol CLAIM: connect accepted restored left fist'))
+result='2026-10-10 Sol: connected accepted native left fist through calibrated wrist/original skin into cuff; candidate D adds fitted shield grip/forearm band. Four native static views self-inspected; five saved poses protect all original meshes/weights/bones and show0 new hand/hardware or board/hand/named-body crossings. Existing layered cuff-root36pairs disclosed. A/B/C failures preserved. Shape-only author approval retained; connected fitting PROPOSED, two weighty idles OPEN,8/9 motion approvals. No game/runtime/export/install. Evidence art/varangian/review_tools/left_arm_connection_r1/README.md.'
+path='art/varangian/CHECKLIST_SWORD_SHIELD.md';old=next(x for x in head(path).splitlines() if x.startswith('| 2 | Idle |'));new='| 2 | Idle | B3 guard with breathing | Both [adjustment R2](review_tools/sword_adjustment_idles_r2/README.md) motions rejected; [normal fist R2](review_tools/left_fist_restore_r2/README.md) shape approved. [Connected wrist/shield D](review_tools/left_arm_connection_r1/README.md): native wrist/original skin, fitted grip and forearm band; four native stills self-inspected, five saved poses, hardware clear; cuff-root layered contacts disclosed | R2 both REJECTED2026-10-10; fist B REJECTED. Restored fist SHAPE 3D-APPROVED2026-10-10; connected fitting PROPOSED, author pending;8/9 motion approvals retained | Review connected fitting; rebuild two separate weighty adjustments, alert later | [ ] |'
+board=json.loads(head('PROJECT_WORK_ITEMS.json'))
+def find(obj):
+ if isinstance(obj,dict):
+  if obj.get('id')=='U-VAR-01':return obj
+  for value in obj.values():
+   got=find(value)
+   if got:return got
+ elif isinstance(obj,list):
+  for value in obj:
+   got=find(value)
+   if got:return got
+old_evidence=find(board)['evidence'];new_evidence=old_evidence+' October10 restored normal fist SHAPE approved: "Yeah, now connect it properly". Connected fitting D uses native calibrated wrist/original wrist skin, actual shield grip and forearm band, preserved original digits/right sword/body. Five saved phases, four fresh native views self-inspected; new hand/hardware and board/hand/named-body crossings0, existing layered cuff-root contacts disclosed. A/B/C failures preserved; connected appearance author pending; two rejected adjustment motions OPEN;8/9 action approvals unchanged. See art/varangian/review_tools/left_arm_connection_r1/README.md. No runtime/export/install/game.'
+approval='| Sword/shield restored left fist wrist/shield connection D | PROPOSED2026-10-10, author review pending; accepted fist shape retained | '+manifest['candidate_sha256']+' | review_tools/left_arm_connection_r1: four fresh native stills, five saved poses, original skin/digits/right weapon protected; grip/forearm band mounted; A/B/C failures preserved | Fitted connection verdict; rejected weighty idles OPEN; no new motion/export/install approval |'
+spec={'whole':[p.relative_to(R).as_posix() for p in H.iterdir() if p.is_file() and p.suffix in ['.py','.json','.md','.txt']],'rows':[{'path':'WORK_LOG.md','text':'','replace':[[claim,result]]},{'path':path,'text':'','replace':[[old,new]]},{'path':'PROJECT_WORK_ITEMS.json','text':'','replace':[[json.dumps(old_evidence,ensure_ascii=False),json.dumps(new_evidence,ensure_ascii=False)]]},{'path':'art/varangian/APPROVALS.md','after':None,'text':approval}]}
+tmp=Path(tempfile.mkdtemp(prefix='left-arm-connect-final-'));(tmp/'spec.json').write_text(json.dumps(spec));(tmp/'message.txt').write_text('art(varangian): connect restored wrist and fit shield hardware
+
+Agent: Sol (ChatGPT Codex)
+');subprocess.run([py,str(R/'tools/git/rowcommit.py'),str(R),str(tmp/'spec.json'),str(tmp/'message.txt')],check=True)
+receipt=json.loads((H/'REVIEW_RECEIPT.json').read_text());assert all(sha(R/p)==h for p,h in receipt['evidence'].items());print('FINAL_SCOPED_RECEIPT_HASHES_VERIFIED',len(receipt['evidence']))
