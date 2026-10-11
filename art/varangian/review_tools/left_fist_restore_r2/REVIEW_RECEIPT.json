@@ -136,11 +136,11 @@
     },
     {
       "path": "art/varangian/review_tools/left_fist_restore_r2/VISUAL_REVIEW.json",
-      "sha256": "8fe5366c745982568747f2ec9ae4e3bdf1a8b0851f698030eb793853dce63af4"
+      "sha256": "4719d97e814ef024ad0fd17e252b2a64749dc919dc04ee2ad4ca6092408994bf"
     },
     {
       "path": "art/varangian/review_tools/left_fist_restore_r2/FRAMING_FAILURE.json",
-      "sha256": "d119639acb909d96ea688998f22c1a6ebb66b1f759c4ac405dffe239b34d7c13"
+      "sha256": "a1d90468f73ddc016f8f00dbf03817bcb04c275e7f9b39f12b1151e64ef1c45b"
     }
   ],
   "regression": "Old extra finger channels displaced native hand-local skin by max83.645mm. Restored21 saved-native hand/finger bases;1018 pure hand vertices within0.000484mm of saved normal hand, all five reopened phases. Original protected bones/equipment errors0, mesh/rest/topology/deform/visibility weights/UV/material slots unchanged from mask-only A. No 15degree wrist-angle solve retained.",
@@ -152,6 +152,7 @@
     "No new native cloth, clinical joint profile, continuous collision/containment or all-action fit checks.",
     "Source native uniform base is a derived checkpoint; original Quaternius topology/license benchmark remains in previous SOURCE_REFERENCE.json.",
     "Later shared armor rebuild may overwrite restored194 hand-mask entries; read back/freeze/reapply before promotion. Existing shared recipes untouched.",
-    "Initial shield framing failed; new separately rendered equipped views supersede it."
-  ]
+    "Side and outer-left equipped cameras remain gear/torso/shield-occluded. Final inner view partly exposes fingers; two isolated fist views show full restoration. No complete equipped fitting/visibility claim."
+  ],
+  "receipt_repair": "Stale visual-note hashes preserved in STALE_NOTE_RECEIPT.json and rebound after final occlusion review; native candidate/media unchanged."
 }
