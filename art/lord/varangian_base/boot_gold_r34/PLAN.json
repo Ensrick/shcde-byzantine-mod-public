@@ -1,0 +1,52 @@
+{
+  "source_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "objects": {
+    "Varangian_Armour_BG": {
+      "source_slots": [
+        {
+          "link": "DATA",
+          "material": "varangian_armour_bg"
+        },
+        {
+          "link": "DATA",
+          "material": "Lord_R38_Gold_07"
+        }
+      ],
+      "candidate_slots": [
+        {
+          "link": "OBJECT",
+          "material": "Lord_R34_Gold_Boot_Splints"
+        },
+        {
+          "link": "DATA",
+          "material": "Lord_R38_Gold_07"
+        }
+      ],
+      "vertices": 5455,
+      "faces": 6235,
+      "visible_faces": 3832,
+      "allowed_slot": 0
+    }
+  },
+  "new_materials": [
+    "Lord_R34_Gold_Boot_Splints"
+  ],
+  "source_material": "varangian_armour_bg",
+  "forearm_reference": "Lord_R38_Gold_07",
+  "gold_multiplier": [
+    2.0,
+    1.350000023841858,
+    0.2800000011920929,
+    1.0
+  ],
+  "splint_uv_map": "meshId1-tex0",
+  "splint_uv_y_less_than": 0.41999998688697815,
+  "source_albedo_node": "Image Texture",
+  "source_metal_mask_node": "Image Texture.001",
+  "coverage": "Native original UV lower-atlas splint region times original raw metallic texture; source roughness/metal/normal/alpha routes unchanged",
+  "nonempty_center_samples": {
+    "lower_atlas_metal_faces": 1006,
+    "upper_other_metal_faces_preserved": 280
+  },
+  "source_inventory_sha256": "b3af3725fb2f1a86d285bffc7e1dff1959e252b557b7fb5bfecf31d3ea85bacd"
+}

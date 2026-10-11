@@ -1,0 +1,527 @@
+{
+  "state": "PASS_TRANSPORT_ONLY",
+  "coverage": "Existing R32 frames encoded once, all 60 decoded and compared in memory; no native art changes or source deletion.",
+  "ffmpeg": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+    "sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "version": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers"
+  },
+  "ffprobe": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Programs\\youtube-dl-gui\\resources\\app.asar.unpacked\\binaries\\ffprobe.exe",
+    "sha256": "ae5db42a4b7d7fa719a325082e447adb5df674a69935117eb9dff2292a1f23ec",
+    "version": "ffprobe version 6.1-full_build-www.gyan.dev Copyright (c) 2007-2023 the FFmpeg developers"
+  },
+  "source_directory": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\review_v1__quarter\\quarter_walk",
+  "source_png_info": {
+    "exif": {
+      "bytes": 60,
+      "sha256": "ef20c4551ea0c7d272c9de4d00ade2c06509d5af8331658d5249b996efdaa7bb"
+    },
+    "dpi": [
+      71.9836,
+      71.9836
+    ],
+    "File": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_v3\\Lord_R32_Exact_Source_Elbow_Patches.blend",
+    "Date": "2026/10/11 15:08:46",
+    "Time": "00:00:04:00",
+    "Frame": "240",
+    "Camera": "R32 quarter",
+    "Scene": "Scene",
+    "RenderTime": "00:03.26",
+    "cycles.ViewLayer.samples": "4",
+    "cycles.ViewLayer.total_time": "00:03.24",
+    "cycles.ViewLayer.render_time": "00:03.18",
+    "cycles.ViewLayer.synchronization_time": "00:00.06"
+  },
+  "encode_command": [
+    "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-nostdin",
+    "-n",
+    "-framerate",
+    "30",
+    "-start_number",
+    "0",
+    "-i",
+    "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\review_v1__quarter\\quarter_walk\\%03d.png",
+    "-frames:v",
+    "60",
+    "-an",
+    "-vf",
+    "scale=in_range=full:out_range=tv:out_color_matrix=bt709",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "medium",
+    "-crf",
+    "18",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_range",
+    "tv",
+    "-colorspace",
+    "bt709",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-movflags",
+    "+faststart",
+    "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\video_audit\\R32_quarter_transport_smoke.mp4"
+  ],
+  "video": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\video_audit\\R32_quarter_transport_smoke.mp4",
+    "bytes": 210240,
+    "sha256": "129c787bb7e98a9675f9c82cbdf0e574733ffdd1b0ad96758abd81846b3816a3"
+  },
+  "probe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 360,
+        "height": 432,
+        "pix_fmt": "yuv420p",
+        "color_range": "tv",
+        "color_space": "bt709",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "nb_read_frames": "60"
+      }
+    ],
+    "format": {
+      "duration": "2.000000",
+      "size": "210240"
+    }
+  },
+  "png_bytes": 12248238,
+  "gif_bytes": 4348087,
+  "decoded_frames": 60,
+  "mean_rgb_error": 1.772509966563786,
+  "maximum_frame_mean_rgb_error": 1.8762024176954732,
+  "lossy_note": "H264/yuv420p is not pixel-exact; compressed video must not be used for native geometry/color regression measurements. Original native PNGs are numerical reference.",
+  "frames": [
+    {
+      "frame": 0,
+      "source_sha256": "9a6188d5b890edc4f83b2aabc65034ee19c1f6ba4259dcb4f19077c0cc3427e1",
+      "mae_rgb": 1.6651320301783266,
+      "p99_rgb_error": 10.0,
+      "max_rgb_error": 66
+    },
+    {
+      "frame": 1,
+      "source_sha256": "61107ca9db5bbb241b9cd5cf183ccd795883ecc798d9b01d42530d074e61dd37",
+      "mae_rgb": 1.7900505829903979,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 70
+    },
+    {
+      "frame": 2,
+      "source_sha256": "5edd88514446f0dfd77efc1a906f3cb669082ae2ed2647d2a2a46b890e02b92a",
+      "mae_rgb": 1.7459062071330589,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 76
+    },
+    {
+      "frame": 3,
+      "source_sha256": "26bb8e29a2c1a601ec099de39a09b5f42f38be4d460c61febec099a198ddf1f7",
+      "mae_rgb": 1.7689021776406035,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 77
+    },
+    {
+      "frame": 4,
+      "source_sha256": "8c13ebe81a80e00b922fb04d8dee83b58908137b23a95e937e40acf544a49d3b",
+      "mae_rgb": 1.6723701131687243,
+      "p99_rgb_error": 10.0,
+      "max_rgb_error": 81
+    },
+    {
+      "frame": 5,
+      "source_sha256": "3c27856276f30368a70e6477eb26f642835fc01b250d20878d2a536cca4fd2f6",
+      "mae_rgb": 1.7630444101508915,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 73
+    },
+    {
+      "frame": 6,
+      "source_sha256": "341a59eb341c5619d12973c1d254d1ce15f9cf6a197db561919985141e79577d",
+      "mae_rgb": 1.7202374828532236,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 80
+    },
+    {
+      "frame": 7,
+      "source_sha256": "2695160add8fa1c07132c2d7ffac3e0fbb19e446194fb9d7ede09f5dcbb1ff61",
+      "mae_rgb": 1.7594114368998628,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 72
+    },
+    {
+      "frame": 8,
+      "source_sha256": "ec759af57b3dc1c4ee21dec7561dbd09445f3564105b75676360574feb8cfa56",
+      "mae_rgb": 1.6846343449931414,
+      "p99_rgb_error": 10.0,
+      "max_rgb_error": 69
+    },
+    {
+      "frame": 9,
+      "source_sha256": "0b5e5cfc9a4b627d7b21a0f16e1d98f1303a2320ec7b5e2d43e757addc60ab01",
+      "mae_rgb": 1.7761552640603566,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 77
+    },
+    {
+      "frame": 10,
+      "source_sha256": "29523736c6162b8e9b447cfebe22eeb91a4ec7cfd6ef7f8180039a999c8cf4f4",
+      "mae_rgb": 1.7484096364883401,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 84
+    },
+    {
+      "frame": 11,
+      "source_sha256": "3415d113743569b61f9b0d0d32fae69bdb29fb95e549670073277ebe82db5650",
+      "mae_rgb": 1.78627829218107,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 87
+    },
+    {
+      "frame": 12,
+      "source_sha256": "d01f79912d80df738c1b66b2f2b3a92a08d295870467760cf132de9940f3ed17",
+      "mae_rgb": 1.6795996227709191,
+      "p99_rgb_error": 10.0,
+      "max_rgb_error": 80
+    },
+    {
+      "frame": 13,
+      "source_sha256": "2c9babc87da359a58c8f8a858d8b74701a13216591083e2f480af197aba4318e",
+      "mae_rgb": 1.7988233024691358,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 94
+    },
+    {
+      "frame": 14,
+      "source_sha256": "82bba53bd54722f4031c81172ed066df21bb6cd3a244185c42062272940b6af6",
+      "mae_rgb": 1.7558813443072703,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 76
+    },
+    {
+      "frame": 15,
+      "source_sha256": "ef58587f2a16d8ee8cc57df99fb3ee9974bdff3cf244c9e42c910b6a53fde4f7",
+      "mae_rgb": 1.8253858024691358,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 78
+    },
+    {
+      "frame": 16,
+      "source_sha256": "1e4d346aa02590a09a0b02bead4209e6edfecbf9647d3142ac8781806d2d1dce",
+      "mae_rgb": 1.7099258401920439,
+      "p99_rgb_error": 10.0,
+      "max_rgb_error": 77
+    },
+    {
+      "frame": 17,
+      "source_sha256": "d30b48e92760312cb5a5b125c30c04bb7aee2a555ea306201b93358ca735c6ce",
+      "mae_rgb": 1.8237118484224966,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 70
+    },
+    {
+      "frame": 18,
+      "source_sha256": "de1f7c1310e9403501ecd86917791ed8c3e1fe4ae8901df6f8dc260adea55755",
+      "mae_rgb": 1.777479852537723,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 72
+    },
+    {
+      "frame": 19,
+      "source_sha256": "aced66f6d9d997ac09ac272c31661117183d03338ec5eb4fa113f3f842a14912",
+      "mae_rgb": 1.8265346364883401,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 72
+    },
+    {
+      "frame": 20,
+      "source_sha256": "c515df5e8be18a89bc38b2a9cbb19bd38c54a5f70ee82ee4c0e6e83be9ad2838",
+      "mae_rgb": 1.7170760459533607,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 73
+    },
+    {
+      "frame": 21,
+      "source_sha256": "2f48d1deefaa188fb4e2c219eb67846c47ff92c13047da902dedeca7945d77df",
+      "mae_rgb": 1.8135866769547324,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 71
+    },
+    {
+      "frame": 22,
+      "source_sha256": "7bf6f87be63bd4c94ba42b40aa224d16d4e152ddc48e9b577040a8799b12305f",
+      "mae_rgb": 1.7829646776406036,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 92
+    },
+    {
+      "frame": 23,
+      "source_sha256": "f03dc25a6b4dae43a05062b02642cf96dcfa0078046bf7761d91f9f067276aae",
+      "mae_rgb": 1.8269525891632372,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 81
+    },
+    {
+      "frame": 24,
+      "source_sha256": "0fe6369080dd637866cb28f9b14ff2e4795679a768072da84114689586e09299",
+      "mae_rgb": 1.7259945130315502,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 63
+    },
+    {
+      "frame": 25,
+      "source_sha256": "c770f5c3cd19e7fe2f2690711a1363399f0dcf170fa623835f943b8314a25686",
+      "mae_rgb": 1.833363340192044,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 79
+    },
+    {
+      "frame": 26,
+      "source_sha256": "fe1f2861d6921b1c11c25906d094785d1d3938ebea0f8b505cfbfaedec91dcdf",
+      "mae_rgb": 1.79920481824417,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 74
+    },
+    {
+      "frame": 27,
+      "source_sha256": "d773ac2a319000e9c0ea7452a6e2d6bd5c6541271c3889776f5bda1eba7d284a",
+      "mae_rgb": 1.8762024176954732,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 80
+    },
+    {
+      "frame": 28,
+      "source_sha256": "c7dc099f0cf9841a7a52a208af03ca104237ae5edf19b0398ece00a642df44d4",
+      "mae_rgb": 1.7336012517146777,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 73
+    },
+    {
+      "frame": 29,
+      "source_sha256": "a9c7beead790b8239989ee641158d71192db06ca6a70e85328f3d9bf8bedb8bf",
+      "mae_rgb": 1.8563914609053498,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 71
+    },
+    {
+      "frame": 30,
+      "source_sha256": "92ee8659bcd4921f4de07a9070fdbeae79a7c5d2384b163f62603a3a31f9647c",
+      "mae_rgb": 1.7997942386831276,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 66
+    },
+    {
+      "frame": 31,
+      "source_sha256": "fa40d76c468ddab1f2ef526079e77fc6e8f8820d789e834c0dbaa1579bd4b0cd",
+      "mae_rgb": 1.8478223593964336,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 65
+    },
+    {
+      "frame": 32,
+      "source_sha256": "043075491126c9a2c008b70b97acef68a1f1ab1c69b40b00813df826363b354f",
+      "mae_rgb": 1.7199909979423869,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 65
+    },
+    {
+      "frame": 33,
+      "source_sha256": "03ea57f17be408028cea342c294d5a1c5cf9d11b6d195a2377fe78bb9df1b1bb",
+      "mae_rgb": 1.8277777777777777,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 84
+    },
+    {
+      "frame": 34,
+      "source_sha256": "80914cda4840f46228a875d05684f0819fbe85fb9626dea0817065b14b0a932d",
+      "mae_rgb": 1.7931327160493826,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 71
+    },
+    {
+      "frame": 35,
+      "source_sha256": "812b25a7025d272bc37f02e11f4da63a9c6227618deebdb56546c4b287bb1685",
+      "mae_rgb": 1.8572316529492456,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 73
+    },
+    {
+      "frame": 36,
+      "source_sha256": "61265ca731d854f1e59bbf091d19fd72a06524e3651a45c767c7f1cc85784426",
+      "mae_rgb": 1.7159957990397805,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 70
+    },
+    {
+      "frame": 37,
+      "source_sha256": "1e83cb899bd036bcf01139d19328605cd01c477be83dca6026e0ae06b15f9fc3",
+      "mae_rgb": 1.8258401920438958,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 79
+    },
+    {
+      "frame": 38,
+      "source_sha256": "5558d88f0d486b21a16fb60fce4164740931ed6bcf8edeb970735639017d5b94",
+      "mae_rgb": 1.7991426611796981,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 74
+    },
+    {
+      "frame": 39,
+      "source_sha256": "9acf2e40b9f82cb40f6edb0235521aa3bd1b2a2eca89764ef935c21f4fced192",
+      "mae_rgb": 1.8416666666666666,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 86
+    },
+    {
+      "frame": 40,
+      "source_sha256": "2dac1ee90cbd4dadc3b66438fb46bc3c6e49a280d3469d8f022b48773af8d8f6",
+      "mae_rgb": 1.7306755829903977,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 73
+    },
+    {
+      "frame": 41,
+      "source_sha256": "ee887539a985038c8ca51c5887ba6f605effd1447d22532fc1d642804984b8e2",
+      "mae_rgb": 1.8330354080932785,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 78
+    },
+    {
+      "frame": 42,
+      "source_sha256": "3d48ab8f0df1f83892f2e49dd563e20647526efcd5db15797aaff89ba53cbf7c",
+      "mae_rgb": 1.789158950617284,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 80
+    },
+    {
+      "frame": 43,
+      "source_sha256": "a66af182707e670c3ddc7925eff772adc8c2b0199f47fa0951b1a12fe76e4863",
+      "mae_rgb": 1.8237611454046638,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 77
+    },
+    {
+      "frame": 44,
+      "source_sha256": "1aa5b4b9b1a787edd610e012ee9e18fda8de72fbe321eabe0513896eb749b35c",
+      "mae_rgb": 1.7087405692729767,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 79
+    },
+    {
+      "frame": 45,
+      "source_sha256": "ba039a9da47d09a7e603df5d7bd084fb81118252b7b628f8ab99f40bababf731",
+      "mae_rgb": 1.7987204218106996,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 79
+    },
+    {
+      "frame": 46,
+      "source_sha256": "84dfd239d3b880fe138e4472789b6727ae0646b8e5db8fb7dc1ed2e876396058",
+      "mae_rgb": 1.7430619855967078,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 65
+    },
+    {
+      "frame": 47,
+      "source_sha256": "4651a708db23ff88a56589ac4a5424e7cbc429441d5f6aff8b694e838fd0aa45",
+      "mae_rgb": 1.785176611796982,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 83
+    },
+    {
+      "frame": 48,
+      "source_sha256": "aeafeee4b1708c09b8821e13d24a08e3793909d9c0cc04a0c4b7820964cf61f5",
+      "mae_rgb": 1.6919838820301782,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 69
+    },
+    {
+      "frame": 49,
+      "source_sha256": "710fe137586a22f75729312e8984f025f1a7128d5bc6cbfc298552e002760d1c",
+      "mae_rgb": 1.7698816872427983,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 71
+    },
+    {
+      "frame": 50,
+      "source_sha256": "35fdbf701f69970d44879820c95b76cd646358bef510f7483c8e5bbb683d884d",
+      "mae_rgb": 1.7265432098765432,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 77
+    },
+    {
+      "frame": 51,
+      "source_sha256": "07a4abb12b11a9a8619f4ce93e159683a8fbaf44b15be178adf06533986c58a3",
+      "mae_rgb": 1.7663451646090536,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 80
+    },
+    {
+      "frame": 52,
+      "source_sha256": "c857793944c918b060cf1eb8c20786b71a9f93f373db5468a5b17c902b758e86",
+      "mae_rgb": 1.6707175925925926,
+      "p99_rgb_error": 10.0,
+      "max_rgb_error": 65
+    },
+    {
+      "frame": 53,
+      "source_sha256": "5783b8ce775a289ab5f9dba2a31c4c33f7eb853d02d004a381493c02e5b61d41",
+      "mae_rgb": 1.7621377743484226,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 77
+    },
+    {
+      "frame": 54,
+      "source_sha256": "5e195a8368ce6f944697497e2bacd9cc3dcdba7a9a0a45a37f93b12eded43940",
+      "mae_rgb": 1.7343642832647461,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 82
+    },
+    {
+      "frame": 55,
+      "source_sha256": "0c8f00b14c089da02c2e09791cae07cdacd8290e8d0a77e17235daabb071c7af",
+      "mae_rgb": 1.780244770233196,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 80
+    },
+    {
+      "frame": 56,
+      "source_sha256": "380d62400319f3d26c97b56c72596b4f23ff1726dc450f5bf4f37c3bedd89c0e",
+      "mae_rgb": 1.7348658264746228,
+      "p99_rgb_error": 11.0,
+      "max_rgb_error": 69
+    },
+    {
+      "frame": 57,
+      "source_sha256": "49a96cffacb4eaf0bf564dfdc0ac3be64d55f6190249387a068f0bf48246d2d6",
+      "mae_rgb": 1.7895018861454046,
+      "p99_rgb_error": 12.0,
+      "max_rgb_error": 98
+    },
+    {
+      "frame": 58,
+      "source_sha256": "e6c63abb4533134d5445e5d310aac9828eefb48e86c60b44ea59ed75818252f9",
+      "mae_rgb": 1.8188678840877914,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 78
+    },
+    {
+      "frame": 59,
+      "source_sha256": "aef9d1865eb60576fc527bdbc791ffac6b532208f53ab9c7c8bba5b835d1d87f",
+      "mae_rgb": 1.8212062757201646,
+      "p99_rgb_error": 13.0,
+      "max_rgb_error": 86
+    }
+  ]
+}

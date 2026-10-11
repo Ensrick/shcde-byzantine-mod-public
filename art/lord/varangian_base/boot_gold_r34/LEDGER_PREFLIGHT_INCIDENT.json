@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-11",
+  "status": "RED reproduced; V2 reversible preflight and actual byte-edit regression PASS",
+  "failed_recipe_sha256": "f1e94196bc1238975bd7b3135dd22345298f4acc9401668c6a14a215db634d74",
+  "corrected_recipe_sha256": "c0e29957a122292e2bc1662ca097e32496400d8f4532736ecc3a7467413fef86",
+  "failed_log": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\ledger_preflight_failure.log",
+  "failed_log_sha256": "bad61b0dccb48b322ab5c5e1d977ee898651254cd4514f2a69f4b0d0bd328831",
+  "cause": "Working DESIGN.md contains existing non-UTF8 0x97 outside owned rows. Strict full-file preflight failed before spec creation or shared mutation. HEAD/index versions are UTF8.",
+  "correction": "New separately versioned preflight uses surrogateescape plus exact byte-roundtrip assertions. Native rowcommit operates on unchanged original bytes. No shared-file transcoding or normalization.",
+  "working_design_sha256_before": "0c068df8f746593f3c822fb953da6e00d8c10344c3c8a3f3e4e0bb4c65db5dd5",
+  "actual_row_edit_unrelated_bytes_preserved": true,
+  "no_native_or_media_change": true,
+  "limits": "Append-only DESIGN/WORK_LOG preflight; owned replacement anchors still must occur exactly once in all three versions."
+}

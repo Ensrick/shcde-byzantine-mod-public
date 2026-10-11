@@ -1,0 +1,20 @@
+{
+  "status": "PASS independent saved native boot gold shader review",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend",
+  "candidate_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "source_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "original_copy_nodes": "EXACT every original source node/default/image and every link except private-copy albedo connection to Base Color",
+  "private_mask_tint": "EXACT six added nodes; correct UV layer, strict Y threshold, raw metallic multiplier, gold multiplier and leather-source branch",
+  "forearm_reference": "EXACT tint RGBA and source atlas-Y threshold",
+  "pbr": "ORIGINAL Metallic/Roughness/Normal/Alpha preserved with original packed image pointers",
+  "object_scope": "ONLY Varangian_Armour_BG effective slot0 OBJECT; DATA slots and effective slot1 remain original",
+  "purple_assignments": "ALL FIVE R33 private purple assignments present; parent state check protects full shaders",
+  "source_atlas_samples": {
+    "lower_atlas_high_metal_faces": 1006,
+    "upper_atlas_high_metal_faces_preserved": 280,
+    "upper_atlas_mask_zero": true,
+    "zero_metal_mask_zero": true
+  },
+  "native_saves": 0,
+  "limits": "Shader/slot and nonempty sampled UV mask verification only; parent original-state/full-motion protection and visual/video review remain separate. No in-game or whole-model acceptance."
+}

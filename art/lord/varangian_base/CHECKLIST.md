@@ -70,3 +70,13 @@ Authority: [R32 proposal](elbow_fit_r32/PROPOSED_REVIEW.json), [visual review](e
 - [ ] Equipped cape and other action checks before export/install.
 
 Evidence: [R33 source/material/motion/video review](purple_r33/PROPOSED_REVIEW.json), [reproducible procedure](purple_r33/README.md).
+## R34 boot splint gold (2026-10-11)
+
+- [x] Actual boot slot and nonempty source UV metal region identified; upper fittings/leather preserved.
+- [x] One private native shader/OBJECT slot, exact existing forearm gold tint.
+- [x] Saved model and full241-phase carry geometry/normals/rig/grip equal R33.
+- [x] Independent exact shader and still review; complete180-frame three-angle MP4 self-review.
+- [x] Matched boot close-ups and rear; one native, no duplicated ZIP, verified own PNG cache cleanup.
+- [ ] Author gold/purple palette verdict; equipped cape/other actions/export/install remain open.
+
+Evidence: [R34 proposal](boot_gold_r34/PROPOSED_REVIEW.json), [repeatable material method](boot_gold_r34/README.md).

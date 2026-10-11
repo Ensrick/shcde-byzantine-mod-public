@@ -1,0 +1,46 @@
+{
+  "status": "SELF-REVIEW COMPLETE; AUTHOR PENDING",
+  "date": "2026-10-11",
+  "reviewer": "Root Sol",
+  "candidate_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "decoded_frames_inspected": 180,
+  "views_inspected": 3,
+  "sheets_inspected": 9,
+  "inspection_method": "All 180 decoded frames displayed at original resolution across nine twenty-frame contact sheets; matching source/candidate boot stills and three full-body plus rear stills inspected.",
+  "native_frames": {
+    "first": 240,
+    "last": 358,
+    "step": 2
+  },
+  "inspected_file_sha256": {
+    "quarter.png": "f5584bbd9e5f2c219dfd7214cf26243acfa51d4293be5f0b36e53bd91d903586",
+    "right_quarter.png": "fdda02e9160ab3304320261b438213fa911eb80a688753656905be00d78d0c87",
+    "left_side.png": "118535fd37c8e3ff5e45b92908b174bfc588afd06adfba150a6db75592bc32a7",
+    "boots_before.png": "956b33efccb29074ba502b86463aa33b3dc7bad840533df6c51d7dfa20b88d0e",
+    "boots_after.png": "0e8384ac0acdc725d06393f781752239b38147705d7dcbf955e4f5c6ee776c53",
+    "rear.png": "f1268959b9c415212108b60284618239321f48c1e0a59c66a102f02b2e7b7dbc",
+    "boots_comparison.jpg": "98df7a70239dd65d063cab6fa45d39408a4fd09d0867d854a75eca30d8deed15",
+    "quarter_frames_1.jpg": "732e8f858f45d4f09fc5636216eaedf810173a02499889a30779143eccc98328",
+    "quarter_frames_2.jpg": "2418806965eb8792c02d4b59886a7ea8c063cf3c99d6dc0c311f118d3bba996a",
+    "quarter_frames_3.jpg": "c7352740cb099ed8fc7212c5c0175a4b6cceeeaf892fea0599e7242969641989",
+    "right_quarter_frames_1.jpg": "ed29ecf85cd08ba43a79f6460630723aa696f4d4463c991bdacd4b60be4c1011",
+    "right_quarter_frames_2.jpg": "9a02b589f1fe9588f60dd89cae7359ffc78d49b15ec667b9f7f7681d9d89f914",
+    "right_quarter_frames_3.jpg": "c02d5d12976d25b88bc8a8c997a98c92ca95c955d7664314ef28b53db78603e5",
+    "left_side_frames_1.jpg": "6d25c26a95ea5f76b36a3ed796b4974876e5614b8f0cd6b7dc9de02810bbc531",
+    "left_side_frames_2.jpg": "7dd295930a471bf816ffc4d10b2bae51ab92e83fecc8c56cca4c482dee498d7e",
+    "left_side_frames_3.jpg": "aa5add48e2f386207d2dc43378c754681ea731f7e6c7169e0ce00101a89b51f1"
+  },
+  "observations": [
+    "Boot splints are worn gold, matching the visible forearm metal family. Native cracks, scratches and rivets retained.",
+    "Brown boot leather, toes and straps retain their source appearance. Purple trousers and arm cloth remain present.",
+    "All three complete walk views show ordinary lighting changes, with no observed abrupt white/brown cloth swaps, disappearing geometry or new holes.",
+    "Source silhouette, waist articulation, weapon carry and grip retained. Actual saved geometry/rig preservation separately proven at all 241 half-frame phases."
+  ],
+  "independent_review_scope": "Independent saved shader, slot and UV analysis plus five native stills; complete temporal contact-sheet review was root self-review.",
+  "limits": [
+    "Existing source rear shoulder opening and trim contacts preserved; this material edit does not certify every microscopic contact.",
+    "Cape hidden as in source; no cape rebake performed.",
+    "Only current carry walk rendered. Other actions, sprite export, installation and in-game behavior are not certified.",
+    "R33 purple and R34 gold still require author visual verdict."
+  ]
+}

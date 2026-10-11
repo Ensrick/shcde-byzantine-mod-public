@@ -1,0 +1,61 @@
+{
+  "status": "PASS independent saved shader implementation and five-still visual review",
+  "source_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "candidate_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "saved_shader_receipt": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\material_audit\\saved_v1\\SAVED_SHADER_REVIEW.json",
+  "saved_shader_receipt_sha256": "186251845349491ba204a04b081622cfdcd5d508bea0e29a586805205b16fcb4",
+  "independent_recipe": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\material_audit\\review_saved.py",
+  "independent_recipe_sha256": "168df79677d282c7afce7161bf3d5ecdccba007a35b271b8d6953ce43d1e9130",
+  "visual_stills": {
+    "quarter": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\review__quarter\\quarter.png",
+      "sha256": "f5584bbd9e5f2c219dfd7214cf26243acfa51d4293be5f0b36e53bd91d903586",
+      "inspected": true
+    },
+    "right_quarter": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\review__right_quarter\\right_quarter.png",
+      "sha256": "fdda02e9160ab3304320261b438213fa911eb80a688753656905be00d78d0c87",
+      "inspected": true
+    },
+    "left_side": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\review__left_side\\left_side.png",
+      "sha256": "118535fd37c8e3ff5e45b92908b174bfc588afd06adfba150a6db75592bc32a7",
+      "inspected": true
+    },
+    "boots_before": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\details\\boots_before.png",
+      "sha256": "956b33efccb29074ba502b86463aa33b3dc7bad840533df6c51d7dfa20b88d0e",
+      "inspected": true
+    },
+    "boots_after": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\details\\boots_after.png",
+      "sha256": "0e8384ac0acdc725d06393f781752239b38147705d7dcbf955e4f5c6ee776c53",
+      "inspected": true
+    }
+  },
+  "shader_findings": [
+    "Only Varangian_Armour_BG effective OBJECT material slot 0 is a private clone; original DATA slots and effective slot 1 remain unchanged.",
+    "Exact six-node Base Color addition preserves original albedo for leather and upper fittings. Lower atlas UV-Y below 0.41999998688697815 gates the original metallic texture; tint multiplier exactly matches forearm gold (2, 1.350000023841858, 0.2800000011920929, 1).",
+    "Original packed images, Metallic, Roughness, Normal and Alpha routes are unchanged; no native saves were made by this independent reviewer.",
+    "All five effective R33 purple material assignments remain present. Parent original-state audit protects their full source shaders.",
+    "Source centroid diagnostic identifies 1006 lower-atlas high-metal faces targeted and 280 upper-atlas high-metal faces preserved; gate is zero above the atlas boundary and at zero metallic values."
+  ],
+  "visual_findings": [
+    "Boot long splint panels now have worn gold consistent with forearm bracers in all three full-body views.",
+    "Matched boot before/after closeups retain etched and patchy surface detail while replacing steel grey splints with warm gold.",
+    "Brown leather foot, toe and heel surfaces, straps and upper fittings retain the source appearance; no obvious tint spill or static mask hole is visible.",
+    "Purple trousers and visible arm underlayers retain their R33 appearance. The reviewed pose and silhouette match the earlier source views."
+  ],
+  "scope": {
+    "native_saves": 0,
+    "reviewed_stills": 5,
+    "saved_native_shader": true,
+    "independent_recipe_ready_for_parent_vendor": true
+  },
+  "limitations": [
+    "This receipt verifies the saved shader implementation and five static native renders only.",
+    "Temporal smoothness, cloth flicker and complete decoded video review are handled separately by the parent; this receipt does not claim temporal acceptance.",
+    "Complete geometry, rig, source-state and all-phase motion preservation are covered by the parent native audit.",
+    "No author acceptance, whole-Lord acceptance, sprite export, deployment or in-game acceptance is asserted."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "author_report": "I just noticed the metal splints on the boots are not gold like the ones on the forearm",
+  "status": "PROPOSED correction in progress; author review pending",
+  "baseline": "R33 native and exact earlier full-body render show steel boot splints; original native/preview retained",
+  "cause": "Visible Varangian_Armour_BG polygons use original slot0 varangian_armour_bg. Gold slot1 is assigned only to hidden old arm regions; separately displayed rigid forearms use Lord_R38_Gold_07. A gold slot on the containing mesh does not prove the visible boots use it.",
+  "native_evidence_sha256": "b3af3725fb2f1a86d285bffc7e1dff1959e252b557b7fb5bfecf31d3ea85bacd",
+  "baseline_red": {
+    "visible_polygons": 3832,
+    "effective_slot0": "varangian_armour_bg",
+    "assigned_gold_to_visible_boots": false
+  },
+  "acceptance": {
+    "splints": "Same existing forearm gold multiplier and lower-atlas metal mask",
+    "preserve": "Leather, upper steel fittings, original roughness/normal/metallic texture routes, purple cloth, entire geometry/rig/action/grip/cape visibility",
+    "scope": "One private OBJECT slot0 and new native material only",
+    "review": "Reopened exact native state and complete carry motion plus matched boots proof and three MP4 angles",
+    "installation": "None"
+  },
+  "process_hardening": "Inspect evaluated polygons/effective material slots, source UV atlas and original metal mask before editing. Nonempty lower splint mask selection protects unrelated upper buckles; shared source shaders remain exact.",
+  "rejected_before_edit": "Raw metallic texture without source UV region gate would recolor280 unrelated metal-center sample faces; independent atlas inspection narrowed plan before native edit."
+}

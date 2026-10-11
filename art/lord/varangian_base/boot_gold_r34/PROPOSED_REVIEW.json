@@ -1,0 +1,64 @@
+{
+  "status": "PROPOSED FOR AUTHOR 3D REVIEW",
+  "date": "2026-10-11",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\candidate\\Lord_R33_Purple_Cloth.blend",
+  "source_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend",
+  "candidate_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "change": "Boot splints gold using existing forearm gold multiplier and source UV-gated metal mask; one private native OBJECT slot0 and six added color nodes",
+  "preserved": "Leather, upper steel fittings and original PBR routes; all source shaders, R33 purple cloth, raw geometry/UV/skin/shape keys/bindings/modifiers/rig/actions/grip/cape visibility",
+  "saved_native_audit": "PASS",
+  "independent_shader_and_still_review": "PASS",
+  "visual_review": "SELF-REVIEW COMPLETE; AUTHOR PENDING",
+  "motion_coverage": {
+    "half_phases": 241,
+    "surfaces": 41,
+    "rigs": 4,
+    "result": "Exact geometry/normals/topology/pose/mace against frozen reopened R33 full-carry evidence"
+  },
+  "review_folder": "C:\\Users\\danjo\\Downloads\\Lord_Boot_Gold_R34",
+  "media": {
+    "views": 3,
+    "frames_each": 60,
+    "fps": 30,
+    "seconds_each": 2,
+    "mp4_bytes": 640516,
+    "proof": "Matched original/candidate boots at production light/tint and full rear"
+  },
+  "storage": {
+    "native_candidates_created": 1,
+    "candidate_bytes": 171912703,
+    "new_native_zip_copies": 0,
+    "existing_approved_backup": "C:\\Users\\danjo\\Downloads\\Lord_Elbow_R32_Native.zip",
+    "backup_sha256_verified": "43d49583d4eb1627f6712f73ee2735bc57ce40743bd64b97e474bd679b2c1031",
+    "generated_png_bytes_reclaimed": 36401919,
+    "mp4_bytes": 640516,
+    "preserved": "Prior approved sources/backups, R33 source and other owners files retained; only owned R34 verified temporary PNG walks pruned"
+  },
+  "frozen_recipe_sha256": {
+    "audit_saved.py": "fc1c6400263ba9ee1d3600e154ca7bacf3c1d13003fbfeadf15d1dcabcfa8e28",
+    "build.py": "85c246e419cdc3f99a7bed66aa1198c87d215c27b9c8a4ab0afa6a10b68ad83f",
+    "capture_source.py": "1349ddab07c338f2c920c8c7cc85edf039aa9baf276e766dd80993a381a01546",
+    "finalize_review.py": "df02e6dc4b9e397a31aec862b54412ca3937a364d067b2c3e17d79520189c4b6",
+    "independent_shader_check.py": "168df79677d282c7afce7161bf3d5ecdccba007a35b271b8d6953ce43d1e9130",
+    "native_guard.py": "54a49a3c7f5ade217e1917d260d2633631026af471099c6a3f157336863fb8e4",
+    "package_video.py": "06a279ad06d63cda6f59d7975ee6bf09f11a37021b06752a7d1c0beec9cf5bac",
+    "prepare_commit.py": "f1e94196bc1238975bd7b3135dd22345298f4acc9401668c6a14a215db634d74",
+    "prepare_commit_v2.py": "c0e29957a122292e2bc1662ca097e32496400d8f4532736ecc3a7467413fef86",
+    "prune_intermediates.py": "2a8dbfdeab38b4c8e29c6b8a4b50ff08206847ad6a7c8b413ca17a5e07a3ba26",
+    "render.py": "fcdc8235e3fdb507d0cde7a87dc435c7e163c8bafa74cfa578c1c32c8cd3d6e8",
+    "render_details.py": "d75d3eeafa3945d4dce027697f8595cd9f49c4eef54d54ad167b89567bd47546"
+  },
+  "plan_sha256": "2e77c6cd5216e0cc9b135d83e0c1c1e4872835d2d7ed3f2ea5c118553e5ed14c",
+  "saved_audit_sha256": "aa2d5ee9774c449a4f8086267883ca1be1543d2d94028eb7341fc9bafa93ea79",
+  "independent_qa_sha256": "348e0295deb6e40728c4d1f20977d456af2e8a234fc63e3ff332aaa7bd168f31",
+  "author_verdict": "PENDING",
+  "sprites_exported": false,
+  "installed": false,
+  "limits": [
+    "Current complete carry only; other actions, cape rebake and microscopic collision quality not certified.",
+    "Existing source contacts/hidden cape preserved.",
+    "No game/export acceptance inferred."
+  ],
+  "ledger_preflight_incident": "LEDGER_PREFLIGHT_INCIDENT.json"
+}

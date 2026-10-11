@@ -1,0 +1,17 @@
+{
+  "source": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\candidate\\Lord_R33_Purple_Cloth.blend",
+  "source_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\boot_gold_r34\\candidate\\Lord_R34_Gold_Boot_Splints.blend",
+  "candidate_sha256": "5cb2f6f0f20a20b11ae9daa0dc6070066196f43e35075b64737ecedd3a760fe4",
+  "candidate_bytes": 171912703,
+  "plan_sha256": "2e77c6cd5216e0cc9b135d83e0c1c1e4872835d2d7ed3f2ea5c118553e5ed14c",
+  "baseline_receipt_sha256": "69c9322e7856ced5a73f9d99e9924fefeeeff64fb3ea79311f18061d7bc67eda",
+  "pre_save_preservation": {
+    "protected_native_fields": "EXACT excluding declared OBJECT slot and new shader only",
+    "new_materials": [
+      "Lord_R34_Gold_Boot_Splints"
+    ]
+  },
+  "native_saves": 1,
+  "scope": "One private boot OBJECT slot0; six new color-mask nodes only, existing boot PBR and all original model state exact"
+}
