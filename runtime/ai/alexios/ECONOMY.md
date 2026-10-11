@@ -52,6 +52,24 @@ attack with Siphoners alone or strand Icon Bearers ahead of the line. A siege
 controller must be added: the current offline planner proposes recruitment
 only and cannot issue raids, formation orders or timed attacks.
 
+The proposed **field formation** puts Hoplites at the front, Vanguards behind
+them against cavalry, Sentinels in ranged cover, Varangians at the assault
+point, Cataphracts on a clear flank, one Icon Bearer behind the infantry, and
+Fire Siphoners behind a protected firing lane. Border Riders harass exposed
+farms and workers ahead of the main force and withdraw before the siege. A
+native siege engine group must make the wall breach; the Fire Siphoner is not a
+replacement for a working siege. Give Vanguards and Siphoners hold-fire/refill
+orders that reflect their actual finite stock.
+
+Counter responses are tactical priorities, not invented damage modifiers:
+Hoplites and shielded troops screen enemy arrows/bolts; Vanguards aim their
+limited javelins at cavalry; Sentinels contest enemy ranged positions;
+Varangians meet heavy melee; Cataphracts punish exposed armored infantry;
+Siphoners attack clustered troops or flammable buildings only when their
+special mechanics and friendly-fire rules are verified. The runtime controller
+must preserve route clearance and home-defense floors before committing any
+of these groups.
+
 ## Failure/compatibility rules
 
 - If any of the eight troop providers or special mechanics is unavailable,
