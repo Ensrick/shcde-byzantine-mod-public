@@ -48,7 +48,7 @@ def no_other_installer():
     """Backstop for installers that do not take the install lock yet: refuse while any other process
     runs an install/rollback script. Our own ancestors (the shell or test that launched us, the SE
     updater calling us for its dependent bundle) are excluded, so wrappers never block themselves."""
-    raw = pwsh(r"@(Get-CimInstance Win32_Process | ForEach-Object { [pscustomobject]@{ Id = $_.ProcessId; Parent = $_.ParentProcessId; Cmd = $_.CommandLine } }) | ConvertTo-Json -Compress -Depth 2")
+    raw = pwsh(r"@(Get-CimInstance Win32_Process | ForEach-Object { [pscustomobject]@{ Id = $_.ProcessId; Parent = $_.ParentProcessId; Name = $_.Name; Cmd = $_.CommandLine } }) | ConvertTo-Json -Compress -Depth 2")
     rows = json.loads(raw) if raw else []
     if isinstance(rows, dict):
         rows = [rows]
@@ -58,8 +58,21 @@ def no_other_installer():
         ancestors.add(pid)
         pid = parent.get(pid, 0)
     pattern = re.compile(r'(?i)(install|rollback)[^\\/\s"]*\.(py|ps1)')
+    def executable_text(row):
+        cmd = row['Cmd']
+        if ((row.get('Name') or '').lower() in ('pwsh.exe', 'powershell.exe')
+                and not re.search(r'(?i)\b(?:Invoke-Expression|iex)\b|\[scriptblock\]\s*::\s*create', cmd)):
+            # A single-quoted PowerShell here-string is literal data, frequently
+            # a Python render-plan script mentioning an installer filename. It
+            # cannot execute that filename. Do not suppress expandable double-
+            # quoted here-strings (they can execute $()), unterminated strings,
+            # commands outside the literal, explicit dynamic evaluation, or actual
+            # child installer processes. This remains a heuristic backstop; the
+            # atomic shared lock and protected inventory are separate guards.
+            cmd = re.sub(r"(?ms)@'\r?\n.*?^[ \t]*'@(?=[\s;|&\"])", '', cmd)
+        return cmd
     others = [' '.join((r['Cmd'] or '').split())[:200] for r in rows
-              if int(r['Id']) not in ancestors and r['Cmd'] and pattern.search(r['Cmd'])
+              if int(r['Id']) not in ancestors and r['Cmd'] and pattern.search(executable_text(r))
               and 'Get-CimInstance' not in r['Cmd']]
     if others:
         raise SystemExit('REFUSED: another installer appears to be running:\n  ' + '\n  '.join(others))

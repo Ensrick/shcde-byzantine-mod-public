@@ -1,0 +1,84 @@
+{
+  "schema": "installer-process-guard-review/1",
+  "observedAtUtc": "2026-10-11T00:40:00.510110+00:00",
+  "failure": "Retry2 dry-run refused before any game write on a Sentinel offline-export PowerShell wrapper mentioning install.py in literal here-string render-plan data.",
+  "source": "tools/abi/install_abi_migration.py",
+  "baselineRed": true,
+  "candidateCases": 12,
+  "actualQueryPassed": true,
+  "correction": "Ignore complete single-quoted PowerShell here-string literal data only; keep executable commands before/after, direct child installers, expandable/unterminated strings, other executables and explicit dynamic evaluation conservative. No PID allowlist; atomic shared lock, closed-game, committed inputs, baseline hashes, protected inventory and ABI gates preserved.",
+  "inventoryTargetsUnchanged": 118,
+  "gameWrites": false,
+  "limitations": "Heuristic legacy-installer backstop, not proof arbitrary processes cannot write. Atomic shared lock and protected inventory remain mandatory. OS query is stubbed in synthetic regressions; actual read-only query also ran.",
+  "evidence": {
+    "externalFailureLogSHA256": "28a20f3082f3dcdf2ec24bc6a53cabb74fbc193affba2639fee60344acf66cbd",
+    "red": {
+      "passed": true,
+      "baselineRed": true,
+      "cases": [
+        {
+          "case": "offline here-string filename",
+          "baselineFalsePositiveReproduced": true
+        }
+      ],
+      "boundary": "Actual production no_other_installer; only OS inventory query stubbed. No process launched/stopped, no game or lock writes. Shared lock/closed-game/target hashes/protected inventory remain separate gates."
+    },
+    "green": {
+      "passed": true,
+      "baselineRed": false,
+      "cases": [
+        {
+          "case": "offline here-string filename",
+          "refused": false
+        },
+        {
+          "case": "expandable here-string remains conservative",
+          "refused": true
+        },
+        {
+          "case": "direct Python install",
+          "refused": true
+        },
+        {
+          "case": "direct PowerShell install",
+          "refused": true
+        },
+        {
+          "case": "direct rollback",
+          "refused": true
+        },
+        {
+          "case": "installer after literal data",
+          "refused": true
+        },
+        {
+          "case": "dynamic evaluation remains conservative",
+          "refused": true
+        },
+        {
+          "case": "installer before literal data",
+          "refused": true
+        },
+        {
+          "case": "non-PowerShell command stays conservative",
+          "refused": true
+        },
+        {
+          "case": "unterminated here-string stays conservative",
+          "refused": true
+        },
+        {
+          "case": "unrelated renderer",
+          "refused": false
+        },
+        {
+          "case": "own installer ancestors remain excluded",
+          "refused": false
+        }
+      ],
+      "boundary": "Actual production no_other_installer; only OS inventory query stubbed. No process launched/stopped, no game or lock writes. Shared lock/closed-game/target hashes/protected inventory remain separate gates."
+    }
+  },
+  "rollbackRegressionCases": 9,
+  "reviewer": "Sol self-review; no independent review claim"
+}
