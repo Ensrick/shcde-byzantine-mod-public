@@ -126,6 +126,7 @@ def main():
     report['material_baseline'] = 'R3 calibrated team branches; Sentinel pilot4, Icon Bearer pilot3, Hoplite/Vanguard pilot1; other owners proposed materials not adopted.'
     report['outputs'] += extra
     (HERE / 'visual_checks.json').write_text(json.dumps(report, indent=2) + '\n')
+    (HERE / 'receipt.json').write_text(json.dumps(report, indent=2) + '\n')
     (OUT / 'receipt.json').write_text(json.dumps(report, indent=2) + '\n')
     print('PASS: corrected all-color views, stock reference comparison and matched before/after.')
 

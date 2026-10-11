@@ -1,5 +1,5 @@
 {
-  "status": "Source color review only; material brightness unchanged; author verdict pending. No atlas export or game write.",
+  "status": "Corrected source materials; all eight colors; author source verdict pending. No atlas or game write.",
   "formula": "spriteRGB*((1-maskR)+maskR*resolvedDisplayedTeamRGB), applied in encoded PNG RGB",
   "palette_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\review\\team_depth_r65\\native_palette.json",
   "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
@@ -45,7 +45,7 @@
       0.129
     ]
   },
-  "material_baseline": "Frozen yellow_r1. Vanguard R132/R134 kite and R138 triangle; proposed R140/R141 excluded.",
+  "material_baseline": "R3 calibrated team branches; Sentinel pilot4, Icon Bearer pilot3, Hoplite/Vanguard pilot1; other owners proposed materials not adopted.",
   "checks": [
     {
       "case": "Sentinel_close",
@@ -237,6 +237,18 @@
       "unit": "Icon Bearer",
       "path": "C:\\CodexArtReviews\\team_color_standard_r3\\Icon_Bearer_all_colors.png",
       "sha256": "417b10811a081a7cfb29b89108ae77f4e483f7518ae5a39c8517543709c4f388"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\team_color_standard_r3\\before_after.png",
+      "sha256": "aaa2eab5db08a34a088a0990f4448795df27fcb2749199cf0c4caba6df8ca249"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\team_color_standard_r3\\native_reference_all_colors.png",
+      "sha256": "7490bc912e072fed1567167d954268fc370e6bbe973920589b600c72610928f9"
+    },
+    {
+      "path": "C:\\CodexArtReviews\\team_color_standard_r3\\native_facings.png",
+      "sha256": "9e7dfff71044dc2f423e5cf84a9aa76dd58e6eece0ed9cc48418cae54041304e"
     }
   ]
 }
