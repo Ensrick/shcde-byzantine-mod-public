@@ -1,0 +1,44 @@
+{
+  "schema": "byzantine_editor_scoped_publication/1",
+  "publishedAt": "2026-10-11T13:01:13.335895-05:00",
+  "scope": "E-03 managed section; S-EDITOR-01 child; S-GARRISON parts/remaining/S-GARRISON-01 child. Other blocks and manual notes preserved.",
+  "localBoardSHA256": "74317a5cee983149cff8dc79de1a055be9647e953ca9d47170195354d89bb036",
+  "iconProposalSourceCommit": "cef5d77dee",
+  "sdkDiagnosticSourceCommit": "05e84febf02b5bf5ff2289c36bd2e244798caaa4",
+  "issues": [
+    {
+      "id": "E-03",
+      "number": 6,
+      "title": "Troop placement menu spear icon has a mismatched outline and red selection dot",
+      "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/6",
+      "beforeSHA256": "947464192173dd1090c7da1ccb2ec11b248d16641362ee5d8f8b4d691f536dfe",
+      "afterSHA256": "39a5c7d38597fb0863815c379f0ae34a51ca88c685f34977dce64fa5c3a930e3",
+      "foreignTextSHA256": "6892f1f3902cd4306aa401daec89f11e5f94e30f0d2c04acafec6cac5947232f",
+      "state": "OPEN"
+    },
+    {
+      "id": "S-EDITOR",
+      "number": 20,
+      "title": "[S-EDITOR] Native editor and troop GUI",
+      "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/20",
+      "beforeSHA256": "69ef822632792d5e0d3f1eeca62286b431b794ab862930db394f18d725b20fe2",
+      "afterSHA256": "77b2159d468b6fb66c884bf0ee3fc770105c7c015d75c491943de67d207e0c26",
+      "foreignTextSHA256": "2bd5dca026309abd7edcc128ad1b7529618568a41f4f1e5c8bb66dfe10159d61",
+      "state": "OPEN"
+    },
+    {
+      "id": "S-GARRISON",
+      "number": 16,
+      "title": "[S-GARRISON] Imperial Garrison and eight-slot recruitment",
+      "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/16",
+      "beforeSHA256": "059c01fc7a08d43b44f569549438dd3abc56b07de221124040d4a58eb5ff7c8f",
+      "afterSHA256": "519d03211cd908c165b68dca5bf1facb8cabf3a009ef9f1c64864f22d5feb557",
+      "foreignTextSHA256": "c803037d9b11ca1f4589d2b1c345fa721280cd28710c1c70b3db9528cec50e81",
+      "state": "OPEN"
+    }
+  ],
+  "fullBoardPublished": false,
+  "allTitlesStatesBodiesReadBackExactly": true,
+  "foreignBlocksAndManualNotesPreserved": true,
+  "recovery": "All three edits/readbacks completed; receipt timestamp initially refused because Python tzdata was absent. This receipt was recovered through another exact readback, with no second mutation."
+}
