@@ -1,0 +1,453 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-11T17:47:16.069235+00:00",
+  "unit": "hospitaller",
+  "request": "Correct rejected R20 sword-side up/out carry; secure narrow collar and both mantle front ends with native physics; preserve other motion and approved appearance.",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_body_b/inspection_precloth.blend",
+    "sha256": "ebe12f279441cca58dde348b69d1fff704b40e058e05d358ba46914c540e0407",
+    "reason": "Exact R20 action-specific source rejected only for sword-side carry/front fastening; retained source human motion, timing and approved R16 appearance."
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Sword_Idle"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/donor_alert_review/original_walk_00.jpg",
+        "sha256": "28212937654f4fa5b2c3e07b011bcabfa3e361d37711a243850b1f6dd201fb9f",
+        "opened": true,
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "views": [
+          "front",
+          "right",
+          "rear",
+          "left",
+          "quarter"
+        ],
+        "phases": [
+          "complete_original_cycle"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/donor_alert_review/original_walk_01.jpg",
+        "sha256": "7958ae26b7ed7a4f5fbdf1c0bf7197e28ff576257084f310e85de89a830c111f",
+        "opened": true,
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "views": [
+          "front",
+          "right",
+          "rear",
+          "left",
+          "quarter"
+        ],
+        "phases": [
+          "complete_original_cycle"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/donor_alert_review/original_walk_02.jpg",
+        "sha256": "116975a6d0b4160a3203ec028732a56d8ae0920f26067aa5e758483440c18093",
+        "opened": true,
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "views": [
+          "front",
+          "right",
+          "rear",
+          "left",
+          "quarter"
+        ],
+        "phases": [
+          "complete_original_cycle"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/donor_alert_review/original_walk_03.jpg",
+        "sha256": "5898a096b45116fcecd81fc325682b3792a7536da8f35db9eadb4c5d882dbb9c",
+        "opened": true,
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "views": [
+          "front",
+          "right",
+          "rear",
+          "left",
+          "quarter"
+        ],
+        "phases": [
+          "complete_original_cycle"
+        ]
+      }
+    ],
+    "equipment_mismatch": "Unshielded source; only restrained whole-body idle variation used. Native sword-up carry and supported shield fitted separately.",
+    "adaptation_plan": "Preserve original fists, wrists and sockets. Fit native sword-up/shield carry separately; retain full source sprint order with bounded retiming, or restrained source-backed whole-body idle variation. Check saved equipped phases and frozen cloth independently."
+  },
+  "allowed_changes": [
+    "Connected native right-arm carry direction and small sprint elbow fold; fresh native garments with stable collar and paired front-end fastening."
+  ],
+  "protected_details": [
+    "All original source assets/actions, other body channels, wrists/fists, sockets, limits, R19 walk and R16 appearance."
+  ],
+  "candidate": {
+    "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_cloth_d/inspection_frozen.blend",
+    "sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "cycle_start",
+    "complete_cycle",
+    "cycle_return"
+  ],
+  "evidence": [
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/clothed_chronology_00.jpg",
+      "sha256": "3aee20e2fd54227c99cff6f1dce04bca64f18ac9078362a3eae79c3463cb5f67",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/clothed_chronology_01.jpg",
+      "sha256": "e35f9f9708f0b85dbf484886b01cf95f6ff0b56d754a56c589658bf7296e5319",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/clothed_chronology_02.jpg",
+      "sha256": "9e6a9972cc65fcb0eade024722f61a14f9ea771c2db36af2b8710153e8b3c0dc",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/clothed_chronology_03.jpg",
+      "sha256": "f86f7f88ba92acf75d1fd260b3e7cccded1c2ab7407b63126b660a5cf0066139",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/clothed_chronology_04.jpg",
+      "sha256": "b52d0f4c4a2d978c14358914c2135d51ffd596f47ebf8644318b5b1c9434b085",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/clothed_chronology_05.jpg",
+      "sha256": "1b07797c0b6edf7d23fc5193879fd2b6472f7d2c1faef14118de2c0967d1f617",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/clothed_chronology_06.jpg",
+      "sha256": "509496abe3adeaf48c30eb7dc0a6347f735a683d70ba134eb7dca84414c423b7",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/bare_chronology_00.jpg",
+      "sha256": "66123f7c0789662eeee880cf35e9c71ac1179ea2597e3d7fda7be4c0ec3a7d41",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/bare_chronology_01.jpg",
+      "sha256": "bbd05396b8ba72517b0837bf52c9bc4ffbf4f0bfecffaea78ecdda45f5d77d29",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/bare_chronology_02.jpg",
+      "sha256": "c17653be4e8be5e0d6dea3aa37348c5d2886431410d510553b265c4ab0d993da",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/bare_chronology_03.jpg",
+      "sha256": "a4844e73b872ef185985b637cc5cc4fd30c976d13e548e52bd68543ccb86a7c4",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/bare_chronology_04.jpg",
+      "sha256": "f52d6282c3a672c4987b360675242228d48e5ff1e25859467088a2db183ef577",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/bare_chronology_05.jpg",
+      "sha256": "3b1a7c47eb8faf5e91e6df337dc74e08d8538fa29d5ba044f5872d8942a5cfa6",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_media_d/bare_chronology_06.jpg",
+      "sha256": "6845446c3dc0b4c537aaee0720292b6171e3832ed1275c84e361e024a485bbb3",
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 241,
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_cloth_d/audit.json",
+        "sha256": "44dc35b5c00f0dc3729cefb37dc9f9cedad789dadcbed01825239390185f7e92"
+      },
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "values": {
+        "preserved": 1
+      },
+      "limitations": "Saved actual original assets and native controls."
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 241,
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_cloth_d/audit.json",
+        "sha256": "44dc35b5c00f0dc3729cefb37dc9f9cedad789dadcbed01825239390185f7e92"
+      },
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "values": {
+        "loop_matrix_error": 3.5762786865234375e-07
+      },
+      "limitations": "Connected native controls, not universal clinical ROM."
+    },
+    {
+      "category": "blade_side",
+      "status": "pass",
+      "sample_count": 241,
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_body_c/carry.json",
+        "sha256": "d58781bce3268c628c746c13b789f4b16803994a484bda424ff8cf62fe1acef0"
+      },
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "values": {
+        "minimum_outward": 0.23723448812961578
+      },
+      "limitations": "Signed blade direction, separate from collisions."
+    },
+    {
+      "category": "mantle_attachment",
+      "status": "pass",
+      "sample_count": 121,
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_cloth_d/fastening.json",
+        "sha256": "60cea9fa87328c83373f34e34beea762bb1dedad5129d995016efc7b04637515"
+      },
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "values": {
+        "maximum_drift": 7.378708346550411e-07
+      },
+      "limitations": "Original garment topology and sewn torso coordinates."
+    },
+    {
+      "category": "contact_geometry",
+      "status": "fail",
+      "sample_count": 13,
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-carry-fastening-r21-20261011/alert_cloth_d/audit.json",
+        "sha256": "44dc35b5c00f0dc3729cefb37dc9f9cedad789dadcbed01825239390185f7e92"
+      },
+      "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+      "values": {
+        "body_equipment_clear": 1,
+        "cloth_clear": 0
+      },
+      "limitations": "Actual sampled surfaces; global cloth contacts remain separate."
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+    "reviewer": "Codex self-review",
+    "observations": [
+      "Opened all14 final chronology pages, covering81 phases in all6 views with mantle/cloak ON and OFF.",
+      "The blade stays up/out on the sword-arm side in front/right/quarter views; original fist-relative sword and shield are retained, with no visible wrist reversal.",
+      "The neckline and paired front mantle ends remain seated; free cloak hem/panels show modest headwind movement rather than wholesale mantle detachment.",
+      "The idle body motion remains subtle. Sampled physical garment contacts and unmatched cloth endpoint shapes remain explicit, not a clearance or seamless-loop pass."
+    ],
+    "remaining_defects": [
+      "Actual sampled garment/body/arm contacts remain nonzero; attachment retention is not global cloth clearance.",
+      "Native cloth first/last and stride-cycle shapes do not match exactly; periodic cloth joins remain unfinished.",
+      "Alternate shields/cosmetics, final native action-bank mapping/travel/joins/export/game and author acceptance remain unverified."
+    ]
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "9bb0af79f96cb3122ab2977a45b9d9655d0f62b505305442d4664efef1628418",
+    "evidence": null
+  },
+  "id": "hospitaller_r21_alert",
+  "rejected_baseline": {
+    "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_c/inspection_frozen.blend",
+    "sha256": "d9bcb7e3221d24e3da5ea6ec2cfeddebc8d639bad387e40e8c68391680c554a7"
+  }
+}
