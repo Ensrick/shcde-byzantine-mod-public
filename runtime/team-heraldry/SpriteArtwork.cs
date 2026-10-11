@@ -68,6 +68,7 @@ namespace ByzantineTeamHeraldry
         {
             if (texture == null) throw new ArgumentNullException(nameof(texture));
             LoadRegistry();
+            Prune();
             Pair p;
             if (pairs.TryGetValue(Hash(bytes), out p))
             {
@@ -77,16 +78,37 @@ namespace ByzantineTeamHeraldry
             }
             return texture;
         }
+        public static void Prune()
+        {
+            var deadTextures = new List<Texture2D>();
+            foreach (var entry in declared) if (entry.Key == null) deadTextures.Add(entry.Key);
+            foreach (var normal in deadTextures)
+            {
+                Texture2D white;
+                if (whites.TryGetValue(normal, out white)) UnityEngine.Object.Destroy(white);
+                whites.Remove(normal); declared.Remove(normal);
+            }
+            var deadFrames = new List<Sprite>();
+            foreach (var entry in frames)
+                if (entry.Value.Normal == null || entry.Value.Normal.texture == null) deadFrames.Add(entry.Key);
+            foreach (var key in deadFrames)
+            {
+                Frame f = frames[key];
+                if (f.White != null) UnityEngine.Object.Destroy(f.White);
+                frames.Remove(key);
+            }
+        }
         private static Texture2D White(Texture2D normal, Pair p)
         {
             if (p.Failure != null) throw p.Failure;
             Texture2D texture;
             if (whites.TryGetValue(normal, out texture) && texture != null) return texture;
-            byte[] png = File.ReadAllBytes(p.Path);
-            if (Hash(png) != p.Hash) throw new InvalidDataException("Heraldry white page hash changed");
-            texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            texture = null;
             try
             {
+                byte[] png = File.ReadAllBytes(p.Path);
+                if (Hash(png) != p.Hash) throw new InvalidDataException("Heraldry white page hash changed");
+                texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
                 if (!texture.LoadImage(png, true) || texture.width != p.Width || texture.height != p.Height)
                     throw new InvalidDataException("Invalid heraldry white page");
                 texture.name = normal.name + "_yellow_artwork";

@@ -168,6 +168,14 @@
           "acceptance": "Gold artwork becomes white only for resolved displayed yellow; other team colors keep gold and existing white designs stay white. Metal equipment/armor trim/fittings remain unchanged. Cover all current actions, shapes and selected banks, preserve timing/pivots/masks/scales, review source then accept the installed result separately."
         },
         {
+          "id": "U-SEN-12",
+          "title": "Arrow-death arrow and blood visibility",
+          "status": "open",
+          "required": true,
+          "evidence": "2026-10-11 author reports missing chest arrow and possibly blood on backward bow death. art/team_heraldry/game_r4/sentinel_death/README.md records exact Units0.1.68/Sentinel atlas/log capture:70 stable files. Installed final arrow sprites visibly retain arrow/blood in all7 banks/8 facings. Actual compiled installed selectors pass7000 complete death/corpse cases from shooting. Live symptom not reproduced at the native/Unity boundary; bounded final-assignment/clipping/fade observer prepared for R4, not installed. No speculative motion/attachment edit, no game write; source approvals preserved. Diagnosis and author live verdict OPEN.",
+          "acceptance": "Author verifies backward bow death with visible chest arrow and final blood on the corrected exact installation; trace actual selected frame/material/cutoff/fade and preserve approved motion, corpse timing, other actions and units."
+        },
+        {
           "id": "U-SEN-01",
           "title": "Approved current-look source set",
           "status": "staged",

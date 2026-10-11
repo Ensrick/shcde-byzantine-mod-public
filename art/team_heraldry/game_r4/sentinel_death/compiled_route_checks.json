@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "cases": 7000,
+  "version": "0.1.68.0",
+  "installedSHA256": "c86d8818fe18c770f77c66844a7586f878415f228d831b11f8604eddda3bb287",
+  "frameTableSHA256": "baf914e6fa5f0bff54f62980e5836d6472fa01cf109e00e2153651c181a0b51c",
+  "compiledMethods": [
+    "Int32 ArtSlot(Int32, Int32, Int32, Int32, System.Func`2[System.Int32,System.Boolean])",
+    "Int32 ArtSlot(Int32, Int32, Int32, Int32, Int32, Boolean, System.Func`2[System.Int32,System.Boolean])",
+    "Int32 ArtSlot(State ByRef, Int64, Int32, Int32, Int32, Int32, Int32, System.Func`2[System.Int32,System.Boolean])",
+    "Int32 ArtSlot(State ByRef, Int64, Int32, Int32, Int32, Int32, Int32, Boolean, Int32, System.Func`2[System.Int32,System.Boolean], Int32)"
+  ],
+  "coverage": "All seven patterns, eight facings,24 phases plus corpse, native111/113/114/115/116, entered from initialized ranged shot with living target",
+  "limits": "Native identity/AI reads, callback invocation, Mono lifecycle, material/cutaway and final Unity output are not exercised; author live report remains open"
+}

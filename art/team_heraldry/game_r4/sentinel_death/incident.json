@@ -1,0 +1,22 @@
+{
+  "collected_utc": "2026-10-11T23:21:32.557845+00:00",
+  "source_commit": "49f2309e2fe17a267521c27c4265182b724ff4a0",
+  "report": "Somehow the Sentinel in-game dying to arrow doesn't seem to have an arrow in him on death, possibly missing blood too.",
+  "session_boundary": "Existing log; no game launch or input by this collector.",
+  "capture_sha256": "9efc4685df415f7f34235131181c483fc423c873b200e69dc81202054546b4eb",
+  "preserved_files": 70,
+  "assembly_sha256": "c86d8818fe18c770f77c66844a7586f878415f228d831b11f8604eddda3bb287",
+  "sheet_sha256": {
+    "installed_deaths.png": "ca6a191aee35d0e20c0b17d2417b1c696d74703ae89ca340cd394239b1cf7b13",
+    "installed_arrow_all_banks.png": "122f9916d97c414b99dd5fded7a2575b97193a4d73039374777868e90a2ccd57"
+  },
+  "status": "Open author live report; no missing export reproduced; no correction installed",
+  "clarification": "Backward with bow",
+  "observed": "Installed arrow and blood present in all seven banks/eight final facings; actual compiled selectors retain all7000 death/corpse cases.",
+  "hypotheses": [
+    "Live clipping/fade",
+    "Visibility at game scale",
+    "Session/asset lifecycle or later renderer overwrite"
+  ],
+  "unverified": "Actual live final output and causal reproduction; observer prepared only, source motion preserved"
+}

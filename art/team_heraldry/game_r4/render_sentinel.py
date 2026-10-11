@@ -39,6 +39,20 @@ def read(path, *args, **kwargs):
         new = "    sys.modules['r4_sentinel_hooks'].field(board,item)\n" + old
         assert code.count(old) == 1
         code = code.replace(old, new)
+        if a.route != 'r82':
+            # Materials alone change. Reuse the immutable, approved evaluated
+            # poses/bounds/shadow meshes even for the first pattern. All original
+            # source, camera, render, mask and rendered-pose checks still run.
+            canonical = {'r66': 'sentinel_game_ready_r66',
+                         'r67': 'sentinel_game_ready_r67',
+                         'r70': 'sentinel_game_ready_r70',
+                         'r72': 'sentinel_axe_acceleration_r71',
+                         'r77': 'sentinel_game_ready_r77'}[a.route]
+            old = "    if args.pattern>1:\n        base=args.out.parent/'pattern_1'/'raw'/args.block\n"
+            new = ("    if True:\n        base=args.out.parent/'pattern_1'/'raw'/args.block\n"
+                   + f"        base=Path('D:/CodexArtReviews/{canonical}/pattern_1/raw')/args.block\n")
+            assert code.count(old) == 1
+            code = code.replace(old, new)
     return code
 Path.read_text = read
 filename = UNIT / ('game_ready_' + a.route) / ('render_sweep.py' if a.route == 'r67' else 'render.py')
