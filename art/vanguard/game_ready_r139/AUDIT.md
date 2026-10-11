@@ -124,3 +124,28 @@ R140 is a separate proposed 3D-material correction (.55 instead of .80 team
 region gain, same mask/texture/light/pose). R141 is the separate triangular
 shield rear/diagonal-source correction. Both require actual image inspection
 and author review before sprite export. No new live acceptance is claimed.
+
+## First installed correction: gait-only .67
+
+Installed October11 at13:10 America/Chicago from84ecbb54b911; exact receipt
+[install_receipt.json](install_receipt.json). The two-file correction changes
+only gait selection and capped route observations. Whole27-assembly native
+ABI/readback passes,137 Vanguard assets and4588 nonowned plugin/config files
+are unchanged. Source/runtime review boundaries above remain applicable.
+Normal speed -> walk; faster configured base speed -> run; restoring normal
+speed -> walk is the first author test. Actual tile speed/stat changes are not
+part of this correction. Author result is pending; no original issue closes.
+
+The extra immediate whole-candidate gate mistakenly targeted the installed
+baseline. Its expected-hash assertion failed, but orchestration continued.
+Actual installer candidate binding and post-install whole ABI/readback passed.
+This failure and the fail-closed exact-target/checked sequence correction are
+preserved in [DEPLOYMENT_GATE_REVIEW.md](DEPLOYMENT_GATE_REVIEW.md). It is not
+retroactively relabeled a passing preinstall check.
+
+R140 darker 3D source materials and R141 matching rear/continuous diagonal
+source shader now have inspected image comparisons, awaiting author review.
+R141 rejects its hidden-geometry, UV-seam and clipped-stripe probes; only R4 is
+offered for review. This is not a sprite export or installed art correction.
+Old throw/climb/death coverage remains RED, suspected melee routing needs the
+author's next trace, and finite ammo/Arsenal remain unimplemented in the game.

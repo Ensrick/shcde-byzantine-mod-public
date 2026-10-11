@@ -1,0 +1,39 @@
+{
+  "gate_target_negatives.json": {
+    "passed": true,
+    "actualBadReportRejected": [
+      {
+        "case": "baseline falsely called candidate",
+        "reason": "Exact candidate was not analyzed once"
+      },
+      {
+        "case": "incomplete stack count",
+        "reason": "Incomplete whole-stack target coverage"
+      }
+    ],
+    "actualInstalledReportAccepted": true
+  },
+  "gate_sequence_negative.json": {
+    "passed": true,
+    "realFailedChildExit": 7,
+    "laterCommandNeverInvoked": true,
+    "gameWrites": false
+  },
+  "gate_result.json": {
+    "passed": true,
+    "mode": "installed readback",
+    "candidateSHA256": "9773471b01a79776bff8b180652b0914fbef002f29afd14050d88bc3ed96d0b9",
+    "wholeABI": {
+      "Targets": 27,
+      "Broken": 0,
+      "Errors": 0,
+      "Warnings": 5
+    },
+    "exactCandidateTargetCoverage": true,
+    "vanguardAssetsUnchanged": 137,
+    "dependencyReceiptSHA256": "b552aa30968cf90d3e03bc457c5ecc8360169ced3ade9e2043bb3a3c2488a991",
+    "scopeReceiptSHA256": "5615d2521bf4d0df620d19aa549c2a350bccfc4bddd5547eaf8d05d1323ebda8",
+    "gameWrites": false,
+    "authorAcceptance": "pending; full incident remains open"
+  }
+}

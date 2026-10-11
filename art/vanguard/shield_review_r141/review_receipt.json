@@ -1,0 +1,139 @@
+{
+  "state": "PROPOSED; author source review pending; no sprite export/install",
+  "source3DReceipt": {
+    "state": "PROPOSED shield-source correction; author review pending; no sprite export/install",
+    "source": {
+      "kit": "rest_javelin",
+      "path": "C:\\CodexArtReviews\\vanguard-r129\\rest_javelin_spathion_r129.blend",
+      "sha256": "56dfb3766c6c37bdc4781527f89bbf4256c4591387dc22bf1099ffebadc6f830"
+    },
+    "pattern": "diagonal_white",
+    "camera": "Identical orthographic front/rear shield cameras at original rigid mount",
+    "brightnessGain": 0.8,
+    "changes": {
+      "rear_faces": 265,
+      "rear_material": "R141_OriginalKiteRear",
+      "original_rear": "Kite_Shield_Back_R125_R134",
+      "original_rear_texture": [
+        "Kite_Shield_wood_neutral_R13"
+      ],
+      "maximum_uv_projection_distance_metres": 0.11219209432601929,
+      "preserved_donor_materials": [
+        "CatShield_Cataphract_Shield_Leather",
+        "CatShield_Cataphract_Shield_Steel",
+        "CatShield_Cataphract_Shield_Team"
+      ],
+      "front_wear_texture_preserved": "sheffrator_shield_team_1024",
+      "continuous_stripe_reference": {
+        "key": "diagonal_white",
+        "source": "art/vanguard/appearance_r125/artwork/diagonal_white.png",
+        "sourceSHA256": "810c94f2d2e52c7ef6d41467d653a6be4369b4a3689d4d72b48da3136e0e15a0",
+        "imageSize": [
+          512,
+          1024
+        ],
+        "slopeUV": 0.24812081503347982,
+        "phaseUV": 0.15807396587702305,
+        "periodUV": 0.119140625,
+        "paintRatio": 0.5737704918032787,
+        "paintLinearRGB": [
+          0.83879901174074,
+          0.8307698767746546,
+          0.7156935005064807
+        ],
+        "maximumInteriorLineResidualPixels": 0.5221078231375031,
+        "sourceInteriorSamples": 171,
+        "method": "Interior alpha boundary least-squares, center-line period/width and opaque paint median; physical 3D source projection retained."
+      },
+      "stripe_projection": "Measured original kite stripe direction/phase/width/color extended continuously beyond donor silhouette; unscaled physical carrier coordinates"
+    },
+    "bodyGeometryRigSourcePreserved": true,
+    "images": [
+      {
+        "name": "original_kite_front_neutral.png",
+        "sha256": "a36586e122e8560180a189fa1965fb234f44bb58a08f6cbaa0dde0cd91f97b26"
+      },
+      {
+        "name": "original_kite_front_mask.png",
+        "sha256": "448d06b552ea8f0cdf58c2f13149e5ce4cf384221f8dc092faf5699805e30106"
+      },
+      {
+        "name": "original_kite_rear_neutral.png",
+        "sha256": "b6221baef65aeaa70c4822a071521c62670b132ed69680e2878a8550ad7f4130"
+      },
+      {
+        "name": "original_kite_rear_mask.png",
+        "sha256": "a7999f678ec0f7697d796e642457e024cde04fc8e670e583063cb21fc17e7f5b"
+      },
+      {
+        "name": "installed_triangle_front_neutral.png",
+        "sha256": "6094eebd63c9a97f7e8af7eb49b4033d37a1328724ceb4ac2d4acde0a6be80a9"
+      },
+      {
+        "name": "installed_triangle_front_mask.png",
+        "sha256": "7c56cf3d733fb7b7c723be9c9fa5c362506bbf8160f7c8c4a13a425bd15c5813"
+      },
+      {
+        "name": "installed_triangle_rear_neutral.png",
+        "sha256": "175130acc603e16295630b15f6fb7a55f6ba0467aaf637c13860afc0a7650c8e"
+      },
+      {
+        "name": "installed_triangle_rear_mask.png",
+        "sha256": "c5b34ff5f186440586d7cf7f7b4d1f66f3e4850424f16cee79643a4a075c89d1"
+      },
+      {
+        "name": "corrected_triangle_front_neutral.png",
+        "sha256": "0197f283bb257af31041fb8afbb7891d947cb608a95dd7e59f89e70ad11777ee"
+      },
+      {
+        "name": "corrected_triangle_front_mask.png",
+        "sha256": "67cbd2bdb9526951f553fcb6534b7e4bf9947d826e0358fee5b09b4fb8b1d9de"
+      },
+      {
+        "name": "corrected_triangle_rear_neutral.png",
+        "sha256": "51c9bea4e1d8377f8cbb40a57cd1c8e008624a01ff6a23fa74252f581990905c"
+      },
+      {
+        "name": "corrected_triangle_rear_mask.png",
+        "sha256": "a2e4468e990019dbc9359d27c55b8460d1cf44d5f082805da96265f706b333c7"
+      }
+    ],
+    "limits": "White diagonal proof only. Gold stripes use their own original kite material; other paintings retain their approved donor front. Complete action/facing export pending."
+  },
+  "formula": "mainRGB*((1-maskR)+maskR*paletteRGB)",
+  "images": [
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r141-render-r4\\original_kite_front_red.png",
+      "sha256": "b633bf392149e48f98da74aaaaeeac53f814fac6e4cc4106b2257106914800e5"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r141-render-r4\\original_kite_rear_red.png",
+      "sha256": "b60b9f0619a7a3d133bf9f7ded9930e119a30076caf68f2d27590e1acfb901a9"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r141-render-r4\\installed_triangle_front_red.png",
+      "sha256": "b7807a9089314a17aae950ad07fa1ea145430f261082fe3f558214506e05e05a"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r141-render-r4\\installed_triangle_rear_red.png",
+      "sha256": "a3657b164ad22a704bb9e3c2b5d8ce905dcf23ad56ebf218c6b2615325bc002a"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r141-render-r4\\corrected_triangle_front_red.png",
+      "sha256": "0e69e83cdbcbbfa47448946e37bcecf651a08ee418fda60852e7e8b30c4ffda6"
+    },
+    {
+      "path": "D:\\CodexArtWork\\vanguard-r141-render-r4\\corrected_triangle_rear_red.png",
+      "sha256": "afd63d88965cb6a59142271932b2725a8c26d645738647e5fca4377be0f656a2"
+    }
+  ],
+  "sheet": "D:\\CodexArtWork\\vanguard-r141-render-r4\\shield_comparison.png",
+  "sheetSHA256": "a96dcd6d7645d58bdf270f963d823fa72a18d0f763439f1e47277756999d0355",
+  "selfReview": "Sol visually inspected the actual R4 red front/rear sheet: stripe direction and width match the original kite; no clipped top stripe islands; rear uses original dark wood/team material and grain. Existing donor strap/hardware and front wear details retained. Source proposal only, author verdict pending.",
+  "rejectedProbes": [
+    "R1 triangle hidden by inherited visibility; no usable preview.",
+    "R2 triangle front kite UV projection introduced wear seams; replaced with retained donor front wear UV.",
+    "R3 copied source silhouette clipped stripe ends near triangle top; replaced with measured continuous 3D interior stripe field."
+  ],
+  "limits": "White stripes and rear only. Gold-stripe/all-paint/action/facing banks remain pending. Existing actor, rig, pose and rigid shield fit preserved."
+}

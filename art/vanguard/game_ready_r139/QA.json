@@ -1,0 +1,22 @@
+{
+  "version": "0.1.67",
+  "scope": "Gait-only corrected installation, full Vanguard FAILED/OPEN",
+  "candidateSHA256": "9773471b01a79776bff8b180652b0914fbef002f29afd14050d88bc3ed96d0b9",
+  "authorVerdict": "pending",
+  "checks": {
+    "Normal settings use walk in eight directions": "pending author test",
+    "Faster configured base speed uses run": "pending author test",
+    "Restored normal settings return to walk": "pending author test",
+    "Save/load and new placement keep gait rule": "pending author test",
+    "Stock Skirmisher unchanged": "pending author test"
+  },
+  "knownUnfixed": [
+    "Spawn0/finite3/depot-only ammo",
+    "Placeable Arsenal/native building menu",
+    "Current throw/climb/death banks",
+    "Suspected melee final output",
+    "Deeper team tint",
+    "Matching triangular rear and stripes"
+  ],
+  "previewApproval": "R140/R141 source comparisons awaiting author verdict; not installed"
+}

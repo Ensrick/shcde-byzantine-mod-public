@@ -1,6 +1,6 @@
 {
   "schema": "vanguard-r137-current/1",
-  "state": "INSTALLED R138 / FAILED AUTHOR LIVE REVIEW 2026-10-11 / R139 AUDIT",
+  "state": "INSTALLED R139 GAIT-ONLY .67 / FULL VANGUARD FAILED LIVE REVIEW / ART PROPOSALS",
   "authorApproval": "art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json",
   "finishedR135Banks": 108,
   "expectedR135Banks": 108,
@@ -43,8 +43,8 @@
   "digQueuePID": null,
   "nativeTriangleLibraryInspection": "Actual projected front geometry inspected:180 team faces/137 boundary edges/76-point exterior. Alpha-preserving red review inspected for7 paintings. Isolated gear only; not actor fit or in-game acceptance.",
   "nativeTriangleLibraries": "All9 triangular paint libraries and117 full actor/action banks rendered; actual18 production-reader overlays have3288 identical native keys each. Installed byte/key/page readback passes. No whole-unit acceptance.",
-  "currentLiveDLLSHA256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
-  "currentLiveVersion": "0.1.66",
+  "currentLiveDLLSHA256": "9773471b01a79776bff8b180652b0914fbef002f29afd14050d88bc3ed96d0b9",
+  "currentLiveVersion": "0.1.67",
   "runtimeCandidateCurrent": true,
   "runtimeRebase": "Exact Sentinel R80 selector retained;825 nonowned compiled methods unchanged,22 scoped Vanguard methods changed. Whole26-assembly native ABI passes with0broken/0errors/5existingwarnings. Actual118 installed targets verified; author live acceptance pending.",
   "runtimeRebaseSource": "3132995fe58c6879d65f24795ea324fa53df60c8",
@@ -53,7 +53,7 @@
   "expectedDigBanks": 9,
   "finishedTriangleBanks": 117,
   "expectedTriangleBanks": 117,
-  "currentDelivery": "art/vanguard/game_ready_r138/DELIVERY.md",
+  "currentDelivery": "art/vanguard/game_ready_r139/DELIVERY.md",
   "exportActive": false,
   "exportComplete": true,
   "packageComplete": true,
@@ -65,5 +65,23 @@
   "installerGuardReview": "art/vanguard/game_ready_r138/evidence/installer_process_guard_review.json",
   "installReceipt": "art/vanguard/game_ready_r138/install_receipt.json",
   "failedLiveReview": "art/vanguard/game_ready_r139/AUDIT.md",
-  "correctionInstalled": false
+  "correctionInstalled": true,
+  "correctionInstallReceipt": "art/vanguard/game_ready_r139/install_receipt.json",
+  "gaitAuthorQA": "art/vanguard/game_ready_r139/QA.json",
+  "gaitCorrection": {
+    "sourceCommit": "84ecbb54b9110a7c6b03418b162c538462e1031d",
+    "preservedMethods": 887,
+    "changedCallers": 2,
+    "wholeABI": {
+      "Targets": 27,
+      "Broken": 0,
+      "Errors": 0,
+      "Warnings": 5
+    },
+    "authorAcceptance": "pending"
+  },
+  "artProposals": [
+    "art/vanguard/team_review_r140/review_receipt.json",
+    "art/vanguard/shield_review_r141/review_receipt.json"
+  ]
 }

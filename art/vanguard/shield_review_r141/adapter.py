@@ -4,13 +4,39 @@ Rigid equipment only. Preserve the approved fit, board, boss, straps and pose.
 The actual original kite material/painting is reused, not an edited bitmap.
 """
 from pathlib import Path
-import importlib.util
+import hashlib, importlib.util, json
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import barycentric_transform
 
 H=Path(__file__).resolve().parent
+
+def continuous_stripes(material,pattern):
+ """Extend measured interior paint, not the donor silhouette's clipped alpha."""
+ row=next(r for r in json.loads((H/'stripe_reference.json').read_text()) if r['key']==pattern)
+ assert hashlib.sha256((H.parents[2]/row['source']).read_bytes()).hexdigest()==row['sourceSHA256']
+ nt=material.node_tree;n=nt.nodes;l=nt.links
+ split=n.new('ShaderNodeSeparateXYZ');split.name='R141_StripeCoordinates'
+ l.new(n['R125_PaintOffset'].outputs[0],split.inputs[0])
+ def math(label,op,first,second):
+  node=n.new('ShaderNodeMath');node.name='R141_'+label;node.operation=op
+  for i,value in enumerate((first,second)):
+   if isinstance(value,(float,int)):node.inputs[i].default_value=value
+   else:l.new(value,node.inputs[i])
+  return node.outputs[0]
+ image_y=math('ImageY','SUBTRACT',1,split.outputs['Y'])
+ slope=math('InteriorSlope','MULTIPLY',split.outputs['X'],row['slopeUV'])
+ field=math('UnclippedField','SUBTRACT',image_y,slope)
+ field=math('InteriorPhase','SUBTRACT',field,row['phaseUV'])
+ field=math('Period','DIVIDE',field,row['periodUV'])
+ field=math('Repeat','FRACT',field,0)
+ alpha=math('PaintWidth','LESS_THAN',field,row['paintRatio'])
+ color=n.new('ShaderNodeRGB');color.name='R141_OriginalPaintColor'
+ color.outputs[0].default_value=(*row['paintLinearRGB'],1)
+ l.new(alpha,n['R125_PaintedLeather'].inputs[0]);l.new(alpha,n['R125_TeamRegion'].inputs[1])
+ l.new(color.outputs[0],n['R125_PaintGrain'].inputs[2])
+ return row
 
 def module(name,path):
  spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -83,13 +109,25 @@ def apply(pattern,gear):
    paint.data[i].uv=((p.x+.260509759)/.521019608,(p.z+.815146685)/1.163746745)
   front=material(1,'OriginalKiteDiagonal_'+pattern)
   assert front.get('paint_pattern')==pattern,('Kite painting must be set first',front.get('paint_pattern'),pattern)
+  # The donor board has its own UV islands. Retain its neutral surface wear
+  # there; projecting the original kite's UV islands onto the front introduced
+  # visible seams. Only heraldic painting uses the common physical projection.
+  donor=data.materials[0];nt=front.node_tree
+  donor_tex=donor.node_tree.nodes['Image Texture']
+  wear=nt.nodes.new('ShaderNodeTexImage');wear.name='R141_PreservedDonorWear';wear.image=donor_tex.image
+  uv=nt.nodes.new('ShaderNodeUVMap');uv.uv_map=next(u.name for u in data.uv_layers if u.active_render)
+  nt.links.new(uv.outputs['UV'],wear.inputs['Vector'])
+  nt.links.new(wear.outputs['Color'],nt.nodes['R125_TeamTint'].inputs[1])
+  nt.links.new(wear.outputs['Color'],nt.nodes['R125_PaintGrain'].inputs[1])
+  report['front_wear_texture_preserved']=wear.image.name
+  report['continuous_stripe_reference']=continuous_stripes(front,pattern)
   data.materials[0]=front
   # Suppress only the obsolete donor stripe surface, never board/boss/straps.
   previous_refresh=gear.refresh
   def refresh():
    result=previous_refresh();gear.objects['paint'].hide_render=True;return result
   gear.refresh=refresh;gear.refresh()
-  report['stripe_projection']='Exact original kite shader/artwork, direction and physical stripe widths; unscaled physical carrier coordinates'
+  report['stripe_projection']='Measured original kite stripe direction/phase/width/color extended continuously beyond donor silhouette; unscaled physical carrier coordinates'
  gear.correction_receipt=report
  return gear
 
