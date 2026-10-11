@@ -1,0 +1,1130 @@
+{
+  "status": "ACTUAL SOURCE241-PHASE COVERAGE WARNINGS, NOT VISIBLE-HOLE CERTIFICATION",
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "external_receipt": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\audit_join\\annular_source_full_v2\\annular.json",
+  "external_receipt_sha256": "619c31b76e7f6ca7c61f80dd8b13492ffe48da71c31bba7f502c3f0761b37901",
+  "phases": 241,
+  "selected_records": [
+    {
+      "phase": 240.0,
+      "side": "l",
+      "shoulder": [
+        0.2140451818704605,
+        0.09969042241573334,
+        1.2640796899795532
+      ],
+      "elbow": [
+        0.28738561272621155,
+        0.012021541595458984,
+        1.0604259967803955
+      ],
+      "wrist": [
+        0.15209439396858215,
+        -0.15817049145698547,
+        1.0082364082336426
+      ],
+      "rings": [
+        {
+          "offset_m": -0.06,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.031571678489324656,
+          "first_hit_radius_max_m": 0.12222351306866937,
+          "first_hit_radius_mean_m": 0.06825551407754665
+        },
+        {
+          "offset_m": -0.04,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.0309721678197643,
+          "first_hit_radius_max_m": 0.11903124824959435,
+          "first_hit_radius_mean_m": 0.06528444262496075
+        },
+        {
+          "offset_m": -0.02,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.03153176258129054,
+          "first_hit_radius_max_m": 0.11396280076561237,
+          "first_hit_radius_mean_m": 0.06759818958897255
+        },
+        {
+          "offset_m": 0.0,
+          "rays": 32,
+          "hits": 31,
+          "missing_angles_deg": [
+            90.0
+          ],
+          "source_face_evidence_at_selected_phases": [
+            {
+              "angle_deg": 90.0,
+              "origin": [
+                0.28738561272621155,
+                0.012021541595458984,
+                1.0604259967803955
+              ],
+              "world_direction": [
+                -0.6038279410642333,
+                0.6298263051255031,
+                -0.48858023185766075
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 78.75,
+                  "radius_m": 0.0905486814979238,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 52,
+                  "vertex_ids": [
+                    26,
+                    35,
+                    43
+                  ],
+                  "source_vertex_ids": [
+                    3238,
+                    3252,
+                    3267
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                },
+                {
+                  "angle_deg": 101.24999999999999,
+                  "radius_m": 0.09535444969397992,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 49,
+                  "vertex_ids": [
+                    42,
+                    30,
+                    31
+                  ],
+                  "source_vertex_ids": [
+                    3262,
+                    3242,
+                    3243
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            }
+          ],
+          "first_hit_radius_min_m": 0.03342930574790197,
+          "first_hit_radius_max_m": 0.09999641934816968,
+          "first_hit_radius_mean_m": 0.062476744397767674
+        },
+        {
+          "offset_m": 0.02,
+          "rays": 32,
+          "hits": 29,
+          "missing_angles_deg": [
+            11.25,
+            22.5,
+            135.0
+          ],
+          "source_face_evidence_at_selected_phases": [
+            {
+              "angle_deg": 11.25,
+              "origin": [
+                0.2752839263092168,
+                -0.0032019934837927855,
+                1.0557576817143879
+              ],
+              "world_direction": [
+                -0.6267376256625808,
+                0.274589989510449,
+                0.7292463823972541
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 0.0,
+                  "radius_m": 0.14210571811570788,
+                  "surface": "Lord_R30_Scale_upper_l",
+                  "triangle": 201,
+                  "vertex_ids": [
+                    118,
+                    36,
+                    38
+                  ],
+                  "source_vertex_ids": [
+                    3615,
+                    3179,
+                    3181
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                },
+                {
+                  "angle_deg": 22.5,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                }
+              ]
+            },
+            {
+              "angle_deg": 22.5,
+              "origin": [
+                0.2752839263092168,
+                -0.0032019934837927855,
+                1.0557576817143879
+              ],
+              "world_direction": [
+                -0.7104827794544875,
+                0.38393835566897966,
+                0.5897504210637126
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 11.25,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                },
+                {
+                  "angle_deg": 33.75,
+                  "radius_m": 0.11428851578599761,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 277,
+                  "vertex_ids": [
+                    5,
+                    176,
+                    175
+                  ],
+                  "source_vertex_ids": [
+                    3211,
+                    3625,
+                    3624
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            },
+            {
+              "angle_deg": 135.0,
+              "origin": [
+                0.2752839263092168,
+                -0.0032019934837927855,
+                1.0557576817143879
+              ],
+              "world_direction": [
+                -0.06004796370836868,
+                0.3359726095974757,
+                -0.9399556626004977
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 123.74999999999999,
+                  "radius_m": 0.10314732491066102,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 65,
+                  "vertex_ids": [
+                    41,
+                    40,
+                    52
+                  ],
+                  "source_vertex_ids": [
+                    3261,
+                    3260,
+                    3321
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                },
+                {
+                  "angle_deg": 146.25000000000003,
+                  "radius_m": 0.09339287192689574,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 82,
+                  "vertex_ids": [
+                    65,
+                    66,
+                    64
+                  ],
+                  "source_vertex_ids": [
+                    3414,
+                    3415,
+                    3413
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            }
+          ],
+          "first_hit_radius_min_m": 0.02430202097891211,
+          "first_hit_radius_max_m": 0.14210571811570788,
+          "first_hit_radius_mean_m": 0.06208180347166047
+        },
+        {
+          "offset_m": 0.04,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.020745921848422257,
+          "first_hit_radius_max_m": 0.10213238359435337,
+          "first_hit_radius_mean_m": 0.04893498548839399
+        },
+        {
+          "offset_m": 0.06,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.019999747409571538,
+          "first_hit_radius_max_m": 0.06359522839688389,
+          "first_hit_radius_mean_m": 0.04013733693447592
+        }
+      ],
+      "maximum_adjacent_ring_radial_change_m": 0.10977311892531301,
+      "radial_change_offsets_m": [
+        0.02,
+        0.04
+      ],
+      "radial_change_angle_deg": 0.0
+    },
+    {
+      "phase": 240.0,
+      "side": "r",
+      "shoulder": [
+        -0.1780879944562912,
+        0.08636973053216934,
+        1.2640801668167114
+      ],
+      "elbow": [
+        -0.21148374676704407,
+        -0.01689762808382511,
+        1.0572948455810547
+      ],
+      "wrist": [
+        -0.12872324883937836,
+        -0.20044240355491638,
+        1.1545311212539673
+      ],
+      "rings": [
+        {
+          "offset_m": -0.06,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.020822369976190025,
+          "first_hit_radius_max_m": 0.12129831907969618,
+          "first_hit_radius_mean_m": 0.055858011823760594
+        },
+        {
+          "offset_m": -0.04,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.031226720069621242,
+          "first_hit_radius_max_m": 0.11845180566048434,
+          "first_hit_radius_mean_m": 0.07143945148310994
+        },
+        {
+          "offset_m": -0.02,
+          "rays": 32,
+          "hits": 30,
+          "missing_angles_deg": [
+            0.0,
+            348.75
+          ],
+          "source_face_evidence_at_selected_phases": [
+            {
+              "angle_deg": 0.0,
+              "origin": [
+                -0.2086237517148278,
+                -0.008053864603099719,
+                1.0750038341404922
+              ],
+              "world_direction": [
+                0.3604317435169823,
+                -0.8564762905992754,
+                0.36950956943848406
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 348.75,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                },
+                {
+                  "angle_deg": 11.25,
+                  "radius_m": 0.09321013246205988,
+                  "surface": "Lord_R30_Scale_lower_r",
+                  "triangle": 137,
+                  "vertex_ids": [
+                    101,
+                    88,
+                    87
+                  ],
+                  "source_vertex_ids": [
+                    3953,
+                    3940,
+                    3939
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            },
+            {
+              "angle_deg": 348.75,
+              "origin": [
+                -0.2086237517148278,
+                -0.008053864603099719,
+                1.0750038341404922
+              ],
+              "world_direction": [
+                0.5333324484405618,
+                -0.7880659463923965,
+                0.30742245132236506
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 337.49999999999994,
+                  "radius_m": 0.08851389521728445,
+                  "surface": "Lord_R26_Rigid_Bracer_r",
+                  "triangle": 1081,
+                  "vertex_ids": [
+                    1196,
+                    1178,
+                    1195
+                  ],
+                  "source_vertex_ids": [
+                    1196,
+                    1178,
+                    1195
+                  ],
+                  "source_ID_kind": "current preserved mesh vertex index"
+                },
+                {
+                  "angle_deg": 0.0,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                }
+              ]
+            }
+          ],
+          "first_hit_radius_min_m": 0.03349922392972701,
+          "first_hit_radius_max_m": 0.11269723373228857,
+          "first_hit_radius_mean_m": 0.07395978311557179
+        },
+        {
+          "offset_m": 0.0,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.026656764001583472,
+          "first_hit_radius_max_m": 0.10209935213597188,
+          "first_hit_radius_mean_m": 0.05536642855184864
+        },
+        {
+          "offset_m": 0.02,
+          "rays": 32,
+          "hits": 30,
+          "missing_angles_deg": [
+            0.0,
+            348.75
+          ],
+          "source_face_evidence_at_selected_phases": [
+            {
+              "angle_deg": 0.0,
+              "origin": [
+                -0.20408089554305808,
+                -0.033315541216005405,
+                1.0659925419507672
+              ],
+              "world_direction": [
+                0.11556147874732327,
+                0.5051854496882103,
+                0.8552386836743605
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 348.75,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                },
+                {
+                  "angle_deg": 11.25,
+                  "radius_m": 0.1662154340891361,
+                  "surface": "Lord_R30_Scale_upper_r",
+                  "triangle": 187,
+                  "vertex_ids": [
+                    123,
+                    124,
+                    127
+                  ],
+                  "source_vertex_ids": [
+                    4121,
+                    4122,
+                    4125
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            },
+            {
+              "angle_deg": 348.75,
+              "origin": [
+                -0.20408089554305808,
+                -0.033315541216005405,
+                1.0659925419507672
+              ],
+              "world_direction": [
+                0.29316729714603856,
+                0.5474318453698158,
+                0.7838184168282119
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 337.49999999999994,
+                  "radius_m": 0.04901916460298618,
+                  "surface": "Lord_R30_Scale_lower_r",
+                  "triangle": 23,
+                  "vertex_ids": [
+                    6,
+                    25,
+                    24
+                  ],
+                  "source_vertex_ids": [
+                    3715,
+                    3740,
+                    3739
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                },
+                {
+                  "angle_deg": 0.0,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                }
+              ]
+            }
+          ],
+          "first_hit_radius_min_m": 0.02531059838624065,
+          "first_hit_radius_max_m": 0.1662154340891361,
+          "first_hit_radius_mean_m": 0.05554448403950671
+        },
+        {
+          "offset_m": 0.04,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.021042294553455142,
+          "first_hit_radius_max_m": 0.09862382563157363,
+          "first_hit_radius_mean_m": 0.047770659256106324
+        },
+        {
+          "offset_m": 0.06,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.019351920072027393,
+          "first_hit_radius_max_m": 0.07592437951158161,
+          "first_hit_radius_mean_m": 0.03991664992673486
+        }
+      ],
+      "maximum_adjacent_ring_radial_change_m": 0.12082703964352423,
+      "radial_change_offsets_m": [
+        0.02,
+        0.04
+      ],
+      "radial_change_angle_deg": 11.25
+    },
+    {
+      "phase": 284.0,
+      "side": "l",
+      "shoulder": [
+        0.23789002001285553,
+        0.08330271393060684,
+        1.3364018201828003
+      ],
+      "elbow": [
+        0.32373690605163574,
+        -0.004074453376233578,
+        1.1375679969787598
+      ],
+      "wrist": [
+        0.18441472947597504,
+        -0.16521944105625153,
+        1.0696377754211426
+      ],
+      "rings": [
+        {
+          "offset_m": -0.06,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.031571845650956575,
+          "first_hit_radius_max_m": 0.12222338713362776,
+          "first_hit_radius_mean_m": 0.0682555909174371
+        },
+        {
+          "offset_m": -0.04,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.030972334454306662,
+          "first_hit_radius_max_m": 0.119031157643462,
+          "first_hit_radius_mean_m": 0.06528449092291994
+        },
+        {
+          "offset_m": -0.02,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.03153193492450905,
+          "first_hit_radius_max_m": 0.11396269442633405,
+          "first_hit_radius_mean_m": 0.06759821824629517
+        },
+        {
+          "offset_m": 0.0,
+          "rays": 32,
+          "hits": 31,
+          "missing_angles_deg": [
+            90.0
+          ],
+          "source_face_evidence_at_selected_phases": [
+            {
+              "angle_deg": 90.0,
+              "origin": [
+                0.32373690605163574,
+                -0.004074453376233578,
+                1.1375679969787598
+              ],
+              "world_direction": [
+                -0.5239600290032738,
+                0.6730470066412351,
+                -0.5219900524513489
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 78.75,
+                  "radius_m": 0.09054863729851552,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 52,
+                  "vertex_ids": [
+                    26,
+                    35,
+                    43
+                  ],
+                  "source_vertex_ids": [
+                    3238,
+                    3252,
+                    3267
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                },
+                {
+                  "angle_deg": 101.24999999999999,
+                  "radius_m": 0.09535441955272364,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 49,
+                  "vertex_ids": [
+                    42,
+                    30,
+                    31
+                  ],
+                  "source_vertex_ids": [
+                    3262,
+                    3242,
+                    3243
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            }
+          ],
+          "first_hit_radius_min_m": 0.033429454325515515,
+          "first_hit_radius_max_m": 0.09999648643345714,
+          "first_hit_radius_mean_m": 0.06247678612310614
+        },
+        {
+          "offset_m": 0.02,
+          "rays": 32,
+          "hits": 29,
+          "missing_angles_deg": [
+            11.25,
+            22.5,
+            135.0
+          ],
+          "source_face_evidence_at_selected_phases": [
+            {
+              "angle_deg": 11.25,
+              "origin": [
+                0.31127466576827645,
+                -0.018488723999092835,
+                1.1314917012707817
+              ],
+              "world_direction": [
+                -0.6717487201386786,
+                0.2941854097334995,
+                0.679859251383682
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 0.0,
+                  "radius_m": 0.1421079758038759,
+                  "surface": "Lord_R30_Scale_upper_l",
+                  "triangle": 201,
+                  "vertex_ids": [
+                    118,
+                    36,
+                    38
+                  ],
+                  "source_vertex_ids": [
+                    3615,
+                    3179,
+                    3181
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                },
+                {
+                  "angle_deg": 22.5,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                }
+              ]
+            },
+            {
+              "angle_deg": 22.5,
+              "origin": [
+                0.31127466576827645,
+                -0.018488723999092835,
+                1.1314917012707817
+              ],
+              "world_direction": [
+                -0.7369955878736549,
+                0.41099396996265214,
+                0.5365831343874914
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 11.25,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                },
+                {
+                  "angle_deg": 33.75,
+                  "radius_m": 0.11428845048698862,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 277,
+                  "vertex_ids": [
+                    5,
+                    176,
+                    175
+                  ],
+                  "source_vertex_ids": [
+                    3211,
+                    3625,
+                    3624
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            },
+            {
+              "angle_deg": 135.0,
+              "origin": [
+                0.31127466576827645,
+                -0.018488723999092835,
+                1.1314917012707817
+              ],
+              "world_direction": [
+                0.0401119734075609,
+                0.3584858404279105,
+                -0.9326730036845958
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 123.74999999999999,
+                  "radius_m": 0.10314735501959417,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 65,
+                  "vertex_ids": [
+                    41,
+                    40,
+                    52
+                  ],
+                  "source_vertex_ids": [
+                    3261,
+                    3260,
+                    3321
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                },
+                {
+                  "angle_deg": 146.25000000000003,
+                  "radius_m": 0.09339292198568186,
+                  "surface": "Lord_R30_Scale_lower_l",
+                  "triangle": 82,
+                  "vertex_ids": [
+                    65,
+                    66,
+                    64
+                  ],
+                  "source_vertex_ids": [
+                    3414,
+                    3415,
+                    3413
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            }
+          ],
+          "first_hit_radius_min_m": 0.024302172173403885,
+          "first_hit_radius_max_m": 0.1421079758038759,
+          "first_hit_radius_mean_m": 0.062081948058916606
+        },
+        {
+          "offset_m": 0.04,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.020745975581407294,
+          "first_hit_radius_max_m": 0.10213244261657156,
+          "first_hit_radius_mean_m": 0.04893500800534338
+        },
+        {
+          "offset_m": 0.06,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.019999758090663504,
+          "first_hit_radius_max_m": 0.06359519824478019,
+          "first_hit_radius_mean_m": 0.040137369615895285
+        }
+      ],
+      "maximum_adjacent_ring_radial_change_m": 0.10977535496140689,
+      "radial_change_offsets_m": [
+        0.02,
+        0.04
+      ],
+      "radial_change_angle_deg": 0.0
+    },
+    {
+      "phase": 284.0,
+      "side": "r",
+      "shoulder": [
+        -0.15290631353855133,
+        0.09215740859508514,
+        1.3025504350662231
+      ],
+      "elbow": [
+        -0.17381198704242706,
+        -0.004695099778473377,
+        1.091073989868164
+      ],
+      "wrist": [
+        -0.10992005467414856,
+        -0.19462241232395172,
+        1.1902612447738647
+      ],
+      "rings": [
+        {
+          "offset_m": -0.06,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.02082231919602293,
+          "first_hit_radius_max_m": 0.12129817597013809,
+          "first_hit_radius_mean_m": 0.05585799797122915
+        },
+        {
+          "offset_m": -0.04,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.031226842970520922,
+          "first_hit_radius_max_m": 0.11845162041859075,
+          "first_hit_radius_mean_m": 0.07143950989829985
+        },
+        {
+          "offset_m": -0.02,
+          "rays": 32,
+          "hits": 30,
+          "missing_angles_deg": [
+            0.0,
+            348.75
+          ],
+          "source_face_evidence_at_selected_phases": [
+            {
+              "angle_deg": 0.0,
+              "origin": [
+                -0.17202163837305556,
+                0.0035992878412197497,
+                1.1091846990109988
+              ],
+              "world_direction": [
+                0.27982829355589395,
+                -0.883036567451513,
+                0.3767526332609315
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 348.75,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                },
+                {
+                  "angle_deg": 11.25,
+                  "radius_m": 0.093210465241448,
+                  "surface": "Lord_R30_Scale_lower_r",
+                  "triangle": 137,
+                  "vertex_ids": [
+                    101,
+                    88,
+                    87
+                  ],
+                  "source_vertex_ids": [
+                    3953,
+                    3940,
+                    3939
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            },
+            {
+              "angle_deg": 348.75,
+              "origin": [
+                -0.17202163837305556,
+                0.0035992878412197497,
+                1.1091846990109988
+              ],
+              "world_direction": [
+                0.4609319776663232,
+                -0.8232140664871337,
+                0.33145182561320885
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 337.49999999999994,
+                  "radius_m": 0.08851385899302272,
+                  "surface": "Lord_R26_Rigid_Bracer_r",
+                  "triangle": 1081,
+                  "vertex_ids": [
+                    1196,
+                    1178,
+                    1195
+                  ],
+                  "source_vertex_ids": [
+                    1196,
+                    1178,
+                    1195
+                  ],
+                  "source_ID_kind": "current preserved mesh vertex index"
+                },
+                {
+                  "angle_deg": 0.0,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                }
+              ]
+            }
+          ],
+          "first_hit_radius_min_m": 0.03349940680437225,
+          "first_hit_radius_max_m": 0.11269716646642491,
+          "first_hit_radius_mean_m": 0.0739598066234704
+        },
+        {
+          "offset_m": 0.0,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.02665677333473492,
+          "first_hit_radius_max_m": 0.10209927171830041,
+          "first_hit_radius_mean_m": 0.05536643771401836
+        },
+        {
+          "offset_m": 0.02,
+          "rays": 32,
+          "hits": 30,
+          "missing_angles_deg": [
+            0.0,
+            348.75
+          ],
+          "source_face_evidence_at_selected_phases": [
+            {
+              "angle_deg": 0.0,
+              "origin": [
+                -0.16809690021502022,
+                -0.021683959590019147,
+                1.0999462175962404
+              ],
+              "world_direction": [
+                0.06827665162561934,
+                0.47978364934620227,
+                0.8747262135450351
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 348.75,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                },
+                {
+                  "angle_deg": 11.25,
+                  "radius_m": 0.166215207380533,
+                  "surface": "Lord_R30_Scale_upper_r",
+                  "triangle": 187,
+                  "vertex_ids": [
+                    123,
+                    124,
+                    127
+                  ],
+                  "source_vertex_ids": [
+                    4121,
+                    4122,
+                    4125
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                }
+              ]
+            },
+            {
+              "angle_deg": 348.75,
+              "origin": [
+                -0.16809690021502022,
+                -0.021683959590019147,
+                1.0999462175962404
+              ],
+              "world_direction": [
+                0.2534452412159751,
+                0.5134199419840045,
+                0.8198569831855539
+              ],
+              "adjacent_hit_faces": [
+                {
+                  "angle_deg": 337.49999999999994,
+                  "radius_m": 0.04901941152898535,
+                  "surface": "Lord_R30_Scale_lower_r",
+                  "triangle": 23,
+                  "vertex_ids": [
+                    6,
+                    25,
+                    24
+                  ],
+                  "source_vertex_ids": [
+                    3715,
+                    3740,
+                    3739
+                  ],
+                  "source_ID_kind": "persistent R30 source attribute"
+                },
+                {
+                  "angle_deg": 0.0,
+                  "radius_m": null,
+                  "surface": null,
+                  "triangle": null,
+                  "vertex_ids": [],
+                  "source_vertex_ids": []
+                }
+              ]
+            }
+          ],
+          "first_hit_radius_min_m": 0.02531055270129064,
+          "first_hit_radius_max_m": 0.166215207380533,
+          "first_hit_radius_mean_m": 0.055544488008445005
+        },
+        {
+          "offset_m": 0.04,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.021042324868378565,
+          "first_hit_radius_max_m": 0.09862382016277654,
+          "first_hit_radius_mean_m": 0.047770678699317046
+        },
+        {
+          "offset_m": 0.06,
+          "rays": 32,
+          "hits": 32,
+          "missing_angles_deg": [],
+          "source_face_evidence_at_selected_phases": [],
+          "first_hit_radius_min_m": 0.019351995239892044,
+          "first_hit_radius_max_m": 0.07592457732001687,
+          "first_hit_radius_mean_m": 0.03991669972805452
+        }
+      ],
+      "maximum_adjacent_ring_radial_change_m": 0.12082653851787242,
+      "radial_change_offsets_m": [
+        0.02,
+        0.04
+      ],
+      "radial_change_angle_deg": 11.25
+    }
+  ],
+  "coverage_patterns": {
+    "l": [
+      [
+        32,
+        32,
+        32,
+        31,
+        29,
+        32,
+        32
+      ]
+    ],
+    "r": [
+      [
+        32,
+        32,
+        30,
+        32,
+        30,
+        32,
+        32
+      ]
+    ]
+  },
+  "limits": "A missed ray identifies no armor intersection in one tested sector, not necessarily a visible hole; a positive hit could belong to a fold or distant shell. Radius jumps identify disconnected-looking profile candidates, not proof of intended anatomy. Static donor is unrigged. Actual capture phases recorded explicitly; matched multi-angle native views remain required."
+}

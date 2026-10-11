@@ -1,0 +1,251 @@
+{
+  "status": "PASS CONTROLLED ADDITION PROBES",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "baseline_files_unchanged": true,
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "donor_plan": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_plan_v2\\patch_plan.json",
+  "donor_plan_sha256": "34c500119a2c998fc13b1ad8f2608800a81159d3f3abf13666cf4464f80ce704",
+  "controlled_plan_digest": "22f44d1795a83641f1bba8add9d03fb802ad1d2bd932755196ad58c48801b4bc",
+  "guard_sha256": "f2c0555ef88372001c5ee8a97adf1cc9bd2aeaae186d0205ee13eb3c4daf313b",
+  "test_recipe_sha256": "84a7f1e985b21e543aa8576d80094025cc4f452f81147366d415513b706c367f",
+  "runtime": {
+    "python": "3.11.11",
+    "numpy": "1.26.4"
+  },
+  "probe_count": 30,
+  "passed": 30,
+  "failed_probe_names": [],
+  "results": [
+    {
+      "name": "source_weight_hash_reproduced_with_native_entry_order",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "independently_derived_two_patch_plan",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fake_source_derived_signature_and_raw_additions",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source_controlled_two_new_mesh_layouts",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new_patch_coordinate_deform",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_skin_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_UV_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_vertex_source_ID_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_face_source_ID_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_face_mapping_winding_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_material_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_material_face_slot_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_visibility_flag_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch binding/DQS/source-frame differs from original source clone')"
+    },
+    {
+      "name": "third_object_addition",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('meshes', 'Original data missing or undeclared addition')"
+    },
+    {
+      "name": "new_patch_detached_binding",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch binding/DQS/source-frame differs from original source clone')"
+    },
+    {
+      "name": "new_patch_DQS_disabled",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch binding/DQS/source-frame differs from original source clone')"
+    },
+    {
+      "name": "new_patch_boolean_numeric_one",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch binding/DQS/source-frame differs from original source clone')"
+    },
+    {
+      "name": "original_waist_changed",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Original R31 sixteen raw states/IDs/visibility/bindings changed"
+    },
+    {
+      "name": "original_closed_hand_changed",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Original R31 sixteen raw states/IDs/visibility/bindings changed"
+    },
+    {
+      "name": "original_rig_action_curve_changed",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('actions', 'An existing R31 field changed')"
+    },
+    {
+      "name": "candidate_desired_coordinate_not_source_authority",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'expected_state', 'Expected new patch is not independently derived from immutable original arm')"
+    },
+    {
+      "name": "candidate_desired_mesh_hash_not_source_authority",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'expected_signature', 'Expected new patch is not independently derived from immutable original arm')"
+    },
+    {
+      "name": "new_surface_UV_layer_name_changed",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Only the two source-derived patch layouts may be added; original keys/images/layers remain exact"
+    },
+    {
+      "name": "new_surface_extra_edge_or_edge_hash_changed",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Only the two source-derived patch layouts may be added; original keys/images/layers remain exact"
+    },
+    {
+      "name": "fake_modifier_source_clone_policy",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new_patch_modifier_controls_differ_from_source",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch modifier RNA differs from exact original native arm DQS controls')"
+    },
+    {
+      "name": "full241_phase_source_subset_fixture_motion",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new_patch_native_trajectory_swelling_at300_5",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 300.5, 7, 0.0030000000000000027, 'Patch differs from original source DQS vertex trajectory')"
+    },
+    {
+      "name": "existing_hidden_arm_motion_is_not_exempt",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R26_Original_Quaternius_Arms', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "sparse_phase_coverage",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Incomplete native phase coverage"
+    }
+  ],
+  "patches": {
+    "Lord_R32_Elbow_Underlay_l": {
+      "vertices": 297,
+      "faces": 483,
+      "edges": 778
+    },
+    "Lord_R32_Elbow_Underlay_r": {
+      "vertices": 320,
+      "faces": 525,
+      "edges": 843
+    }
+  },
+  "native_saves": 0,
+  "Blender_processes_started": 0,
+  "limits": [
+    "All positives are controlled source-derived JSON/NumPy fixtures, not actual new-patch native or appearance passes.",
+    "No existing R31 edit mask is used; hidden source arm is compared at all241 phases.",
+    "Patch arrays are baseline source-vertex subsets; native DQS equivalence must pass the saved candidate audit.",
+    "Full writable modifier RNA source-first capture/negative probe remains separate native evidence.",
+    "No seam/contact/naturalness/author acceptance claim; injected3mm faults are not new acceptance tolerances."
+  ]
+}

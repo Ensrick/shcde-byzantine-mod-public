@@ -1,0 +1,77 @@
+{
+  "status": "ROOT VISUAL REVIEW COMPLETE; AUTHOR VERDICT PENDING",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_v3\\Lord_R32_Exact_Source_Elbow_Patches.blend",
+  "candidate_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "media_manifest": "C:\\Users\\danjo\\Downloads\\Lord_Elbow_R32\\MEDIA.json",
+  "media_manifest_sha256": "bca8bb2e75efe330242213baf1af3bc13e865e59fa2bf6e7e7562097c1fa1858",
+  "reviewer": "root",
+  "date": "2026-10-11",
+  "inspected": {
+    "views": [
+      "quarter",
+      "right_quarter",
+      "left_side"
+    ],
+    "complete_native_frames_per_view": 60,
+    "total_native_frames": 180,
+    "native_frame_range": [
+      240,
+      358
+    ],
+    "step": 2,
+    "native_fps": 60,
+    "complete_action_duration_ms": 2000,
+    "nine_contact_sheets": {
+      "quarter_frames_1.jpg": "e5c03a9c625a9ef82b6350cd6dafb987363f33e3ae29c5a185e1d8faa3e1a0b0",
+      "quarter_frames_2.jpg": "c7c0314740586e30233aec6009503e1f0233fbc9f29fe06d3115e75d1c322e1f",
+      "quarter_frames_3.jpg": "4b3ffee68ae316a50b02d5f0a5eb22ca4c6bc4daf54a760a3b85332a69204851",
+      "right_quarter_frames_1.jpg": "fae729641861805d273f6c2b0c720ccec59eca418d99ad62c474d9ccff4bbc68",
+      "right_quarter_frames_2.jpg": "94acca27bf90aed27ad824c8406cf5d6254c48b783447dc235ecd72986c11c53",
+      "right_quarter_frames_3.jpg": "eaf2b5918d9356e2caece13f24164e01802b060cbf55c627252665bee7a50cc6",
+      "left_side_frames_1.jpg": "9265e4f6b65ea2c5c8f942c56453b0c26d801b18e147f98880665a1ff890aeeb",
+      "left_side_frames_2.jpg": "d845fb732c7b159189a91d6973383c7fb35ff0dad4ff4abf1c368ff1318f40fd",
+      "left_side_frames_3.jpg": "fe16fafdfad7200bf19bcaccf496b75a6a6dacadca98e01a30ce7902de8c2a37"
+    },
+    "three_full_figure_stills": {
+      "quarter.png": "e68c67070513c74760bc88ac176ca12c53286a790d679aab3f543b2636ef859b",
+      "right_quarter.png": "3ebf8cbf16a3caf8931ff2dc757456ae22f568eb5e740d025019e7993fdc3a53",
+      "left_side.png": "2afcb4499d0b40e4cf0197f292106c8e6af5c9938d8dcf7548c174ae37a4c9a2"
+    },
+    "six_closeups": {
+      "elbow_side_left.png": {
+        "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_views_v2\\side_left.png",
+        "sha256": "1e2d6f82dcd0bbc22bba9c8c7b81d95cd7eb7fe042828b2325eb103dd31be320"
+      },
+      "elbow_side_right.png": {
+        "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_views_v2\\side_right.png",
+        "sha256": "2235e2edaf6cfe6aaa7def38bfa0e339c093b8f3976c7d9077f15fb34eeca72f"
+      },
+      "elbow_quarter_left.png": {
+        "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_views_v2\\quarter_left.png",
+        "sha256": "59faa2fcb8a4a444339d747039fc6581d981171503e1e66dd8a39c19a5e83b0d"
+      },
+      "elbow_quarter_right.png": {
+        "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_views_v2\\quarter_right.png",
+        "sha256": "d675394810807ab116af2b97ce1902b47a8fdd8b28e3e5e7ae19ca27fe022a9a"
+      },
+      "elbow_phase284_left.png": {
+        "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_views_v2\\phase284_left.png",
+        "sha256": "434fdb6b7fdf87716cc4f5f093e4e937e61ba886e45bbbd790c1862f4745d1a3"
+      },
+      "elbow_phase284_right.png": {
+        "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_views_v2\\phase284_right.png",
+        "sha256": "249157390f709fbf320ebbdd44f8fa3997ea49aedc84ae95e230e65afbdfbf19"
+      }
+    },
+    "method": "Each of all 180 frames inspected on unscaled contact sheets using original image detail; full figure stills and six true-side/quarter/two-phase closeups inspected separately."
+  },
+  "finding": "Two fitted cloth underlayers bridge the scale elbow into the forearm cuff. The unfitted source tunic bulge is absent; no new obvious disconnect or protrusion appears during the complete reviewed carry walk.",
+  "limits": [
+    "Human visual inspection at render resolution is not proof of microscopic collision freedom.",
+    "Narrow rear shoulder opening, source shoulder underlaps and rear trim irregularities remain outside this elbow fit.",
+    "Old cape replay preserved hidden for model fitting; fresh equipped bake and other action checks still required.",
+    "No game or sprite acceptance, and no whole-model author approval inferred."
+  ],
+  "retouching": "None; contact packing and GIF palette conversion only.",
+  "native_preservation_verdict": "Separate final saved audit and adjoining-surface receipts; not inferred from this review."
+}

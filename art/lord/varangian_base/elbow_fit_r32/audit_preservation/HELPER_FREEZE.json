@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN READY FOR ROOT SELECTED PLAN DISPATCH; NO CANDIDATE ACCEPTANCE",
+  "files": {
+    "capture_candidate.py": "b76192f4bba7ab24a8075913b223c8e9a4e4654a46c187019442c57479d95356",
+    "elbow_guard.py": "e54b2d091d863209fcc3bbcb8ce678ed63cf7c907c1881245ab5f460762d90fd",
+    "modifier_metadata.py": "57c4ac7a37f66aed0dfc6b264fd110e6489b4b057b86086db3e36011ceeacf75",
+    "modifier_guard.py": "6d6f823af60fb2880bc8b9c11c29e6b6077ee462e83d0169e30e3c036b802a89",
+    "test_guards.py": "833efbdfb6aeb0e743849b890bce71c6130c180d80c8f2f0abd86e911e5c92b8",
+    "PURE_GUARD_PROBES.json": "0a8a7cd1f1aeae9a1a56191e7de819e9fac36daa5f974ce777b96687f7d7a124",
+    "SOURCE_AUTHORITY.json": "6781979cffab01b1ae09a63d991575571f9bfdcfc5cab19c864a6ae35babdefb"
+  },
+  "baseline_recipe_sha256": "3ab4c601cafdad02ae022e47ee1f9d4034ebdd7da99c0b0ecda968cf28c8d4e0",
+  "required_authority_dependencies": "Exactly frozen baseline receipt nine dependency rows plus elbow_guard.py and modifier_metadata.py",
+  "native_processes_dispatched_by_this_agent": 0,
+  "native_saves": 0,
+  "pure_guard_probes": "33 PASS; 4 plumbing positives and29 destructive negatives; see explicit modifier-gap closure limit",
+  "candidate_capture_native_status": "NOT RUN; source-first modifier serialization must succeed before comparison",
+  "limits": "Guard readiness and pure fixtures do not certify anatomical seam or author acceptance"
+}

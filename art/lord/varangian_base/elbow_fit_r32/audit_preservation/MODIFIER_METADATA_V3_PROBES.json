@@ -1,0 +1,65 @@
+{
+  "status": "PASS 13 FOCUSED PURE RNA CYCLE/NUMERIC PROBES",
+  "probes": [
+    {
+      "name": "v2_reported_PointCache_self_cycle_RED",
+      "status": "PASS"
+    },
+    {
+      "name": "self_cycle_stable_reference_and_all_normal_writable_fields_GREEN",
+      "status": "PASS"
+    },
+    {
+      "name": "fresh_process_pointer_identity_not_part_of_source_candidate_snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "self_cyclic_container_changed_controls_reject_and_restored_match",
+      "status": "PASS"
+    },
+    {
+      "name": "nonancestor_collection_peer_controls_traversed_and_changes_reject",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_collection_and_changed_ancestor_path_reject",
+      "status": "PASS"
+    },
+    {
+      "name": "noncycle_depth12_fails_but_exact_backedge_at_bound_is_explicit",
+      "status": "PASS"
+    },
+    {
+      "name": "same_pointer_distinct_RNA_view_retains_controls_and_typed_backedge",
+      "status": "PASS"
+    },
+    {
+      "name": "unrelated_IDProperty_errors_still_fail",
+      "status": "PASS"
+    },
+    {
+      "name": "unsupported_custom_values_still_fail",
+      "status": "PASS"
+    },
+    {
+      "name": "valid_IDProperties_remain_complete",
+      "status": "PASS"
+    },
+    {
+      "name": "unsupported_pointer_still_fails",
+      "status": "PASS"
+    },
+    {
+      "name": "native_numeric_sequence_without_iter_attribute_is_complete_and_finite",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "modifier_metadata_v2.py": "730ba1438d0d408ed4b77950b0cdb2af77b0c58bd953a72199a4046cd5e0525b",
+    "modifier_metadata_v3.py": "bcaef93ecf760710a5c06e374ca129e5241fa07c2535b4cdac40a54501ff8e83",
+    "test_modifier_metadata_v3.py": "007fbe5f2b9342bb01b72b6fb56ddb7969070ea2003f966e5957488f7018eada"
+  },
+  "native_processes": 0,
+  "native_saves": 0,
+  "limits": "Pure reported PointCache self-cycle behavior. Full source smoke and saved candidate audit remain separately required."
+}

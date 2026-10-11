@@ -1,0 +1,41 @@
+{
+  "status": "PASS LIMITED EXISTING LOWER-ARRAY/PROPOSED-PLAN READBACK",
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "donor_plan": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\plan_v2\\plan.json",
+  "donor_plan_sha256": "98c19265618a60f756f8ee93384d4ea6d9ba338244fb8a83a338445c6df8484b",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\fit_v1\\Lord_R32_Elbow_Profile_Fit.blend",
+  "candidate_sha256": "95a619f9b378db12404a1bf42d2514a3f7dbb055fc854973602dac16e1e0b3cc",
+  "native_lower_npz_sha256": "a5c59fd1211e387f315e7625316213f4a8a0c2d92e19d02086ed15e8db757ddf",
+  "source_mapping_checks": {
+    "Lord_R30_Scale_lower_l": {
+      "ids": 87,
+      "source_before_co": "EXACT",
+      "persistent_source_ids": "EXACT"
+    },
+    "Lord_R30_Scale_lower_r": {
+      "ids": 84,
+      "source_before_co": "EXACT",
+      "persistent_source_ids": "EXACT"
+    }
+  },
+  "native_lower_complements": {
+    "Lord_R30_Scale_lower_l": {
+      "protected_vertices": 90,
+      "phases": 241,
+      "max_error_m": 0.0
+    },
+    "Lord_R30_Scale_lower_r": {
+      "protected_vertices": 93,
+      "phases": 241,
+      "max_error_m": 0.0
+    }
+  },
+  "limits": "Existing donor arrays only; no fresh candidate open, complete global native preservation, seam/appearance verdict, root selected PLAN, or author acceptance.",
+  "chain_bone_heads": {
+    "max_abs_error": 0.0
+  },
+  "chain_bone_tails": {
+    "max_abs_error": 0.0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "FROZEN V2 SERIALIZER FIX READY; SAVED NATIVE AUDIT_V2 PENDING",
+  "files": {
+    "capture_fitted_addition_v2.py": "5e941d2985b61db6a213010e6c66d8699bf5ad49e0f82897bc8b861e82effef9",
+    "fitted_addition_guard.py": "053c7b4bef45b155f8f2cf8a7764d4950a284f3c76fbbc513e505374949fda0e",
+    "freeze_fitted_addition_v2.py": "4cc54eae68a0bee8cd3dfcdd2123b802ae4032801bef052ef25dd2eb5c6d36bd",
+    "radial_profile.py": "004a2d39295bfa434df99607830a3e6607a7654bc2c2fae7d7ca50b3abe7f664",
+    "RADIAL_PROFILE.json": "5e00bf2071bfff0161d173310f14988625a2c83bf95ae749836d854a707b1ebd",
+    "elbow_guard.py": "e54b2d091d863209fcc3bbcb8ce678ed63cf7c907c1881245ab5f460762d90fd",
+    "addition_guard.py": "f2c0555ef88372001c5ee8a97adf1cc9bd2aeaae186d0205ee13eb3c4daf313b",
+    "modifier_metadata_v2.py": "730ba1438d0d408ed4b77950b0cdb2af77b0c58bd953a72199a4046cd5e0525b",
+    "test_modifier_metadata_v2.py": "21a9c922e79f1427796eae8a1103aa7a1b3257bd944b9544c1cdd431a9a76daf",
+    "MODIFIER_METADATA_V2_PROBES.json": "e38341789d74d0c874a5f6246b853ad8d3e25b8a883768835be90af67dc7fed9",
+    "test_fitted_addition_guard.py": "a25e3b6905c49d30106748b3fd1aa93515b9dfcc9875cce4c2a69a479ac7c1c0",
+    "FITTED_ADDITION_GUARD_PROBES.json": "aa31c4a369478da3038cf746735f4013e769758ccbaf78b6ad65221d6bb054fe"
+  },
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "root_selected_candidate_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "donor_plan_sha256": "7a9ef71739f9364566fb381bfd3b5b1255491b2e50ef5e17187cc739647737f7",
+  "preserved_v1_manifest_sha256": "00af2425b0b8eb41388db81886ca1f8081afcfbe5cf977584aaed363fb7e4552",
+  "v1_manifest_files_unchanged": true,
+  "fix": "Only the exact Blender4.4 unsupported-IDProperties keys() TypeError receives an explicit capability marker. All writable RNA/containers remain; other unsupported values fail closed.",
+  "pure_probes": "7 focused probes PASS: actual old serializer RED, v2 GREEN. Prior geometry 27 probes remain valid; all617 prescribed coordinates exact.",
+  "independent_review": "r31_motion_guard_review read-only review: no blocker/fail-open; no edits/native run.",
+  "native_processes_started": 0,
+  "native_saves": 0,
+  "limits": "Pure RNA stub reproduces reported C-API boundary only. Full native source/candidate metadata and241-phase preservation still required; no model acceptance claim."
+}

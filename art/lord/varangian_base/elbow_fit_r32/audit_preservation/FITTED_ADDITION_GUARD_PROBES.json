@@ -1,0 +1,227 @@
+{
+  "status": "PASS CONTROLLED FITTED ADDITION PROBES",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "baseline_files_unchanged": true,
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "donor_plan_sha256": "7a9ef71739f9364566fb381bfd3b5b1255491b2e50ef5e17187cc739647737f7",
+  "radial_profile_sha256": "5e00bf2071bfff0161d173310f14988625a2c83bf95ae749836d854a707b1ebd",
+  "radial_helper_sha256": "004a2d39295bfa434df99607830a3e6607a7654bc2c2fae7d7ca50b3abe7f664",
+  "guard_sha256": "053c7b4bef45b155f8f2cf8a7764d4950a284f3c76fbbc513e505374949fda0e",
+  "test_recipe_sha256": "a25e3b6905c49d30106748b3fd1aa93515b9dfcc9875cce4c2a69a479ac7c1c0",
+  "controlled_plan_digest": "f65e112475c5920dd5e4a829b10403b8a2b49bb4963c4654edcaadf71d69616e",
+  "probe_count": 27,
+  "passed": 27,
+  "failed_probe_names": [],
+  "results": [
+    {
+      "name": "actual_v3_all617_once_cast_coordinates_source_prescribed",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "controlled_fitted_signature_raw_snapshots_and_layouts",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "factor_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Changed radial factor/source/branch/projection/precision profile"
+    },
+    {
+      "name": "binding_transform_shortcut",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Changed radial factor/source/branch/projection/precision profile"
+    },
+    {
+      "name": "tail_centerline_shortcut",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Changed radial factor/source/branch/projection/precision profile"
+    },
+    {
+      "name": "branch_tie_or_clamped_projection_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Changed radial factor/source/branch/projection/precision profile"
+    },
+    {
+      "name": "donor_desired_coordinate_authority",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Fitted coordinates are not the independent frozen source prescription')"
+    },
+    {
+      "name": "donor_wrong_branch",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'part_by_vertex', 'Donor radial rule is not source-derived')"
+    },
+    {
+      "name": "donor_source_UV_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'uv', 'Donor source claim differs from independently frozen original subset')"
+    },
+    {
+      "name": "donor_source_skin_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'weights', 'Donor source claim differs from independently frozen original subset')"
+    },
+    {
+      "name": "plan_candidate_desired_co_cannot_override_profile",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Expected fitted patch is not independently prescribed from immutable source')"
+    },
+    {
+      "name": "new_patch_additional_shrink",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Raw fitted patch co differs from exact source radial prescription')"
+    },
+    {
+      "name": "new_patch_axial_shift",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Raw fitted patch co differs from exact source radial prescription')"
+    },
+    {
+      "name": "new_patch_source_ID_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "new_patch_face_mapping_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch raw topology/UVs/source IDs/material indices/group order/frame differs from derived source')"
+    },
+    {
+      "name": "original_waist_raw_shrink",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Original R31 sixteen raw states/IDs/visibility/bindings changed"
+    },
+    {
+      "name": "original_closed_hand_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Original R31 sixteen raw states/IDs/visibility/bindings changed"
+    },
+    {
+      "name": "new_patch_detached_binding",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch binding/DQS/source-frame differs from original source clone')"
+    },
+    {
+      "name": "new_patch_DQS_disabled",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch binding/DQS/source-frame differs from original source clone')"
+    },
+    {
+      "name": "new_patch_boolean_numeric_one",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Patch binding/DQS/source-frame differs from original source clone')"
+    },
+    {
+      "name": "whole_third_object_addition",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('meshes', 'Original data missing or undeclared addition')"
+    },
+    {
+      "name": "original_rig_action_curve",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('actions', 'An existing R31 field changed')"
+    },
+    {
+      "name": "original241_exact_and_fitted_coverage_without_source_equality_claim",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hidden_original_arm_halftime_motion",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R26_Original_Quaternius_Arms', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "original_waist_halftime_motion",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R14_Belt', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "missing_new_patch_phase",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Invalid complete finite fitted patch native coverage')"
+    },
+    {
+      "name": "new_patch_nonfinite_native_array",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R32_Elbow_Underlay_l', 'Invalid complete finite fitted patch native coverage')"
+    }
+  ],
+  "patches": {
+    "Lord_R32_Elbow_Underlay_l": {
+      "vertices": 297,
+      "faces": 483,
+      "max_cast_axial_error_m": 2.9650595270713787e-08
+    },
+    "Lord_R32_Elbow_Underlay_r": {
+      "vertices": 320,
+      "faces": 525,
+      "max_cast_axial_error_m": 2.9127502410020156e-08
+    }
+  },
+  "native_saves": 0,
+  "Blender_processes_started": 0,
+  "limits": [
+    "Pure JSON/NumPy source-derived fixtures only; no native or visual fit acceptance.",
+    "Every original sixteen trajectory is held, including hidden original arm.",
+    "New patch world arrays certify finite fixed vertex coverage at 241 phases only; source-motion equality is not claimed.",
+    "Exact prescribed raw co, original UV/skin/groups/rig/actions/bindings and full modifier RNA establish the declared deformation prescription separately.",
+    "Donor axial scalar diagnostics are compared at native float32 precision; final prescribed coordinates remain exact once-cast equality."
+  ]
+}

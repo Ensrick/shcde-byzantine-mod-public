@@ -1,0 +1,41 @@
+{
+  "status": "PASS FOCUSED PURE RNA-API REPRODUCTION",
+  "probes": [
+    {
+      "name": "old_serializer_reproduces_reported_native_refusal_RED",
+      "status": "PASS"
+    },
+    {
+      "name": "corrected_serializer_retains_all_writable_RNA_and_nested_containers_GREEN",
+      "status": "PASS"
+    },
+    {
+      "name": "supported_empty_and_nonempty_IDProperties_remain_serialized",
+      "status": "PASS"
+    },
+    {
+      "name": "unrelated_keys_TypeError_still_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "name": "unsupported_custom_value_is_not_swallowed_by_capability_handling",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_Armature_mask_still_rejects_and_restored_snapshot_matches",
+      "status": "PASS"
+    },
+    {
+      "name": "unsupported_pointer_still_fails_closed",
+      "status": "PASS"
+    }
+  ],
+  "files": {
+    "modifier_metadata.py": "57c4ac7a37f66aed0dfc6b264fd110e6489b4b057b86086db3e36011ceeacf75",
+    "modifier_metadata_v2.py": "730ba1438d0d408ed4b77950b0cdb2af77b0c58bd953a72199a4046cd5e0525b",
+    "test_modifier_metadata_v2.py": "21a9c922e79f1427796eae8a1103aa7a1b3257bd944b9544c1cdd431a9a76daf"
+  },
+  "native_processes": 0,
+  "native_saves": 0,
+  "limits": "Stub reproduces exactly the reported bpy_struct.keys() TypeError against actual serializer functions. Full Blender 4.4 source/candidate metadata and saved preservation remain native audit_v2 requirements."
+}

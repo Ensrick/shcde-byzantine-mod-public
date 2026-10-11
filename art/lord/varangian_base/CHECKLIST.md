@@ -46,3 +46,15 @@ to make him bigger in game (author 2026-10-06); no 3D scale-up.
 - [ ] Fresh equipped cape bake and remaining action checks after accepted fit; sprites/install pending.
 
 Authority: [R31 proposal](waist_connection_r31/PROPOSED_REVIEW.json), [visual review](waist_connection_r31/VISUAL_REVIEW.json), [method](waist_connection_r31/README.md).
+## R32 elbow connection review (2026-10-11)
+
+- [x] Preserve R31 Better waist response and every existing surface/rig/action/material/grip.
+- [x] Reproduce open sleeve contours; retain rejected DQS, recentered shell and unfitted source-cloth natives.
+- [x] Add two source-subset underlayers with exact prescribed radial fit; source UV/topology/skin/binding retained.
+- [x] Fresh saved241-phase source/waist/hand/grip checks and independent native adjoining-surface diagnostics.
+- [x] Inspect all180 complete native carry-walk frames, three stills and six elbow closeups; timing unchanged.
+- [x] Verify Downloads ZIP CRC and every member SHA256 readback.
+- [ ] Author elbow fit verdict; source rear shoulder opening/trim remain disclosed.
+- [ ] Fresh equipped cape bake and other action reviews before sprite export/install.
+
+Authority: [R32 proposal](elbow_fit_r32/PROPOSED_REVIEW.json), [visual review](elbow_fit_r32/VISUAL_REVIEW.json), [method and failed-trial prevention](elbow_fit_r32/README.md).

@@ -1,0 +1,15 @@
+{
+  "mode": "R32_NEW_PATCH_RAW_SOURCE_CO_REST_HEAD_CHAIN_RADIAL_V1",
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "source_object": "Lord_R26_Original_Quaternius_Arms",
+  "source_rig": "Lord_R26_Original_Quaternius_Arm_Rig",
+  "radial_factor": 0.72,
+  "coordinates": "Raw original source mesh co and source rig-rest head_local arrays; numerical recipe uses these arrays directly, no implicit binding/world transform",
+  "endpoints": "S=upperarm head_local; E=lowerarm head_local; W=hand head_local",
+  "branch": "dot(q-E,normalize(W-E))<0 means upper; zero or positive means lower",
+  "center": "A+dot(q-A,normalize(B-A))*normalize(B-A); projection is never clamped",
+  "prescription": "center+0.72*(q-center)",
+  "precision": "float64 arithmetic from frozen JSON; one final float32 coordinate cast",
+  "axis_protection": "Original source rig/rest/action/control/bind fields remain exact; radial-only new geometry, no axial scale or source-body edit"
+}

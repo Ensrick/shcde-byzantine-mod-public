@@ -1,0 +1,14 @@
+{
+  "status": "REJECTED BY ROOT AND DONOR ACTUAL NATIVE SIDE REVIEW",
+  "candidate": "C:/CodexArtBackups/lord-varangian/elbow_fit_r32/donor_fit/fit_v1/Lord_R32_Elbow_Profile_Fit.blend",
+  "candidate_sha256": "95a619f9b378db12404a1bf42d2514a3f7dbb055fc854973602dac16e1e0b3cc",
+  "root_plan_sha256": "23d66529e2941846885496a68b0e277022a899a262183777bce61170007fe14e",
+  "root_plan_authority_sha256": "6b73c9bd12958721d7b448517f76f906775f3e39765884e56e6304dd7a9601c1",
+  "source": "EXACT R31 PRESERVED",
+  "views": "C:/CodexArtBackups/lord-varangian/elbow_fit_r32/donor_fit/fit_views_v1",
+  "finding": "Local co recenter modifies folded points without adequately closing the dark join. Actual donor sections are open arcs, not a closed elbow tube. Source original arm has a closed elbow section.",
+  "audit_dispatches": 0,
+  "native_implementation_guard": "Original source arm and clavicle guards ran at241 phases; this is not visual acceptance.",
+  "next": "Separate bounded original-arm elbow-underlayer subset on exact R31; all existing surfaces unchanged.",
+  "sprites_exported_or_installed": false
+}

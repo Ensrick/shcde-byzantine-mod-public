@@ -1,0 +1,60 @@
+{
+  "status": "FROZEN V3 SERIALIZER READY; COMPLETE NATIVE SOURCE SMOKE PASS; SAVED NATIVE AUDIT_V3 PENDING",
+  "files": {
+    "capture_fitted_addition_v3.py": "b93f8c8840eea6e15e43d10fdae77a91d87ad01fd7e3c39bbb04866754d7d5e0",
+    "fitted_addition_guard.py": "053c7b4bef45b155f8f2cf8a7764d4950a284f3c76fbbc513e505374949fda0e",
+    "freeze_fitted_addition_v3.py": "ce22d6d23ce83ccb2a2fa71e972d0aa3b48b8556ff9db2038a0b9ee17b52c647",
+    "radial_profile.py": "004a2d39295bfa434df99607830a3e6607a7654bc2c2fae7d7ca50b3abe7f664",
+    "RADIAL_PROFILE.json": "5e00bf2071bfff0161d173310f14988625a2c83bf95ae749836d854a707b1ebd",
+    "elbow_guard.py": "e54b2d091d863209fcc3bbcb8ce678ed63cf7c907c1881245ab5f460762d90fd",
+    "addition_guard.py": "f2c0555ef88372001c5ee8a97adf1cc9bd2aeaae186d0205ee13eb3c4daf313b",
+    "modifier_metadata_v3.py": "bcaef93ecf760710a5c06e374ca129e5241fa07c2535b4cdac40a54501ff8e83",
+    "test_modifier_metadata_v3.py": "007fbe5f2b9342bb01b72b6fb56ddb7969070ea2003f966e5957488f7018eada",
+    "MODIFIER_METADATA_V3_PROBES.json": "b4eaf0066d8d5b6127481e0d7cc7565c10a423b1f746107f02daab3504d76de3",
+    "smoke_modifier_metadata_v3.py": "209559dfefc1937b7da65383bf5bd3a83efabbf8e6da29ae318fe74bfacf00f1",
+    "test_fitted_addition_guard.py": "a25e3b6905c49d30106748b3fd1aa93515b9dfcc9875cce4c2a69a479ac7c1c0",
+    "FITTED_ADDITION_GUARD_PROBES.json": "aa31c4a369478da3038cf746735f4013e769758ccbaf78b6ad65221d6bb054fe"
+  },
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "root_selected_candidate_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "donor_plan_sha256": "7a9ef71739f9364566fb381bfd3b5b1255491b2e50ef5e17187cc739647737f7",
+  "preserved_prior_manifest_hashes": {
+    "FITTED_ADDITION_HELPER_FREEZE.json": "00af2425b0b8eb41388db81886ca1f8081afcfbe5cf977584aaed363fb7e4552",
+    "FITTED_ADDITION_HELPER_FREEZE_V2.json": "9b345ccd6a14a6df0bd7bb418a4731e1e2855bb77f4692523f4aaab9b9f8c9ce"
+  },
+  "prior_manifest_files_unchanged": true,
+  "fix": "Exact recurring ancestor (pointer, RNA type) uses stable ancestor path/type reference. Distinct RNA view sharing a pointer retains all its controls once. Explicit mathutils numeric classes support native sequence iteration without requiring an __iter__ attribute. No global memo, no Cloth exclusion; new noncyclic node at depth12 still fails.",
+  "pure_probes": "13 focused probes PASS: actual V2 self-cycle RED, V3 GREEN; altered controls/topology/path, deep noncycle, unsupported fields and nonfinite native numeric values reject.",
+  "independent_review": "r31_motion_guard_review read-only V3 review: no blocker/fail-open; no edits/native run.",
+  "native_source_smoke": {
+    "receipt": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\audit_preservation\\modifier_source_smoke_v3_complete\\receipt.json",
+    "receipt_sha256": "f750600fe6e5352702b692f650bf2e3357943cbbd2c63ef4156c8ffc55f4fdd2",
+    "snapshot": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\audit_preservation\\modifier_source_smoke_v3_complete\\modifier_source.json",
+    "snapshot_sha256": "002f8545e9c41a135f7616b7667510e0ff2e6e25f7a1ff9f27d6908a9f02b2b0",
+    "object_count": 117,
+    "modifier_count": 106,
+    "rna_types": {
+      "SolidifyModifier": 14,
+      "CollisionModifier": 20,
+      "CollisionSettings": 20,
+      "ArmatureModifier": 52,
+      "SubsurfModifier": 2,
+      "MaskModifier": 11,
+      "ClothModifier": 2,
+      "ClothCollisionSettings": 2,
+      "PointCache": 2,
+      "PointCacheItem": 2,
+      "ClothSettings": 2,
+      "EffectorWeights": 2,
+      "ShapeKey": 6,
+      "ShapeKeyPoint": 12980,
+      "NodesModifier": 5
+    },
+    "back_reference_count": 2,
+    "fresh_reopen_snapshot": "EXACT"
+  },
+  "native_processes_started": 3,
+  "native_saves": 0,
+  "limits": "Complete actual R31 source modifier serialization is verified. Reopened candidate metadata and241-phase preservation still require fresh full audit; no model acceptance claim."
+}

@@ -1,0 +1,1111 @@
+{
+  "status": "PASS CONTROLLED PURE-DATA PROBES",
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "baseline_folder": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\baseline_v1",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "runtime": {
+    "python": "3.11.11",
+    "numpy": "1.26.4"
+  },
+  "guard_sha256": {
+    "elbow_guard.py": "e54b2d091d863209fcc3bbcb8ce678ed63cf7c907c1881245ab5f460762d90fd",
+    "modifier_guard.py": "6d6f823af60fb2880bc8b9c11c29e6b6077ee462e83d0169e30e3c036b802a89"
+  },
+  "test_recipe_sha256": "833efbdfb6aeb0e743849b890bce71c6130c180d80c8f2f0abd86e911e5c92b8",
+  "baseline_file_hashes_after": {
+    "signature.json": "e3bff0beeee5a18fc51ec7a39c677dbbaf319a904d3bf9086597bba0b7150a63",
+    "supplemental.json": "d8f9f7bcf691f42a129682d05704a9add75f2aa8e15286b54615ececc71c16ff",
+    "rig_rest.json": "b78db06489c887013af61a3ac8f65a5f6cdcd73a2503e3715d771de41be91c05",
+    "baseline.json": "7f5e917d54a8c7910855b382d953618693fe0bea23f52e0e09606f498e02c82f",
+    "motion.npz": "193b1fe23e5f51bc487ab20b634f8422703d8ff10fdab2de1708fad4f7433805"
+  },
+  "baseline_files_unchanged": true,
+  "native_saves": 0,
+  "Blender_processes_started": 0,
+  "fixture_scope": "Copied actual frozen dictionaries/arrays; narrow unchanged source-ID geometry plan and fake exact two Boolean flags only.",
+  "mixed_pure_masks": {
+    "Lord_R30_Scale_lower_l": {
+      "mixed_count": 41,
+      "pure_count": 136,
+      "mixed_ids": [
+        3,
+        4,
+        10,
+        18,
+        19,
+        20,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        51,
+        53,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        74,
+        76,
+        78,
+        82
+      ],
+      "pure_ids": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        21,
+        22,
+        23,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        67,
+        73,
+        75,
+        77,
+        79,
+        80,
+        81,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176
+      ]
+    },
+    "Lord_R30_Scale_lower_r": {
+      "mixed_count": 41,
+      "pure_count": 136,
+      "mixed_ids": [
+        3,
+        6,
+        10,
+        18,
+        19,
+        20,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        50,
+        53,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        74,
+        76,
+        78,
+        82
+      ],
+      "pure_ids": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        21,
+        22,
+        23,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        67,
+        73,
+        75,
+        77,
+        79,
+        80,
+        81,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176
+      ]
+    }
+  },
+  "half_phase_frame": 300.5,
+  "controlled_fault_delta_m_or_matrix": 0.003,
+  "probe_count": 33,
+  "passed": 33,
+  "failed_probe_names": [],
+  "results": [
+    {
+      "name": "source_unchanged_narrow_geometry_contract",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": {
+        "signature": {
+          "meshes": {},
+          "bindings": {},
+          "armatures": {},
+          "actions": {},
+          "materials": {}
+        },
+        "objects": {
+          "Lord_R14_Belt": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 428
+          },
+          "Lord_R14_Waist_Cushion": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 463
+          },
+          "Lord_R14_Lamellar_Torso": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 1474
+          },
+          "Lord_R12_Articulated_Lamellar_Skirt": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 2182
+          },
+          "Lord_R26_Original_Quaternius_Arms": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 3315
+          },
+          "Lord_R30_Scale_shoulder_l": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 280
+          },
+          "Lord_R30_Scale_upper_l": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 127
+          },
+          "Lord_R30_Scale_lower_l": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 175
+          },
+          "Lord_R30_Scale_shoulder_r": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 280
+          },
+          "Lord_R30_Scale_upper_r": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 129
+          },
+          "Lord_R30_Scale_lower_r": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 177
+          },
+          "Lord_R30_Proximal_Shoulder_Underlay_l": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 140
+          },
+          "Lord_R30_Proximal_Shoulder_Underlay_r": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 140
+          },
+          "Lord_R30_Original_Closed_Hands": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 2272
+          },
+          "Lord_R26_Rigid_Bracer_l": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 1288
+          },
+          "Lord_R26_Rigid_Bracer_r": {
+            "changed": {
+              "co": [],
+              "weights": []
+            },
+            "protected_vertices": 1291
+          }
+        },
+        "metadata": {
+          "supplemental": "EXACT",
+          "all_rig_rest_heads_tails_lengths": "EXACT"
+        }
+      }
+    },
+    {
+      "name": "fake_exact_two_Boolean_modifier_flags",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": {
+        "signature": {
+          "bindings": {
+            "Lord_R30_Scale_lower_l": {
+              "modifier": "R30 actual donor on protected limb skin",
+              "field": "preserve_volume",
+              "before": false,
+              "after": true
+            },
+            "Lord_R30_Scale_lower_r": {
+              "modifier": "R30 actual donor on protected limb skin",
+              "field": "preserve_volume",
+              "before": false,
+              "after": true
+            }
+          },
+          "all_mesh_fields": "EXACT",
+          "all_other_signature_fields": "EXACT"
+        },
+        "objects": {
+          "all_sixteen_raw_snapshots": "EXACT",
+          "all_four_complete_R31_waist_dictionaries": "EXACT",
+          "closed_hand_vertices": 2272
+        },
+        "metadata": {
+          "supplemental": "EXACT",
+          "all_rig_rest_heads_tails_lengths": "EXACT"
+        }
+      }
+    },
+    {
+      "name": "waist_raw_shrink",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R14_Belt', 'co', 'Protected raw data changed')"
+    },
+    {
+      "name": "waist_global_thigh_signal_cap",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R12_Articulated_Lamellar_Skirt', 'weights', 'Protected raw data changed')"
+    },
+    {
+      "name": "closed_hand_raw_deform_with_palms_unchanged",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Original_Closed_Hands', 'co', 'Protected raw data changed')"
+    },
+    {
+      "name": "closed_hand_skin_change_with_original_arm_unchanged",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Original_Closed_Hands', 'weights', 'Protected raw data changed')"
+    },
+    {
+      "name": "source_ID_map_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 'source_id_attributes', 'Protected surface identity/layout changed')"
+    },
+    {
+      "name": "declared_elbow_ID_still_requires_exact_coordinate_recipe",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 'co', 3, 'Saved elbow values differ from frozen recipe')"
+    },
+    {
+      "name": "off_mask_lower_cuff_raw_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 'co', 0, 'Changed outside actual elbow IDs')"
+    },
+    {
+      "name": "off_mask_lower_cuff_skin_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 'weights', 0, 'Changed outside actual elbow IDs')"
+    },
+    {
+      "name": "modifier_contract_rejects_even_mixed_ID_raw_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Original source IDs/raw coordinates/skin/UVs/topology/waist/hands/bracers or other object metadata changed"
+    },
+    {
+      "name": "extra_modifier",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "R31 raw geometry/weights/UV/rig/actions/materials or another modifier/binding changed"
+    },
+    {
+      "name": "whole_arm_rig_binding_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('bindings', 'Lord_R26_Original_Quaternius_Arm_Rig', 'Protected R31 field changed')"
+    },
+    {
+      "name": "source_action_curve_signature_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('actions', 'A_TPose', 'Protected R31 field changed')"
+    },
+    {
+      "name": "same_axis_rest_tail_arm_stretch",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Rig head/tail/length/use_connect changed; matrix-only rest checks insufficient"
+    },
+    {
+      "name": "modifier_plan_numeric_one_is_not_Boolean",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 'Modifier mode must be explicitly Boolean')"
+    },
+    {
+      "name": "modifier_plan_numeric_zero_is_not_Boolean",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 'Modifier mode must be explicitly Boolean')"
+    },
+    {
+      "name": "modifier_mask_expansion_with_matching_fixture_digest",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 'Modifier target/property/mask differs from exact scope')"
+    },
+    {
+      "name": "modifier_property_target_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 'Modifier target/property/mask differs from exact scope')"
+    },
+    {
+      "name": "captured_modifier_numeric_one_signature",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "R31 raw geometry/weights/UV/rig/actions/materials or another modifier/binding changed"
+    },
+    {
+      "name": "captured_modifier_numeric_one_object",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Original source IDs/raw coordinates/skin/UVs/topology/waist/hands/bracers or other object metadata changed"
+    },
+    {
+      "name": "unchanged_source_full_241_phase_motion",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": {
+        "surfaces": {
+          "Lord_R14_Belt": {
+            "vertices": 428,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R14_Waist_Cushion": {
+            "vertices": 463,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R14_Lamellar_Torso": {
+            "vertices": 1474,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R12_Articulated_Lamellar_Skirt": {
+            "vertices": 2182,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R26_Original_Quaternius_Arms": {
+            "status": "DIAGNOSTIC ARRAY ONLY; RAW/SOURCE GUARDS REQUIRED"
+          },
+          "Lord_R30_Scale_shoulder_l": {
+            "vertices": 280,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_upper_l": {
+            "vertices": 127,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_lower_l": {
+            "vertices": 175,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_shoulder_r": {
+            "vertices": 280,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_upper_r": {
+            "vertices": 129,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_lower_r": {
+            "vertices": 177,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Proximal_Shoulder_Underlay_l": {
+            "vertices": 140,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Proximal_Shoulder_Underlay_r": {
+            "vertices": 140,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Original_Closed_Hands": {
+            "vertices": 2272,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R26_Rigid_Bracer_l": {
+            "vertices": 1288,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R26_Rigid_Bracer_r": {
+            "vertices": 1291,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          }
+        },
+        "grip_and_chain": {
+          "palms": {
+            "max_abs_error": 0.0
+          },
+          "mace": {
+            "max_abs_error": 0.0
+          },
+          "chain_landmarks": {
+            "max_abs_error": 0.0
+          },
+          "chain_bone_heads": {
+            "max_abs_error": 0.0
+          },
+          "chain_bone_tails": {
+            "max_abs_error": 0.0
+          },
+          "chain_pose_matrices": {
+            "max_abs_error": 0.0
+          },
+          "chain_world_matrices": {
+            "max_abs_error": 0.0
+          },
+          "skin_matrices": {
+            "max_abs_error": 0.0
+          },
+          "bone_rest_matrices": {
+            "max_abs_error": 0.0
+          },
+          "rig_world_matrices": {
+            "max_abs_error": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "fake_modifier_flags_source_motion_is_control_fixture_only",
+      "expected": "ACCEPTED",
+      "observed": "ACCEPTED",
+      "passed": true,
+      "detail": {
+        "surfaces": {
+          "Lord_R14_Belt": {
+            "vertices": 428,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R14_Waist_Cushion": {
+            "vertices": 463,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R14_Lamellar_Torso": {
+            "vertices": 1474,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R12_Articulated_Lamellar_Skirt": {
+            "vertices": 2182,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R26_Original_Quaternius_Arms": {
+            "status": "DIAGNOSTIC ARRAY ONLY; RAW/SOURCE GUARDS REQUIRED"
+          },
+          "Lord_R30_Scale_shoulder_l": {
+            "vertices": 280,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_upper_l": {
+            "vertices": 127,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_lower_l": {
+            "vertices": 136,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_shoulder_r": {
+            "vertices": 280,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_upper_r": {
+            "vertices": 129,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Scale_lower_r": {
+            "vertices": 136,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Proximal_Shoulder_Underlay_l": {
+            "vertices": 140,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Proximal_Shoulder_Underlay_r": {
+            "vertices": 140,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R30_Original_Closed_Hands": {
+            "vertices": 2272,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R26_Rigid_Bracer_l": {
+            "vertices": 1288,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          },
+          "Lord_R26_Rigid_Bracer_r": {
+            "vertices": 1291,
+            "phases": 241,
+            "max_error_m": 0.0,
+            "worst_frame": 240.0,
+            "worst_vertex": 0
+          }
+        },
+        "grip_and_chain": {
+          "palms": {
+            "max_abs_error": 0.0
+          },
+          "mace": {
+            "max_abs_error": 0.0
+          },
+          "chain_landmarks": {
+            "max_abs_error": 0.0
+          },
+          "chain_bone_heads": {
+            "max_abs_error": 0.0
+          },
+          "chain_bone_tails": {
+            "max_abs_error": 0.0
+          },
+          "chain_pose_matrices": {
+            "max_abs_error": 0.0
+          },
+          "chain_world_matrices": {
+            "max_abs_error": 0.0
+          },
+          "skin_matrices": {
+            "max_abs_error": 0.0
+          },
+          "bone_rest_matrices": {
+            "max_abs_error": 0.0
+          },
+          "rig_world_matrices": {
+            "max_abs_error": 0.0
+          }
+        },
+        "deformation_mode_scope": {
+          "Lord_R30_Scale_lower_l": {
+            "mixed_influence_vertices_requiring_seam_fit_review": 41,
+            "pure_influence_vertices_exactly_preserved": 136
+          },
+          "Lord_R30_Scale_lower_r": {
+            "mixed_influence_vertices_requiring_seam_fit_review": 41,
+            "pure_influence_vertices_exactly_preserved": 136
+          }
+        }
+      }
+    },
+    {
+      "name": "complete_R31_waist_half_phase_drift_Lord_R12_Articulated_Lamellar_Skirt",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R12_Articulated_Lamellar_Skirt', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "complete_R31_waist_half_phase_drift_Lord_R14_Belt",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R14_Belt', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "complete_R31_waist_half_phase_drift_Lord_R14_Lamellar_Torso",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R14_Lamellar_Torso', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "complete_R31_waist_half_phase_drift_Lord_R14_Waist_Cushion",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R14_Waist_Cushion', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "closed_hand_half_phase_motion_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Original_Closed_Hands', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "pure_lower_cuff_half_phase_motion_change",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('Lord_R30_Scale_lower_l', 300.5, 0, 0.0030000000000000027, 'R31 protected native geometry changed')"
+    },
+    {
+      "name": "palm_half_phase_drift",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('palms', 0.0030000000000000027, 'Protected palm/mace/body chain changed')"
+    },
+    {
+      "name": "mace_half_phase_drift",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('mace', 0.0029999999999998916, 'Protected palm/mace/body chain changed')"
+    },
+    {
+      "name": "evaluated_arm_chain_stretch",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "('chain_bone_tails', 0.0030000000000000027, 'Protected palm/mace/body chain changed')"
+    },
+    {
+      "name": "sparse_integer_phase_coverage",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true,
+      "detail": "Incomplete native phase coverage"
+    }
+  ],
+  "modifier_capture_coverage_gap": {
+    "Lord_R30_Scale_lower_l": [
+      "invert_vertex_group",
+      "use_bone_envelopes",
+      "use_multi_modifier",
+      "use_vertex_groups",
+      "vertex_group"
+    ],
+    "Lord_R30_Scale_lower_r": [
+      "invert_vertex_group",
+      "use_bone_envelopes",
+      "use_multi_modifier",
+      "use_vertex_groups",
+      "vertex_group"
+    ]
+  },
+  "modifier_capture_coverage_gap_status": "KNOWN INHERITED BASELINE OMISSION. Closure requires the root-owned independently frozen source-first full writable modifier RNA comparison and actual vertex_group negative probe; that native supplementary path is outside this pure harness.",
+  "limits": [
+    "Pure fixtures test guard rejection and identity handling only.",
+    "No actual DQS evaluation, seam/clearance/appearance pass, or author acceptance is claimed.",
+    "The DQS native trial was rejected visually; unchanged-source fake modifier motion is not native candidate proof.",
+    "Existing inherited preservation bounds are retained; injected deltas are defects, not new aesthetic tolerances.",
+    "Uncaptured modifier properties require separate root-owned metadata evidence; these tests cannot infer their native values.",
+    "Native raw-control finger/location/scale probes require the independent native source guard and are outside this pure harness."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status": "FROZEN R31 SOURCE FOR R32; NO ELBOW EDIT ALLOWANCE",
+  "source": "C:/CodexArtBackups/lord-varangian/waist_connection_r31/fit_v2/Lord_R31_Flexible_Waist.blend",
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "baseline_folder": "C:/CodexArtBackups/lord-varangian/elbow_fit_r32/baseline_v1",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "capture_recipe_sha256": "3ab4c601cafdad02ae022e47ee1f9d4034ebdd7da99c0b0ecda968cf28c8d4e0",
+  "files": {
+    "signature.json": "e3bff0beeee5a18fc51ec7a39c677dbbaf319a904d3bf9086597bba0b7150a63",
+    "supplemental.json": "d8f9f7bcf691f42a129682d05704a9add75f2aa8e15286b54615ececc71c16ff",
+    "rig_rest.json": "b78db06489c887013af61a3ac8f65a5f6cdcd73a2503e3715d771de41be91c05",
+    "baseline.json": "7f5e917d54a8c7910855b382d953618693fe0bea23f52e0e09606f498e02c82f",
+    "motion.npz": "193b1fe23e5f51bc487ab20b634f8422703d8ff10fdab2de1708fad4f7433805"
+  },
+  "coverage": {
+    "raw_surfaces": 16,
+    "native_half_phases": 241,
+    "waist_complete_vertices": 4547,
+    "closed_hands_complete_vertices": 2272,
+    "lower_shell_mixed_influence_vertices_per_side": 41,
+    "lower_shell_pure_influence_protected_vertices_per_side": 136
+  },
+  "limits": "Baseline original-arm evaluation was a temporary visibility diagnostic; exact flags restored. No elbow-fitting selection, collision pass, author acceptance, native save, game or desktop action implied."
+}

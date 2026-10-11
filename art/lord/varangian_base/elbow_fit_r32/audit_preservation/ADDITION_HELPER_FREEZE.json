@@ -1,0 +1,17 @@
+{
+  "status": "FROZEN EXACT-SOURCE ADDITION HELPER; NATIVE PATCH TRIAL VISUALLY REJECTED",
+  "files": {
+    "capture_addition.py": "b55b82a823fc5b445e7fb1a1dba6af72ab1a5adce10146b22e3e0502d42a6b56",
+    "addition_guard.py": "f2c0555ef88372001c5ee8a97adf1cc9bd2aeaae186d0205ee13eb3c4daf313b",
+    "elbow_guard.py": "e54b2d091d863209fcc3bbcb8ce678ed63cf7c907c1881245ab5f460762d90fd",
+    "modifier_metadata.py": "57c4ac7a37f66aed0dfc6b264fd110e6489b4b057b86086db3e36011ceeacf75",
+    "freeze_addition.py": "35170cd3b1327f3dda00299c8705b1b74164765fb508e31e66782eb577447c95",
+    "test_addition_guard.py": "84a7f1e985b21e543aa8576d80094025cc4f452f81147366d415513b706c367f",
+    "ADDITION_GUARD_PROBES.json": "17d4f38fa18d1f146ac9bbd9287191d6e2392bcf04af1537a7c8b39e79efc33a",
+    "ADDITION_CAPTURE_CONTRACT.md": "d842938fe96cba38d3afeeb4e4ce3fae5c50138a015b38434be78cceeeb3dfb5"
+  },
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "baseline_receipt_sha256": "c1f240bd626f9bcb54376beb595bab3b25640e3723dda451fdacdbbc1a95bda5",
+  "pure_probes": "30 PASS; source-derived fixtures only",
+  "limits": "No native dispatch/save by preservation agent; rejected exact-source patches do not imply fit acceptance. New radial fit uses separate profile/guard/capture."
+}

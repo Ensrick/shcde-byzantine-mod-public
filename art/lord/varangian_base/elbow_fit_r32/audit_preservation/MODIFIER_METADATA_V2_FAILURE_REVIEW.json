@@ -1,0 +1,17 @@
+{
+  "status": "AUDIT_V1 SERIALIZER FAILURE PRESERVED; NO NATIVE MODEL CHANGE",
+  "reported_failure": "modifier_metadata.rna line72 value.keys(): TypeError bpy_struct.keys(): this type doesn't support IDProperties",
+  "failed_source_first_before_candidate_comparison": true,
+  "failed_evidence_hashes": {
+    "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\saved_audit_v1.dispatch\\dispatch.json": "1b41c622c2af4982480f8e086748385e408cbbdf79e3b27f6479cd54d6f0f9f5",
+    "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\saved_audit_v1.dispatch\\recipe.py": "6d960a583a6c63a7a78e48f896d537d0a66d4965267c1c51617531145c3f0f24",
+    "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\saved_audit_v1\\plan.json": "352e3be0584b4a674f327a2b98b899b27dbe6edf4d33e4cf97b91f210c30007f",
+    "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\saved_audit_v1\\plan_authority.json": "36b55ddb1d5fe9ee8e13ce55d84b0f54a8554ea876ee2ded248de214ad760ad3"
+  },
+  "old_helper_sha256": "57c4ac7a37f66aed0dfc6b264fd110e6489b4b057b86086db3e36011ceeacf75",
+  "correction_helper_sha256": "730ba1438d0d408ed4b77950b0cdb2af77b0c58bd953a72199a4046cd5e0525b",
+  "coverage": "Recognized API refusal explicitly distinguishes unsupported from supported-empty custom properties; all writable fields/settings still serialized.",
+  "regression": "MODIFIER_METADATA_V2_PROBES.json",
+  "independent_review": "r31_motion_guard_review",
+  "native_saves": 0
+}

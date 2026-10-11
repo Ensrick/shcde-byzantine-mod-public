@@ -1,0 +1,243 @@
+{
+  "existing_surface_checks": {
+    "Lord_R14_Belt": {
+      "vertices": 428,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R14_Waist_Cushion": {
+      "vertices": 463,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R14_Lamellar_Torso": {
+      "vertices": 1474,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R12_Articulated_Lamellar_Skirt": {
+      "vertices": 2182,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R26_Original_Quaternius_Arms": {
+      "vertices": 3315,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Scale_shoulder_l": {
+      "vertices": 280,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Scale_upper_l": {
+      "vertices": 127,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Scale_lower_l": {
+      "vertices": 177,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Scale_shoulder_r": {
+      "vertices": 280,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Scale_upper_r": {
+      "vertices": 129,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Scale_lower_r": {
+      "vertices": 177,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_l": {
+      "vertices": 140,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_r": {
+      "vertices": 140,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R30_Original_Closed_Hands": {
+      "vertices": 2272,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R26_Rigid_Bracer_l": {
+      "vertices": 1288,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    },
+    "Lord_R26_Rigid_Bracer_r": {
+      "vertices": 1291,
+      "phases": 241,
+      "native_world_delta_m": 0.0
+    }
+  },
+  "patch_checks": {
+    "Lord_R32_Elbow_Underlay_l": {
+      "vertices": 297,
+      "triangles": 483,
+      "phases": 241,
+      "source_co_uv_faces_skin_ids_and_binding_exact_except_prescribed_radial_inset": true,
+      "radial_factor": 0.72,
+      "max_raw_coordinate_delta_m": 0.02161760012804711,
+      "max_native_delta_from_unfitted_original_source_path_m": 0.02010453311202637
+    },
+    "Lord_R32_Elbow_Underlay_r": {
+      "vertices": 320,
+      "triangles": 525,
+      "phases": 241,
+      "source_co_uv_faces_skin_ids_and_binding_exact_except_prescribed_radial_inset": true,
+      "radial_factor": 0.72,
+      "max_raw_coordinate_delta_m": 0.02161760012804711,
+      "max_native_delta_from_unfitted_original_source_path_m": 0.020104446355510466
+    }
+  },
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "candidate_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "capture_receipt_sha256": "eab6bf12c09750102de27cf293452466ba4f6f9e59ca0bba73dac603ff3e80ff",
+  "source_motion_sha256": "193b1fe23e5f51bc487ab20b634f8422703d8ff10fdab2de1708fad4f7433805",
+  "candidate_motion_sha256": "a9b86b35850b170c401f4f752f65c21fd3421a224c4fda2fbd271c3726043e70",
+  "fitted_plan_sha256": "7a9ef71739f9364566fb381bfd3b5b1255491b2e50ef5e17187cc739647737f7",
+  "status": "PASS DECLARED INPUT/PRESERVATION CHECKS; ACTUAL NATIVE FITTED-PATCH DIAGNOSTICS",
+  "helper_sha256": "0142136f0e867853428cf5bdf7866972186618986555d548e65b170e3ce6d1bd",
+  "input_helper_sha256": "353cc494ed24d53e72359a8d664dfaf2db9aefe46475fee869a8480b23af07ab",
+  "annular_helper_sha256": "aef6e74e584213036e40487947a3add49941012692c4c541ff1b5943f7203f84",
+  "held_annular_sha256": "619c31b76e7f6ca7c61f80dd8b13492ffe48da71c31bba7f502c3f0761b37901",
+  "native_phases": 241,
+  "coverage_summary": {
+    "l": {
+      "held_patterns": [
+        [
+          32,
+          32,
+          32,
+          31,
+          29,
+          32,
+          32
+        ]
+      ],
+      "actual_fitted_patch_patterns": [
+        [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ]
+      ],
+      "total_newly_supplied_rays": 964
+    },
+    "r": {
+      "held_patterns": [
+        [
+          32,
+          32,
+          30,
+          32,
+          30,
+          32,
+          32
+        ]
+      ],
+      "actual_fitted_patch_patterns": [
+        [
+          32,
+          32,
+          30,
+          32,
+          32,
+          32,
+          32
+        ]
+      ],
+      "total_newly_supplied_rays": 482
+    }
+  },
+  "contact_summary": {
+    "l / Lord_R30_Scale_upper_l": {
+      "maximum_inclusive_contact_pairs": 54,
+      "phase": 240.0,
+      "phases_with_contacts": 241
+    },
+    "l / Lord_R30_Scale_lower_l": {
+      "maximum_inclusive_contact_pairs": 61,
+      "phase": 240.0,
+      "phases_with_contacts": 241
+    },
+    "l / Lord_R26_Rigid_Bracer_l": {
+      "maximum_inclusive_contact_pairs": 57,
+      "phase": 240.0,
+      "phases_with_contacts": 241
+    },
+    "l / Lord_R14_Belt": {
+      "maximum_inclusive_contact_pairs": 0,
+      "phase": 240.0,
+      "phases_with_contacts": 0
+    },
+    "l / Lord_R14_Waist_Cushion": {
+      "maximum_inclusive_contact_pairs": 0,
+      "phase": 240.0,
+      "phases_with_contacts": 0
+    },
+    "l / Lord_R14_Lamellar_Torso": {
+      "maximum_inclusive_contact_pairs": 0,
+      "phase": 240.0,
+      "phases_with_contacts": 0
+    },
+    "l / Lord_R12_Articulated_Lamellar_Skirt": {
+      "maximum_inclusive_contact_pairs": 0,
+      "phase": 240.0,
+      "phases_with_contacts": 0
+    },
+    "r / Lord_R30_Scale_upper_r": {
+      "maximum_inclusive_contact_pairs": 137,
+      "phase": 240.0,
+      "phases_with_contacts": 241
+    },
+    "r / Lord_R30_Scale_lower_r": {
+      "maximum_inclusive_contact_pairs": 99,
+      "phase": 240.0,
+      "phases_with_contacts": 241
+    },
+    "r / Lord_R26_Rigid_Bracer_r": {
+      "maximum_inclusive_contact_pairs": 50,
+      "phase": 240.0,
+      "phases_with_contacts": 241
+    },
+    "r / Lord_R14_Belt": {
+      "maximum_inclusive_contact_pairs": 0,
+      "phase": 240.0,
+      "phases_with_contacts": 0
+    },
+    "r / Lord_R14_Waist_Cushion": {
+      "maximum_inclusive_contact_pairs": 0,
+      "phase": 240.0,
+      "phases_with_contacts": 0
+    },
+    "r / Lord_R14_Lamellar_Torso": {
+      "maximum_inclusive_contact_pairs": 0,
+      "phase": 240.0,
+      "phases_with_contacts": 0
+    },
+    "r / Lord_R12_Articulated_Lamellar_Skirt": {
+      "maximum_inclusive_contact_pairs": 0,
+      "phase": 240.0,
+      "phases_with_contacts": 0
+    }
+  },
+  "limits": "Actual saved new-patch geometry; no source-path identity shortcut. Rings are bounded sector warnings and origins can lie outside bent source contours; neither zero misses nor zero contacts proves coverage/clearance. Inclusive contacts count tangency/endpoints, not strict penetration. Coplanar/volume/unsampled events excluded. Garment laps are intended and native visuals plus author acceptance remain required.",
+  "full_diagnostic": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\audit_join\\native_fitted_v1\\native_fitted_patch_diagnostic.json",
+  "full_diagnostic_sha256": "d446298623d8deae141c8c0641eeabe421db3a50d0c253d79e1bb3f302271e41"
+}

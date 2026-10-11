@@ -1,0 +1,241 @@
+{
+  "status": "PROPOSED FOR AUTHOR 3D REVIEW",
+  "date": "2026-10-11",
+  "author_feedback": "Better, I just noticed his arm appears to not connect properly to the elbow of that scale armor.",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\fit_v2\\Lord_R31_Flexible_Waist.blend",
+  "source_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_v3\\Lord_R32_Exact_Source_Elbow_Patches.blend",
+  "candidate_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "change": "Two fitted source-topology elbow underlayers only. Every preexisting R31 surface, rig, action, material, waist and grip retained.",
+  "construction": "Source-derived 0.72 radial inset about the original rest arm centerline; exact prescribed new coordinates, source UV/topology/skin/binding.",
+  "authority": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\saved_audit_v3\\plan_authority.json",
+  "authority_sha256": "b2beeed947bc9925714e12d864a6ff40ca9650a261c31dc847bf3404eed0be92",
+  "fresh_saved_capture": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\saved_audit_v3",
+  "capture_receipt_sha256": "eab6bf12c09750102de27cf293452466ba4f6f9e59ca0bba73dac603ff3e80ff",
+  "preservation": {
+    "status": "PASS",
+    "scope": "EXACT R31 PRESERVATION WITH TWO SOURCE-DERIVED RADIAL 0.72 ELBOW PATCHES",
+    "static": {
+      "signature": {
+        "all_original_signature_fields": "EXACT",
+        "new_source_subsets": [
+          "Lord_R32_Elbow_Underlay_l",
+          "Lord_R32_Elbow_Underlay_r"
+        ],
+        "new_coordinates": "EXACT_FROZEN_RADIAL_PRESCRIPTION"
+      },
+      "raw_surfaces": {
+        "all_sixteen_original_snapshots": "EXACT",
+        "patches": {
+          "Lord_R32_Elbow_Underlay_l": {
+            "vertices": 297,
+            "faces": 483
+          },
+          "Lord_R32_Elbow_Underlay_r": {
+            "vertices": 320,
+            "faces": 525
+          }
+        },
+        "new_coordinates": "EXACT_FROZEN_RADIAL_PRESCRIPTION"
+      },
+      "metadata": {
+        "original_supplement_and_rig_rest": "EXACT",
+        "added_source_controlled_mesh_layouts": [
+          "Lord_R32_Elbow_Underlay_l_Mesh",
+          "Lord_R32_Elbow_Underlay_r_Mesh"
+        ]
+      },
+      "modifier_controls": {
+        "all_original_modifier_RNA": "EXACT",
+        "new_patch_DQS_RNA": "EXACT_SOURCE_CLONE"
+      }
+    },
+    "motion": {
+      "surfaces": {
+        "Lord_R14_Belt": {
+          "vertices": 428,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R14_Waist_Cushion": {
+          "vertices": 463,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R14_Lamellar_Torso": {
+          "vertices": 1474,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R12_Articulated_Lamellar_Skirt": {
+          "vertices": 2182,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R26_Original_Quaternius_Arms": {
+          "vertices": 3315,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Scale_shoulder_l": {
+          "vertices": 280,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Scale_upper_l": {
+          "vertices": 127,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Scale_lower_l": {
+          "vertices": 177,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Scale_shoulder_r": {
+          "vertices": 280,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Scale_upper_r": {
+          "vertices": 129,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Scale_lower_r": {
+          "vertices": 177,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Proximal_Shoulder_Underlay_l": {
+          "vertices": 140,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Proximal_Shoulder_Underlay_r": {
+          "vertices": 140,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R30_Original_Closed_Hands": {
+          "vertices": 2272,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R26_Rigid_Bracer_l": {
+          "vertices": 1288,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        },
+        "Lord_R26_Rigid_Bracer_r": {
+          "vertices": 1291,
+          "phases": 241,
+          "max_error_m": 0.0,
+          "worst_frame": 240.0,
+          "worst_vertex": 0
+        }
+      },
+      "grip_and_chain": {
+        "palms": {
+          "max_abs_error": 0.0
+        },
+        "mace": {
+          "max_abs_error": 0.0
+        },
+        "chain_landmarks": {
+          "max_abs_error": 0.0
+        },
+        "chain_bone_heads": {
+          "max_abs_error": 0.0
+        },
+        "chain_bone_tails": {
+          "max_abs_error": 0.0
+        },
+        "chain_pose_matrices": {
+          "max_abs_error": 0.0
+        },
+        "chain_world_matrices": {
+          "max_abs_error": 0.0
+        },
+        "skin_matrices": {
+          "max_abs_error": 0.0
+        },
+        "bone_rest_matrices": {
+          "max_abs_error": 0.0
+        },
+        "rig_world_matrices": {
+          "max_abs_error": 0.0
+        }
+      },
+      "fitted_patch_native_coverage": {
+        "Lord_R32_Elbow_Underlay_l": {
+          "vertices": 297,
+          "phases": 241,
+          "claim": "COVERAGE_ONLY; fitted static prescription and exact source skin/rig/actions/bindings checked separately"
+        },
+        "Lord_R32_Elbow_Underlay_r": {
+          "vertices": 320,
+          "phases": 241,
+          "claim": "COVERAGE_ONLY; fitted static prescription and exact source skin/rig/actions/bindings checked separately"
+        }
+      },
+      "new_patch_source_motion_equality": "NOT_CLAIMED_FOR_RADIAL_FIT"
+    },
+    "negative_modifier_mask_probe": {
+      "status": "REJECTED",
+      "field": "Armature.vertex_group",
+      "object": "Lord_R30_Scale_lower_l",
+      "detail": "Original modifier writable RNA changed"
+    },
+    "source_guard_checks": 241,
+    "clavicle_guard_checks": 241,
+    "native_saves": 0,
+    "hidden_arm_visibility_exactly_restored": true,
+    "limits": "No seam coverage, collision freedom, naturalness, whole-asset approval, or game acceptance claim."
+  },
+  "adjoining_surface_review": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\elbow_fit_r32\\ADJOINING_SURFACE_REVIEW.json",
+  "visual_review": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\varangian_base\\elbow_fit_r32\\VISUAL_REVIEW.json",
+  "visual_review_sha256": "8d36c7e125e6e31e6c5bfb099448598b61d61787c136022fd46e17771fc5b660",
+  "author_verdict": "PENDING; Better refers to the previous waist improvement, not this new elbow proposal.",
+  "limits": [
+    "Human visual inspection at render resolution is not proof of microscopic collision freedom.",
+    "Narrow rear shoulder opening, source shoulder underlaps and rear trim irregularities remain outside this elbow fit.",
+    "Old cape replay preserved hidden for model fitting; fresh equipped bake and other action checks still required.",
+    "No game or sprite acceptance, and no whole-model author approval inferred.",
+    "Actual saved new-patch geometry; no source-path identity shortcut. Rings are bounded sector warnings and origins can lie outside bent source contours; neither zero misses nor zero contacts proves coverage/clearance. Inclusive contacts count tangency/endpoints, not strict penetration. Coplanar/volume/unsampled events excluded. Garment laps are intended and native visuals plus author acceptance remain required."
+  ],
+  "review_folder": "C:\\Users\\danjo\\Downloads\\Lord_Elbow_R32",
+  "sprites_exported": false,
+  "installed": false,
+  "next": "Author checks elbow join during the complete walk. After accepted fitting, solve equipped cape and check remaining actions before export."
+}
