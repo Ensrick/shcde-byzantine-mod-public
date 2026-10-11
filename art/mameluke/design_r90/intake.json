@@ -1,0 +1,10 @@
+{
+  "request": "It looks like the neck is sitting outside the armor and there's an open bit below he neck. I think the scale might be a bit small",
+  "source_commit": "2d3e436e",
+  "source_scene": "C:/Users/danjo/AppData/Local/CodexArt/shcde-mameluke-design/design_r89/Mameluke_R89_Scale_Mail_Five_Finishes_Two_Trims.blend",
+  "source_sha256": "db00b5206c026c356da24b050025923e6ebdc6cf8e3eba491af0b5bdade679fc",
+  "allowed": "Existing collar plus adjoining upper garment rim; retain source UVs/topology/skinning. Reversible candidate only.",
+  "protected": "All other body geometry, head/helmet/turban/face/fists, rig/pose/actions, equipment, horse, material library and ten appearance assignments.",
+  "interpretation": "Investigate local fit before whole-suit scale; isolated head/armor native Cycles reproduces broad neck-base edge and front opening.",
+  "status": "author review pending; no sprites/runtime/game/desktop changes"
+}
