@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors><AssemblyName>ByzantineTeamHeraldry</AssemblyName><Version>0.1.0</Version></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="TeamArtworkPolicy.cs"/><Compile Include="SpriteArtwork.cs"/>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameDir)/Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(GameDir)/Stronghold Crusader Definitive Edition_Data/Managed/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
