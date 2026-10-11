@@ -96,7 +96,8 @@ try:
         content=merge(path,git('cat-file','blob',fields[1].decode()));oid=git('hash-object','-w','--stdin',data=content).strip()
         rows+=b'100644 '+oid+b'\t'+path.encode()+b'\n'
     git('update-index','--index-info',data=rows)
-    assert all(entries().get(k)==v for k,v in foreign.items()),'Foreign staged entry changed'
+    verified_entries=entries()
+    assert all(verified_entries.get(k)==v for k,v in foreign.items()),'Foreign staged entry changed'
     for path in shared:
         file=ROOT/path;file.write_bytes(merge(path,file.read_bytes()))
     print('RECORDED',commit,'; foreign staging and other unit fields preserved')
