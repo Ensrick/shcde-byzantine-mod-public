@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
   "latest_request": "2026-10-10: author approves equipped Hoplite dig and asks whether it is wired into the game.",
-  "dig_motion_status": "R47_COMPLETE_MOTION_EQUIPPED_R49_AUTHOR_APPROVED",
+  "dig_motion_status": "R50_INSTALLED_AUTHOR_GAMEPLAY_PENDING",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -35,7 +35,7 @@
   },
   "current_dig_candidate": {
     "revision": "R49 closer review of unchanged R48 Hoplite back shield",
-    "state": "R47_COMPLETE_MOTION_EQUIPPED_R49_AUTHOR_APPROVED",
+    "state": "R50_INSTALLED_AUTHOR_GAMEPLAY_PENDING",
     "scene": {
       "path": "art/hoplite/actions/dig_equipped_shared_r48/out/hoplite_equipped_dig.blend",
       "sha256": "dc99fcbd9d86e9742105bed87273f6b251dc0d81a09eb0a48fd072633d0519c0",
@@ -54,13 +54,21 @@
     "body_source_author_approved": true,
     "equipped_author_approved": true,
     "author_approved": true,
-    "installed": false,
+    "installed": true,
     "scope": "Approved3.2s R47 motion unchanged; show smooth Chi-Rho shield fixed on back; no ground/spear; exact shared body/shovel/dirt transferred to isolated receivers with their own back kit.",
-    "review_only": true,
+    "review_only": false,
     "scene_unchanged": true,
     "author_approval": {
       "path": "art/hoplite/review/back_shield_r49/approval_20261010/AUTHOR_APPROVAL.json",
       "sha256": "18765908df9d83645e87b59fae2be8a56f8e4897bf1e864efc1d7e70e2c65df4"
+    },
+    "installation": {
+      "receipt": "art/hoplite/game_ready_r50/install_receipt.json",
+      "version": "0.1.9",
+      "game_acceptance": "pending author",
+      "native_phases": 60,
+      "facings": 8,
+      "dig_fill_updates": 60
     }
   },
   "current_shared_dig_candidate": {
@@ -138,8 +146,8 @@
     "sha256": "faf49395a8bc5ca521da557954b7366c7ae17a2a80e947b9ff73aa5e464f7769"
   },
   "author_approved": false,
-  "installed": false,
-  "next_work": "Hoplite-only approved digging: map smooth motion into native dig/fill windows, export all required appearance/facing sprites, install from a committed checked package, then await author in-game verdict. Actual current private dig atlas remains older B4.",
+  "installed": true,
+  "next_work": "Author tests the installed Hoplite digging and filling; retain approved source and other-unit ownership.",
   "current_direction_review": {
     "path": "art/hoplite/actions/dig_equipped_shared_r48/out/r49_shield_loop/render_manifest.json",
     "sha256": "3e50c76403d448ccdd5f4ee0eec07a7d141dba035d959a198bda08991fcdc211"
