@@ -1,0 +1,43 @@
+{
+  "state": "FAILED_NEW_CLOAK_TORSO_CONTACT_NOT_AUTHOR_REVIEWED",
+  "requirement": "Keep native accepted fittings/body/outfit intact, no newly introduced body/cloth crossings.",
+  "cause_observed": "Rigid chest cloak transport with distributed added spine motion causes2..4 new shoulder-wrap/chest triangle pairs from frame14.5 onward. Exact location/repair diagnostic follows; no clinical or continuous collision claim.",
+  "preserved_artifacts": {
+    "art/varangian/review/sword_weighted_shield_idle_r4/build_a.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/sword_weighted_shield_idle_r4/build_a.log": "4f56353933d9a75a6e9074ad04014a9d61882d434f3a37734ba66e4296521533",
+    "art/varangian/review/sword_weighted_shield_idle_r4/build_receipt_a.json": "e82c304f17497d7b7b5d0432f1221b2d781f1bd2ead785c74c245a138ef2ad38",
+    "art/varangian/review/sword_weighted_shield_idle_r4/candidate_a.blend": "7eb61668bef986c029e92013e97caa48bfe32c65497f7315f789b0f64399222b",
+    "art/varangian/review/sword_weighted_shield_idle_r4/check_a.err": "5abb5dc99db0d9e2343567d05d328f1f9d607af372a928f45761eb6fb4bbeb64",
+    "art/varangian/review/sword_weighted_shield_idle_r4/check_a.log": "2592ea4d5a126ed5a4be4a34a6b7d6ac8df95708ac7cdf8041374aee54980a12",
+    "art/varangian/review/sword_weighted_shield_idle_r4/manifest_a.json": "75eca444d86e861aec6af5fe8d405d85d52a97d2c0b081336468c1e224893567",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a.log": "94c2a0ff6ac0aab76cadaf93a3419d6ae0e065407eb6d42dc3d9777a137cc545",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_receipt_a.json": "e0313d41d2723e66426fd05eb0d1fd6bb52bd6661606b38300792bbcab026023",
+    "art/varangian/review/sword_weighted_shield_idle_r4/source_preservation_a.json": "a0e72a93ea26d8c12b9156d8a26f6f0a56c889895b69c82f52a9985087af1c8f",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_arm_000.png": "f62e87a04bb9884d2361070035e776a50182fe5c580fa2ec5ec9b2ed45b5d399",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_arm_018.png": "c175246e01f7d283a1a6e695e372725b1d75efbef1da737bafc090626e1975e0",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_arm_028.png": "bc335ae38772d12cbced57ebf53900a92d73209b2429d929deac4f37479ca6d9",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_arm_044.png": "4780efebdbd0cb8caffbc8e53739030112eb138c4edadcb065ce536733c1b489",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_arm_066.png": "aeaa386e1a5b8ac618755f58b1008eb22b098a39285e3bc6fc5b04b064bf8e59",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_arm_096.png": "2d316dcab35c1e36a1540cea52a605ddaaecf11fc1720dc803a47717a8e0dacc",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_model_000.png": "5a266ab2cd74e12e1c624ade9ef9b7b9069d25b43e8028756fffb1defcd6c204",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_model_018.png": "12d0cfbff74b873ad2d3429e0be25846e12490e409eaa0162e6a387d9314419c",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_model_028.png": "677317e294c865b490b684945bd8a02dc603da308268f1b395198d7ee7471252",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_model_044.png": "1f9e70fa357da1c4a7e28a6755de4029ef28f2fe807c0639d337de710e00f891",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_model_066.png": "f42bd838616aded9d1dc808c9025edecfd714324518e390b118e60077dfed830",
+    "art/varangian/review/sword_weighted_shield_idle_r4/proof_a/equipped_model_096.png": "0009c886538656323976cd15ac48c8d8e1ffe065ffb09ddfe890279926d3016c",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/build.py": "dcfc197aa87426e8c8ea20fbce3d511fb439acae7881f976af8abf196b99c6af",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/check.py": "015edc4a43b6d3e56d24200a88cc4d1f2959b8fe4b276d4f0df4f478d14afc21",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/encode.py": "54a603ef511430196ab5b70887739414a3108e5d4b7752ed35b95572a5e8b8c9",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/package.py": "57d008f173c960146bbc0db5adb529cd9b2ac077909c7dc5fd412d68e39c155e",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/proof.py": "dfde3aec1da59e09f5e2184c7f8871a0e722dd111a5243a3cfcc62e7a8967d22",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/render.py": "beeabbcb82a9c4c56125b812e158eabbd790372d91d80f02292df16b11f46395",
+    "art/varangian/review_tools/sword_weighted_shield_idle_r4/PHASE_VISUAL_A.json": "b0f416123ff7012e409d4db9211150cd937d071bc14fd60ec50094f2338e59ec"
+  },
+  "passing_boundaries": "All original fist skin/channels/mounts, native feet/guards and other named contacts pass; no source rewrite, no native full-frame export/preview or installation.",
+  "next": "Diagnose actual crossings; re-express bounded upper-body support as coupled chest movement rather than alter original geometry/hand/attachments. New B, preserve A helpers and native phase bank.",
+  "policies_read": [
+    "ENGINEERING_REVIEW.md",
+    "FAILED_CHANGE_REVIEW.md"
+  ]
+}
