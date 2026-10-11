@@ -1,0 +1,1 @@
+Point-up alert remains required. Author rejects warped/tucked elbow and requires enforced joint limits and arm control curves. Preserve original normal fists/wrists/grip, left shield connection, body/outfit and other action approvals. Controls and elbow skin must be checked in the saved native scene. Corrected pose and complete motion remain author pending.
