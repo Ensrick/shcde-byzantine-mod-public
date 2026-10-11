@@ -1,0 +1,4151 @@
+{
+  "date": "2026-10-11",
+  "issue": "X-ORDERS-03",
+  "state": "PROPOSED two new complete animations; author pending",
+  "scope": "Selected red/Heater1, six-angle native rendered sprint/run and sword-up alert idle, each cloak/mantle ON/OFF.",
+  "prior_approval": "author_verdict_r19.json preserves exact shown R19 walk approval separately.",
+  "actions": {
+    "sprint": {
+      "status": "PROPOSED complete paired review; author pending",
+      "candidate": {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/inspection_frozen.blend",
+        "sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391"
+      },
+      "source": {
+        "path": "../../../AppData/Local/Temp/hospitaller-cloth-colour-r16-20261010/quiet_a/cloth_colour_r16.blend",
+        "sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6"
+      },
+      "action": "Foot R20 | sword-shield sprint | four review cycles",
+      "range": [
+        121,
+        241
+      ],
+      "fps": 30,
+      "period": 30,
+      "human_reference": {
+        "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+        "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "action": "Sprint_Loop",
+        "range": [
+          0,
+          20
+        ],
+        "fps": 30,
+        "target_period": 30,
+        "source_time_map": [
+          {
+            "target_frame": 0.0,
+            "source_frame": 0.0
+          },
+          {
+            "target_frame": 0.5,
+            "source_frame": 0.24243437863350273
+          },
+          {
+            "target_frame": 1.0,
+            "source_frame": 0.48486875726700546
+          },
+          {
+            "target_frame": 1.5,
+            "source_frame": 0.7273034606723652
+          },
+          {
+            "target_frame": 2.0,
+            "source_frame": 0.9697381856973201
+          },
+          {
+            "target_frame": 2.5,
+            "source_frame": 1.2713080132228338
+          },
+          {
+            "target_frame": 3.0,
+            "source_frame": 1.5813119686372992
+          },
+          {
+            "target_frame": 3.5,
+            "source_frame": 1.8913153669503335
+          },
+          {
+            "target_frame": 4.0,
+            "source_frame": 2.2510180613347393
+          },
+          {
+            "target_frame": 4.5,
+            "source_frame": 2.6375521238367123
+          },
+          {
+            "target_frame": 5.0,
+            "source_frame": 3.0116399667759093
+          },
+          {
+            "target_frame": 5.5,
+            "source_frame": 3.198430572647877
+          },
+          {
+            "target_frame": 6.0,
+            "source_frame": 3.3852211785198443
+          },
+          {
+            "target_frame": 6.5,
+            "source_frame": 3.5720118372419094
+          },
+          {
+            "target_frame": 7.0,
+            "source_frame": 3.7588025802011873
+          },
+          {
+            "target_frame": 7.5,
+            "source_frame": 3.945593323160465
+          },
+          {
+            "target_frame": 8.0,
+            "source_frame": 4.311940479959942
+          },
+          {
+            "target_frame": 8.5,
+            "source_frame": 4.752082340773471
+          },
+          {
+            "target_frame": 9.0,
+            "source_frame": 5.142700798640197
+          },
+          {
+            "target_frame": 9.5,
+            "source_frame": 5.4694464052405865
+          },
+          {
+            "target_frame": 10.0,
+            "source_frame": 5.796191224180992
+          },
+          {
+            "target_frame": 10.5,
+            "source_frame": 6.1599925452614785
+          },
+          {
+            "target_frame": 11.0,
+            "source_frame": 6.585227939675896
+          },
+          {
+            "target_frame": 11.5,
+            "source_frame": 7.009769584898728
+          },
+          {
+            "target_frame": 12.0,
+            "source_frame": 7.406810647701194
+          },
+          {
+            "target_frame": 12.5,
+            "source_frame": 7.803850457778257
+          },
+          {
+            "target_frame": 13.0,
+            "source_frame": 8.287862843687217
+          },
+          {
+            "target_frame": 13.5,
+            "source_frame": 8.856795913436962
+          },
+          {
+            "target_frame": 14.0,
+            "source_frame": 9.386703761028864
+          },
+          {
+            "target_frame": 14.5,
+            "source_frame": 9.903484545365167
+          },
+          {
+            "target_frame": 15.0,
+            "source_frame": 10.330666006053457
+          },
+          {
+            "target_frame": 15.5,
+            "source_frame": 10.737272728938464
+          },
+          {
+            "target_frame": 16.0,
+            "source_frame": 11.082590060787728
+          },
+          {
+            "target_frame": 16.5,
+            "source_frame": 11.315989970248578
+          },
+          {
+            "target_frame": 17.0,
+            "source_frame": 11.54938975030285
+          },
+          {
+            "target_frame": 17.5,
+            "source_frame": 11.782789048231882
+          },
+          {
+            "target_frame": 18.0,
+            "source_frame": 12.025928020413746
+          },
+          {
+            "target_frame": 18.5,
+            "source_frame": 12.399751368463393
+          },
+          {
+            "target_frame": 19.0,
+            "source_frame": 12.773574716513039
+          },
+          {
+            "target_frame": 19.5,
+            "source_frame": 13.131744080777453
+          },
+          {
+            "target_frame": 20.0,
+            "source_frame": 13.46586660476083
+          },
+          {
+            "target_frame": 20.5,
+            "source_frame": 13.799988284845849
+          },
+          {
+            "target_frame": 21.0,
+            "source_frame": 14.066117978186577
+          },
+          {
+            "target_frame": 21.5,
+            "source_frame": 14.230844435578097
+          },
+          {
+            "target_frame": 22.0,
+            "source_frame": 14.395570892969618
+          },
+          {
+            "target_frame": 22.5,
+            "source_frame": 14.560297311335665
+          },
+          {
+            "target_frame": 23.0,
+            "source_frame": 14.725023662113413
+          },
+          {
+            "target_frame": 23.5,
+            "source_frame": 14.88975001289116
+          },
+          {
+            "target_frame": 24.0,
+            "source_frame": 15.11530924035344
+          },
+          {
+            "target_frame": 24.5,
+            "source_frame": 15.463982850248172
+          },
+          {
+            "target_frame": 25.0,
+            "source_frame": 15.812655481117542
+          },
+          {
+            "target_frame": 25.5,
+            "source_frame": 16.149096404443107
+          },
+          {
+            "target_frame": 26.0,
+            "source_frame": 16.4713332079179
+          },
+          {
+            "target_frame": 26.5,
+            "source_frame": 16.79357078131129
+          },
+          {
+            "target_frame": 27.0,
+            "source_frame": 17.133274542738032
+          },
+          {
+            "target_frame": 27.5,
+            "source_frame": 17.504111754752355
+          },
+          {
+            "target_frame": 28.0,
+            "source_frame": 17.87494896676668
+          },
+          {
+            "target_frame": 28.5,
+            "source_frame": 18.393055496526262
+          },
+          {
+            "target_frame": 29.0,
+            "source_frame": 18.986094771361575
+          },
+          {
+            "target_frame": 29.5,
+            "source_frame": 19.49406862373325
+          },
+          {
+            "target_frame": 30.0,
+            "source_frame": 20.0
+          }
+        ],
+        "limitation": "Unarmed donor: sword/shield/fingers retain original grasp with restrained upper-arm layering."
+      },
+      "receipts": {
+        "build": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_body_e/build.json",
+          "sha256": "baa47c1c6b09c60445be6593b5d05db6b460b317e6c8d9f6ceac9c8bcadf8123"
+        },
+        "bake": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/bake.json",
+          "sha256": "ecc30e20dcecee727c10c09937e33089b81c2c9eafce8b4904ca9c0f5df3afa1"
+        },
+        "raw": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/native_cloth.npz",
+          "sha256": "98f58f47d0f3249bc5a47136c8875fab50ae77e993b00cf7962ce7a590f319eb"
+        },
+        "audit": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/audit.json",
+          "sha256": "c7c0eb5f285fc4c4e46ad4033d44cb3368c8f748c8dd230ad8114bfafa066f52"
+        },
+        "freeze": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/verification.json",
+          "sha256": "3328ff2b68b1f74c7cb9a3a0cc49090e4bc849d632239391c12433c9d958bc5c"
+        },
+        "contacts": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/contacts.json",
+          "sha256": "c2706fd29fcd48e6ca29e9387e90451d4101c24697df615ffed42d1be8ea650d"
+        },
+        "catch": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/catch.json",
+          "sha256": "4d70f72c43b0996c2eb03680acfbe4318e97dcc290f0dfe9467e99062186200d"
+        },
+        "media": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/media.json",
+          "sha256": "bc705ae338357f2c0de36e7623bb40904a358b2f9a7bea5b056fc1b21a7b6528"
+        },
+        "body_regression": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_body_e/regression.json",
+          "sha256": "beee24d46b379aef5cd396e04f3bfacc65695f814e35ab2d4730f65058d3f6b6"
+        }
+      },
+      "checks": {
+        "protected_counts": {
+          "meshes": 143,
+          "actions": 138,
+          "drivers": 6,
+          "images": 82,
+          "materials": 49,
+          "rig": 78,
+          "bindings": 130
+        },
+        "body_equipment_clear": true,
+        "native_limits_preserved": true,
+        "half_frame_samples": 241,
+        "equipment_samples": 15,
+        "negative_rollbacks": [
+          {
+            "bone": "RightHand",
+            "rejected": true,
+            "exact_rollback": true,
+            "reason": "Protected pose changed: mixamorig:RightHand"
+          },
+          {
+            "bone": "RightForeArm",
+            "rejected": true,
+            "exact_rollback": true,
+            "reason": "Raw FK exceeds native limit"
+          }
+        ],
+        "maximum_mount_matrix_error": 3.814697265625e-06,
+        "maximum_half_frame_degrees": 11.686565514239476,
+        "body_loop_matrix_error": 1.0728836059570312e-06,
+        "minimum_sole_z": 0.025764981284737587
+      },
+      "cloth": {
+        "wind": {
+          "direction": [
+            0,
+            1,
+            0.02
+          ],
+          "strength": 6.0,
+          "noise": 0
+        },
+        "garments": [
+          {
+            "role": "mantle",
+            "object": "R20 | native mantle",
+            "display": "R20 | frozen native mantle",
+            "vertices": 1425,
+            "raw_frames": 241,
+            "native_settings": {
+              "goal_min": 0.0,
+              "goal_max": 1.0,
+              "goal_default": 0.0,
+              "goal_spring": 20.0,
+              "goal_friction": 0.0,
+              "internal_friction": 0.0,
+              "collider_friction": 0.0,
+              "density_target": 0.0,
+              "density_strength": 0.0,
+              "mass": 0.30000001192092896,
+              "gravity": [
+                0.0,
+                0.0,
+                -9.8100004196167
+              ],
+              "air_damping": 1.0,
+              "pin_stiffness": 20.0,
+              "quality": 16,
+              "time_scale": 1.0,
+              "shrink_min": 0.0,
+              "shrink_max": 0.0,
+              "voxel_cell_size": 0.10000000149011612,
+              "tension_damping": 5.0,
+              "compression_damping": 5.0,
+              "shear_damping": 5.0,
+              "tension_stiffness": 15.0,
+              "tension_stiffness_max": 15.0,
+              "compression_stiffness": 15.0,
+              "compression_stiffness_max": 15.0,
+              "shear_stiffness": 15.0,
+              "shear_stiffness_max": 15.0,
+              "sewing_force_max": 0.0,
+              "bending_stiffness": 0.5,
+              "bending_stiffness_max": 1.5,
+              "bending_damping": 0.5,
+              "use_sewing_springs": false,
+              "use_dynamic_mesh": false,
+              "use_internal_springs": false,
+              "internal_spring_normal_check": true,
+              "internal_spring_max_length": 0.0,
+              "internal_spring_max_diversion": 0.7853981852531433,
+              "internal_tension_stiffness": 15.0,
+              "internal_tension_stiffness_max": 15.0,
+              "internal_compression_stiffness": 15.0,
+              "internal_compression_stiffness_max": 15.0,
+              "use_pressure": false,
+              "use_pressure_volume": false,
+              "uniform_pressure_force": 0.0,
+              "target_volume": 0.0,
+              "pressure_factor": 1.0,
+              "fluid_density": 0.0
+            },
+            "collision_settings": {
+              "use_collision": true,
+              "distance_min": 0.017999999225139618,
+              "friction": 0.800000011920929,
+              "damping": 0.0,
+              "collision_quality": 12,
+              "impulse_clamp": 0.0,
+              "use_self_collision": true,
+              "self_distance_min": 0.003000000026077032,
+              "self_friction": 2.0,
+              "self_impulse_clamp": 0.0
+            },
+            "seed_frame_aligned": true,
+            "helmet_seed_fit_vertices": 39,
+            "helmet_seed_fit_max": 0.20277573012333783,
+            "seed_fit_max": 0.2740931908839139,
+            "seed_fit_vertices": 258,
+            "free_vertices": 1079,
+            "seam_z": 3.9703245162963867,
+            "hard_pins": 160,
+            "rest_edge_offset_max": 0,
+            "rest_edge_vertices": 0,
+            "maximum_step": 0.28783127665519714,
+            "end_start_max_delta": 1.2192505598068237
+          },
+          {
+            "role": "cloak",
+            "object": "R20 | native cloak",
+            "display": "R20 | frozen native cloak",
+            "vertices": 1353,
+            "raw_frames": 241,
+            "native_settings": {
+              "goal_min": 0.0,
+              "goal_max": 1.0,
+              "goal_default": 0.0,
+              "goal_spring": 20.0,
+              "goal_friction": 0.0,
+              "internal_friction": 0.0,
+              "collider_friction": 0.0,
+              "density_target": 0.0,
+              "density_strength": 0.0,
+              "mass": 0.30000001192092896,
+              "gravity": [
+                0.0,
+                0.0,
+                -9.8100004196167
+              ],
+              "air_damping": 1.0,
+              "pin_stiffness": 20.0,
+              "quality": 16,
+              "time_scale": 1.0,
+              "shrink_min": 0.0,
+              "shrink_max": 0.0,
+              "voxel_cell_size": 0.10000000149011612,
+              "tension_damping": 5.0,
+              "compression_damping": 5.0,
+              "shear_damping": 5.0,
+              "tension_stiffness": 15.0,
+              "tension_stiffness_max": 15.0,
+              "compression_stiffness": 15.0,
+              "compression_stiffness_max": 15.0,
+              "shear_stiffness": 15.0,
+              "shear_stiffness_max": 15.0,
+              "sewing_force_max": 0.0,
+              "bending_stiffness": 2.0,
+              "bending_stiffness_max": 3.0,
+              "bending_damping": 0.5,
+              "use_sewing_springs": false,
+              "use_dynamic_mesh": false,
+              "use_internal_springs": false,
+              "internal_spring_normal_check": true,
+              "internal_spring_max_length": 0.0,
+              "internal_spring_max_diversion": 0.7853981852531433,
+              "internal_tension_stiffness": 15.0,
+              "internal_tension_stiffness_max": 15.0,
+              "internal_compression_stiffness": 15.0,
+              "internal_compression_stiffness_max": 15.0,
+              "use_pressure": false,
+              "use_pressure_volume": false,
+              "uniform_pressure_force": 0.0,
+              "target_volume": 0.0,
+              "pressure_factor": 1.0,
+              "fluid_density": 0.0
+            },
+            "collision_settings": {
+              "use_collision": true,
+              "distance_min": 0.017999999225139618,
+              "friction": 0.15000000596046448,
+              "damping": 0.0,
+              "collision_quality": 12,
+              "impulse_clamp": 0.0,
+              "use_self_collision": true,
+              "self_distance_min": 0.003000000026077032,
+              "self_friction": 2.0,
+              "self_impulse_clamp": 0.0
+            },
+            "seed_frame_aligned": true,
+            "helmet_seed_fit_vertices": 0,
+            "helmet_seed_fit_max": 0,
+            "seed_fit_max": 0.2423393082326951,
+            "seed_fit_vertices": 110,
+            "free_vertices": 0,
+            "seam_z": 3.519584894180298,
+            "hard_pins": 64,
+            "rest_edge_offset_max": 0.42,
+            "rest_edge_vertices": 417,
+            "maximum_step": 0.6203715801239014,
+            "end_start_max_delta": 2.1703994274139404
+          }
+        ],
+        "freeze": [
+          {
+            "role": "mantle",
+            "raw_keys_exact": 241,
+            "clock_samples": 9,
+            "maximum_local_interpolation_error": 2.4437904357910156e-06,
+            "cycle_seam_local_delta": {
+              "121": 1.3280996084213257,
+              "151": 0.6332020163536072,
+              "181": 0.7320618629455566,
+              "211": 0.7842970490455627
+            },
+            "quality": 16,
+            "collision_quality": 12
+          },
+          {
+            "role": "cloak",
+            "raw_keys_exact": 241,
+            "clock_samples": 9,
+            "maximum_local_interpolation_error": 3.4570693969726562e-06,
+            "cycle_seam_local_delta": {
+              "121": 1.3483988046646118,
+              "151": 0.8450556993484497,
+              "181": 0.5131341814994812,
+              "211": 0.8711158633232117
+            },
+            "quality": 16,
+            "collision_quality": 12
+          }
+        ],
+        "contacts_clear": false,
+        "catch": {
+          "source_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+          "phases": [
+            {
+              "frame": 121.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 122.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 124.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 125.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 127.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 128.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 130.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 131.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 133.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 134.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 136.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 137.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 139.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 140.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 142.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 143.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 145.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 146.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 148.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 149.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 151.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 152.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 154.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 155.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 157.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 158.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 160.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 161.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 163.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 164.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 166.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 167.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 169.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 170.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 172.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 173.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 175.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 176.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 178.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 179.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 181.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 182.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 184.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 185.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 187.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 188.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 190.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 191.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 193.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 194.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 196.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 197.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 199.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 200.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 202.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 203.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 205.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 206.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 208.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 209.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 211.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 212.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 214.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 215.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 217.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 218.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 220.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 221.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 223.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 224.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 226.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 227.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 229.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 230.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 232.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 233.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 235.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 236.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 238.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 239.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 241.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            }
+          ],
+          "maxima": {
+            "Foot R6 | Blade_low": 0,
+            "Foot R6 | Guard_low": 0,
+            "Foot R6 | Hild_low": 0,
+            "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+            "Foot R1 | short sheath": 0,
+            "right glove": 0
+          },
+          "clear": true,
+          "expected": "GREEN candidate",
+          "active_action_preservation": null,
+          "scope": "Actual sampled full-thickness cloak crossings against four sword parts, glove, sheath. Not body containment or continuous-time collision proof."
+        },
+        "live_physics": 0,
+        "postfilter": false,
+        "postprojection": false
+      },
+      "previews": [
+        {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/Crusader_Sword_Shield_Sprint_R20_clothed.gif",
+          "published": "../../../Downloads/Crusader_Sword_Shield_Sprint_R20_clothed.gif",
+          "sha256": "cfcb2420882433632133436492cb58ebea524a20c72f9403855206efff3d36f6",
+          "bytes": 3557282,
+          "encoded_frames": 81,
+          "duration_ms": 4100,
+          "decoded_pixels_verified": true
+        },
+        {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/Crusader_Sword_Shield_Sprint_R20_bare.gif",
+          "published": "../../../Downloads/Crusader_Sword_Shield_Sprint_R20_bare.gif",
+          "sha256": "299f2f1c5488a3a844e2136118a5fa80a7b42ca15c046db9a31cde4f96f6d080",
+          "bytes": 3369934,
+          "encoded_frames": 81,
+          "duration_ms": 4100,
+          "decoded_pixels_verified": true
+        }
+      ],
+      "visual_review": {
+        "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+        "opened_evidence": [
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_00.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_121",
+              "frame_122.5",
+              "frame_124",
+              "frame_125.5",
+              "frame_127",
+              "frame_128.5",
+              "frame_130",
+              "frame_131.5",
+              "frame_133",
+              "frame_134.5",
+              "frame_136",
+              "frame_137.5",
+              "cycle_start"
+            ],
+            "state": "clothed",
+            "frames": [
+              121.0,
+              122.5,
+              124.0,
+              125.5,
+              127.0,
+              128.5,
+              130.0,
+              131.5,
+              133.0,
+              134.5,
+              136.0,
+              137.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_01.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_139",
+              "frame_140.5",
+              "frame_142",
+              "frame_143.5",
+              "frame_145",
+              "frame_146.5",
+              "frame_148",
+              "frame_149.5",
+              "frame_151",
+              "frame_152.5",
+              "frame_154",
+              "frame_155.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              139.0,
+              140.5,
+              142.0,
+              143.5,
+              145.0,
+              146.5,
+              148.0,
+              149.5,
+              151.0,
+              152.5,
+              154.0,
+              155.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_02.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_157",
+              "frame_158.5",
+              "frame_160",
+              "frame_161.5",
+              "frame_163",
+              "frame_164.5",
+              "frame_166",
+              "frame_167.5",
+              "frame_169",
+              "frame_170.5",
+              "frame_172",
+              "frame_173.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              157.0,
+              158.5,
+              160.0,
+              161.5,
+              163.0,
+              164.5,
+              166.0,
+              167.5,
+              169.0,
+              170.5,
+              172.0,
+              173.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_03.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_175",
+              "frame_176.5",
+              "frame_178",
+              "frame_179.5",
+              "frame_181",
+              "frame_182.5",
+              "frame_184",
+              "frame_185.5",
+              "frame_187",
+              "frame_188.5",
+              "frame_190",
+              "frame_191.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              175.0,
+              176.5,
+              178.0,
+              179.5,
+              181.0,
+              182.5,
+              184.0,
+              185.5,
+              187.0,
+              188.5,
+              190.0,
+              191.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_04.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_193",
+              "frame_194.5",
+              "frame_196",
+              "frame_197.5",
+              "frame_199",
+              "frame_200.5",
+              "frame_202",
+              "frame_203.5",
+              "frame_205",
+              "frame_206.5",
+              "frame_208",
+              "frame_209.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              193.0,
+              194.5,
+              196.0,
+              197.5,
+              199.0,
+              200.5,
+              202.0,
+              203.5,
+              205.0,
+              206.5,
+              208.0,
+              209.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_05.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_211",
+              "frame_212.5",
+              "frame_214",
+              "frame_215.5",
+              "frame_217",
+              "frame_218.5",
+              "frame_220",
+              "frame_221.5",
+              "frame_223",
+              "frame_224.5",
+              "frame_226",
+              "frame_227.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              211.0,
+              212.5,
+              214.0,
+              215.5,
+              217.0,
+              218.5,
+              220.0,
+              221.5,
+              223.0,
+              224.5,
+              226.0,
+              227.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_06.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_229",
+              "frame_230.5",
+              "frame_232",
+              "frame_233.5",
+              "frame_235",
+              "frame_236.5",
+              "frame_238",
+              "frame_239.5",
+              "frame_241",
+              "cycle_return"
+            ],
+            "state": "clothed",
+            "frames": [
+              229.0,
+              230.5,
+              232.0,
+              233.5,
+              235.0,
+              236.5,
+              238.0,
+              239.5,
+              241.0
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_00.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_121",
+              "frame_122.5",
+              "frame_124",
+              "frame_125.5",
+              "frame_127",
+              "frame_128.5",
+              "frame_130",
+              "frame_131.5",
+              "frame_133",
+              "frame_134.5",
+              "frame_136",
+              "frame_137.5",
+              "cycle_start"
+            ],
+            "state": "bare",
+            "frames": [
+              121.0,
+              122.5,
+              124.0,
+              125.5,
+              127.0,
+              128.5,
+              130.0,
+              131.5,
+              133.0,
+              134.5,
+              136.0,
+              137.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_01.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_139",
+              "frame_140.5",
+              "frame_142",
+              "frame_143.5",
+              "frame_145",
+              "frame_146.5",
+              "frame_148",
+              "frame_149.5",
+              "frame_151",
+              "frame_152.5",
+              "frame_154",
+              "frame_155.5"
+            ],
+            "state": "bare",
+            "frames": [
+              139.0,
+              140.5,
+              142.0,
+              143.5,
+              145.0,
+              146.5,
+              148.0,
+              149.5,
+              151.0,
+              152.5,
+              154.0,
+              155.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_02.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_157",
+              "frame_158.5",
+              "frame_160",
+              "frame_161.5",
+              "frame_163",
+              "frame_164.5",
+              "frame_166",
+              "frame_167.5",
+              "frame_169",
+              "frame_170.5",
+              "frame_172",
+              "frame_173.5"
+            ],
+            "state": "bare",
+            "frames": [
+              157.0,
+              158.5,
+              160.0,
+              161.5,
+              163.0,
+              164.5,
+              166.0,
+              167.5,
+              169.0,
+              170.5,
+              172.0,
+              173.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_03.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_175",
+              "frame_176.5",
+              "frame_178",
+              "frame_179.5",
+              "frame_181",
+              "frame_182.5",
+              "frame_184",
+              "frame_185.5",
+              "frame_187",
+              "frame_188.5",
+              "frame_190",
+              "frame_191.5"
+            ],
+            "state": "bare",
+            "frames": [
+              175.0,
+              176.5,
+              178.0,
+              179.5,
+              181.0,
+              182.5,
+              184.0,
+              185.5,
+              187.0,
+              188.5,
+              190.0,
+              191.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_04.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_193",
+              "frame_194.5",
+              "frame_196",
+              "frame_197.5",
+              "frame_199",
+              "frame_200.5",
+              "frame_202",
+              "frame_203.5",
+              "frame_205",
+              "frame_206.5",
+              "frame_208",
+              "frame_209.5"
+            ],
+            "state": "bare",
+            "frames": [
+              193.0,
+              194.5,
+              196.0,
+              197.5,
+              199.0,
+              200.5,
+              202.0,
+              203.5,
+              205.0,
+              206.5,
+              208.0,
+              209.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_05.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_211",
+              "frame_212.5",
+              "frame_214",
+              "frame_215.5",
+              "frame_217",
+              "frame_218.5",
+              "frame_220",
+              "frame_221.5",
+              "frame_223",
+              "frame_224.5",
+              "frame_226",
+              "frame_227.5"
+            ],
+            "state": "bare",
+            "frames": [
+              211.0,
+              212.5,
+              214.0,
+              215.5,
+              217.0,
+              218.5,
+              220.0,
+              221.5,
+              223.0,
+              224.5,
+              226.0,
+              227.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_06.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_229",
+              "frame_230.5",
+              "frame_232",
+              "frame_233.5",
+              "frame_235",
+              "frame_236.5",
+              "frame_238",
+              "frame_239.5",
+              "frame_241",
+              "cycle_return"
+            ],
+            "state": "bare",
+            "frames": [
+              229.0,
+              230.5,
+              232.0,
+              233.5,
+              235.0,
+              236.5,
+              238.0,
+              239.5,
+              241.0
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          }
+        ],
+        "observations": [
+          "Opened all81 phases, six angles, both states: four full1-second in-place running cycles, forward lean and alternating stride/flight.",
+          "Shield stays raised and the attached sword has restrained carry. Bare views expose the shoulder/arm and knee motion; no visible detached weapon or locked toe-up ankle.",
+          "Corrected torso-aligned seed drapes more cleanly than rejected A. Steady headwind visibly moves the cloak; it remains frozen, not live physics.",
+          "Mantle rolls/lifts at several running phases, especially around1.6s, while the cape varies between cycles. Keep this visible review debt open.",
+          "Original tabard, cross textures, colour/material setup, model proportions and approved walk remain unchanged."
+        ],
+        "remaining_defects": [
+          "Residual shoulder mantle lift/rolling in the sprint requires author review; do not claim the whole dressed outfit is solved.",
+          "Sampled native/displayed garment contacts against the actual body and arms remain nonzero. Not a clear-cloth certification.",
+          "Periodic cloth is not exactly matched: maximum reviewed body-cycle seam delta 1.348399 local units. GIF restart and final bank joins need refinement.",
+          "Only red/Heater1 motion fit reviewed; alternate loadouts, native speed/root travel and in-game routing remain unverified."
+        ],
+        "author_status": "PROPOSED"
+      },
+      "limitations": [
+        "Right native guard only; both chains connected, not clinical leg/left-arm ROM.",
+        "In-place support requires runtime root travel; fixed-world foot planting not claimed.",
+        "Equipped phases are sampled triangle tests; actual count recorded, not exhaustive containment/strap clearance.",
+        "Fractional boot sampling bound -0.003 native units; not calibrated footwear penetration tolerance.",
+        "Full shield/colour combinations and actual runtime animation routing unverified.",
+        "Residual shoulder mantle lift/rolling in the sprint requires author review; do not claim the whole dressed outfit is solved.",
+        "Sampled native/displayed garment contacts against the actual body and arms remain nonzero. Not a clear-cloth certification.",
+        "Periodic cloth is not exactly matched: maximum reviewed body-cycle seam delta 1.348399 local units. GIF restart and final bank joins need refinement.",
+        "Only red/Heater1 motion fit reviewed; alternate loadouts, native speed/root travel and in-game routing remain unverified."
+      ]
+    },
+    "alert": {
+      "status": "PROPOSED complete paired review; author pending",
+      "candidate": {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_c/inspection_frozen.blend",
+        "sha256": "d9bcb7e3221d24e3da5ea6ec2cfeddebc8d639bad387e40e8c68391680c554a7"
+      },
+      "source": {
+        "path": "../../../AppData/Local/Temp/hospitaller-cloth-colour-r16-20261010/quiet_a/cloth_colour_r16.blend",
+        "sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6"
+      },
+      "action": "Foot R20 | sword-up alert idle",
+      "range": [
+        121,
+        241
+      ],
+      "fps": 30,
+      "period": 120,
+      "human_reference": {
+        "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+        "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "action": "Sword_Idle",
+        "range": [
+          0,
+          50
+        ],
+        "fps": 30,
+        "target_seconds": 4,
+        "limitation": "Unshielded source; only restrained whole-body idle variation used. Native sword-up carry and supported shield fitted separately."
+      },
+      "receipts": {
+        "build": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_body_b/build.json",
+          "sha256": "82063ee750b2045968325a7c96c6d6aa5dc0d2b0a8e2363350d10bba3d16a4e5"
+        },
+        "bake": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_c/bake.json",
+          "sha256": "06b225566ef3875618ee35630bdf89e91f8b4853afb3cf49d737394a3e2220ef"
+        },
+        "raw": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_c/native_cloth.npz",
+          "sha256": "bcd1e7b61c8e10f5a0b57b9ecf2868b73aedfca5f8b3fc9989b0ab18228053a7"
+        },
+        "audit": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_c/audit.json",
+          "sha256": "5fb8e7c5ce265b237b9196d2a32f874e6268e58b6a904d4f01fa51b84f9ed10e"
+        },
+        "freeze": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_c/verification.json",
+          "sha256": "56598d4f6c8030cadbb3f5c16adcd446fa36ee68ef35515b0b89479fd248e30b"
+        },
+        "contacts": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_c/contacts.json",
+          "sha256": "61ba04883cf9d95965f912964c399fc204503b016e0a9bdfc376d5840d7a69c6"
+        },
+        "catch": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_c/catch.json",
+          "sha256": "9e06ad000647fb75cd36200ed21ff1d73f145b4e9c8300fe8dcade6757302eb1"
+        },
+        "media": {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/media.json",
+          "sha256": "d1bed26741009cde32c1344c1a81f05389b7d4578abb1aba9596af582b7454d5"
+        }
+      },
+      "checks": {
+        "protected_counts": {
+          "meshes": 143,
+          "actions": 138,
+          "drivers": 6,
+          "images": 82,
+          "materials": 49,
+          "rig": 78,
+          "bindings": 130
+        },
+        "body_equipment_clear": true,
+        "native_limits_preserved": true,
+        "half_frame_samples": 241,
+        "equipment_samples": 13,
+        "negative_rollbacks": [
+          {
+            "bone": "RightHand",
+            "rejected": true,
+            "exact_rollback": true,
+            "reason": "Protected pose changed: mixamorig:RightHand"
+          },
+          {
+            "bone": "RightForeArm",
+            "rejected": true,
+            "exact_rollback": true,
+            "reason": "Raw FK exceeds native limit"
+          }
+        ],
+        "maximum_mount_matrix_error": 3.814697265625e-06,
+        "maximum_half_frame_degrees": 0.03956468118525214,
+        "body_loop_matrix_error": 2.384185791015625e-07,
+        "minimum_sole_z": 0.007015154231339693
+      },
+      "cloth": {
+        "wind": {
+          "direction": [
+            0,
+            1,
+            0.02
+          ],
+          "strength": 6.0,
+          "noise": 0
+        },
+        "garments": [
+          {
+            "role": "mantle",
+            "object": "R20 | native mantle",
+            "display": "R20 | frozen native mantle",
+            "vertices": 1425,
+            "raw_frames": 241,
+            "native_settings": {
+              "goal_min": 0.0,
+              "goal_max": 1.0,
+              "goal_default": 0.0,
+              "goal_spring": 20.0,
+              "goal_friction": 0.0,
+              "internal_friction": 0.0,
+              "collider_friction": 0.0,
+              "density_target": 0.0,
+              "density_strength": 0.0,
+              "mass": 0.30000001192092896,
+              "gravity": [
+                0.0,
+                0.0,
+                -9.8100004196167
+              ],
+              "air_damping": 1.0,
+              "pin_stiffness": 20.0,
+              "quality": 16,
+              "time_scale": 1.0,
+              "shrink_min": 0.0,
+              "shrink_max": 0.0,
+              "voxel_cell_size": 0.10000000149011612,
+              "tension_damping": 5.0,
+              "compression_damping": 5.0,
+              "shear_damping": 5.0,
+              "tension_stiffness": 15.0,
+              "tension_stiffness_max": 15.0,
+              "compression_stiffness": 15.0,
+              "compression_stiffness_max": 15.0,
+              "shear_stiffness": 15.0,
+              "shear_stiffness_max": 15.0,
+              "sewing_force_max": 0.0,
+              "bending_stiffness": 0.5,
+              "bending_stiffness_max": 1.5,
+              "bending_damping": 0.5,
+              "use_sewing_springs": false,
+              "use_dynamic_mesh": false,
+              "use_internal_springs": false,
+              "internal_spring_normal_check": true,
+              "internal_spring_max_length": 0.0,
+              "internal_spring_max_diversion": 0.7853981852531433,
+              "internal_tension_stiffness": 15.0,
+              "internal_tension_stiffness_max": 15.0,
+              "internal_compression_stiffness": 15.0,
+              "internal_compression_stiffness_max": 15.0,
+              "use_pressure": false,
+              "use_pressure_volume": false,
+              "uniform_pressure_force": 0.0,
+              "target_volume": 0.0,
+              "pressure_factor": 1.0,
+              "fluid_density": 0.0
+            },
+            "collision_settings": {
+              "use_collision": true,
+              "distance_min": 0.017999999225139618,
+              "friction": 0.800000011920929,
+              "damping": 0.0,
+              "collision_quality": 12,
+              "impulse_clamp": 0.0,
+              "use_self_collision": true,
+              "self_distance_min": 0.003000000026077032,
+              "self_friction": 2.0,
+              "self_impulse_clamp": 0.0
+            },
+            "seed_frame_aligned": true,
+            "helmet_seed_fit_vertices": 54,
+            "helmet_seed_fit_max": 0.23847597913430965,
+            "seed_fit_max": 0.30076595985885035,
+            "seed_fit_vertices": 193,
+            "free_vertices": 1153,
+            "seam_z": 3.8758857250213623,
+            "hard_pins": 91,
+            "rest_edge_offset_max": 0,
+            "rest_edge_vertices": 0,
+            "maximum_step": 0.21267084777355194,
+            "end_start_max_delta": 0.26542872190475464
+          },
+          {
+            "role": "cloak",
+            "object": "R20 | native cloak",
+            "display": "R20 | frozen native cloak",
+            "vertices": 1353,
+            "raw_frames": 241,
+            "native_settings": {
+              "goal_min": 0.0,
+              "goal_max": 1.0,
+              "goal_default": 0.0,
+              "goal_spring": 20.0,
+              "goal_friction": 0.0,
+              "internal_friction": 0.0,
+              "collider_friction": 0.0,
+              "density_target": 0.0,
+              "density_strength": 0.0,
+              "mass": 0.30000001192092896,
+              "gravity": [
+                0.0,
+                0.0,
+                -9.8100004196167
+              ],
+              "air_damping": 1.0,
+              "pin_stiffness": 20.0,
+              "quality": 16,
+              "time_scale": 1.0,
+              "shrink_min": 0.0,
+              "shrink_max": 0.0,
+              "voxel_cell_size": 0.10000000149011612,
+              "tension_damping": 5.0,
+              "compression_damping": 5.0,
+              "shear_damping": 5.0,
+              "tension_stiffness": 15.0,
+              "tension_stiffness_max": 15.0,
+              "compression_stiffness": 15.0,
+              "compression_stiffness_max": 15.0,
+              "shear_stiffness": 15.0,
+              "shear_stiffness_max": 15.0,
+              "sewing_force_max": 0.0,
+              "bending_stiffness": 2.0,
+              "bending_stiffness_max": 3.0,
+              "bending_damping": 0.5,
+              "use_sewing_springs": false,
+              "use_dynamic_mesh": false,
+              "use_internal_springs": false,
+              "internal_spring_normal_check": true,
+              "internal_spring_max_length": 0.0,
+              "internal_spring_max_diversion": 0.7853981852531433,
+              "internal_tension_stiffness": 15.0,
+              "internal_tension_stiffness_max": 15.0,
+              "internal_compression_stiffness": 15.0,
+              "internal_compression_stiffness_max": 15.0,
+              "use_pressure": false,
+              "use_pressure_volume": false,
+              "uniform_pressure_force": 0.0,
+              "target_volume": 0.0,
+              "pressure_factor": 1.0,
+              "fluid_density": 0.0
+            },
+            "collision_settings": {
+              "use_collision": true,
+              "distance_min": 0.017999999225139618,
+              "friction": 0.15000000596046448,
+              "damping": 0.0,
+              "collision_quality": 12,
+              "impulse_clamp": 0.0,
+              "use_self_collision": true,
+              "self_distance_min": 0.003000000026077032,
+              "self_friction": 2.0,
+              "self_impulse_clamp": 0.0
+            },
+            "seed_frame_aligned": true,
+            "helmet_seed_fit_vertices": 0,
+            "helmet_seed_fit_max": 0,
+            "seed_fit_max": 0.21799150023411265,
+            "seed_fit_vertices": 156,
+            "free_vertices": 0,
+            "seam_z": 3.333834648132324,
+            "hard_pins": 21,
+            "rest_edge_offset_max": 0.42,
+            "rest_edge_vertices": 417,
+            "maximum_step": 0.41034993529319763,
+            "end_start_max_delta": 0.42435866594314575
+          }
+        ],
+        "freeze": [
+          {
+            "role": "mantle",
+            "raw_keys_exact": 241,
+            "clock_samples": 9,
+            "maximum_local_interpolation_error": 8.344650268554688e-07,
+            "cycle_seam_local_delta": {
+              "121": 0.26542872190475464
+            },
+            "quality": 16,
+            "collision_quality": 12
+          },
+          {
+            "role": "cloak",
+            "raw_keys_exact": 241,
+            "clock_samples": 9,
+            "maximum_local_interpolation_error": 9.5367431640625e-07,
+            "cycle_seam_local_delta": {
+              "121": 0.42435866594314575
+            },
+            "quality": 16,
+            "collision_quality": 12
+          }
+        ],
+        "contacts_clear": false,
+        "catch": {
+          "source_sha256": "d9bcb7e3221d24e3da5ea6ec2cfeddebc8d639bad387e40e8c68391680c554a7",
+          "phases": [
+            {
+              "frame": 121.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 122.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 124.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 125.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 127.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 128.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 130.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 131.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 133.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 134.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 136.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 137.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 139.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 140.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 142.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 143.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 145.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 146.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 148.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 149.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 151.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 152.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 154.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 155.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 157.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 158.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 160.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 161.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 163.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 164.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 166.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 167.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 169.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 170.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 172.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 173.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 175.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 176.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 178.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 179.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 181.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 182.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 184.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 185.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 187.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 188.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 190.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 191.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 193.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 194.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 196.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 197.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 199.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 200.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 202.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 203.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 205.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 206.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 208.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 209.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 211.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 212.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 214.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 215.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 217.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 218.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 220.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 221.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 223.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 224.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 226.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 227.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 229.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 230.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 232.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 233.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 235.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 236.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 238.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 239.5,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            },
+            {
+              "frame": 241.0,
+              "contacts": {
+                "Foot R6 | Blade_low": 0,
+                "Foot R6 | Guard_low": 0,
+                "Foot R6 | Hild_low": 0,
+                "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+                "Foot R1 | short sheath": 0,
+                "right glove": 0
+              }
+            }
+          ],
+          "maxima": {
+            "Foot R6 | Blade_low": 0,
+            "Foot R6 | Guard_low": 0,
+            "Foot R6 | Hild_low": 0,
+            "Foot R6 | R4 | Arming Sword D octagonal pommel": 0,
+            "Foot R1 | short sheath": 0,
+            "right glove": 0
+          },
+          "clear": true,
+          "expected": "GREEN candidate",
+          "active_action_preservation": null,
+          "scope": "Actual sampled full-thickness cloak crossings against four sword parts, glove, sheath. Not body containment or continuous-time collision proof."
+        },
+        "live_physics": 0,
+        "postfilter": false,
+        "postprojection": false
+      },
+      "previews": [
+        {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/Crusader_Sword_Shield_Alert_R20_clothed.gif",
+          "published": "../../../Downloads/Crusader_Sword_Shield_Alert_R20_clothed.gif",
+          "sha256": "83f99137c12bf0cd8f3d1980e6ae74ada8b68344a4c5bf87f3859efb81454b0c",
+          "bytes": 3601458,
+          "encoded_frames": 81,
+          "duration_ms": 4100,
+          "decoded_pixels_verified": true
+        },
+        {
+          "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/Crusader_Sword_Shield_Alert_R20_bare.gif",
+          "published": "../../../Downloads/Crusader_Sword_Shield_Alert_R20_bare.gif",
+          "sha256": "c0171a7c4760502dfd4f80745888d432ec1975e33333f742ce95ff3bb2fb7f75",
+          "bytes": 3484908,
+          "encoded_frames": 81,
+          "duration_ms": 4100,
+          "decoded_pixels_verified": true
+        }
+      ],
+      "visual_review": {
+        "candidate_sha256": "d9bcb7e3221d24e3da5ea6ec2cfeddebc8d639bad387e40e8c68391680c554a7",
+        "opened_evidence": [
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/clothed_chronology_00.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_121",
+              "frame_122.5",
+              "frame_124",
+              "frame_125.5",
+              "frame_127",
+              "frame_128.5",
+              "frame_130",
+              "frame_131.5",
+              "frame_133",
+              "frame_134.5",
+              "frame_136",
+              "frame_137.5",
+              "cycle_start"
+            ],
+            "state": "clothed",
+            "frames": [
+              121.0,
+              122.5,
+              124.0,
+              125.5,
+              127.0,
+              128.5,
+              130.0,
+              131.5,
+              133.0,
+              134.5,
+              136.0,
+              137.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/clothed_chronology_01.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_139",
+              "frame_140.5",
+              "frame_142",
+              "frame_143.5",
+              "frame_145",
+              "frame_146.5",
+              "frame_148",
+              "frame_149.5",
+              "frame_151",
+              "frame_152.5",
+              "frame_154",
+              "frame_155.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              139.0,
+              140.5,
+              142.0,
+              143.5,
+              145.0,
+              146.5,
+              148.0,
+              149.5,
+              151.0,
+              152.5,
+              154.0,
+              155.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/clothed_chronology_02.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_157",
+              "frame_158.5",
+              "frame_160",
+              "frame_161.5",
+              "frame_163",
+              "frame_164.5",
+              "frame_166",
+              "frame_167.5",
+              "frame_169",
+              "frame_170.5",
+              "frame_172",
+              "frame_173.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              157.0,
+              158.5,
+              160.0,
+              161.5,
+              163.0,
+              164.5,
+              166.0,
+              167.5,
+              169.0,
+              170.5,
+              172.0,
+              173.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/clothed_chronology_03.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_175",
+              "frame_176.5",
+              "frame_178",
+              "frame_179.5",
+              "frame_181",
+              "frame_182.5",
+              "frame_184",
+              "frame_185.5",
+              "frame_187",
+              "frame_188.5",
+              "frame_190",
+              "frame_191.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              175.0,
+              176.5,
+              178.0,
+              179.5,
+              181.0,
+              182.5,
+              184.0,
+              185.5,
+              187.0,
+              188.5,
+              190.0,
+              191.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/clothed_chronology_04.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_193",
+              "frame_194.5",
+              "frame_196",
+              "frame_197.5",
+              "frame_199",
+              "frame_200.5",
+              "frame_202",
+              "frame_203.5",
+              "frame_205",
+              "frame_206.5",
+              "frame_208",
+              "frame_209.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              193.0,
+              194.5,
+              196.0,
+              197.5,
+              199.0,
+              200.5,
+              202.0,
+              203.5,
+              205.0,
+              206.5,
+              208.0,
+              209.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/clothed_chronology_05.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_211",
+              "frame_212.5",
+              "frame_214",
+              "frame_215.5",
+              "frame_217",
+              "frame_218.5",
+              "frame_220",
+              "frame_221.5",
+              "frame_223",
+              "frame_224.5",
+              "frame_226",
+              "frame_227.5"
+            ],
+            "state": "clothed",
+            "frames": [
+              211.0,
+              212.5,
+              214.0,
+              215.5,
+              217.0,
+              218.5,
+              220.0,
+              221.5,
+              223.0,
+              224.5,
+              226.0,
+              227.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/clothed_chronology_06.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_229",
+              "frame_230.5",
+              "frame_232",
+              "frame_233.5",
+              "frame_235",
+              "frame_236.5",
+              "frame_238",
+              "frame_239.5",
+              "frame_241",
+              "cycle_return"
+            ],
+            "state": "clothed",
+            "frames": [
+              229.0,
+              230.5,
+              232.0,
+              233.5,
+              235.0,
+              236.5,
+              238.0,
+              239.5,
+              241.0
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/bare_chronology_00.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_121",
+              "frame_122.5",
+              "frame_124",
+              "frame_125.5",
+              "frame_127",
+              "frame_128.5",
+              "frame_130",
+              "frame_131.5",
+              "frame_133",
+              "frame_134.5",
+              "frame_136",
+              "frame_137.5",
+              "cycle_start"
+            ],
+            "state": "bare",
+            "frames": [
+              121.0,
+              122.5,
+              124.0,
+              125.5,
+              127.0,
+              128.5,
+              130.0,
+              131.5,
+              133.0,
+              134.5,
+              136.0,
+              137.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/bare_chronology_01.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_139",
+              "frame_140.5",
+              "frame_142",
+              "frame_143.5",
+              "frame_145",
+              "frame_146.5",
+              "frame_148",
+              "frame_149.5",
+              "frame_151",
+              "frame_152.5",
+              "frame_154",
+              "frame_155.5"
+            ],
+            "state": "bare",
+            "frames": [
+              139.0,
+              140.5,
+              142.0,
+              143.5,
+              145.0,
+              146.5,
+              148.0,
+              149.5,
+              151.0,
+              152.5,
+              154.0,
+              155.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/bare_chronology_02.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_157",
+              "frame_158.5",
+              "frame_160",
+              "frame_161.5",
+              "frame_163",
+              "frame_164.5",
+              "frame_166",
+              "frame_167.5",
+              "frame_169",
+              "frame_170.5",
+              "frame_172",
+              "frame_173.5"
+            ],
+            "state": "bare",
+            "frames": [
+              157.0,
+              158.5,
+              160.0,
+              161.5,
+              163.0,
+              164.5,
+              166.0,
+              167.5,
+              169.0,
+              170.5,
+              172.0,
+              173.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/bare_chronology_03.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_175",
+              "frame_176.5",
+              "frame_178",
+              "frame_179.5",
+              "frame_181",
+              "frame_182.5",
+              "frame_184",
+              "frame_185.5",
+              "frame_187",
+              "frame_188.5",
+              "frame_190",
+              "frame_191.5"
+            ],
+            "state": "bare",
+            "frames": [
+              175.0,
+              176.5,
+              178.0,
+              179.5,
+              181.0,
+              182.5,
+              184.0,
+              185.5,
+              187.0,
+              188.5,
+              190.0,
+              191.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/bare_chronology_04.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_193",
+              "frame_194.5",
+              "frame_196",
+              "frame_197.5",
+              "frame_199",
+              "frame_200.5",
+              "frame_202",
+              "frame_203.5",
+              "frame_205",
+              "frame_206.5",
+              "frame_208",
+              "frame_209.5"
+            ],
+            "state": "bare",
+            "frames": [
+              193.0,
+              194.5,
+              196.0,
+              197.5,
+              199.0,
+              200.5,
+              202.0,
+              203.5,
+              205.0,
+              206.5,
+              208.0,
+              209.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/bare_chronology_05.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_211",
+              "frame_212.5",
+              "frame_214",
+              "frame_215.5",
+              "frame_217",
+              "frame_218.5",
+              "frame_220",
+              "frame_221.5",
+              "frame_223",
+              "frame_224.5",
+              "frame_226",
+              "frame_227.5"
+            ],
+            "state": "bare",
+            "frames": [
+              211.0,
+              212.5,
+              214.0,
+              215.5,
+              217.0,
+              218.5,
+              220.0,
+              221.5,
+              223.0,
+              224.5,
+              226.0,
+              227.5
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          },
+          {
+            "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_media_c/bare_chronology_06.jpg",
+            "opened": true,
+            "views": [
+              "front",
+              "right",
+              "quarter",
+              "game",
+              "rear",
+              "left"
+            ],
+            "phases": [
+              "complete_cycle",
+              "frame_229",
+              "frame_230.5",
+              "frame_232",
+              "frame_233.5",
+              "frame_235",
+              "frame_236.5",
+              "frame_238",
+              "frame_239.5",
+              "frame_241",
+              "cycle_return"
+            ],
+            "state": "bare",
+            "frames": [
+              229.0,
+              230.5,
+              232.0,
+              233.5,
+              235.0,
+              236.5,
+              238.0,
+              239.5,
+              241.0
+            ],
+            "reviewer": "Codex self-review",
+            "date": "2026-10-11"
+          }
+        ],
+        "observations": [
+          "Opened all81 phases, six angles, both states: sword up/out ready and shield supported at chest level without covering the helmet.",
+          "Feet remain planted, knees slightly flexed. Restrained source-backed torso/shoulder/head motion keeps the equipped stance quiet.",
+          "Cloak and mantle stir gently in steady headwind. No large initial collar bunching like the failed unaligned seed is visible in these final sheets.",
+          "Sword and shield remain attached to their original hands throughout. Bare review exposes both arm chains without changing fists or wrists.",
+          "No blank/cropped unit or obvious weapon/helmet intersection in the opened sheets. Numeric cloth contacts and exact-loop debt are still separate."
+        ],
+        "remaining_defects": [
+          "Sampled native/displayed garment contacts against the actual body and arms remain nonzero. Not a clear-cloth certification.",
+          "Periodic cloth is not exactly matched: maximum reviewed body-cycle seam delta 0.424359 local units. GIF restart and final bank joins need refinement.",
+          "Only red/Heater1 motion fit reviewed; alternate loadouts, native speed/root travel and in-game routing remain unverified."
+        ],
+        "author_status": "PROPOSED"
+      },
+      "limitations": [
+        "Right native guard only; both chains connected, not clinical leg/left-arm ROM.",
+        "In-place support requires runtime root travel; fixed-world foot planting not claimed.",
+        "Equipped phases are sampled triangle tests; actual count recorded, not exhaustive containment/strap clearance.",
+        "Fractional boot sampling bound -0.003 native units; not calibrated footwear penetration tolerance.",
+        "Full shield/colour combinations and actual runtime animation routing unverified.",
+        "Sampled native/displayed garment contacts against the actual body and arms remain nonzero. Not a clear-cloth certification.",
+        "Periodic cloth is not exactly matched: maximum reviewed body-cycle seam delta 0.424359 local units. GIF restart and final bank joins need refinement.",
+        "Only red/Heater1 motion fit reviewed; alternate loadouts, native speed/root travel and in-game routing remain unverified."
+      ]
+    }
+  },
+  "source_code": {
+    "alert.py": "63b11c14c2e39b877dccd80c19dc8119e3b88fe6756bc5480b1313a7f045bbc2",
+    "audit.py": "7f1578c4d8a2ccf365ee1f754817f7adab6633cb3488b7de7e3a53134ccde1e4",
+    "carry_probe.py": "51de32012a4961fa3b94592e16eac454faea7542b14fdab7a4a34e3f9413e913",
+    "catch.py": "a697e2d858e9216c318dd7fba65ca95b80c759e68194a34d3f88311b8722916c",
+    "clock.py": "00634f196e4fb10f39a01f9bd8496e4e84bc1d5d7691e2ee5e1c2dffe39bf190",
+    "cloth.py": "11f98419034fc8c399ad4313e6d873a1e7b38b58a9e74ff3b1391a0d172ebbed",
+    "compose.py": "7856650b067ff04bea6b9bea426dd1c5672cb273e76d457199862af58bf0f7ca",
+    "contacts.py": "f856edbffb4ffefc7442b3318b25e4a2bd541100cbbed8cc5f63d93148665339",
+    "diagnose.py": "083e775efc3b0f21638e074594a5a6ddbb050eb9ab6190b7e99e47de88e6c28d",
+    "inspect_source.py": "addff193d241242e4e7faec189a0b4754e58efcf729cd2b700db340751e09933",
+    "prepare_record.py": "cf5291cf285f0ed16c455e5301ecb06bd2560f6bd2bf5264da994c5520a40b5b",
+    "record_review.py": "19b2ba6b9a5890f98974cc360b988ff6185a1d7d36250ae5c8e811c2f5db397c",
+    "regression.py": "523faf77382c90139f450fed350200e80e9fd601ed2030cea933e648fde7019d",
+    "render.py": "22465934309120ac569abec0d6781def84c2b02c0bf946f6976427c6d91df302",
+    "run.py": "64075b113aca2269926934d2d8acaa339064254533dc6d35e23f6dc32005881a",
+    "verify.py": "5afee9d2ceba9b1581775e33f9e9cb8ffffc86f8f3c243362ad9cb50322e490d"
+  },
+  "workbench_checks": {
+    "sprint": {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/sprint_case_check.json",
+      "sha256": "8e7bc84159277c4b053139cf80d71bb05d297f0467dac975a50d91f714b33764",
+      "result": {
+        "integrity_ok": true,
+        "review_package_ready": false,
+        "author_approved": false,
+        "integrity_errors": [],
+        "missing_evidence": [
+          "opened phase: contact",
+          "opened phase: drive",
+          "opened phase: follow_through",
+          "opened phase: preparation",
+          "opened phase: ready",
+          "opened phase: recovery",
+          "opened source-bound donor evidence covering the whole action",
+          "run, nonempty, finite diagnostic with limitations: contact_geometry",
+          "verified diagnostic: contact_geometry"
+        ],
+        "known_defects": [
+          "failed measurement: contact_geometry",
+          "Residual shoulder mantle lift/rolling in the sprint requires author review; do not claim the whole dressed outfit is solved.",
+          "Sampled native/displayed garment contacts against the actual body and arms remain nonzero. Not a clear-cloth certification.",
+          "Periodic cloth is not exactly matched: maximum reviewed body-cycle seam delta 1.348399 local units. GIF restart and final bank joins need refinement.",
+          "Only red/Heater1 motion fit reviewed; alternate loadouts, native speed/root travel and in-game routing remain unverified."
+        ],
+        "limitation": "Evidence consistency only. This script cannot certify anatomy, truthful visual inspection or artistic quality."
+      }
+    },
+    "alert": {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_case_check.json",
+      "sha256": "3f39ce13d2028a2baffbd02f4b4ccfbb81523bd0a4d3ea2bb12a7308cc2c9668",
+      "result": {
+        "integrity_ok": true,
+        "review_package_ready": false,
+        "author_approved": false,
+        "integrity_errors": [],
+        "missing_evidence": [
+          "opened phase: contact",
+          "opened phase: drive",
+          "opened phase: follow_through",
+          "opened phase: preparation",
+          "opened phase: ready",
+          "opened phase: recovery",
+          "opened source-bound donor evidence covering the whole action",
+          "run, nonempty, finite diagnostic with limitations: contact_geometry",
+          "verified diagnostic: contact_geometry"
+        ],
+        "known_defects": [
+          "failed measurement: contact_geometry",
+          "Sampled native/displayed garment contacts against the actual body and arms remain nonzero. Not a clear-cloth certification.",
+          "Periodic cloth is not exactly matched: maximum reviewed body-cycle seam delta 0.424359 local units. GIF restart and final bank joins need refinement.",
+          "Only red/Heater1 motion fit reviewed; alternate loadouts, native speed/root travel and in-game routing remain unverified."
+        ],
+        "limitation": "Evidence consistency only. This script cannot certify anatomy, truthful visual inspection or artistic quality."
+      }
+    }
+  },
+  "retained_trial_evidence": [
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_body_a/audit.json",
+      "sha256": "cdd78735e53d0b93ebffc878f386e23ee0c1c461481c6d74f5e4e97a8005b59c"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_body_d/audit.json",
+      "sha256": "e3c88269e61d23f769403f4b062b22e3520a3d244b96c2b0de8396a788ef5e2d"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_body_e/regression.json",
+      "sha256": "beee24d46b379aef5cd396e04f3bfacc65695f814e35ab2d4730f65058d3f6b6"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_audit_b.log",
+      "sha256": "4039fc1c71b5ad2324ce61beb96020537e6884b576673778101a957b2bdd1e05"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_cloth_a.log",
+      "sha256": "fa6402826f4d22fe65181b56783af9cd744167df86fb5a6fbad43611db5bbc32"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_a/bake.json",
+      "sha256": "91e0de82cdaee0f712100ad011cd690aa2fcb303e3df24e2bab0fa5255d3fd9c"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_b/verification.json",
+      "sha256": "c0d232fa42e52f42f0440c7c068b93097418af23648348871fe6f3b4964cc7ac"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_seed_a/seed_probe.json",
+      "sha256": "f5c3c9b54a046d18fc4c84563c3959ed09e616e66cae6588da72a6074fc2ab0d"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_seed_b/seed_probe.json",
+      "sha256": "3d650cfcafe970d9a867d3377edbbcb33bb91e8232349b3f40f13e98e31b703e"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/catch_wrapper_failed.py",
+      "sha256": "fb6e46cbb4467c340dbfe2d34e9a9be2aaa6b9770f9c00214f45911c7c52937f"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_catch_d.log",
+      "sha256": "a7fa64d5932d952a5aa59ffe34addb18c98bc6d90695f62ba99398dd56f8ec1a"
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/alert_catch_c.log",
+      "sha256": "a7fa64d5932d952a5aa59ffe34addb18c98bc6d90695f62ba99398dd56f8ec1a"
+    }
+  ],
+  "dependencies": {
+    "art/hospitaller/foot_walk_r18/build.py": "154ce18f5cfdd1818cab1c1bf602ae2eebbec94ad164aade62c51323bcab0bc5",
+    "art/hospitaller/foot_walk_r18/audit.py": "d3e5e483f1c4ab2458f5e8832d31d73adb4ec33e9b11d6d30716540828bf039b",
+    "art/hospitaller/foot_walk_r18/render.py": "5ca5aad032997304dc6ac4cebe13ff759244dcd3d2b63d0a552090e26090c045",
+    "art/hospitaller/foot_walk_r18/verify_cloth.py": "ba2284e03ee6d49f5ab6c87278a0ad461e0bc570f7ec4d8f7d420f66add19130",
+    "art/hospitaller/foot_walk_r19/cloth.py": "cfabb36b0c2a24be4849bf1a0233c953f029af5599e929db0c25d9da2b83190b",
+    "art/hospitaller/quiet_idle_cloth_r14/cloth.py": "75dcd0ec1a6dd7498cc1f85bac115003a3f919ae2a4969073b37f9335b8d3827",
+    "art/hospitaller/combat_ready_slash_r17/build_r17.py": "84b4c75ba09f3ceefed904322d7b02331625cb3fc7a533ebd6364508a49a872d",
+    "art/hospitaller/combat_ready_slash_r17/common_r17.py": "ec3615d87839ec5dec1cfc145aa149a6a698017b007726a748673233bdb16bac",
+    "art/hospitaller/combat_ready_slash_r17/repair_cloth_clock.py": "aa0b5fe25cd23f6c314a274ed72753332a96155fb1ea77a1683cffaa30513d72",
+    "art/hospitaller/combat_ready_slash_r17/compose_r17.py": "bdb904a318c92632b40772083b4d7bdccbffae570962f85400ace8a33678de62",
+    "art/hospitaller/rest_elbow_r7/guard.py": "b95310264f9c573743406746fce6e2fb00de01ffa7b96e6c007c3629a643aaed",
+    "art/tools/anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3"
+  },
+  "limitations": [
+    "No alternate shield/cosmetic motion fit, final bank/joins, native timing/root travel, sprite export, runtime installation or in-game acceptance claimed."
+  ]
+}

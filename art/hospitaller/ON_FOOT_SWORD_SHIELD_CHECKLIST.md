@@ -21,10 +21,10 @@ The current action audition uses Heater1; other moving fits remain unchecked.
 | Quiet relaxed idle | R14/R16 shown | Current motion/cloth verdict and loop join |
 | Sword-inspection idle | R13 shown motion credited; R14 catch correction | Current cloth verdict and idle join |
 | Relaxed-to-ready entry | R17 complete review | Author motion verdict; reverse/exit join |
-| Combat-ready idle | R17 complete review | Author verdict; repeatable cloth/body loop |
+| Combat-ready idle | R20 separate sword-up alert loop complete paired six-angle review PROPOSED; R17 historical entry/cut preserved | Author verdict; cloth contacts/periodic seam; entry/exit and attack joins |
 | First cut and recovery | R17 rising cut | Author verdict; attack-bank joins |
-| Walk | R18 REJECTED for weak swing/lowered shield/shoulder cloth; R19 revised complete ON/OFF preview PROPOSED, see foot_walk_r19/manifest.json | Author verdict; remaining left/back cloth contacts and periodic seam; runtime travel/joins |
-| Run/sprint | Missing for this loadout | Complete restrained-carry cycle and preview |
+| Walk | R19 shown revised complete ON/OFF walk 3D-APPROVED2026-10-11; exact verdict in foot_run_alert_r20/author_verdict_r19.json | Remaining left/back cloth contacts and periodic seam; runtime travel/joins |
+| Run/sprint | R20 genuine Sprint_Loop adaptation and complete paired six-angle review PROPOSED; foot_run_alert_r20/manifest.json | Author verdict; cloth contacts/periodic seam; runtime travel and joins |
 | Descending/overhead cut | Missing for this loadout | Full-body cut, supported shield, recovery |
 | Opposite diagonal cut | Missing for this loadout | Full-body cut, supported shield, recovery |
 | Thrust | Missing for this loadout | Preparation, drive, follow-through, recovery |

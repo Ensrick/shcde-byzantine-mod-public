@@ -1,0 +1,558 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-11T07:40:16.297447+00:00",
+  "unit": "hospitaller",
+  "request": "New sprint cycle used for run, supported shield, restrained sword carry, native headwind cloth, complete six-angle ON/OFF review",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "../../../AppData/Local/Temp/hospitaller-cloth-colour-r16-20261010/quiet_a/cloth_colour_r16.blend",
+    "sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6",
+    "reason": "R16 approved colour and R11 preserved equipment/rest source; R19 walk separately author-approved and unchanged. Genuine UAL1 Sprint_Loop auditioned completely."
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Sprint_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/donor_sprint_review/original_walk_00.jpg",
+        "sha256": "fc65cb31b7e65d174231ecb82dc29f8ba060df6654da763db85ff3b489ef7bdf",
+        "opened": true,
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "views": [
+          "front",
+          "right",
+          "rear",
+          "left",
+          "quarter"
+        ],
+        "phases": [
+          "complete_original_cycle"
+        ]
+      },
+      {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/donor_sprint_review/original_walk_01.jpg",
+        "sha256": "dfa09c248c5b27816002c92a550ffe43e939d04b35b810a7bb56a86c72d9f30f",
+        "opened": true,
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "views": [
+          "front",
+          "right",
+          "rear",
+          "left",
+          "quarter"
+        ],
+        "phases": [
+          "complete_original_cycle"
+        ]
+      }
+    ],
+    "equipment_mismatch": "Unarmed donor: sword/shield/fingers retain original grasp with restrained upper-arm layering.",
+    "adaptation_plan": "Preserve original fists, wrists and sockets. Fit native sword-up/shield carry separately; retain full source sprint order with bounded retiming, or restrained source-backed whole-body idle variation. Check saved equipped phases and frozen cloth independently."
+  },
+  "allowed_changes": [
+    "New copied body/equipment actions, native original fist-preserving carry, new native cloth copies."
+  ],
+  "protected_details": [
+    "Original mesh/UV/weights/materials/images/actions/rest bones/native controls/limits/fists/prop sockets.",
+    "Approved R19 walk scene/media and R16 shown appearance."
+  ],
+  "candidate": {
+    "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/inspection_frozen.blend",
+    "sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "cycle_start",
+    "complete_cycle",
+    "cycle_return"
+  ],
+  "evidence": [
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_00.jpg",
+      "sha256": "bb2c60aa506a005c053ac1351553575674de9ec4127df21c68d7c97bb7746c1d",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_121",
+        "frame_122.5",
+        "frame_124",
+        "frame_125.5",
+        "frame_127",
+        "frame_128.5",
+        "frame_130",
+        "frame_131.5",
+        "frame_133",
+        "frame_134.5",
+        "frame_136",
+        "frame_137.5",
+        "cycle_start"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_01.jpg",
+      "sha256": "38ba0022ae435aa07bc2c3b0f9a14ca00788489521d9eb3b7aebfb1184eb5569",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_139",
+        "frame_140.5",
+        "frame_142",
+        "frame_143.5",
+        "frame_145",
+        "frame_146.5",
+        "frame_148",
+        "frame_149.5",
+        "frame_151",
+        "frame_152.5",
+        "frame_154",
+        "frame_155.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_02.jpg",
+      "sha256": "2a45258ae8aa137532100226ca65228e533d8043c12494744fead0137ab7cbe4",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_157",
+        "frame_158.5",
+        "frame_160",
+        "frame_161.5",
+        "frame_163",
+        "frame_164.5",
+        "frame_166",
+        "frame_167.5",
+        "frame_169",
+        "frame_170.5",
+        "frame_172",
+        "frame_173.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_03.jpg",
+      "sha256": "59130407266cfc1d6564ec0397b33e011f6ce152f1c41e135c47c9af23bf590a",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_175",
+        "frame_176.5",
+        "frame_178",
+        "frame_179.5",
+        "frame_181",
+        "frame_182.5",
+        "frame_184",
+        "frame_185.5",
+        "frame_187",
+        "frame_188.5",
+        "frame_190",
+        "frame_191.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_04.jpg",
+      "sha256": "b6d1a839276b979037afa3e51844410c564b5279cd4c7883d3d72a5bbe2ef5bf",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_193",
+        "frame_194.5",
+        "frame_196",
+        "frame_197.5",
+        "frame_199",
+        "frame_200.5",
+        "frame_202",
+        "frame_203.5",
+        "frame_205",
+        "frame_206.5",
+        "frame_208",
+        "frame_209.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_05.jpg",
+      "sha256": "dd2f36d1398262a677685e82aefaa08e542efab36dfd805040250677592d4c4d",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_211",
+        "frame_212.5",
+        "frame_214",
+        "frame_215.5",
+        "frame_217",
+        "frame_218.5",
+        "frame_220",
+        "frame_221.5",
+        "frame_223",
+        "frame_224.5",
+        "frame_226",
+        "frame_227.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/clothed_chronology_06.jpg",
+      "sha256": "03e0ce763ef7a4453e4ba32ba9e7dd2b55c25f1c9c585a49b0e8a153a5038502",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_229",
+        "frame_230.5",
+        "frame_232",
+        "frame_233.5",
+        "frame_235",
+        "frame_236.5",
+        "frame_238",
+        "frame_239.5",
+        "frame_241",
+        "cycle_return"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_00.jpg",
+      "sha256": "490c11615ac0602831f2c42a08dcf9d2f570f40d965817ec0f255ded522c828e",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_121",
+        "frame_122.5",
+        "frame_124",
+        "frame_125.5",
+        "frame_127",
+        "frame_128.5",
+        "frame_130",
+        "frame_131.5",
+        "frame_133",
+        "frame_134.5",
+        "frame_136",
+        "frame_137.5",
+        "cycle_start"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_01.jpg",
+      "sha256": "5cdf2f285919189ab7d008a88a7f848a12a924c35643084e08ba13bddaaddc6a",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_139",
+        "frame_140.5",
+        "frame_142",
+        "frame_143.5",
+        "frame_145",
+        "frame_146.5",
+        "frame_148",
+        "frame_149.5",
+        "frame_151",
+        "frame_152.5",
+        "frame_154",
+        "frame_155.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_02.jpg",
+      "sha256": "61ca18935818c044b6f372277718eee91ca24b4f08223f458f93a06723475232",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_157",
+        "frame_158.5",
+        "frame_160",
+        "frame_161.5",
+        "frame_163",
+        "frame_164.5",
+        "frame_166",
+        "frame_167.5",
+        "frame_169",
+        "frame_170.5",
+        "frame_172",
+        "frame_173.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_03.jpg",
+      "sha256": "b415ed98ba9fce24515d8fd9910c96bb93846fe1b1eb8b3c8031c830be71531a",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_175",
+        "frame_176.5",
+        "frame_178",
+        "frame_179.5",
+        "frame_181",
+        "frame_182.5",
+        "frame_184",
+        "frame_185.5",
+        "frame_187",
+        "frame_188.5",
+        "frame_190",
+        "frame_191.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_04.jpg",
+      "sha256": "e8c7bc3a76e63720a9b8a47e5ca739fad4423c64b177c768073c9419e72cc6a6",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_193",
+        "frame_194.5",
+        "frame_196",
+        "frame_197.5",
+        "frame_199",
+        "frame_200.5",
+        "frame_202",
+        "frame_203.5",
+        "frame_205",
+        "frame_206.5",
+        "frame_208",
+        "frame_209.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_05.jpg",
+      "sha256": "0075572f845403c121407da94ac9288f7c1d80d5874aeea8f200bcf72543168b",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_211",
+        "frame_212.5",
+        "frame_214",
+        "frame_215.5",
+        "frame_217",
+        "frame_218.5",
+        "frame_220",
+        "frame_221.5",
+        "frame_223",
+        "frame_224.5",
+        "frame_226",
+        "frame_227.5"
+      ]
+    },
+    {
+      "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_media_d/bare_chronology_06.jpg",
+      "sha256": "be48cbf9fc90e20f8576a2299b358e699d444e06f04b1d9fbba15268181e0f32",
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "complete_cycle",
+        "frame_229",
+        "frame_230.5",
+        "frame_232",
+        "frame_233.5",
+        "frame_235",
+        "frame_236.5",
+        "frame_238",
+        "frame_239.5",
+        "frame_241",
+        "cycle_return"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 241,
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/audit.json",
+        "sha256": "c7c0eb5f285fc4c4e46ad4033d44cb3368c8f748c8dd230ad8114bfafa066f52"
+      },
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "values": {
+        "preserved": 1
+      },
+      "limitations": "Original recorded source assets and controls."
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 241,
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/audit.json",
+        "sha256": "c7c0eb5f285fc4c4e46ad4033d44cb3368c8f748c8dd230ad8114bfafa066f52"
+      },
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "values": {
+        "loop_matrix_error": 1.0728836059570312e-06
+      },
+      "limitations": "Native right-arm guard; not universal anatomy or game routing."
+    },
+    {
+      "category": "contact_geometry",
+      "status": "fail",
+      "sample_count": 15,
+      "report": {
+        "path": "../../../AppData/Local/Temp/hospitaller-foot-run-alert-r20-20261011/run_cloth_d/audit.json",
+        "sha256": "c7c0eb5f285fc4c4e46ad4033d44cb3368c8f748c8dd230ad8114bfafa066f52"
+      },
+      "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+      "values": {
+        "body_equipment_clear": 1,
+        "cloth_clear": 0,
+        "gear_catch_clear": 1
+      },
+      "limitations": "Sampled actual surfaces; body and cloth results separated."
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+    "reviewer": "Codex self-review",
+    "observations": [
+      "Opened all81 phases, six angles, both states: four full1-second in-place running cycles, forward lean and alternating stride/flight.",
+      "Shield stays raised and the attached sword has restrained carry. Bare views expose the shoulder/arm and knee motion; no visible detached weapon or locked toe-up ankle.",
+      "Corrected torso-aligned seed drapes more cleanly than rejected A. Steady headwind visibly moves the cloak; it remains frozen, not live physics.",
+      "Mantle rolls/lifts at several running phases, especially around1.6s, while the cape varies between cycles. Keep this visible review debt open.",
+      "Original tabard, cross textures, colour/material setup, model proportions and approved walk remain unchanged."
+    ],
+    "remaining_defects": [
+      "Residual shoulder mantle lift/rolling in the sprint requires author review; do not claim the whole dressed outfit is solved.",
+      "Sampled native/displayed garment contacts against the actual body and arms remain nonzero. Not a clear-cloth certification.",
+      "Periodic cloth is not exactly matched: maximum reviewed body-cycle seam delta 1.348399 local units. GIF restart and final bank joins need refinement.",
+      "Only red/Heater1 motion fit reviewed; alternate loadouts, native speed/root travel and in-game routing remain unverified."
+    ]
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "1501f8e6c608e50a1c7ec936c061dd58498c092802dd90dd66cb2f4ef8ef7391",
+    "evidence": null
+  }
+}
