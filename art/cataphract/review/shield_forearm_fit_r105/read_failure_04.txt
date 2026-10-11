@@ -1,0 +1,2 @@
+2026-10-11: two read-only Get-Content requests guessed art/ENGINEERING_REVIEW.md and art/FAILED_CHANGE_REVIEW.md. Both paths were absent. rg --files found the guides at repository root; read them there before the next repair. No scene, model or motion changed.
+Other absent read-only guessed paths: current_shield_downward_r104/_work/backup.py, idle_source_r97/README.md and secondary_period_r98/README.md. No files were written by those failures. Use the verified current_rest_r97 evidence and discover other names instead of guessing.

@@ -1,0 +1,59 @@
+{
+  "candidate_sha256": "ac5740486563fb5f163108571debd345998cb6883f8f39b14ebef7643cf6784e",
+  "method": "R79 shield-side middle span, original opposite rein and four endpoint rings unchanged; native surface binding renewed at frame0",
+  "phases": [
+    0,
+    10,
+    16,
+    18,
+    20,
+    23.5,
+    25,
+    30,
+    50,
+    75,
+    100
+  ],
+  "excluded_fixed_mounts": [
+    "Cataphract_R10_Leather_Reins",
+    "Cataphract_R10_Team_Leather_Bridle",
+    "Cataphract_R6_Curved_Pommel"
+  ],
+  "selected": {
+    "offset_m": [
+      -0.12,
+      -0.05,
+      0
+    ],
+    "contacts": {},
+    "max_rest_delta_m": 0.13000000000000003
+  },
+  "rows": [
+    {
+      "offset_m": [
+        0,
+        0,
+        0
+      ],
+      "contacts": {
+        "16/R100_Shield_00_Part_0": 80,
+        "18/R100_Shield_00_Part_0": 48,
+        "18/R100_Shield_00_Part_1": 16,
+        "20/R100_Shield_00_Part_0": 46,
+        "20/R100_Shield_00_Part_1": 16,
+        "23.5/R100_Shield_00_Part_0": 46
+      },
+      "max_rest_delta_m": 0.0
+    },
+    {
+      "offset_m": [
+        -0.12,
+        -0.05,
+        0
+      ],
+      "contacts": {},
+      "max_rest_delta_m": 0.13000000000000003
+    }
+  ],
+  "scope": "Preliminary bounded geometry probe only, not full-action or visual approval"
+}

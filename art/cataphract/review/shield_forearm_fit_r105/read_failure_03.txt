@@ -1,0 +1,4 @@
+Read-only python PWI shape query used read_text() without encoding on Windows.
+cp1252 cannot decode the existing UTF-8 text. No file changed; preserve the
+tool exception. Use explicit encoding='utf8' for JSON. Guides reread before
+subsequent correction. Existing read_context.py already uses explicit UTF-8.

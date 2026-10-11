@@ -1,0 +1,4 @@
+Read-only rg discovery used literal wildcard file paths on Windows. rg returned
+os error 123 for shield_arm_closeups_r80/*.py and shield_shapes_r*. Successful
+hits from explicitly named files remained visible. No model or recipe changed.
+Use an existing directory with rg -g instead of speculative wildcard paths.
