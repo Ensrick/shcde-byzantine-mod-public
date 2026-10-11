@@ -1,0 +1,4122 @@
+{
+  "status": "READ-ONLY coverage audit, no new approval or asset replacement",
+  "inputs": {
+    "art/cataphract/shields/current_review_catalog.json": "824a12e55070219bd295ae1e6f48b7008c3adf99ca9a4e25f91626465c4605c0",
+    "art/cataphract/shields/catalog.json": "8526a1f5837fae9aae07c6980e1f763a9ecb2a5594f1f1eb74adbdfbc493b5f3",
+    "art/cataphract/review/movement_shields_r77/scene_receipt.json": "84e96efc864b837b40b47bfe195e3509022fc92e0b14f042c3be107f20a07804",
+    "art/cataphract/review/movement_shields_r77/author_approval.json": "d2f970aaab30a140ad1c5b36561b1fe301570e7d93cb9da9c18a8f6e423d3901",
+    "art/cataphract/review/sprite_pilot_r96/approved_sources.json": "b47d62899284072da2282c9c31cb85be8f9ee7bbe4c2c7aee7a963f3f0a99392",
+    "art/cataphract/review/horse_coats_r41/manifest.json": "9b4afabcd0da9ad9b37c969b96ccb65a984f864ceea5a1108da0a64828bca6a3",
+    "art/horse/kenchoo_coats/darker_black_r43/receipt.json": "572c31d191eaa229d016124b58a3f723b62f6eda44dbbf2f2b322796785fc850"
+  },
+  "canonical_mounted_source": {
+    "path": "art/cataphract/review/movement_shields_r77/_work/Cataphract_Movement_Shields_R77_Review.blend",
+    "expected_sha256": "9147d5cb94a118035eb24155982fb0b22e029b830af29268c613656ae258c28e",
+    "actual_sha256": "9147d5cb94a118035eb24155982fb0b22e029b830af29268c613656ae258c28e",
+    "exists": true,
+    "matches": true
+  },
+  "current_shields": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_00_01",
+          "vertices": 6858,
+          "triangles": 13214,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.07168650567985047,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "b80055cd718754afd48ce381f1d318b56e9d7f3d753f26964d9ed69e8c3642a7",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.002",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.001",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.002",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.002",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.002",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.002",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.002",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.002",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.002",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.002",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": true
+        },
+        {
+          "object": "R77_00_02",
+          "vertices": 1932,
+          "triangles": 890,
+          "carrier_local_bounds_m": [
+            [
+              0.23239151652282397,
+              -0.03537651868225444,
+              -0.40702931610484844
+            ],
+            [
+              0.6340085690677102,
+              0.015949415582302562,
+              0.5918296600227153
+            ]
+          ],
+          "carrier_local_vertices_sha256": "4ff960ae3f359183c680a14abddaefef0acf52a75aa551ecc4f0aea0bda558c7",
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_White_Paint_R21.001",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.002",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": true
+        }
+      ],
+      "all_object_names": [
+        "R77_00_00",
+        "R77_00_01",
+        "R77_00_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_01_01",
+          "vertices": 6858,
+          "triangles": 13214,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.07168650567985047,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "b80055cd718754afd48ce381f1d318b56e9d7f3d753f26964d9ed69e8c3642a7",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.003",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.002",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.003",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.003",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.003",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.003",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.003",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.003",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.003",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.003",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_01_02",
+          "vertices": 1932,
+          "triangles": 890,
+          "carrier_local_bounds_m": [
+            [
+              0.23239151652282397,
+              -0.03537651868225444,
+              -0.40702931610484844
+            ],
+            [
+              0.6340085690677102,
+              0.015949415582302562,
+              0.5918296600227153
+            ]
+          ],
+          "carrier_local_vertices_sha256": "4ff960ae3f359183c680a14abddaefef0acf52a75aa551ecc4f0aea0bda558c7",
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Gold_Paint_R21",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.003",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_01_00",
+        "R77_01_01",
+        "R77_01_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_02_01",
+          "vertices": 6858,
+          "triangles": 13214,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.07168650567985047,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "b80055cd718754afd48ce381f1d318b56e9d7f3d753f26964d9ed69e8c3642a7",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.004",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.003",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.004",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.004",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.004",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.004",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.004",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.004",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.004",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.004",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_02_02",
+          "vertices": 2302,
+          "triangles": 1381,
+          "carrier_local_bounds_m": [
+            [
+              0.23239291723235533,
+              -0.035051874912698344,
+              -0.336819251732508
+            ],
+            [
+              0.6340071981613459,
+              0.016054500915855918,
+              0.5604446577637341
+            ]
+          ],
+          "carrier_local_vertices_sha256": "aa57509205d1316804dc176a7d8806f6261ddd46d1343c5fdeb479b3c0c43110",
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_White_Paint_R21.002",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.004",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_02_00",
+        "R77_02_01",
+        "R77_02_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_03_01",
+          "vertices": 6858,
+          "triangles": 13214,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.07168650567985047,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "b80055cd718754afd48ce381f1d318b56e9d7f3d753f26964d9ed69e8c3642a7",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.005",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.004",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.005",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.005",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.005",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.005",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.005",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.005",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.005",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.005",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_03_02",
+          "vertices": 2302,
+          "triangles": 1381,
+          "carrier_local_bounds_m": [
+            [
+              0.23239291723235533,
+              -0.035051874912698344,
+              -0.336819251732508
+            ],
+            [
+              0.6340071981613459,
+              0.016054500915855918,
+              0.5604446577637341
+            ]
+          ],
+          "carrier_local_vertices_sha256": "aa57509205d1316804dc176a7d8806f6261ddd46d1343c5fdeb479b3c0c43110",
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Gold_Paint_R21.001",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.005",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_03_00",
+        "R77_03_01",
+        "R77_03_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_04_01",
+          "vertices": 4927,
+          "triangles": 9572,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.03645350743828668,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "180b9a3a60809787fe21a2e61fdcdd8d1645748f8bf0240c91a69ff760693092",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.006",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.006",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.006",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.006",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.006",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.006",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.006",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.006",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.006",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.006",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_04_02",
+          "vertices": 2136,
+          "triangles": 1048,
+          "carrier_local_bounds_m": [
+            [
+              0.23239327486021233,
+              -0.03537651868225444,
+              -0.3370563887952629
+            ],
+            [
+              0.634006780928845,
+              0.016054500915855918,
+              0.5619167135642351
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e05338ccc8404911f1f5177b261284dd5b390c952b208d02900d23a10d3ccfb8",
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap",
+            "ArtworkUV"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Ma",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.006",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Red_Chi_Rho_sign.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\Downloads\\Red_Chi_Rho_sign.png"
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.006",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_04_00",
+        "R77_04_01",
+        "R77_04_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_05_01",
+          "vertices": 4927,
+          "triangles": 9572,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.03645350743828668,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "180b9a3a60809787fe21a2e61fdcdd8d1645748f8bf0240c91a69ff760693092",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.007",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B.001",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.007",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.007",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.007",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.007",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.007",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.007",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.007",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.007",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.007",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_05_02",
+          "vertices": 6489,
+          "triangles": 3424,
+          "carrier_local_bounds_m": [
+            [
+              0.24200403159951167,
+              -0.03537651868225444,
+              -0.3370563887952629
+            ],
+            [
+              0.6243961281123991,
+              0.015233791966777543,
+              0.5619167135642351
+            ]
+          ],
+          "carrier_local_vertices_sha256": "10897f0f1074b0326e79bce48e23338940370dfea18a8f9db204c8578ea2162f",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_Mark",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.007",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.007",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_05_00",
+        "R77_05_01",
+        "R77_05_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_06_01",
+          "vertices": 4927,
+          "triangles": 9572,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.03645350743828668,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "180b9a3a60809787fe21a2e61fdcdd8d1645748f8bf0240c91a69ff760693092",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.008",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.008",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B.002",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.008",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.008",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.008",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.008",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.008",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.008",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.008",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.008",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.008",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.008",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_06_02",
+          "vertices": 1099,
+          "triangles": 700,
+          "carrier_local_bounds_m": [
+            [
+              0.24200403159951167,
+              -0.03537651868225444,
+              -0.3370563887952629
+            ],
+            [
+              0.6243961281123991,
+              0.015233791966777543,
+              0.5619167135642351
+            ]
+          ],
+          "carrier_local_vertices_sha256": "6593381407e96eab6c2a4d19eea9c890799d61c941f58431e02de5aa20d9d251",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_Mark.001",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.008",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.008",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_06_00",
+        "R77_06_01",
+        "R77_06_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "almond_kite/crescent_star",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_07_01",
+          "vertices": 4927,
+          "triangles": 9572,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.03645350743828668,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "180b9a3a60809787fe21a2e61fdcdd8d1645748f8bf0240c91a69ff760693092",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.009",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.009",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B.003",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.009",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.009",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.009",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.009",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.009",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.009",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.009",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.009",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.009",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.009",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_07_02",
+          "vertices": 2136,
+          "triangles": 1048,
+          "carrier_local_bounds_m": [
+            [
+              0.23239327486021233,
+              -0.03537651868225444,
+              -0.3370563887952629
+            ],
+            [
+              0.634006780928845,
+              0.016054500915855918,
+              0.5619167135642351
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e05338ccc8404911f1f5177b261284dd5b390c952b208d02900d23a10d3ccfb8",
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV",
+            "R38_ArtworkUV"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap",
+            "ArtworkUV",
+            "R38_ArtworkUV"
+          ],
+          "materials": [
+            {
+              "name": "Cataphract_Teardrop_Hoplite_crescent_star_Paint_R38",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.009",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.009",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "R38_Fixed_Hoplite_Artwork",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\hoplite_teardrop_r38\\artwork\\crescent_star.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_07_00",
+        "R77_07_01",
+        "R77_07_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "almond_kite/flower_border",
+      "shape": "teardrop",
+      "parts": [
+        {
+          "object": "R77_08_01",
+          "vertices": 4927,
+          "triangles": 9572,
+          "carrier_local_bounds_m": [
+            [
+              0.22958756508079048,
+              -0.03645350743828668,
+              -0.3393216332423119
+            ],
+            [
+              0.6368125502567699,
+              0.06348503750734691,
+              0.5648183271801988
+            ]
+          ],
+          "carrier_local_vertices_sha256": "180b9a3a60809787fe21a2e61fdcdd8d1645748f8bf0240c91a69ff760693092",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            "material_index",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.010",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_metal_1_albedo.010",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\metal_1_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_B.004",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.010",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.010",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21.010",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_wood_neutral.010",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.010",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_letner_4_albedo.010",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\gear\\_source\\kite_shield\\textures\\letner_4_albedo.jpg"
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.010",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_1_neutral.010",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            },
+            {
+              "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.010",
+              "team_colour": true,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_2_neutral.010",
+                  "packed": true,
+                  "filepath": ""
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_08_02",
+          "vertices": 2136,
+          "triangles": 1048,
+          "carrier_local_bounds_m": [
+            [
+              0.23239327486021233,
+              -0.03537651868225444,
+              -0.3370563887952629
+            ],
+            [
+              0.634006780928845,
+              0.016054500915855918,
+              0.5619167135642351
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e05338ccc8404911f1f5177b261284dd5b390c952b208d02900d23a10d3ccfb8",
+          "uv_layers": [
+            "UVMap",
+            "ArtworkUV",
+            "R38_ArtworkUV"
+          ],
+          "attributes": [
+            "position",
+            "R31_Source_Local_Position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sharp_edge",
+            ".select_poly",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap",
+            "ArtworkUV",
+            "R38_ArtworkUV"
+          ],
+          "materials": [
+            {
+              "name": "Cataphract_Teardrop_White_Flower_Paint_R39",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Kite_Shield_lether_3_neutral.010",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Kite_Shield_lether_3_neutral.010",
+                  "packed": true,
+                  "filepath": ""
+                },
+                {
+                  "name": "Cataphract_White_Flower_Artwork_R39",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\white_flower_r39\\artwork\\flower_border_white.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_08_00",
+        "R77_08_01",
+        "R77_08_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "sentinel_round/chi_rho",
+      "shape": "sentinel_small_round",
+      "parts": [
+        {
+          "object": "R77_09_00",
+          "vertices": 211,
+          "triangles": 324,
+          "carrier_local_bounds_m": [
+            [
+              0.2313431667069934,
+              -0.04156091027462727,
+              0.09084401407083775
+            ],
+            [
+              0.6350563862708111,
+              -0.008581795381607416,
+              0.4945567138046745
+            ]
+          ],
+          "carrier_local_vertices_sha256": "00250db0443f79a56d6996343d917fb461f312cafc7d4f1b94692e1dc587179f",
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "attributes": [
+            "position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sprite_team",
+            "material_index",
+            ".select_poly",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.001",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            },
+            {
+              "name": "Sentinel_Shield_Team_Paint_R9.001",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": []
+            },
+            {
+              "name": "Sentinel_Shield_Pattern_R11.001",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": true,
+              "images": [
+                {
+                  "name": "Original_Hoplite_Chi_Rho",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\_source\\Red_Chi_Rho_sign.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_09_01",
+          "vertices": 195,
+          "triangles": 390,
+          "carrier_local_bounds_m": [
+            [
+              0.22068798555305402,
+              -0.02547227940868302,
+              0.08012843002834746
+            ],
+            [
+              0.645711065815571,
+              -0.0017489730122498548,
+              0.5059832004845815
+            ]
+          ],
+          "carrier_local_vertices_sha256": "0d31d54a717eb1dcd9688cdf835563c4529452ab43c13c4c418ae39c2d06ca90",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.001",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_09_02",
+          "vertices": 77,
+          "triangles": 140,
+          "carrier_local_bounds_m": [
+            [
+              0.4218611599907483,
+              -0.030367928704362446,
+              0.1470467163138196
+            ],
+            [
+              0.4445383849623519,
+              -0.006300074190430549,
+              0.4383545131374387
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e06a5fc40467b6b3773fc5a4e6a0feef4166afcbb96132f2ade63756fae1fbbc",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.001",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_09_00",
+        "R77_09_01",
+        "R77_09_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "shape": "sentinel_small_round",
+      "parts": [
+        {
+          "object": "R77_10_00",
+          "vertices": 211,
+          "triangles": 324,
+          "carrier_local_bounds_m": [
+            [
+              0.2313431667069934,
+              -0.04156091027462727,
+              0.09084401407083775
+            ],
+            [
+              0.6350563862708111,
+              -0.008581795381607416,
+              0.4945567138046745
+            ]
+          ],
+          "carrier_local_vertices_sha256": "00250db0443f79a56d6996343d917fb461f312cafc7d4f1b94692e1dc587179f",
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "attributes": [
+            "position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sprite_team",
+            "material_index",
+            ".select_poly",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.002",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            },
+            {
+              "name": "Sentinel_Shield_Team_Paint_R9.002",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": []
+            },
+            {
+              "name": "Sentinel_Shield_Pattern_R11.002",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": true,
+              "images": [
+                {
+                  "name": "Hoplite_round_artwork.001",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\artwork\\flower_border.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_10_01",
+          "vertices": 195,
+          "triangles": 390,
+          "carrier_local_bounds_m": [
+            [
+              0.22068798555305402,
+              -0.02547227940868302,
+              0.08012843002834746
+            ],
+            [
+              0.645711065815571,
+              -0.0017489730122498548,
+              0.5059832004845815
+            ]
+          ],
+          "carrier_local_vertices_sha256": "0d31d54a717eb1dcd9688cdf835563c4529452ab43c13c4c418ae39c2d06ca90",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.002",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_10_02",
+          "vertices": 77,
+          "triangles": 140,
+          "carrier_local_bounds_m": [
+            [
+              0.4218611599907483,
+              -0.030367928704362446,
+              0.1470467163138196
+            ],
+            [
+              0.4445383849623519,
+              -0.006300074190430549,
+              0.4383545131374387
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e06a5fc40467b6b3773fc5a4e6a0feef4166afcbb96132f2ade63756fae1fbbc",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.002",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_10_00",
+        "R77_10_01",
+        "R77_10_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "shape": "sentinel_small_round",
+      "parts": [
+        {
+          "object": "R77_11_00",
+          "vertices": 211,
+          "triangles": 324,
+          "carrier_local_bounds_m": [
+            [
+              0.2313431667069934,
+              -0.04156091027462727,
+              0.09084401407083775
+            ],
+            [
+              0.6350563862708111,
+              -0.008581795381607416,
+              0.4945567138046745
+            ]
+          ],
+          "carrier_local_vertices_sha256": "00250db0443f79a56d6996343d917fb461f312cafc7d4f1b94692e1dc587179f",
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "attributes": [
+            "position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sprite_team",
+            "material_index",
+            ".select_poly",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.003",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            },
+            {
+              "name": "Sentinel_Shield_Team_Paint_R9.003",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": []
+            },
+            {
+              "name": "Sentinel_Shield_Pattern_R12",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Hoplite_round_artwork.002",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r12\\artwork\\crescent_star.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_11_01",
+          "vertices": 195,
+          "triangles": 390,
+          "carrier_local_bounds_m": [
+            [
+              0.22068798555305402,
+              -0.02547227940868302,
+              0.08012843002834746
+            ],
+            [
+              0.645711065815571,
+              -0.0017489730122498548,
+              0.5059832004845815
+            ]
+          ],
+          "carrier_local_vertices_sha256": "0d31d54a717eb1dcd9688cdf835563c4529452ab43c13c4c418ae39c2d06ca90",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.003",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_11_02",
+          "vertices": 77,
+          "triangles": 140,
+          "carrier_local_bounds_m": [
+            [
+              0.4218611599907483,
+              -0.030367928704362446,
+              0.1470467163138196
+            ],
+            [
+              0.4445383849623519,
+              -0.006300074190430549,
+              0.4383545131374387
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e06a5fc40467b6b3773fc5a4e6a0feef4166afcbb96132f2ade63756fae1fbbc",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.003",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_11_00",
+        "R77_11_01",
+        "R77_11_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "shape": "sentinel_small_round",
+      "parts": [
+        {
+          "object": "R77_12_00",
+          "vertices": 211,
+          "triangles": 324,
+          "carrier_local_bounds_m": [
+            [
+              0.2313431667069934,
+              -0.04156091027462727,
+              0.09084401407083775
+            ],
+            [
+              0.6350563862708111,
+              -0.008581795381607416,
+              0.4945567138046745
+            ]
+          ],
+          "carrier_local_vertices_sha256": "00250db0443f79a56d6996343d917fb461f312cafc7d4f1b94692e1dc587179f",
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "attributes": [
+            "position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sprite_team",
+            "material_index",
+            ".select_poly",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.004",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            },
+            {
+              "name": "Sentinel_Shield_Team_Paint_R9.004",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": []
+            },
+            {
+              "name": "Sentinel_Shield_Pattern_R12.001",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Hoplite_round_artwork.003",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r12\\artwork\\tetragrammatic_cross.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_12_01",
+          "vertices": 195,
+          "triangles": 390,
+          "carrier_local_bounds_m": [
+            [
+              0.22068798555305402,
+              -0.02547227940868302,
+              0.08012843002834746
+            ],
+            [
+              0.645711065815571,
+              -0.0017489730122498548,
+              0.5059832004845815
+            ]
+          ],
+          "carrier_local_vertices_sha256": "0d31d54a717eb1dcd9688cdf835563c4529452ab43c13c4c418ae39c2d06ca90",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.004",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_12_02",
+          "vertices": 77,
+          "triangles": 140,
+          "carrier_local_bounds_m": [
+            [
+              0.4218611599907483,
+              -0.030367928704362446,
+              0.1470467163138196
+            ],
+            [
+              0.4445383849623519,
+              -0.006300074190430549,
+              0.4383545131374387
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e06a5fc40467b6b3773fc5a4e6a0feef4166afcbb96132f2ade63756fae1fbbc",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.004",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_12_00",
+        "R77_12_01",
+        "R77_12_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "shape": "sentinel_small_round",
+      "parts": [
+        {
+          "object": "R77_13_00",
+          "vertices": 211,
+          "triangles": 324,
+          "carrier_local_bounds_m": [
+            [
+              0.2313431667069934,
+              -0.04156091027462727,
+              0.09084401407083775
+            ],
+            [
+              0.6350563862708111,
+              -0.008581795381607416,
+              0.4945567138046745
+            ]
+          ],
+          "carrier_local_vertices_sha256": "00250db0443f79a56d6996343d917fb461f312cafc7d4f1b94692e1dc587179f",
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "attributes": [
+            "position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sprite_team",
+            "material_index",
+            ".select_poly",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "UVMap",
+            "Sentinel_Round_Pattern_R12"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.005",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            },
+            {
+              "name": "Sentinel_Shield_Team_Paint_R9.005",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": []
+            },
+            {
+              "name": "Sentinel_Shield_Pattern_R12.002",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Hoplite_round_artwork.004",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r12\\artwork\\four_discs_cross.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_13_01",
+          "vertices": 195,
+          "triangles": 390,
+          "carrier_local_bounds_m": [
+            [
+              0.22068798555305402,
+              -0.02547227940868302,
+              0.08012843002834746
+            ],
+            [
+              0.645711065815571,
+              -0.0017489730122498548,
+              0.5059832004845815
+            ]
+          ],
+          "carrier_local_vertices_sha256": "0d31d54a717eb1dcd9688cdf835563c4529452ab43c13c4c418ae39c2d06ca90",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.005",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_13_02",
+          "vertices": 77,
+          "triangles": 140,
+          "carrier_local_bounds_m": [
+            [
+              0.4218611599907483,
+              -0.030367928704362446,
+              0.1470467163138196
+            ],
+            [
+              0.4445383849623519,
+              -0.006300074190430549,
+              0.4383545131374387
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e06a5fc40467b6b3773fc5a4e6a0feef4166afcbb96132f2ade63756fae1fbbc",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.005",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_13_00",
+        "R77_13_01",
+        "R77_13_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "shape": "sentinel_small_round",
+      "parts": [
+        {
+          "object": "R77_14_00",
+          "vertices": 211,
+          "triangles": 324,
+          "carrier_local_bounds_m": [
+            [
+              0.2313431667069934,
+              -0.04156091027462727,
+              0.09084401407083775
+            ],
+            [
+              0.6350563862708111,
+              -0.008581795381607416,
+              0.4945567138046745
+            ]
+          ],
+          "carrier_local_vertices_sha256": "00250db0443f79a56d6996343d917fb461f312cafc7d4f1b94692e1dc587179f",
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "attributes": [
+            "position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sprite_team",
+            "material_index",
+            ".select_poly",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "UVMap",
+            "Sentinel_Round_Pattern_R11"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.006",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            },
+            {
+              "name": "Sentinel_Shield_Team_Paint_R9.006",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": []
+            },
+            {
+              "name": "Sentinel_Shield_Pattern_R11.003",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": true,
+              "images": [
+                {
+                  "name": "Hoplite_round_artwork.005",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\artwork\\scalloped_star.png"
+                },
+                {
+                  "name": "Team_eligible_border_tone",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\artwork\\scalloped_star_tone.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_14_01",
+          "vertices": 195,
+          "triangles": 390,
+          "carrier_local_bounds_m": [
+            [
+              0.22068798555305402,
+              -0.02547227940868302,
+              0.08012843002834746
+            ],
+            [
+              0.645711065815571,
+              -0.0017489730122498548,
+              0.5059832004845815
+            ]
+          ],
+          "carrier_local_vertices_sha256": "0d31d54a717eb1dcd9688cdf835563c4529452ab43c13c4c418ae39c2d06ca90",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.006",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_14_02",
+          "vertices": 77,
+          "triangles": 140,
+          "carrier_local_bounds_m": [
+            [
+              0.4218611599907483,
+              -0.030367928704362446,
+              0.1470467163138196
+            ],
+            [
+              0.4445383849623519,
+              -0.006300074190430549,
+              0.4383545131374387
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e06a5fc40467b6b3773fc5a4e6a0feef4166afcbb96132f2ade63756fae1fbbc",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.006",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_14_00",
+        "R77_14_01",
+        "R77_14_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "shape": "sentinel_small_round",
+      "parts": [
+        {
+          "object": "R77_15_00",
+          "vertices": 211,
+          "triangles": 324,
+          "carrier_local_bounds_m": [
+            [
+              0.2313431667069934,
+              -0.04156091027462727,
+              0.09084401407083775
+            ],
+            [
+              0.6350563862708111,
+              -0.008581795381607416,
+              0.4945567138046745
+            ]
+          ],
+          "carrier_local_vertices_sha256": "00250db0443f79a56d6996343d917fb461f312cafc7d4f1b94692e1dc587179f",
+          "uv_layers": [
+            "UVMap",
+            "Sentinel_Round_Pattern_R15"
+          ],
+          "attributes": [
+            "position",
+            ".select_vert",
+            ".edge_verts",
+            ".select_edge",
+            "sprite_team",
+            "material_index",
+            ".select_poly",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "UVMap",
+            "Sentinel_Round_Pattern_R15"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.007",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            },
+            {
+              "name": "Sentinel_Shield_Team_Paint_R9.007",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": []
+            },
+            {
+              "name": "Sentinel_Shield_Pattern_R15",
+              "team_colour": false,
+              "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Hoplite_round_artwork.006",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r15\\artwork\\diamond_ring.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_15_01",
+          "vertices": 195,
+          "triangles": 390,
+          "carrier_local_bounds_m": [
+            [
+              0.22068798555305402,
+              -0.02547227940868302,
+              0.08012843002834746
+            ],
+            [
+              0.645711065815571,
+              -0.0017489730122498548,
+              0.5059832004845815
+            ]
+          ],
+          "carrier_local_vertices_sha256": "0d31d54a717eb1dcd9688cdf835563c4529452ab43c13c4c418ae39c2d06ca90",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.007",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        },
+        {
+          "object": "R77_15_02",
+          "vertices": 77,
+          "triangles": 140,
+          "carrier_local_bounds_m": [
+            [
+              0.4218611599907483,
+              -0.030367928704362446,
+              0.1470467163138196
+            ],
+            [
+              0.4445383849623519,
+              -0.006300074190430549,
+              0.4383545131374387
+            ]
+          ],
+          "carrier_local_vertices_sha256": "e06a5fc40467b6b3773fc5a4e6a0feef4166afcbb96132f2ade63756fae1fbbc",
+          "uv_layers": [
+            "UVMap"
+          ],
+          "attributes": [
+            "position",
+            ".edge_verts",
+            "sharp_edge",
+            "sharp_face",
+            ".corner_vert",
+            ".corner_edge",
+            "custom_normal",
+            "UVMap"
+          ],
+          "materials": [
+            {
+              "name": "Sentinel_Alt_Round_R8_Source_Material.007",
+              "team_colour": false,
+              "team_color_region": null,
+              "mask_eligibility_node": false,
+              "images": [
+                {
+                  "name": "Viking_Shield_1_BaseColor.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Metallic.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png"
+                },
+                {
+                  "name": "Viking_Shield_1_Roughness.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png"
+                },
+                {
+                  "name": "Viking_Shield_1_NormalOpenGL.png.007",
+                  "packed": true,
+                  "filepath": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png"
+                }
+              ]
+            }
+          ],
+          "visible_at_source_frame0": false
+        }
+      ],
+      "all_object_names": [
+        "R77_15_00",
+        "R77_15_01",
+        "R77_15_02"
+      ],
+      "scope": "Gear geometry only; source rider/bones are obsolete relative to R81 and must never be transferred."
+    }
+  ],
+  "catalog_actor_sources": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "source": {
+        "path": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chevrons_white.blend",
+        "expected_sha256": "f5df04de77df1b0a1219981b4533e0d78a1ce68958bc6ecaef24b9d0999977b7",
+        "actual_sha256": "f5df04de77df1b0a1219981b4533e0d78a1ce68958bc6ecaef24b9d0999977b7",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "source": {
+        "path": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chevrons_gold.blend",
+        "expected_sha256": "466cfe5c06302a6c5caddd7ac5e5ee0d9f570668b6a0637a9d40c4ab3d6511ac",
+        "actual_sha256": "466cfe5c06302a6c5caddd7ac5e5ee0d9f570668b6a0637a9d40c4ab3d6511ac",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "source": {
+        "path": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\diagonal_white.blend",
+        "expected_sha256": "6eaaba850b320a5382fd41de2ca746b103ea4faad6264b381a46cf503bd314e1",
+        "actual_sha256": "6eaaba850b320a5382fd41de2ca746b103ea4faad6264b381a46cf503bd314e1",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "source": {
+        "path": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\diagonal_gold.blend",
+        "expected_sha256": "7a9efca2d8d233fcb2d781574217104ec5a56c55567058059274d978c8022fb1",
+        "actual_sha256": "7a9efca2d8d233fcb2d781574217104ec5a56c55567058059274d978c8022fb1",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "source": {
+        "path": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chi_rho_gold.blend",
+        "expected_sha256": "43f67a2bdec5e48f192d600f647da3164329ff75aa517758fd793b00bcc27927",
+        "actual_sha256": "43f67a2bdec5e48f192d600f647da3164329ff75aa517758fd793b00bcc27927",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "source": {
+        "path": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\cross_bs_gold.blend",
+        "expected_sha256": "8b5863ad02d07f64693a8b0234eb0b2ac15c955698461c56c570b78b2a403451",
+        "actual_sha256": "8b5863ad02d07f64693a8b0234eb0b2ac15c955698461c56c570b78b2a403451",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "source": {
+        "path": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\four_discs_gold.blend",
+        "expected_sha256": "35aa8ab0e64b6bcd47b56fe174a29d2029238f62e924073ec85b4633a1977c4f",
+        "actual_sha256": "35aa8ab0e64b6bcd47b56fe174a29d2029238f62e924073ec85b4633a1977c4f",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "almond_kite/crescent_star",
+      "source": {
+        "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\_work\\crescent_star.blend",
+        "expected_sha256": "2e02ccfae4f82c85aa0da361caa467171d88a0f6f0204c2efe7f8e0acaeaa9f3",
+        "actual_sha256": "2e02ccfae4f82c85aa0da361caa467171d88a0f6f0204c2efe7f8e0acaeaa9f3",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "almond_kite/flower_border",
+      "source": {
+        "path": "art\\cataphract\\review\\white_flower_r39\\_work\\flower_border_white.blend",
+        "expected_sha256": "827f9338b722a085ee7b806e290dc5234dc633f747593aba4ea384dd0ac65f6e",
+        "actual_sha256": "827f9338b722a085ee7b806e290dc5234dc633f747593aba4ea384dd0ac65f6e",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "sentinel_round/chi_rho",
+      "source": {
+        "path": "art\\cataphract\\review\\current_round_r40\\_work\\chi_rho.blend",
+        "expected_sha256": "ffa177438074f299984504953a30f24afd361bf7aa553683700e72afe56af850",
+        "actual_sha256": "ffa177438074f299984504953a30f24afd361bf7aa553683700e72afe56af850",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "source": {
+        "path": "art\\cataphract\\review\\current_round_r40\\_work\\flower_border.blend",
+        "expected_sha256": "9c0c5319970f2b50f0cce99f2fabe18a1796552f7940d00cb591e697fe217b40",
+        "actual_sha256": "9c0c5319970f2b50f0cce99f2fabe18a1796552f7940d00cb591e697fe217b40",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "source": {
+        "path": "art\\cataphract\\review\\current_round_r40\\_work\\crescent_star.blend",
+        "expected_sha256": "b935c9a04cf5004f60b9d4f8220b036a6a14572260310ac1e8161ed02c848cb6",
+        "actual_sha256": "b935c9a04cf5004f60b9d4f8220b036a6a14572260310ac1e8161ed02c848cb6",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "source": {
+        "path": "art\\cataphract\\review\\current_round_r40\\_work\\tetragrammatic_cross.blend",
+        "expected_sha256": "fe4b3e9772300de57640a5da1e0e23c7c1a4e6a09bcbc5a659160de270d53d78",
+        "actual_sha256": "fe4b3e9772300de57640a5da1e0e23c7c1a4e6a09bcbc5a659160de270d53d78",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "source": {
+        "path": "art\\cataphract\\review\\current_round_r40\\_work\\four_discs_cross.blend",
+        "expected_sha256": "1a60286bfc038913985dfc075cbd04e5b878abe1971d0b3fbf363b2ea0ae02aa",
+        "actual_sha256": "1a60286bfc038913985dfc075cbd04e5b878abe1971d0b3fbf363b2ea0ae02aa",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "source": {
+        "path": "art\\cataphract\\review\\current_round_r40\\_work\\scalloped_star.blend",
+        "expected_sha256": "7ba7a5564f9edd8b76d7132cc4c8dacf1c045f9c66ec2b00577db240b1cac844",
+        "actual_sha256": "7ba7a5564f9edd8b76d7132cc4c8dacf1c045f9c66ec2b00577db240b1cac844",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "source": {
+        "path": "art\\cataphract\\review\\current_round_r40\\_work\\diamond_ring.blend",
+        "expected_sha256": "89d9140ab654f6bc65de899bd1d6965778ad4b03c18b6227e5b12801e2a801db",
+        "actual_sha256": "89d9140ab654f6bc65de899bd1d6965778ad4b03c18b6227e5b12801e2a801db",
+        "exists": true,
+        "matches": true
+      }
+    }
+  ],
+  "legacy_gear_libraries": [
+    {
+      "key": "long_kite/chevrons_white",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\long_kite\\chevrons_white.blend",
+        "expected_sha256": "77982bb101886c2a2847076a9bf0890de15359e4acd1dd1b1b745699680d854f",
+        "actual_sha256": "77982bb101886c2a2847076a9bf0890de15359e4acd1dd1b1b745699680d854f",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": false,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "long_kite/chevrons_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\long_kite\\chevrons_gold.blend",
+        "expected_sha256": "73b824bfa16967bc856caa81e35513526cd7b6584d2974b9ca47c06818efc5fc",
+        "actual_sha256": "73b824bfa16967bc856caa81e35513526cd7b6584d2974b9ca47c06818efc5fc",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": false,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "long_kite/diagonal_white",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\long_kite\\diagonal_white.blend",
+        "expected_sha256": "482a563059ee82c8e69db8f7c37c99c765623ff74f3562dcaa74bbaafb7e0a5f",
+        "actual_sha256": "482a563059ee82c8e69db8f7c37c99c765623ff74f3562dcaa74bbaafb7e0a5f",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": false,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "long_kite/diagonal_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\long_kite\\diagonal_gold.blend",
+        "expected_sha256": "a6ce9f4dc3b00fa82d83303665218b81ecde8566739deec75ca99a57e24708ca",
+        "actual_sha256": "a6ce9f4dc3b00fa82d83303665218b81ecde8566739deec75ca99a57e24708ca",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": false,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "long_kite/chi_rho_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\long_kite\\chi_rho_gold.blend",
+        "expected_sha256": "4e01d4a61629c3649853ce4598afea57f6055f01949fc6f2cc4351e39d7cd5ea",
+        "actual_sha256": "4e01d4a61629c3649853ce4598afea57f6055f01949fc6f2cc4351e39d7cd5ea",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": false,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "long_kite/cross_bs_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\long_kite\\cross_bs_gold.blend",
+        "expected_sha256": "854b1a433b9c7b6d24a80e777589b16396ff5f6d8dd50d805574ee4f3663ef34",
+        "actual_sha256": "854b1a433b9c7b6d24a80e777589b16396ff5f6d8dd50d805574ee4f3663ef34",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": false,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "long_kite/four_discs_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\long_kite\\four_discs_gold.blend",
+        "expected_sha256": "5dd15771e5677e870a514c0f1b890753202e3b08157f224b425aa6376cbaad0b",
+        "actual_sha256": "5dd15771e5677e870a514c0f1b890753202e3b08157f224b425aa6376cbaad0b",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": false,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "almond_kite/chevrons_white",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\almond_kite\\chevrons_white.blend",
+        "expected_sha256": "ec5b8f4738e8c3e9b7e175290fe2aad5bec922918945edd6da52e48ad5011169",
+        "actual_sha256": "ec5b8f4738e8c3e9b7e175290fe2aad5bec922918945edd6da52e48ad5011169",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": true,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\almond_kite\\chevrons_gold.blend",
+        "expected_sha256": "2b6183297229b840ed2d1a6a6c7faaa4861b482917623f4e28fd3b54e3cc09f3",
+        "actual_sha256": "2b6183297229b840ed2d1a6a6c7faaa4861b482917623f4e28fd3b54e3cc09f3",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": true,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\almond_kite\\diagonal_white.blend",
+        "expected_sha256": "f5fe74265e300f1bf522c4a7e43ea0348ded6e4f4fefd19cec442c425bcfde2f",
+        "actual_sha256": "f5fe74265e300f1bf522c4a7e43ea0348ded6e4f4fefd19cec442c425bcfde2f",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": true,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\almond_kite\\diagonal_gold.blend",
+        "expected_sha256": "4b0a5dd547c2319766e106100d037b1284b24702e3b604f2607506697c805474",
+        "actual_sha256": "4b0a5dd547c2319766e106100d037b1284b24702e3b604f2607506697c805474",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": true,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\almond_kite\\chi_rho_gold.blend",
+        "expected_sha256": "ce8d71952afdeae69474d3495c832db151a3ccfef5eee11a254eabdb95e2482c",
+        "actual_sha256": "ce8d71952afdeae69474d3495c832db151a3ccfef5eee11a254eabdb95e2482c",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": true,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\almond_kite\\cross_bs_gold.blend",
+        "expected_sha256": "9e1c94f156132e34ec10b30f3289655e01e3a6b555f96f35d065958d1eedee2f",
+        "actual_sha256": "9e1c94f156132e34ec10b30f3289655e01e3a6b555f96f35d065958d1eedee2f",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": true,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "integrity": {
+        "path": "art\\cataphract\\shields\\_work\\almond_kite\\four_discs_gold.blend",
+        "expected_sha256": "6134124cdd87743d3c22a03ceefd4d322d785443221a1146fc55a0df5212ea9a",
+        "actual_sha256": "6134124cdd87743d3c22a03ceefd4d322d785443221a1146fc55a0df5212ea9a",
+        "exists": true,
+        "matches": true
+      },
+      "library_objects": [
+        "Cataphract_Variant_Paint",
+        "Cataphract_Variant_Board",
+        "Cataphract_Shield_Anchor"
+      ],
+      "expected_objects": [
+        "Cataphract_Shield_Anchor",
+        "Cataphract_Variant_Board",
+        "Cataphract_Variant_Paint"
+      ],
+      "gear_only_named_object_inventory_matches": true,
+      "in_current_catalog": true,
+      "limits": "Object directory only, no append/material-dependency or current-shape equivalence test. Matching key does not prove the updated silhouette is packaged."
+    }
+  ],
+  "current_keys_missing_gear_library": [
+    "almond_kite/crescent_star",
+    "almond_kite/flower_border",
+    "sentinel_round/chi_rho",
+    "sentinel_round/crescent_star",
+    "sentinel_round/diamond_ring",
+    "sentinel_round/flower_border",
+    "sentinel_round/four_discs_cross",
+    "sentinel_round/scalloped_star",
+    "sentinel_round/tetragrammatic_cross"
+  ],
+  "horse_art_donors": [
+    {
+      "coat": "Bay",
+      "current_art_donor": {
+        "path": "art\\cataphract\\review\\horse_coats_r41\\_work\\Bay.blend",
+        "expected_sha256": "6762e76cb43957d4cda679cb9dcb2275281ec82e1a7fddebcffc04df6c3c0a17",
+        "actual_sha256": "6762e76cb43957d4cda679cb9dcb2275281ec82e1a7fddebcffc04df6c3c0a17",
+        "exists": true,
+        "matches": true
+      },
+      "superseded_black_preview": null,
+      "runtime_pool_current": true,
+      "scope": "Accepted appearance donor, not a current-outfit motion scene. Copy horse material branches/texture bindings only, never its old rider/rig."
+    },
+    {
+      "coat": "Black",
+      "current_art_donor": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Cataphract_Darker_Black_R43.blend",
+        "expected_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+        "actual_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+        "exists": true,
+        "matches": true
+      },
+      "superseded_black_preview": {
+        "path": "art\\cataphract\\review\\horse_coats_r41\\_work\\Black.blend",
+        "expected_sha256": "0adfc7fd758171ade53db9e143c60907fb0f705de769bc15591da46fd42eec9f",
+        "actual_sha256": "0adfc7fd758171ade53db9e143c60907fb0f705de769bc15591da46fd42eec9f",
+        "exists": true,
+        "matches": true
+      },
+      "runtime_pool_current": true,
+      "scope": "Accepted appearance donor, not a current-outfit motion scene. Copy horse material branches/texture bindings only, never its old rider/rig."
+    },
+    {
+      "coat": "IronGrey",
+      "current_art_donor": {
+        "path": "art\\cataphract\\review\\horse_coats_r41\\_work\\IronGrey.blend",
+        "expected_sha256": "11586caf090aee62663f0c3a6c1f3209c0f490dbd60a559bc4e37b18ec2b3ad6",
+        "actual_sha256": "11586caf090aee62663f0c3a6c1f3209c0f490dbd60a559bc4e37b18ec2b3ad6",
+        "exists": true,
+        "matches": true
+      },
+      "superseded_black_preview": null,
+      "runtime_pool_current": true,
+      "scope": "Accepted appearance donor, not a current-outfit motion scene. Copy horse material branches/texture bindings only, never its old rider/rig."
+    },
+    {
+      "coat": "Chestnut",
+      "current_art_donor": {
+        "path": "art\\cataphract\\review\\horse_coats_r41\\_work\\Chestnut.blend",
+        "expected_sha256": "1967f364189b4355bd0f58f7c5b1ed138ccda459f2253cf4814743a768e9151b",
+        "actual_sha256": "1967f364189b4355bd0f58f7c5b1ed138ccda459f2253cf4814743a768e9151b",
+        "exists": true,
+        "matches": true
+      },
+      "superseded_black_preview": null,
+      "runtime_pool_current": true,
+      "scope": "Accepted appearance donor, not a current-outfit motion scene. Copy horse material branches/texture bindings only, never its old rider/rig."
+    },
+    {
+      "coat": "Palomino",
+      "current_art_donor": {
+        "path": "art\\cataphract\\review\\horse_coats_r41\\_work\\Palomino.blend",
+        "expected_sha256": "6f5fd450ce6d7e2c9c84b716b47c5b4a6133d5ac4dd9d515e55a05810382ef7c",
+        "actual_sha256": "6f5fd450ce6d7e2c9c84b716b47c5b4a6133d5ac4dd9d515e55a05810382ef7c",
+        "exists": true,
+        "matches": true
+      },
+      "superseded_black_preview": null,
+      "runtime_pool_current": false,
+      "scope": "Accepted appearance donor, not a current-outfit motion scene. Copy horse material branches/texture bindings only, never its old rider/rig."
+    },
+    {
+      "coat": "White",
+      "current_art_donor": {
+        "path": "art\\cataphract\\review\\horse_coats_r41\\_work\\White.blend",
+        "expected_sha256": "3a864558288d5e53a5a4ac9e2d5bd8956c7e117a8b1cdb8ca98e7818794a0381",
+        "actual_sha256": "3a864558288d5e53a5a4ac9e2d5bd8956c7e117a8b1cdb8ca98e7818794a0381",
+        "exists": true,
+        "matches": true
+      },
+      "superseded_black_preview": null,
+      "runtime_pool_current": false,
+      "scope": "Accepted appearance donor, not a current-outfit motion scene. Copy horse material branches/texture bindings only, never its old rider/rig."
+    }
+  ],
+  "approved_scale_action_sources": [
+    {
+      "action": "walk",
+      "source": {
+        "path": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+        "expected_sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+        "actual_sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_movement_r92/walk_scene_receipt.json",
+        "expected_sha256": "ff41d1b0c74a8da9de593dfa84d981c0226b5f8dd639a50950e2073b63dd42ed",
+        "actual_sha256": "ff41d1b0c74a8da9de593dfa84d981c0226b5f8dd639a50950e2073b63dd42ed",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_movement_r92/author_approval.json",
+        "expected_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56",
+        "actual_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "canter",
+      "source": {
+        "path": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Canter_R92.blend",
+        "expected_sha256": "015e66e76e22f86933b8d5df2d2a0db20cd441b766ee6a306600de60065f6330",
+        "actual_sha256": "015e66e76e22f86933b8d5df2d2a0db20cd441b766ee6a306600de60065f6330",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_movement_r92/canter_scene_receipt.json",
+        "expected_sha256": "90358791db74dc07055729631a4a80c579aa5f36eb05c9c9366286334e9931bb",
+        "actual_sha256": "90358791db74dc07055729631a4a80c579aa5f36eb05c9c9366286334e9931bb",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_movement_r92/author_approval.json",
+        "expected_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56",
+        "actual_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "medium_lance",
+      "source": {
+        "path": "art/cataphract/review/scale_lance_r93/_work/Cataphract_Scale_Medium_Lance_R93.blend",
+        "expected_sha256": "c020c7b7c876992a68cf5cf08f3c5ed7455f636092455dd9ee2879899d3d01e6",
+        "actual_sha256": "c020c7b7c876992a68cf5cf08f3c5ed7455f636092455dd9ee2879899d3d01e6",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_lance_r93/scene_receipt.json",
+        "expected_sha256": "f9c0e26ecabf2c1964f3cb6ea10b4bc3de60c6d257113a9d5d2db9c20623ed37",
+        "actual_sha256": "f9c0e26ecabf2c1964f3cb6ea10b4bc3de60c6d257113a9d5d2db9c20623ed37",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_lance_r93/author_approval.json",
+        "expected_sha256": "e261febac2753b029756ce4f00494633e89f87436402a711da63f71610b48e45",
+        "actual_sha256": "e261febac2753b029756ce4f00494633e89f87436402a711da63f71610b48e45",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "downward_lance",
+      "source": {
+        "path": "art/cataphract/review/scale_actions_r94/_work/Cataphract_Scale_downward_R94.blend",
+        "expected_sha256": "7883fd8eefdea361d7e43f05efbfa8109f8c734fa0af7c26e79ad2c655b1de36",
+        "actual_sha256": "7883fd8eefdea361d7e43f05efbfa8109f8c734fa0af7c26e79ad2c655b1de36",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_actions_r94/downward_scene_receipt.json",
+        "expected_sha256": "fbab181fae0d51f1a149ef8f39a1b367b9b6092352f3eaa335474413f50eb09a",
+        "actual_sha256": "fbab181fae0d51f1a149ef8f39a1b367b9b6092352f3eaa335474413f50eb09a",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_actions_r94/author_approval.json",
+        "expected_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+        "actual_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "mace_melee",
+      "source": {
+        "path": "art/cataphract/review/scale_actions_r94/_work/Cataphract_Scale_mace_R94.blend",
+        "expected_sha256": "c1131daa101ebd2f2652db500956528ed6a6da9f2391123be5aafc347d849bb4",
+        "actual_sha256": "c1131daa101ebd2f2652db500956528ed6a6da9f2391123be5aafc347d849bb4",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_actions_r94/mace_scene_receipt.json",
+        "expected_sha256": "bcb2b2456e9cb39b6e8d1517e3c296d80e45ce0bb47e83cbede6cb47785bb859",
+        "actual_sha256": "bcb2b2456e9cb39b6e8d1517e3c296d80e45ce0bb47e83cbede6cb47785bb859",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_actions_r94/author_approval.json",
+        "expected_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+        "actual_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "lance_death",
+      "source": {
+        "path": "art/cataphract/review/scale_actions_r94/_work/Cataphract_Scale_death_R94.blend",
+        "expected_sha256": "551a3590778f5fd0f22eb505fa5e407275cfe012288ad2a708d9bcd2d21d3640",
+        "actual_sha256": "551a3590778f5fd0f22eb505fa5e407275cfe012288ad2a708d9bcd2d21d3640",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_actions_r94/death_scene_receipt.json",
+        "expected_sha256": "03196e22aeb9b7fead5a8aa03aa7fb9ff275a3f3c41cfe4f0f49f6a6ffbcebba",
+        "actual_sha256": "03196e22aeb9b7fead5a8aa03aa7fb9ff275a3f3c41cfe4f0f49f6a6ffbcebba",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_actions_r94/author_approval.json",
+        "expected_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+        "actual_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "lance_arrow_death",
+      "source": {
+        "path": "art/cataphract/review/scale_actions_r94/_work/Cataphract_Scale_arrow_R94.blend",
+        "expected_sha256": "50d24baacf1fd4f11118e9a0ed47ca975a617a96068b669ef08cb0c4f6f7eb9a",
+        "actual_sha256": "50d24baacf1fd4f11118e9a0ed47ca975a617a96068b669ef08cb0c4f6f7eb9a",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_actions_r94/arrow_scene_receipt.json",
+        "expected_sha256": "00fe3514af24e60942299c542004db4b61f06a54bd815d9dac9f57c902497559",
+        "actual_sha256": "00fe3514af24e60942299c542004db4b61f06a54bd815d9dac9f57c902497559",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_actions_r94/author_approval.json",
+        "expected_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+        "actual_sha256": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "mace_cheer",
+      "source": {
+        "path": "art/cataphract/review/scale_finish_r95/_work/Cataphract_Scale_mace_cheer_R95.blend",
+        "expected_sha256": "c04ed32f4e0e4de823e5da82a23da89ce0a1dd82172e4d2a3b3881893ec2b88b",
+        "actual_sha256": "c04ed32f4e0e4de823e5da82a23da89ce0a1dd82172e4d2a3b3881893ec2b88b",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_finish_r95/mace_cheer_scene_receipt.json",
+        "expected_sha256": "0d97d69768195cfc59aee7b112529e8dad47c1263329026485afa979d8902c5f",
+        "actual_sha256": "0d97d69768195cfc59aee7b112529e8dad47c1263329026485afa979d8902c5f",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_finish_r95/author_approval.json",
+        "expected_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+        "actual_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "lance_cheer",
+      "source": {
+        "path": "art/cataphract/review/scale_finish_r95/_work/Cataphract_Scale_lance_cheer_R95.blend",
+        "expected_sha256": "3d22f1707453c04b89cccc50c492798a4578085c386ca7274d3234f5b24dde6f",
+        "actual_sha256": "3d22f1707453c04b89cccc50c492798a4578085c386ca7274d3234f5b24dde6f",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_finish_r95/lance_cheer_scene_receipt.json",
+        "expected_sha256": "508f0dde91071615d96e96d873cd3621aa91277bf404ba9ce9e12c90e989f33f",
+        "actual_sha256": "508f0dde91071615d96e96d873cd3621aa91277bf404ba9ce9e12c90e989f33f",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_finish_r95/author_approval.json",
+        "expected_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+        "actual_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "mace_death",
+      "source": {
+        "path": "art/cataphract/review/scale_finish_r95/_work/Cataphract_Scale_death_R95.blend",
+        "expected_sha256": "d154941e913ebc64a9396b39eacd4681683f96f76a44d0d54cc95a8b74b8a0dc",
+        "actual_sha256": "d154941e913ebc64a9396b39eacd4681683f96f76a44d0d54cc95a8b74b8a0dc",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_finish_r95/death_scene_receipt.json",
+        "expected_sha256": "17f472946e8d508e4858ab9ddce70f2eac01f5829c18dc6f643d658293efed76",
+        "actual_sha256": "17f472946e8d508e4858ab9ddce70f2eac01f5829c18dc6f643d658293efed76",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_finish_r95/author_approval.json",
+        "expected_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+        "actual_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+        "exists": true,
+        "matches": true
+      }
+    },
+    {
+      "action": "mace_arrow_death",
+      "source": {
+        "path": "art/cataphract/review/scale_finish_r95/_work/Cataphract_Scale_arrow_R95.blend",
+        "expected_sha256": "33b6c6a740166a5d7ccf98be251cae9349824303c7cab39632fa5b0aad392e0b",
+        "actual_sha256": "33b6c6a740166a5d7ccf98be251cae9349824303c7cab39632fa5b0aad392e0b",
+        "exists": true,
+        "matches": true
+      },
+      "receipt": {
+        "path": "art/cataphract/review/scale_finish_r95/arrow_scene_receipt.json",
+        "expected_sha256": "d0b922ba6c29306e2e1ad4b3550696a3b39c86e2b20aa59b808495d23d2120d3",
+        "actual_sha256": "d0b922ba6c29306e2e1ad4b3550696a3b39c86e2b20aa59b808495d23d2120d3",
+        "exists": true,
+        "matches": true
+      },
+      "approval": {
+        "path": "art/cataphract/review/scale_finish_r95/author_approval.json",
+        "expected_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+        "actual_sha256": "b432e48f6638b3bf161e7d87d275449a2539c21aeef1d0ce395b3b913d5a3f07",
+        "exists": true,
+        "matches": true
+      }
+    }
+  ],
+  "scope": "Actual native frame0 gear inventory and file/object integrity. No change/save of any scene, no render, no whole-action/contact certification, no runtime or install."
+}
