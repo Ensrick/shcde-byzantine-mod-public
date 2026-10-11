@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r96\preview.py", line 105, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r96\preview.py", line 95, in main
+    root,frames=start();rows=[]
+                ^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r96\preview.py", line 66, in start
+    frames={v:framed(camera,pts,(-.7,1.,-.18)) for v,pts in [('mounted',whole),('upper',upper)]}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r96\preview.py", line 66, in <dictcomp>
+    frames={v:framed(camera,pts,(-.7,1.,-.18)) for v,pts in [('mounted',whole),('upper',upper)]}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r96\preview.py", line 53, in framed
+    assert np.max(np.abs(projected[ids]-reference))<2e-6
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r96\preview.py', exiting.
