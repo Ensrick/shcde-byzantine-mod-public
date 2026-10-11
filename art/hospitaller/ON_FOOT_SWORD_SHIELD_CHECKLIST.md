@@ -23,7 +23,7 @@ The current action audition uses Heater1; other moving fits remain unchecked.
 | Relaxed-to-ready entry | R17 complete review | Author motion verdict; reverse/exit join |
 | Combat-ready idle | R17 complete review | Author verdict; repeatable cloth/body loop |
 | First cut and recovery | R17 rising cut | Author verdict; attack-bank joins |
-| Walk | R18 complete three-cycle ON/OFF preview; PROPOSED | Author verdict, deferred cloth contacts/seam, runtime travel/joins |
+| Walk | R18 REJECTED for weak swing/lowered shield/shoulder cloth; R19 revised complete ON/OFF preview PROPOSED, see foot_walk_r19/manifest.json | Author verdict; remaining left/back cloth contacts and periodic seam; runtime travel/joins |
 | Run/sprint | Missing for this loadout | Complete restrained-carry cycle and preview |
 | Descending/overhead cut | Missing for this loadout | Full-body cut, supported shield, recovery |
 | Opposite diagonal cut | Missing for this loadout | Full-body cut, supported shield, recovery |

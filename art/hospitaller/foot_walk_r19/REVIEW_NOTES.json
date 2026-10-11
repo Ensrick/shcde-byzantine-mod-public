@@ -1,0 +1,32 @@
+{
+  "candidate_sha256": "5e67a8f07eacaafd6758bbe797d6fdfa123df56a54d3683f681283091863c6be",
+  "date": "2026-10-11",
+  "reviewer": "Codex self-review, not independent or author approval",
+  "observations": [
+    "All 61 published phases, three complete cycles, six fixed angles and both garment states were inspected on all twelve actual chronology sheets.",
+    "Shield carried at chest level with helmet exposed; original hand/forearm attachment preserved. Bare views show modest additional arm swing, continuous connected elbows and retained gait.",
+    "Right shoulder mantle panel remains in front/over the upper arm rather than wrapping behind it in the reviewed samples. Actual right-arm crossings are zero in both garments at all fifteen contact phases.",
+    "Steady headwind visibly changes cape hem and side folds. The revised cape avoids the scabbard crossing seen in the first trial; all61 published cloak/sword/glove/sheath phases are zero.",
+    "Body and cloth are frozen to exact source samples with no enabled cloth/collision modifiers. Approved R16 material balance, native RGB and original geometry/UV/grips remain intact.",
+    "This is a reviewable selected-Heater1/red walk, not a complete action bank, a clinical anatomy certification or an installed animation."
+  ],
+  "remaining_defects": [
+    "Overall cloth contact gate remains false: sampled visible mantle/body max261, mantle/left-arm max65; cape/body max269, cape/left-arm max114. Left-side/back contact cleanup is still open even though right-arm and cloak/gear regressions pass.",
+    "The native cloth cache is not exactly periodic. Three-cycle start/end maximum local drift is0.306 mantle/0.677 cape; final-cycle delta is0.107/0.162. Hem drift and preview wrap require further loop work before export.",
+    "Other shields/cosmetics, connectors, full one-handed bank, runtime root travel/timing and in-game acceptance remain unverified."
+  ],
+  "opened_evidence": [
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/bare_chronology_00.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples"],"frames":[121,143]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/bare_chronology_01.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples","loop_join"],"frames":[145,167]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/bare_chronology_02.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples"],"frames":[169,191]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/bare_chronology_03.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples","loop_join"],"frames":[193,215]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/bare_chronology_04.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples"],"frames":[217,239]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/bare_chronology_05.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["loop_join"],"frames":[241,241]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/clothed_chronology_00.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples"],"frames":[121,143]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/clothed_chronology_01.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples","loop_join"],"frames":[145,167]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/clothed_chronology_02.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples"],"frames":[169,191]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/clothed_chronology_03.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples","loop_join"],"frames":[193,215]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/clothed_chronology_04.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["walk_cycle_samples"],"frames":[217,239]},
+    {"path":"../../../AppData/Local/Temp/hospitaller-foot-walk-r19-20261010/media_f/clothed_chronology_05.jpg","opened":true,"views":["front","right","quarter","game","rear","left"],"phases":["loop_join"],"frames":[241,241]}
+  ]
+}
