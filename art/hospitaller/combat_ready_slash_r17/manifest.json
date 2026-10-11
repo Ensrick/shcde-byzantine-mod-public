@@ -1,0 +1,820 @@
+{
+  "issue": "X-ORDERS-03",
+  "date": "2026-10-10",
+  "status": "PROPOSED body review; cloth contacts unresolved",
+  "scope": "One selected-Heater1 one-handed rising cut/recovery, alert guard and relaxed entry; cloak/mantle ON/OFF.",
+  "source": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\quiet_a\\cloth_colour_r16.blend",
+    "sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6",
+    "appearance_commit": "58e3e79d7cf93ffa703974e2203f069186e38642",
+    "approval_commit": "a913eccedc",
+    "approved_scope": "Shown R16 colour/material appearance only"
+  },
+  "candidate": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\inspection_frozen.blend",
+    "sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8"
+  },
+  "precloth": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\body_n\\inspection_precloth.blend",
+    "sha256": "f233ad3f85fba9839696019248214fe3283edaef2563ffc15f568b61aa04b356"
+  },
+  "human_reference": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "actions": [
+      "Sword_Idle",
+      "Sword_Attack"
+    ],
+    "source_fps": 30,
+    "attack_source_range": [
+      0,
+      46
+    ],
+    "target_attack_seconds": 2,
+    "source_time_map": [
+      {
+        "source_frame": 0.0,
+        "phase": 0.0
+      },
+      {
+        "source_frame": 0.5,
+        "phase": 0.003783769501870054
+      },
+      {
+        "source_frame": 1.0,
+        "phase": 0.007566811744532006
+      },
+      {
+        "source_frame": 1.5,
+        "phase": 0.014929880362294
+      },
+      {
+        "source_frame": 2.0,
+        "phase": 0.02229751951844198
+      },
+      {
+        "source_frame": 2.5,
+        "phase": 0.03179791667974809
+      },
+      {
+        "source_frame": 3.0,
+        "phase": 0.041329718913389615
+      },
+      {
+        "source_frame": 3.5,
+        "phase": 0.05170264174769033
+      },
+      {
+        "source_frame": 4.0,
+        "phase": 0.0621876479862665
+      },
+      {
+        "source_frame": 4.5,
+        "phase": 0.07224147734918841
+      },
+      {
+        "source_frame": 5.0,
+        "phase": 0.08256334830933035
+      },
+      {
+        "source_frame": 5.5,
+        "phase": 0.09104923061794742
+      },
+      {
+        "source_frame": 6.0,
+        "phase": 0.0998866686186475
+      },
+      {
+        "source_frame": 6.5,
+        "phase": 0.10792981931973564
+      },
+      {
+        "source_frame": 7.0,
+        "phase": 0.11606886991147461
+      },
+      {
+        "source_frame": 7.5,
+        "phase": 0.12127299606122313
+      },
+      {
+        "source_frame": 8.0,
+        "phase": 0.126588174770333
+      },
+      {
+        "source_frame": 8.5,
+        "phase": 0.14335358548635252
+      },
+      {
+        "source_frame": 9.0,
+        "phase": 0.16324725855148986
+      },
+      {
+        "source_frame": 9.5,
+        "phase": 0.2066407949979236
+      },
+      {
+        "source_frame": 10.0,
+        "phase": 0.24366801111613012
+      },
+      {
+        "source_frame": 10.5,
+        "phase": 0.2824872340045555
+      },
+      {
+        "source_frame": 11.0,
+        "phase": 0.32115573308751644
+      },
+      {
+        "source_frame": 11.5,
+        "phase": 0.3993385368324605
+      },
+      {
+        "source_frame": 12.0,
+        "phase": 0.4648089911574131
+      },
+      {
+        "source_frame": 12.5,
+        "phase": 0.49534559435623904
+      },
+      {
+        "source_frame": 13.0,
+        "phase": 0.5258916317274749
+      },
+      {
+        "source_frame": 13.5,
+        "phase": 0.546452337857329
+      },
+      {
+        "source_frame": 14.0,
+        "phase": 0.5670112753929928
+      },
+      {
+        "source_frame": 14.5,
+        "phase": 0.5807716491823153
+      },
+      {
+        "source_frame": 15.0,
+        "phase": 0.5944505586674212
+      },
+      {
+        "source_frame": 15.5,
+        "phase": 0.5977430311469112
+      },
+      {
+        "source_frame": 16.0,
+        "phase": 0.6010620732469856
+      },
+      {
+        "source_frame": 16.5,
+        "phase": 0.6040615576510199
+      },
+      {
+        "source_frame": 17.0,
+        "phase": 0.6070774438247254
+      },
+      {
+        "source_frame": 17.5,
+        "phase": 0.6095226922843785
+      },
+      {
+        "source_frame": 18.0,
+        "phase": 0.6119662170849096
+      },
+      {
+        "source_frame": 18.5,
+        "phase": 0.6147796144109202
+      },
+      {
+        "source_frame": 19.0,
+        "phase": 0.6175930117369308
+      },
+      {
+        "source_frame": 19.5,
+        "phase": 0.6207110334422948
+      },
+      {
+        "source_frame": 20.0,
+        "phase": 0.6238290551476589
+      },
+      {
+        "source_frame": 20.5,
+        "phase": 0.6271868065389226
+      },
+      {
+        "source_frame": 21.0,
+        "phase": 0.6305436667440911
+      },
+      {
+        "source_frame": 21.5,
+        "phase": 0.6341505260988232
+      },
+      {
+        "source_frame": 22.0,
+        "phase": 0.6377565980721651
+      },
+      {
+        "source_frame": 22.5,
+        "phase": 0.6418091022985994
+      },
+      {
+        "source_frame": 23.0,
+        "phase": 0.6458616065250338
+      },
+      {
+        "source_frame": 23.5,
+        "phase": 0.6519168770836269
+      },
+      {
+        "source_frame": 24.0,
+        "phase": 0.6579692091705692
+      },
+      {
+        "source_frame": 24.5,
+        "phase": 0.6685247706686723
+      },
+      {
+        "source_frame": 25.0,
+        "phase": 0.6790820011836017
+      },
+      {
+        "source_frame": 25.5,
+        "phase": 0.6932224586404195
+      },
+      {
+        "source_frame": 26.0,
+        "phase": 0.7083569875291901
+      },
+      {
+        "source_frame": 26.5,
+        "phase": 0.7220405903021371
+      },
+      {
+        "source_frame": 27.0,
+        "phase": 0.7394003989716093
+      },
+      {
+        "source_frame": 27.5,
+        "phase": 0.7496778114568974
+      },
+      {
+        "source_frame": 28.0,
+        "phase": 0.7599492918868836
+      },
+      {
+        "source_frame": 28.5,
+        "phase": 0.7712144930360938
+      },
+      {
+        "source_frame": 29.0,
+        "phase": 0.7823056091544525
+      },
+      {
+        "source_frame": 29.5,
+        "phase": 0.7977326562575627
+      },
+      {
+        "source_frame": 30.0,
+        "phase": 0.8124031546295184
+      },
+      {
+        "source_frame": 30.5,
+        "phase": 0.8260018611236866
+      },
+      {
+        "source_frame": 31.0,
+        "phase": 0.8391943571045953
+      },
+      {
+        "source_frame": 31.5,
+        "phase": 0.8508644059976037
+      },
+      {
+        "source_frame": 32.0,
+        "phase": 0.8625377584792644
+      },
+      {
+        "source_frame": 32.5,
+        "phase": 0.8740477909320356
+      },
+      {
+        "source_frame": 33.0,
+        "phase": 0.8855596696368156
+      },
+      {
+        "source_frame": 33.5,
+        "phase": 0.8968533856097107
+      },
+      {
+        "source_frame": 34.0,
+        "phase": 0.9082049071818885
+      },
+      {
+        "source_frame": 34.5,
+        "phase": 0.91833299683381
+      },
+      {
+        "source_frame": 35.0,
+        "phase": 0.92845875111472
+      },
+      {
+        "source_frame": 35.5,
+        "phase": 0.9366556373668328
+      },
+      {
+        "source_frame": 36.0,
+        "phase": 0.9448500191542969
+      },
+      {
+        "source_frame": 36.5,
+        "phase": 0.950619526789356
+      },
+      {
+        "source_frame": 37.0,
+        "phase": 0.9563882512703658
+      },
+      {
+        "source_frame": 37.5,
+        "phase": 0.9606250982487017
+      },
+      {
+        "source_frame": 38.0,
+        "phase": 0.9648625533378589
+      },
+      {
+        "source_frame": 38.5,
+        "phase": 0.9679234667986254
+      },
+      {
+        "source_frame": 39.0,
+        "phase": 0.9709843802593918
+      },
+      {
+        "source_frame": 39.5,
+        "phase": 0.9732214932398453
+      },
+      {
+        "source_frame": 40.0,
+        "phase": 0.9754564155182881
+      },
+      {
+        "source_frame": 40.5,
+        "phase": 0.9777086925969294
+      },
+      {
+        "source_frame": 41.0,
+        "phase": 0.9799609696755707
+      },
+      {
+        "source_frame": 41.5,
+        "phase": 0.9821781357129946
+      },
+      {
+        "source_frame": 42.0,
+        "phase": 0.9843953017504187
+      },
+      {
+        "source_frame": 42.5,
+        "phase": 0.9865317696500275
+      },
+      {
+        "source_frame": 43.0,
+        "phase": 0.9886657162539082
+      },
+      {
+        "source_frame": 43.5,
+        "phase": 0.9907190033923148
+      },
+      {
+        "source_frame": 44.0,
+        "phase": 0.9927722905307214
+      },
+      {
+        "source_frame": 44.5,
+        "phase": 0.9947180047201986
+      },
+      {
+        "source_frame": 45.0,
+        "phase": 0.9966637189096758
+      },
+      {
+        "source_frame": 45.5,
+        "phase": 0.9983318594548379
+      },
+      {
+        "source_frame": 46.0,
+        "phase": 1.0
+      }
+    ],
+    "amplitude": 0.65,
+    "limitations": "Unshielded original donor; left supported arm retains approved local grip; no game timing claim."
+  },
+  "protected_counts": {
+    "meshes": 143,
+    "actions": 138,
+    "drivers": 6,
+    "images": 82,
+    "materials": 49,
+    "rig": 78,
+    "bindings": 130
+  },
+  "receipts": {
+    "body": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\body_n\\build.json",
+      "sha256": "1bd42b774539381858c1ee77476e0bb6336589d8fdf3f88d311dd5a21e649bb4"
+    },
+    "feet": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\body_n\\feet_dense.json",
+      "sha256": "b075eb045a0c780e82848a673160a91b32d01c29a901848f20305e4608b4edcd"
+    },
+    "bake": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\bake.json",
+      "sha256": "aae61ee1b0c10f15d0e28f55e043e6981747c4d5f586ba55b13ea9e46bcf3149"
+    },
+    "audit": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\full_audit.json",
+      "sha256": "c7974d2d61420052c2ce184374b92284e06e14679906d13d37360575704fe8f7"
+    },
+    "freeze": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\frozen_verification.json",
+      "sha256": "f2a5f11078829631283f7b3f8754a16ee6567e6332fc3dea1adfc6d96701d543"
+    },
+    "raw": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\native_cloth.npz",
+      "sha256": "4bfce5209e2a03371a09588b3e6f7198837afcc49f3112a4435cb9cbaff693b4"
+    },
+    "world": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\freeze_world_diagnostic.json",
+      "sha256": "f951ec41440bcbfa1fc7efb21153283b5be3b3ce22623098b2700cd123fa65d7"
+    },
+    "media": {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\final_g_media\\media.json",
+      "sha256": "55079c03544e310454d6722e31df35f972fbd610d8f3d7b62a5a6ea4ed96c7ca"
+    }
+  },
+  "checks": {
+    "source_preservation": true,
+    "joint_samples": 361,
+    "equipment_phases": 36,
+    "negative_rollbacks": 3,
+    "half_frame_max_degrees": 4.4721431986940114,
+    "mount_error": 3.814697265625e-06,
+    "guard_world_matrix_error": 5.960464477539062e-07,
+    "feet_samples": 361,
+    "entry_ankle_drift": 1.2019465422170138e-05,
+    "sole_min_z": 7.675821223074308e-08,
+    "cloth_body_crossings_max": {
+      "mantle": 1727,
+      "cloak": 1922
+    },
+    "cloth_arm_crossings_max": {
+      "mantle": {
+        "Right": 272,
+        "Left": 256
+      },
+      "cloak": {
+        "Right": 832,
+        "Left": 461
+      }
+    },
+    "cloth_weapon_crossings_max": {
+      "mantle": 0,
+      "cloak": 40
+    },
+    "cloth_contact_pass": false,
+    "frozen_keys": [
+      {
+        "role": "mantle",
+        "raw_keys_exact": 301,
+        "clock_samples": 8,
+        "maximum_local_interpolation_error": 7.152557373046875e-07,
+        "actual_saved_native_settings": {
+          "quality": 12,
+          "pin_stiffness": 3.0,
+          "collision_quality": 12,
+          "distance_min": 0.019999999552965164,
+          "self_distance_min": 0.009999999776482582,
+          "vertex_group_mass": "R14 | graded sewn rest support",
+          "collider_collection": "R14 | equipped native contacts.001",
+          "effector_collection": "R14 | smooth headwind.001"
+        },
+        "clock_kind": "actual_absolute_timestamps",
+        "guard_recovery_local_delta": 0.16865214705467224
+      },
+      {
+        "role": "cloak",
+        "raw_keys_exact": 301,
+        "clock_samples": 8,
+        "maximum_local_interpolation_error": 4.5299530029296875e-06,
+        "actual_saved_native_settings": {
+          "quality": 12,
+          "pin_stiffness": 3.0,
+          "collision_quality": 12,
+          "distance_min": 0.019999999552965164,
+          "self_distance_min": 0.009999999776482582,
+          "vertex_group_mass": "R14 | graded sewn rest support",
+          "collider_collection": "R14 | equipped native contacts.001",
+          "effector_collection": "R14 | smooth headwind.001"
+        },
+        "clock_kind": "actual_absolute_timestamps",
+        "guard_recovery_local_delta": 0.7784826755523682
+      }
+    ],
+    "final_live_physics": 0,
+    "native_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "freeze_world_attachment_equivalent": true,
+    "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "render_samples": 1092,
+    "decoded_previews_checked": true
+  },
+  "previews": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\final_g_media\\Crusader_Combat_Ready_Slash_R17_clothed.gif",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Combat_Ready_Slash_R17_clothed.gif",
+      "sha256": "abe5d4e2f14a2eb4b79d3a9c77bd7d75cadd9806db3bf223b58f09ffb2e4bb2b",
+      "bytes": 4616745,
+      "encoded_frames": 91,
+      "duration_ms": 6100,
+      "decoded_pixels_verified": true
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\final_g_media\\Crusader_Combat_Ready_Slash_R17_bare.gif",
+      "published": "C:\\Users\\danjo\\Downloads\\Crusader_Combat_Ready_Slash_R17_bare.gif",
+      "sha256": "7bb5599964d029865f61efaeba6a7e07eeea9e0abe76f64463137fbf04b2fbb6",
+      "bytes": 4303192,
+      "encoded_frames": 91,
+      "duration_ms": 6100,
+      "decoded_pixels_verified": true
+    }
+  ],
+  "visual_review": {
+    "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+    "reviewer": "Codex self-review; not independent or author acceptance",
+    "opened_evidence": [
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_00.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "entry"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_00.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "entry"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_01.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "entry",
+          "ready"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_01.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "entry",
+          "ready"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_02.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "ready"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_02.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "ready"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_03.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "ready"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_03.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "ready"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_04.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "ready",
+          "preparation",
+          "drive"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_04.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "ready",
+          "preparation",
+          "drive"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_05.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "drive",
+          "contact",
+          "follow_through"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_05.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "drive",
+          "contact",
+          "follow_through"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_06.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "follow_through",
+          "recovery"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_06.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "follow_through",
+          "recovery"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_07.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "recovery",
+          "ready"
+        ]
+      },
+      {
+        "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_07.jpg",
+        "views": [
+          "front",
+          "right",
+          "quarter",
+          "game",
+          "rear",
+          "left"
+        ],
+        "phases": [
+          "recovery",
+          "ready"
+        ]
+      }
+    ],
+    "observations": [
+      "All sixteen six-angle chronology sheets actually opened, covering all91 rendered samples per garment state. Decoded GIF pixels and6100ms timing verified programmatically; no claim of real-time animated playback in the still-image tool.",
+      "Sword-down relaxed entry lifts into supported alert guard. Body/chest, shoulder and upper-arm participation is visible from front, side and rear views, not only elbow motion.",
+      "The blade crosses the front and rises through the cut around3.7-4.7s, with a supported step/crouch and recovery to alert guard around5.3s. This is a rising cut, not a descending overhead or a thrust.",
+      "Bare views expose the arm paths and equipment. Hand/weapon relationship stays visually coherent at this scale; native joint/socket and contact measurements provide the separate bounded technical checks.",
+      "Clothed views expose mantle/upper-arm intersections and cape bunching/wrapping through the drive and recovery, especially right/side/rear around4.1-5.0s. This does not pass garment clearance.",
+      "Native team-red masks, charcoal background and R16 source shader policy retained. Both visible garment states are actual renders of saved G; no trial media relabelled as a different candidate."
+    ],
+    "remaining_defects": [
+      "G mantle/body and arm contacts unresolved (max1727body,272right,256left); cloak max1922body,832right,461left. Sword/sheath crossings0 at checked phases do not make the garments clear.",
+      "Sequential cape setup uses the end pose before resetting to bake-start; initial hardware contacts were missed by the old body-only preflight. Latest start-pose/all-collider H/I fitters correctly refuse remaining contacts and are unready; neither was baked or replaces G.",
+      "Cloth is visibly bunched and crosses arms during the cut. Guard cloth endpoints do not match (raw local mantle0.16865/cape0.77848); seamless cloth/attack-bank routing is not accepted.",
+      "Author acceptance, other shields/patterns/teams, full one-handed action bank and in-game cadence remain open. Entry demonstration resets to relaxed start on GIF loop; no seamless repeated-attack claim. No sprite export, installation, game or desktop changes."
+    ]
+  },
+  "limitations": [
+    "Triangle crossing samples do not cover every containment or strap compression.",
+    "Left grasp/local chain protected, but native R7 calibrated joint guard is right-arm-specific.",
+    "No game cadence/root translation routing or final cloth-loop seam acceptance.",
+    "Entry demonstration loops back to the relaxed start; this is not a seamless attack-bank playback claim.",
+    "Frozen cloth guard endpoints can differ; no complete cloth-loop seam or game timing acceptance.",
+    "Selected Heater1/native red only; other shields, patterns, teams and full action bank remain open.",
+    "Self-review, not independent review or author approval. No sprite/runtime/install/game/desktop work."
+  ]
+}

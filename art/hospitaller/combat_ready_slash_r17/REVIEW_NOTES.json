@@ -1,0 +1,36 @@
+{
+  "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+  "reviewer": "Codex self-review; not independent or author acceptance",
+  "opened_evidence": [
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_00.jpg","views":["front","right","quarter","game","rear","left"],"phases":["entry"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_00.jpg","views":["front","right","quarter","game","rear","left"],"phases":["entry"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_01.jpg","views":["front","right","quarter","game","rear","left"],"phases":["entry","ready"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_01.jpg","views":["front","right","quarter","game","rear","left"],"phases":["entry","ready"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_02.jpg","views":["front","right","quarter","game","rear","left"],"phases":["ready"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_02.jpg","views":["front","right","quarter","game","rear","left"],"phases":["ready"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_03.jpg","views":["front","right","quarter","game","rear","left"],"phases":["ready"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_03.jpg","views":["front","right","quarter","game","rear","left"],"phases":["ready"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_04.jpg","views":["front","right","quarter","game","rear","left"],"phases":["ready","preparation","drive"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_04.jpg","views":["front","right","quarter","game","rear","left"],"phases":["ready","preparation","drive"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_05.jpg","views":["front","right","quarter","game","rear","left"],"phases":["drive","contact","follow_through"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_05.jpg","views":["front","right","quarter","game","rear","left"],"phases":["drive","contact","follow_through"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_06.jpg","views":["front","right","quarter","game","rear","left"],"phases":["follow_through","recovery"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_06.jpg","views":["front","right","quarter","game","rear","left"],"phases":["follow_through","recovery"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_07.jpg","views":["front","right","quarter","game","rear","left"],"phases":["recovery","ready"]},
+    {"path":"C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_07.jpg","views":["front","right","quarter","game","rear","left"],"phases":["recovery","ready"]}
+  ],
+  "observations": [
+    "All sixteen six-angle chronology sheets actually opened, covering all91 rendered samples per garment state. Decoded GIF pixels and6100ms timing verified programmatically; no claim of real-time animated playback in the still-image tool.",
+    "Sword-down relaxed entry lifts into supported alert guard. Body/chest, shoulder and upper-arm participation is visible from front, side and rear views, not only elbow motion.",
+    "The blade crosses the front and rises through the cut around3.7-4.7s, with a supported step/crouch and recovery to alert guard around5.3s. This is a rising cut, not a descending overhead or a thrust.",
+    "Bare views expose the arm paths and equipment. Hand/weapon relationship stays visually coherent at this scale; native joint/socket and contact measurements provide the separate bounded technical checks.",
+    "Clothed views expose mantle/upper-arm intersections and cape bunching/wrapping through the drive and recovery, especially right/side/rear around4.1-5.0s. This does not pass garment clearance.",
+    "Native team-red masks, charcoal background and R16 source shader policy retained. Both visible garment states are actual renders of saved G; no trial media relabelled as a different candidate."
+  ],
+  "remaining_defects": [
+    "G mantle/body and arm contacts unresolved (max1727body,272right,256left); cloak max1922body,832right,461left. Sword/sheath crossings0 at checked phases do not make the garments clear.",
+    "Sequential cape setup uses the end pose before resetting to bake-start; initial hardware contacts were missed by the old body-only preflight. Latest start-pose/all-collider H/I fitters correctly refuse remaining contacts and are unready; neither was baked or replaces G.",
+    "Cloth is visibly bunched and crosses arms during the cut. Guard cloth endpoints do not match (raw local mantle0.16865/cape0.77848); seamless cloth/attack-bank routing is not accepted.",
+    "Author acceptance, other shields/patterns/teams, full one-handed action bank and in-game cadence remain open. Entry demonstration resets to relaxed start on GIF loop; no seamless repeated-attack claim. No sprite export, installation, game or desktop changes."
+  ]
+}

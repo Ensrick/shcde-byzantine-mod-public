@@ -1,0 +1,428 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-10T21:16:47.370595+00:00",
+  "unit": "hospitaller",
+  "request": "Complete relaxed-to-alert entry and guard, then one cut with whole-body recovery. Preserve approved R16 colours, original physical grips and native limits; show cloak and mantle ON/OFF.",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-cloth-colour-r16-20261010\\quiet_a\\cloth_colour_r16.blend",
+    "sha256": "7c4efdd2b2a692688710eee020f110122acb878d39ad491fb376191a96bd45d6",
+    "reason": "R16 author_verdict_r16.json approves shown material appearance; R11 fit and R14 quiet checkpoint supply protected anatomy/equipment. Hospitaller routes returned empty; current review records resolve the actual scene, not highest revision."
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Sword_Idle",
+      "Sword_Attack"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\hospitaller_r17_donor\\Sword_Attack_overview.jpg",
+        "sha256": "4d7167a639bd0cb7f48fceed722131eef126101eddc417e5d7f62ca49af0ec3e",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ]
+      }
+    ],
+    "equipment_mismatch": "Original donor has a free offhand and no modelled sword/shield; native Heater1 is strapped.",
+    "adaptation_plan": "Keep calibrated native grasps, collar-local right humeral direction, supported left upper arm, coupled fixed-length legs and complete recovery."
+  },
+  "allowed_changes": [
+    "New copied whole-body action, constant socket bases, bounded pelvis support and planted legs.",
+    "New native cloth copies, initial drape fit and recorded native simulation/freeze."
+  ],
+  "protected_details": [
+    "Original meshes/UV/weights/actions/rest rig/bindings/packed images/material graphs.",
+    "Original wrists/fists/fingers, equipment proportions/physical sockets and native right-arm limits.",
+    "R16 approved red gain1.40/outer balance1.12, native RGB and deep black policy."
+  ],
+  "candidate": {
+    "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\inspection_frozen.blend",
+    "sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_00.jpg",
+      "sha256": "12f1708c3da2dcbcfc792817d1e7fa4db37bf7553c2147637e43b1d839344a26",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "entry"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_00.jpg",
+      "sha256": "8273a5ece67c331e720b7a2f982b48683fea48c1de1a9ba22de843593538bc63",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "entry"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_01.jpg",
+      "sha256": "3e9efd1ca205ea3011d4ef3991043d36357870e3ae6c1248456ca764dda4cf52",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "entry",
+        "ready"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_01.jpg",
+      "sha256": "32133c0265b125b063baed8b37e033f2518f8782f76f1e144ea07df615e6c0f2",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "entry",
+        "ready"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_02.jpg",
+      "sha256": "269e84ba22ad67c9b01a6d8b1661ecceecaf7dbe3c56bd98c6cb6e4a7a71d832",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "ready"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_02.jpg",
+      "sha256": "07385162030cd0aa4a976922501d95b2303531f377ce0501580f413a2400f19b",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "ready"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_03.jpg",
+      "sha256": "248cb9290d3748cac9c12f8adaedc546037bb6d45cce7e558a04f1868de07f9c",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "ready"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_03.jpg",
+      "sha256": "f02ea28f8946f00b4293df2bb1ab90852d72aef7a2e177cdd8f9361b43394a76",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "ready"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_04.jpg",
+      "sha256": "f56cf0e4aae0fb8db969d8a29e8f179ac59c211291b3ef282ccfe1d5a5b1a0e0",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_04.jpg",
+      "sha256": "c3b191d45154ad6f648e5ad68ee07df3694baf9012ee8d94d70329aeade76fc8",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_05.jpg",
+      "sha256": "bff9b653da83f04bb4ff3231059e68d066e3226ca4d73062ed05a05cf5d467eb",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "drive",
+        "contact",
+        "follow_through"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_05.jpg",
+      "sha256": "fc7e6d0ec3b43d4f9661e8b1f6faa1f9ed9c78684809e642eab326631a9009d7",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "drive",
+        "contact",
+        "follow_through"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_06.jpg",
+      "sha256": "8d1e72aa424d1b4519059066e10d1e9224d92bbc6872f6098c0e500b81504402",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_06.jpg",
+      "sha256": "5a454b7838785a107e9d765e4931b73b93438f7fe9b3e9b1781182044864032d",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/bare_chronology_07.jpg",
+      "sha256": "1900bab4461c8cff45ce9770e56f9a23ea1f15eb957d58314b4ee94af30b4279",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "recovery",
+        "ready"
+      ]
+    },
+    {
+      "path": "C:/Users/danjo/AppData/Local/Temp/hospitaller-combat-r17-20261010/final_g_media/clothed_chronology_07.jpg",
+      "sha256": "02a6163ecf27bb847a393b1bc4f1b91ba36015a1f052b7827e49e8448e045c2e",
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "opened": true,
+      "views": [
+        "front",
+        "right",
+        "quarter",
+        "game",
+        "rear",
+        "left"
+      ],
+      "phases": [
+        "recovery",
+        "ready"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 626,
+      "values": {
+        "original_meshes": 143
+      },
+      "report": {
+        "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\full_audit.json",
+        "sha256": "c7974d2d61420052c2ce184374b92284e06e14679906d13d37360575704fe8f7"
+      },
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "limitations": "Actual original assets checked; not every modifier RNA/collider property protected."
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 361,
+      "values": {
+        "maximum_half_frame_degrees": 4.4721431986940114
+      },
+      "report": {
+        "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\full_audit.json",
+        "sha256": "c7974d2d61420052c2ce184374b92284e06e14679906d13d37360575704fe8f7"
+      },
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "limitations": "Right-specific anatomical guard plus both connected chains; not clinical left ROM or game timing."
+    },
+    {
+      "category": "contact_geometry",
+      "status": "fail",
+      "sample_count": 36,
+      "values": {
+        "cloth_body_max": 1922,
+        "cloth_weapon_max": 40
+      },
+      "report": {
+        "path": "C:\\Users\\danjo\\AppData\\Local\\Temp\\hospitaller-combat-r17-20261010\\cloth_g\\full_audit.json",
+        "sha256": "c7974d2d61420052c2ce184374b92284e06e14679906d13d37360575704fe8f7"
+      },
+      "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+      "limitations": "Actual sampled triangle crossings; no every-frame swept-volume containment certificate."
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+    "reviewer": "Codex self-review",
+    "observations": [
+      "All sixteen six-angle chronology sheets actually opened, covering all91 rendered samples per garment state. Decoded GIF pixels and6100ms timing verified programmatically; no claim of real-time animated playback in the still-image tool.",
+      "Sword-down relaxed entry lifts into supported alert guard. Body/chest, shoulder and upper-arm participation is visible from front, side and rear views, not only elbow motion.",
+      "The blade crosses the front and rises through the cut around3.7-4.7s, with a supported step/crouch and recovery to alert guard around5.3s. This is a rising cut, not a descending overhead or a thrust.",
+      "Bare views expose the arm paths and equipment. Hand/weapon relationship stays visually coherent at this scale; native joint/socket and contact measurements provide the separate bounded technical checks.",
+      "Clothed views expose mantle/upper-arm intersections and cape bunching/wrapping through the drive and recovery, especially right/side/rear around4.1-5.0s. This does not pass garment clearance.",
+      "Native team-red masks, charcoal background and R16 source shader policy retained. Both visible garment states are actual renders of saved G; no trial media relabelled as a different candidate."
+    ],
+    "remaining_defects": [
+      "G mantle/body and arm contacts unresolved (max1727body,272right,256left); cloak max1922body,832right,461left. Sword/sheath crossings0 at checked phases do not make the garments clear.",
+      "Sequential cape setup uses the end pose before resetting to bake-start; initial hardware contacts were missed by the old body-only preflight. Latest start-pose/all-collider H/I fitters correctly refuse remaining contacts and are unready; neither was baked or replaces G.",
+      "Cloth is visibly bunched and crosses arms during the cut. Guard cloth endpoints do not match (raw local mantle0.16865/cape0.77848); seamless cloth/attack-bank routing is not accepted.",
+      "Author acceptance, other shields/patterns/teams, full one-handed action bank and in-game cadence remain open. Entry demonstration resets to relaxed start on GIF loop; no seamless repeated-attack claim. No sprite export, installation, game or desktop changes."
+    ]
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "16b136e135a2276223994652260a617435ae7279b8de1fd3814bd854a14371c8",
+    "evidence": null
+  }
+}
