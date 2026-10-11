@@ -1,0 +1,383 @@
+{
+  "round": "R154",
+  "status": "PROTOTYPE - strict contacts/settling fail, author review pending",
+  "request": [
+    "Too, loose. It's not secured. The butt of the spear should be on the saddle.",
+    "Get it closer in"
+  ],
+  "scope": "Three separate stationary shooting source copies only",
+  "active_source": false,
+  "installed": false,
+  "exported": false,
+  "rows": [
+    {
+      "aim": "standing_aim_0",
+      "trial": "I",
+      "source": "art/border_rider/review/saddle_secure_r154/_work/Border_Rider_standing_aim_0_Secure_R154I.blend",
+      "source_sha256": "5126f7333758f586c4df3c1e633f98f039acf1e821ff56be5804e10f74c72e3f",
+      "protected_source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_0_Bow_Invisible_R147.blend",
+      "protected_source_sha256": "58747104722382dc5a80700898b18eb336f07cde8bcc50efb8e75d37653577cd",
+      "backup": "C:\\CodexArtBackups\\border-rider\\saddle_secure_r154\\Border_Rider_standing_aim_0_Secure_R154I.blend",
+      "backup_sha256": "5126f7333758f586c4df3c1e633f98f039acf1e821ff56be5804e10f74c72e3f",
+      "build_receipt": "standing_aim_0_build_I.json",
+      "build_receipt_sha256": "3de808239b0eac16781abe2afcd9e1151fa5454f7461420c73791c40f8eda865",
+      "audit": "standing_aim_0_saved_audit_I.json",
+      "audit_sha256": "33ae85e411285ee48b82552735e4303a5e97d03845ce430780c7489196b0e370",
+      "native_cape_cache": "art/border_rider/review/saddle_secure_r154/_work/native_cape_standing_aim_0.npz",
+      "native_cape_cache_sha256": "1c6a4a9cdae7fee2da336d16642a679926e4863fa34b7e255b22eab206a65f6a",
+      "native_cape_seam_m": 0.2097026660371564,
+      "checks": {
+        "samples": 251,
+        "original_meshes": 209,
+        "original_materials": 80,
+        "original_actions": 35,
+        "evaluated_pose_checks": 9,
+        "anchor_error_m": 1.682471918334419e-07,
+        "rigidity_error_m": 1.1701765851995782e-06,
+        "largest_half_frame_axis_step_deg": 22.973592520407838,
+        "contact_samples_by_part": {
+          "R154_Saddle_Supported_Lance": 1,
+          "R154_sling": 147,
+          "R154_cuffs": 0,
+          "R154_cup": 251,
+          "R154_saddle_tabs": 251,
+          "R154_Cape_Saddle_Contact": 251
+        },
+        "new_cape_gear_contact_samples": 251,
+        "secured_mount_numeric_pass": true,
+        "strict_contact_pass": false
+      },
+      "media": [
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_secured_I.gif",
+          "sha256": "b5358f10aab01c62b24b84f33e54181a5aaa175147e4c4c98f949155a6708534",
+          "size": [
+            960,
+            490
+          ],
+          "frames": 40,
+          "duration_ms": 100,
+          "total_ms": 4000
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_secured_detail_I.gif",
+          "sha256": "fa6f556ebda6f562dc3adcd377403d8f04e3c5d0adcad99ebcae731bfa58a0fa",
+          "size": [
+            1200,
+            530
+          ],
+          "frames": 40,
+          "duration_ms": 100,
+          "total_ms": 4000
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_secured_close_I.jpg",
+          "sha256": "ad1fd783b715edc792a82e61e9f3db21c6735537d97c2fb5c20e44e6fe640e1f",
+          "size": [
+            1200,
+            2120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_right_decoded_I.jpg",
+          "sha256": "35882740e00998f6d73e1bf17a3345d6518dec1e8117e2f6d270c65ecaf27a6f",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_right_detail_decoded_I.jpg",
+          "sha256": "a116c543b95491b2e851cb2c826e3d4be62b1309418728f8e0908fb752b9c330",
+          "size": [
+            1800,
+            1120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_rear_decoded_I.jpg",
+          "sha256": "698154e4be65764c6c399696fba17439ca44d1d6eeca3aac3e7dc3cfc7871d32",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_rear_detail_decoded_I.jpg",
+          "sha256": "3229c038113c7d6b3cee899a18fd2edb5154b87fd60a964020ca07909377f062",
+          "size": [
+            1800,
+            1120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_front_quarter_decoded_I.jpg",
+          "sha256": "eefb46cf03ba1e88b3a2a070ae3fd08b432b12382453f1fdfb64719ad4a04c2a",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_0_front_quarter_detail_decoded_I.jpg",
+          "sha256": "53c1ac6afaf678244bd011f126799f6373b00cc04b50494d4297574045f43c6d",
+          "size": [
+            1800,
+            1120
+          ]
+        }
+      ]
+    },
+    {
+      "aim": "standing_aim_3",
+      "trial": "G",
+      "source": "art/border_rider/review/saddle_secure_r154/_work/Border_Rider_standing_aim_3_Secure_R154G.blend",
+      "source_sha256": "640eafdb71d7e233f11375f1cbbf10f8a279735520044e1c0b282b6da2ef6c65",
+      "protected_source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_3_Bow_Invisible_R147.blend",
+      "protected_source_sha256": "8e211026e22cc94a2d1e532872fccfaabe06a33097046f0b781fa2228cc44057",
+      "backup": "C:\\CodexArtBackups\\border-rider\\saddle_secure_r154\\Border_Rider_standing_aim_3_Secure_R154G.blend",
+      "backup_sha256": "640eafdb71d7e233f11375f1cbbf10f8a279735520044e1c0b282b6da2ef6c65",
+      "build_receipt": "standing_aim_3_build_G.json",
+      "build_receipt_sha256": "d59f2b62458d1d7e710b887ead32ac413808e0914ba379eca1a3db7affb43274",
+      "audit": "standing_aim_3_saved_audit_G.json",
+      "audit_sha256": "07836729153c432caffae79489b267904ae974c1a06e9ab75f272d08cbb4c729",
+      "native_cape_cache": "art/border_rider/review/saddle_secure_r154/_work/native_cape_standing_aim_3.npz",
+      "native_cape_cache_sha256": "b5c3c8ee19170ea4e7f2ba29c923c70b495cf753b8179a9ed8de548bfcbae81f",
+      "native_cape_seam_m": 0.17011955710563145,
+      "checks": {
+        "samples": 251,
+        "original_meshes": 208,
+        "original_materials": 78,
+        "original_actions": 34,
+        "evaluated_pose_checks": 9,
+        "anchor_error_m": 1.682471918334419e-07,
+        "rigidity_error_m": 1.1436554845645208e-06,
+        "largest_half_frame_axis_step_deg": 31.795909234982663,
+        "contact_samples_by_part": {
+          "R154_Saddle_Supported_Lance": 4,
+          "R154_sling": 147,
+          "R154_cuffs": 20,
+          "R154_cup": 251,
+          "R154_saddle_tabs": 251,
+          "R154_Cape_Saddle_Contact": 251
+        },
+        "new_cape_gear_contact_samples": 251,
+        "secured_mount_numeric_pass": true,
+        "strict_contact_pass": false
+      },
+      "media": [
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_secured.gif",
+          "sha256": "8cd8067934c61ae00f18c97f97a8794597bc9a6faed642383f8c420dc1bdbbe9",
+          "size": [
+            960,
+            490
+          ],
+          "frames": 40,
+          "duration_ms": 100,
+          "total_ms": 4000
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_secured_detail.gif",
+          "sha256": "c44d50c94c07fd7087e9bd4961bc957be79f3d2a1bc069669635d8fff5609817",
+          "size": [
+            1200,
+            530
+          ],
+          "frames": 40,
+          "duration_ms": 100,
+          "total_ms": 4000
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_secured_close.jpg",
+          "sha256": "1726085bd5600f0788ddd96a096813f0485b18874f5607674ed515078e03fce5",
+          "size": [
+            1200,
+            2120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_right_decoded.jpg",
+          "sha256": "47b88a5463dd6951485fbcf7b0292a73d44fdaa71571cc759cf3c92de59f88ed",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_right_detail_decoded.jpg",
+          "sha256": "4ba017b8a6d117d2af8fd3f67b08ad4a2116af4b16fe7824cde3debbcb1d6790",
+          "size": [
+            1800,
+            1120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_rear_decoded.jpg",
+          "sha256": "5fda4d58f0d674b4440998fe840e27206fdb81fa258865b77d83d77ecb3d4354",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_rear_detail_decoded.jpg",
+          "sha256": "69eaa451614a8ae3928226aba38a73c46ef905f15f4200fde4eaebf2455934d8",
+          "size": [
+            1800,
+            1120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_front_quarter_decoded.jpg",
+          "sha256": "b36148df76cf13e230d7ebba96089e4d6e6dcaa2033ef21fb767a02beec72a60",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_3_front_quarter_detail_decoded.jpg",
+          "sha256": "e22747738ad17427ea02ccd967f76a8ab06903fce4d40f3f82a01b1fa5b504bb",
+          "size": [
+            1800,
+            1120
+          ]
+        }
+      ]
+    },
+    {
+      "aim": "standing_aim_4",
+      "trial": "G",
+      "source": "art/border_rider/review/saddle_secure_r154/_work/Border_Rider_standing_aim_4_Secure_R154G.blend",
+      "source_sha256": "e0a74787de884a083c99d0e0f236bbeb203616067ce7f0387c64b1ef9f76d1d2",
+      "protected_source": "art/border_rider/review/bow_invisible_r147/_work/Border_Rider_standing_aim_4_Bow_Invisible_R147.blend",
+      "protected_source_sha256": "07dd2935ffeed0a8295b6eb653dcbfe36141184027059445151cb4ca14ed2a4e",
+      "backup": "C:\\CodexArtBackups\\border-rider\\saddle_secure_r154\\Border_Rider_standing_aim_4_Secure_R154G.blend",
+      "backup_sha256": "e0a74787de884a083c99d0e0f236bbeb203616067ce7f0387c64b1ef9f76d1d2",
+      "build_receipt": "standing_aim_4_build_G.json",
+      "build_receipt_sha256": "010b2dc21807dd27172e1da233664fbd05d22d9a65aebf6038fce80aec5ba07b",
+      "audit": "standing_aim_4_saved_audit_G.json",
+      "audit_sha256": "07950cddd2f8bc4fbd3f36403fc610b15b572293192411e9c02971b4e6a6b8ab",
+      "native_cape_cache": "art/border_rider/review/saddle_secure_r154/_work/native_cape_standing_aim_4.npz",
+      "native_cape_cache_sha256": "6ce4648f7998827e7306234dc73ea6df6dafd1db4f5369d7fb08e6f63aa67c56",
+      "native_cape_seam_m": 0.16531012667672373,
+      "checks": {
+        "samples": 251,
+        "original_meshes": 208,
+        "original_materials": 78,
+        "original_actions": 34,
+        "evaluated_pose_checks": 9,
+        "anchor_error_m": 1.682471918334419e-07,
+        "rigidity_error_m": 1.1011007473998857e-06,
+        "largest_half_frame_axis_step_deg": 30.686114939703007,
+        "contact_samples_by_part": {
+          "R154_Saddle_Supported_Lance": 1,
+          "R154_sling": 85,
+          "R154_cuffs": 0,
+          "R154_cup": 251,
+          "R154_saddle_tabs": 251,
+          "R154_Cape_Saddle_Contact": 251
+        },
+        "new_cape_gear_contact_samples": 251,
+        "secured_mount_numeric_pass": true,
+        "strict_contact_pass": false
+      },
+      "media": [
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_secured.gif",
+          "sha256": "6766d2186f1ead0c748744f69f50feaf7681a4958c71aa17b42c0a764ae45e00",
+          "size": [
+            960,
+            490
+          ],
+          "frames": 40,
+          "duration_ms": 100,
+          "total_ms": 4000
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_secured_detail.gif",
+          "sha256": "715ef2936d063ea9d1e95397720cfe7de37e2eedfa5bcba443ba4866274ddfe7",
+          "size": [
+            1200,
+            530
+          ],
+          "frames": 40,
+          "duration_ms": 100,
+          "total_ms": 4000
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_secured_close.jpg",
+          "sha256": "55bc895a4d7576ef3cc8f138160d6578087c40a6a0fcf4d77f71cdba93148ffd",
+          "size": [
+            1200,
+            2120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_right_decoded.jpg",
+          "sha256": "c7387c0d2f5bfa18b443c676d1b9de534c558a88bd1e3cdb93d1f80750bb0e2a",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_right_detail_decoded.jpg",
+          "sha256": "956c0be3d75b966dcc5910d19f9523172805dc485fe756ab824731af302885bf",
+          "size": [
+            1800,
+            1120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_rear_decoded.jpg",
+          "sha256": "af8a44a203a174d7033e6ca4547d84b978e00220c90e6dcb42ff657a53d62e18",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_rear_detail_decoded.jpg",
+          "sha256": "66ab39c86613565e69cc63ba96bd8ec98e75383e5d8fb48c5d164cafa755a440",
+          "size": [
+            1800,
+            1120
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_front_quarter_decoded.jpg",
+          "sha256": "1a19fc452bf913588d8adc0a72bf3ce5b151817cc425371a8d88c6dbaeed9517",
+          "size": [
+            1600,
+            1080
+          ]
+        },
+        {
+          "file": "art/border_rider/review/saddle_secure_r154/standing_aim_4_front_quarter_detail_decoded.jpg",
+          "sha256": "329f2ad9a35c3620ee13d46108fd3d7ad97fa645ba6762b6adbea4f13f4efc7a",
+          "size": [
+            1800,
+            1120
+          ]
+        }
+      ]
+    }
+  ],
+  "render_config_sha256": "b72b6f682d2d231631887056db4b74cecf5c1b4962ca893dc380eee2ad5fe153",
+  "source_actor_preservation": true,
+  "original_cape_data_preserved": true,
+  "original_cape_visibility_replaced": true,
+  "native_cape_physics": true,
+  "leather_native_physics": false,
+  "coupled_rigid_pole_physics": false,
+  "forward_collider_replay_binding_complete": false,
+  "remaining": [
+    "Strict band/cape/pole gear contacts",
+    "Native cape loop settling",
+    "Exact forward cached pole collider provenance",
+    "Author source review",
+    "Other shots, independent moving clocks, variants/layers/facings/export/runtime/install/live QA"
+  ]
+}

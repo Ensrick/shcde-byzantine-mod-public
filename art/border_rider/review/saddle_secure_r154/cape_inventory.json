@@ -1,0 +1,51 @@
+{
+  "object": "BR_R89_Loop_Fitted_Cloth",
+  "vertices": 735,
+  "modifiers": [
+    {
+      "name": "Native cloth surface subdivision",
+      "type": "SUBSURF",
+      "render": true,
+      "viewport": true
+    },
+    {
+      "name": "Woven cloth thickness",
+      "type": "SOLIDIFY",
+      "render": true,
+      "viewport": true
+    }
+  ],
+  "groups": [
+    {
+      "name": "Sewn neckline and chest clasp ONLY",
+      "count": 49
+    }
+  ],
+  "keys": 121,
+  "matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "method": "Native Blender Cloth against actual captured body/shield/horse/saddle and full rigid pole, dedicated simulation scene, native samples unfiltered. Original actors/cape data remain intact. New cape copy uses original UV/materials/subdivision/thickness and sewn neckline.",
+  "quality": 10,
+  "collision_quality": 6,
+  "preroll": 45,
+  "warmup_cycles": 1,
+  "retained_samples": 120,
+  "pins": 49,
+  "other_goals": 0.55,
+  "wind": 0,
+  "turbulence": 0,
+  "original_cape": "BR_R89_Loop_Fitted_Cloth",
+  "replacement": "R154_Cape_Saddle_Contact",
+  "native_seam_m": 0.2097026660371564,
+  "cache": "_work/native_cape_standing_aim_0.npz"
+}

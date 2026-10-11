@@ -1,0 +1,34 @@
+{
+  "round": "R154",
+  "rejected_source_round": "R153",
+  "frozen_rejection": "AUTHOR_REJECTION.json",
+  "failures": [
+    {
+      "trial": "A-E sparse proofs",
+      "finding": "Sparse poses do not certify complete action; geometry probes retained."
+    },
+    {
+      "trial": "F full fitting",
+      "finding": "No unobstructed pole direction at early phases; original captured cape crosses saddle region. diagnose_blockage.py records actual meshes, not a guessed origin."
+    },
+    {
+      "trial": "G0",
+      "finding": "Runner480s timeout during full band refit after native cape cache was saved. Cache retained; no G0 scene falsely reported as saved."
+    },
+    {
+      "trial": "H0",
+      "finding": "Fast whole-row band projection left visible right-shoulder kinks; rejected, preserved. I performs coherent full band refit."
+    },
+    {
+      "trial": "First G material audit",
+      "finding": "False mismatch from tuple/list JSON serialization; repaired by reading live original materials first and comparing saved receipt canonically. Original material acceptance unchanged."
+    },
+    {
+      "trial": "Selected I0/G3/G4",
+      "finding": "Saved-source strict contacts fail, native cape end-first seams166-210mm, forward cached pole collider arrays not bound. Numeric saddle/rigidity pass is not promotion."
+    }
+  ],
+  "next": "Inventory exact intersecting triangles and native loop-boundary samples; correct new gear/cape without changing protected fists/body or reducing audit gates. Bind forward actual pole collider arrays before any physics-certified continuation.",
+  "logs_preserved_in": "art/varangian/_scratch/logs/br_r154_*",
+  "installed": false
+}

@@ -1,0 +1,89 @@
+{
+  "round": "R154",
+  "selected": [
+    {
+      "aim": "standing_aim_0",
+      "trial": "I",
+      "source_sha256": "5126f7333758f586c4df3c1e633f98f039acf1e821ff56be5804e10f74c72e3f",
+      "checks": {
+        "samples": 251,
+        "original_meshes": 209,
+        "original_materials": 80,
+        "original_actions": 35,
+        "evaluated_pose_checks": 9,
+        "anchor_error_m": 1.682471918334419e-07,
+        "rigidity_error_m": 1.1701765851995782e-06,
+        "largest_half_frame_axis_step_deg": 22.973592520407838,
+        "contact_samples_by_part": {
+          "R154_Saddle_Supported_Lance": 1,
+          "R154_sling": 147,
+          "R154_cuffs": 0,
+          "R154_cup": 251,
+          "R154_saddle_tabs": 251,
+          "R154_Cape_Saddle_Contact": 251
+        },
+        "new_cape_gear_contact_samples": 251,
+        "secured_mount_numeric_pass": true,
+        "strict_contact_pass": false
+      }
+    },
+    {
+      "aim": "standing_aim_3",
+      "trial": "G",
+      "source_sha256": "640eafdb71d7e233f11375f1cbbf10f8a279735520044e1c0b282b6da2ef6c65",
+      "checks": {
+        "samples": 251,
+        "original_meshes": 208,
+        "original_materials": 78,
+        "original_actions": 34,
+        "evaluated_pose_checks": 9,
+        "anchor_error_m": 1.682471918334419e-07,
+        "rigidity_error_m": 1.1436554845645208e-06,
+        "largest_half_frame_axis_step_deg": 31.795909234982663,
+        "contact_samples_by_part": {
+          "R154_Saddle_Supported_Lance": 4,
+          "R154_sling": 147,
+          "R154_cuffs": 20,
+          "R154_cup": 251,
+          "R154_saddle_tabs": 251,
+          "R154_Cape_Saddle_Contact": 251
+        },
+        "new_cape_gear_contact_samples": 251,
+        "secured_mount_numeric_pass": true,
+        "strict_contact_pass": false
+      }
+    },
+    {
+      "aim": "standing_aim_4",
+      "trial": "G",
+      "source_sha256": "e0a74787de884a083c99d0e0f236bbeb203616067ce7f0387c64b1ef9f76d1d2",
+      "checks": {
+        "samples": 251,
+        "original_meshes": 208,
+        "original_materials": 78,
+        "original_actions": 34,
+        "evaluated_pose_checks": 9,
+        "anchor_error_m": 1.682471918334419e-07,
+        "rigidity_error_m": 1.1011007473998857e-06,
+        "largest_half_frame_axis_step_deg": 30.686114939703007,
+        "contact_samples_by_part": {
+          "R154_Saddle_Supported_Lance": 1,
+          "R154_sling": 85,
+          "R154_cuffs": 0,
+          "R154_cup": 251,
+          "R154_saddle_tabs": 251,
+          "R154_Cape_Saddle_Contact": 251
+        },
+        "new_cape_gear_contact_samples": 251,
+        "secured_mount_numeric_pass": true,
+        "strict_contact_pass": false
+      }
+    }
+  ],
+  "visual_review": "Selected three-angle complete40-frame close sheets and four-phase close sheets opened; whole framing checked. Native 3D pixels only, gray backing/labels in composition. Closer fixed saddle support evident; band/cape contact and settling defects remain. No author verdict assumed.",
+  "internal_rejection": "Forward H quick band row projection caused shoulder kinks. I replaces only this band using full coherent surface fitting; H source/media/audit retained.",
+  "strict_contact_pass": false,
+  "installable": false,
+  "anatomy_edit": false,
+  "original_fist_geometry_preserved": true
+}

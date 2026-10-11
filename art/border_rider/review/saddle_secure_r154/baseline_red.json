@@ -1,0 +1,54 @@
+{
+  "baseline_source_sha256": "8baef68a0a97908bcafe4875d250c1f29d646c874f9e8dac911afb63fbee7b17",
+  "author_report": "Too, loose. It is not secured. The butt of the spear should be on the saddle. Get it closer in.",
+  "samples": [
+    {
+      "frame": 691,
+      "butt": [
+        -0.3659837245941162,
+        0.46143829822540283,
+        0.9422586560249329
+      ],
+      "butt_to_cantle_m": 0.6925285458564758
+    },
+    {
+      "frame": 721,
+      "butt": [
+        -0.40489670634269714,
+        0.4412371516227722,
+        0.9442324638366699
+      ],
+      "butt_to_cantle_m": 0.6926218867301941
+    },
+    {
+      "frame": 751,
+      "butt": [
+        -0.4182901680469513,
+        0.4253224730491638,
+        0.9442072510719299
+      ],
+      "butt_to_cantle_m": 0.6886076331138611
+    },
+    {
+      "frame": 796,
+      "butt": [
+        -0.3686006963253021,
+        0.4583892822265625,
+        0.9415071606636047
+      ],
+      "butt_to_cantle_m": 0.6920276880264282
+    },
+    {
+      "frame": 810,
+      "butt": [
+        -0.35628169775009155,
+        0.4632345139980316,
+        0.9416125416755676
+      ],
+      "butt_to_cantle_m": 0.6910102963447571
+    }
+  ],
+  "old_saddle_butt_test_pass": false,
+  "installed": false,
+  "scope": "Reproduces the lower contact defect in the actual saved rejected R153D forward source, not a live game test."
+}

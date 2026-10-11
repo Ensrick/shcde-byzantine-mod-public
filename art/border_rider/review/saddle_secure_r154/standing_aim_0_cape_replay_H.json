@@ -1,0 +1,21 @@
+{
+  "method": "Native Blender Cloth against actual captured body/shield/horse/saddle and full rigid pole, dedicated simulation scene, native samples unfiltered. Original actors/cape data remain intact. New cape copy uses original UV/materials/subdivision/thickness and sewn neckline.",
+  "quality": 10,
+  "collision_quality": 6,
+  "preroll": 45,
+  "warmup_cycles": 1,
+  "retained_samples": 120,
+  "pins": 49,
+  "other_goals": 0.55,
+  "wind": 0,
+  "turbulence": 0,
+  "original_cape": "BR_R89_Loop_Fitted_Cloth",
+  "replacement": "R154_Cape_Saddle_Contact",
+  "native_seam_m": 0.2097026660371564,
+  "cache": "_work/native_cape_standing_aim_0.npz",
+  "native_cache_sha256": "1c6a4a9cdae7fee2da336d16642a679926e4863fa34b7e255b22eab206a65f6a",
+  "cached_native_goal_pose_checks": 9,
+  "accessory_fit": "Actual existing coherent band row centers projected to evaluated native cape; original width/thickness/end cuffs retained. Native cape samples not filtered.",
+  "largest_band_row_shift_m": 0.13994454443368842,
+  "limits": "G cache contains cape/goal/pin samples, not the original pole collider arrays; H reconstructs the same deterministic protected-source pole fit, records it, and requires independent saved contact review. No new coupled physics or installation claim."
+}
