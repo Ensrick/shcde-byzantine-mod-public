@@ -1,5 +1,11 @@
 # Vanguard R138 game checks
 
+**October11: FAILED author live review.** Default run, unlimited/native javelins,
+old throw/death and suspected melee appearances, pale team colors and triangular
+shield rear/stripe mismatches are reopened in [the R139 audit](../game_ready_r139/AUDIT.md).
+The installation receipt below is historical; it does not establish acceptance.
+No correction is installed yet. Approved source motions remain preserved.
+
 **Installed Units0.1.66 on2026-10-10 at19:57 America/Chicago. Ready for author
 in-game review; acceptance pending.** See [installation receipt](install_receipt.json).
 

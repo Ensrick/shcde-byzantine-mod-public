@@ -1,0 +1,77 @@
+# Vanguard R138 failed live review — October 11, 2026
+
+**Installed: Units 0.1.66 / R138. Author live review: FAILED. Correction not installed.**
+The historical [installation receipt](../game_ready_r138/install_receipt.json)
+remains unchanged. Source motion approvals remain valid for the specific scenes
+reviewed; they do not approve the installed runtime or incomplete appearance set.
+
+## Author report and required result
+
+The author reports default running, three javelins on spawn, automatic/native
+rearming, the old model during throwing and death, possible old melee appearances,
+pink/sky-blue team colors, mismatched shield backs, and reversed/unequal triangular
+stripes. The author requests a real audit of how approved actions reach the game.
+
+| Requirement | Acceptance and forbidden result | Current evidence |
+|---|---|---|
+| Default movement | Crossbowman pace uses approved **walk** in both weapon kits and all eight facings. Run only at faster configured speeds; no changes to stock Skirmishers or other units. | Installed selector has no Vanguard speed input. FAILED author review. |
+| Ammunition | New editor/recruited Vanguard starts at zero; capacity three; each successfully created javelin consumes one exactly once; no automatic refill. Save/load, cancellation, recycled IDs and mixed selections preserve count/identity. | Installed Units lacks the supply bridge; depot plugin is disabled and absent from deployment. Native carrier cooldown is not an ammo count. |
+| Supply building | Placeable placeholder Imperial Arsenal in the military buildings menu; resize icons to make room. Same-owner arrival restores javelins and supplies Fire Siphoner fuel. Preserve ordinary Oil Smelters and military menu actions. | Disabled source prototype exists; its controller currently refuses all initialization without a Fire backend. Building placement, native menu composition and complete lifecycle not proven. |
+| All appearances | Every required throw, melee, death, walk, idle, climb, dig and Cheer slot uses the current approved actor/equipment, correct alternate frames and eight facings. No silent old-model fill. Explicit author-approved exceptions remain separately listed. | R138 exports only 13 action groups. Installed loader fills absent overlay slots with legacy base sprites. Throw/death omissions reproduced from code/data; live melee cause unconfirmed. |
+| Team color | Deep red/blue comparable to native units, with retained cloth/paint grain. Set regions and mask strengths on the **3D material**, not by painting sprite masks. Compare actual native shader output. | R134 reduces source base RGB but preserves .94 mask strength. Whether native tint overwhelms that reduction is a hypothesis requiring shader inspection. |
+| Shield back | Triangular rear uses the same wood/leather texture and tone as teardrop kite rear; preserve straps and approved attachment/pose. | FAILED author review; source material comparison pending. |
+| Diagonal stripes | Same diagonal and colored/noncolored width ratio on both shapes; no distorted art, lost grain, bosses on cross shields or white Chi-Rho. | FAILED author review; source UV/material correction and equipped preview pending. |
+| Release evidence | Gate actual action coverage/provenance, production selector/assignment, initialization, dependency coexistence, identity, persistence, native ABI and readback. Author reviews corrected installation. | Prior numeric packing gates verified selected files and explicitly permitted legacy actions. They did not prove full current-model coverage or active ammo/gait behavior. |
+
+## Frozen failed baseline
+
+- Installed DLL SHA256: `eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c`.
+- Runtime provenance: `3132995fe58c6879d65f24795ea324fa53df60c8` (exact Sentinel R80 rebase).
+- Source/art provenance: `13782498c6160e80c4e8af5a1be0113ec92946be`.
+- External local capture: `C:/CodexArtWork/vanguard-r139-audit-20261011`.
+- Capture at `2026-10-11T17:14:19.749126Z`, game running; 162 files / 583,774,521 bytes.
+- Log hash before and after capture: `401856244d929b2396c15005d16a376d5a47c370a718aedf5d07d58382d39ef6`; unchanged during collection.
+- Capture contains installed actor banks, Units/SDK/Garrison assemblies, configs,
+  installation journal and log. It is evidence, not a new package or deployment.
+- **Session limitation:** captured log begins at the author's later startup and
+  was still loading Preview at collection. It is not proven to be the failed
+  play session and lacks per-action Vanguard traces. Absence of a ready/action
+  line is therefore unknown, not proof of failed initialization.
+- Actual frozen DLL was decompiled locally with ILSpy 9.1, independently of the
+  dirty shared source. Results are under the capture's `decompiled/` directory.
+
+## Production-path findings
+
+| ID / severity | Location and evidence | Confidence / remediation / missing proof |
+|---|---|---|
+| V139-01 / high | Installed `VanguardAnimation.ArtSlot` accepts native slot, state, facing, melee variant and tick; neither it nor the two Vanguard callers read effective speed. The carrier can request run frames at the intended slower pace. | Reproduced missing decision input. Add exact-identity live movement delay and explicit kit/phase-preserving gait selection; compare actual Crossbowman baseline, faster edits and terrain modifiers. Offline selector and integration tests plus author movement review required. |
+| V139-02 / high | Installed `UnitsPlugin.Load` builds 18 sparse shield overlays and fills every missing normal/alternate slot from the older base. Throw/death were intentionally outside the 13-group export. `HasFrameAt` cannot distinguish modern from legacy after fill. | Reproduced code/data gap. Export approved missing actions with current appearance and record source/action provenance per slot. Promotion gate must reject uncovered required slots, not merely count frames. Author report of old melee still needs actual slot/state/final-renderer trace. |
+| V139-03 / high | `runtime/ordnance-depot/README.md`: disabled/uninstalled source candidate. Installed Units has no supply API. Roster damage plugin explicitly retains native cadence/ammunition. | Reproduced absent feature. Implement/test exact ammo activation independently of Fire capability; no native memory write without current field contract, ordering/forwarding, cleanup and independent review. Preserve stock carrier. |
+| V139-04 / high | Depot constructor requires initialized Fire backend before creating any Vanguard logistics. Existing menu prototype is not the requested resized native military icon menu. | Reproduced prototype readiness/design gap. Distinct capability statuses and transactional placement/refill/save tests required; do not claim source prototype as working building. |
+| V139-05 / medium | R134 team-material gain=.80, while team-mask strengths remain unchanged (.94). Final triangle paint was visibly brighter; recorded rather than corrected before installation. | Source facts reproduced; native shader cause still hypothesis. Inspect native RGB/tint equation and mask behavior, compare with vanilla output, correct 3D material and preview before export. |
+| V139-06 / medium | User observes mismatched rear textures and triangle stripe direction/width. | Observed live defect. Compare actual source materials/UVs to approved original kite, preserve anatomy/contacts, preview both shields front/back and with native red/blue tint. |
+| V139-07 / high | Packaging verifies equal keys and retained legacy rows. It does not validate required complete current appearance or gait/ammo initialization. Installation/readback/ABI passes were presented beside unimplemented behavioral checks. | Reproduced verification gap. Add baseline-RED release-contract and final-output checks; fail on unknown/missing action or inactive capability. Keep source approval, package installation and author acceptance separate. |
+
+## Correction and verification order
+
+1. Reopen owned delivery items; retain failure snapshot and exact installed provenance.
+2. Audit compiled slot selection, native movement-delay semantics and complete actual
+   overlay coverage. Run the unchanged installed baseline against required behavior
+   before editing. Add bounded actual route/output diagnostics without hot-loop I/O.
+3. Correct default walk separately; preserve native forwarding, all other units,
+   current Sentinel R80 and the bow/hurt/dialogue sound quarantine.
+4. Activate zero/finite/depot-only ammunition with exact lifecycle and persistence;
+   implement native placement/menu and safe refills, preserving ordinary carriers.
+5. Preview 3D team materials and shield corrections; apply current appearance to
+   approved throw/death and remaining actions without changing approved motion.
+6. Only after complete scoped gates and committed provenance, prepare a guarded
+   closed-game install with receipt/rollback and whole native ABI/readback.
+7. Request distinct author checks on the corrected installation. No issue closes
+   from offline passes, elapsed time, or an installation receipt.
+
+No game launch, desktop control, foreign process termination, live file change,
+or new acceptance claim has been made during this audit. The ground disk remains
+preview-only. Other units, shared configs, compiled sound removals and official
+dependency stack are protected. Review so far is **Sol self-audit**, not an
+independent technical review. Native writes/detour concerns require a second
+technical review before installation.
