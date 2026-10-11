@@ -1,0 +1,19 @@
+{
+  "actions": [
+    {
+      "action": "head_turn",
+      "source_manifest": "art/cataphract/review/separate_head_idles_r46/manifest.json",
+      "source_manifest_sha256": "23ac227c563ccd52e44c06f9f2fbcb63ce45e85459f4d4a602f986607872a781",
+      "original_observations": 72,
+      "native_head_world_max_error": 0.0
+    },
+    {
+      "action": "head_shake",
+      "source_manifest": "art/cataphract/review/lift_lower_shake_r48/manifest.json",
+      "source_manifest_sha256": "b061e61cf9ddaca06164f5c279b067ee4e22f2ead3ede83622e608a41282b963",
+      "original_observations": 72,
+      "native_head_world_max_error": 0.0
+    }
+  ],
+  "coverage": "Exact captured native horse head matrices against all original published observations. This verifies the shared evaluator reproduces R46/R48, not just similarly named clocks. Source identity/rest/limbs are separate capture guards; no new appearance or game verdict."
+}

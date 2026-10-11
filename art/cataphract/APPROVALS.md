@@ -97,3 +97,5 @@ R92 author verdict: R92 shown steel/gilded scale walking and canter 3D-APPROVED2
 | Scale cheers and mace deaths R95 author verdict | 3D-APPROVED shown2026-10-11 | review/scale_finish_r95/author_approval.json; candidate f58d50c6 | Author: Good. Single armor finish for future motion previews; no repeated gold clips needed. | Other loadouts/export/game separate |
 
 | Eight-facing walk sprite pilot R96 | PROPOSED offline sprite review2026-10-11 | art/cataphract/review/sprite_pilot_r96/README.md; self_review.json | Approved R92 native walk, source-preserving evaluated snapshots, 256 primary/x sprites and 3D masks/shadows self-reviewed. | Complete bank/variants/game QA pending; no install |
+
+| Current scale outfit rest sources R97 | PROPOSED limited fitting 2026-10-11 | art/cataphract/review/current_rest_r97/README.md; self_review.json | Original R46/R48 motion preserved; complete single-finish multi-angle fitting review. | Cape/tail and torso contacts, fresh idle plume/current-shell physics, variants, author/export/game pending; no install |

@@ -1,0 +1,290 @@
+{
+  "status": "PROPOSED limited source fitting; author review and physics gaps remain OPEN",
+  "reviewer": "Sol, same-agent visual self-review; no independent/author verdict",
+  "actions": [
+    {
+      "action": "head_turn",
+      "native": "art/cataphract/review/current_rest_r97/_work/Cataphract_Current_head_turn_R97B.blend",
+      "sha256": "b62e8a3adf06a22a9b455008271c97cfaea498ad788887cbfdf619795022bfa3",
+      "native_phases": 145,
+      "equipped_contacts": 25,
+      "distinct_native_views_inspected": 72,
+      "cloth_contact_maxima": {
+        "R97_Cataphract_R83_Full_Original_Torso": 183,
+        "R97_Cataphract_R83_Full_Original_boots": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 186,
+        "R97_Cataphract_Helmet": 0
+      },
+      "fidelity_maxima": {
+        "horse_basis": 1.1920928955078125e-07,
+        "native_head_world": 4.76837158203125e-07,
+        "rider_world": 0.0,
+        "rider_changed_basis": 0.0,
+        "protected_bases": 1.1920928955078125e-07,
+        "cape_expected_m": 1.1913324859946783e-07,
+        "cape255_free_source_m": 3.725290298461914e-09,
+        "shield_mount_m": 2.980232238769531e-07
+      },
+      "author_status": "PENDING"
+    },
+    {
+      "action": "head_shake",
+      "native": "art/cataphract/review/current_rest_r97/_work/Cataphract_Current_head_shake_R97B.blend",
+      "sha256": "c849aa69516a5039fd720571c5d31b8f5e2eae31ba05621e41a104f84f8e078b",
+      "native_phases": 145,
+      "equipped_contacts": 25,
+      "distinct_native_views_inspected": 117,
+      "cloth_contact_maxima": {
+        "R97_Cataphract_R83_Full_Original_Torso": 183,
+        "R97_Cataphract_R83_Full_Original_boots": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 186,
+        "R97_Cataphract_Helmet": 0
+      },
+      "fidelity_maxima": {
+        "horse_basis": 1.1920928955078125e-07,
+        "native_head_world": 2.384185791015625e-07,
+        "rider_world": 0.0,
+        "rider_changed_basis": 0.0,
+        "protected_bases": 1.1920928955078125e-07,
+        "cape_expected_m": 1.1913324859946783e-07,
+        "cape255_free_source_m": 3.725290298461914e-09,
+        "shield_mount_m": 2.980232238769531e-07
+      },
+      "author_status": "PENDING"
+    }
+  ],
+  "native_distinct_view_frames_inspected": 189,
+  "closeup_views_inspected": 8,
+  "opened_pages": [
+    "_work/audit_b/head_turn_000.jpg",
+    "_work/audit_b/head_turn_012.jpg",
+    "head_turn_rider_closeups.jpg",
+    "_work/audit_b/head_shake_000.jpg",
+    "_work/audit_b/head_shake_012.jpg",
+    "_work/audit_b/head_shake_024.jpg",
+    "_work/audit_b/head_shake_036.jpg",
+    "head_shake_rider_closeups.jpg"
+  ],
+  "observations": "All six audit pages inspected at original resolution through gentle loop, shake lift/both lateral extremes/lowering/settling and quiet recovery, in three fixed native views; both four-angle rider sheets inspected. Extra carrier surface removed, current metallic outfit and helmet present, mounted round shield and mace remain attached through the shown motions. Source 3.6s clips decode completely. No assertion of interactive playback.",
+  "limits": [
+    "Original native cached cape replay with30-point shoulder fit; nonzero source/current torso seam contacts remain",
+    "Cape/upper-tail closure up to186 triangle pairs: actual original gentle-rest counts identical at25 phases; unresolved inherited contact omitted by old receipts. Rare-shake baseline not separately compared.",
+    "Current scale torso up to183 cape/torso pairs versus16 on original torso; different surfaces, no equivalent-clearance proof. Production collision/contact gate remains blocked.",
+    "Original skin-following idle horse armor; current-shell/secondary-motion comparison pending",
+    "Rigid current plume for these legacy rest sources; fresh idle plume physics pending",
+    "R81 approved handle offset preserved; positive grip and general anatomy not proven",
+    "Other armor/loadout/shield combinations, all-eight sprite facing export, carrier timing, runtime rare selection and author/game QA remain OPEN"
+  ],
+  "sources": {
+    "actions": [
+      {
+        "action": "head_turn",
+        "source_manifest": "art/cataphract/review/separate_head_idles_r46/manifest.json",
+        "source_manifest_sha256": "23ac227c563ccd52e44c06f9f2fbcb63ce45e85459f4d4a602f986607872a781",
+        "original_observations": 72,
+        "native_head_world_max_error": 0.0
+      },
+      {
+        "action": "head_shake",
+        "source_manifest": "art/cataphract/review/lift_lower_shake_r48/manifest.json",
+        "source_manifest_sha256": "b061e61cf9ddaca06164f5c279b067ee4e22f2ead3ede83622e608a41282b963",
+        "original_observations": 72,
+        "native_head_world_max_error": 0.0
+      }
+    ],
+    "coverage": "Exact captured native horse head matrices against all original published observations. This verifies the shared evaluator reproduces R46/R48, not just similarly named clocks. Source identity/rest/limbs are separate capture guards; no new appearance or game verdict."
+  },
+  "installed": false,
+  "source_contact_comparison": {
+    "source_recipe_sha256": "c12817b175d7b40470541aa57274f03a2ee3903c959e4e8331dc222988011cc9",
+    "samples": [
+      {
+        "frame": 0,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 165
+      },
+      {
+        "frame": 6,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 165
+      },
+      {
+        "frame": 12,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 165
+      },
+      {
+        "frame": 18,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 165
+      },
+      {
+        "frame": 24,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 167
+      },
+      {
+        "frame": 30,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 167
+      },
+      {
+        "frame": 36,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 178
+      },
+      {
+        "frame": 42,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 173
+      },
+      {
+        "frame": 48,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 181
+      },
+      {
+        "frame": 54,
+        "original_cape_tail_pairs": 38,
+        "fitted_cape_tail_pairs": 38,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 181
+      },
+      {
+        "frame": 60,
+        "original_cape_tail_pairs": 120,
+        "fitted_cape_tail_pairs": 120,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 179
+      },
+      {
+        "frame": 66,
+        "original_cape_tail_pairs": 138,
+        "fitted_cape_tail_pairs": 138,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 179
+      },
+      {
+        "frame": 72,
+        "original_cape_tail_pairs": 186,
+        "fitted_cape_tail_pairs": 186,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 183
+      },
+      {
+        "frame": 78,
+        "original_cape_tail_pairs": 186,
+        "fitted_cape_tail_pairs": 186,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 183
+      },
+      {
+        "frame": 84,
+        "original_cape_tail_pairs": 138,
+        "fitted_cape_tail_pairs": 138,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 181
+      },
+      {
+        "frame": 90,
+        "original_cape_tail_pairs": 60,
+        "fitted_cape_tail_pairs": 60,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 182
+      },
+      {
+        "frame": 96,
+        "original_cape_tail_pairs": 20,
+        "fitted_cape_tail_pairs": 20,
+        "original_cape_original_torso_pairs": 10,
+        "fitted_cape_scale_torso_pairs": 182
+      },
+      {
+        "frame": 102,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 16,
+        "fitted_cape_scale_torso_pairs": 176
+      },
+      {
+        "frame": 108,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 14,
+        "fitted_cape_scale_torso_pairs": 177
+      },
+      {
+        "frame": 114,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 8,
+        "fitted_cape_scale_torso_pairs": 180
+      },
+      {
+        "frame": 120,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 177
+      },
+      {
+        "frame": 126,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 179
+      },
+      {
+        "frame": 132,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 179
+      },
+      {
+        "frame": 138,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 168
+      },
+      {
+        "frame": 144,
+        "original_cape_tail_pairs": 0,
+        "fitted_cape_tail_pairs": 0,
+        "original_cape_original_torso_pairs": 0,
+        "fitted_cape_scale_torso_pairs": 165
+      }
+    ],
+    "tail_counts_identical": true,
+    "maximum_original_tail_pairs": 186,
+    "maximum_fitted_tail_pairs": 186,
+    "limits": "Actual untouched original action evaluated via its verified recipe. Nonzero tail closure/cape crossings are an unresolved source/current contact gap, not an acceptance or collision-free proof; old R46/R48 contact receipts omitted this target."
+  }
+}
