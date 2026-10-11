@@ -11,15 +11,15 @@
   "frame_groups": 436,
   "frame_files": 25103,
   "frame_bytes": 7733625690,
-  "exact_duplicate_files": 64,
-  "exact_duplicate_bytes": 100555427,
-  "candidate_files": 25167,
-  "candidate_bytes": 7834181117,
+  "exact_duplicate_files": 49,
+  "exact_duplicate_bytes": 77075807,
+  "candidate_files": 25152,
+  "candidate_bytes": 7810701497,
   "excluded_groups": {
     "no_retained_complete_clip_and_source_or_receipt": 17,
     "recent_active_tracked_or_linked_frame_group": 678
   },
-  "plan_sha256": "dacb965426ddac9020dd6f88cbee65f0d3a6fd22ea7b8ce78b810e57ee86f653",
+  "plan_sha256": "3b49ab4f1d06795ab803478e07c73057d7989bf4d83d0b6adcfdebf07c2f673d",
   "retained_witness_sha256": "cb9795394ff62931b7592c8e24b97c11f42662691a202e5cfa6229d93b661ae8",
   "top_groups": [
     {
@@ -1402,5 +1402,7 @@
         "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
       }
     }
-  ]
+  ],
+  "protected_witness_paths_removed_from_plan": 15,
+  "previous_raw_plan": "DELETE_PLAN_D_BEFORE_WITNESS_FILTER.json.gz"
 }

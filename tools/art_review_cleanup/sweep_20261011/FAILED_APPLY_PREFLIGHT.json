@@ -1,0 +1,29 @@
+{
+  "state": "PREDELETION_RETENTION_ASSERTION_RED_NO_DELETIONS",
+  "failed_helper": "apply.py",
+  "failed_helper_sha256": "878885038ff4ecf749891f66abf52bc7e94ef2056044ffdbd9f257fedf3299e6",
+  "frozen_plan_sha256": "dacb965426ddac9020dd6f88cbee65f0d3a6fd22ea7b8ce78b810e57ee86f653",
+  "retained_witness_sha256": "cb9795394ff62931b7592c8e24b97c11f42662691a202e5cfa6229d93b661ae8",
+  "source_commit": "6c2c7db600",
+  "cause": "Exact-duplicate phase marked some clips for deletion although frame groups also retain those original clip paths as witnesses. Byte equality did not authorize removing a required witness path.",
+  "actual_colliding_paths": [
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\sentinel-alert-stance-r36-donor\\Idle_Shield_Loop_multiview.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\varangian-alert-idle-original-r1\\Idle_Loop_multiview.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\varangian-onehand-walk-r1-ual2-carry\\Walk_Carry_Loop_multiview.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\fall.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\harvest.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress02\\fall.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress02\\harvest.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\fall.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\harvest.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\fall.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\harvest.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\fall.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\harvest.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\fall.gif",
+    "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\harvest.gif"
+  ],
+  "baseline_red": "apply assertion path not in deletion paths failed before journal/open/unlink",
+  "guard_kept": "Retained-primary invariant remains unchanged; filter out every retained witness from removal plan.",
+  "journal_exists": false
+}
