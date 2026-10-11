@@ -1,0 +1,55 @@
+{
+  "status": "READ-ONLY ANALYTICAL PROPOSAL; ROOT NATIVE MODEL/ART REVIEW REQUIRED",
+  "date": "2026-10-11",
+  "source_native": "C:/CodexArtBackups/lord-varangian/skirt_restore_r29/attachment_v1/Lord_R29_Attachment_Prototype.blend",
+  "source_native_sha256": "d94d13efdafa8a294ae486fe67ad8821f7eebb7fd699f2a7b7f6b05b7eb6896d",
+  "native_v1_comparator": "C:/CodexArtBackups/lord-varangian/donor_arms_r30/waist_v1/Lord_R30_Shared_Waist.blend",
+  "native_v1_sha256": "08a62ea7e0556faf000d8fa1d13697985acb49eb8840e9d75efdb46b83ef1cd0",
+  "owners": ["pelvis", "spine_01", "spine_02"],
+  "field_knots": [
+    [0.8344079852104187, [0.24521726834459703, 0.6228285433034989, 0.131954188351904]],
+    [1.0248441696166992, [0.24521726834459703, 0.6228285433034989, 0.131954188351904]],
+    [1.0666334279652299, [0.00813208567074812, 0.5188215432234762, 0.47304637110577574]],
+    [1.099897777447935, [0.0012352606808920476, 0.27984525798182347, 0.7189194813372843]]
+  ],
+  "interpolation": "Clamp outside knots; smoothstep t*t*(3-2*t) inside each interval",
+  "source_calculation": {
+    "surface": "Lord_R14_Lamellar_Torso; raw original geometry and original R29/R27 skin",
+    "band_bounds_source": "Actual raw Lord_R14_Belt min/max Z",
+    "band_bounds": [0.9450945258140564, 1.0248441696166992],
+    "triangle_selection": "Raw torso loop triangles whose centroid Z lies inside belt band, positive area",
+    "triangle_count": 500,
+    "area_m2": 0.09341219657533548,
+    "area_formula": "0.5*norm(cross(p1-p0,p2-p0))",
+    "weight_formula": "For each triangle average its three vertices' pelvis/spine_01/spine_02 weights; area-weighted mean over triangles; normalize sum of those three owners",
+    "padding_bottom_source": "Actual raw Lord_R14_Waist_Cushion minimum Z",
+    "upper_knots_source": "Actual original torso normalized three-owner weights, bins1.05..1.08 and1.08..1.12; use actual mean heights"
+  },
+  "apply_scope": {
+    "belt_padding": "Weight-only shared field, linear skinning; no raw shape/UV/material edit",
+    "lower_torso": "Blend original skin to shared field with factor1-smoothstep(1.08,1.12,rawZ); untouched original skin at/above1.12",
+    "skirt": "Keep complete original R27 skin exactly; no B field application in recommended candidate. Raw geometry and protected lower motion unchanged",
+    "rig_actions_hands": "No changes",
+    "cape": "Preserved hidden; not tested here"
+  },
+  "analytical_evidence": "C:/CodexArtBackups/lord-varangian/donor_arms_r30/audit_waist/pad_constant_v1/alternatives.json",
+  "analytical_variant": "constant_padding_area_original_skirt",
+  "analytical_checks": {
+    "phases": "240..360 inclusive every5;25 native-matrix phases",
+    "max_native_R29_reproduction_error_m": 2.2147553330818065e-7,
+    "protected_lower_error_m": 2.2147553330818065e-7,
+    "pad_lower_outward_v1_m": 0.03716,
+    "pad_lower_outward_B_m": 0.00974,
+    "pad_middle_outward_v1_m": 0.01534,
+    "pad_middle_outward_B_m": 0.00415,
+    "pad_middle_RMS_raw_edge_change_v1_m": 0.00826,
+    "pad_middle_RMS_raw_edge_change_B_m": 0.00127,
+    "belt_RMS_raw_edge_change_v1_m": 0.00288,
+    "belt_RMS_raw_edge_change_B_m": 0.00084,
+    "upper_pad_RMS_raw_edge_change_v1_m": 0.00213,
+    "upper_pad_RMS_raw_edge_change_B_m": 0.00274,
+    "upper_torso_RMS_raw_edge_change_v1_m": 0.00429,
+    "upper_torso_RMS_raw_edge_change_B_m": 0.00461
+  },
+  "limits": "Rounded summary values; exact measurements in external receipt. Native_v1 inspection/topology corroborated separately. B is analytic only: upper padding/chest distortion trades remain, original upper skirt field can differ from averaged common waist. Natural fit/visible seam escape requires root saved model and complete multi-angle review; author acceptance remains separate. No export/install."
+}

@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "source": "C:/CodexArtBackups/lord-varangian/skirt_restore_r29/attachment_v1/Lord_R29_Attachment_Prototype.blend",
+  "source_sha256": "d94d13efdafa8a294ae486fe67ad8821f7eebb7fd699f2a7b7f6b05b7eb6896d",
+  "frozen_B_spec_sha256": "184794a2d76b2757ae6eb99dea25597694554bb20560e5842024ab98e3223f8b",
+  "frozen_R29_skirt_snapshot_sha256": "6737f4bfb1f706240a5ad3b6fd707b8cdbc6811245406a08795ab151075b0e9a",
+  "frozen_R29_skirt_exact_against_native": true,
+  "protected_original_lower_vertices": 1192,
+  "v1_RED": {
+    "candidate": "C:/CodexArtBackups/lord-varangian/donor_arms_r30/waist_v1/Lord_R30_Shared_Waist.blend",
+    "sha256": "08a62ea7e0556faf000d8fa1d13697985acb49eb8840e9d75efdb46b83ef1cd0",
+    "meshes": {
+      "Lord_R14_Belt": {
+        "max_expected_field_error": 0.16260054242925245,
+        "field_error_vertices": 428,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": [
+          "pelvis",
+          "spine_02"
+        ]
+      },
+      "Lord_R14_Waist_Cushion": {
+        "max_expected_field_error": 0.6740742875369032,
+        "field_error_vertices": 463,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": [
+          "pelvis",
+          "spine_02"
+        ]
+      },
+      "Lord_R14_Lamellar_Torso": {
+        "max_expected_field_error": 0.30669357256528634,
+        "field_error_vertices": 555,
+        "upper_exact_dictionary_changed_count": 450,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": []
+      },
+      "Lord_R12_Articulated_Lamellar_Skirt": {
+        "max_expected_field_error": 0.9505388364195824,
+        "field_error_vertices": 990,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": []
+      }
+    },
+    "pass_field": false,
+    "pass_upper_protected": false,
+    "pass_whole_R29_skirt": false,
+    "pass_raw_scope": true
+  },
+  "v2_RED": {
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\donor_arms_r30\\waist_v2\\Lord_R30_Shared_Waist.blend",
+    "sha256": "cc4067efa8b5d17d70bfd620a035316c02d0ff2569589b16dc86f2c798e59c4e",
+    "meshes": {
+      "Lord_R14_Belt": {
+        "max_expected_field_error": 4.763330369028651e-09,
+        "field_error_vertices": 0,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": [
+          "pelvis",
+          "spine_02"
+        ]
+      },
+      "Lord_R14_Waist_Cushion": {
+        "max_expected_field_error": 2.979192881280568e-08,
+        "field_error_vertices": 0,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": [
+          "pelvis",
+          "spine_02"
+        ]
+      },
+      "Lord_R14_Lamellar_Torso": {
+        "max_expected_field_error": 2.9625559117008038e-08,
+        "field_error_vertices": 0,
+        "upper_exact_dictionary_changed_count": 450,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": []
+      },
+      "Lord_R12_Articulated_Lamellar_Skirt": {
+        "max_expected_field_error": 0.9505388364195824,
+        "field_error_vertices": 990,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": []
+      }
+    },
+    "pass_field": false,
+    "pass_upper_protected": false,
+    "pass_whole_R29_skirt": false,
+    "pass_raw_scope": true
+  },
+  "final": {
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\donor_arms_r30\\combined_v1\\Lord_R30_Shared_Waist.blend",
+    "sha256": "160c5b9091d635220dd4a083d9d814893135f908f6470d825298af1da4d45f08",
+    "meshes": {
+      "Lord_R14_Belt": {
+        "max_expected_field_error": 4.763330369028651e-09,
+        "field_error_vertices": 0,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": [
+          "pelvis",
+          "spine_02"
+        ]
+      },
+      "Lord_R14_Waist_Cushion": {
+        "max_expected_field_error": 2.979192881280568e-08,
+        "field_error_vertices": 0,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": [
+          "pelvis",
+          "spine_02"
+        ]
+      },
+      "Lord_R14_Lamellar_Torso": {
+        "max_expected_field_error": 2.9625559117008038e-08,
+        "field_error_vertices": 0,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": []
+      },
+      "Lord_R12_Articulated_Lamellar_Skirt": {
+        "max_expected_field_error": 0.0,
+        "field_error_vertices": 0,
+        "upper_exact_dictionary_changed_count": 0,
+        "raw_geometry_uv_materials_exact": true,
+        "original_group_order_retained": true,
+        "declared_owner_groups_added": []
+      }
+    },
+    "pass_field": true,
+    "pass_upper_protected": true,
+    "pass_whole_R29_skirt": true,
+    "pass_raw_scope": true
+  },
+  "limits": "Read-only saved skin field/raw scope check; no motion, full rig, donor-arm fit, cape or visual fit certification. Full-original R27 skirt experimental recommendation superseded by exact whole R29 skirt authority."
+}
