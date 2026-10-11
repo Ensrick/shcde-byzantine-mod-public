@@ -1,0 +1,13 @@
+{
+  "state": "PRESERVED_EQUIPPED_VISIBILITY_FAILURE",
+  "files": {
+    "art/varangian/review/left_fist_restore_r2/shield_side.png": "e7568ea25454e7c85e65ab9eeddf7004cefc6128dc01a1709382d79d040cb677",
+    "art/varangian/review/left_fist_restore_r2/shield_inner.png": "634672a45de985da229c0fd193fa56bbae972e61603e09e2f68e5f26377ce80d",
+    "art/varangian/review/left_fist_restore_r2/render_receipt.json": "45ed064ecc69be978f9fba020b1b1ba963e29f380212f69e4d405f289d117849",
+    "art/varangian/review/left_fist_restore_r2/equipped_side_r2.png": "4c52db7eeff8ea6cea5cd1e121afbb8243ffd29a7b0e54b93e7a7878337bfe23",
+    "art/varangian/review/left_fist_restore_r2/equipped_render_receipt.json": "d92cf7c69509ff12fdc162b88bc930d2f29165c1123baff81d17d3aa310a007d",
+    "art/varangian/review/left_fist_restore_r2/equipped_outer_left.png": "512741d560f390aa131c7a7ae29943b7dd833bb38abfd8b00603b1032d83bb09"
+  },
+  "observed": "Opposite-side equipped views fail to expose fist. Surface-centered reframe verifies skin within canvas but leaves torso/gear occlusion.",
+  "correction": "Inner camera exposes fingers partly; two isolated fist views show restored full shape. Actual left-side camera also remains shield-occluded. All failed visibility views preserved; no complete equipped grasp/fit claim."
+}
