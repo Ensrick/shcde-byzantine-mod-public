@@ -1,0 +1,3368 @@
+{
+  "source_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r94\\Mameluke_R94_Corrected_Scale_Finishes_And_Trims.blend",
+  "source_sha256": "d4af9095c46d45df61a74053980f20ff110e8598d2f8e75efa74098fb77c9596",
+  "graphs": {
+    "Mameluke_R88_Cataphract_R83_Full_Original_Torso": {
+      "material": "Mameluke_R89_ruddy_gold_scale_0",
+      "link": "OBJECT",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": {
+            "Base Color": [
+              [
+                "R89 Original metallic ornaments only",
+                "Color"
+              ]
+            ],
+            "Metallic": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Roughness": [
+              [
+                "R88_Metal_Only_Roughness",
+                "Color"
+              ]
+            ],
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              [
+                "Normal Map",
+                "Normal"
+              ]
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": {
+            "Surface": [
+              [
+                "Principled BSDF",
+                "BSDF"
+              ]
+            ],
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "Armor001_albedo.jpeg"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "Armor001_metallic.jpeg"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "Armor001_roughness.jpeg"
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "Armor001_normal.png.001"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              [
+                "Image Texture.003",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R88_Desaturate_Darken_Metal",
+          "type": "HUE_SAT",
+          "inputs": {
+            "Hue": 0.5,
+            "Saturation": 0.11999999731779099,
+            "Value": 0.6200000047683716,
+            "Fac": 1.0,
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R88_Metal_Only_Original_Leather",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Color1": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R89 Metal palette",
+                "Color"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R88_Worn_Steel_Roughness",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R88_Metal_Only_Roughness",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Color1": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R88_Worn_Steel_Roughness",
+                "Result"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Metal original wear",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 Metal wear range",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "R89 Metal original wear",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R89 Metal palette",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 Metal wear range",
+                "Result"
+              ]
+            ],
+            "Color1": [
+              0.07410000264644623,
+              0.01793999969959259,
+              0.01092000026255846,
+              1.0
+            ],
+            "Color2": [
+              0.120899997651577,
+              0.031199999153614044,
+              0.019500000402331352,
+              1.0
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Original ornament color",
+          "type": "SEPARATE_COLOR",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 GREATER_THAN",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 LESS_THAN",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "LESS_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.001",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 MULTIPLY.002",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 GREATER_THAN.001",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.003",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 GREATER_THAN.002",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.004",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 Original metallic ornaments only",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 MULTIPLY.004",
+                "Value"
+              ]
+            ],
+            "Color1": [
+              [
+                "R88_Metal_Only_Original_Leather",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R89 Trim palette",
+                "Color"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Trim original wear",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 Trim wear range",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "R89 Trim original wear",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R89 Trim palette",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 Trim wear range",
+                "Result"
+              ]
+            ],
+            "Color1": [
+              0.25999999046325684,
+              0.11999999731779099,
+              0.017999999225139618,
+              1.0
+            ],
+            "Color2": [
+              0.5799999833106995,
+              0.3400000035762787,
+              0.06499999761581421,
+              1.0
+            ]
+          },
+          "blend_type": "MIX"
+        }
+      ]
+    },
+    "Mameluke_R88_Cataphract_R83_Full_Original_boots": {
+      "material": "Mameluke_R89_ruddy_gold_scale_1",
+      "link": "OBJECT",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": {
+            "Base Color": [
+              [
+                "R89 Original metallic ornaments only",
+                "Color"
+              ]
+            ],
+            "Metallic": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Roughness": [
+              [
+                "R88_Metal_Only_Roughness",
+                "Color"
+              ]
+            ],
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              [
+                "Normal Map",
+                "Normal"
+              ]
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": {
+            "Surface": [
+              [
+                "Principled BSDF",
+                "BSDF"
+              ]
+            ],
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "boots_albedo.jpeg"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "boots_metallic.jpeg"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "boots_roughness.jpeg"
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "boots_normal.png"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              [
+                "Image Texture.003",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R88_Desaturate_Darken_Metal",
+          "type": "HUE_SAT",
+          "inputs": {
+            "Hue": 0.5,
+            "Saturation": 0.11999999731779099,
+            "Value": 0.6200000047683716,
+            "Fac": 1.0,
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R88_Metal_Only_Original_Leather",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Color1": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R89 Metal palette",
+                "Color"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R88_Worn_Steel_Roughness",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R88_Metal_Only_Roughness",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Color1": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R88_Worn_Steel_Roughness",
+                "Result"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Metal original wear",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 Metal wear range",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "R89 Metal original wear",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R89 Metal palette",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 Metal wear range",
+                "Result"
+              ]
+            ],
+            "Color1": [
+              0.07410000264644623,
+              0.01793999969959259,
+              0.01092000026255846,
+              1.0
+            ],
+            "Color2": [
+              0.120899997651577,
+              0.031199999153614044,
+              0.019500000402331352,
+              1.0
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Original ornament color",
+          "type": "SEPARATE_COLOR",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 GREATER_THAN",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 LESS_THAN",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "LESS_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.001",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 MULTIPLY.002",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 GREATER_THAN.001",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.003",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 GREATER_THAN.002",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.004",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 Original metallic ornaments only",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 MULTIPLY.004",
+                "Value"
+              ]
+            ],
+            "Color1": [
+              [
+                "R88_Metal_Only_Original_Leather",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R89 Trim palette",
+                "Color"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Trim original wear",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 Trim wear range",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "R89 Trim original wear",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R89 Trim palette",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 Trim wear range",
+                "Result"
+              ]
+            ],
+            "Color1": [
+              0.25999999046325684,
+              0.11999999731779099,
+              0.017999999225139618,
+              1.0
+            ],
+            "Color2": [
+              0.5799999833106995,
+              0.3400000035762787,
+              0.06499999761581421,
+              1.0
+            ]
+          },
+          "blend_type": "MIX"
+        }
+      ]
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "material": "Mameluke_R89_ruddy_gold_scale_2",
+      "link": "OBJECT",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": {
+            "Base Color": [
+              [
+                "R89 Original metallic ornaments only",
+                "Color"
+              ]
+            ],
+            "Metallic": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Roughness": [
+              [
+                "R88_Metal_Only_Roughness",
+                "Color"
+              ]
+            ],
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              [
+                "Normal Map",
+                "Normal"
+              ]
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": {
+            "Surface": [
+              [
+                "Principled BSDF",
+                "BSDF"
+              ]
+            ],
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              [
+                "R91 Physical rider scale repeats",
+                "Vector"
+              ]
+            ]
+          },
+          "image": "Original_Rider_Scale_R91_albedo"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              [
+                "R91 Physical rider scale repeats",
+                "Vector"
+              ]
+            ]
+          },
+          "image": "Original_Rider_Scale_R91_metallic"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              [
+                "R91 Physical rider scale repeats",
+                "Vector"
+              ]
+            ]
+          },
+          "image": "Original_Rider_Scale_R91_roughness"
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              [
+                "R91 Physical rider scale repeats",
+                "Vector"
+              ]
+            ]
+          },
+          "image": "Original_Rider_Scale_R91_normal"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              [
+                "Image Texture.003",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R88_Desaturate_Darken_Metal",
+          "type": "HUE_SAT",
+          "inputs": {
+            "Hue": 0.5,
+            "Saturation": 0.11999999731779099,
+            "Value": 0.6200000047683716,
+            "Fac": 1.0,
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R88_Metal_Only_Original_Leather",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Color1": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R89 Metal palette",
+                "Color"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R88_Worn_Steel_Roughness",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R88_Metal_Only_Roughness",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "Color1": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R88_Worn_Steel_Roughness",
+                "Result"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R91 Existing horse armor UV",
+          "type": "UVMAP",
+          "inputs": {}
+        },
+        {
+          "name": "R91 Physical rider scale repeats",
+          "type": "VECT_MATH",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Scale": 1.0
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 Metal original wear",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 Metal wear range",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "R89 Metal original wear",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R89 Metal palette",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 Metal wear range",
+                "Result"
+              ]
+            ],
+            "Color1": [
+              0.07410000264644623,
+              0.01793999969959259,
+              0.01092000026255846,
+              1.0
+            ],
+            "Color2": [
+              0.120899997651577,
+              0.031199999153614044,
+              0.019500000402331352,
+              1.0
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Original ornament color",
+          "type": "SEPARATE_COLOR",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 GREATER_THAN",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 LESS_THAN",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "LESS_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.001",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 MULTIPLY.002",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 GREATER_THAN.001",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.003",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 GREATER_THAN.002",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "GREATER_THAN"
+        },
+        {
+          "name": "R89 MULTIPLY.004",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "R89 Original metallic ornaments only",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 MULTIPLY.004",
+                "Value"
+              ]
+            ],
+            "Color1": [
+              [
+                "R88_Metal_Only_Original_Leather",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R89 Trim palette",
+                "Color"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Trim original wear",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 Trim wear range",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "R89 Trim original wear",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R89 Trim palette",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 Trim wear range",
+                "Result"
+              ]
+            ],
+            "Color1": [
+              0.25999999046325684,
+              0.11999999731779099,
+              0.017999999225139618,
+              1.0
+            ],
+            "Color2": [
+              0.5799999833106995,
+              0.3400000035762787,
+              0.06499999761581421,
+              1.0
+            ]
+          },
+          "blend_type": "MIX"
+        }
+      ]
+    },
+    "Mameluke_Lower_Helmet_R14": {
+      "material": "Mameluke_R89_ruddy_gold_helmet_5",
+      "link": "OBJECT",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": {
+            "Base Color": [
+              [
+                "Original gold only on retained decorations R33",
+                "Color"
+              ]
+            ],
+            "Metallic": 0.8999999761581421,
+            "Roughness": [
+              [
+                "Image Texture.003",
+                "Color"
+              ]
+            ],
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              [
+                "Normal Map.001",
+                "Normal"
+              ]
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "Emission Strength": 1.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": {
+            "Surface": [
+              [
+                "Principled BSDF",
+                "BSDF"
+              ]
+            ],
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "helmet Normal"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "helmet Roughness"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "helmet Base Color.png"
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "helmet Roughness"
+        },
+        {
+          "name": "Image Texture.004",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "helmet Normal"
+        },
+        {
+          "name": "Normal Map.001",
+          "type": "NORMAL_MAP",
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              [
+                "Image Texture.004",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Mameluke_Crown_Finish_R33 R33",
+          "type": "ATTRIBUTE",
+          "inputs": {}
+        },
+        {
+          "name": "Matching helmet steel relief R33",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Matching helmet steel relief range R33",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "Matching helmet steel relief R33",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Matching helmet steel R33",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": 1.0,
+            "Color1": [
+              [
+                "Matching helmet steel relief range R33",
+                "Result"
+              ]
+            ],
+            "Color2": [
+              0.09359999746084213,
+              0.023399999365210533,
+              0.014820000156760216,
+              1.0
+            ]
+          },
+          "blend_type": "MULTIPLY"
+        },
+        {
+          "name": "COMPARE R33",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.10000000149011612
+          },
+          "operation": "COMPARE"
+        },
+        {
+          "name": "Original gold only on retained decorations R33",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "COMPARE R33",
+                "Value"
+              ]
+            ],
+            "Color1": [
+              [
+                "Matching helmet steel R33",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "R89 Crown trim palette",
+                "Color"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "R89 Crown trim original wear",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 Crown trim wear range",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "R89 Crown trim original wear",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R89 Crown trim palette",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 Crown trim wear range",
+                "Result"
+              ]
+            ],
+            "Color1": [
+              0.25999999046325684,
+              0.11999999731779099,
+              0.017999999225139618,
+              1.0
+            ],
+            "Color2": [
+              0.5799999833106995,
+              0.3400000035762787,
+              0.06499999761581421,
+              1.0
+            ]
+          },
+          "blend_type": "MIX"
+        }
+      ]
+    },
+    "Mameluke_Seljuk_Eagle_Shield_R28": {
+      "material": "Mameluke_R89_ruddy_gold_shield_6",
+      "link": "OBJECT",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": {
+            "Base Color": [
+              [
+                "Gild only six original eagles R33",
+                "Color"
+              ]
+            ],
+            "Metallic": [
+              [
+                "ADD R33",
+                "Value"
+              ]
+            ],
+            "Roughness": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ],
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              [
+                "Normal Map",
+                "Normal"
+              ]
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": {
+            "Surface": [
+              [
+                "Principled BSDF",
+                "BSDF"
+              ]
+            ],
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "sheild-diffuse.png"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "sheild-mat Roughness.png"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "image": "sheild-mat Normal.png"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Seljuk_Shield_Eagles_R33 R33",
+          "type": "ATTRIBUTE",
+          "inputs": {}
+        },
+        {
+          "name": "Weathered gold eagle relief relief R33",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Weathered gold eagle relief relief range R33",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "Weathered gold eagle relief relief R33",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Weathered gold eagle relief R33",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": 1.0,
+            "Color1": [
+              [
+                "Weathered gold eagle relief relief range R33",
+                "Result"
+              ]
+            ],
+            "Color2": [
+              0.41999998688697815,
+              0.22499999403953552,
+              0.054999999701976776,
+              1.0
+            ]
+          },
+          "blend_type": "MULTIPLY"
+        },
+        {
+          "name": "Gild only six original eagles R33",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "Seljuk_Shield_Eagles_R33 R33",
+                "Fac"
+              ]
+            ],
+            "Color1": [
+              [
+                "R89 Shield field palette",
+                "Color"
+              ]
+            ],
+            "Color2": [
+              [
+                "Weathered gold eagle relief R33",
+                "Color"
+              ]
+            ]
+          },
+          "blend_type": "MIX"
+        },
+        {
+          "name": "MULTIPLY R33",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "MULTIPLY"
+        },
+        {
+          "name": "ADD R33",
+          "type": "MATH",
+          "inputs": {
+            "Value": 0.5
+          },
+          "operation": "ADD"
+        },
+        {
+          "name": "Shield plate original wear R35",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Shield plate ruddy metal luminance R35",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "Shield plate original wear R35",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Shield plate deep ruddy red R35",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": 1.0,
+            "Color1": [
+              [
+                "Shield plate ruddy metal luminance R35",
+                "Result"
+              ]
+            ],
+            "Color2": [
+              0.09359999746084213,
+              0.023399999365210533,
+              0.014819999225437641,
+              1.0
+            ]
+          },
+          "blend_type": "MULTIPLY"
+        },
+        {
+          "name": "R89 Shield field original wear",
+          "type": "RGBTOBW",
+          "inputs": {
+            "Color": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "R89 Shield field wear range",
+          "type": "MAP_RANGE",
+          "inputs": {
+            "Value": [
+              [
+                "R89 Shield field original wear",
+                "Val"
+              ]
+            ],
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "R89 Shield field palette",
+          "type": "MIX_RGB",
+          "inputs": {
+            "Fac": [
+              [
+                "R89 Shield field wear range",
+                "Result"
+              ]
+            ],
+            "Color1": [
+              0.07410000264644623,
+              0.01793999969959259,
+              0.01092000026255846,
+              1.0
+            ],
+            "Color2": [
+              0.120899997651577,
+              0.031199999153614044,
+              0.019500000402331352,
+              1.0
+            ]
+          },
+          "blend_type": "MIX"
+        }
+      ]
+    }
+  },
+  "images": {
+    "Armor001_albedo.jpeg": {
+      "path": "//..\\..\\..\\..\\..\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\Armor001_albedo.jpeg",
+      "size": [
+        4096,
+        4096
+      ],
+      "colorspace": "sRGB",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.11764706671237946,
+          0.07450980693101883,
+          0.062745101749897
+        ],
+        [
+          0.2705882489681244,
+          0.21568629145622253,
+          0.1764705926179886
+        ],
+        [
+          0.5764706134796143,
+          0.5607843399047852,
+          0.6941176652908325
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.22212529182434082,
+      "fraction_r_over_08": 0.021643400192260742
+    },
+    "Armor001_metallic.jpeg": {
+      "path": "//..\\..\\..\\..\\..\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\Armor001_metallic.jpeg",
+      "size": [
+        4096,
+        4096
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.7921569347381592,
+          0.7921569347381592,
+          0.7921569347381592
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.23408359289169312,
+      "fraction_r_over_08": 0.09639441967010498
+    },
+    "Armor001_roughness.jpeg": {
+      "path": "//..\\..\\..\\..\\..\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\Armor001_roughness.jpeg",
+      "size": [
+        4096,
+        4096
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.2196078598499298,
+          0.2196078598499298,
+          0.2196078598499298
+        ],
+        [
+          0.41568630933761597,
+          0.41568630933761597,
+          0.41568630933761597
+        ],
+        [
+          0.9764706492424011,
+          0.9764706492424011,
+          0.9764706492424011
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.43885868787765503,
+      "fraction_r_over_08": 0.3577299118041992
+    },
+    "Armor001_normal.png.001": {
+      "path": "//..\\..\\..\\..\\..\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\Armor001_normal.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.49803924560546875
+        ],
+        [
+          0.29019609093666077,
+          0.38823533058166504,
+          0.8431373238563538
+        ],
+        [
+          0.49803924560546875,
+          0.5098039507865906,
+          0.9764706492424011
+        ],
+        [
+          0.7019608020782471,
+          0.6784313917160034,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.709041953086853,
+      "fraction_r_over_08": 0.04669612646102905
+    },
+    "boots_albedo.jpeg": {
+      "path": "//..\\..\\..\\..\\..\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\boots_albedo.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.08235294371843338,
+          0.0470588281750679,
+          0.03921568766236305
+        ],
+        [
+          0.16470588743686676,
+          0.1098039299249649,
+          0.09019608050584793
+        ],
+        [
+          0.4235294461250305,
+          0.40392160415649414,
+          0.5490196347236633
+        ],
+        [
+          0.9803922176361084,
+          0.9725490808486938,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.07518148422241211,
+      "fraction_r_over_08": 0.0017437934875488281
+    },
+    "boots_metallic.jpeg": {
+      "path": "//..\\..\\..\\..\\..\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\boots_metallic.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.8823530077934265,
+          0.8823530077934265,
+          0.8823530077934265
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.19600701332092285,
+      "fraction_r_over_08": 0.1535348892211914
+    },
+    "boots_roughness.jpeg": {
+      "path": "//..\\..\\..\\..\\..\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\boots_roughness.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.06666667014360428,
+          0.06666667014360428,
+          0.06666667014360428
+        ],
+        [
+          0.2352941334247589,
+          0.2352941334247589,
+          0.2352941334247589
+        ],
+        [
+          0.3921568989753723,
+          0.3921568989753723,
+          0.3921568989753723
+        ],
+        [
+          0.5921568870544434,
+          0.5921568870544434,
+          0.5921568870544434
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.1198270320892334,
+      "fraction_r_over_08": 0.0822911262512207
+    },
+    "boots_normal.png": {
+      "path": "//..\\..\\..\\..\\..\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\_source\\fantasy_scaled_armor\\textures\\boots_normal.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.49803924560546875
+        ],
+        [
+          0.3803921937942505,
+          0.4078431725502014,
+          0.9254902601242065
+        ],
+        [
+          0.501960813999176,
+          0.501960813999176,
+          0.9921569228172302
+        ],
+        [
+          0.6313725709915161,
+          0.6431372761726379,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.8094048500061035,
+      "fraction_r_over_08": 0.014410257339477539
+    },
+    "Original_Rider_Scale_R91_albedo": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\horse_scale_r91\\textures\\albedo.png",
+      "size": [
+        332,
+        120
+      ],
+      "colorspace": "sRGB",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.125490203499794,
+          0.11372549831867218,
+          0.1411764770746231
+        ],
+        [
+          0.4784314036369324,
+          0.4745098352432251,
+          0.6039215922355652
+        ],
+        [
+          0.686274528503418,
+          0.6823529601097107,
+          0.8000000715255737
+        ],
+        [
+          0.9960784912109375,
+          0.9921569228172302,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.5738955823293173,
+      "fraction_r_over_08": 0.04048694779116466
+    },
+    "Original_Rider_Scale_R91_metallic": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\horse_scale_r91\\textures\\metallic.png",
+      "size": [
+        332,
+        120
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.19607844948768616,
+          0.19607844948768616,
+          0.19607844948768616
+        ],
+        [
+          0.7254902124404907,
+          0.7254902124404907,
+          0.7254902124404907
+        ],
+        [
+          0.9568628072738647,
+          0.9568628072738647,
+          0.9568628072738647
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.7515060240963856,
+      "fraction_r_over_08": 0.372289156626506
+    },
+    "Original_Rider_Scale_R91_roughness": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\horse_scale_r91\\textures\\roughness.png",
+      "size": [
+        332,
+        120
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.062745101749897,
+          0.062745101749897,
+          0.062745101749897
+        ],
+        [
+          0.16862745583057404,
+          0.16862745583057404,
+          0.16862745583057404
+        ],
+        [
+          0.2549019753932953,
+          0.2549019753932953,
+          0.2549019753932953
+        ],
+        [
+          0.5843137502670288,
+          0.5843137502670288,
+          0.5843137502670288
+        ],
+        [
+          0.8078432083129883,
+          0.8078432083129883,
+          0.8078432083129883
+        ]
+      ],
+      "fraction_r_over_045": 0.17374497991967872,
+      "fraction_r_over_08": 0.00017570281124497993
+    },
+    "Original_Rider_Scale_R91_normal": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\horse_scale_r91\\textures\\normal.png",
+      "size": [
+        332,
+        120
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.125490203499794,
+          0.13333334028720856,
+          0.7843137979507446
+        ],
+        [
+          0.30588236451148987,
+          0.5686274766921997,
+          0.9333333969116211
+        ],
+        [
+          0.5176470875740051,
+          0.6313725709915161,
+          0.9529412388801575
+        ],
+        [
+          0.6901960968971252,
+          0.6705882549285889,
+          0.9725490808486938
+        ],
+        [
+          0.9019608497619629,
+          0.8156863451004028,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.5258534136546185,
+      "fraction_r_over_08": 0.004492971887550201
+    },
+    "helmet Normal": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r1\\_source\\seljuk\\textures\\helmet Normal.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.03529411926865578,
+          0.02352941408753395,
+          0.003921568859368563
+        ],
+        [
+          0.46274513006210327,
+          0.46666669845581055,
+          0.917647123336792
+        ],
+        [
+          0.501960813999176,
+          0.501960813999176,
+          1.0
+        ],
+        [
+          0.545098066329956,
+          0.729411780834198,
+          1.0
+        ],
+        [
+          0.917647123336792,
+          0.9803922176361084,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.9409441947937012,
+      "fraction_r_over_08": 0.0003743171691894531
+    },
+    "helmet Roughness": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r1\\_source\\seljuk\\textures\\helmet Roughness.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.19215688109397888,
+          0.19215688109397888,
+          0.19215688109397888
+        ],
+        [
+          0.501960813999176,
+          0.501960813999176,
+          0.501960813999176
+        ],
+        [
+          0.8196079134941101,
+          0.8196079134941101,
+          0.8196079134941101
+        ]
+      ],
+      "fraction_r_over_045": 0.13462114334106445,
+      "fraction_r_over_08": 0.0002923011779785156
+    },
+    "helmet Base Color.png": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r1\\_source\\seljuk\\textures\\helmet Base Color.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.18039216101169586,
+          0.16078431904315948,
+          0.1098039299249649
+        ],
+        [
+          0.6274510025978088,
+          0.40392160415649414,
+          0.18039216101169586
+        ],
+        [
+          0.6274510025978088,
+          0.40392160415649414,
+          0.29019609093666077
+        ]
+      ],
+      "fraction_r_over_045": 0.29598307609558105,
+      "fraction_r_over_08": 0.0
+    },
+    "sheild-diffuse.png": {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\seljuk_shield_source\\textures\\sheild-diffuse.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.08235294371843338,
+          0.0313725508749485,
+          0.011764707043766975
+        ],
+        [
+          0.2039215862751007,
+          0.10196079313755035,
+          0.03529411926865578
+        ],
+        [
+          0.2352941334247589,
+          0.12156863510608673,
+          0.04313725605607033
+        ]
+      ],
+      "fraction_r_over_045": 0.0,
+      "fraction_r_over_08": 0.0
+    },
+    "sheild-mat Roughness.png": {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\seljuk_shield_source\\textures\\sheild-mat Roughness.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.27450981736183167,
+          0.27450981736183167,
+          0.27450981736183167
+        ],
+        [
+          0.48235297203063965,
+          0.48235297203063965,
+          0.48235297203063965
+        ],
+        [
+          0.7333333492279053,
+          0.7333333492279053,
+          0.7333333492279053
+        ]
+      ],
+      "fraction_r_over_045": 0.11940383911132812,
+      "fraction_r_over_08": 0.0
+    },
+    "sheild-mat Normal.png": {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\seljuk_shield_source\\textures\\sheild-mat Normal.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "quantiles": [
+        [
+          0.03529411926865578,
+          0.02352941408753395,
+          0.21176472306251526
+        ],
+        [
+          0.45098042488098145,
+          0.458823561668396,
+          0.9921569228172302
+        ],
+        [
+          0.501960813999176,
+          0.501960813999176,
+          1.0
+        ],
+        [
+          0.5372549295425415,
+          0.5411764979362488,
+          1.0
+        ],
+        [
+          0.7176470756530762,
+          0.8000000715255737,
+          1.0
+        ]
+      ],
+      "fraction_r_over_045": 0.9032497406005859,
+      "fraction_r_over_08": 0.0
+    }
+  },
+  "shields": {
+    "r94": {
+      "world": [
+        [
+          -0.050285108387470245,
+          -0.12764640152454376,
+          -0.13100282847881317,
+          0.3904227912425995
+        ],
+        [
+          0.16525030136108398,
+          0.026535676792263985,
+          -0.08928674459457397,
+          -0.548751711845398
+        ],
+        [
+          0.07840708643198013,
+          -0.13779038190841675,
+          0.10416367650032043,
+          1.7714135646820068
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "basis": [
+        [
+          -0.050285108387470245,
+          -0.12764640152454376,
+          -0.13100282847881317,
+          0.3904227912425995
+        ],
+        [
+          0.16525030136108398,
+          0.026535676792263985,
+          -0.08928674459457397,
+          -0.548751711845398
+        ],
+        [
+          0.07840708643198013,
+          -0.13779038190841675,
+          0.10416367650032043,
+          1.7714135646820068
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent": null,
+      "parent_bone": "",
+      "center": [
+        0.41567845695332123,
+        -0.554921390391005,
+        1.8016647364411151
+      ],
+      "plane_normal": [
+        0.6723317208885062,
+        -0.139758946998368,
+        0.726937063177416
+      ],
+      "plane_normal_elevation_deg": 46.630228083320894
+    },
+    "r93": {
+      "world": [
+        [
+          -0.050285108387470245,
+          -0.12764640152454376,
+          -0.13100282847881317,
+          0.3904227912425995
+        ],
+        [
+          0.16525030136108398,
+          0.026535676792263985,
+          -0.08928674459457397,
+          -0.548751711845398
+        ],
+        [
+          0.07840708643198013,
+          -0.13779038190841675,
+          0.10416367650032043,
+          1.7714135646820068
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "basis": [
+        [
+          -0.050285108387470245,
+          -0.12764640152454376,
+          -0.13100282847881317,
+          0.3904227912425995
+        ],
+        [
+          0.16525030136108398,
+          0.026535676792263985,
+          -0.08928674459457397,
+          -0.548751711845398
+        ],
+        [
+          0.07840708643198013,
+          -0.13779038190841675,
+          0.10416367650032043,
+          1.7714135646820068
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent": null,
+      "parent_bone": "",
+      "center": [
+        0.41567845695332123,
+        -0.554921390391005,
+        1.8016647364411151
+      ],
+      "plane_normal": [
+        0.6723317208885062,
+        -0.139758946998368,
+        0.726937063177416
+      ],
+      "plane_normal_elevation_deg": 46.630228083320894
+    },
+    "r89": {
+      "world": [
+        [
+          0.002178030554205179,
+          -0.1811525523662567,
+          -0.05624013394117355,
+          0.3611339032649994
+        ],
+        [
+          0.1528601050376892,
+          0.034977324306964874,
+          -0.10674400627613068,
+          -0.5191327929496765
+        ],
+        [
+          0.1123073548078537,
+          -0.04409393295645714,
+          0.1463785320520401,
+          1.681757926940918
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "basis": [
+        [
+          -0.01819474808871746,
+          0.1804811805486679,
+          0.05549268051981926,
+          -0.06420308351516724
+        ],
+        [
+          -0.18231910467147827,
+          -0.031294967979192734,
+          0.042003776878118515,
+          -0.0643547773361206
+        ],
+        [
+          0.04911867156624794,
+          -0.04930631071329117,
+          0.17646580934524536,
+          0.014515519142150879
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "hand_l",
+      "center": [
+        0.39856210230919437,
+        -0.5272942419623236,
+        1.6928740215857128
+      ],
+      "plane_normal": [
+        0.9547858598226697,
+        -0.1843515521214324,
+        0.23323478967149014
+      ],
+      "plane_normal_elevation_deg": 13.487592480738565
+    }
+  },
+  "r94_r93_shield_world_exact": true,
+  "saved": false
+}

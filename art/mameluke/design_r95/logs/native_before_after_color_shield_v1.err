@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r95\preview.py", line 42, in <module>
+    assert render_bow_scope.restore(obj,baseline,bow)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r94\render_bow_scope.py", line 19, in restore
+    assert block.users == 0, ('Imported bow data still referenced', kind, block.name, block.users)
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('Imported bow data still referenced', 'images', 'Render Result', 1)
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r95\preview.py', exiting.
