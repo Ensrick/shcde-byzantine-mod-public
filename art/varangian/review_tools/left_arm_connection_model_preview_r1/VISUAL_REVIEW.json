@@ -1,0 +1,42 @@
+{
+  "state": "FULL_MODEL_STATIC_REVIEW_PENDING",
+  "reviewer": "Sol (ChatGPT Codex), self-review",
+  "author_feedback": "I think that's looking much better. Now I have to preview the fixed shield and arm / on the model",
+  "source_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+  "method": "All4 corrected native level-angle PNGs opened with view_image; full source appearance visibility unchanged; no isolated replacement arm/hidden torso/cloak or pose/model edits.",
+  "views": [
+    {
+      "view": "front_quarter",
+      "file": "art/varangian/review/left_arm_connection_model_preview_r1/native_level/front_quarter.png",
+      "sha256": "9c7c8225c45e3040544584cc589b1356b0e572303973004eb780cd1352e9e18e",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "All original equipped source visibility retained; only camera framing changed. Closeup crops full scene; no diagnostics or hidden torso/cloak.",
+      "inspection": "Complete standing outfit and original shield face shown; forearm connection occluded by face at this angle."
+    },
+    {
+      "view": "shield_side",
+      "file": "art/varangian/review/left_arm_connection_model_preview_r1/native_level/shield_side.png",
+      "sha256": "a8be4440a91beff0311a322b3084eeccd612e0b9b2a36890a4fa9e25803cc97b",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "All original equipped source visibility retained; only camera framing changed. Closeup crops full scene; no diagnostics or hidden torso/cloak.",
+      "inspection": "Complete model, shield edge, original attached sleeve/bracer/wrist and grip visible. Chosen full-body author view."
+    },
+    {
+      "view": "rear_quarter",
+      "file": "art/varangian/review/left_arm_connection_model_preview_r1/native_level/rear_quarter.png",
+      "sha256": "603828b72c06ff2c373cdcf54bc53c7245ac484781a03c7adab35b605080d369",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "All original equipped source visibility retained; only camera framing changed. Closeup crops full scene; no diagnostics or hidden torso/cloak.",
+      "inspection": "Complete cloak/back and rear shield board; forearm largely occluded naturally by body/cloak. Supplemental context only."
+    },
+    {
+      "view": "equipped_arm",
+      "file": "art/varangian/review/left_arm_connection_model_preview_r1/native_level/equipped_arm.png",
+      "sha256": "c497abb642d07141231bd75af7b23f72c3c33d050ad8798bf7f4f8c067cf71c4",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "All original equipped source visibility retained; only camera framing changed. Closeup crops full scene; no diagnostics or hidden torso/cloak.",
+      "inspection": "Actual full-scene closeup shows shoulder/sleeve into bracer, strap, wrist/fist and grip mounts; original torso/cloak retained. Chosen close author view."
+    }
+  ],
+  "limits": "Static frame0 full-model display only. Prior5-pose fitting checks remain in left_arm_connection_r1. No new motion/full animation/cloth/game approval; positive feedback followed by full-model review request is not automatic acceptance."
+}
