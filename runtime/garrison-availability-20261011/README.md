@@ -1,6 +1,7 @@
 # Garrison availability lifetime evidence
 
-PROPOSED diagnostic SDK1.0.0.2, not a placement correction. Icon work is STOPPED
+INSTALLED diagnostic SDK1.0.0.2 from `fc4d082529`, not a placement correction.
+[Installation and rollback](INSTALL.json); [independent review](INDEPENDENT_REVIEW.md). Icon work is STOPPED
 at the author's direction. This source owns only the SDK availability investigation.
 
 The exact SDK1.0.0.1 author session records startup mapper-ready, then five editor

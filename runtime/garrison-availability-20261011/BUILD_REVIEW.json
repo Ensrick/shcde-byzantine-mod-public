@@ -1,0 +1,62 @@
+{
+  "schema": "garrison_lifetime_release_review/1",
+  "sourceCommit": "fc4d082529825ebf0579dea56e3a2e7c32cc68e6",
+  "candidateSHA256": "c0c1fa7b4e082640d6390629e4df2bcc7194b9a235cf586908e3363143b729a9",
+  "reviewedAt": "2026-10-11T14:11:43.731141-05:00",
+  "independentReview": {
+    "result": "PASS",
+    "reviewer": "tab_state_audit",
+    "file": "INDEPENDENT_REVIEW.md",
+    "sha256": "87eed8b58da7522f608d1e0cb52b559c119165676484173f5e09829b6b4dddfc",
+    "boundary": "Exact shipped merged SDK reviewed; non-shipping helper DLL rebuild has different bytes, merged SDK identical."
+  },
+  "personalPathGate": {
+    "sourceCommit": "fc4d082529825ebf0579dea56e3a2e7c32cc68e6",
+    "parent": "f1aac445aea49150b036d0d67ba7fc0d76ebd171",
+    "personalPaths": "PASS",
+    "tool": "tools/check_personal_paths.ps1 -Staged",
+    "scope": [
+      "runtime/garrison-availability-20261011/AvailabilityReplay.cs",
+      "runtime/garrison-availability-20261011/AvailabilityReplay.csproj",
+      "runtime/garrison-availability-20261011/CHANGELOG.md",
+      "runtime/garrison-availability-20261011/INCIDENT.md",
+      "runtime/garrison-availability-20261011/LifecycleReplay.cs",
+      "runtime/garrison-availability-20261011/LifecycleReplay.csproj",
+      "runtime/garrison-availability-20261011/LifetimeTrace.cs",
+      "runtime/garrison-availability-20261011/LifetimeTrace.csproj",
+      "runtime/garrison-availability-20261011/ProbeTool.csproj",
+      "runtime/garrison-availability-20261011/Program.cs",
+      "runtime/garrison-availability-20261011/README.md",
+      "runtime/garrison-availability-20261011/recipe.json",
+      "runtime/garrison-availability-20261011/release.py"
+    ],
+    "isolatedIndex": true,
+    "sharedIndexTouched": false
+  },
+  "committedExport": {
+    "result": "PASS",
+    "scope": {
+      "schema": "garrison_lifetime_scope/1",
+      "result": "PASS",
+      "beforeSHA256": "33093fe2cf8e5544123a384778d7bd9d27c93a15143daacdc3cd55f21691e9e2",
+      "afterSHA256": "c0c1fa7b4e082640d6390629e4df2bcc7194b9a235cf586908e3363143b729a9",
+      "helperSHA256": "88f3dc694058c26692ea5d45d011a29551ebae4868f9af3989536856e8bef710",
+      "beforeVersion": "1.0.0.1",
+      "afterVersion": "1.0.0.2",
+      "changedOriginalMethods": 4,
+      "preservedMethods": 260,
+      "helperMethods": 4,
+      "allOriginalLayoutsResourcesReferencesPreserved": true,
+      "originalStaticInitializerAndFlagStorePreserved": true,
+      "placementSemanticsChanged": false,
+      "hooksAdded": false,
+      "independentLifetimeBudget": 64
+    },
+    "beforeABI": "PASS: 27 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "candidateABI": "PASS: 27 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "sourceInputs": 17
+  },
+  "installation": "INSTALL.json",
+  "coverage": "Actual managed SDK CLR setter/rejection/helper and fixture Awake/OnDestroy. Install detour construction stubbed; library/plugin constructors skipped; native/UI/Mono loader/live destruction origin and placement success unproven.",
+  "placementIssue": "OPEN; immediate false-availability gate established, live writer unknown; no gameplay correction"
+}

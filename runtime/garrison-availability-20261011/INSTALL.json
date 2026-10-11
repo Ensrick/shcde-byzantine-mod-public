@@ -1,0 +1,326 @@
+{
+  "schema": "byzantine_abi_migration_install/1",
+  "installedAt": "2026-10-11T14:09:57.048325-05:00",
+  "toolsCommit": "069a571f5469519ff6f0a4a0874719aa2ffabea9",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "seVersion": "2.14.1.0",
+  "seSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "backup": "BepInEx/plugins_archive/abi-migration-20261011-140935",
+  "items": [],
+  "newFiles": [
+    {
+      "target": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+      "sha256": "C0C1FA7B4E082640D6390629E4DF2BCC7194B9A235CF586908E3363143B729A9",
+      "inputSha256": "33093fe2cf8e5544123a384778d7bd9d27c93a15143daacdc3cd55f21691e9e2",
+      "sourceCommit": "fc4d082529825ebf0579dea56e3a2e7c32cc68e6",
+      "version": "1.0.0.2",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    }
+  ],
+  "otherFilesPreserved": 4592,
+  "abicheckAfterExit": 0,
+  "abicheckAfter": "PASS: 27 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "gameStarted": false,
+  "liveAcceptance": "pending: the author launches the game; nothing here is in-game verification",
+  "sourceCommit": "fc4d082529825ebf0579dea56e3a2e7c32cc68e6",
+  "diagnostic": {
+    "state": "INSTALLED diagnostic only; placement remains FAILED/unaccepted; live availability writer UNKNOWN",
+    "scope": {
+      "schema": "garrison_lifetime_scope/1",
+      "result": "PASS",
+      "beforeSHA256": "33093fe2cf8e5544123a384778d7bd9d27c93a15143daacdc3cd55f21691e9e2",
+      "afterSHA256": "c0c1fa7b4e082640d6390629e4df2bcc7194b9a235cf586908e3363143b729a9",
+      "helperSHA256": "88f3dc694058c26692ea5d45d011a29551ebae4868f9af3989536856e8bef710",
+      "beforeVersion": "1.0.0.1",
+      "afterVersion": "1.0.0.2",
+      "changedOriginalMethods": 4,
+      "preservedMethods": 260,
+      "helperMethods": 4,
+      "allOriginalLayoutsResourcesReferencesPreserved": true,
+      "originalStaticInitializerAndFlagStorePreserved": true,
+      "placementSemanticsChanged": false,
+      "hooksAdded": false,
+      "independentLifetimeBudget": 64
+    },
+    "sourceBindings": {
+      "runtime/garrison-availability-20261011/ProbeTool.csproj": {
+        "blobSHA256": "7bea677b3ec27b0b3d9926c06be49a2693028d6e74975c1ddc0a8515632c51f0",
+        "exportSHA256": "c79147c32c3920824d3f9ed2b88bcb6323e21ac850d4637ee9010e43110a74d9"
+      },
+      "runtime/garrison-availability-20261011/Program.cs": {
+        "blobSHA256": "a1bf791db838296271c6d17ce5dcfdbf1287e0ed58a9ea2bc60c0b5be0f67511",
+        "exportSHA256": "8b6f51f9c7058ecc2924830017a5941b3d2dbb15537ba8d6308dfa2dcb293022"
+      },
+      "runtime/garrison-availability-20261011/recipe.json": {
+        "blobSHA256": "c17e4075edc6393e49097c1316e25077da6f4c484d7b02bc0dccb27cfb52e1d5",
+        "exportSHA256": "056932b65cbb83727d3a02d3063a9b831817cb5716ecbdb41d0859afb6e73745"
+      },
+      "runtime/garrison-availability-20261011/LifetimeTrace.csproj": {
+        "blobSHA256": "8d4272f597d3247b4ffc858c03971c3b72b4a383f941b3c193d6cc43cfc5131f",
+        "exportSHA256": "37f3c3bc39f7b8a82fd3fec2e81c944f29d21f20c73a5302b86b7bdb65641a1b"
+      },
+      "runtime/garrison-availability-20261011/LifetimeTrace.cs": {
+        "blobSHA256": "fcc13c5ad077c48584dfe54ec9bac538215b8088509839993389844f720b15a4",
+        "exportSHA256": "91030e022680728dca33d3f49cecaae1c0d6f0cfcdad34f690379e152d74cccd"
+      },
+      "runtime/garrison-availability-20261011/AvailabilityReplay.csproj": {
+        "blobSHA256": "d2c3a365f108bb5ed122f1959fe564e12968f4fe5922258475c804ca7af03bc2",
+        "exportSHA256": "843de644a031e1e552e2d8fcb8c669b2a415f4a880bf9717f1dcbf321d774600"
+      },
+      "runtime/garrison-availability-20261011/AvailabilityReplay.cs": {
+        "blobSHA256": "6fe4e4978418b5ac7805785d5ddcb45cc9696760b8566a47a1971abb8d5df10b",
+        "exportSHA256": "3a4414ba095e1084a1a2fe8d65e4df2769b347beb04ff3caefaac28ea53fbad6"
+      },
+      "runtime/garrison-availability-20261011/LifecycleReplay.csproj": {
+        "blobSHA256": "fe4c67556c54d7b46ed37e0357c5d2225819726b84a85f3658c51cf7f419ed71",
+        "exportSHA256": "976837804922ddb8f272697d7aea99e597171cfec3a93936d5b8950663ebc536"
+      },
+      "runtime/garrison-availability-20261011/LifecycleReplay.cs": {
+        "blobSHA256": "dfd4061fe44326c974b6674d8be9959258edbe860f19e5591c3e76ede28cc785",
+        "exportSHA256": "379904c2bcf0695563a94ba4a5b8c66608c3d01e30f9d52c6be5dd1e6dff5560"
+      },
+      "runtime/garrison-availability-20261011/release.py": {
+        "blobSHA256": "8050e24a76d30991922504816dfe64fe17761218022b08d22eb613a637b0c00a",
+        "exportSHA256": "cb9b5ac27110092087c466fa68fe5f40c47114686a714e1ccae7f1212599845d"
+      },
+      "runtime/garrison-availability-20261011/README.md": {
+        "blobSHA256": "cd2d8617a2ba926fdf15493c8d23f7639419c436cad2ef85291eae58e5f692e4",
+        "exportSHA256": "21cbb2672483ef86c27c398d0e80f2d61ac549f34c65d5617b45b8e72bd2e02e"
+      },
+      "runtime/garrison-availability-20261011/INCIDENT.md": {
+        "blobSHA256": "95840ea4bfc7a1a7cdcb93e151807de3b92b935064f6214e33abb33eb3a81cf4",
+        "exportSHA256": "e2a64bffd224b36ffd36b8a603900aef54df07499f7cb28b2803a7ee6cbc082c"
+      },
+      "runtime/garrison-availability-20261011/CHANGELOG.md": {
+        "blobSHA256": "2af8b6716c348dbb022002ed7cf9085ae80827ab889888c5f304716dafba4103",
+        "exportSHA256": "a1aaf979f3e085fdfb7a2fb8179e203477c7d930a2e2b76ecf0e6d3df011a8ee"
+      },
+      "runtime/garrison-editor-20261011/ConsumerAudit.csproj": {
+        "blobSHA256": "37f6232511b6d94bdb9cb89e78d3148d6fd9a40a87407c80c8686c2439c207dd",
+        "exportSHA256": "13768aa51a270d48e7db3ea3ab0c6d381689ca6e6a314328574fe601801813f4"
+      },
+      "runtime/garrison-editor-20261011/ConsumerAudit.cs": {
+        "blobSHA256": "1a657983ca19d0dca67c84d7ca7f316aa8acb1ffc99f3195bf1244a96dfef2f8",
+        "exportSHA256": "f0b053b33931705500d065f6f27ec6fbee1d2cff214cb651e99b911ea855fe9a"
+      },
+      "runtime/garrison-editor-20261011/RuntimeProbe.csproj": {
+        "blobSHA256": "bc3bdac4e8a37cb26cd08598e2e42239a2a66fe8b2b2ebc34c4efefbafc28fc6",
+        "exportSHA256": "a479673a30ac82fb9a1f7ce452b855ef08ee92e06fc8ec5b5ca9973b46dcd7db"
+      },
+      "runtime/garrison-editor-20261011/RuntimeProbe.cs": {
+        "blobSHA256": "18f04bf855d3da7840ad5c1e259320897946fc2c489be941c9596153a944390d",
+        "exportSHA256": "41aaec2a5155745677a1af14fbbdee793a08bdf930b0968e94149215aa0ad19e"
+      }
+    },
+    "dependencyCurrency": {
+      "schema": 1,
+      "checkedAtUtc": "2026-10-11T19:09:23.8664145+00:00",
+      "policy": "exact latest official published stable assembly version; fail closed when unknown",
+      "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+      "latestTag": "v2.14.1",
+      "latestVersion": "2.14.1.0",
+      "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+      "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+      "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+      "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+      "installedVersion": "2.14.1.0",
+      "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+      "state": "CURRENT",
+      "passed": true,
+      "current": true,
+      "reason": "Installed assembly version equals the latest official published stable release.",
+      "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+    },
+    "consumerAudit": {
+      "schema": "sdk_consumer_audit/1",
+      "managedModulesScanned": 81,
+      "exactSdkHashPins": 0,
+      "consumers": [
+        {
+          "path": "BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll",
+          "sha256": "d4a83d4bc73353d3d100f8ba2b41bf0e0269c29aa18c219d24d655c183f19456",
+          "references": [
+            "ByzantineSdk, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          ],
+          "dependencies": [
+            [
+              "byzantine.sdk",
+              1
+            ]
+          ],
+          "sdkLiterals": [],
+          "exactBaselineHashPresent": false
+        },
+        {
+          "path": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+          "sha256": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+          "references": [
+            "ByzantineSdk, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+          ],
+          "dependencies": [
+            [
+              "byzantine.sdk",
+              1
+            ]
+          ],
+          "sdkLiterals": [],
+          "exactBaselineHashPresent": false
+        }
+      ],
+      "result": "PASS",
+      "boundary": "Managed assembly references/dependency attributes/SDK-named literals and exact SDK SHA byte text audited. Arbitrary computed hashes or external unindexed data are not proven absent."
+    },
+    "tests": {
+      "scope-tests": [
+        "PASS exact lifetime diagnostic delta: 260 other methods, original flag store/static initializer/layouts/resources/references preserved.",
+        "PASS rejects silent-baseline",
+        "PASS rejects foreign-method",
+        "PASS rejects owned-store",
+        "PASS rejects helper",
+        "PASS rejects layout",
+        "PASS rejects cctor",
+        "PASS rejects version",
+        "PASS exact original flag store, static initializer, event/hook/lifecycle forwarding and scope protected; actual CLR tests supply behavior coverage."
+      ],
+      "availability-baseline": [
+        "PASS actual getter/setter and event initialization: IsAvailable stores the supplied Boolean; event access does not clear it.",
+        "PASS conditional causal replay: true state -> actual Uninstall -> false state -> actual BeginPlacement returns false before Unity/native dispatch. This reproduces cleanup's effect, not its live caller.",
+        "RED current lifetime coverage: actual pre-first-click Uninstall is silent because the mapper diagnostic has not activated.",
+        "PASS existing cleanup trace appears only after explicit Begin activation.",
+        "PASS .NET CLR duplicate-load negative control: identical MVID has independent flags; untouched copy has null logger and is silent. Artificial logger seeding is explicitly required to mimic the observed trace."
+      ],
+      "availability-candidate": [
+        "PASS actual getter/setter and event initialization: IsAvailable stores the supplied Boolean; event access does not clear it.",
+        "PASS conditional causal replay: true state -> actual Uninstall -> false state -> actual BeginPlacement returns false before Unity/native dispatch. This reproduces cleanup's effect, not its live caller.",
+        "GREEN actual private setter records the pre-first-click false write and Uninstall caller before mapper activation.",
+        "PASS existing cleanup trace appears only after explicit Begin activation.",
+        "PASS .NET CLR duplicate-load negative control: identical MVID has independent flags; untouched copy has null logger and is silent. Artificial logger seeding is explicitly required to mimic the observed trace.",
+        "PASS actual independent lifetime64/200 cap and missing/throwing logger: original setter/cleanup values preserved."
+      ],
+      "lifecycle-baseline": [
+        "PASS actual CLR Awake/OnDestroy and diagnostic delegate injection: existing logger assignment/contracts/subscription/unsubscribe/cleanup run; only detour construction is fixture-stubbed. No Unity/native constructors or calls.",
+        "RED baseline actual lifecycle: pre-click teardown has no writer/lifetime identity records.",
+        "PASS original OnDestroy dependency-error boundary: library failure propagates before cleanup; no forced readiness/lifecycle correction."
+      ],
+      "lifecycle-candidate": [
+        "PASS actual CLR Awake/OnDestroy and diagnostic delegate injection: existing logger assignment/contracts/subscription/unsubscribe/cleanup run; only detour construction is fixture-stubbed. No Unity/native constructors or calls.",
+        "GREEN candidate actual lifecycle: pre-click false store names SdkPlugin.OnDestroy via Uninstall, with assembly/thread correlation.",
+        "PASS actual OnDestroy forwarding with throwing lifetime sink: original unsubscribe and availability cleanup remain exact.",
+        "PASS actual registry getter positive/negative identity controls: registered component matches; explicitly byte-loaded initialized same-MVID copy differs. This is a standalone CLR control, not live Mono load evidence.",
+        "PASS original OnDestroy dependency-error boundary: library failure propagates before cleanup; no forced readiness/lifecycle correction."
+      ],
+      "mapper-before": [
+        "PASS first-attempt budget:200 actual ordinary Barracks starts+committed placements do not activate/log/count; explicit SDK entry then records availability.",
+        "PASS actual SDK StartMapperHook: six exact native results/events; native trampoline stubbed, installed R3 event delivery actual.",
+        "PASS actual SDK PlaceMapperHook:48 argument/claim/preview/mouse cases preserve exact pre/native/post and SkipOriginal; native trampoline stubbed.",
+        "PASS actual native-trampoline exception boundaries: start propagates without event; placement propagates after exactly one finally/Post.",
+        "PASS actual R3 observer failure injection: native start result and placement forwarding preserved; original error catches/finally execute.",
+        "PASS actual helper:64/200 budget, actual game/SDK MVID metadata, missing/throwing logger containment and untouched gate/native result."
+      ],
+      "mapper-candidate": [
+        "PASS first-attempt budget:200 actual ordinary Barracks starts+committed placements do not activate/log/count; explicit SDK entry then records availability.",
+        "PASS actual SDK StartMapperHook: six exact native results/events; native trampoline stubbed, installed R3 event delivery actual.",
+        "PASS actual SDK PlaceMapperHook:48 argument/claim/preview/mouse cases preserve exact pre/native/post and SkipOriginal; native trampoline stubbed.",
+        "PASS actual native-trampoline exception boundaries: start propagates without event; placement propagates after exactly one finally/Post.",
+        "PASS actual R3 observer failure injection: native start result and placement forwarding preserved; original error catches/finally execute.",
+        "PASS actual helper:64/200 budget, actual game/SDK MVID metadata, missing/throwing logger containment and untouched gate/native result."
+      ],
+      "sdk-smoke": [
+        "ByzantineSdk 1.0.0.0 against SHCDESE 2.14.1.0",
+        "PASS contract resolves at run time: R3EventHook`1.Raise(T) [internal, reflection]",
+        "PASS contract resolves at run time: BulkUnitDetours.c_game_unit_transition_hook2_c_game_player_buy_eu_mercenary",
+        "PASS contract resolves at run time: GameGlobalsManager.UnitEUGoldCostTableRVA",
+        "PASS contract resolves at run time: GameGlobalsManager.UnitEUGoodTypeCostsTableRVA",
+        "PASS contract resolves at run time: EngineInterface.threadLock [private, reflection]",
+        "PASS contract resolves at run time: MainViewModel.instance [private, reflection]",
+        "PASS OnStarted raised through SE's internal Raise reaches a subscriber (mapper 42, result 7)",
+        "PASS OnPlacement observer can claim a committed click (SkipOriginal round-trips)",
+        "ALL SDK SMOKE CHECKS PASSED"
+      ]
+    },
+    "coverage": "Actual managed SDK CLR setter/rejection/helper and fixture Awake/OnDestroy. Install detour construction stubbed; library/plugin constructors skipped; native/UI/Mono loader/live destruction origin and placement success unproven.",
+    "rollbackDryRun": "PASS",
+    "independentReview": "INDEPENDENT_REVIEW.md",
+    "failedSession": {
+      "capturedAtUTC": "2026-10-11T18:43:21.414287+00:00",
+      "files": [
+        {
+          "path": "BepInEx/LogOutput.log",
+          "sha256": "2e33d5406dc76ebae57e0edfd6ff6a141e87b3b4a5a8941e633c31647cdc4e7b",
+          "bytes": 231194,
+          "stable": true
+        },
+        {
+          "path": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+          "sha256": "33093fe2cf8e5544123a384778d7bd9d27c93a15143daacdc3cd55f21691e9e2",
+          "bytes": 60928,
+          "stable": true
+        },
+        {
+          "path": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+          "sha256": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+          "bytes": 94720,
+          "stable": true
+        },
+        {
+          "path": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+          "sha256": "b170f163e69f7e8f64bda5874d282f4eb5ae5d9d1852e985ed6bef194c80d780",
+          "bytes": 1583104,
+          "stable": true
+        },
+        {
+          "path": "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll",
+          "sha256": "bc8b6a395f01d48557db413600c8dd8d1fdfd3abdf97bfbbb68a3c56b04fd789",
+          "bytes": 3693056,
+          "stable": true
+        }
+      ],
+      "stable": true,
+      "stages": [
+        "[Info   :   BepInEx] Loading [Byzantine SDK 1.0.0.1]",
+        "[Info   :   BepInEx] Loading [Static building preview 0.5.5.3]",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=entry",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=native-unpaused",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=begin",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=game-mvid=29ade4ef-f587-422f-a1eb-f81dff066e0a mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-mvid=6fb29b13-3cf1-4fec-967a-f43968157a45 mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-available mapper=87 value=0",
+        "[Info   :Static building preview] Garrison cursor start: armed=False action=0 result=False localPlayer=1 sim=True multiplayer=False stone=0/15 wood=0/0 gold=0/0 iron=0/0 pitch=0/0",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=cursor-not-armed",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=entry",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=native-unpaused",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=begin",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=game-mvid=29ade4ef-f587-422f-a1eb-f81dff066e0a mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-mvid=6fb29b13-3cf1-4fec-967a-f43968157a45 mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-available mapper=87 value=0",
+        "[Info   :Static building preview] Garrison cursor start: armed=False action=0 result=False localPlayer=1 sim=True multiplayer=False stone=0/15 wood=0/0 gold=0/0 iron=0/0 pitch=0/0",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=cursor-not-armed",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=entry",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=native-unpaused",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=begin",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=game-mvid=29ade4ef-f587-422f-a1eb-f81dff066e0a mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-mvid=6fb29b13-3cf1-4fec-967a-f43968157a45 mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-available mapper=87 value=0",
+        "[Info   :Static building preview] Garrison cursor start: armed=False action=0 result=False localPlayer=1 sim=True multiplayer=False stone=0/15 wood=0/0 gold=0/0 iron=0/0 pitch=0/0",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=cursor-not-armed",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=entry",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=native-unpaused",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=begin",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=game-mvid=29ade4ef-f587-422f-a1eb-f81dff066e0a mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-mvid=6fb29b13-3cf1-4fec-967a-f43968157a45 mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-available mapper=87 value=0",
+        "[Info   :Static building preview] Garrison cursor start: armed=False action=0 result=False localPlayer=1 sim=True multiplayer=False stone=0/15 wood=0/0 gold=0/0 iron=0/0 pitch=0/0",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=cursor-not-armed",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=entry",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=native-unpaused",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=begin",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=game-mvid=29ade4ef-f587-422f-a1eb-f81dff066e0a mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-mvid=6fb29b13-3cf1-4fec-967a-f43968157a45 mapper=87 value=0",
+        "[Info   :Byzantine SDK] GARRISON_MAPPER schema=1 stage=sdk-available mapper=87 value=0",
+        "[Info   :Static building preview] Garrison cursor start: armed=False action=0 result=False localPlayer=1 sim=True multiplayer=False stone=0/15 wood=0/0 gold=0/0 iron=0/0 pitch=0/0",
+        "[Info   :Static building preview] GARRISON_CLICK schema=1 stage=cursor-not-armed"
+      ]
+    },
+    "preserved": "Garrison0.5.5.3 and all other deployed plugins/configuration/assets retained; audio quarantine with bow-only restoration and10% nonfatal hurt unchanged; icon work STOPPED at author direction."
+  }
+}
