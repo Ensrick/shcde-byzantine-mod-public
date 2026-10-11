@@ -1,0 +1,12 @@
+import json,hashlib,subprocess
+from pathlib import Path
+O=Path(__file__).resolve().parent;R=O.parents[3];failed=R/'art/border_rider/review/right_shoulder_carry_r150';out=O/'AUTHOR_REJECTION_R150.json'
+assert not out.exists()
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+bank=json.loads((failed/'fitting_manifest_g.json').read_bytes());assets=['review_manifest.json','fitting_manifest_g.json','saved_audit_g.json','layout_manifest_g.json','preservation_contract_g.json','backup_receipt_g.json','standing_aim_0_right_carry_g.gif','standing_aim_4_right_carry_g.gif']
+inventory=[{'path':(failed/n).relative_to(R).as_posix(),'sha256':sha(failed/n)} for n in assets]
+for s in bank['sources']:
+ p=R/s['candidate'];assert sha(p)==s['candidate_sha256'];inventory.append({'path':s['candidate'],'sha256':sha(p)})
+report="The spear is too low now, and when he turns, it's not supposed to move from side to side, the lower end of the spear should always remain on the right flank of the horse, the upper end of the spear can move from right to left back shoulder as needed. It should probably only need ot move when he turns to his right to shoot."
+out.write_text(json.dumps({'schema':'r151-r150-source-failure/1','failed_commit':'3e284eeade','author_report':report,'stage':'FAILED author source review; no installed/live trial','inventory':inventory,'observed':['Author reports low pole and side-sweeping lower end','R150 guide is normalized about moving shoulder support; bottom = support - axis * 1.85','Forward source at 771 moves lower end toward anatomical LEFT despite right mount at rest'],'root_cause':'Shaft clearance and shoulder seating tests omitted horse-right lower-end ownership and height/style acceptance. A passing geometric audit did not meet the user constraint.','requirements':{'lower':'Raised pole; lower endpoint remains in measured horse anatomical RIGHT flank frame every phase','upper':'Can slide between rear shoulders as needed, chiefly on rightward turn','protected':'Full canonical lance; original body/horse/hand meshes, animations, materials, bow, shield, cloth','release':'Complete native multi-angle source action, author verdict before propagation/export/install'},'logs':'Existing R150 source build/audit/render hashes and logs retained; no game launch or BepInEx log applicable','candidate':'Separate R151 props from R147 actor scenes','reviewer':'Sol self-audit, not independent'},indent=2)+'\n',encoding='utf-8')
+print('frozen',len(inventory),'R150 source/media records')

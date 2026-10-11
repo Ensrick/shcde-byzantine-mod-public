@@ -1,0 +1,241 @@
+{
+  "schema": "r151-self-review/1",
+  "reviewed_utc": "2026-10-11T02:40:58.245445+00:00",
+  "R150_failure_collection_utc": "2026-10-11T02:16:14.722727+00:00",
+  "reviewer": "Sol self-audit, not independent",
+  "author_review": "pending",
+  "coverage": "All60 decoded frames of each of3 fixed cameras for2 complete native standing shots; four enlarged forward diagnostic neighborhoods also reviewed",
+  "media": [
+    {
+      "file": "standing_aim_0_flank_anchor.gif",
+      "sha256": "67a2dd3e17a610a2dfd203e7b57e94431278508aca3a5dbd92ccc75942fa43df"
+    },
+    {
+      "file": "standing_aim_0_right_all_frames.jpg",
+      "sha256": "edf1d4b3f2677ef99a03e79e8ec93c5adc7c5eec4d05007ca4601f37ad8db5ab"
+    },
+    {
+      "file": "standing_aim_0_rear_all_frames.jpg",
+      "sha256": "31e7a45451d652ef7d683a962edd7831047a7987a9400f91b1e00cb9ba17d383"
+    },
+    {
+      "file": "standing_aim_0_front_quarter_all_frames.jpg",
+      "sha256": "b2877118453a92af1d7ad414d587d265a9b622a715a51024d0fe59d91f5649bc"
+    },
+    {
+      "file": "standing_aim_0_rest_turn.jpg",
+      "sha256": "26e084b9309de2540139728e274aed48ecd185a77463df9c0a5ab6e49dee12d7"
+    },
+    {
+      "file": "standing_aim_4_flank_anchor.gif",
+      "sha256": "bb4c0979a5c9a8f6692e76f11495ddfa41dd8228ccac457cb92e9deef6b2cb07"
+    },
+    {
+      "file": "standing_aim_4_right_all_frames.jpg",
+      "sha256": "b476d71a0e1861d780c70a9a0b49118ed136bf54ad0902a04158253d19f2017f"
+    },
+    {
+      "file": "standing_aim_4_rear_all_frames.jpg",
+      "sha256": "cf1f77b6fa52cc9cb605ef45d06a8759bd8227a57f43b7bcbd7827a5331cd9ee"
+    },
+    {
+      "file": "standing_aim_4_front_quarter_all_frames.jpg",
+      "sha256": "1a19d768ee8dbe6302e330a3b5dd2f337546ad6c79125590b77be76ebe748fa7"
+    },
+    {
+      "file": "standing_aim_4_rest_turn.jpg",
+      "sha256": "80a23d95ee33a9156d849e2571b023c0c59349693fcf663d29a027be1a1f3e2a"
+    }
+  ],
+  "observations": [
+    "Lower end remains at the same right hind-flank position through preparation, turn, draw, release and full recovery",
+    "Pole is raised from the previously near-ground butt to flank height; full tip fits each fixed camera",
+    "Upper end changes its lean across the back during rightward turns; left-turn portion stays near its initial carry",
+    "No visible shaft penetration into horse/body in reviewed views; original rider/horse/body/hand/cloth/shield/bow motion and surface appearance retained"
+  ],
+  "unknowns": [
+    "Author judgement of height, tilt, support appearance and naturalness",
+    "Other aims/riding and independent upper/horse clocks",
+    "Coats/shields/facings/layer export and game"
+  ],
+  "findings": [
+    {
+      "severity": "Visible source regression",
+      "location": "right_shoulder_carry_r150/rigid_mount.py; support-centered guide",
+      "evidence": "Actual saved R150 RED in saved_audit.json crosses to horse LEFT and has near-ground lower endpoint",
+      "confidence": "Reproduced native geometry",
+      "remediation": "Horse-frame lower guide; upper support may slide instead of freely dragging bottom",
+      "verification_gap": "Current standing source-only; independent riding still open"
+    },
+    {
+      "severity": "Probe selection defect",
+      "location": "search.py rear-region Y>=0 assumption",
+      "evidence": "diagnosis.json measures actual local shoulder surface Y=-0.367..-0.009; empty source region",
+      "remediation": "search_b/c use measured rear region; A/B failures retained",
+      "verification_gap": "Region is specific to protected source topology, not a universal anatomical map"
+    }
+  ],
+  "execution": [
+    "Search C hit a scoped300s timeout; only missing rear complete row resumed, no completed forward result replaced",
+    "One image lookup preceded asynchronous compositor completion and failed; no pixels were inspected or promoted. Waited for exit0 before all six views and exact-final-SHA review",
+    "Every candidate native audit completed with exit0; private renders alone never bypassed final audit-gated renderer"
+  ],
+  "dependencies": [
+    {
+      "path": "art/border_rider/review/bow_invisible_r147/inputs.json",
+      "sha256": "2a9ea666bd97d8b5270b78ecc22dafac138e0fdbcab0fd8660f803252c0c4437"
+    },
+    {
+      "path": "art/border_rider/review/stowed_lance_r144/fitting_manifest.json",
+      "sha256": "5b13f2d341697a004d4c8bc3bb86610d7de1fcb0d03abe6fa06adc2baa755627"
+    },
+    {
+      "path": "art/border_rider/review/shoulder_sling_r146/_work/canonical_lance.npz",
+      "sha256": "737df5423bb7262722405dfd533c33ddcb409ec092ad60c47928e8cbac4a29fb"
+    },
+    {
+      "path": "art/border_rider/review/shoulder_sling_r146/_work/body_reference.npz",
+      "sha256": "c2e24d5ebd21dc698a5f32807b5b389b5a225346d61977bdf056845cef4cb60e"
+    },
+    {
+      "path": "art/border_rider/review/shoulder_sling_r146/rigid_lance.py",
+      "sha256": "6009b70e779c5883bd30c015365933c73f102f13f8e9eac0562607874b1c72de"
+    },
+    {
+      "path": "art/border_rider/review/shoulder_sling_r146/body_frame.py",
+      "sha256": "f81618fce5d842d70d723e4deb9005391bac8011d6dd7aa4e5ac40086a8b333b"
+    },
+    {
+      "path": "art/border_rider/review/stowed_lance_r144/geometry_reader.py",
+      "sha256": "5d0899b3da61dd03d4b67b16ba08daa87cbd0bcf04a3d3cd67ee6fbedcbcec76"
+    },
+    {
+      "path": "art/hoplite/sprites/render_sprites.py",
+      "sha256": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8"
+    },
+    {
+      "path": "art/tools/gear_kit.py",
+      "sha256": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e"
+    },
+    {
+      "path": "art/border_rider/game_ready_r138/inputs.json",
+      "sha256": "b72b6f682d2d231631887056db4b74cecf5c1b4962ca893dc380eee2ad5fe153"
+    }
+  ],
+  "logs": [
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_anatomy_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_anatomy_a.log",
+      "sha256": "571ad49f0fcbc58a974b53c3c08ab60c488c6314dc353d19f007156ab1a3f6bd"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_anchor_probe_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_anchor_probe_a.log",
+      "sha256": "fbe46357648b0a27ef6a9f58ba118b8954305670aee7cb9350d098165ec64544"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_audit_forward_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_audit_forward_a.log",
+      "sha256": "4f8ac98796f173b813dba41daf1dbaf4f233cdf1b5e49598d671078d84dcef7a"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_audit_rear_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_audit_rear_a.log",
+      "sha256": "04f82a3072b35ed8bc4f424261ff4d44184d2c1eac8f70af03154df04c852cad"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_build_forward_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_build_forward_a.log",
+      "sha256": "d980961adb70a295ca84e5ecca3a559e86ce978e6e65b7823fa6a0592b7dda1e"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_build_rear_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_build_rear_a.log",
+      "sha256": "4af243d6229306b39ccfa3ea60eb0fdc29314760533b26f050d7c9ec552db5bd"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_diagnose_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_diagnose_a.log",
+      "sha256": "46fe35f9a98020e3dcac948fcf9eb83ddbfd96fcdf9d1896ee23269c6064646b"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_diagnostic_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_diagnostic_a.log",
+      "sha256": "9fd1623766c415abaed18d27c4ec6c3587a7926d82fd63cffa8cd63f6f0329b5"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_flank_search_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_flank_search_a.log",
+      "sha256": "b65d848c0d35a6acf12d021afbbd25396b4f3a87f4e7b56f2bc60a04e36b29d3"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_flank_search_b.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_flank_search_b.log",
+      "sha256": "4b9531b56f1b570706a4904b040d92f0c2f86cf07c17989d1b0f9b3d6125012e"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_flank_search_c.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_flank_search_c.log",
+      "sha256": "3543378a5610be692fd6ca2ac802f62b4a482d3fc59f019f4edc05787735d637"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_flank_search_c_resume.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_flank_search_c_resume.log",
+      "sha256": "c847cb03c1989ef161e62a3ac1199390f2e8b0cfe7211fd78a5547151e267656"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_render_final_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_render_final_a.log",
+      "sha256": "1828e229d5d918fe78b6a2879bead83b83bc4102fae26e4711d65f42cd29a184"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_render_preflight_a.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "art/varangian/_scratch/logs/br_r151_render_preflight_a.log",
+      "sha256": "6abbb866045c0e448f2a080a2dd17dd08d5757cd0433d2bfd7812b7e1598f4d0"
+    }
+  ],
+  "installed": false,
+  "game_log": "Not applicable: no game/runtime/installation action in this source correction"
+}

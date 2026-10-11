@@ -1283,9 +1283,34 @@
   "installed": false,
   "remaining": "Author verdict; cape/gait arbitrary-phase joins; shared native routing clock and interruption coverage; all facings/coats/shields export and live acceptance; separate shooting duplication/back-spear issues."
 },
+  "flank_anchor_r151": {
+    "date": "2026-10-10",
+    "state": "PROPOSED raised horse-right-flank source carry; author review and complete bank OPEN",
+    "active": false,
+    "review": "art/border_rider/review/flank_anchor_r151/README.md",
+    "manifest": "art/border_rider/review/flank_anchor_r151/review_manifest.json",
+    "source_bank": "art/border_rider/review/flank_anchor_r151/fitting_manifest.json",
+    "source_actions": [
+      "standing_aim_0",
+      "standing_aim_4"
+    ],
+    "lower_anchor": "Horse anatomical RIGHT hind flank; fixed relative to measured saddle frame in tested standing shots",
+    "upper_contact": "Sliding back/shoulder support; shifts chiefly on rightward body turn",
+    "author_review": "pending",
+    "installed": false,
+    "sprites_exported": false,
+    "rigid_body_simulation": false,
+    "remaining": [
+      "Author review of height/contact/motion",
+      "Other six stationary and all moving aims",
+      "Independent horse/upper-clock pairings",
+      "Coats/shields/facings/layer composition",
+      "Exports, assignment, installation and author live QA"
+    ]
+  },
   "right_shoulder_carry_r150": {
     "date": "2026-10-10",
-    "state": "PROPOSED RIGHT-shoulder complete stationary forward/rear trials; author review and complete bank OPEN",
+    "state": "FAILED source review - too low; lower end sweeps across horse. Superseded by R151 source trial",
     "active": false,
     "review": "art/border_rider/review/right_shoulder_carry_r150/README.md",
     "manifest": "art/border_rider/review/right_shoulder_carry_r150/review_manifest.json",
@@ -1295,7 +1320,7 @@
       "standing_aim_4"
     ],
     "side": "RIGHT anatomical shoulder / horse RIGHT flank",
-    "author_review": "pending",
+    "author_review": "FAILED author source review 2026-10-10: height and right-flank lower-end ownership",
     "installed": false,
     "sprites_exported": false,
     "rigid_body_simulation": false,

@@ -1,0 +1,87 @@
+{
+  "schema": "r151-source-review/1",
+  "state": "PROPOSED; author source review pending",
+  "actions": [
+    "standing_aim_0",
+    "standing_aim_4"
+  ],
+  "sources": [
+    {
+      "id": "standing_aim_0",
+      "path": "art/border_rider/review/flank_anchor_r151/_work/Border_Rider_standing_aim_0_Flank_R151A.blend",
+      "sha256": "14bf8d86dd7db63c6324611c4f07511ac2bf18fa85bd2261ccffde51a01bb435"
+    },
+    {
+      "id": "standing_aim_4",
+      "path": "art/border_rider/review/flank_anchor_r151/_work/Border_Rider_standing_aim_4_Flank_R151A.blend",
+      "sha256": "48775721166d7b9c3ee76f98851e09a6a70cef26f8f9bcc1ec8e5d4462bd3471"
+    }
+  ],
+  "audit": {
+    "file": "saved_audit.json",
+    "sha256": "9d0690d8df2aba770752045acb90584e078b0c0c935a4290df86665e6f6fec2b",
+    "samples": 962,
+    "lower_endpoint": "Measured in actual saddle/horse frame at all quarter samples; fixed anatomical RIGHT flank",
+    "R150_baseline": "Actual native failed source fails right-flank and raised-endpoint regression",
+    "preservation": "Original 209 mesh data/UV/shape keys, hosts, materials/texture bytes, action curves and nine evaluated visible-body poses per source",
+    "coverage": "Complete stationary forward and rear source shots; rear fresh reopened audit and forward exact-SHA reused native audit"
+  },
+  "media": [
+    {
+      "file": "standing_aim_0_flank_anchor.gif",
+      "sha256": "67a2dd3e17a610a2dfd203e7b57e94431278508aca3a5dbd92ccc75942fa43df"
+    },
+    {
+      "file": "standing_aim_0_right_all_frames.jpg",
+      "sha256": "edf1d4b3f2677ef99a03e79e8ec93c5adc7c5eec4d05007ca4601f37ad8db5ab"
+    },
+    {
+      "file": "standing_aim_0_rear_all_frames.jpg",
+      "sha256": "31e7a45451d652ef7d683a962edd7831047a7987a9400f91b1e00cb9ba17d383"
+    },
+    {
+      "file": "standing_aim_0_front_quarter_all_frames.jpg",
+      "sha256": "b2877118453a92af1d7ad414d587d265a9b622a715a51024d0fe59d91f5649bc"
+    },
+    {
+      "file": "standing_aim_0_rest_turn.jpg",
+      "sha256": "26e084b9309de2540139728e274aed48ecd185a77463df9c0a5ab6e49dee12d7"
+    },
+    {
+      "file": "standing_aim_4_flank_anchor.gif",
+      "sha256": "bb4c0979a5c9a8f6692e76f11495ddfa41dd8228ccac457cb92e9deef6b2cb07"
+    },
+    {
+      "file": "standing_aim_4_right_all_frames.jpg",
+      "sha256": "b476d71a0e1861d780c70a9a0b49118ed136bf54ad0902a04158253d19f2017f"
+    },
+    {
+      "file": "standing_aim_4_rear_all_frames.jpg",
+      "sha256": "cf1f77b6fa52cc9cb605ef45d06a8759bd8227a57f43b7bcbd7827a5331cd9ee"
+    },
+    {
+      "file": "standing_aim_4_front_quarter_all_frames.jpg",
+      "sha256": "1a19d768ee8dbe6302e330a3b5dd2f337546ad6c79125590b77be76ebe748fa7"
+    },
+    {
+      "file": "standing_aim_4_rest_turn.jpg",
+      "sha256": "80a23d95ee33a9156d849e2571b023c0c59349693fcf663d29a027be1a1f3e2a"
+    }
+  ],
+  "reviewer": "Sol self-review; author pending",
+  "rigid_body_simulation": false,
+  "independent_riding_clocks": "Not certified",
+  "installed": false,
+  "sprites_exported": false,
+  "remaining": [
+    "Author review of height/contact/motion",
+    "Other six stationary and all moving aims",
+    "Independent horse/upper-clock pairings",
+    "Coats/shields/facings/layer composition",
+    "Exports, assignment, installation and author live QA"
+  ],
+  "self_review": {
+    "file": "SELF_REVIEW.json",
+    "sha256": "de95f8683b5a85f7b83b429ed4bfa4da97fdab4c26c58715647c584d4419f8b7"
+  }
+}

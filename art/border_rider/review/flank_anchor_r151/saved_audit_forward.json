@@ -1,0 +1,102 @@
+{
+  "schema": "r151-native-quarter-audit/1",
+  "R150_RED": {
+    "candidate_sha256": "a0aeaa8cc573fff0969eb233f322e3f63819725b840dfe3f94058ffba4f9b83f",
+    "samples": [
+      {
+        "frame": 691,
+        "horse_reference_bottom": [
+          -0.5699212551116943,
+          0.11913548409938836,
+          0.14146386086940765
+        ]
+      },
+      {
+        "frame": 711,
+        "horse_reference_bottom": [
+          -0.711936891078949,
+          0.33049404621124306,
+          0.1929166913032532
+        ]
+      },
+      {
+        "frame": 731,
+        "horse_reference_bottom": [
+          -0.49493190646180113,
+          1.1324460506439,
+          0.5222650170318784
+        ]
+      },
+      {
+        "frame": 751,
+        "horse_reference_bottom": [
+          0.23975610733032232,
+          1.2700140476226818,
+          0.6095699071884157
+        ]
+      },
+      {
+        "frame": 771,
+        "horse_reference_bottom": [
+          0.8467564582824707,
+          1.0165666341781625,
+          0.657565236091614
+        ]
+      },
+      {
+        "frame": 791,
+        "horse_reference_bottom": [
+          -0.4009986817836761,
+          0.9673592448234567,
+          0.41792154312133806
+        ]
+      },
+      {
+        "frame": 811,
+        "horse_reference_bottom": [
+          -0.5699212551116943,
+          0.11913548409938836,
+          0.14146386086940765
+        ]
+      }
+    ],
+    "right_flank_pass": false,
+    "raised_pass": false,
+    "anchor_error": 1.343887767298575
+  },
+  "records": [
+    {
+      "id": "standing_aim_0",
+      "candidate_sha256": "14bf8d86dd7db63c6324611c4f07511ac2bf18fa85bd2261ccffde51a01bb435",
+      "samples": 481,
+      "lower_anchor": [
+        -0.4,
+        0.65,
+        1.0
+      ],
+      "max_horse_frame_lower_error_m": 6.093829001803027e-08,
+      "lower_x_range_m": [
+        -0.40000000696005905,
+        -0.3999999753655877
+      ],
+      "lower_z_range_m": [
+        0.9999999426006655,
+        1.0000000397958828
+      ],
+      "max_upper_cloth_distance_m": 0.0828716903924942,
+      "max_height_m": 3.3426272869110107,
+      "min_height_m": 0.9917619824409485,
+      "max_rigidity_error_m": 7.14266748830239e-07,
+      "loop_gap_m": 0.0,
+      "original_meshes": 209,
+      "original_materials": 80,
+      "original_actions": 35,
+      "original_evaluated_body_poses": 9,
+      "failures": [],
+      "pass": true
+    }
+  ],
+  "horse_clock_coverage": "Matched stationary source only; independent riding/upper clocks not certified",
+  "author_review": "pending",
+  "installed": false
+}

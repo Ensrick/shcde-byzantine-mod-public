@@ -1,0 +1,63 @@
+{
+  "schema": "r151-r150-source-failure/1",
+  "failed_commit": "3e284eeade",
+  "author_report": "The spear is too low now, and when he turns, it's not supposed to move from side to side, the lower end of the spear should always remain on the right flank of the horse, the upper end of the spear can move from right to left back shoulder as needed. It should probably only need ot move when he turns to his right to shoot.",
+  "stage": "FAILED author source review; no installed/live trial",
+  "inventory": [
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/review_manifest.json",
+      "sha256": "fda2557209192f1ae6de580d16e6db802a8873c01de0086b335137a23fdd4586"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/fitting_manifest_g.json",
+      "sha256": "6fa8ca6eaef83263f5ac9f2f85199fda925cdf3c9874158ae91427649502bae6"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/saved_audit_g.json",
+      "sha256": "f50253126cbbd24ae02194d2b884efa16fed1dd5e5800658cce526a46ffab804"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/layout_manifest_g.json",
+      "sha256": "7d31e623ba279bcfb869b33fbe0fc04b8f30d7c5db03bab648aa4686aba4aef0"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/preservation_contract_g.json",
+      "sha256": "9f5e5e39c8467d834224034685c8284343f03a6ba497d045e70fb4fc89863011"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/backup_receipt_g.json",
+      "sha256": "9320494dfb23d9d7be9c5ab068bdb38e9553eddcfb1c95e213f0721e94de86c8"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/standing_aim_0_right_carry_g.gif",
+      "sha256": "08a636d28a46de2566c331aa27a9bdd521aea6c4e849c0dfba622f20fea26dda"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/standing_aim_4_right_carry_g.gif",
+      "sha256": "da1d6315edeea58495011c842d9fa97a19844c3b49845a64ac301572d9172080"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/_work/Border_Rider_standing_aim_0_Right_Shoulder_R150F.blend",
+      "sha256": "a0aeaa8cc573fff0969eb233f322e3f63819725b840dfe3f94058ffba4f9b83f"
+    },
+    {
+      "path": "art/border_rider/review/right_shoulder_carry_r150/_work/Border_Rider_standing_aim_4_Right_Shoulder_R150G.blend",
+      "sha256": "bddf0f22433840df01a13c3c311f30579196971a359e94fdc0c20b2f278d12d2"
+    }
+  ],
+  "observed": [
+    "Author reports low pole and side-sweeping lower end",
+    "R150 guide is normalized about moving shoulder support; bottom = support - axis * 1.85",
+    "Forward source at 771 moves lower end toward anatomical LEFT despite right mount at rest"
+  ],
+  "root_cause": "Shaft clearance and shoulder seating tests omitted horse-right lower-end ownership and height/style acceptance. A passing geometric audit did not meet the user constraint.",
+  "requirements": {
+    "lower": "Raised pole; lower endpoint remains in measured horse anatomical RIGHT flank frame every phase",
+    "upper": "Can slide between rear shoulders as needed, chiefly on rightward turn",
+    "protected": "Full canonical lance; original body/horse/hand meshes, animations, materials, bow, shield, cloth",
+    "release": "Complete native multi-angle source action, author verdict before propagation/export/install"
+  },
+  "logs": "Existing R150 source build/audit/render hashes and logs retained; no game launch or BepInEx log applicable",
+  "candidate": "Separate R151 props from R147 actor scenes",
+  "reviewer": "Sol self-audit, not independent"
+}
