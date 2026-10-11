@@ -1,0 +1,1989 @@
+{
+  "schema": "vanguard-r139-actual-coverage/1",
+  "baseline": "installed R138 / Units0.1.66",
+  "passed": false,
+  "missingRequiredAcross18": 16704,
+  "scope": "Actual atlas keys before installed loader legacy fill; native alternate requests use installed SetBodySpriteHook precedence. Native idle rows may be remapped to private current idles; traced separately.",
+  "banks": [
+    {
+      "bank": "shields/chevrons_gold/body_skirmisher",
+      "framesSHA256": "060b12a04fb6fe7eaad698d011587916e9a3ff24207e98c01378e15109f592e8",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/chevrons_white/body_skirmisher",
+      "framesSHA256": "060b12a04fb6fe7eaad698d011587916e9a3ff24207e98c01378e15109f592e8",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/chi_rho_gold/body_skirmisher",
+      "framesSHA256": "0e3c232253faee028a4e8e8779d8cf57a7f33101c1cc8ef76e79b6906cba01de",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/crescent_star/body_skirmisher",
+      "framesSHA256": "0e3c232253faee028a4e8e8779d8cf57a7f33101c1cc8ef76e79b6906cba01de",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/cross_bs_gold/body_skirmisher",
+      "framesSHA256": "0e3c232253faee028a4e8e8779d8cf57a7f33101c1cc8ef76e79b6906cba01de",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/diagonal_gold/body_skirmisher",
+      "framesSHA256": "060b12a04fb6fe7eaad698d011587916e9a3ff24207e98c01378e15109f592e8",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/diagonal_white/body_skirmisher",
+      "framesSHA256": "060b12a04fb6fe7eaad698d011587916e9a3ff24207e98c01378e15109f592e8",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/flower_border/body_skirmisher",
+      "framesSHA256": "0e3c232253faee028a4e8e8779d8cf57a7f33101c1cc8ef76e79b6906cba01de",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/four_discs_gold/body_skirmisher",
+      "framesSHA256": "0e3c232253faee028a4e8e8779d8cf57a7f33101c1cc8ef76e79b6906cba01de",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/chevrons_gold/body_skirmisher",
+      "framesSHA256": "f00e02ab494ca3196485db0337fc071eac3819706b32311ed0567296dc7592e3",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/chevrons_white/body_skirmisher",
+      "framesSHA256": "f00e02ab494ca3196485db0337fc071eac3819706b32311ed0567296dc7592e3",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/chi_rho_gold/body_skirmisher",
+      "framesSHA256": "a286f5588a1f972d30e6bdfd51da3ffe3f3d1d0c2cae61e6ced084b04f015d4a",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/crescent_star/body_skirmisher",
+      "framesSHA256": "c8e4587f44527f91df208aef9385ecfd9e8e24be178775d6c61941c565943c51",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/cross_bs_gold/body_skirmisher",
+      "framesSHA256": "1e33424f577ea3d0ea6d20c285284cd927c5a9bfa994caa154bd7c32f06bab2b",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/diagonal_gold/body_skirmisher",
+      "framesSHA256": "ebb1e595b3b751da2f41b08e46e5da4bd3d5165716f74eef8dfd98424582e315",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/diagonal_white/body_skirmisher",
+      "framesSHA256": "ebb1e595b3b751da2f41b08e46e5da4bd3d5165716f74eef8dfd98424582e315",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/flower_border/body_skirmisher",
+      "framesSHA256": "c8e4587f44527f91df208aef9385ecfd9e8e24be178775d6c61941c565943c51",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    },
+    {
+      "bank": "shields/triangular/four_discs_gold/body_skirmisher",
+      "framesSHA256": "1e33424f577ea3d0ea6d20c285284cd927c5a9bfa994caa154bd7c32f06bab2b",
+      "actions": {
+        "walk_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "walk_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_javelin": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "run_sword": {
+          "baseNormal": 128,
+          "baseAlternate": 128,
+          "currentNormal": 128,
+          "currentAlternate": 128,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "melee": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "dig_fill": {
+          "baseNormal": 120,
+          "baseAlternate": 0,
+          "currentNormal": 120,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "climb": {
+          "baseNormal": 96,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 96,
+          "legacyAlternate": 0
+        },
+        "native_javelin_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "native_sword_idle": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 256,
+          "currentAlternate": 0,
+          "legacyNormal": 0,
+          "legacyAlternate": 0
+        },
+        "throw": {
+          "baseNormal": 256,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 256,
+          "legacyAlternate": 0
+        },
+        "arrow_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "backward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        },
+        "forward_death": {
+          "baseNormal": 192,
+          "baseAlternate": 0,
+          "currentNormal": 0,
+          "currentAlternate": 0,
+          "legacyNormal": 192,
+          "legacyAlternate": 0
+        }
+      }
+    }
+  ]
+}

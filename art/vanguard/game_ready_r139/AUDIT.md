@@ -18,7 +18,7 @@ stripes. The author requests a real audit of how approved actions reach the game
 | Ammunition | New editor/recruited Vanguard starts at zero; capacity three; each successfully created javelin consumes one exactly once; no automatic refill. Save/load, cancellation, recycled IDs and mixed selections preserve count/identity. | Installed Units lacks the supply bridge; depot plugin is disabled and absent from deployment. Native carrier cooldown is not an ammo count. |
 | Supply building | Placeable placeholder Imperial Arsenal in the military buildings menu; resize icons to make room. Same-owner arrival restores javelins and supplies Fire Siphoner fuel. Preserve ordinary Oil Smelters and military menu actions. | Disabled source prototype exists; its controller currently refuses all initialization without a Fire backend. Building placement, native menu composition and complete lifecycle not proven. |
 | All appearances | Every required throw, melee, death, walk, idle, climb, dig and Cheer slot uses the current approved actor/equipment, correct alternate frames and eight facings. No silent old-model fill. Explicit author-approved exceptions remain separately listed. | R138 exports only 13 action groups. Installed loader fills absent overlay slots with legacy base sprites. Throw/death omissions reproduced from code/data; live melee cause unconfirmed. |
-| Team color | Deep red/blue comparable to native units, with retained cloth/paint grain. Set regions and mask strengths on the **3D material**, not by painting sprite masks. Compare actual native shader output. | R134 reduces source base RGB but preserves .94 mask strength. Whether native tint overwhelms that reduction is a hypothesis requiring shader inspection. |
+| Team color | Deep red/blue comparable to native units, with retained cloth/paint grain. Set regions and mask strengths on the **3D material**, not by painting sprite masks. Compare actual native shader output. | R134 gain=.80 means a small displayed reduction. The retained native equation multiplies base RGB by tint; the initial idea that tint replaces/overwhelms RGB is not supported. A stronger source-material correction and actual comparison remain necessary. |
 | Shield back | Triangular rear uses the same wood/leather texture and tone as teardrop kite rear; preserve straps and approved attachment/pose. | FAILED author review; source material comparison pending. |
 | Diagonal stripes | Same diagonal and colored/noncolored width ratio on both shapes; no distorted art, lost grain, bosses on cross shields or white Chi-Rho. | FAILED author review; source UV/material correction and equipped preview pending. |
 | Release evidence | Gate actual action coverage/provenance, production selector/assignment, initialization, dependency coexistence, identity, persistence, native ABI and readback. Author reviews corrected installation. | Prior numeric packing gates verified selected files and explicitly permitted legacy actions. They did not prove full current-model coverage or active ammo/gait behavior. |
@@ -48,7 +48,7 @@ stripes. The author requests a real audit of how approved actions reach the game
 | V139-02 / high | Installed `UnitsPlugin.Load` builds 18 sparse shield overlays and fills every missing normal/alternate slot from the older base. Throw/death were intentionally outside the 13-group export. `HasFrameAt` cannot distinguish modern from legacy after fill. | Reproduced code/data gap. Export approved missing actions with current appearance and record source/action provenance per slot. Promotion gate must reject uncovered required slots, not merely count frames. Author report of old melee still needs actual slot/state/final-renderer trace. |
 | V139-03 / high | `runtime/ordnance-depot/README.md`: disabled/uninstalled source candidate. Installed Units has no supply API. Roster damage plugin explicitly retains native cadence/ammunition. | Reproduced absent feature. Implement/test exact ammo activation independently of Fire capability; no native memory write without current field contract, ordering/forwarding, cleanup and independent review. Preserve stock carrier. |
 | V139-04 / high | Depot constructor requires initialized Fire backend before creating any Vanguard logistics. Existing menu prototype is not the requested resized native military icon menu. | Reproduced prototype readiness/design gap. Distinct capability statuses and transactional placement/refill/save tests required; do not claim source prototype as working building. |
-| V139-05 / medium | R134 team-material gain=.80, while team-mask strengths remain unchanged (.94). Final triangle paint was visibly brighter; recorded rather than corrected before installation. | Source facts reproduced; native shader cause still hypothesis. Inspect native RGB/tint equation and mask behavior, compare with vanilla output, correct 3D material and preview before export. |
+| V139-05 / medium | R134 team-material gain=.80, while team-mask strengths remain unchanged (.94). Final triangle paint was visibly brighter; recorded rather than corrected before installation. Retained native equation is `mainRGB * ((1-maskR) + maskR * paletteRGB)`. | Source facts reproduced; .80 linear gain is a small displayed reduction. Do not treat the tint as replacing RGB or weaken the mask to darken color. Compare with vanilla output, correct 3D material and preview before export. |
 | V139-06 / medium | User observes mismatched rear textures and triangle stripe direction/width. | Observed live defect. Compare actual source materials/UVs to approved original kite, preserve anatomy/contacts, preview both shields front/back and with native red/blue tint. |
 | V139-07 / high | Packaging verifies equal keys and retained legacy rows. It does not validate required complete current appearance or gait/ammo initialization. Installation/readback/ABI passes were presented beside unimplemented behavioral checks. | Reproduced verification gap. Add baseline-RED release-contract and final-output checks; fail on unknown/missing action or inactive capability. Keep source approval, package installation and author acceptance separate. |
 
@@ -75,3 +75,20 @@ preview-only. Other units, shared configs, compiled sound removals and official
 dependency stack are protected. Review so far is **Sol self-audit**, not an
 independent technical review. Native writes/detour concerns require a second
 technical review before installation.
+
+## Baseline RED evidence
+
+[Actual coverage failure](coverage_red.json) reads all18 captured overlay TSVs
+before the installed loader's legacy fill. All512 movement normal/alternate
+keys and256 melee normal keys are current. Throw256, climb96 and the three
+192-frame death blocks are legacy in every appearance: **16,704 required keys
+across18 banks missing current appearance**. The complete-coverage command exits2.
+There are no legacy melee alternates in this capture; that proposed explanation
+is ruled out. The live melee symptom remains open for actual hook/bank tracing.
+
+Native Skirmisher research (`art/hoplite/CARRIER_SKIRMISHER.md`, movement section)
+establishes that ordinary movement chooses run by flags, not the configured
+Crossbowman delay. Native speed numbers are **delays: smaller is faster**.
+The separate R139 presentation correction is read-only and gates exact current
+base delay against the live Crossbowman baseline. It shares one decision in
+both actual painting and refresh. No ammunition/depot activation is included.
