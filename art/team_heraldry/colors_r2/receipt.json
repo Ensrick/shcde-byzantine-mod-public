@@ -1,0 +1,242 @@
+{
+  "status": "Source color review only; material brightness unchanged; author verdict pending. No atlas export or game write.",
+  "formula": "spriteRGB*((1-maskR)+maskR*resolvedDisplayedTeamRGB), applied in encoded PNG RGB",
+  "palette_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\review\\team_depth_r65\\native_palette.json",
+  "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+  "palette": {
+    "Red": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "Blue": [
+      0.058,
+      0.572,
+      0.831
+    ],
+    "Orange": [
+      0.945,
+      0.478,
+      0.121
+    ],
+    "Yellow": [
+      1.0,
+      0.823,
+      0.137
+    ],
+    "Purple": [
+      0.654,
+      0.156,
+      0.764
+    ],
+    "Black": [
+      0.435,
+      0.435,
+      0.435
+    ],
+    "Light blue": [
+      0.274,
+      0.992,
+      0.984
+    ],
+    "Green": [
+      0.301,
+      0.831,
+      0.129
+    ]
+  },
+  "material_baseline": "Frozen yellow_r1. Vanguard R132/R134 kite and R138 triangle; proposed R140/R141 excluded.",
+  "checks": [
+    {
+      "case": "Sentinel_close",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\gold.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\white.png",
+      "mask": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\mask.png"
+    },
+    {
+      "case": "Sentinel_native",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\gold.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\white.png",
+      "mask": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\mask.png"
+    },
+    {
+      "case": "Vanguard kite_close",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\gold.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\white.png",
+      "mask": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\mask.png"
+    },
+    {
+      "case": "Vanguard kite_native",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\kite\\f3\\gold.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\kite\\f3\\white.png",
+      "mask": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\kite\\f3\\mask.png"
+    },
+    {
+      "case": "Vanguard triangular_close",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\gold.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\white.png",
+      "mask": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\mask.png"
+    },
+    {
+      "case": "Vanguard triangular_native",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\triangular\\f3\\gold.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\triangular\\f3\\white.png",
+      "mask": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\triangular\\f3\\mask.png"
+    },
+    {
+      "case": "Hoplite_close",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\raw\\chi_rho\\close\\p22_f3.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\raw\\chi_rho\\close\\p22_f3.png",
+      "mask": "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\raw\\chi_rho\\close\\p22_f3_raw_m.png"
+    },
+    {
+      "case": "Hoplite_native",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\raw\\chi_rho\\native\\p22_f3.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\raw\\chi_rho\\native\\p22_f3.png",
+      "mask": "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\raw\\chi_rho\\native\\p22_f3_raw_m.png"
+    },
+    {
+      "case": "Icon Bearer_close",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\gold.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\white.png",
+      "mask": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\mask.png"
+    },
+    {
+      "case": "Icon Bearer_native",
+      "mask_exact": true,
+      "raw_alpha_exact": true,
+      "changed_edge_pixels": 0,
+      "maximum_raw_alpha_delta": 0,
+      "paired_alpha_exact": true,
+      "colors": 8,
+      "alpha_and_fixed_artwork_preserved_for_all_colors": true,
+      "gold": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\gold.png",
+      "white": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\white.png",
+      "mask": "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\mask.png"
+    }
+  ],
+  "input_sha256": {
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\gold.png": "63058962f3fd6c8a7963ceedf8b536172cc95a361d783da10e6b6c96376314d7",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\white.png": "9cd635bdec3e7f9af3fd921bb7d7b05de48d2908b0d5726e1064c58941a4e598",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\close\\mask.png": "56245e6f757201f63a00d5dbbf085b1493b8093de8b758d8d4238108ca6526da",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\gold.png": "90aaac1817e7685d09c9d27c7c9438b5f9e7aa38b1939f955a02effdb52524ee",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\white.png": "7922b8efd6043910b2afb3a0f28444a6e3f42ab3274745cb8daf23c0bb246d0f",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Sentinel\\raw\\chi_rho\\native6\\mask.png": "582b11ff5b97cceaadf2fb938bee7205b748309d760708b374009b07a2b890b0",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\gold.png": "d9fa643a28a993aca531f93ea8b78902d25a39aff9181bb7c8df8ca190fc2a2d",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\white.png": "2f6702498d7c12f3a55719df6e676d3684aa13bfaf056fa67bfe6cc347040b72",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\kite\\chi_rho_gold\\close\\mask.png": "66ac7318b0f22c5ad195ca2c327f9c74dd659d552dce8e3dfe69ed21bce2efb2",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\kite\\f3\\gold.png": "841f7ac1a72974e4d16a361685055bba995b779ab21064bebe00eb5ef60af1fe",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\kite\\f3\\white.png": "a01898d08e2fadd069c4f21aea76495094af4b4d12ba2dad6071721b2f8b1247",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\kite\\f3\\mask.png": "cd5e23f71fed85ece913a1844dfa3a3236900bbf3e316e55047a74630f65b983",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\gold.png": "f5435e52f84470b3d041e2e4135915a986ae2e57ca7a4b48e300edfa1bf4a6a3",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\white.png": "5833bb29a5ea833d0057f076855ef14ef04a583044148c000fca259b0dd3f2f2",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\raw\\triangular\\chi_rho_gold\\close\\mask.png": "154633d474fc3b82fd3effc8e102314905360836584e4e21d5ac268b2a31d94e",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\triangular\\f3\\gold.png": "9c0a17c066143573222763ba85922eb9198f1707e0aafd3d1e0dae15b9fcff34",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\triangular\\f3\\white.png": "ed5931a9fa265882de2aa58c5fcf039a29743365098ae1564101d8b4b252c9e7",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Vanguard\\native\\triangular\\f3\\mask.png": "02bd2ed9084ab30fc89d2ade5d5a165b73a5e8e333974f3bd18fb46b3fc26de0",
+    "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\raw\\chi_rho\\close\\p22_f3.png": "52ab02b51dcaf0d6407653c2e6424cf239ff3302951af16d8f6e3829af70c47c",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\raw\\chi_rho\\close\\p22_f3.png": "8602fec8c2249015e1617031085eb71516496a6024c866023c3eef3fb1e6af6b",
+    "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\raw\\chi_rho\\close\\p22_f3_raw_m.png": "951ba818f0dfe69f584fb59c9e6592714028c5c5d4b12811b724661043aeef37",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\raw\\chi_rho\\close\\p22_f3_raw_m.png": "3e2bb57de42470b68527ca0701f2a9edd63e566779f38c0fd6569cf11073a674",
+    "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\raw\\chi_rho\\native\\p22_f3.png": "18a9adf57d21981a3b7d73e23f1ca688973ba55bb361ada88ce3dd451365050f",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\raw\\chi_rho\\native\\p22_f3.png": "d711947e130ca708c8f355e5f86a561f073adc09a8ee166a96dc7a29b1714f58",
+    "C:\\CodexArtReviews\\hoplite_shield_gold_r52\\raw\\chi_rho\\native\\p22_f3_raw_m.png": "d7d87e5f426ff94233072c08431feea6018f781d9bddd901d616eefc98908a79",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\Hoplite\\raw\\chi_rho\\native\\p22_f3_raw_m.png": "63a511b3ed77df664213f8dcdacefec9a8a94b6842eb5aa170a7ae1622c3c0c0",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\gold.png": "d7a131c3666d8d27c5d7361b159570ee2efa9004b48cde0eab7a66c94d6d739d",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\white.png": "d241738d626766dfeccace1f8a8abf1024f58e54230ba771f93024b982658604",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\quarter\\mask.png": "a60a8ccd9c4d9c32eb9a9059f8f5709ba176c664b379f28b3060c8ea78b170c0",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\gold.png": "bef8548c7718a6c642d8e5602c37d9cb9c2edbaf94d2357fa59a820db78b13a3",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\white.png": "154529300af779782a6417ea56ba979ea83db77aa67a6c93744e0a7077d6b8b0",
+    "C:\\CodexArtReviews\\yellow_team_heraldry_r1\\IconBearer\\raw\\eagle\\native3\\mask.png": "9ff257bc4a95f2e19fdde2b29b7439f98107604e6dd301babd9492977d88e5ea"
+  },
+  "outputs": [
+    {
+      "unit": "Sentinel",
+      "path": "C:\\CodexArtReviews\\team_heraldry_colors_r2\\Sentinel_all_colors.png",
+      "sha256": "e5e448a32ceace3456c2fc7ab15710f253bcea2c11a9eb74c1eac9c6dafaa889"
+    },
+    {
+      "unit": "Vanguard kite",
+      "path": "C:\\CodexArtReviews\\team_heraldry_colors_r2\\Vanguard_kite_all_colors.png",
+      "sha256": "ba304332a4577996497ceb2e11bf45a57da47d472b2d34aeb73b929f4885e952"
+    },
+    {
+      "unit": "Vanguard triangular",
+      "path": "C:\\CodexArtReviews\\team_heraldry_colors_r2\\Vanguard_triangular_all_colors.png",
+      "sha256": "c2ef4e1b08796b176bca3e02198f0b11a02c7d122b169ba8a093891e9298c90f"
+    },
+    {
+      "unit": "Hoplite",
+      "path": "C:\\CodexArtReviews\\team_heraldry_colors_r2\\Hoplite_all_colors.png",
+      "sha256": "701691ebe321862f84c5069960bd7a7c56416dc188aacd8014b9bd32e4606ab6"
+    },
+    {
+      "unit": "Icon Bearer",
+      "path": "C:\\CodexArtReviews\\team_heraldry_colors_r2\\Icon_Bearer_all_colors.png",
+      "sha256": "94647e249ba02ac21075b590a2a4d47af3ab9f2a89677026776adfc5f0feab79"
+    }
+  ]
+}
