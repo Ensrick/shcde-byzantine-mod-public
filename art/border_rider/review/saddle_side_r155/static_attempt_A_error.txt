@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\border_rider\review\saddle_side_r155\build_static.py", line 40, in <module>
+    _,_,bottom,axis,contact,side,hits=min(options,key=lambda q:q[:2]);assert bottom[2]<contact[2]-.35 and side[0]<-.16
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'art/border_rider/review/saddle_side_r155/build_static.py', exiting.

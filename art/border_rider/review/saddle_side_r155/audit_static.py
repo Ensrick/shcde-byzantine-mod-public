@@ -1,0 +1,17 @@
+"""Reopen both exact native scenes; geometric baseline RED / position trial."""
+import hashlib,json,sys
+from pathlib import Path
+import bpy,numpy as np
+O=Path(__file__).resolve().parent;R=O.parents[3]
+sys.path[:0]=[str(R/'art/border_rider/review/stowed_lance_r144'),str(R/'art/border_rider/review/equipment_idle_r136'),str(R/'art/border_rider/review/right_shoulder_carry_r150')]
+import inspect_fitting as read,geometry_reader as geo,propagate as preserve
+from preservation_contract_g import host,material
+row=json.loads((O/'static_fitting_A.json').read_bytes());old=json.loads((R/'art/border_rider/review/saddle_secure_r154/standing_aim_0_build_I.json').read_bytes());p=R/old['candidate'];assert read.sha(p)==old['candidate_sha256'];bpy.ops.wm.open_mainfile(filepath=str(p));read.frame(691);oldp,_=geo.world(bpy.data.objects['R154_Saddle_Supported_Lance']);z=row['saddle_side_surface'][2];old_pass=float(oldp[:,2].min())<z-.35
+assert not old_pass,'Rejected on-top baseline unexpectedly extends below right saddle side'
+p=R/row['candidate'];assert read.sha(p)==row['candidate_sha256'];bpy.ops.wm.open_mainfile(filepath=str(p));read.frame(691)
+assert all(preserve.mesh_digest(bpy.data.objects[n])==v for n,v in row['original_mesh_fingerprints'].items());assert all(host(bpy.data.objects[n])==v for n,v in row['original_host_fingerprints'].items());assert all(json.loads(json.dumps(material(bpy.data.materials[n])))==v for n,v in row['original_material_fingerprints'].items());actions=preserve.actions();assert all(actions.get(n)==v for n,v in row['original_action_fingerprints'].items());assert all(hashlib.sha256(geo.world(bpy.data.objects[n])[0].astype('<f4').tobytes()).hexdigest()==v for n,v in row['original_pose_fingerprints'].items())
+assert bpy.data.objects['BR_R89_Loop_Fitted_Cloth'].hide_render is False and bpy.data.objects['BR_R89_Loop_Fitted_Cloth'].visible_camera
+p,t=geo.world(bpy.data.objects['R155_RIGHT_Side_Full_Lance']);guide,_=geo.world(bpy.data.objects['R155_RIGHT_Saddle_Side_Guide']);a=guide[1]-guide[0];a/=np.linalg.norm(a);bearing=guide[0]+a*((z-guide[0,2])/a[2]);raw=np.load(R/'art/border_rider/review/shoulder_sling_r146/_work/canonical_lance.npz')['points'];rawdist=np.linalg.norm(raw[:,None]-raw[None,:],axis=2);dist=np.linalg.norm(p[:,None]-p[None,:],axis=2);rigid=float(abs(rawdist-dist).max());assert rigid<1e-5
+new_pass=float(p[:,2].min())<z-.35 and bearing[0]<-.16 and not any(o.name.startswith(('R154_','R155_cup','R155_saddle_tab')) for o in bpy.context.scene.objects);assert new_pass
+report={'exact_source_sha256':row['candidate_sha256'],'static_frame':691,'original_preservation':True,'original_meshes':len(row['original_mesh_fingerprints']),'original_materials':len(row['original_material_fingerprints']),'original_action_records':len(row['original_action_fingerprints']),'evaluated_pose_meshes':len(row['original_pose_fingerprints']),'original_cape_visible':True,'shaft_rigidity_error_m':rigid,'actual_side_bearing':bearing.tolist(),'actual_pole_bottom_z':float(p[:,2].min()),'rejected_R154_min_z':float(oldp[:,2].min()),'R154_lower_shaft_baseline_pass':old_pass,'R155_right_side_lower_shaft_test_pass':new_pass,'strict_contact_pass':row['strict_contact_pass'],'author_review':'pending','limits':'One static pose. No turn/riding/animation/cloth/variant/runtime/game clearance acceptance.'}
+(O/'saved_static_audit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print('## REOPENED STATIC',report,flush=True)
