@@ -1,11 +1,11 @@
 {
   "schema": "sentinel_current_dig_review/1",
   "date": "2026-10-10",
-  "state": "correction_3d_review_pending",
+  "state": "FINAL",
   "request": "I just realized the axe isn't moving with him. It's not attached during this animation.",
   "body_motion_authority": "art/shared_motions/banks/dig_r47_approved.json",
   "body_motion_author_approved": true,
-  "receiver_equipment_author_approved": false,
+  "receiver_equipment_author_approved": true,
   "case": "art/sentinel/review/dig_belt_axe_r81/case.json",
   "candidate": {
     "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
@@ -18,9 +18,8 @@
   "preserved_motion_samples": 769,
   "installed": false,
   "remaining": [
-    "Exact-source author multi-angle 3D approval",
-    "Seven shield/eight facing existing64-pose bank replacement",
-    "Closed-game committed atlas-only guarded install/rollback",
+    "Complete corrected sprite bank export and review",
+    "Closed-game guarded installation",
     "Author live acceptance"
   ],
   "export": "art/sentinel/game_ready_r80/candidate_receipt.json",
@@ -31,5 +30,6 @@
     "sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
   },
   "installed_version": "0.1.60.3",
-  "retained_approval": "R79 body, shovel/dirt, hidden bow and fitted shield; axe attachment acceptance reopened"
+  "retained_approval": "R79 body, shovel/dirt, hidden bow and fitted shield; axe attachment acceptance reopened",
+  "approval": "art/sentinel/review/dig_belt_axe_r81/approval.json"
 }
