@@ -1,0 +1,21 @@
+"""Preserve D; bounded forward shoulder clearance, with actual native pre-key rejection."""
+import json,hashlib,shutil
+from pathlib import Path
+R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/sword_alert_idle_r1';sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+assert json.loads((O/'progress_d.json').read_text())['state']=='FAILED';folder=H/'failed_d';folder.mkdir(exist_ok=False)
+for n in ['build_d.py','proof_d.py','check_d.py']:shutil.copy2(H/n,folder/n)
+paths=[O/'candidate_d.blend',O/'build_receipt_d.json',O/'manifest_d.json',O/'source_preservation_d.json',O/'proof_receipt_d.json',O/'progress_d.json']+list(O.glob('*_d.log'))+list(O.glob('*_d.err'))+list(O.glob('*_d_worker.json'))+list((O/'proof_d').glob('*.png'))+list(folder.glob('*.py'))
+(H/'FAILED_D.json').write_text(json.dumps({'state':'FAILED_LOOP_SHOULDER_MARGIN','candidate_sha256':sha(O/'candidate_d.blend'),'failures':json.loads((O/'manifest_d.json').read_text())['failures'],'observed':'Quiet reference still exposes at most8 shoulder wrap/armor crossings. Static C/D pose has zero crossings but insufficient margin when torso breathes. Original complete contact localization proves left shoulder is pressed backward by positive clavicle yaw; exact neutral yaw clears static B but lacks moving margin. Other native/asset/hand/grasp/true-body checks pass.','correction':'Left clavicle3deg forward from approved original basis (negative world-Z yaw), within original small posture scale. Keep all D body/arm/wrist/digit/prop/mesh/cloak data and check limits. Add actual shoulder-wrap/armor BVH check before every half-frame is keyed; refuse new contacts. Saved independent check still runs all181 samples.','evidence':{p.relative_to(R).as_posix():sha(p) for p in paths},'review':'Self audit under engineering/failed change guides; no installation or author approval.'},indent=2)+'\n')
+s=(H/'build_d.py').read_text()
+for a,b in [('candidate_d.blend','candidate_e.blend'),('donor_samples_d.json','donor_samples_e.json'),('build_receipt_d.json','build_receipt_e.json'),("rotate('clavicle_l',(0,0,1),0)","rotate('clavicle_l',(0,0,1),-3)")]:assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+anchor='keys={};pk={o.name:{} for o in [weapon]+co};prev={};pp={};obs=[];N=90'
+assert s.count(anchor)==1;s=s.replace(anchor,anchor+"\nfrom mathutils.bvhtree import BVHTree\nprekey=[]\ndef tree(name):\n o=bpy.data.objects[name];e=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=e.to_mesh();m.calc_loop_triangles();v=[e.matrix_world@x.co for x in m.vertices];t=[tuple(x.vertices) for x in m.loop_triangles];e.to_mesh_clear();return BVHTree.FromPolygons(v,t,all_triangles=True)\n")
+# Check after fitted cloak targets are evaluated; keys already accumulated remain memory-only.
+anchor="obs.append({'frame':f,'left_wrist':"
+extra="""count=len(tree('Walk R2 cloak | Shoulder wrap').overlap(tree('Varangian_Armour_Torso')));prekey.append({'frame':f,'shoulder_wrap_armor_pairs':count});(O/'prekey_shoulder_e.json').write_text(json.dumps({'source_sha256':sha(S),'left_clavicle_world_z_delta_deg':-3,'rows':prekey,'state':'FAILED' if count else 'AUTHORING_IN_PROGRESS'},indent=2)+'\\n');assert count==0,('Actual shoulder pre-key contact',f,count)
+ """
+assert s.count(anchor)==1;s=s.replace(anchor,extra+anchor)
+(H/'build_e.py').write_text(s)
+for src,dst in [('check_d.py','check_e.py'),('proof_d.py','proof_e.py'),('render_d.py','render_e.py'),('package_d.py','package_e.py'),('encode_d.py','encode_e.py'),('launch_d.py','launch_e.py')]:
+ s=(H/src).read_text().replace('build_receipt_d.json','build_receipt_e.json').replace('source_preservation_d.json','source_preservation_e.json').replace('manifest_d.json','manifest_e.json').replace('PHASE_VISUAL_D.json','PHASE_VISUAL_E.json').replace('proof_d','proof_e').replace('frames_d','frames_e').replace('receipt_d.json','receipt_e.json').replace('video_inputs_d','video_inputs_e').replace('_d.mp4','_e.mp4').replace('progress_d.json','progress_e.json').replace('build_d','build_e').replace('check_d','check_e').replace('render_d','render_e').replace('package_d','package_e').replace('encode_d','encode_e');(H/dst).write_text(s)
+print('D_FROZEN_FORWARD_CLEARANCE_E_READY')

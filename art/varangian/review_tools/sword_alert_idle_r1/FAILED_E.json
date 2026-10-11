@@ -1,0 +1,15 @@
+{
+  "state": "REJECTED_NATIVE_PREKEY_BEFORE_SCENE_SAVE",
+  "source_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+  "observed": "3deg opposite shoulder yaw causes35 different wrap/armor pairs at frame0. Guard refuses first pose and no new .blend or previews exist. Approved cloak is tightly fitted to neutral shoulder; neither yaw direction has reliable margin for this added upper-arm pose.",
+  "correction": "Return left shoulder/clavicle to actual original fitted E basis. Raise shield using forearm flex30deg, with restrained .55deg upper-arm support only. Original fingers/wrist remain unchanged; original torso/head quiet reference kept. Pre-key and independent all181 saved checks remain mandatory, no cloth tolerance relaxed.",
+  "evidence": {
+    "art/varangian/review_tools/sword_alert_idle_r1/build_e.py": "5f36c6c03f2c7390739692a732579d89235283d85f10ad1a639f6b9c149bb138",
+    "art/varangian/review/sword_alert_idle_r1/prekey_shoulder_e.json": "5f015ffd53d042183675104852f75c237b465851ba42a6bb03ee40d08249689a",
+    "art/varangian/review/sword_alert_idle_r1/build_e.log": "112e86a3874b159be05c3b9caa6355203188b080c4912e440fd46da9396219ac",
+    "art/varangian/review/sword_alert_idle_r1/build_e.err": "4a656fb623a0e20891baf8a59bf6785a98a5e5360624925d4e3f137dd00c59c7",
+    "art/varangian/review/sword_alert_idle_r1/build_e_worker.json": "f6121c29d09bc5945c714434b1abfe1acffea92a65b4e9d44f0b7be0e37a651e",
+    "art/varangian/review/sword_alert_idle_r1/progress_e.json": "d925f5c7c202cf026f0a84130f486aa4186e7bf93b2989fbc7da85523ebc788c"
+  },
+  "review": "Native anatomy/contact references re-inspected; self audit, no independent reviewer."
+}
