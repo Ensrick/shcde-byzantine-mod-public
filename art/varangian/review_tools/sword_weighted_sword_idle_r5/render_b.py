@@ -4,7 +4,7 @@ from pathlib import Path
 from mathutils import Vector
 R=Path(__file__).resolve().parents[4];O=R/'art/varangian/review/sword_weighted_sword_idle_r5'
 sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
-r=json.loads((O/'manifest_b.json').read_text());assert not r['failures'];assert sha(O/r['candidate'])==r['candidate_sha256'];gate=Path(__file__).resolve().parent/'PHASE_VISUAL_A.json';print('WAITING_NATIVE_PHASE_SELF_REVIEW',flush=True)
+r=json.loads((O/'manifest_b.json').read_text());assert not r['failures'];assert sha(O/r['candidate'])==r['candidate_sha256'];gate=Path(__file__).resolve().parent/'PHASE_VISUAL_B.json';print('WAITING_NATIVE_PHASE_SELF_REVIEW',flush=True)
 while not gate.exists():time.sleep(1)
 phase=json.loads(gate.read_text());assert phase['candidate_sha256']==r['candidate_sha256'] and phase['state']=='PHASE_SELF_REVIEW_COMPLETE_FULL_ACTION_PENDING';bpy.ops.wm.open_mainfile(filepath=str(O/r['candidate']),load_ui=False)
 spec=importlib.util.spec_from_file_location('production',R/'art/varangian/composite_review/render.py');comp=importlib.util.module_from_spec(spec);spec.loader.exec_module(comp);comp.setup_camera(420,4)
