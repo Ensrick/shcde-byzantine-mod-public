@@ -205,3 +205,35 @@ existing attacks/idles/Cheer retain their prior routing. Read the resulting
 0.1.67 session's actual route/conflict logs without input or desktop control.
 Any missing execution sample or later overwrite is recorded as unknown/failed
 and investigated, not treated as acceptance.
+
+## Exact R3 addendum — October 11, 2026
+
+Reviewed final candidate
+`D:/CodexArtWork/vanguard-r139-gait-candidate-r3/ByzantineUnits.dll`, independently
+hashed SHA256
+`9773471b01a79776bff8b180652b0914fbef002f29afd14050d88bc3ed96d0b9`, from commit
+`84ecbb54b9110a7c6b03418b162c538462e1031d`. Its paired `info.json` hashes to
+`0c452a15b4e787cc95790f8108ab9b83171f2e5851ce3b999aee4ab86782a05a`.
+
+I independently decompiled both complete R2/R3 assemblies. The full output is
+identical after precisely substituting the `Observe` boolean parameter/local
+references and JSON label `legacy` with `baseBankReuse`. `UnitPlacement` and
+`UnitSprites` decompile identically without substitutions. The selector, exact
+identity/native delay reader, both callers, entry/lifecycle and other gameplay
+code therefore have no observed R2/R3 change. G5's misleading label is corrected;
+the boolean still proves base-bank object reuse, not historical-art provenance
+or final camera output.
+
+The exact R3 receipts pass compiled scope (887 preserved methods/two callers),
+31,245 selector calls with zero failures, 24 actual-SE reader fixture checks,
+and whole-stack ABI (26 targets, zero broken/errors, five pre-existing warnings).
+I inspected the actual scope-negative receipt and test script: deliberately
+corrupted Sentinel body, identity metadata, reader and dependency copies were
+all rejected by the real compiled gate. These results retain the fixture/live
+boundaries described above; they do not execute the game or later rendering
+hooks. Build metadata still says installation is pending.
+
+**The conditional narrow gait-only QA verdict applies to this exact R3 binary.**
+No new blocker was found. All guarded-install/readback conditions and the open
+art/ammunition/full-unit acceptance limits above still apply. Only this owned
+review report was updated; no live install or game/desktop action was performed.
