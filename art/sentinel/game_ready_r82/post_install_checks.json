@@ -1,0 +1,37 @@
+{
+  "installed": true,
+  "runtime_dll_unchanged": true,
+  "runtime_dll_sha256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "art_package_version": "0.1.66.1",
+  "whole_abi": {
+    "Targets": 26,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "native_sha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "sequence": {
+    "calls": 209664,
+    "failures": 0,
+    "passed": true,
+    "scope": "Actual compiled selector; no Unity/native hooks"
+  },
+  "selector_composition": {
+    "passed": true,
+    "calls": 1032192,
+    "scope": "Actual compiled SentinelSlots -> Melee -> Ranged composition, as preserved production callers; Unity/native hook invocation not executed"
+  },
+  "full_dependency_stack": {
+    "passed": true,
+    "checkedAtUtc": "2026-10-11T01:23:23.6501060Z",
+    "SE": "2.14.1.0",
+    "BepInEx": "v5.4.23.5",
+    "verified_executable_members": 276
+  },
+  "protected_files": 4553,
+  "preserved_animation_rows": 62832,
+  "preserved_texture_pairs": 25,
+  "corrected_entries": 3584,
+  "game_acceptance": "pending author",
+  "launched_game": false
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "sentinel_r82_install/1",
+  "installed": true,
+  "at": "2026-10-10T20:23:38.487567-05:00",
+  "version": "0.1.66.1",
+  "runtime_dll_version": "0.1.66 unchanged",
+  "runtime_dll_sha256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "source_commit": "9e20520264a7682a84cd65ac5201e996fd3c6852",
+  "candidate_receipt_commit": "065a470b3c5a37c095b544a515f983c22b6c933f",
+  "approved_scene": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+  },
+  "backup": "<game>/BepInEx/plugins_archive/sentinel-dig-r82-20261010-202304",
+  "files": [
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/info.json",
+      "before": "6819449b0119521c5865a4d132fb916863acbf80152b9b95bf5f22b3033e223f",
+      "sha256": "415fff1eda51dd8891892b57e7807844a847aa5217cf9f97244d1175883fdd40"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/frames.tsv",
+      "before": "793d06aa9a2ffe4bda234ecf786903bd5d2f9f455182ddfdeddae9b7b46c37da",
+      "sha256": "baf914e6fa5f0bff54f62980e5836d6472fa01cf109e00e2153651c181a0b51c"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/manifest.json",
+      "before": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14",
+      "sha256": "439c59926a614dd4311a5f89d81d21f63c0748313f43a6dfd3b0a8bb371e71a4"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/coverage.json",
+      "before": "a606898f558aa4c6f4caf0fc2279290a3508cf1e5b1bd42d1be51d462612271d",
+      "sha256": "5dc3a952e7ec05003bd0418a910eb18d39e5686e82c7346e4673ef3c2317defa"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r82.json",
+      "before": null,
+      "sha256": "cbd77a0a29fff4534f9558f4035d3e373288b2a64228bbd0d4898b7ec9a3b6a4"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page25.png",
+      "before": "95fd681cfb7494ac4532ae4a48299e1c0d2ddbce029eada4c051d3434225f76c",
+      "sha256": "f6d7358a8a5dd61be364d62d45ef64b4dd55ec24cc0ffc437502d26d52c2aa0a"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page25_m.png",
+      "before": "ee3eb766e20146447d48adac1a8bbbda27cc33024ee1a484c33226628363337c",
+      "sha256": "6db6bcd3208a863f0e5a386b99d1c7e3d1e54a9b714e8fa48c1ba29995f773a4"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page26.png",
+      "before": "227cf0f5ada91977de0381161f2c48458091a7d3d91a2e6b678d835a02d06f3f",
+      "sha256": "ab43c4f95e34b8a63f2b34b05587d9fed162e20cbfecf3b6c1f2b5d89157d788"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page26_m.png",
+      "before": "cd7e9485a7bc84347a584471ea23abe354f8c07f144f0f7d895d575e97c32a8c",
+      "sha256": "1248b9678e732023b809c827bb7ef1bd2c18a4dd9b88375a1b35b3400918ae51"
+    }
+  ],
+  "protected_files": 4553,
+  "whole_abi": {
+    "Targets": 26,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "dig_frames": 3584,
+  "preserved_animation_rows": 62832,
+  "preserved_texture_pairs": 25,
+  "game_acceptance": "pending author",
+  "launched_game": false
+}

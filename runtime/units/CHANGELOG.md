@@ -695,3 +695,8 @@ Correct native retained-image draw/aim/release/decision handoffs. Preserve appro
 Correct native retained-image draw/aim/release/decision handoffs. Preserve approved animations/native timing/walking/audio/atlas. Sentinel paid contract20gold/bow/leather; companion recipe17000HP and16/14 melee. Author live acceptance pending.
 
 Installed2026-10-08:0.1.58 froma37dcd6c88a2 onofficialSE2.14.1;112056 installed routing/407 production/compiled values andwhole23-assembly ABI pass.20gold/bow/leather,17000HP,16/14melee;4273 protected files/atlas preserved. Exact rollback andreceipt recorded;no game launch,liveauthor QA remainsopen.
+## 0.1.66.1 Sentinel R82 installed (2026-10-10)
+
+- Install approved rear-left belt axe attachment for64-pose dig/reverse filling, seven shield patterns/eight facings. Retain actual Vanguard0.1.66 DLL and all62832 other animation rows/25 texture pairs; reviewed atlas unchanged.
+- Supersedes uninstalled0.1.60.4 plan after concurrent Vanguard install. Fresh full dependencies/whole-install ABI/compiled selectors and protected-file checks pass; exact predecessor rollback in art/sentinel/game_ready_r82/install_receipt.json. Author in-game acceptance pending.
+

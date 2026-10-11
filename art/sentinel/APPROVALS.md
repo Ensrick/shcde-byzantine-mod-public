@@ -52,3 +52,5 @@ Author: "THat's good, let's see it in-game now." Approved complete accelerating 
 
 
 2026-10-08 R76 chained shots: author "Ok good, let's get it in-game" approves shown complete two-shot level/four-view current-look preview at commit 2eb16b7d655828a81a6a117dec8427b2aeeb2847 and authorizes export/install. See review/chained_shots_r76/approval.json for frozen media. This is source approval, not acceptance of a future installed runtime.
+2026-10-10 R81 v3 equipped dig AUTHOR-APPROVED: “Looks good, let's get the corrected digging animation in-game.” The rear-left belt axe follows the protected R47/R79 body and equipment motion. Exact scene and words: review/dig_belt_axe_r81/approval.json. R82 art package0.1.66.1 installed; native fill reverses this corrected bank. Existing approvals credited; author in-game acceptance pending.
+

@@ -1,7 +1,7 @@
 {
   "schema": "sentinel_current_dig_review/1",
   "date": "2026-10-10",
-  "state": "FINAL",
+  "state": "INSTALLED",
   "request": "I just realized the axe isn't moving with him. It's not attached during this animation.",
   "body_motion_authority": "art/shared_motions/banks/dig_r47_approved.json",
   "body_motion_author_approved": true,
@@ -16,20 +16,19 @@
   "saved_checks": "art/sentinel/review/dig_belt_axe_r81/out/saved_v3_checks.json",
   "contact_regression": "art/sentinel/review/dig_belt_axe_r81/out/native_guard.json",
   "preserved_motion_samples": 769,
-  "installed": false,
+  "installed": true,
   "remaining": [
-    "Complete corrected sprite bank export and review",
-    "Closed-game guarded installation",
-    "Author live acceptance"
+    "Author in-game review of corrected dig/fill and action transitions"
   ],
-  "export": "art/sentinel/game_ready_r80/candidate_receipt.json",
-  "version": "0.1.60.3",
-  "installation": "art/sentinel/game_ready_r80/install_receipt.json",
+  "export": "art/sentinel/game_ready_r82/rebased_candidate_receipt.json",
+  "version": "0.1.66.1",
+  "installation": "art/sentinel/game_ready_r82/install_receipt.json",
   "installed_source": {
-    "path": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
-    "sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
   },
-  "installed_version": "0.1.60.3",
+  "installed_version": "0.1.66.1",
   "retained_approval": "R79 body, shovel/dirt, hidden bow and fitted shield; axe attachment acceptance reopened",
-  "approval": "art/sentinel/review/dig_belt_axe_r81/approval.json"
+  "approval": "art/sentinel/review/dig_belt_axe_r81/approval.json",
+  "installed_runtime_dll_version": "0.1.66 unchanged"
 }
