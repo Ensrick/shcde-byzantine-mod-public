@@ -1,0 +1,217 @@
+{
+  "schema": "sentinel_dig_axe_r81/1",
+  "state": "PROPOSED",
+  "candidate": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+  },
+  "protected_source": {
+    "path": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
+    "sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
+  },
+  "source_commit": "bf8a4e8b99cd923e08d930591a6603e7211f5390",
+  "evidence": [
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/build_v3_receipt.json",
+      "sha256": "11c9d7208b04a223abaea9d93fe5aef105616d7e9fb5547695e6c61944c9947a"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/saved_v3_checks.json",
+      "sha256": "dab7fb4f045e02f3c4e3f6301eff0b1c54a7d540e115b704ce09591dc6be5acd"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/native_guard.json",
+      "sha256": "44d67b01f79117366f5fbd1f9c27f1f6e2bbf66f11fb2987cfa545fbd7fd110d"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/review_media.json",
+      "sha256": "dbfe74b90c65b393787aa1dce300ae3e0ed747232cd097df61471898f8028929"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/visual_review.json",
+      "sha256": "f26c115dbe128ca3734b991c15198e20476e8d520c388c3f84764bf4ea927c45"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/alternate_belt_fit.json",
+      "sha256": "fb50b7a94e3d7918cbc47ec739dd25848790a56345e5b45820c3a47ed0c516e3"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/loop_v3/render_manifest.json",
+      "sha256": "49441277266a8594af0613e0000eec792658867eec3b4734699e673c551f6881"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/case.json",
+      "sha256": "c07886020d858a0dbeff1d34d63c90d3753f59d584ec2ebe9900a33e23332678"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/build.py",
+      "sha256": "d2769945e9dd7c6f050a431cf863fc690455d0d7d09c9c890abb0e0d788e060a"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/verify.py",
+      "sha256": "c5e49c32a2e67dc79a85b925f903d193d02c45e1672961487e71abd411d5f39e"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/mount.py",
+      "sha256": "51e0017f4245ada63fe26f2da2dc1dc30c375ad3ee0f05fe879b409a20a80455"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/native_guard.py",
+      "sha256": "9bcc6cd96b04f6046a22fd39accec54d5aa73d5c276b28f9f872267b6d5f047c"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/render_review.py",
+      "sha256": "4b076889499ebc355f919dc303b306be7bcf3885c4e2f793db671cc554c42329"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/assemble_review.py",
+      "sha256": "67b5c945ca10cccd8a2fcafd05514edc2915e2db5f04736d7dba739126f820a3"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/render_review.py",
+      "sha256": "0d792d7d8946454656f415846102a041a80a1c6bc5750af662db17873b45d53c"
+    },
+    {
+      "path": "art/hoplite/actions/dig_r20/prod_render.py",
+      "sha256": "743fd6cdb488449a6488526927f45f69fe3c20ce7671368328d128af464d3cb1"
+    },
+    {
+      "path": "art/hoplite/sprites/candidates/sleeve_match/sprite_config.candidate.json",
+      "sha256": "9d64b4449e1a4a34f9242a90c001d210d8f6e6d22cd9dcf62c8793c2d62caed9"
+    },
+    {
+      "path": "art/sentinel/review/dig_back_shield_r79/cycle.json",
+      "sha256": "9406849bc6d4f9c421b91f6001fed2d1d94a7f9ce4d4e56cf6af5a8025d3c0bf"
+    },
+    {
+      "path": "art/hoplite/sprites/render_sprites.py",
+      "sha256": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8"
+    },
+    {
+      "path": "art/sentinel/game_ready_r66/render.py",
+      "sha256": "a53428e3c038e12875cb1128b0f1cf1be9427daa374ab6672664e171337ebeb4"
+    },
+    {
+      "path": "art/sentinel/review/belt_axe_rest_r61/anchor_r61.json",
+      "sha256": "48837e96022f0d60ad91712fd289a3a71cad89f6df8c76b33da0ddb25577f33d"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/sentinel_dig_belt_axe_r81.gif",
+      "sha256": "c54ee752b5f5311d2beee6b02bdf6f048d2ff4c76de370d1c3cc1b08973ad0a8"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/sentinel_dig_game_r81.gif",
+      "sha256": "be4bc98dd7625cab6de52a6038bd091ff70ad4043fcfd41a6d9fd81b27c82dac"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/sentinel_dig_axe_close_r81.gif",
+      "sha256": "b9f6287e1f15237e27b74f5930add404b3909b20cba1b6e65bd86736bda9e8d4"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/sentinel_dig_game_speed_r81.gif",
+      "sha256": "121a9026f4ee086aa179715bccb426c8e2d57d0195e10e27c62c71a11e37ef89"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/before_after.png",
+      "sha256": "e3d0a57cf78ce5e69b7fc01e6e34680fcc2c5e8b77bd7087ddf4d63c518010ba"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_01.jpg",
+      "sha256": "4514a5cb950b9a9277d1307df69c96939e019319125253cddb11b51ba13a5966"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_02.jpg",
+      "sha256": "408c5d537b3f656c0c75c8e9da8889a11eae25610147c1b1cd010c2633fbb521"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_03.jpg",
+      "sha256": "2dda663bc5c8b4c97320d652e4d62308aa9ea1df707a13dfed162e4becb2e2f6"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_04.jpg",
+      "sha256": "fe828b3bae9f08fb41c02fe73084275c222e558faed81df0707aeacae32682dd"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_05.jpg",
+      "sha256": "249533a85c51c8b4a872c889431d979851dd40a614c4a2e4cb0548e48264a452"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_06.jpg",
+      "sha256": "2996c9136b7e590e4edec09543c951755210f09842e4ed54612f78c6b48bb2e6"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_07.jpg",
+      "sha256": "bbdd2320a11e015e1a03da0919337d9c4387cc4dccd5486561ba69adc405a128"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_08.jpg",
+      "sha256": "78d612183c99d9a20bb6c9627417987a246167bab469090d426fe28878f7a25a"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_09.jpg",
+      "sha256": "1f8cf7dc8fbe96fcc7e93c07c439c0872836f5349bac924b19a84aa6c655244e"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_10.jpg",
+      "sha256": "5da78005552b59bc6b1cce32b762aa0bae6b3ff00cb78088d6e0beb98e7f9318"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_11.jpg",
+      "sha256": "c28563575bb5df96dfda9ad6952e8a4b8cd695a870b8b3ae861e107afdbf8977"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_12.jpg",
+      "sha256": "cc320d04a9d7ccbfa0f355392954f07e2739d45c0526b0d6dd60aea75c40c748"
+    },
+    {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/all_time_sheets/all_times_13.jpg",
+      "sha256": "03a086958cae44f39b5d273d05080d21128b6f739c92153a56b0e9fd7e8bdeb1"
+    }
+  ],
+  "visual_review": {
+    "reviewer": "Codex primary agent; own visual/technical audit, not independent review",
+    "date": "2026-10-10",
+    "complete_loop_inspected": true,
+    "method": "Opened all thirteen complete native contact sheets, 97 times across left/back/game views, plus matched fixed-camera before/after and decoded GIF spot samples. The GIF preserves96 frames and3.2-second source timing.",
+    "sampled_times": 97,
+    "native_views": 3,
+    "native_images": 291,
+    "sheets_opened": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "observations": [
+      "Axe hangs at rear-left belt and follows torso/belt movement through press, lift, toss, recovery and exact starting pose.",
+      "Downward haft stays beside the free hip; no visible axe/arm/shovel/shield/quiver crossing in the inspected frames.",
+      "Original source body, fists, shovel, dirt, back shield, quiver and hidden bow remain unchanged; this is also covered by the saved scene preservation check.",
+      "Cycles helmet/shield/cloth appearance and palette retain the approved source look; decoded GIF samples retain dark equipment and leg shading."
+    ],
+    "limits": [
+      "Three fixed review angles and97 sampled times, not a continuous collision proof or all eight sprite facings.",
+      "Axe was deliberately moved to the free hip for digging. Transition into/out of this stow position has not been authored or game tested.",
+      "No corrected sprites exported or installed; author3D approval and exact installed game verdict remain pending."
+    ],
+    "author_approved": false,
+    "installed": false
+  },
+  "author_approved": false,
+  "installed": false,
+  "scope": "Axe rigid attachment/fitting only, stowed at rear-left belt for unchanged complete digging. Other actions remain unchanged. Runtime/atlas update not performed.",
+  "remaining": [
+    "Exact-source author multi-angle 3D approval",
+    "Seven shield/eight facing existing64-pose bank replacement",
+    "Closed-game committed atlas-only guarded install/rollback",
+    "Author live acceptance"
+  ]
+}

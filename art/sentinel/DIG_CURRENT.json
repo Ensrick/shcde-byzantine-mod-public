@@ -1,27 +1,35 @@
 {
   "schema": "sentinel_current_dig_review/1",
   "date": "2026-10-10",
-  "state": "installed_author_game_review_pending",
-  "request": "No need to show the bow, his shield is floating",
+  "state": "correction_3d_review_pending",
+  "request": "I just realized the axe isn't moving with him. It's not attached during this animation.",
   "body_motion_authority": "art/shared_motions/banks/dig_r47_approved.json",
   "body_motion_author_approved": true,
-  "receiver_equipment_author_approved": true,
-  "case": "art/sentinel/review/dig_back_shield_r79/case.json",
+  "receiver_equipment_author_approved": false,
+  "case": "art/sentinel/review/dig_belt_axe_r81/case.json",
   "candidate": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+  },
+  "review": "art/sentinel/review/dig_belt_axe_r81/README.md",
+  "preview": "art/sentinel/review/dig_belt_axe_r81/out/sentinel_dig_belt_axe_r81.gif",
+  "saved_checks": "art/sentinel/review/dig_belt_axe_r81/out/saved_v3_checks.json",
+  "contact_regression": "art/sentinel/review/dig_belt_axe_r81/out/native_guard.json",
+  "preserved_motion_samples": 769,
+  "installed": false,
+  "remaining": [
+    "Exact-source author multi-angle 3D approval",
+    "Seven shield/eight facing existing64-pose bank replacement",
+    "Closed-game committed atlas-only guarded install/rollback",
+    "Author live acceptance"
+  ],
+  "export": "art/sentinel/game_ready_r80/candidate_receipt.json",
+  "version": "0.1.60.3",
+  "installation": "art/sentinel/game_ready_r80/install_receipt.json",
+  "installed_source": {
     "path": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
     "sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f"
   },
-  "review": "art/sentinel/review/dig_back_shield_r79/README.md",
-  "preview": "art/sentinel/review/dig_back_shield_r79/out/sentinel_dig_back_shield_r79.gif",
-  "saved_checks": "art/sentinel/review/dig_back_shield_r79/out/saved_checks.json",
-  "contact_regression": "art/sentinel/review/dig_back_shield_r79/out/contact_regression.json",
-  "preserved_motion_samples": 769,
-  "installed": true,
-  "remaining": [
-    "Author in-game dig/fill acceptance"
-  ],
-  "approval": "art/sentinel/game_ready_r80/approval.json",
-  "export": "art/sentinel/game_ready_r80/candidate_receipt.json",
-  "version": "0.1.60.3",
-  "installation": "art/sentinel/game_ready_r80/install_receipt.json"
+  "installed_version": "0.1.60.3",
+  "retained_approval": "R79 body, shovel/dirt, hidden bow and fitted shield; axe attachment acceptance reopened"
 }

@@ -1,0 +1,57 @@
+{
+  "source": "art/sentinel/review/dig_back_shield_r79/out/Sentinel_Dig_Back_Shield_R79.blend",
+  "source_sha256": "94a5c20741a5f866f7115bef9cf1cdfcef5f4896b458c8439ccb811a0aceca1f",
+  "candidate": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+  },
+  "axe": "Sentinel_Belt_Axe",
+  "rig": "Shared_Humanoid_CC0_Rig",
+  "anchor_reference": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/alternate_belt_fit.json",
+    "sha256": "fb50b7a94e3d7918cbc47ec739dd25848790a56345e5b45820c3a47ed0c516e3"
+  },
+  "armor": "Byzantine_Quilted_Cuirass",
+  "anchor_triangle": [
+    14,
+    15,
+    63
+  ],
+  "rel": [
+    [
+      0.9662359952926636,
+      -0.07427305728197098,
+      0.24672219157218933,
+      -0.07849204540252686
+    ],
+    [
+      -0.25750595331192017,
+      -0.3113940954208374,
+      0.9147264957427979,
+      -0.3236522674560547
+    ],
+    [
+      0.008888401091098785,
+      -0.9473738074302673,
+      -0.3200058937072754,
+      0.18467466533184052
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "loop_z": 0.45,
+  "baseline_red": {
+    "max_pivot_error_m": 0.5139430881627377,
+    "max_world_movement_m": 0.0
+  },
+  "hanging_mount": {
+    "pivot_preserved": true,
+    "downward_outward_lean_deg": 12
+  },
+  "author_approved": false,
+  "installed": false
+}

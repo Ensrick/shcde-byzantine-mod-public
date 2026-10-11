@@ -5,7 +5,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 H=Path(__file__).resolve().parent;ROOT=H.parents[3];OUT=H/'out'
 sys.path.insert(0,str(H));from mount import hanging
-receipt=json.loads((OUT/'build_v2_receipt.json').read_text())
+receipt=json.loads((OUT/'build_v3_receipt.json').read_text())
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 spec=importlib.util.spec_from_file_location('_axe_contact',ROOT/'art/hoplite/actions/dig_natural_arms_r38/inspect_motion_stow_reference.py')
 helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
@@ -62,5 +62,6 @@ result={'passed_attachment':True,'baseline_red':receipt['baseline_red'],'reopene
         'contacts':contacts,'contacts_sample_count':len(contacts),'contact_objects':[o.name for o in other],
         'contact_coverage':'97 actual evaluated meshes at sampled whole and intermediate action phases; triangle crossings only, not continuous freedom or containment proof.',
         'rows':local_rows,'author_approved':False,'installed':False}
-(OUT/'saved_v2_checks.json').write_text(json.dumps(result,indent=2)+'\n')
+(OUT/'saved_v3_checks.json').write_text(json.dumps(result,indent=2)+'\n')
+assert not any(r['crossings'] for r in contacts), 'Saved candidate retains evaluated axe crossings'
 print('R81_SAVED_CHECKS',maximum_pose,maximum_props,maximum_mount,maximum_pivot,'contact_samples_with_crossings',sum(bool(r['crossings']) for r in contacts),flush=True)

@@ -1317,3 +1317,4 @@ Keep the shown R16 colour pass: author "Ok, that's good." Native red gain1.40 an
 ## Cataphract matching scale barding (2026-10-10)
 
 The full scale-mail rider variant must use matching scale-mail horse armor. Lamellar riders keep their lamellar horse armor. Preserve the current horse armor coverage, leather-lined seams, saddle opening and team-colored tack. Source: author request2026-10-10; native appearance candidate at art/cataphract/review/horse_scale_r91/.
+2026-10-10 Sentinel dig equipment requirement: stowed axe must stay attached and move with the soldier through the digging/filling cycle. Author report: "I just realized the axe isn't moving with him. It's not attached during this animation." Preserve approved body/shield/tool motion while correcting the attachment; new fitting approval remains separate.

@@ -1,0 +1,36 @@
+{
+  "offline_passed": true,
+  "fixtures": [
+    {
+      "case": "actual_unapproved_source",
+      "rejected": true,
+      "reason": "Corrected attachment awaits author 3D review"
+    },
+    {
+      "case": "empty_equipment_contacts",
+      "rejected": true
+    },
+    {
+      "case": "mesh_contact",
+      "rejected": true
+    },
+    {
+      "case": "lost_attachment",
+      "rejected": true
+    },
+    {
+      "case": "missing_native_phases",
+      "rejected": true
+    },
+    {
+      "case": "failed_preservation",
+      "rejected": true
+    },
+    {
+      "case": "changed_candidate",
+      "rejected": true
+    }
+  ],
+  "author_approved": false,
+  "scope": "Real pending approval and in-memory corruption checks of the scoped export gate; no fabricated author verdict and no file mutation."
+}
