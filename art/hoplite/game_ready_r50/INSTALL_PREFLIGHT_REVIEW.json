@@ -1,0 +1,15 @@
+{
+  "schema": "hoplite_r50_install_preflight_review/1",
+  "finding": "Exact committed receipt gate rejected CRLF working bytes against LF Git blob.",
+  "failed_installer_source": "9fd6e0f752e3c5fd0b8bf8bad18d9250bcdb463c",
+  "game_writes_before_failure": false,
+  "gate_changed": false,
+  "semantic_json_changed": false,
+  "working_crlf_count": 1103,
+  "working_sha256": "7b4cf0d1565e1db1de5ef1feaa23a294e191c650c1184ff59f7a2af7fec824af",
+  "committed_sha256": "4ad6295af714f00c5839b8cb46f0500b42c08d48355f548ba55dbd2b38f03566",
+  "failed_log_sha256": "bde95911aedcef137391371223d7f1f775965019f60cab13824fdef324cf90e4",
+  "correction": "Write only owned working receipt from exact committed blob; preserve guard and failed log.",
+  "regression_red": true,
+  "regression_green": true
+}

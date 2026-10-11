@@ -1,0 +1,685 @@
+{
+  "schema": "hoplite_game_ready_checks/1",
+  "partial": false,
+  "appearances": 14,
+  "frames": 99092,
+  "tracks_checked": 112,
+  "decoded_variant_texture_bytes": 9485156352,
+  "checks": "exact slots; every PNG decoded; page/table SHA-256; matching color/mask alpha; team mask present; finite pivots; exact PPU; packer pixel round-trip receipt; complete inventory SHA-256; default plain copy; stable appearance index",
+  "game_tested": false,
+  "tracks": [
+    {
+      "appearance": "chi_rho_black",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_black",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_black",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_black",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_black",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_black",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_black",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "chi_rho_black",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "chi_rho_clean",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_clean",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_clean",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_clean",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_clean",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_clean",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "chi_rho_clean",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "chi_rho_clean",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "crescent_star_black",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_black",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_black",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_black",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_black",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_black",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_black",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "crescent_star_black",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "crescent_star_clean",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_clean",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_clean",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_clean",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_clean",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_clean",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "crescent_star_clean",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "crescent_star_clean",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "flower_border_black",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_black",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_black",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_black",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_black",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_black",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_black",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "flower_border_black",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "flower_border_clean",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_clean",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_clean",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_clean",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_clean",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_clean",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "flower_border_clean",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "flower_border_clean",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "four_discs_cross_black",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_black",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_black",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_black",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_black",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_black",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_black",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "four_discs_cross_black",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "four_discs_cross_clean",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_clean",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_clean",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_clean",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_clean",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_clean",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "four_discs_cross_clean",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "four_discs_cross_clean",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "plain_black",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_black",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_black",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_black",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_black",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_black",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_black",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "plain_black",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "plain_clean",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_clean",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_clean",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_clean",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_clean",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_clean",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "plain_clean",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "plain_clean",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "scalloped_star_black",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_black",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_black",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_black",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_black",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_black",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_black",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "scalloped_star_black",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "scalloped_star_clean",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_clean",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_clean",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_clean",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_clean",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_clean",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "scalloped_star_clean",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "scalloped_star_clean",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "tetragrammatic_cross_black",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_black",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_black",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_black",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_black",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_black",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_black",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "tetragrammatic_cross_black",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "tetragrammatic_cross_clean",
+      "track": "body_pikeman",
+      "frames": 1270,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_clean",
+      "track": "body_pikeman_alert",
+      "frames": 240,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_clean",
+      "track": "body_pikeman_rest",
+      "frames": 256,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_clean",
+      "track": "body_pikeman_dig",
+      "frames": 480,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_clean",
+      "track": "body_pikeman_run",
+      "frames": 128,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_clean",
+      "track": "body_pikeman_ladder",
+      "frames": 96,
+      "pages": 1
+    },
+    {
+      "appearance": "tetragrammatic_cross_clean",
+      "track": "body_pikeman_attack",
+      "frames": 2304,
+      "pages": 2
+    },
+    {
+      "appearance": "tetragrammatic_cross_clean",
+      "track": "body_pikeman_combat",
+      "frames": 2304,
+      "pages": 2
+    }
+  ],
+  "assets_sha256": "5c35ddfbf17fc3c41d90d43b44940979c7fa7b1ef8bee9ee809733aea591bb4b"
+}

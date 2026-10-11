@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "preserved_methods": 554,
+  "changed": [
+    "ByzantinePreview.HopliteAppearance::ForGlobal",
+    "ByzantinePreview.HopliteDigSequence::IsCompleteAtlas",
+    "ByzantinePreview.PreviewCatalog::.cctor",
+    "ByzantinePreview.SpriteSwap::Refresh",
+    "ByzantinePreview.SpriteSwap::SetBodySpriteHook"
+  ],
+  "added": [
+    "ByzantinePreview.HopliteDigSequence::DenseSlot",
+    "ByzantinePreview.HoplitePlacement::TryReadDig",
+    "ByzantinePreview.SpriteSwap::TryDigSlot",
+    "ByzantinePreview.SpriteSwap::RefreshDigTrack"
+  ],
+  "baseline_sha256": "3655b786b7e903e75d471c35f2b2dbb4787428a950478a12b78dd20e5a24798c",
+  "candidate_sha256": "78cadf0ede2036075f05c6154f9caf2df56f2f670c829b241719f388cdb62107",
+  "native_writes_added": false
+}
