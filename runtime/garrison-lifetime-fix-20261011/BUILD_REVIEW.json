@@ -1,0 +1,220 @@
+{
+  "schema": "garrison_durable_owner_review/1",
+  "recordedAt": "2026-10-11T18:56:45.397641-05:00",
+  "state": "PROPOSED; committed build and independent review PASS; not installed",
+  "sourceCommit": "5f2c7498293f185c435f32cbae77f5f54cc5dfff",
+  "candidate": {
+    "source": "ByzantineSdk.dll",
+    "target": "BepInEx/plugins/ByzantineSdk/ByzantineSdk.dll",
+    "sha256": "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0",
+    "replaces": "c0c1fa7b4e082640d6390629e4df2bcc7194b9a235cf586908e3363143b729a9",
+    "version": "1.0.0.3",
+    "sourceCommit": "5f2c7498293f185c435f32cbae77f5f54cc5dfff"
+  },
+  "sourceBindings": {
+    "runtime/garrison-lifetime-fix-20261011/ProbeTool.csproj": {
+      "blobSHA256": "7bea677b3ec27b0b3d9926c06be49a2693028d6e74975c1ddc0a8515632c51f0",
+      "exportSHA256": "c79147c32c3920824d3f9ed2b88bcb6323e21ac850d4637ee9010e43110a74d9"
+    },
+    "runtime/garrison-lifetime-fix-20261011/Program.cs": {
+      "blobSHA256": "a17602d80bc236242380d741d69013ab7093ab1a08cdfadf9af818c258da6914",
+      "exportSHA256": "bcaae0c5c2031e67643c781091aea7da408e551862ef3dc9ea2c471da739e629"
+    },
+    "runtime/garrison-lifetime-fix-20261011/recipe.json": {
+      "blobSHA256": "a591f283c141966227ea1165a8b471689a09f252df873f5438c22b503d50aa5d",
+      "exportSHA256": "b42f671c457fd11f9d98292c2681c6c6d1c7dea3867cf7e56cc73f1f3413e9b7"
+    },
+    "runtime/garrison-lifetime-fix-20261011/PersistentOwner.csproj": {
+      "blobSHA256": "1b8c7992a7e7b5a918b79041ba34f8ab08feafa2b65f515d798fc7fd9a7b52a3",
+      "exportSHA256": "f5a80d846dad2af8071a0dc2012fe6724bd0fa621931dd6011cef9696f5bae6c"
+    },
+    "runtime/garrison-lifetime-fix-20261011/PersistentOwner.cs": {
+      "blobSHA256": "e532181a4ae4f79a8fa3671d9214b6f19316f7c0784b504c3f81a8db925e1fa5",
+      "exportSHA256": "7aa7ebf01ffe6c0d2bb71241f1eef1ccec62ec9be39e1ee780d9519736403936"
+    },
+    "runtime/garrison-lifetime-fix-20261011/LifecycleReplay.csproj": {
+      "blobSHA256": "fe4c67556c54d7b46ed37e0357c5d2225819726b84a85f3658c51cf7f419ed71",
+      "exportSHA256": "976837804922ddb8f272697d7aea99e597171cfec3a93936d5b8950663ebc536"
+    },
+    "runtime/garrison-lifetime-fix-20261011/LifecycleReplay.cs": {
+      "blobSHA256": "1d334e549dfea552a107e9dc2de92de9fcf31f50f9025f6546e63e8ae14e912e",
+      "exportSHA256": "ef27d8d28bc1e7afa9ac1d09517a8d26203f54bf783bc1557747a1046aea2927"
+    },
+    "runtime/garrison-lifetime-fix-20261011/release.py": {
+      "blobSHA256": "9789c31acb9cd1e1ded787822b1c2947e1567612ca2a4219d3fd6cf9c2f2ba2c",
+      "exportSHA256": "2bb86528de1f0282d937f03ffa104a0d41db7b3d0a3d10ce7fb4907e3ddde39d"
+    },
+    "runtime/garrison-lifetime-fix-20261011/README.md": {
+      "blobSHA256": "7610dc208664d62cf08548570d6a378277c908bdc525a9669d10acaf904a33b0",
+      "exportSHA256": "60bb034bbe698add342fef93efc668ecd8f4e3f05afd026b49f3965f3c75951b"
+    },
+    "runtime/garrison-lifetime-fix-20261011/INCIDENT.md": {
+      "blobSHA256": "f9793fb1e9bc785e4acd34a39d581191defb93d9b8df7ccf252f9da0550f1393",
+      "exportSHA256": "fa768cf745cd75799673d91b535c88fdb54a97068b0012882ec6d84078655308"
+    },
+    "runtime/garrison-lifetime-fix-20261011/CHANGELOG.md": {
+      "blobSHA256": "7e46262599520b4fb572aaf1eacf1fefe43cd4c1ecf29afc34f9cbcb9d0b8dbc",
+      "exportSHA256": "d726cdaeb52458883a8bfff15b646b79dc6f9ad429861b13ec3aa13169b5a47a"
+    },
+    "runtime/garrison-editor-20261011/ConsumerAudit.csproj": {
+      "blobSHA256": "37f6232511b6d94bdb9cb89e78d3148d6fd9a40a87407c80c8686c2439c207dd",
+      "exportSHA256": "13768aa51a270d48e7db3ea3ab0c6d381689ca6e6a314328574fe601801813f4"
+    },
+    "runtime/garrison-editor-20261011/ConsumerAudit.cs": {
+      "blobSHA256": "1a657983ca19d0dca67c84d7ca7f316aa8acb1ffc99f3195bf1244a96dfef2f8",
+      "exportSHA256": "f0b053b33931705500d065f6f27ec6fbee1d2cff214cb651e99b911ea855fe9a"
+    },
+    "runtime/garrison-editor-20261011/RuntimeProbe.csproj": {
+      "blobSHA256": "bc3bdac4e8a37cb26cd08598e2e42239a2a66fe8b2b2ebc34c4efefbafc28fc6",
+      "exportSHA256": "a479673a30ac82fb9a1f7ce452b855ef08ee92e06fc8ec5b5ca9973b46dcd7db"
+    },
+    "runtime/garrison-editor-20261011/RuntimeProbe.cs": {
+      "blobSHA256": "18f04bf855d3da7840ad5c1e259320897946fc2c489be941c9596153a944390d",
+      "exportSHA256": "41aaec2a5155745677a1af14fbbdee793a08bdf930b0968e94149215aa0ad19e"
+    }
+  },
+  "scope": {
+    "schema": "garrison_durable_owner_scope/1",
+    "result": "PASS",
+    "beforeSHA256": "c0c1fa7b4e082640d6390629e4df2bcc7194b9a235cf586908e3363143b729a9",
+    "afterSHA256": "ed3b4af6f37c7325a32d5561d0310a3136ae7827da0e9c077894d78175d95bd0",
+    "helperSHA256": "67b4d527fe531c89ecff7e9c8baff3d1a7ff7593fb27ef8ab0e1d0eb8679aeed",
+    "beforeVersion": "1.0.0.2",
+    "afterVersion": "1.0.0.3",
+    "changedOriginalMethods": 3,
+    "preservedMethods": 265,
+    "helperMethods": 13,
+    "allOriginalLayoutsResourcesReferencesPreserved": true,
+    "originalStaticInitializersAndFlagStoresPreserved": true,
+    "placementAPIBodiesChanged": false,
+    "hooksAdded": false,
+    "cleanupOperationsPreserved": true
+  },
+  "tests": {
+    "scope-tests": [
+      "PASS exact durable owner delta: 265 other methods, original stores/initializers/layouts/resources/references and cleanup operations preserved.",
+      "PASS rejects silent-baseline",
+      "PASS rejects foreign-method",
+      "PASS rejects owned-awake",
+      "PASS rejects cleanup",
+      "PASS rejects callback",
+      "PASS rejects helper",
+      "PASS rejects layout",
+      "PASS rejects cctor",
+      "PASS rejects version",
+      "PASS owner delta only; original flag stores, API bodies, static initializers, initialization and cleanup operations protected; controlled-boundary CLR tests supply lifecycle coverage."
+    ],
+    "lifecycle-baseline": [
+      "BASELINE_RED TRANSIENT_SHELL_DESTROYED_SDK_HOOKS availability=0 callbacks-removed=1 native-dispose=1"
+    ],
+    "lifecycle-candidate": [
+      "CANDIDATE_GREEN 43 actual CLR lifecycle assertions: immediate/delayed library, dead shell, original cleanup route once, allocation/partial failure, duplicate/no resurrection, logger/native failure, callback exception/finally and concurrent shutdown.",
+      "BOUNDARIES: Unity host allocation/dispatched callbacks are fixture-controlled; native initialization/transaction disposal and managed detour construction are stubbed. No game execution, Unity survival, real native detachment, save/load or author acceptance inferred."
+    ],
+    "mapper-before": [
+      "PASS first-attempt budget:200 actual ordinary Barracks starts+committed placements do not activate/log/count; explicit SDK entry then records availability.",
+      "PASS actual SDK StartMapperHook: six exact native results/events; native trampoline stubbed, installed R3 event delivery actual.",
+      "PASS actual SDK PlaceMapperHook:48 argument/claim/preview/mouse cases preserve exact pre/native/post and SkipOriginal; native trampoline stubbed.",
+      "PASS actual native-trampoline exception boundaries: start propagates without event; placement propagates after exactly one finally/Post.",
+      "PASS actual R3 observer failure injection: native start result and placement forwarding preserved; original error catches/finally execute.",
+      "PASS actual helper:64/200 budget, actual game/SDK MVID metadata, missing/throwing logger containment and untouched gate/native result."
+    ],
+    "mapper-candidate": [
+      "PASS first-attempt budget:200 actual ordinary Barracks starts+committed placements do not activate/log/count; explicit SDK entry then records availability.",
+      "PASS actual SDK StartMapperHook: six exact native results/events; native trampoline stubbed, installed R3 event delivery actual.",
+      "PASS actual SDK PlaceMapperHook:48 argument/claim/preview/mouse cases preserve exact pre/native/post and SkipOriginal; native trampoline stubbed.",
+      "PASS actual native-trampoline exception boundaries: start propagates without event; placement propagates after exactly one finally/Post.",
+      "PASS actual R3 observer failure injection: native start result and placement forwarding preserved; original error catches/finally execute.",
+      "PASS actual helper:64/200 budget, actual game/SDK MVID metadata, missing/throwing logger containment and untouched gate/native result."
+    ],
+    "sdk-smoke": [
+      "ByzantineSdk 1.0.0.0 against SHCDESE 2.14.1.0",
+      "PASS contract resolves at run time: R3EventHook`1.Raise(T) [internal, reflection]",
+      "PASS contract resolves at run time: BulkUnitDetours.c_game_unit_transition_hook2_c_game_player_buy_eu_mercenary",
+      "PASS contract resolves at run time: GameGlobalsManager.UnitEUGoldCostTableRVA",
+      "PASS contract resolves at run time: GameGlobalsManager.UnitEUGoodTypeCostsTableRVA",
+      "PASS contract resolves at run time: EngineInterface.threadLock [private, reflection]",
+      "PASS contract resolves at run time: MainViewModel.instance [private, reflection]",
+      "PASS OnStarted raised through SE's internal Raise reaches a subscriber (mapper 42, result 7)",
+      "PASS OnPlacement observer can claim a committed click (SkipOriginal round-trips)",
+      "ALL SDK SMOKE CHECKS PASSED"
+    ]
+  },
+  "consumerAudit": {
+    "schema": "sdk_consumer_audit/1",
+    "managedModulesScanned": 84,
+    "exactSdkHashPins": 0,
+    "consumers": [
+      {
+        "path": "BepInEx/plugins/ByzantineNaval/ByzantineNaval.dll",
+        "sha256": "d4a83d4bc73353d3d100f8ba2b41bf0e0269c29aa18c219d24d655c183f19456",
+        "references": [
+          "ByzantineSdk, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+        ],
+        "dependencies": [
+          [
+            "byzantine.sdk",
+            1
+          ]
+        ],
+        "sdkLiterals": [],
+        "exactBaselineHashPresent": false
+      },
+      {
+        "path": "BepInEx/plugins/StrongholdStaticPreview/StrongholdStaticPreview.dll",
+        "sha256": "6e40723b1347a3d8a3f44c87157c63c25ed350a3cb07607060ebeb3b4f8b567c",
+        "references": [
+          "ByzantineSdk, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+        ],
+        "dependencies": [
+          [
+            "byzantine.sdk",
+            1
+          ]
+        ],
+        "sdkLiterals": [],
+        "exactBaselineHashPresent": false
+      }
+    ],
+    "result": "PASS",
+    "boundary": "Managed assembly references/dependency attributes/SDK-named literals and exact SDK SHA byte text audited. Arbitrary computed hashes or external unindexed data are not proven absent."
+  },
+  "dependencyCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-11T23:50:45.2853865+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "beforeABI": "PASS: 30 assemblies link against SE 2.14.1.0; 6 warnings.",
+  "candidateABI": "PASS: 30 assemblies link against SE 2.14.1.0; 6 warnings.",
+  "coverage": "Actual SDK CLR lifecycle/owner and SE library event bodies with controlled detour construction, native initializer/transaction disposal and Unity host allocation. Real Unity dispatch/native detachment/save/load/gameplay and author acceptance unproven. Prior static API hook/subscription cleanup gaps preserved; no hot reload/external unload support.",
+  "independentReviewSHA256": "dfe13ff2fd82b8e9b746912dfb1523f12c0ff4aea0af37ae7763e37df8c8456c",
+  "promotionAudit": {
+    "result": "PASS focused offline guard/recovery audit",
+    "groups": 9,
+    "source": "_work/garrison-lifetime-fix-20261011/PROMOTION_AUDIT.md",
+    "boundaries": "process/lock/native ABI callbacks stubbed; no live promotion"
+  },
+  "deploymentBlocker": "Another chat holds cdt-gh5 install lock for windowless CDT engines run 2; game running. Refresh eventual stack/currency/consumer/native ABI before guarded promotion.",
+  "installedSDK": {
+    "version": "1.0.0.2",
+    "sha256": "c0c1fa7b4e082640d6390629e4df2bcc7194b9a235cf586908e3363143b729a9",
+    "liveReview": "FAILED"
+  },
+  "gameStartedByThisTask": false,
+  "liveAcceptance": "pending; issues remain OPEN",
+  "icons": "STOPPED by author"
+}
