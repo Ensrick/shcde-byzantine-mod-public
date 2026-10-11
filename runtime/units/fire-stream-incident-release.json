@@ -1,12 +1,12 @@
 {
-  "version": "0.1.61",
-  "baselineVersion": "0.1.60",
-  "baselineSha256": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
+  "version": "0.1.68",
+  "baselineVersion": "0.1.67",
+  "baselineSha256": "9773471B01A79776BFF8B180652B0914FBEF002F29AFD14050D88BC3ED96D0B9",
   "delta": [
     "FireSiphonerRange.cs",
     "FireSiphonerPlanner.cs"
   ],
-  "reason": "Repair F-07 startup coexistence using named SE Int64 planner; exercise actual production construction, registered projectile suppression and lifecycle while preserving installed mechanics and all unrelated units",
+  "reason": "Repair F-07 startup coexistence using named SE Int64 planner (fix source 23e72f29, reviewed as 0.1.61, never installed). 0.1.66/0.1.67 are IL-patched builds, so the compiled fix types are grafted into the installed 0.1.67 bytes by runtime/units/fire-graft-0.1.68; every non-Fire method/layout/reference stays byte-identical to installed 0.1.67",
   "customAttackAudio": "withdrawn; unchanged",
   "requiredScenarios": {
     "startup": [
@@ -152,5 +152,6 @@
     "production": [
       "production assets masks voices and route policies"
     ]
-  }
+  },
+  "build": "runtime/units/fire-graft-0.1.68/README.md"
 }

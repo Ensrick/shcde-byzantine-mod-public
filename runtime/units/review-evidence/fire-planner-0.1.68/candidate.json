@@ -1,0 +1,44 @@
+{
+  "schema": "fire_graft_release/1",
+  "version": "0.1.68",
+  "state": "CANDIDATE_VERIFIED_OFFLINE",
+  "baseline": {
+    "version": "0.1.67",
+    "dllSha256": "9773471B01A79776BFF8B180652B0914FBEF002F29AFD14050D88BC3ED96D0B9",
+    "infoSha256": "0C452A15B4E787CC95790F8108AB9B83171F2E5851CE3B999AEE4AB86782A05A"
+  },
+  "donor": {
+    "dllSha256": "3594BEDD44835C9A4CCE0C9FFDE0FA749629C07E6A635A8B9B9D05ABF2EB0E20",
+    "fixSource": "23e72f29faa127d6bbf4e50fb6a19485a36e4b47",
+    "frozenSource": "vanguard-game-r137-runtime/src (recorded 940052eb)"
+  },
+  "candidate": {
+    "dllSha256": "C86D8818FE18C770F77C66844A7586F878415F228D831B11F8604EDDDA3BB287"
+  },
+  "scriptExtenderSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "nativeSha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "checks": {
+    "graftSelfVerify": "PASS non-Fire identical to installed; Fire types identical to donor",
+    "scope": "PASS 872 unrelated methods / 183 type layouts preserved; no added attack audio; 19 other references exact; exact references; 26 validator checks.",
+    "scopeNote": "run with one added normalization: installed 0.1.67 plugin attribute 0.1.67 vs assembly version 0.1.66",
+    "startup": {
+      "passed": true,
+      "constructorSucceeded": true,
+      "registeredSESubject": true,
+      "startupScenarios": 93,
+      "plannerScenarios": 25,
+      "failed": 0
+    },
+    "redControlInstalled0167": "FAIL Fire Siphoner approach site already changed at 196280",
+    "incident": "PASS 4542 production-binary handoff and production-geometry assertions; live native damage/presentation pending author.",
+    "nativeRange": "PASS 6 cases",
+    "nativeBurn": "PASS 17 isolated burn/cadence cases; no game process accessed",
+    "abiCandidate": "PASS: 1 assemblies link against SE 2.14.1.0; 2 warnings (9C120, 196280 shared callable sites)",
+    "abiStack": "PASS: 27 assemblies link against SE 2.14.1.0; 5 warnings"
+  },
+  "notRun": [
+    "UnitsChecks installed-asset preflight (no asset change)",
+    "new independent review of the graft"
+  ],
+  "liveAcceptance": "pending author"
+}
