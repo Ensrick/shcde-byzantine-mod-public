@@ -1,0 +1,39 @@
+{
+  "rows": [
+    {
+      "stage": "rejected",
+      "scene_sha256": "c59d90524c10d73ffd6cae290f5fe6f7d7d8ed085c8a84f4100e05fa1abceb4d",
+      "visible_torso_vertices": 4251,
+      "source_torso_vertices": 5994,
+      "source_boot_toe_mean_bind_y": 0.17994161642773052,
+      "original_neck_continuation_faces": 0,
+      "original_head_preserved_in_scene": 123,
+      "actual_preserved_ankle_y_range": [
+        0.08750022947788239,
+        0.08750024437904358
+      ],
+      "toe_relative_to_min_ankle_y": 0.09244138694984813,
+      "toe_relative_to_max_ankle_y": 0.09244137204868694
+    },
+    {
+      "stage": "candidate",
+      "scene_sha256": "e4048d01662f90fcf312c673f19b887e1442e87c9e298208159f9e564cd38ceb",
+      "visible_torso_vertices": 5994,
+      "source_torso_vertices": 5994,
+      "source_boot_toe_mean_bind_y": 0.03386864976458986,
+      "original_neck_continuation_faces": 215,
+      "original_head_preserved_in_scene": 123,
+      "actual_preserved_ankle_y_range": [
+        0.08750022947788239,
+        0.08750024437904358
+      ],
+      "toe_relative_to_min_ankle_y": -0.05363157971329253,
+      "toe_relative_to_max_ankle_y": -0.05363159461445372
+    }
+  ],
+  "rejected_RED": true,
+  "candidate_GREEN": true,
+  "diagnostic_sha256": "c556b5adbac040fec16c4abf34c62da75f6ca027b1efff6003e347bbb2d61981",
+  "preserved_bone_inventory_sha256": "b7e41a119023bb6ab964cb833d7cd953c89ad3c921cc6db411d3e627ff3289c5",
+  "coverage": "Actual saved-native measurements from diagnose_scope.py; physical boot facing measured relative to original rest ankle, whose source rig is unchanged after save/reopen. All original torso components retained and215 original neckline faces visible. Cached measurement arithmetic only; not a new all-action/collision or independent visual audit."
+}

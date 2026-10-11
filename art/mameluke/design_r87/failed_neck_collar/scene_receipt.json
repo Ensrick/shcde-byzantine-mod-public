@@ -1,0 +1,196 @@
+{
+  "scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r87\\Mameluke_R87_Complete_Nordwar_Outfit_Neck_Review.blend",
+  "scene_sha256": "e4048d01662f90fcf312c673f19b887e1442e87c9e298208159f9e564cd38ceb",
+  "source_scene": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r85\\Mameluke_R85b_Scale_Mail_Preserved_Gold_Trim_Review.blend",
+  "source_sha256": "152297f5d3453c724f2e107bb452150a634efba847f0471701c926b705bcbefb",
+  "donor_scene": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r4\\_source\\H9_prepared.blend",
+  "donor_sha256": "89cc5ee5c865e4ffea31da0ac04f12eb568bfed6c6cd08f20c8f088bd94802b1",
+  "fit": [
+    {
+      "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+      "source_object": "Torso",
+      "source_vertices": 5994,
+      "faces": 8187,
+      "regions": {
+        "trunk": 3688,
+        "arm": 1190,
+        "shoulder": 560,
+        "leg": 556
+      },
+      "kept_vertices": 5994,
+      "weights_normalized_max_error": 1.1102230246251565e-16,
+      "materials": [
+        "Mameluke_R87_Source_Scale_Torso"
+      ]
+    },
+    {
+      "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+      "source_object": "boots",
+      "source_vertices": 5686,
+      "faces": 7520,
+      "regions": {
+        "leg": 2256,
+        "arm": 3430
+      },
+      "kept_vertices": 5154,
+      "weights_normalized_max_error": 0,
+      "materials": [
+        "Mameluke_R87_Source_Scale_boots"
+      ]
+    }
+  ],
+  "hidden": [
+    "Mameluke_Dark_Metal_Lamellar_R8",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+    "Byzantine_Mail_Front_Slit_Liner"
+  ],
+  "neck": {
+    "object": "Mameluke_R87_Original_Neck_Continuation",
+    "source": "Male_Peasant_Body",
+    "selected_vertices": 147,
+    "source_geometry_preserved": true,
+    "source_skin_weights_retained": true
+  },
+  "donor_forward": "+Y; helmet face opening and boot toes",
+  "full_donor_torso_vertices": true,
+  "checks": {
+    "original_meshes_exact": 123,
+    "original_materials_exact": 134,
+    "original_actions_exact": 24,
+    "original_rig_and_equipment_phases": 5,
+    "added_garment_surface_samples": [
+      {
+        "frame": 1,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 1,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      },
+      {
+        "frame": 19,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 19,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      },
+      {
+        "frame": 37,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 37,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      },
+      {
+        "frame": 55,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 55,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      },
+      {
+        "frame": 73,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 73,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      }
+    ],
+    "scope": "New donor garment fit and weights only. Original armor hidden reversibly. No original geometry, hand, joint, motion or material edited."
+  },
+  "reopened_checks": {
+    "original_meshes_exact": 123,
+    "original_materials_exact": 134,
+    "original_actions_exact": 24,
+    "original_rig_and_equipment_phases": 5,
+    "added_garment_surface_samples": [
+      {
+        "frame": 1,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 1,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      },
+      {
+        "frame": 19,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 19,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      },
+      {
+        "frame": 37,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 37,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      },
+      {
+        "frame": 55,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 55,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      },
+      {
+        "frame": 73,
+        "object": "Mameluke_R87_Complete_Nordwar_Coat_Sleeves_Trousers",
+        "vertices": 5994,
+        "triangles": 8187
+      },
+      {
+        "frame": 73,
+        "object": "Mameluke_R87_Complete_Nordwar_Gauntlets_Greaves_Boots",
+        "vertices": 5154,
+        "triangles": 6576
+      }
+    ],
+    "scope": "New donor garment fit and weights only. Original armor hidden reversibly. No original geometry, hand, joint, motion or material edited."
+  },
+  "author_review": "pending",
+  "installed": false
+}

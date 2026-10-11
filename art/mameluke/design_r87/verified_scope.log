@@ -1,0 +1,51 @@
+{
+  "current_scene_sha256": "4d13ee0993e4495a30eaaef60b7a005c8f7c0a63c890843fc95e2b51a8f4386b",
+  "current_neck_checks": {
+    "original_meshes_exact": 126,
+    "original_materials_exact": 138,
+    "original_actions_exact": 24,
+    "original_rig_pose_rest_exact": true,
+    "authentic_head_boundary_vertices": 31,
+    "new_neck_faces": 62,
+    "skin_top_boundary_max_error_m": 0,
+    "wrong_tunic_collar_hidden": true,
+    "neck_scope": "New neck contour loft only; original head, fists, complete outfit, rig/actions/equipment/horse untouched. Static fit only."
+  },
+  "rows": [
+    {
+      "stage": "rejected",
+      "scene_sha256": "c59d90524c10d73ffd6cae290f5fe6f7d7d8ed085c8a84f4100e05fa1abceb4d",
+      "visible_torso_vertices": 4251,
+      "source_torso_vertices": 5994,
+      "source_boot_toe_mean_bind_y": 0.17994161642773052,
+      "original_neck_continuation_faces": 0,
+      "original_head_preserved_in_scene": 123,
+      "actual_preserved_ankle_y_range": [
+        0.08750022947788239,
+        0.08750024437904358
+      ],
+      "toe_relative_to_min_ankle_y": 0.09244138694984813,
+      "toe_relative_to_max_ankle_y": 0.09244137204868694
+    },
+    {
+      "stage": "candidate",
+      "scene_sha256": "e4048d01662f90fcf312c673f19b887e1442e87c9e298208159f9e564cd38ceb",
+      "visible_torso_vertices": 5994,
+      "source_torso_vertices": 5994,
+      "source_boot_toe_mean_bind_y": 0.03386864976458986,
+      "original_neck_continuation_faces": 215,
+      "original_head_preserved_in_scene": 123,
+      "actual_preserved_ankle_y_range": [
+        0.08750022947788239,
+        0.08750024437904358
+      ],
+      "toe_relative_to_min_ankle_y": -0.05363157971329253,
+      "toe_relative_to_max_ankle_y": -0.05363159461445372
+    }
+  ],
+  "rejected_RED": true,
+  "candidate_GREEN": true,
+  "diagnostic_sha256": "c556b5adbac040fec16c4abf34c62da75f6ca027b1efff6003e347bbb2d61981",
+  "preserved_bone_inventory_sha256": "b7e41a119023bb6ab964cb833d7cd953c89ad3c921cc6db411d3e627ff3289c5",
+  "coverage": "Actual saved-native measurements from diagnose_scope.py; physical boot facing measured relative to original rest ankle, whose source rig is unchanged after save/reopen. All original torso components retained; current saved native hides the mistaken tunic collar and uses62 faces lofted from31 actual head-neck boundary points, original head unchanged. Cached measurement arithmetic only; not a new all-action/collision or independent visual audit."
+}

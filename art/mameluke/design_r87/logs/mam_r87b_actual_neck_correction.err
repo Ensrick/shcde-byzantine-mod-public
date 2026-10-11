@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r87\correct_neck.py", line 29, in <module>
+    for l in me.loops:uv.data[l.index].uv=uvs[source_ids[l.vertex_index%N]]
+                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 10
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r87/correct_neck.py', exiting.
