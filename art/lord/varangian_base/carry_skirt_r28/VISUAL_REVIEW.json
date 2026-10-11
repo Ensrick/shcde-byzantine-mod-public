@@ -1,0 +1,15 @@
+{
+  "status": "AGENT VISUAL REVIEW; AUTHOR VERDICT PENDING",
+  "candidate": "C:/CodexArtBackups/lord-varangian/carry_skirt_r28/fitted_v12/Lord_R28_Carry_Skirt.blend",
+  "sha256": "35b0a6e40f7654421dc0a25f0ce8a64c43057545aae4b40c2905287f6e3d09cc",
+  "renderer": "Native saved scene; Cycles, shared sprite lighting and team tint; cape hidden for fitting",
+  "coverage": "Four 640x720 static views; all 60 quarter and all 60 side walk frames, native 240-358 at step 2, original two-second timing. Inspected six 20-frame sheets and static views with view_image.",
+  "observations": [
+    "Mace carried near torso with bent elbows; right hand higher, left lower; fingers remain closed and both hands stay on shaft across loop.",
+    "Belt and padded waist retain their shape; skirt mounting edge does not pop through belt/padding as either leg advances.",
+    "Lower skirt panels no longer hike horizontally with the thigh. Original panel width, opening and red edge remain visible.",
+    "New source-bound sleeve caps restore shoulder continuity without the translated-rig gap. Original source sleeve seams/edge ridges remain; not a universal cloth continuity certification.",
+    "No body/arm disappearance, grasp reversal or leg color flickering seen in these views. Original walking motion is preserved."
+  ],
+  "limits": "Review of this equipped carry only. Numerical lower-skirt/pants crossings remain disclosed (255 maximum triangle pairs); not a complete garment containment pass. Cape replays hidden, new equipped solve pending. Other actions/export/install/live acceptance open."
+}

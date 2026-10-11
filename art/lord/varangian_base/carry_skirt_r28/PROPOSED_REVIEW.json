@@ -1,0 +1,6181 @@
+{
+  "status": "PROPOSED COMPLETE TWO-ANGLE CARRY/WALK REVIEW; AUTHOR VERDICT PENDING",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v12\\Lord_R28_Carry_Skirt.blend",
+  "candidate_sha256": "35b0a6e40f7654421dc0a25f0ce8a64c43057545aae4b40c2905287f6e3d09cc",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\carry_waist_r27\\candidate_v7\\Lord_R27_Carry_Waist.blend",
+  "source_sha256": "953f1d25c9faa6f2d8ac28a27b715d6ecf61f523de43147990416539aff729ee",
+  "source_commit": "f6a817f0ba",
+  "arm_fit": {
+    "source": "C:\\CodexArtBackups\\lord-varangian\\carry_waist_r27\\candidate_v7\\Lord_R27_Carry_Waist.blend",
+    "source_sha256": "953f1d25c9faa6f2d8ac28a27b715d6ecf61f523de43147990416539aff729ee",
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\arms_v9\\Lord_R28_Tucked_Carry.blend",
+    "candidate_sha256": "6d3d9f352224db00f22cc4a1230bd6c40fa96362c9969e6cf35ffe0ea1dd6e69",
+    "parameters": [
+      0.40349848881144995,
+      -0.02769964856212187,
+      1.2849560845509114,
+      1.5839861363985384,
+      0.9599309885968813,
+      0.3779347308489332,
+      0.5430580827217405,
+      -0.9634366967372263,
+      1.204984269474025,
+      -0.1765521979147856,
+      -0.20285901370133555,
+      0.28264508509165337,
+      0.004538921374470697,
+      -0.2321834757962917,
+      1.0869599886065768,
+      -0.7000000999999999,
+      -0.21567806288956995,
+      0.2834437638406537
+    ],
+    "mount_translation_y_m": 0,
+    "mount_translation_z_m": 0,
+    "clavicle_profile": {
+      "Lord_R28_Clavicle_l": {
+        "min_y": -0.5235987901687622,
+        "max_y": 0.0,
+        "rest": [
+          [
+            1.0,
+            1.3384447328235183e-08,
+            -3.552713678800501e-15,
+            0.03140000253915787
+          ],
+          [
+            -4.263256414560601e-14,
+            0.0,
+            -1.0,
+            -0.03349993750452995
+          ],
+          [
+            -1.3384468644517256e-08,
+            1.0000001192092896,
+            -1.1920928955078125e-07,
+            1.49530029296875
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "parent": "spine_03"
+      },
+      "Lord_R28_Clavicle_r": {
+        "min_y": 0.0,
+        "max_y": 0.5235987901687622,
+        "rest": [
+          [
+            1.0,
+            1.3384447328235183e-08,
+            -3.552713678800501e-15,
+            -0.03140000253915787
+          ],
+          [
+            -4.263256414560601e-14,
+            0.0,
+            -1.0,
+            -0.03349993750452995
+          ],
+          [
+            -1.3384468644517256e-08,
+            1.0000001192092896,
+            -1.1920928955078125e-07,
+            1.49530029296875
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "parent": "spine_03"
+      }
+    },
+    "clavicle_controls": {
+      "Lord_R28_Clavicle_l": [
+        0.0,
+        -0.20285901427268982,
+        0.0
+      ],
+      "Lord_R28_Clavicle_r": [
+        0.0,
+        0.2826450765132904,
+        0.0
+      ]
+    },
+    "forearm_skin_guide_points": 580,
+    "dq_calibration_error_m": 1.1438297519908814e-06,
+    "palms": {
+      "r": [
+        [
+          0.0013686939143610043,
+          -0.9999857585327551,
+          -0.00515843083109715,
+          -0.02840512648090322
+        ],
+        [
+          0.9665554906862207,
+          0.0,
+          0.2564575665179701,
+          0.09342873345618725
+        ],
+        [
+          -0.25645391418593677,
+          -0.005336921553707013,
+          0.9665417255178598,
+          -0.004809788979191414
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "l": [
+        [
+          -0.0013700967251923297,
+          -0.9999857296187,
+          0.005163660902860618,
+          0.02840447277814128
+        ],
+        [
+          0.966554789667493,
+          -2.168404344971009e-19,
+          0.2564602085525714,
+          0.09342849753764271
+        ],
+        [
+          -0.25645654876760704,
+          0.005342336469758722,
+          0.9665409965620971,
+          -0.004809835192215152
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "hands_world": {
+      "r": [
+        [
+          0.5127361556168888,
+          0.5830686942130471,
+          -0.5118917649609459,
+          -0.0751921799497959
+        ],
+        [
+          -0.7511700275025978,
+          0.5266757554395769,
+          -0.1525013513532671,
+          -0.2571672587658465
+        ],
+        [
+          0.19428147381485789,
+          0.49753810536617293,
+          0.7613213436444976,
+          1.2012667400837165
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "l": [
+        [
+          -0.43020787977310365,
+          0.6354880010378551,
+          -0.525333579548877,
+          0.08444212319949615
+        ],
+        [
+          -0.6900737744098947,
+          -0.6018044993841868,
+          -0.1628767094136292,
+          -0.20737127970914346
+        ],
+        [
+          -0.45124140718804084,
+          0.3144600098684217,
+          0.7499297212486283,
+          0.9726010140893148
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "errors": {
+      "r": {
+        "mm": 0.4438542227443069,
+        "axis_deg": 1.2100033122892335
+      },
+      "l": {
+        "mm": 0.2023056398369722,
+        "axis_deg": 0.06915662784070907
+      }
+    },
+    "guard": {
+      "status": "PASS R26 source arm/rig/fist guard",
+      "wrist_delta_from_original_bind_deg": {
+        "r": 0.0,
+        "l": 0.0
+      },
+      "coverage": "Original mesh/UV/weights, bind matrices, fingers, native hierarchy/constraints/raw bounds/no stretching, neutral wrist. Equipment/contact/complete action/cloth still require separate checks."
+    },
+    "scope": "Arm fit prototype; original source mesh/skin/rest/fist unchanged, rigid mount reseated. Original DQ guide calibrated against native skin; tight actual-geometry convex guides used, actual native surface audit remains mandatory. Full moving native checks remain required."
+  },
+  "skirt_fit": {
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v10\\Lord_R28_Carry_Skirt.blend",
+    "candidate_sha256": "e2bb56e6dcc43ba7bd03091b0e70cc2a1c555ffa3f849b8da48f278401024811",
+    "source": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\arms_v9\\Lord_R28_Tucked_Carry.blend",
+    "source_sha256": "6d3d9f352224db00f22cc4a1230bd6c40fa96362c9969e6cf35ffe0ea1dd6e69",
+    "selected_scale": 0.7,
+    "start": 0.8,
+    "finish": 0.87,
+    "upper_z_scale": 0.55,
+    "lumbar_blend_z": [
+      0.66,
+      0.73
+    ],
+    "trials": [
+      {
+        "scale": 0.88,
+        "score": 890,
+        "samples": [
+          {
+            "frame": 240,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 96
+            }
+          },
+          {
+            "frame": 255,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 98
+            }
+          },
+          {
+            "frame": 270,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 99
+            }
+          },
+          {
+            "frame": 285,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 103
+            }
+          },
+          {
+            "frame": 300,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 108
+            }
+          },
+          {
+            "frame": 315,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 103
+            }
+          },
+          {
+            "frame": 330,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 94
+            }
+          },
+          {
+            "frame": 345,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 93
+            }
+          },
+          {
+            "frame": 360,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 96
+            }
+          }
+        ]
+      },
+      {
+        "scale": 0.82,
+        "score": 452,
+        "samples": [
+          {
+            "frame": 240,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 38
+            }
+          },
+          {
+            "frame": 255,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 62
+            }
+          },
+          {
+            "frame": 270,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 59
+            }
+          },
+          {
+            "frame": 285,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 41
+            }
+          },
+          {
+            "frame": 300,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 33
+            }
+          },
+          {
+            "frame": 315,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 57
+            }
+          },
+          {
+            "frame": 330,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 70
+            }
+          },
+          {
+            "frame": 345,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 54
+            }
+          },
+          {
+            "frame": 360,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 38
+            }
+          }
+        ]
+      },
+      {
+        "scale": 0.76,
+        "score": 14,
+        "samples": [
+          {
+            "frame": 240,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 255,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 2
+            }
+          },
+          {
+            "frame": 270,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 4
+            }
+          },
+          {
+            "frame": 285,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 300,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 315,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 2
+            }
+          },
+          {
+            "frame": 330,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 4
+            }
+          },
+          {
+            "frame": 345,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 2
+            }
+          },
+          {
+            "frame": 360,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          }
+        ]
+      },
+      {
+        "scale": 0.7,
+        "score": 0,
+        "samples": [
+          {
+            "frame": 240,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 255,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 270,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 285,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 300,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 315,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 330,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 345,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          },
+          {
+            "frame": 360,
+            "contacts": {
+              "Lord_R14_Waist_Cushion": 0,
+              "Lord_R14_Belt": 0,
+              "Lord_R14_Lamellar_Torso": 0
+            }
+          }
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "frame": 240,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 241,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 242,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 243,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 244,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 245,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 246,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 247,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 248,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 249,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 250,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 251,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 252,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 253,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 254,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 255,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 256,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 257,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 258,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 259,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 260,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 261,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 262,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 263,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 264,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 265,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 266,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 267,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 268,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 269,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 270,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 271,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 272,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 273,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 274,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 275,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 276,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 277,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 278,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 279,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 280,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 281,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 282,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 283,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 284,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 285,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 286,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 287,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 288,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 289,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 290,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 291,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 292,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 293,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 294,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 295,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 296,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 297,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 298,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 299,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 300,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 301,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 302,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 303,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 304,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 305,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 306,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 307,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 308,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 309,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 310,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 311,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 312,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 313,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 314,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 315,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 316,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 317,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 318,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 319,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 320,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 321,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 322,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 323,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 324,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 325,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 326,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 327,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 328,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 329,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 330,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 331,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 332,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 333,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 334,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 335,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 336,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 337,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 338,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 339,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 340,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 341,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 342,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 343,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 344,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 345,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 346,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 347,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 348,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 349,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 350,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 351,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 352,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 353,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 354,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 355,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 356,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 357,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 358,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 359,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      },
+      {
+        "frame": 360,
+        "contacts": {
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0,
+          "Lord_R14_Lamellar_Torso": 0
+        }
+      }
+    ],
+    "protected": "Raw hem and visible panels below .80, front opening topology, UV, materials; original source-arm/fingers unchanged",
+    "scope": "Upper skirt mounting band seated below chest and inside lumbar padding. Lower panels retain a smooth blend to leg articulation. Full per-frame surface checks; author visual review pending."
+  },
+  "sleeve_filter": {
+    "source": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v10\\Lord_R28_Carry_Skirt.blend",
+    "source_sha256": "e2bb56e6dcc43ba7bd03091b0e70cc2a1c555ffa3f849b8da48f278401024811",
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v11\\Lord_R28_Carry_Skirt.blend",
+    "candidate_sha256": "d13286f7c6c9490d030ce67694425c614ef6d84be2e5e6792adf50dda7c38431",
+    "body_sleeve_faces_hidden": 1202,
+    "body_faces": 3796,
+    "source_raw_body_unchanged": true,
+    "scope": "3D garment visibility only, obsolete old-rig sleeve caps hidden; new original source arm mesh untouched."
+  },
+  "source_sleeves_and_panel_follow": {
+    "source": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v11\\Lord_R28_Carry_Skirt.blend",
+    "source_sha256": "d13286f7c6c9490d030ce67694425c614ef6d84be2e5e6792adf50dda7c38431",
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v12\\Lord_R28_Carry_Skirt.blend",
+    "candidate_sha256": "35b0a6e40f7654421dc0a25f0ce8a64c43057545aae4b40c2905287f6e3d09cc",
+    "old_sleeve_faces_hidden": 1223,
+    "new_original_source_sleeve_faces": 1288,
+    "new_sleeve_material": "Varangian_Padded_Team",
+    "skirt_thigh_weight_cap": 0.15,
+    "skirt_vertices_changed": 876,
+    "scope": "Source CC0 shirt sleeves match untouched original source arm rig. Old-body sleeve caps hidden, torso retained. Skirt thigh following limited for armor, no raw skirt/hand/mace geometry edit."
+  },
+  "checks": {
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v12\\Lord_R28_Carry_Skirt.blend",
+    "candidate_sha256": "35b0a6e40f7654421dc0a25f0ce8a64c43057545aae4b40c2905287f6e3d09cc",
+    "guard": {
+      "status": "PASS R26 source arm/rig/fist guard",
+      "wrist_delta_from_original_bind_deg": {
+        "r": 0.0,
+        "l": 0.0
+      },
+      "coverage": "Original mesh/UV/weights, bind matrices, fingers, native hierarchy/constraints/raw bounds/no stretching, neutral wrist. Equipment/contact/complete action/cloth still require separate checks."
+    },
+    "native_checks": 241,
+    "surface_checks": 121,
+    "samples": [
+      {
+        "frame": 240.0,
+        "pair_error": 0.0,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 184,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 241.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 200,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 242.0,
+        "pair_error": 1.519918441772461e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 206,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 243.0,
+        "pair_error": 1.2218952178955078e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 213,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 244.0,
+        "pair_error": 1.2516975402832031e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 204,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 245.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 207,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 246.0,
+        "pair_error": 1.4156103134155273e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 212,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 247.0,
+        "pair_error": 1.3113021850585938e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 202,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 248.0,
+        "pair_error": 1.1324882507324219e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 192,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 249.0,
+        "pair_error": 1.3709068298339844e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 187,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 250.0,
+        "pair_error": 1.3113021850585938e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 186,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 251.0,
+        "pair_error": 8.940696716308594e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 190,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 252.0,
+        "pair_error": 1.6391277313232422e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 197,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 253.0,
+        "pair_error": 1.5497207641601562e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 178,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 254.0,
+        "pair_error": 1.5795230865478516e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 182,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 255.0,
+        "pair_error": 1.4603137969970703e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 179,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 256.0,
+        "pair_error": 1.043081283569336e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 182,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 257.0,
+        "pair_error": 1.7583370208740234e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 193,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 258.0,
+        "pair_error": 1.3113021850585938e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 189,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 259.0,
+        "pair_error": 1.341104507446289e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 192,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 260.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 175,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 261.0,
+        "pair_error": 8.344650268554688e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 188,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 262.0,
+        "pair_error": 1.1920928955078125e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 189,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 263.0,
+        "pair_error": 2.175569534301758e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 210,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 264.0,
+        "pair_error": 7.152557373046875e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 160,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 265.0,
+        "pair_error": 9.5367431640625e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 169,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 266.0,
+        "pair_error": 8.344650268554688e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 179,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 267.0,
+        "pair_error": 2.771615982055664e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 187,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 268.0,
+        "pair_error": 1.1920928955078125e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 190,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 269.0,
+        "pair_error": 1.2516975402832031e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 188,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 270.0,
+        "pair_error": 1.6391277313232422e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 192,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 271.0,
+        "pair_error": 1.1920928955078125e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 199,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 272.0,
+        "pair_error": 1.1026859283447266e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 213,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 273.0,
+        "pair_error": 1.2516975402832031e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 198,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 274.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 201,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 275.0,
+        "pair_error": 8.344650268554688e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 203,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 276.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 198,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 277.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 198,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 278.0,
+        "pair_error": 1.2516975402832031e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 207,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 279.0,
+        "pair_error": 1.1920928955078125e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 211,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 280.0,
+        "pair_error": 1.4603137969970703e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 218,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 281.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 220,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 282.0,
+        "pair_error": 1.3113021850585938e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 226,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 283.0,
+        "pair_error": 2.0265579223632812e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 226,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 284.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 232,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 285.0,
+        "pair_error": 9.5367431640625e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 236,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 286.0,
+        "pair_error": 1.1324882507324219e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 244,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 287.0,
+        "pair_error": 1.043081283569336e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 244,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 288.0,
+        "pair_error": 9.238719940185547e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 243,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 289.0,
+        "pair_error": 1.043081283569336e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 244,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 290.0,
+        "pair_error": 9.5367431640625e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 249,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 291.0,
+        "pair_error": 1.6093254089355469e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 255,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 292.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 253,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 293.0,
+        "pair_error": 1.5497207641601562e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 248,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 294.0,
+        "pair_error": 1.1324882507324219e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 245,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 295.0,
+        "pair_error": 1.1324882507324219e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 242,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 296.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 236,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 297.0,
+        "pair_error": 1.996755599975586e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 234,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 298.0,
+        "pair_error": 1.5497207641601562e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 230,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 299.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 239,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 300.0,
+        "pair_error": 8.940696716308594e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 237,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 301.0,
+        "pair_error": 9.5367431640625e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 236,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 302.0,
+        "pair_error": 1.3113021850585938e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 226,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 303.0,
+        "pair_error": 6.854534149169922e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 221,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 304.0,
+        "pair_error": 1.3113021850585938e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 221,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 305.0,
+        "pair_error": 1.1026859283447266e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 223,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 306.0,
+        "pair_error": 1.5497207641601562e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 219,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 307.0,
+        "pair_error": 1.519918441772461e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 229,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 308.0,
+        "pair_error": 1.430511474609375e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 220,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 309.0,
+        "pair_error": 1.519918441772461e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 218,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 310.0,
+        "pair_error": 1.3113021850585938e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 220,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 311.0,
+        "pair_error": 9.238719940185547e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 215,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 312.0,
+        "pair_error": 1.1920928955078125e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 209,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 313.0,
+        "pair_error": 1.3709068298339844e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 214,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 314.0,
+        "pair_error": 7.152557373046875e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 214,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 315.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 213,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 316.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 209,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 317.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 205,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 318.0,
+        "pair_error": 1.2218952178955078e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 208,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 319.0,
+        "pair_error": 8.344650268554688e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 188,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 320.0,
+        "pair_error": 1.1920928955078125e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 184,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 321.0,
+        "pair_error": 7.152557373046875e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 176,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 322.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 178,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 323.0,
+        "pair_error": 1.296401023864746e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 171,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 324.0,
+        "pair_error": 1.3709068298339844e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 225,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 325.0,
+        "pair_error": 8.940696716308594e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 172,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 326.0,
+        "pair_error": 1.430511474609375e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 201,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 327.0,
+        "pair_error": 8.344650268554688e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 185,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 328.0,
+        "pair_error": 2.2351741790771484e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 181,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 329.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 193,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 330.0,
+        "pair_error": 8.940696716308594e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 194,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 331.0,
+        "pair_error": 2.5033950805664062e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 206,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 332.0,
+        "pair_error": 2.2351741790771484e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 184,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 333.0,
+        "pair_error": 7.599592208862305e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 158,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 334.0,
+        "pair_error": 1.1026859283447266e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 173,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 335.0,
+        "pair_error": 9.834766387939453e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 176,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 336.0,
+        "pair_error": 2.115964889526367e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 181,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 337.0,
+        "pair_error": 1.817941665649414e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 184,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 338.0,
+        "pair_error": 1.773238182067871e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 189,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 339.0,
+        "pair_error": 1.6987323760986328e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 190,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 340.0,
+        "pair_error": 1.4901161193847656e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 186,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 341.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 183,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 342.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 197,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 343.0,
+        "pair_error": 1.0728836059570312e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 206,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 344.0,
+        "pair_error": 2.3543834686279297e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 199,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 345.0,
+        "pair_error": 7.450580596923828e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 198,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 346.0,
+        "pair_error": 9.5367431640625e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 202,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 347.0,
+        "pair_error": 9.5367431640625e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 201,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 348.0,
+        "pair_error": 9.834766387939453e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 209,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 349.0,
+        "pair_error": 8.344650268554688e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 214,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 350.0,
+        "pair_error": 1.0132789611816406e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 214,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 351.0,
+        "pair_error": 9.5367431640625e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 207,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 352.0,
+        "pair_error": 2.3543834686279297e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 209,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 353.0,
+        "pair_error": 1.1920928955078125e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 209,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 354.0,
+        "pair_error": 1.3709068298339844e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 209,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 355.0,
+        "pair_error": 1.6987323760986328e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 208,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 356.0,
+        "pair_error": 7.748603820800781e-07,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 207,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 357.0,
+        "pair_error": 1.430511474609375e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 224,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 358.0,
+        "pair_error": 1.4901161193847656e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 234,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 359.0,
+        "pair_error": 1.5497207641601562e-06,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 199,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      },
+      {
+        "frame": 360.0,
+        "pair_error": 0.0,
+        "skirt": {
+          "Lord_R14_Lamellar_Torso": 0,
+          "Lord_R14_Waist_Cushion": 0,
+          "Lord_R14_Belt": 0
+        },
+        "visible_lower_skirt_pants_pairs": 184,
+        "arms": {
+          "l/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "l/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/forearm": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          },
+          "r/bracer": {
+            "Lord_R14_Lamellar_Torso": 0,
+            "Lord_R14_Waist_Cushion": 0,
+            "Lord_R14_Belt": 0,
+            "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+          }
+        }
+      }
+    ],
+    "max_visible_lower_skirt_pants_pairs": 255,
+    "max_skirt": {
+      "Lord_R14_Lamellar_Torso": 0,
+      "Lord_R14_Waist_Cushion": 0,
+      "Lord_R14_Belt": 0
+    },
+    "max_arms": {
+      "l/forearm": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "l/bracer": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "r/forearm": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "r/bracer": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R14_Belt": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      }
+    },
+    "scope": "Actual skirt and forearm/bracer surface intersections, full walk, half-frame source joint/grip safeguards. Lower skirt/pants coverage includes triangles wholly below raw .80m; concealed waist attachment not assessed against pants. Not full garment containment/cape clearance/all actions.",
+    "clavicle_guard": {
+      "status": "PASS sealed source clavicle hinges",
+      "bounds": "Unchanged conservative case envelope up to 30 degrees protraction, not clinical anatomy",
+      "controls": {
+        "Lord_R28_Clavicle_l": [
+          0.0,
+          -0.20285901427268982,
+          0.0
+        ],
+        "Lord_R28_Clavicle_r": [
+          0.0,
+          0.2826450765132904,
+          0.0
+        ]
+      }
+    },
+    "clavicle_profile": {
+      "Lord_R28_Clavicle_l": {
+        "min_y": -0.5235987901687622,
+        "max_y": 0.0,
+        "rest": [
+          [
+            1.0,
+            1.3384447328235183e-08,
+            -3.552713678800501e-15,
+            0.03140000253915787
+          ],
+          [
+            -4.263256414560601e-14,
+            0.0,
+            -1.0,
+            -0.03349993750452995
+          ],
+          [
+            -1.3384468644517256e-08,
+            1.0000001192092896,
+            -1.1920928955078125e-07,
+            1.49530029296875
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "parent": "spine_03"
+      },
+      "Lord_R28_Clavicle_r": {
+        "min_y": 0.0,
+        "max_y": 0.5235987901687622,
+        "rest": [
+          [
+            1.0,
+            1.3384447328235183e-08,
+            -3.552713678800501e-15,
+            -0.03140000253915787
+          ],
+          [
+            -4.263256414560601e-14,
+            0.0,
+            -1.0,
+            -0.03349993750452995
+          ],
+          [
+            -1.3384468644517256e-08,
+            1.0000001192092896,
+            -1.1920928955078125e-07,
+            1.49530029296875
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "parent": "spine_03"
+      }
+    },
+    "rejection_tests": [
+      {
+        "probe": "Lord_R28_Clavicle_l raw 45 degree protraction",
+        "rejected": true
+      },
+      {
+        "probe": "Lord_R28_Clavicle_r raw 45 degree protraction",
+        "rejected": true
+      },
+      {
+        "probe": "Widened clavicle envelope",
+        "rejected": true
+      }
+    ],
+    "preservation": {
+      "actions": [],
+      "body": [],
+      "materials": [],
+      "meshes": []
+    },
+    "source": "C:\\CodexArtBackups\\lord-varangian\\carry_waist_r27\\candidate_v7\\Lord_R27_Carry_Waist.blend",
+    "source_sha256": "953f1d25c9faa6f2d8ac28a27b715d6ecf61f523de43147990416539aff729ee",
+    "declared_new_meshes": [
+      "Lord_R28_Original_Quaternius_Sleeves"
+    ]
+  },
+  "render": {
+    "source": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v12\\Lord_R28_Carry_Skirt.blend",
+    "source_sha256": "35b0a6e40f7654421dc0a25f0ce8a64c43057545aae4b40c2905287f6e3d09cc",
+    "views": {
+      "front": "c6318a5f2142aaa7ad5425871a0fbba152512dd8c163f041fe28abc6e17d0a8a",
+      "quarter": "1f2406ee67743cb6a6aaa4b7d13c3c7fe39225f3bd63d957a26e206558142a73",
+      "left_side": "54a4999125b89996ad662cb4452f2abf77e9fbde0385e171fbc4f30f24cd86ae",
+      "rear": "eebdd62eda1b2b09cdd9322c63a987d942fa2ab4722d9edc0cd91bd37eafe49d"
+    },
+    "native_frames": [
+      240,
+      360
+    ],
+    "native_fps": 60,
+    "playback_fps": 30,
+    "render_count": 124,
+    "scope": "Actual saved model in complete walk, cape hidden pending equipped rebake. Orthographic Cycles/4 samples/denoised; no image manipulation."
+  },
+  "media": {
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v12\\Lord_R28_Carry_Skirt.blend",
+    "sha256": "35b0a6e40f7654421dc0a25f0ce8a64c43057545aae4b40c2905287f6e3d09cc",
+    "native_fps": 60,
+    "playback_frames": 60,
+    "duration_ms": 2000,
+    "files": {
+      "front.png": "c6318a5f2142aaa7ad5425871a0fbba152512dd8c163f041fe28abc6e17d0a8a",
+      "quarter.png": "1f2406ee67743cb6a6aaa4b7d13c3c7fe39225f3bd63d957a26e206558142a73",
+      "left_side.png": "54a4999125b89996ad662cb4452f2abf77e9fbde0385e171fbc4f30f24cd86ae",
+      "rear.png": "eebdd62eda1b2b09cdd9322c63a987d942fa2ab4722d9edc0cd91bd37eafe49d",
+      "quarter_walk.gif": "561560000d64575aecdee5f5737cd03037602f00c58078880a58ee3e535e2efc",
+      "quarter_all_frames.jpg": "da6875e87dc780bc275f265dcd4fde80175804313d45916f34c285438f8a1496",
+      "quarter_phases.jpg": "ebff20c77630951671c468464416126b4a0817107221d007c8bbdbadc9157aa1",
+      "left_side_walk.gif": "15ce64791682f64b2adb4d8851d4dfd142fb060e81f237ba4bd043215698916b",
+      "left_side_all_frames.jpg": "f1ca75bd0bef680dd8897a6b5a582c9eb74c865ec7ba46a37b5d03b57c53fd20",
+      "left_side_phases.jpg": "5455724e507ba3ba21b8321c9cf9f33dc1142dbbcd5f08bdbd1c9f74595e007d"
+    },
+    "scope": "Native model renders only; GIF palette quantization, no cosmetic paint/correction. Cape hidden during arm/skirt fitting."
+  },
+  "recipes": {
+    "arm_contacts.py": "744b05e288fba77205561751e70a07dacef838dacdb5b7a4afe8a041fb34d93e",
+    "audit.py": "553cb76dd481be1c2a07e949e623e28e5e0e41c6277be87ceb11bb8b6022b8da",
+    "build.py": "61279c45493c84a2e9245e38c0977764a7a526118237435c1e3ec25f21595dda",
+    "clavicle_fit.py": "608d2f3ed8518844056547f835681268819dbd1becb9cc6d6c75868155032338",
+    "clavicle_guard.py": "de0dbf9daf0d95691144b96b6f39d3bc81598ff4935275e3685891fad11053ed",
+    "contact_locations.py": "bcc821d4e10ebd32b9365031bdb309c1e35871446c789b107cb0f0f7ce73fe77",
+    "diagnose.py": "d5872291add627c079634cabc581a584738b71c6d0fd35177d3d1d532721f981",
+    "finish.py": "e1233588a515c867b50f48b4bac4509227b3ef82a075250fbae255752605c7ed",
+    "freeze.py": "66601a73ec5daec72ace362404a8825e70e958db033c033921ea14d10f4110c3",
+    "package.py": "1a74217a765df6b299a21ab2e1f2adfc7c1bb55b1a5286d579dc44d36d059998",
+    "recheck_guards.py": "a87ea205b5a272c551a6405eac98a32c072c704cbbaf4232cc46a4f7136c49fd",
+    "refine.py": "0c93aea8135614947fd439f35394cc7593dc5fbb31ca26c525d73bc453e9673f",
+    "render.py": "03769588e4760b1d7ffc46daddecae19c3dd42716defb334c2264c99a8caea32",
+    "shoulder_probe.py": "1cc08ed9c775bd5f82c29cbea3f76d977e49b222021a2185dbecbbb54abaacbe",
+    "skirt.py": "fcc9efdd906dbd6bcad887149a518456485feabfe17b31ec2aa12d83094eaef0"
+  },
+  "limits": "Original full-body walk/source arms/source fists/neutral wrists retained. New proximal hinge envelope is case-specific, not certified biomechanics. Surface checks are not garment containment or all-action acceptance. Native cloak replays hidden and preserved pending new equipped solve. No game/export/install. Author review pending.",
+  "source_authority": {
+    "path": "art/lord/varangian_base/arm_reset_r26/PROPOSED_REVIEW.json",
+    "sha256": "f2d02d87b1f4a5ef4eac0b6602b82c28e0d7acb294e0c95cdeb1ad7b48b86cfd",
+    "original_cc0_assets": {
+      "Male_Peasant.gltf": "8f5a6cf6c1cf96e0a0f8e1a861b4245d42b7f88d44e5076da3d48f3fc52f4e76",
+      "Male_Peasant.bin": "e46bde795f7b69b351d322d7a5628e07131cfb48ed0afe366293f1b3f530433c",
+      "UAL2_Standard.glb": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+      "LICENSE_Outfits.txt": "dfedaff6029be8abe8e86ef65a9bcec52f315e1cf96419f5d2e4acdae88df280"
+    }
+  },
+  "additional_guard_seal_check": {
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_skirt_r28\\fitted_v12\\Lord_R28_Carry_Skirt.blend",
+    "candidate_sha256": "35b0a6e40f7654421dc0a25f0ce8a64c43057545aae4b40c2905287f6e3d09cc",
+    "native_checks": 241,
+    "clavicle_guard": {
+      "status": "PASS sealed source clavicle hinges",
+      "bounds": "Unchanged conservative case envelope up to 30 degrees protraction, not clinical anatomy",
+      "controls": {
+        "Lord_R28_Clavicle_l": [
+          0.0,
+          -0.20285901427268982,
+          0.0
+        ],
+        "Lord_R28_Clavicle_r": [
+          0.0,
+          0.2826450765132904,
+          0.0
+        ]
+      }
+    },
+    "rejection_tests": [
+      {
+        "probe": "Unlock forbidden clavicle axis",
+        "rejected": true
+      },
+      {
+        "probe": "Change sealed Euler order",
+        "rejected": true
+      }
+    ],
+    "guard_recipe_sha256": "de0dbf9daf0d95691144b96b6f39d3bc81598ff4935275e3685891fad11053ed",
+    "scope": "Additional native axis locks/Euler order sealing; full geometry/source preservation evidence remains audit_v3."
+  },
+  "arm_fit_description_correction": "The preserved arms_v9 numerical receipt inherits an old prototype scope sentence. Its actual mount deltas are both zero: original rigid torso mount retained; source clavicle hinges provide protraction. Current wrapper corrects that description for future runs.",
+  "dependencies": {
+    "art/lord/varangian_base/arm_reset_r26/fit.py": "d4f29b7e8f599b21bc07060ee396ce7aa5fa0ed585314958f77e2ab578801f4c",
+    "art/lord/varangian_base/arm_reset_r26/guard.py": "6b1262ed82fb7a9f1abc9bdc43942d910885e048bb1af4030798ee750f4d1924",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/reference_workflow/checks/compare_preservation.py": "623a86390b87fd41f494dd30ae9d4d33b37140a0ccf4247e47e0361ccaf7f3eb",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087"
+  }
+}
