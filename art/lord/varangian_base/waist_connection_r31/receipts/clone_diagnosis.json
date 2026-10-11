@@ -1,0 +1,27 @@
+{
+  "status": "REPRODUCED: four new mesh layouts from unnecessary datablock copies; no shape/image change",
+  "source_sha256": "160c5b9091d635220dd4a083d9d814893135f908f6470d825298af1da4d45f08",
+  "added_layouts": [
+    "Lord_R12_Articulated_Lamellar_Skirt.001",
+    "Lord_R14_Belt.001",
+    "Lord_R14_Lamellar_Torso.002",
+    "Lord_R14_Waist_Cushion.001"
+  ],
+  "protected_original_layouts": 95,
+  "single_object_owners": {
+    "Lord_R14_Belt": [
+      "Lord_R14_Belt"
+    ],
+    "Lord_R14_Waist_Cushion": [
+      "Lord_R14_Waist_Cushion"
+    ],
+    "Lord_R14_Lamellar_Torso": [
+      "Lord_R14_Lamellar_Torso"
+    ],
+    "Lord_R12_Articulated_Lamellar_Skirt": [
+      "Lord_R12_Articulated_Lamellar_Skirt"
+    ]
+  },
+  "prevention": "Fit only weights in place after proving single object ownership; keep full layout guard unchanged.",
+  "native_saved": false
+}

@@ -1,0 +1,17 @@
+{
+  "status": "FAILED analytical map v2 invariant; native scene unchanged",
+  "source_sha256": "160c5b9091d635220dd4a083d9d814893135f908f6470d825298af1da4d45f08",
+  "failed_sum_guard": 1e-06,
+  "maximum_sum_error": {
+    "id": 1698,
+    "sum_error": 1.3149626283848193e-05,
+    "triangle": [
+      1697,
+      1698,
+      1699
+    ]
+  },
+  "failed_rows": 535,
+  "first_map_failure": "v1 UV reprojection threshold1e-5 failed at1.2278e-5; native source UV retained",
+  "correction": "v3 computes float64 least-squares coordinates, retains native source-ID UV, strict row/normal/side/UV invariants and negative probes pass; no model edits."
+}

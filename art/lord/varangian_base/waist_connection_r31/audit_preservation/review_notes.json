@@ -1,0 +1,31 @@
+{
+  "status": "REUSABLE AUDIT HELPERS; NATIVE R31 CANDIDATE NOT CHECKED BY THIS SUBAGENT",
+  "source": "C:/CodexArtBackups/lord-varangian/donor_arms_r30/combined_v1/Lord_R30_Shared_Waist.blend",
+  "source_sha256": "160c5b9091d635220dd4a083d9d814893135f908f6470d825298af1da4d45f08",
+  "signature_sha256": "77522f60a0e16bd13177940577f478554e48b28e5cd6da025b32a4566b0dfa53",
+  "source_signature_coverage": {"meshes": 101, "bindings": 105, "armatures": 4, "actions": 188, "materials": 68},
+  "use": [
+    "Freeze a plan BEFORE building candidate. Include source_sha256, signature_sha256, and objects with sorted allowed_weight_ids plus exact expected_weights keyed by string vertex ID. Pin digest(plan) independently; do not recalculate the expected digest from candidate output.",
+    "For lower skirt exceptions, additionally freeze sorted lower_front_exception_ids and per-ID lower_front_evidence with exact source_co/source_weights, reason and measurement_receipt. A data guard cannot determine whether the visual rationale is sound.",
+    "Call check_plan(plan, independently_pinned_digest), check_signature(frozen_signature, candidate_signature, plan) AND check_states(frozen_four_mesh_states, candidate_four_mesh_states, plan). Both source dictionaries are internally pinned by canonical digest.",
+    "Original four-mesh states are native_capture_v1/native_capture.json objects[name].state. Existing bone groups cover pelvis/spine; helper holds group names/order exact.",
+    "Capture supplemental_metadata() on independently reopened source and candidate at the same phase; compare exactly. It covers original key values/mute/relative settings, material-image references/packed hashes, loose-edge indices and UV-layer identity omitted by compact model_signature.",
+    "For native motion, collect source and candidate arrays at all 241 phases 240+i*0.5; call check_motion for protected complements. The helper inherits the existing maximum 1e-6 position bound, records worst vertex/frame, and rejects sparse coverage.",
+    "Run existing source_guard and clavicle_guard on all 241 phases; compare saved R30 palms, mace and donor-arm trajectories independently. Full signature/actions must be captured at matched frame240 before stepping the timeline.",
+    "A fully editable belt has no protected complement; helper labels its trajectory check unavailable rather than a preservation PASS. Its prescribed recipe and actual neighboring fit remain required. Skirt/torso must retain nonempty protected complements."
+  ],
+  "independent_motion_review": [
+    "The old R30 lower trajectory audit samples only 121 integer phases, even though source-arm guards sample 241 half phases.",
+    "Attachment-field agreement, tiny nonzero belt motion and reduced surface intersections are not front-panel fit acceptance.",
+    "Do not infer lower exceptions afresh from candidate coordinates or widen the mask after a failure.",
+    "Frame240 is a carry-cycle phase; it is not demonstrated rest/neutral. Bind-relative displacement and phase240-relative displacement must be labeled separately.",
+    "The existing protected_skirt.check_skirt rejects any allowed lower ID by design. Preserve it historically and use a separate explicit R31 contract instead of removing its old boundary.",
+    "Current parent scope holds all original shape keys and source actions exact. Pose-dependent new keys/curves or changed bindings would require an explicit additional contract; this helper permits only skin weights."
+  ],
+  "validation": {
+    "actual_source_pure_data_regression": "PASS 11 negative probes",
+    "native_supplemental_metadata_helper": "Prepared but not executed by this subagent; parent native audit must validate actual API/data result",
+    "native_motion_helper": "Prepared, no R31 trajectory arrays checked by this subagent",
+    "coverage": "No candidate natural-motion verdict, Blender save, model mutation, Git operation, game/desktop action or author acceptance"
+  }
+}

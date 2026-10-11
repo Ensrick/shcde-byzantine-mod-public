@@ -1,0 +1,21 @@
+{
+  "status": "PASS PURE-DATA PRESERVATION GUARD REGRESSION",
+  "signature_sha256": "77522f60a0e16bd13177940577f478554e48b28e5cd6da025b32a4566b0dfa53",
+  "native_state_capture_sha256": "efd1cfcccf212a1e2f259c4d3f1021a0b4aff3018e801ec349486c0527c21e77",
+  "canonical_roundtrip_exact": true,
+  "negative_probes_rejected": [
+    "original skirt shrink",
+    "global lower thigh cap",
+    "wrong skin inside declared region",
+    "post-freeze widening of vertex list",
+    "source action curve",
+    "meshes/Lord_R30_Original_Closed_Hands/co",
+    "meshes/Lord_R30_Scale_upper_l/weights",
+    "meshes/Lord_R19_Idle_Native_Cloth_Replay/shape_keys",
+    "bindings/Lord_R12_Articulated_Lamellar_Skirt/local",
+    "missing donor source hand surface",
+    "global thigh cap despite one lower exception"
+  ],
+  "explicit_lower_exception_is_not_blanket_skin_waiver": true,
+  "limits": "Actual frozen source snapshots, controlled JSON mutations. No native candidate or trajectory evaluation; fixture lower exception is not fit approval."
+}

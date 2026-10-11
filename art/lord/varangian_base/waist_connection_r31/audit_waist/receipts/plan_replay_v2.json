@@ -1,0 +1,928 @@
+{
+  "status": "NATIVE-SOURCE MATRIX REPLAY OF EXACT UNSAVED PREVIEW WEIGHTS; NOT VISUAL ACCEPTANCE",
+  "source_sha256": "160c5b9091d635220dd4a083d9d814893135f908f6470d825298af1da4d45f08",
+  "map_sha256": "ba6d4e89a9692e43bfbf427f341c1882fb8873e55056a48b1931d2b7e7ffaba6",
+  "frames": [
+    240,
+    360
+  ],
+  "native_reproduction_error_m": {
+    "Lord_R14_Belt": 2.0360128672916556e-07,
+    "Lord_R14_Waist_Cushion": 2.4639525998336813e-07,
+    "Lord_R14_Lamellar_Torso": 3.261753949673204e-07,
+    "Lord_R12_Articulated_Lamellar_Skirt": 2.402408176624362e-07
+  },
+  "profiles": {
+    "actual_R30": {
+      "receipt": null,
+      "front_projection": [
+        {
+          "selection": "front_plate_8_33",
+          "vertices": 124,
+          "max_temporal_forward_m": 0.22365702403187648,
+          "worst_frame": 284,
+          "vertex": 1676,
+          "raw": [
+            -0.11636201292276382,
+            -0.1284262239933014,
+            0.6049373149871826
+          ],
+          "source_uv": [
+            0.2831929922103882,
+            0.45507800579071045
+          ],
+          "phase280_max_temporal_forward_m": 0.22249497385439743
+        },
+        {
+          "selection": "front_plate_and_trim",
+          "vertices": 1024,
+          "max_temporal_forward_m": 0.24546864651278955,
+          "worst_frame": 284,
+          "vertex": 1129,
+          "raw": [
+            -0.11663458496332169,
+            -0.1260116696357727,
+            0.5821711421012878
+          ],
+          "source_uv": [
+            0.28348596592913755,
+            0.4550780384814571
+          ],
+          "phase280_max_temporal_forward_m": 0.2439696414871696
+        },
+        {
+          "selection": "front_plate_8_33_lower",
+          "vertices": 74,
+          "max_temporal_forward_m": 0.22365702403187648,
+          "worst_frame": 284,
+          "vertex": 1676,
+          "raw": [
+            -0.11636201292276382,
+            -0.1284262239933014,
+            0.6049373149871826
+          ],
+          "source_uv": [
+            0.2831929922103882,
+            0.45507800579071045
+          ],
+          "phase280_max_temporal_forward_m": 0.22249497385439743
+        }
+      ],
+      "fixed_front_vertices": [
+        {
+          "vertex": 1676,
+          "max_temporal_forward_m": 0.22365702403187648,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.22249497385439743,
+          "phase284_forward_m": 0.22365702403187648,
+          "raw": [
+            -0.11636201292276382,
+            -0.1284262239933014,
+            0.6049373149871826
+          ],
+          "source_uv": [
+            0.2831929922103882,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.8546366496302653
+        },
+        {
+          "vertex": 1129,
+          "max_temporal_forward_m": 0.24546864651278955,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.2439696414871696,
+          "phase284_forward_m": 0.24546864651278955,
+          "raw": [
+            -0.11663458496332169,
+            -0.1260116696357727,
+            0.5821711421012878
+          ],
+          "source_uv": [
+            0.28348596592913755,
+            0.4550780384814571
+          ],
+          "thigh_weight": 0.8542170134751359
+        },
+        {
+          "vertex": 1641,
+          "max_temporal_forward_m": 0.21119631952441217,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.2090578711644946,
+          "phase284_forward_m": 0.21119631952441217,
+          "raw": [
+            -0.24395351111888885,
+            -0.015165754593908787,
+            0.614889919757843
+          ],
+          "source_uv": [
+            0.4706000089645386,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.7494010925292969
+        },
+        {
+          "vertex": 1648,
+          "max_temporal_forward_m": 0.21183408336648962,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.21000384456794913,
+          "phase284_forward_m": 0.21183408336648962,
+          "raw": [
+            -0.22685924172401428,
+            -0.048623740673065186,
+            0.6124292016029358
+          ],
+          "source_uv": [
+            0.4328390061855316,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.7678204774856567
+        },
+        {
+          "vertex": 1655,
+          "max_temporal_forward_m": 0.2146095722331698,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.21301438357487956,
+          "phase284_forward_m": 0.2146095722331698,
+          "raw": [
+            -0.2030017226934433,
+            -0.07609008997678757,
+            0.6101109385490417
+          ],
+          "source_uv": [
+            0.3953149914741516,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.7918567061424255
+        },
+        {
+          "vertex": 1662,
+          "max_temporal_forward_m": 0.21850602173208772,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.2170873924925033,
+          "phase284_forward_m": 0.21850602173208772,
+          "raw": [
+            -0.17545801401138306,
+            -0.09802147001028061,
+            0.6080737113952637
+          ],
+          "source_uv": [
+            0.35791000723838806,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.8180361390113831
+        }
+      ],
+      "edge_bands": [
+        {
+          "band": [
+            0.58,
+            0.73
+          ],
+          "edges": 1870,
+          "max_ratio": 29.815834662653007,
+          "min_ratio": 0.1496747374204684,
+          "rms_edge_length_change_m": 0.014706667026536183,
+          "max_temporal_edge_change_m": 0.19390527511843642,
+          "worst_frame": 240,
+          "edge": 2079,
+          "vertices": [
+            1954,
+            1955
+          ],
+          "raw": [
+            [
+              -0.08129165321588516,
+              0.16598200798034668,
+              0.6004472374916077
+            ],
+            [
+              -0.08137774467468262,
+              0.17184820771217346,
+              0.6009796261787415
+            ]
+          ]
+        },
+        {
+          "band": [
+            0.73,
+            0.8
+          ],
+          "edges": 257,
+          "max_ratio": 1.78515027780216,
+          "min_ratio": 0.21963902848544198,
+          "rms_edge_length_change_m": 0.013350630084526128,
+          "max_temporal_edge_change_m": 0.09570938099236301,
+          "worst_frame": 240,
+          "edge": 4528,
+          "vertices": [
+            1695,
+            1696
+          ],
+          "raw": [
+            [
+              -0.03671368584036827,
+              -0.14617764949798584,
+              0.7474815845489502
+            ],
+            [
+              -0.025516487658023834,
+              -0.14637939631938934,
+              0.798988401889801
+            ]
+          ]
+        },
+        {
+          "band": [
+            0.8,
+            0.87
+          ],
+          "edges": 367,
+          "max_ratio": 2.245863332293584,
+          "min_ratio": 0.24920231883507668,
+          "rms_edge_length_change_m": 0.030842904624397954,
+          "max_temporal_edge_change_m": 0.07513050119108294,
+          "worst_frame": 280,
+          "edge": 2242,
+          "vertices": [
+            2070,
+            2073
+          ],
+          "raw": [
+            [
+              -0.031011223793029785,
+              0.17919987440109253,
+              0.8265147805213928
+            ],
+            [
+              -0.031402189284563065,
+              0.17713212966918945,
+              0.8785146474838257
+            ]
+          ]
+        },
+        {
+          "band": [
+            0.87,
+            0.945
+          ],
+          "edges": 600,
+          "max_ratio": 1.0003450768466655,
+          "min_ratio": 0.5934265823366411,
+          "rms_edge_length_change_m": 0.002957053725397223,
+          "max_temporal_edge_change_m": 0.006503767280329836,
+          "worst_frame": 326,
+          "edge": 1658,
+          "vertices": [
+            1638,
+            1645
+          ],
+          "raw": [
+            [
+              -0.1956532597541809,
+              -0.0002537176478654146,
+              0.8734069466590881
+            ],
+            [
+              -0.18859200179576874,
+              -0.03480193018913269,
+              0.8693691492080688
+            ]
+          ]
+        },
+        {
+          "band": [
+            0.945,
+            1.025
+          ],
+          "edges": 863,
+          "max_ratio": 1.0000116392741214,
+          "min_ratio": 0.9999869428216825,
+          "rms_edge_length_change_m": 1.6351194041767563e-08,
+          "max_temporal_edge_change_m": 2.5496763756197027e-07,
+          "worst_frame": 243,
+          "edge": 1850,
+          "vertices": [
+            1788,
+            1789
+          ],
+          "raw": [
+            [
+              -0.17437627911567688,
+              0.02732599712908268,
+              0.9497904777526855
+            ],
+            [
+              -0.17558957636356354,
+              0.02938595600426197,
+              0.9432217478752136
+            ]
+          ]
+        }
+      ],
+      "same_anchor_join_bands": [
+        {
+          "neighbor": "Lord_R14_Waist_Cushion",
+          "band": [
+            0.8,
+            0.87
+          ],
+          "anchors": 84,
+          "same_anchor_mismatch_m": {
+            "min": 0.0021645867772981265,
+            "max": 0.027145428533226438,
+            "rms": 0.017008879631152017,
+            "p95": 0.026719030469585865
+          },
+          "normal_mismatch_m": {
+            "min": -0.014103687290963368,
+            "max": 0.016699517283462167,
+            "rms": 0.0053488408130015356,
+            "p95": 0.011756278878202454
+          },
+          "temporal_driver_vector_excursion_m": 0.008279576607158194
+        },
+        {
+          "neighbor": "Lord_R14_Waist_Cushion",
+          "band": [
+            0.87,
+            0.945
+          ],
+          "anchors": 316,
+          "same_anchor_mismatch_m": {
+            "min": 0.0006113890953730148,
+            "max": 0.027864006903250832,
+            "rms": 0.02205568520758399,
+            "p95": 0.02719418068497517
+          },
+          "normal_mismatch_m": {
+            "min": -0.01726517381092785,
+            "max": 0.012272080620893482,
+            "rms": 0.009189412792331418,
+            "p95": 0.010130731503742227
+          },
+          "temporal_driver_vector_excursion_m": 0.002285349150084636
+        },
+        {
+          "neighbor": "Lord_R14_Waist_Cushion",
+          "band": [
+            0.945,
+            1.025
+          ],
+          "anchors": 354,
+          "same_anchor_mismatch_m": {
+            "min": 0.0003078075729485026,
+            "max": 0.02234616411253642,
+            "rms": 0.014390162407177415,
+            "p95": 0.02112289727342242
+          },
+          "normal_mismatch_m": {
+            "min": -0.003021156339756736,
+            "max": 0.008429522043435826,
+            "rms": 0.002946481554239337,
+            "p95": 0.006225155464426277
+          },
+          "temporal_driver_vector_excursion_m": 0.001963433344738886
+        },
+        {
+          "neighbor": "Lord_R14_Lamellar_Torso",
+          "band": [
+            0.87,
+            0.945
+          ],
+          "anchors": 216,
+          "same_anchor_mismatch_m": {
+            "min": 0.0006113890953730148,
+            "max": 0.024781629604357307,
+            "rms": 0.02041546825400986,
+            "p95": 0.023998510895515517
+          },
+          "normal_mismatch_m": {
+            "min": -0.0068133005875630395,
+            "max": 0.023925918643390758,
+            "rms": 0.016864042395307997,
+            "p95": 0.0232288702103998
+          },
+          "temporal_driver_vector_excursion_m": 0.001963499544425961
+        },
+        {
+          "neighbor": "Lord_R14_Lamellar_Torso",
+          "band": [
+            0.945,
+            1.025
+          ],
+          "anchors": 528,
+          "same_anchor_mismatch_m": {
+            "min": 0.0002962251522850966,
+            "max": 0.02234616411253642,
+            "rms": 0.013948937982768347,
+            "p95": 0.020832753333853465
+          },
+          "normal_mismatch_m": {
+            "min": -0.0051284172196265475,
+            "max": 0.01977652176915672,
+            "rms": 0.004858261902813786,
+            "p95": 0.009936004981705767
+          },
+          "temporal_driver_vector_excursion_m": 0.0019634333447389237
+        }
+      ],
+      "lower_response": [
+        {
+          "selection": "front_full_lower",
+          "vertices": 584,
+          "thigh_signal_ratio": {
+            "min": 1.0,
+            "max": 1.0,
+            "rms": 1.0,
+            "p95": 1.0
+          },
+          "weights_max_difference": 0.0,
+          "source_trajectory_max_difference_m": 0.0
+        },
+        {
+          "selection": "front_fade_lower",
+          "vertices": 48,
+          "thigh_signal_ratio": {
+            "min": 1.0,
+            "max": 1.0,
+            "rms": 1.0,
+            "p95": 1.0
+          },
+          "weights_max_difference": 0.0,
+          "source_trajectory_max_difference_m": 0.0
+        },
+        {
+          "selection": "rear_lateral_lower",
+          "vertices": 560,
+          "thigh_signal_ratio": {
+            "min": 1.0,
+            "max": 1.0,
+            "rms": 1.0,
+            "p95": 1.0
+          },
+          "weights_max_difference": 0.0,
+          "source_trajectory_max_difference_m": 0.0
+        }
+      ]
+    },
+    "gradient_v2_front15": {
+      "receipt": {
+        "path": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\gradient_v2_front15\\preview.json",
+        "sha256": "eebb482fb41fd9ad75481dd92d52ef38972b8d6397d29f3c15a6314dcecda635",
+        "profile_sha256": "2fd30cfca9609735d2a511443423f2508b530353a29aa1b16e57f2fe70d2f4f4",
+        "front_relief": 0.15,
+        "saved_scene": false
+      },
+      "front_projection": [
+        {
+          "selection": "front_plate_8_33",
+          "vertices": 124,
+          "max_temporal_forward_m": 0.19034491669406572,
+          "worst_frame": 284,
+          "vertex": 1676,
+          "raw": [
+            -0.11636201292276382,
+            -0.1284262239933014,
+            0.6049373149871826
+          ],
+          "source_uv": [
+            0.2831929922103882,
+            0.45507800579071045
+          ],
+          "phase280_max_temporal_forward_m": 0.1893768806665514
+        },
+        {
+          "selection": "front_plate_and_trim",
+          "vertices": 1024,
+          "max_temporal_forward_m": 0.20889063401379573,
+          "worst_frame": 284,
+          "vertex": 1129,
+          "raw": [
+            -0.11663458496332169,
+            -0.1260116696357727,
+            0.5821711421012878
+          ],
+          "source_uv": [
+            0.28348596592913755,
+            0.4550780384814571
+          ],
+          "phase280_max_temporal_forward_m": 0.20763991528378747
+        },
+        {
+          "selection": "front_plate_8_33_lower",
+          "vertices": 74,
+          "max_temporal_forward_m": 0.19034491669406572,
+          "worst_frame": 284,
+          "vertex": 1676,
+          "raw": [
+            -0.11636201292276382,
+            -0.1284262239933014,
+            0.6049373149871826
+          ],
+          "source_uv": [
+            0.2831929922103882,
+            0.45507800579071045
+          ],
+          "phase280_max_temporal_forward_m": 0.1893768806665514
+        }
+      ],
+      "fixed_front_vertices": [
+        {
+          "vertex": 1676,
+          "max_temporal_forward_m": 0.19034491669406572,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.1893768806665514,
+          "phase284_forward_m": 0.19034491669406572,
+          "raw": [
+            -0.11636201292276382,
+            -0.1284262239933014,
+            0.6049373149871826
+          ],
+          "source_uv": [
+            0.2831929922103882,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.7264411521857255
+        },
+        {
+          "vertex": 1129,
+          "max_temporal_forward_m": 0.20889063401379573,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.20763991528378747,
+          "phase284_forward_m": 0.20889063401379573,
+          "raw": [
+            -0.11663458496332169,
+            -0.1260116696357727,
+            0.5821711421012878
+          ],
+          "source_uv": [
+            0.28348596592913755,
+            0.4550780384814571
+          ],
+          "thigh_weight": 0.7260844614538655
+        },
+        {
+          "vertex": 1641,
+          "max_temporal_forward_m": 0.1801374866779733,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.17833426496996782,
+          "phase284_forward_m": 0.1801374866779733,
+          "raw": [
+            -0.24395351111888885,
+            -0.015165754593908787,
+            0.614889919757843
+          ],
+          "source_uv": [
+            0.4706000089645386,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.636990928649907
+        },
+        {
+          "vertex": 1648,
+          "max_temporal_forward_m": 0.1806436987955927,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.17910288608903632,
+          "phase284_forward_m": 0.1806436987955927,
+          "raw": [
+            -0.22685924172401428,
+            -0.048623740673065186,
+            0.6124292016029358
+          ],
+          "source_uv": [
+            0.4328390061855316,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.6526474058628082
+        },
+        {
+          "vertex": 1655,
+          "max_temporal_forward_m": 0.18288387363317327,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.18154126946153498,
+          "phase284_forward_m": 0.18288387363317327,
+          "raw": [
+            -0.2030017226934433,
+            -0.07609008997678757,
+            0.6101109385490417
+          ],
+          "source_uv": [
+            0.3953149914741516,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.6730782002210617
+        },
+        {
+          "vertex": 1662,
+          "max_temporal_forward_m": 0.1860993554495494,
+          "worst_frame": 284,
+          "phase280_forward_m": 0.18490849322126854,
+          "phase284_forward_m": 0.1860993554495494,
+          "raw": [
+            -0.17545801401138306,
+            -0.09802147001028061,
+            0.6080737113952637
+          ],
+          "source_uv": [
+            0.35791000723838806,
+            0.45507800579071045
+          ],
+          "thigh_weight": 0.6953307181596756
+        }
+      ],
+      "edge_bands": [
+        {
+          "band": [
+            0.58,
+            0.73
+          ],
+          "edges": 1870,
+          "max_ratio": 29.81582528729878,
+          "min_ratio": 0.14966798205087922,
+          "rms_edge_length_change_m": 0.014736749814350452,
+          "max_temporal_edge_change_m": 0.19390521679183906,
+          "worst_frame": 240,
+          "edge": 2079,
+          "vertices": [
+            1954,
+            1955
+          ],
+          "raw": [
+            [
+              -0.08129165321588516,
+              0.16598200798034668,
+              0.6004472374916077
+            ],
+            [
+              -0.08137774467468262,
+              0.17184820771217346,
+              0.6009796261787415
+            ]
+          ]
+        },
+        {
+          "band": [
+            0.73,
+            0.8
+          ],
+          "edges": 257,
+          "max_ratio": 1.7732606110886862,
+          "min_ratio": 0.2196396794686651,
+          "rms_edge_length_change_m": 0.011528520750243484,
+          "max_temporal_edge_change_m": 0.09570931627097477,
+          "worst_frame": 284,
+          "edge": 1565,
+          "vertices": [
+            1578,
+            1581
+          ],
+          "raw": [
+            [
+              -0.03784329816699028,
+              0.15461000800132751,
+              0.7190855741500854
+            ],
+            [
+              -0.018949294462800026,
+              0.18074773252010345,
+              0.7753921151161194
+            ]
+          ]
+        },
+        {
+          "band": [
+            0.8,
+            0.87
+          ],
+          "edges": 367,
+          "max_ratio": 1.6392637240771082,
+          "min_ratio": 0.38194012745301226,
+          "rms_edge_length_change_m": 0.014400488933656029,
+          "max_temporal_edge_change_m": 0.06401188475012133,
+          "worst_frame": 240,
+          "edge": 1695,
+          "vertices": [
+            1672,
+            1673
+          ],
+          "raw": [
+            [
+              -0.10623233765363693,
+              -0.12515737116336823,
+              0.8029858469963074
+            ],
+            [
+              -0.09657099097967148,
+              -0.12677691876888275,
+              0.8544442653656006
+            ]
+          ]
+        },
+        {
+          "band": [
+            0.87,
+            0.945
+          ],
+          "edges": 600,
+          "max_ratio": 1.0303812037411295,
+          "min_ratio": 0.67677706551368,
+          "rms_edge_length_change_m": 0.002722617233747405,
+          "max_temporal_edge_change_m": 0.005346598233773869,
+          "worst_frame": 316,
+          "edge": 3289,
+          "vertices": [
+            799,
+            801
+          ],
+          "raw": [
+            [
+              0.030869999900460243,
+              -0.14246591925621033,
+              0.9182797074317932
+            ],
+            [
+              0.04054800048470497,
+              -0.13978692889213562,
+              0.9227838516235352
+            ]
+          ]
+        },
+        {
+          "band": [
+            0.945,
+            1.025
+          ],
+          "edges": 863,
+          "max_ratio": 1.1315392639048625,
+          "min_ratio": 0.619072820527764,
+          "rms_edge_length_change_m": 0.001364750402172897,
+          "max_temporal_edge_change_m": 0.0017540583877479199,
+          "worst_frame": 324,
+          "edge": 3312,
+          "vertices": [
+            823,
+            824
+          ],
+          "raw": [
+            [
+              0.14477980136871338,
+              0.08397896587848663,
+              0.954101026058197
+            ],
+            [
+              0.13601000607013702,
+              0.07345207035541534,
+              0.9851779937744141
+            ]
+          ]
+        }
+      ],
+      "same_anchor_join_bands": [
+        {
+          "neighbor": "Lord_R14_Waist_Cushion",
+          "band": [
+            0.8,
+            0.87
+          ],
+          "anchors": 84,
+          "same_anchor_mismatch_m": {
+            "min": 2.208272047671783e-06,
+            "max": 0.019556528945088882,
+            "rms": 0.010458642059329016,
+            "p95": 0.01830888496691071
+          },
+          "normal_mismatch_m": {
+            "min": -0.01640497255309828,
+            "max": 0.011261362019140905,
+            "rms": 0.0052178308145668555,
+            "p95": 0.010225246126439533
+          },
+          "temporal_driver_vector_excursion_m": 0.007064095783186147
+        },
+        {
+          "neighbor": "Lord_R14_Waist_Cushion",
+          "band": [
+            0.87,
+            0.945
+          ],
+          "anchors": 316,
+          "same_anchor_mismatch_m": {
+            "min": 2.7368469561710895e-06,
+            "max": 0.00840748745797505,
+            "rms": 0.0020182818392733125,
+            "p95": 0.004318631161808628
+          },
+          "normal_mismatch_m": {
+            "min": -0.00038876630654062776,
+            "max": 0.002905664867941031,
+            "rms": 0.0006239401935525577,
+            "p95": 0.0013870300549821259
+          },
+          "temporal_driver_vector_excursion_m": 0.0008128458611017803
+        },
+        {
+          "neighbor": "Lord_R14_Waist_Cushion",
+          "band": [
+            0.945,
+            1.025
+          ],
+          "anchors": 354,
+          "same_anchor_mismatch_m": {
+            "min": 4.239508701922205e-05,
+            "max": 0.008232586328519111,
+            "rms": 0.003028575255510441,
+            "p95": 0.006216396938282178
+          },
+          "normal_mismatch_m": {
+            "min": -0.0007291759171027066,
+            "max": 0.0027170554078480382,
+            "rms": 0.0005580358155799053,
+            "p95": 0.0012809254248592455
+          },
+          "temporal_driver_vector_excursion_m": 0.0008651404560014171
+        },
+        {
+          "neighbor": "Lord_R14_Lamellar_Torso",
+          "band": [
+            0.87,
+            0.945
+          ],
+          "anchors": 216,
+          "same_anchor_mismatch_m": {
+            "min": 6.061061319597244e-07,
+            "max": 0.001785152909924474,
+            "rms": 0.00037084627681280855,
+            "p95": 0.0006797391642595687
+          },
+          "normal_mismatch_m": {
+            "min": -0.0012515335583598614,
+            "max": 0.0005800375622744279,
+            "rms": 0.000266370359624104,
+            "p95": 0.0003618717444450095
+          },
+          "temporal_driver_vector_excursion_m": 0.00019108735237370738
+        },
+        {
+          "neighbor": "Lord_R14_Lamellar_Torso",
+          "band": [
+            0.945,
+            1.025
+          ],
+          "anchors": 528,
+          "same_anchor_mismatch_m": {
+            "min": 1.801131441798766e-07,
+            "max": 0.006041479829100783,
+            "rms": 0.0019518799566404968,
+            "p95": 0.0044252438201637274
+          },
+          "normal_mismatch_m": {
+            "min": -0.000802027093327695,
+            "max": 0.0004980150519348468,
+            "rms": 0.00019438040690262929,
+            "p95": 0.00015074676716787894
+          },
+          "temporal_driver_vector_excursion_m": 0.0006487855154415265
+        }
+      ],
+      "lower_response": [
+        {
+          "selection": "front_full_lower",
+          "vertices": 584,
+          "thigh_signal_ratio": {
+            "min": 0.8499999999999999,
+            "max": 0.8500759464232507,
+            "rms": 0.85000106386534,
+            "p95": 0.8500000000000062
+          },
+          "weights_max_difference": 0.130562299489975,
+          "source_trajectory_max_difference_m": 0.0321301739556538
+        },
+        {
+          "selection": "front_fade_lower",
+          "vertices": 48,
+          "thigh_signal_ratio": {
+            "min": 0.8501682748572769,
+            "max": 0.9998545591489182,
+            "rms": 0.926170525143334,
+            "p95": 0.9282104763228204
+          },
+          "weights_max_difference": 0.11859116189946795,
+          "source_trajectory_max_difference_m": 0.02185482844207022
+        },
+        {
+          "selection": "rear_lateral_lower",
+          "vertices": 560,
+          "thigh_signal_ratio": {
+            "min": 1.0,
+            "max": 1.0,
+            "rms": 1.0,
+            "p95": 1.0
+          },
+          "weights_max_difference": 0.0,
+          "source_trajectory_max_difference_m": 2.402408176624362e-07
+        }
+      ]
+    }
+  },
+  "limits": "Source is actual saved native geometry; candidates are virtual replays of actual unsaved preview weight dictionaries. Native visual front35 knee penetration remains a failed candidate even if some metrics improve. Fixed rest nearest-surface matches are diagnostics, not authored seams. No claims for actions outside the carry cycle."
+}

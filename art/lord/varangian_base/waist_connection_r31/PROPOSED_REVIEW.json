@@ -1,0 +1,52 @@
+{
+  "status": "PROPOSED: SAVED NATIVE AND THREE COMPLETE WALK REVIEWS READY",
+  "author_feedback": "Because the belted area around the midsection is stiff, it is still causing the leg armor to jut out when he takes a step. That is the only real issue I see though.",
+  "authority": "FIT_AUTHORITY.json",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\fit_v2\\Lord_R31_Flexible_Waist.blend",
+  "candidate_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "downloads": "C:\\Users\\danjo\\Downloads\\Lord_Waist_R31",
+  "scope": "Weight-only spatial waist attachment and localized 15% front support on four existing meshes.",
+  "preserved": "Raw geometry, dimensions, UVs, materials/images, shape keys, all rigs/actions, improved donor arms, original closed hands, palms and mace grip.",
+  "checks": {
+    "saved_native": "PASS scoped saved skin, exact protected geometry/rig/materials and241-phase complement motion",
+    "paired_phases_per_scene": 241,
+    "grip_errors": {
+      "palms_max_abs": 0.0,
+      "mace_max_abs": 0.0
+    },
+    "protected_waist_vertices": 1479,
+    "changed_weight_rows": 3068,
+    "lower_front_exceptions": 632,
+    "rear_lateral_lower_rows_exact": 560,
+    "guard_negative_probes_rejected": 11
+  },
+  "independent_replay": {
+    "front_plate_excursion_mm": {
+      "R30": 223.657,
+      "R31": 190.345
+    },
+    "front_trim_excursion_mm": {
+      "R30": 245.469,
+      "R31": 208.891
+    },
+    "pad_mount_driver_mismatch_rms_mm": {
+      "R30": 22.056,
+      "R31": 2.018
+    },
+    "connector_edge_rms_change_mm": {
+      "R30": 30.843,
+      "R31": 14.4
+    },
+    "method": "Independent replay of preview expected dictionaries, verified against the saved candidate prescribed plan; see audit_waist/receipts and pristine_belt/plan_scope_review.md."
+  },
+  "self_review": "VISUAL_REVIEW.json",
+  "author_review": "PENDING",
+  "next": "Author reviews the complete walk; after accepted fit, bake a fresh equipped cape and audit relevant remaining actions before sprites.",
+  "limits": [
+    "Image inspection is of all 180 rendered phases plus three full-size stills; contact sheets may be resized by the image viewer.",
+    "Half-frame native preservation checks are broader than the 30fps render sampling, but do not replace visibility review.",
+    "Clearance probe is a local front-surface test, not a closed-volume or all-action collision certification.",
+    "Old cape replay is held hidden during fitting; a fresh equipped cape bake requires accepted fit.",
+    "No claim of author approval, sprite export, deployment or approval of other actions."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "current_bind_height_knots": [
+    0.854189932346344,
+    0.9648000001907349,
+    1.0600199699401855
+  ],
+  "deterministic_lookup_proposal": {
+    "continuity": "No left/right averaging; identical queries must return identical owner vectors; seam theta=-pi/+pi must agree. Record unsupported, multihit, local extrapolation and normal-sheet selection counts for every applied region.",
+    "fallback": "If no actual radial hit exists, project to nearest source belt triangle in periodic(theta,sourceZ) with fixed physically scaled metric(r_ref*delta_theta,deltaZ), retain exact triangle/3D barycentrics and support residual. Use query theta copies +/-2pi and stable source triangle-ID tie-break. This is a declared extrapolation when outside local support, even inside global height bounds.",
+    "preferred": "At anatomically mapped source height, cast a radial ray at periodic theta into restricted belt triangles, classify/select the outward strap sheet and interpolate full named weights using actual3D barycentrics. Adjacent faces at same hit are harmless only if interpolated owner vectors agree; ambiguous overlapping sheets are recorded, not silently averaged.",
+    "scale": "Use fixed r_ref from pristine geometric belt source, not candidate geometry. Record it; angular and height coordinates require compatible distance units.",
+    "scope": "Belt-only source supplies no authored coverage at low padding/skirt mounts or above its local hem. Any continuation below/above belt is explicitly source-boundary extrapolation; not evidence of original cloth/skin there.",
+    "weights": "Interpolate full source named vector first, then divide pelvis/spine_01/spine_02 by their interpolated total. Full original thighs remain evidence and protected skirt weights remain untouched <=.80."
+  },
+  "evidence_limits": "Pristine source belt exact extraction and current skin/topology correspondence are proven. Visual naturalness, missing body/cloth coverage and complete action fit remain root/author review.",
+  "height_queries": [
+    {
+      "anatomically_mapped_source_z": 0.8888889548552966,
+      "current_raw_z": 0.8,
+      "global_height_clamp_source_m": 0.15878474738469361,
+      "global_range_clamped_source_z": 1.0476737022399902,
+      "local_support_still_unproven": true,
+      "needs_global_extrapolation": true
+    },
+    {
+      "anatomically_mapped_source_z": 0.9271200623209287,
+      "current_raw_z": 0.8344079852104187,
+      "global_height_clamp_source_m": 0.12055363991906154,
+      "global_range_clamped_source_z": 1.0476737022399902,
+      "local_support_still_unproven": true,
+      "needs_global_extrapolation": true
+    },
+    {
+      "anatomically_mapped_source_z": 0.9666667586478854,
+      "current_raw_z": 0.87,
+      "global_height_clamp_source_m": 0.08100694359210481,
+      "global_range_clamped_source_z": 1.0476737022399902,
+      "local_support_still_unproven": true,
+      "needs_global_extrapolation": true
+    },
+    {
+      "anatomically_mapped_source_z": 1.0501051485716453,
+      "current_raw_z": 0.9450945258140564,
+      "global_height_clamp_source_m": 0.0,
+      "global_range_clamped_source_z": 1.0501051485716453,
+      "local_support_still_unproven": true,
+      "needs_global_extrapolation": false
+    },
+    {
+      "anatomically_mapped_source_z": 1.1387158437716502,
+      "current_raw_z": 1.0248441696166992,
+      "global_height_clamp_source_m": 0.0,
+      "global_range_clamped_source_z": 1.1387158437716502,
+      "local_support_still_unproven": true,
+      "needs_global_extrapolation": false
+    },
+    {
+      "anatomically_mapped_source_z": 1.1916900460585043,
+      "current_raw_z": 1.0725209712982178,
+      "global_height_clamp_source_m": 0.052676994071809924,
+      "global_range_clamped_source_z": 1.1390130519866943,
+      "local_support_still_unproven": true,
+      "needs_global_extrapolation": true
+    },
+    {
+      "anatomically_mapped_source_z": 1.2444445006805418,
+      "current_raw_z": 1.12,
+      "global_height_clamp_source_m": 0.10543144869384746,
+      "global_range_clamped_source_z": 1.1390130519866943,
+      "local_support_still_unproven": true,
+      "needs_global_extrapolation": true
+    }
+  ],
+  "mapped_current_global_belt_height_bounds": [
+    0.9429062248475014,
+    1.0251116571203343
+  ],
+  "restricted_current_reference_sha256": "42ad108c0d0d42b9947556ab9c8665142dd35ff6e70b73df3bde11bd98f1a645",
+  "source_belt_global_height_bounds": [
+    1.0476737022399902,
+    1.1390130519866943
+  ],
+  "source_bind_height_knots": [
+    0.9491000109348339,
+    1.0720001274246336,
+    1.1778000502665813
+  ],
+  "source_json_sha256": "b8a1765056917fe079789bbe6bc379f3a8d2a2bc6ea1d312805bfcdfeab464b0",
+  "status": "MAPPING PROPOSAL AND SOURCE SUPPORT RECEIPT; NO NATIVE FIELD APPLIED"
+}

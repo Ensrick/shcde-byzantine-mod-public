@@ -35,3 +35,14 @@ to make him bigger in game (author 2026-10-06); no 3D scale-up.
 | Team colours: brightness matched to the stock Crusader Lord, all eight player colours (author 2026-10-06) | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
 | Posture: straighter legs, head up; darker purple trousers (author 2026-10-06) | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
 | Feet turned out 12 degrees in every action (author: toes "inward too much") | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
+## R31 waist fit review (2026-10-11)
+
+- [x] Preserve R30 source and independently diagnose uniform belt weights plus lower front kick.
+- [x] Save weight-only spatial attachment and bounded 15% front response; whole geometry/materials/arms/grip/actions retained.
+- [x] Actual paired 241-half-phase saved audit and three complete 60-frame native walk views; all 180 frames inspected.
+- [x] Retain stronger failed front35 trial; scope, knee-clearance and preservation regressions documented.
+- [x] Native Downloads zip CRC and all-member SHA256 readback verified.
+- [ ] Author fit approval; source rear trim irregularities and narrow shoulder strip remain disclosed.
+- [ ] Fresh equipped cape bake and remaining action checks after accepted fit; sprites/install pending.
+
+Authority: [R31 proposal](waist_connection_r31/PROPOSED_REVIEW.json), [visual review](waist_connection_r31/VISUAL_REVIEW.json), [method](waist_connection_r31/README.md).

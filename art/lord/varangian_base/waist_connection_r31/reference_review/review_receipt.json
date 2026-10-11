@@ -1,0 +1,31 @@
+{
+  "status": "PASS read-only reference ID/side/UV/normal/region invariants; not a fit or animation pass",
+  "source_preservation": {
+    "r30": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\donor_arms_r30\\combined_v1\\Lord_R30_Shared_Waist.blend",
+      "sha256": "160c5b9091d635220dd4a083d9d814893135f908f6470d825298af1da4d45f08"
+    },
+    "original_donor": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\lord\\model_edits\\r14\\_source\\model\\textured.blend",
+      "sha256": "62f7d506d6c72c6635c4e156389cb41c7dc315c81706e99febba42d58709fc7b"
+    }
+  },
+  "reference": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\reference_review\\inspection_v1\\reference.json",
+  "reference_sha256": "e50e227a25b20cdc4a85ca1bcdd927a1a0819ba9656ea8eb6ffbbf1a33ddb529",
+  "map": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\reference_review\\mapping_v3\\mount_map.json",
+  "map_sha256": "ba6d4e89a9692e43bfbf427f341c1882fb8873e55056a48b1931d2b7e7ffaba6",
+  "samples": 2182,
+  "native_plate_uv_vertices": 262,
+  "protected_lower_vertices": 1192,
+  "red_probes": {
+    "cross_side": "cross-side projection",
+    "lost_lower_protection": "protected lower region misidentified"
+  },
+  "recipes": {
+    "front_regions.py": "7f3b908119de29f1e6ebe0e1331eec95506973af6de47a7818e391f2260758c8",
+    "inspect_sources.py": "d8654b1f13da52e3ed625fbae40abd00c8cf7f687e36762e3f29e0038f7584df",
+    "map_mount.py": "a7f926a13d9af8814e86ac9b4505248657e413bd4d9b4a3444bd8341c6613ca8",
+    "validate_map.py": "dc2c6534fe0a04a6b283fbdf5b1903d1c46383343f637b3b527435e7618823cd"
+  },
+  "limits": "No model, weights, geometry or actions changed. Numerical invariants do not prove moving attachment, trim association naturalness, collisions, complete action coverage or author acceptance."
+}

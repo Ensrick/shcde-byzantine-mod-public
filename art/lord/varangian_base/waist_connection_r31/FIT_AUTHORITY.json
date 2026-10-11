@@ -1,0 +1,37 @@
+{
+  "status": "ROOT SELECTED R31 FIT_V2 FOR AUTHOR REVIEW",
+  "selection_stage": "Publication pin after completed native audit and visual review; not a retrospectively claimed pre-preview freeze.",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\donor_arms_r30\\combined_v1\\Lord_R30_Shared_Waist.blend",
+  "source_sha256": "160c5b9091d635220dd4a083d9d814893135f908f6470d825298af1da4d45f08",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\fit_v2\\Lord_R31_Flexible_Waist.blend",
+  "candidate_sha256": "6257c32855b2f5b8ddc4f5329e38a24316e66ee1a600fd2b4bf032b50b7a2112",
+  "plan": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\fit_v2\\PLAN.json",
+  "plan_sha256": "15bd9353f02de1a81e0f1b8a9b1d564ea1404df695febbfca44e86ddbc94ac15",
+  "plan_digest": "a950b48205d74029ea5d8243a7fab7ebb7ac5662ecae6ac0ec3748b621e232c7",
+  "signature_sha256": "77522f60a0e16bd13177940577f478554e48b28e5cd6da025b32a4566b0dfa53",
+  "candidate_receipt_sha256": "e97e559c7c701b5441b2849520c261ceb562a58617b9ea422a330887a4e04612",
+  "saved_audit_sha256": "17197dfe86679a3eb22f8a8b66b8a4a6d3cd8f8d75949f6a05fa06fa92db24d1",
+  "render_receipts": {
+    "quarter": {
+      "receipt": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\review_v2_quarter\\render.json",
+      "sha256": "dd768378fa608e1b05f780110b0809354b04a39d5a191b650a238d7cf80d2fed"
+    },
+    "left_side": {
+      "receipt": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\review_v2_left_side\\render.json",
+      "sha256": "619708f8e90d6a61ed8bcf41989c46ffb96d098daa7a1b54085ea6b2c4734f10"
+    },
+    "rear": {
+      "receipt": "C:\\CodexArtBackups\\lord-varangian\\waist_connection_r31\\review_v2_rear\\render.json",
+      "sha256": "ec7bcf204a79ef6d01bcebbea7b5ab481f9fb46453b2a012c0857378f79d9345"
+    }
+  },
+  "published_receipts": {
+    "saved_audit.json": "17197dfe86679a3eb22f8a8b66b8a4a6d3cd8f8d75949f6a05fa06fa92db24d1",
+    "media.json": "6547ae59d4d2622379e10f1be0eeb725f4300dd8c7d86c211b93eb435a239661",
+    "clone_diagnosis.json": "f4c296bfb68b757045ee8214f2156b2db980fd2b0f936e413bde4590fa838195",
+    "render_quarter.json": "dd768378fa608e1b05f780110b0809354b04a39d5a191b650a238d7cf80d2fed",
+    "render_left_side.json": "619708f8e90d6a61ed8bcf41989c46ffb96d098daa7a1b54085ea6b2c4734f10",
+    "render_rear.json": "ec7bcf204a79ef6d01bcebbea7b5ab481f9fb46453b2a012c0857378f79d9345"
+  },
+  "visual_receipt_sha256": "915b9e9c6164e7764e518676fded0e21ccabe9efd9c21c7a18b8428dd716f060"
+}
