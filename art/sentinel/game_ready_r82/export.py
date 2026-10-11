@@ -14,7 +14,7 @@ with ThreadPoolExecutor(max_workers=2) as pool:
  for pattern in range(1,8):
   dest=a.out/f'pattern_{pattern}';dest.mkdir(exist_ok=True)
   raw=dest/'raw/dig/frames.json';finished=dest/'finished/dig/frames.json'
-  if not raw.exists():run([a.blender,'--background','--factory-startup','--threads','2','--python-exit-code','1',scene,'--python',H/'render.py','--','--baseline',a.out/'baseline','--out',dest,'--pattern',pattern],dest/'render.log')
+  if not raw.exists():run([a.blender,'--background','--factory-startup','--threads','6','--python-exit-code','1',scene,'--python',H/'render.py','--','--baseline',a.out/'baseline','--out',dest,'--pattern',pattern,'--bounded'],dest/'render.log')
   if not finished.exists():futures.append(pool.submit(run,[sys.executable,ROOT/'art/hoplite/sprites/finish_sprites.py','--raw',dest/'raw','--out',dest/'finished','--groups','dig'],dest/'finish.log'))
   (a.out/'progress.json').write_text(json.dumps({'rendered_pattern':pattern,'of':7})+'\n');print('R82_PATTERN_RENDERED',pattern,flush=True)
  for f in futures:f.result()

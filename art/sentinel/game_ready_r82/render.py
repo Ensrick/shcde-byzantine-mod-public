@@ -6,7 +6,7 @@ H=Path(__file__).resolve().parent;ROOT=H.parents[2];UNIT=H.parent
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def mod(name,path):
  sp=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
-p=argparse.ArgumentParser();p.add_argument('--baseline',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--pattern',type=int,required=True);p.add_argument('--smoke',action='store_true');a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+p=argparse.ArgumentParser();p.add_argument('--baseline',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--pattern',type=int,required=True);p.add_argument('--smoke',action='store_true');p.add_argument('--device',choices=('CPU','GPU'),default='CPU');p.add_argument('--bounded',action='store_true');a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 base=json.loads((a.baseline/'baseline.json').read_text());scene_path=ROOT/base['approved_scene']['path'];assert sha(scene_path)==base['approved_scene']['sha256'];assert Path(bpy.data.filepath).resolve()==scene_path.resolve()
 gate=mod('_r82_gate',UNIT/'review/dig_belt_axe_r81/export_gate.py');gate.validate()
 attachment=json.loads((UNIT/'review/dig_belt_axe_r81/out/build_v3_receipt.json').read_text());attachment_rows=[]
@@ -28,9 +28,11 @@ for name in ('Sentinel_Bow','Sentinel_B3_String'):assert bpy.data.objects[name].
 sys.path[:0]=[str(ROOT/'art/hoplite/sprites'),str(ROOT/'runtime/preview/tools')];import render_sprites as rs
 path=ROOT/'runtime/preview/tools/render_unit_sprites.py';generic=types.ModuleType('_r82_geometry');generic.__file__=str(path);exec(compile(path.read_text().split('\ndef main():')[0],str(path),'exec'),generic.__dict__)
 cfg=json.loads((UNIT/'game_ready_r66/sprite_config.json').read_text());rs.setup_render(cfg,64);lights=rs.setup_lights(cfg,cfg['lighting']['preset']);cam=rs.Camera(cfg)
-prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type='OPTIX';prefs.get_devices()
-for d in prefs.devices:d.use=d.type=='OPTIX'
-assert any(d.use for d in prefs.devices);scene.cycles.device='GPU';scene.render.use_persistent_data=True;scene.render.dither_intensity=0;scene.render.use_motion_blur=False;scene.render.use_border=False;bpy.context.view_layer.material_override=None
+if a.device=='GPU':
+ prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type='OPTIX';prefs.get_devices()
+ for d in prefs.devices:d.use=d.type=='OPTIX'
+ assert any(d.use for d in prefs.devices)
+scene.cycles.device=a.device;scene.render.use_persistent_data=True;scene.render.dither_intensity=0;scene.render.use_motion_blur=False;scene.render.use_border=False;bpy.context.view_layer.material_override=None
 # Native actions are authored in world coordinates. Parent their complete root
 # hierarchy to a new identity turntable; evaluated local curves remain exact.
 tt=bpy.data.objects.new('R82_Dig_Turntable',None);scene.collection.objects.link(tt)
@@ -48,9 +50,17 @@ for index in phases:
 for is_mask,field in ((False,'image'),(True,'raw_mask')):
  mask.set(is_mask)
  for n,rec in enumerate(records):
-  pose(rec['phase']-1,rec['facing']);scene.render.filepath=str(out/rec[field]);bpy.ops.render.render(write_still=True)
+  pose(rec['phase']-1,rec['facing'])
+  if a.bounded:
+   # Retain the complete canvas/pixel grid and 32 pixels beyond ALL evaluated
+   # body/shadow bounds; only transparent empty background rays are skipped.
+   x0,y0,x1,y1=rec['bounds_px'];w=scene.render.resolution_x;h=scene.render.resolution_y
+   scene.render.use_border=True;scene.render.use_crop_to_border=False
+   scene.render.border_min_x=max(0,math.floor(x0-32)/w);scene.render.border_max_x=min(1,math.ceil(x1+32)/w)
+   scene.render.border_min_y=max(0,(h-math.ceil(y1+32))/h);scene.render.border_max_y=min(1,(h-math.floor(y0-32))/h)
+  scene.render.filepath=str(out/rec[field]);bpy.ops.render.render(write_still=True)
   if n%32==0:print('R82_RENDER',a.pattern,field,n+1,len(records),flush=True)
 mask.set(False);assert sha(scene_path)==base['approved_scene']['sha256']
 (a.out/'attachment_checks.json').write_text(json.dumps({'samples':len(attachment_rows),'maximum_pivot_error_m':max(r['pivot_error_m'] for r in attachment_rows),'rows':attachment_rows},indent=1)+'\n')
-man={'schema':'preview_unit_raw/1','unit':'Sentinel','file':'body_archer','group':'dig','camera':cam.info(),'render':cfg['render'],'shadow':cfg['shadow'],'mask':cfg['mask'],'lighting':lights,'atlas_pixels_per_unit':cfg['atlas']['pixels_per_unit'],'readability':{'shaft_scale':None},'frames':records,'pattern':item,'renderer_sha256':sha(__file__),'smoke':a.smoke}
+man={'schema':'preview_unit_raw/1','unit':'Sentinel','file':'body_archer','group':'dig','camera':cam.info(),'render':cfg['render'],'shadow':cfg['shadow'],'mask':cfg['mask'],'lighting':lights,'atlas_pixels_per_unit':cfg['atlas']['pixels_per_unit'],'readability':{'shaft_scale':None},'frames':records,'pattern':item,'renderer_sha256':sha(__file__),'render_backend':a.device,'render_region_margin':32 if a.bounded else None,'smoke':a.smoke}
 (out/'frames.json').write_text(json.dumps(man,indent=1)+'\n');print('R82_COMPLETE',a.pattern,len(records),flush=True)

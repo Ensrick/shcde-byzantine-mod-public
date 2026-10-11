@@ -1,0 +1,16 @@
+{
+  "default": {
+    "renderer_sha256": "199599224c9a00b505c29ec1b51c1342a008298dc97ff6f68059d5985a418b40",
+    "device": "CPU",
+    "render_region_margin": 32
+  },
+  "pattern_1": {
+    "renderer_sha256": "eb1fe0ce9fc019c3270fd6b3a3d7dff2d8fb77d92f6935380521a36cb4795f49",
+    "device": "GPU",
+    "render_region_margin": null,
+    "source_commit": "e5edce5dc6d0eace37a16eac6dbbee4e17f3a0a7"
+  },
+  "reason": "GPU memory contention; optimize only empty transparent background rays on CPU. Full384canvas, original pixel grid, lighting, geometry and64 samples unchanged.",
+  "comparison": "art/sentinel/game_ready_r82/bounded_render_comparison.json",
+  "comparison_sha256": "dfebdcf59153ffcf84f3b1d4d0b9ea312778998a4e6b53dc9c2b12c00d1278e7"
+}
