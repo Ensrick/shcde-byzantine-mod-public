@@ -1,0 +1,81 @@
+{
+  "candidate_sha256": "2696e858458682614965bfe56c1394d2dbea2079d8d408f2d478733361eb85a6",
+  "all236_native_image_hashes_read_back": true,
+  "sheets": [
+    {
+      "path": "almond_kite_quarter_phases.png",
+      "sha256": "4997eb23b2bbb3d009364b3dae1550de10e20c9b7d959a9119ec02f699b13e00",
+      "native_views": 32
+    },
+    {
+      "path": "almond_kite_side_phases.png",
+      "sha256": "fc3607b56bbbfc2c7128e92eac2cca8932d31e54dca8f6908fab850f47e2c9b0",
+      "native_views": 32
+    },
+    {
+      "path": "almond_kite_rear_phases.png",
+      "sha256": "3e8839e89305eb44d53724e58a6624817aa85a6bf491029129970cf5720d077c",
+      "native_views": 32
+    },
+    {
+      "path": "sentinel_round_quarter_phases.png",
+      "sha256": "4c7d43bc6017ca41b85572da44232f40ebefe5e4fe724315b03f67aca76df3ec",
+      "native_views": 32
+    },
+    {
+      "path": "sentinel_round_side_phases.png",
+      "sha256": "6b97ee9f0dbeb3ce02272396ada1a83693f393673ea883745ed1c7630c590420",
+      "native_views": 32
+    },
+    {
+      "path": "sentinel_round_rear_phases.png",
+      "sha256": "1fb4dd0301a3ff7d542ea63e67955814321231a0009f822efabd94c47d693825",
+      "native_views": 32
+    },
+    {
+      "path": "current_actor_shields_1.png",
+      "sha256": "e4e584af347ee486e436c65f0711ea21347212684d0c58a200b4bd50fd812a8c",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_2.png",
+      "sha256": "b00738e93c25e4ed56b23737430d0b98b8c8350929288d5694148ef2b92c29c5",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_3.png",
+      "sha256": "cdedeeb487f23d7b6a7304eaa0ddab04013f74ae4ea0cf89ce587d3e3d919707",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_4.png",
+      "sha256": "28019bbbd6f67012570681d21de748ea0e5f4542b07162942947891ee45390fe",
+      "native_views": 8
+    },
+    {
+      "path": "almond_kite_arm_details.png",
+      "sha256": "244ef8851c6f39bc331974b77883afce0325c1b12a25bb1392cb53b1a27b793a",
+      "native_views": 6
+    },
+    {
+      "path": "sentinel_round_arm_details.png",
+      "sha256": "c12538e13c5c9d5a96d1c78dda7c9953ce317e29b696ad1d0f4a117fde661d24",
+      "native_views": 6
+    }
+  ],
+  "media": [
+    {
+      "path": "almond_kite_walk.gif",
+      "sha256": "95ed66ca6a657044a38a66d837695a4b7e8cb24c653acaf59828dd7aff9e7f21",
+      "decoded_frames": 32,
+      "decoded_duration_ms": 3200
+    },
+    {
+      "path": "sentinel_round_walk.gif",
+      "sha256": "dc7a63d03d9355202542b9ca7dd2639b6432d8f25fa69b2f861879b719c05352",
+      "decoded_frames": 32,
+      "decoded_duration_ms": 3200
+    }
+  ],
+  "scope": "All six complete native walk views sampled10fps, sixteen actor styles quarter/rear and twelve close arm views. Fullsource cycle3.2sec kept; no new pose/material edit or author/game verdict."
+}

@@ -1,0 +1,25 @@
+{
+  "ffmpeg": "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+  "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "clips": [
+    {
+      "path": "almond_kite_walk.mp4",
+      "sha256": "ba69ee24df0f9666c6033d05f9bb04afa2ed7cd661ab2380a163ae751b744747",
+      "size_bytes": 1246328,
+      "decoded_frames": 32,
+      "duration_seconds": 3.2,
+      "last_presentation_time_seconds": 3.1,
+      "source_gif_sha256": "95ed66ca6a657044a38a66d837695a4b7e8cb24c653acaf59828dd7aff9e7f21"
+    },
+    {
+      "path": "sentinel_round_walk.mp4",
+      "sha256": "363e6f1984a50d9adc8a5bc5de009b135ef7f43bc7c685c2d0c262ca1a21bced",
+      "size_bytes": 1269795,
+      "decoded_frames": 32,
+      "duration_seconds": 3.2,
+      "last_presentation_time_seconds": 3.1,
+      "source_gif_sha256": "dc7a63d03d9355202542b9ca7dd2639b6432d8f25fa69b2f861879b719c05352"
+    }
+  ],
+  "scope": "Existing FFmpeg; single encoder/decoder thread; full native review timing retained. No rendering/material/motion changes."
+}

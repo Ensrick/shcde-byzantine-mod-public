@@ -1,0 +1,116 @@
+{
+  "status": "Self-reviewed isolated current-actor shield walk preparation; author combinations/game pending",
+  "reviewer": "Sol, single-agent visual self-review",
+  "candidate_sha256": "2696e858458682614965bfe56c1394d2dbea2079d8d408f2d478733361eb85a6",
+  "sheets_inspected": [
+    {
+      "path": "almond_kite_quarter_phases.png",
+      "sha256": "4997eb23b2bbb3d009364b3dae1550de10e20c9b7d959a9119ec02f699b13e00",
+      "native_views": 32
+    },
+    {
+      "path": "almond_kite_side_phases.png",
+      "sha256": "fc3607b56bbbfc2c7128e92eac2cca8932d31e54dca8f6908fab850f47e2c9b0",
+      "native_views": 32
+    },
+    {
+      "path": "almond_kite_rear_phases.png",
+      "sha256": "3e8839e89305eb44d53724e58a6624817aa85a6bf491029129970cf5720d077c",
+      "native_views": 32
+    },
+    {
+      "path": "sentinel_round_quarter_phases.png",
+      "sha256": "4c7d43bc6017ca41b85572da44232f40ebefe5e4fe724315b03f67aca76df3ec",
+      "native_views": 32
+    },
+    {
+      "path": "sentinel_round_side_phases.png",
+      "sha256": "6b97ee9f0dbeb3ce02272396ada1a83693f393673ea883745ed1c7630c590420",
+      "native_views": 32
+    },
+    {
+      "path": "sentinel_round_rear_phases.png",
+      "sha256": "1fb4dd0301a3ff7d542ea63e67955814321231a0009f822efabd94c47d693825",
+      "native_views": 32
+    },
+    {
+      "path": "current_actor_shields_1.png",
+      "sha256": "e4e584af347ee486e436c65f0711ea21347212684d0c58a200b4bd50fd812a8c",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_2.png",
+      "sha256": "b00738e93c25e4ed56b23737430d0b98b8c8350929288d5694148ef2b92c29c5",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_3.png",
+      "sha256": "cdedeeb487f23d7b6a7304eaa0ddab04013f74ae4ea0cf89ce587d3e3d919707",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_4.png",
+      "sha256": "28019bbbd6f67012570681d21de748ea0e5f4542b07162942947891ee45390fe",
+      "native_views": 8
+    },
+    {
+      "path": "almond_kite_arm_details.png",
+      "sha256": "244ef8851c6f39bc331974b77883afce0325c1b12a25bb1392cb53b1a27b793a",
+      "native_views": 6
+    },
+    {
+      "path": "sentinel_round_arm_details.png",
+      "sha256": "c12538e13c5c9d5a96d1c78dda7c9953ce317e29b696ad1d0f4a117fde661d24",
+      "native_views": 6
+    }
+  ],
+  "native_views_inspected": 236,
+  "whole_action_views": {
+    "representative_shapes": 2,
+    "camera_angles_each": 3,
+    "native_frames_each": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100,
+      104,
+      108,
+      112,
+      116,
+      120,
+      124
+    ],
+    "source_loop_seconds": 3.2
+  },
+  "observations": [
+    "Teardrop and small-round shields remain mounted on the unchanged corrected R81 shield arm through all shown source phases. No new visible board/body crossing, elbow reversal, weapon loss or missing clothing surfaced in this sampled review.",
+    "Sixteen current actor styles retain their source silhouettes/artwork; steel scale rider/horse, clasp/helmet, mace, deep source cloth/plume and original horse tack remain visible.",
+    "Front/side/rear close views at frames0/16 show the unchanged left-arm chain and source shield back/handle. Do not infer calibrated positive grip or continuous clearance from these views.",
+    "Round shield backside central artwork remains in the original source geometry; no new repaint/backside removal.",
+    "The complete128frame native secondary-motion loop is preserved. Review sampling10fps is not proposed native movement-bank cadence.",
+    "No repeated gold motion clips, texture regeneration, pose/physics repair or runtime/install changes."
+  ],
+  "limits": "Whole approved current scale mace walk only. Numeric surface evidence is sampled; positive grip/containment/continuous clearance and other action/weapon/outfit combinations remain open. Original R92 shown approval retained narrowly; no new author acceptance."
+}
