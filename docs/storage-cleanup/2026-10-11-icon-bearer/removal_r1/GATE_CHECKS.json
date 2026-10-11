@@ -1,0 +1,13 @@
+{
+  "state": "PASS",
+  "negativeCases": [
+    "outside authorized root",
+    "Git protected file",
+    "hash mismatch",
+    "changed identity/mtime",
+    "native source extension",
+    "actual NTFS hard link"
+  ],
+  "positiveCase": "Ordinary single-link file accepted before hard-link probe",
+  "fixtureFilesDeleted": false
+}
