@@ -1,5 +1,5 @@
 """Commit the shared candidate and new owned work items; preserve other rows."""
-import copy,hashlib,importlib.util,json,subprocess,sys
+import copy,hashlib,importlib.util,json,re,subprocess,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 OUT=Path('C:/CodexArtReviews/yellow_team_heraldry_r1')
@@ -51,7 +51,7 @@ rule=('Shared heraldry rule (author, 2026-10-11): gold shield and standard artwo
       'team_heraldry/yellow_r1/README.md; resolve native renderer RGB, never assume owner4 means yellow. '
       'Review the source material change before full paired sprite export; preserve every frame/pivot/mask.')
 files=[p.relative_to(ROOT).as_posix() for p in HERE.iterdir() if p.is_file()]
-files += [p.relative_to(ROOT).as_posix() for p in (ROOT/'runtime/team-heraldry').rglob('*') if p.is_file() and not any(x in p.parts for x in ('bin','obj'))]
+files += [p.relative_to(ROOT).as_posix() for p in (ROOT/'runtime/team-heraldry').rglob('*') if p.is_file() and not any(x in p.parts for x in ('bin','obj','__pycache__')) and p.suffix!='.pyc']
 spec={'whole':files,'rows':[
     {'path':'PROJECT_WORK_ITEMS.json','text':'','replace':replacements},
     {'path':'ISSUES.md','text':'','replace':issue},
@@ -61,4 +61,15 @@ spec={'whole':files,'rows':[
 (OUT/'record_spec.json').write_text(json.dumps(spec,indent=2)+'\n')
 (OUT/'record_message.txt').write_text('art: prepare shared yellow-team white heraldry source review\n\nAgent: Sol (ChatGPT Codex)\n')
 subprocess.run([sys.executable,str(ROOT/'tools/git/rowcommit.py'),str(ROOT),str(OUT/'record_spec.json'),str(OUT/'record_message.txt')],check=True)
+# ISSUES has historical CRLF outside its LF delivery section. rowcommit keeps
+# that mixed layout and can insert our four new rows with CRLF. Repair only
+# these owned row endings; never regenerate another owner's delivery rows.
+path=ROOT/'ISSUES.md';original=path.read_bytes();fixed=original
+for item_id in ('U-HOP-12','U-SEN-11','U-VAN-15','U-ICO-12'):
+    pattern=rb'(?m)^(\| '+item_id.encode()+rb' -[^\r\n]*)\r\n'
+    fixed,count=re.subn(pattern,lambda m:m[1]+b'\n',fixed)
+    assert count<=1
+if fixed!=original:
+    assert path.read_bytes()==original,'Concurrent ledger update; retry owned newline repair'
+    path.write_bytes(fixed)
 subprocess.run([sys.executable,str(ROOT/'tools/project_work_items.py')],check=True)
