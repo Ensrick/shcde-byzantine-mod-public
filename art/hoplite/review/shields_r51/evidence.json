@@ -1,0 +1,2298 @@
+{
+  "schema": "hoplite_shield_review_r51/1",
+  "date": "2026-10-11",
+  "author_report": "The shields are not right. Let's review the shields again",
+  "status": "FAILED author shield review; specific correction not yet identified",
+  "collected_at_host_clock": "2026-10-11T12:25:23.928477-05:00",
+  "game_writes": false,
+  "source_art_changes": false,
+  "author_acceptance": "reopened",
+  "r50_source_commit": "9fd6e0f752e3c5fd0b8bf8bad18d9250bcdb463c",
+  "installed_files": {
+    "ByzantinePreview.dll": {
+      "sha256": "78cadf0ede2036075f05c6154f9caf2df56f2f670c829b241719f388cdb62107",
+      "matches_r50": true
+    },
+    "info.json": {
+      "sha256": "951f179c48919cf567bb0e209ff03163c1825464f34b3f276c028dd451cb0c66",
+      "matches_r50": true
+    },
+    "units/Hoplite/appearances.txt": {
+      "sha256": "8ec46f0de12a439aadea0225b034f1dfb8965fc534f3d4c6da0ee4bb99b4dc7b",
+      "matches_r50": true
+    },
+    "units/Hoplite/assets.sha256": {
+      "sha256": "5c35ddfbf17fc3c41d90d43b44940979c7fa7b1ef8bee9ee809733aea591bb4b",
+      "matches_r50": true
+    },
+    "units/Hoplite/button.png": {
+      "sha256": "06a2e4db63e071ea6dea6e835c76d6201b77818d619851b0b928406787bf294d",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman/manifest.json": {
+      "sha256": "a3826ce1005154cfc6d4f9d26b7a2553095969740af518663ae04df08fea3828",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman/page0.png": {
+      "sha256": "ccb584084da2b35dd42d68e40a656cfa8daa99f1ef7904772a0d3b59e6581e33",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman/page0_m.png": {
+      "sha256": "8fd59649780b2b60941d2979e5e5219d7a37cc8b6d4355bf0e5ef1260a7292f8",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_alert/manifest.json": {
+      "sha256": "8421b7a510c12a6415b0ee923024277275c1d98faeff105c08734aa283dc5f7b",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_alert/page0.png": {
+      "sha256": "ce2de365930dad21860b395566d3e53ef7fd860fcea71483f5e146dfd260a653",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_alert/page0_m.png": {
+      "sha256": "787d07d840aee1624adc78ae0cd1a0f57cc69765b1456c21b9d5966615604c8f",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_attack/manifest.json": {
+      "sha256": "01b4cee1e9a6e50687ff70e9167fb3535c0682cca17e9569d171e2d377ea3cc7",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_attack/page0.png": {
+      "sha256": "e3bb2402b6542a6489c86b134c19cb3ccafa8afedf5cb8045190a70053aa1cbe",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_attack/page0_m.png": {
+      "sha256": "8bf6e92dd090d2ffc2d370119a34e45b399fd7acfbc0d2e4b2162e8b79fff877",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_attack/page1.png": {
+      "sha256": "d3f2c23c6cd273172299a3d27426d364c1e4b68013fe2b7b0560a4eaf39b3392",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_attack/page1_m.png": {
+      "sha256": "e90ebd737867f0a25facda815d5d8f19d798bbdb742265cb939fe9d4d7f422a1",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_combat/manifest.json": {
+      "sha256": "c853fc4085380237b0ee710403bf85fb48967d74c54d89e4ba0f3e99dc5bbd58",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_combat/page0.png": {
+      "sha256": "21841a8432c41fd3572285f9006c9de7127ab441423d1a1c34186826c62d8565",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_combat/page0_m.png": {
+      "sha256": "be64423212f817a8ca9c970e940d290c8d68e2afb743906674d9005935bb8a9c",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_combat/page1.png": {
+      "sha256": "8c38292dd70a90e32952e04b54166ae691018db1d2ff4352e50b23c0e31fb232",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_combat/page1_m.png": {
+      "sha256": "c195f5c91fbce4972d16ba5e4598c184c7e96643c8f978cc1863a7867d1bf1ef",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_dig/manifest.json": {
+      "sha256": "c73248f53787afea6da316abf5a604835813dc28c4ef6d2d1b2eb963e3faa094",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_dig/page0.png": {
+      "sha256": "fe2fb7837242eb90be1a88199d5809c25c852070d024302b0898533173d5493a",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_dig/page0_m.png": {
+      "sha256": "dbb5bccb8a86ecf2305e7ab2cfd5a887f01d9d23ccb311ffea397f758c554e05",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_ladder/manifest.json": {
+      "sha256": "0d9c3adeda9c3afa61f3bc08d4b918c249289404e7edd6daf28b00fd4068f60d",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_ladder/page0.png": {
+      "sha256": "15890d8ec44a901eb8b37256e294086bef5781cfc3bedf49f7f1877538f8e92e",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_ladder/page0_m.png": {
+      "sha256": "b228400b796a884e233eced7878ac07003bd76e23d50000e40b10983e5c6a84a",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_rest/manifest.json": {
+      "sha256": "59d2afb9b752a9405cdde5bf29dc749e80714c42116b043a6e0984462042f2de",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_rest/page0.png": {
+      "sha256": "4b0836b01f7340d19b1760473378dbc9c7de6756b2fd34b7824f31e35f3c606e",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_rest/page0_m.png": {
+      "sha256": "d4e9d1134dff4bf29dec0f649f951654b5acf64fa8c942f4b3b5446bf7a94d4b",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_run/manifest.json": {
+      "sha256": "9e0698191cdeb00528a217c927f6865bed9e93dd52e52c4a40a40c03762ada1d",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_run/page0.png": {
+      "sha256": "36267786f79752eed3810dd0128fd9701981647ddab9d856f3d36edb75eb6a41",
+      "matches_r50": true
+    },
+    "units/Hoplite/body_pikeman_run/page0_m.png": {
+      "sha256": "7fc882466d1024ada5a3afd5f0418a218b6a01ffba4c979aabf2d522cf54fe7e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman/manifest.json": {
+      "sha256": "f81630d4e24513821b3881b0f5f6914edf72b6b7329f85d457ddcef42f1d49b5",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman/page0.png": {
+      "sha256": "939e66c530e05c0559092ac64be9359aa66997d4bde95c2acd865a31c4b100d4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman/page0_m.png": {
+      "sha256": "5e03c78fea741b9c4575f3975381e9b472c9b16fa9d98a6b2739a24fe45c67e1",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_alert/manifest.json": {
+      "sha256": "693f8ae7c8348729d265a9afa43089ebcc872835208a0b1de4a5a168619e8fe3",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_alert/page0.png": {
+      "sha256": "3eca7d37ef2b1e80e202df3c42ab0420a2c9dadf592127a2dd924b8aca41766e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_alert/page0_m.png": {
+      "sha256": "ecc914a6a8595f53c5ddef59fba11b97ef24dfa77d3f89fdae907e5e0d1ae8e3",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_attack/manifest.json": {
+      "sha256": "50c79a8fd8305622e751421b86079195ff78ebf2dde2e1766c4103965c31fd5e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_attack/page0.png": {
+      "sha256": "b14b6239d7b985cc489c342a24777df1cb9bc6d67f501c9c0eebdda30fd67f12",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_attack/page0_m.png": {
+      "sha256": "8f622aaec69c5334f03a06c6733cc67d1face1f01d5b1ccb69084573d52bc894",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_attack/page1.png": {
+      "sha256": "7548d2b13cef679bd6ac8c9119d07076ec2cbfd46011f54563afeae82b1d2e38",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_attack/page1_m.png": {
+      "sha256": "c8535c8d313a9b32b568a2ea40ae65d585988cb8b66caa1dcb98f2177e8b1d51",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_combat/manifest.json": {
+      "sha256": "6e81f6b687ab6358990a670808454246142b07860dbfe8bea4ca075c91908922",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_combat/page0.png": {
+      "sha256": "ac1252d69b9b682975a412e45a88b1addfbdddbf950fdb3139d1970783056575",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_combat/page0_m.png": {
+      "sha256": "1376eb8dbd01e9b70f76ceaf03563239d6a053b46eab081d7163cc9b424c0e07",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_combat/page1.png": {
+      "sha256": "226d5a0e587309f6063675ae755a46dfa13b344f9e5e5eb83822a51610d91f2f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_combat/page1_m.png": {
+      "sha256": "b3ab5cf66cc62eee95cfc005d8f28d9b7f33055fc800044eb6e2fc0f984be35a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_dig/manifest.json": {
+      "sha256": "fe9ecd00a8b1614dc3b526e1727597f6c2a142542607c663f6167f899931c389",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_dig/page0.png": {
+      "sha256": "04c31e9d368e48b45e3cdb09f68567b69f6547e83bdaea97476a990d2189e657",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_dig/page0_m.png": {
+      "sha256": "c9f577580ba3de342dc6bfb8c09233830747662e7a690cf8b67a7cd16d90450b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_ladder/manifest.json": {
+      "sha256": "f9d7d5e3d8555ba8aebc6d5eff6a4322b9b774128115198691f2e8c46eabde50",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_ladder/page0.png": {
+      "sha256": "a8caf909c9b4da75ad82024fa4e0e79d4fc4befbefcad148ad36899f64c73a13",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_ladder/page0_m.png": {
+      "sha256": "9540a6ef67186b883d50e861555ecc31a27d7dcebf6dc7d67a5d8245e8f12964",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_rest/manifest.json": {
+      "sha256": "519444b44b040bf0965d2f7de7f04bce3df2a8076f9ac4b1766aa5c764fcd286",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_rest/page0.png": {
+      "sha256": "149a2cb82e04ce2ff8e717aacd0f4c5262bf7e1094e5bd0d488035303ec1f0db",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_rest/page0_m.png": {
+      "sha256": "182f1cfa0f6c89498323995310b0a1c333b89451c5e4de2723f37157f60c32af",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_run/manifest.json": {
+      "sha256": "61d349b01c329787b174de7e96f275087d009bdf7d15cf8f5ac23c61ce2d4707",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_run/page0.png": {
+      "sha256": "c26478096dcdc4804ccca770fdd877e8999cee43f586052936132e68d61f237f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_black/body_pikeman_run/page0_m.png": {
+      "sha256": "944f640895b4c0a4776673f141b607463d56ae4c53d126a2bdfa7bb01ee07e4f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman/manifest.json": {
+      "sha256": "a3826ce1005154cfc6d4f9d26b7a2553095969740af518663ae04df08fea3828",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman/page0.png": {
+      "sha256": "ccb584084da2b35dd42d68e40a656cfa8daa99f1ef7904772a0d3b59e6581e33",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman/page0_m.png": {
+      "sha256": "8fd59649780b2b60941d2979e5e5219d7a37cc8b6d4355bf0e5ef1260a7292f8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/manifest.json": {
+      "sha256": "8421b7a510c12a6415b0ee923024277275c1d98faeff105c08734aa283dc5f7b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/page0.png": {
+      "sha256": "ce2de365930dad21860b395566d3e53ef7fd860fcea71483f5e146dfd260a653",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/page0_m.png": {
+      "sha256": "787d07d840aee1624adc78ae0cd1a0f57cc69765b1456c21b9d5966615604c8f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_attack/manifest.json": {
+      "sha256": "01b4cee1e9a6e50687ff70e9167fb3535c0682cca17e9569d171e2d377ea3cc7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_attack/page0.png": {
+      "sha256": "e3bb2402b6542a6489c86b134c19cb3ccafa8afedf5cb8045190a70053aa1cbe",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_attack/page0_m.png": {
+      "sha256": "8bf6e92dd090d2ffc2d370119a34e45b399fd7acfbc0d2e4b2162e8b79fff877",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_attack/page1.png": {
+      "sha256": "d3f2c23c6cd273172299a3d27426d364c1e4b68013fe2b7b0560a4eaf39b3392",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_attack/page1_m.png": {
+      "sha256": "e90ebd737867f0a25facda815d5d8f19d798bbdb742265cb939fe9d4d7f422a1",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_combat/manifest.json": {
+      "sha256": "c853fc4085380237b0ee710403bf85fb48967d74c54d89e4ba0f3e99dc5bbd58",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_combat/page0.png": {
+      "sha256": "21841a8432c41fd3572285f9006c9de7127ab441423d1a1c34186826c62d8565",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_combat/page0_m.png": {
+      "sha256": "be64423212f817a8ca9c970e940d290c8d68e2afb743906674d9005935bb8a9c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_combat/page1.png": {
+      "sha256": "8c38292dd70a90e32952e04b54166ae691018db1d2ff4352e50b23c0e31fb232",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_combat/page1_m.png": {
+      "sha256": "c195f5c91fbce4972d16ba5e4598c184c7e96643c8f978cc1863a7867d1bf1ef",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_dig/manifest.json": {
+      "sha256": "c73248f53787afea6da316abf5a604835813dc28c4ef6d2d1b2eb963e3faa094",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_dig/page0.png": {
+      "sha256": "fe2fb7837242eb90be1a88199d5809c25c852070d024302b0898533173d5493a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_dig/page0_m.png": {
+      "sha256": "dbb5bccb8a86ecf2305e7ab2cfd5a887f01d9d23ccb311ffea397f758c554e05",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_ladder/manifest.json": {
+      "sha256": "0d9c3adeda9c3afa61f3bc08d4b918c249289404e7edd6daf28b00fd4068f60d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_ladder/page0.png": {
+      "sha256": "15890d8ec44a901eb8b37256e294086bef5781cfc3bedf49f7f1877538f8e92e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_ladder/page0_m.png": {
+      "sha256": "b228400b796a884e233eced7878ac07003bd76e23d50000e40b10983e5c6a84a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_rest/manifest.json": {
+      "sha256": "59d2afb9b752a9405cdde5bf29dc749e80714c42116b043a6e0984462042f2de",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_rest/page0.png": {
+      "sha256": "4b0836b01f7340d19b1760473378dbc9c7de6756b2fd34b7824f31e35f3c606e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_rest/page0_m.png": {
+      "sha256": "d4e9d1134dff4bf29dec0f649f951654b5acf64fa8c942f4b3b5446bf7a94d4b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_run/manifest.json": {
+      "sha256": "9e0698191cdeb00528a217c927f6865bed9e93dd52e52c4a40a40c03762ada1d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_run/page0.png": {
+      "sha256": "36267786f79752eed3810dd0128fd9701981647ddab9d856f3d36edb75eb6a41",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_run/page0_m.png": {
+      "sha256": "7fc882466d1024ada5a3afd5f0418a218b6a01ffba4c979aabf2d522cf54fe7e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman/manifest.json": {
+      "sha256": "77e972ba0b09c3a5785875c83c8a3e2562366b33d55ee2f2f6c966ac75c4cf80",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman/page0.png": {
+      "sha256": "b81e882737be009f987c28de2539f3ccc7033360f786041581ad5fa737215bac",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman/page0_m.png": {
+      "sha256": "1d68a07285a379bf2a871ebc3ae249ebb73b8ab1a343690901f076c70a76ed4f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_alert/manifest.json": {
+      "sha256": "81fdc0022e89a56e37b22ee22450bd0e51a8cdaed33cc930ba1d472022282dd0",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_alert/page0.png": {
+      "sha256": "02a8624fbf79c1024173acf9551fc09dd5ad4a44d3188287941fc2fefc3aa5a2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_alert/page0_m.png": {
+      "sha256": "cf9455354526273fdc334b329473d81696afae00d02b4f62ecadffbd461f701c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_attack/manifest.json": {
+      "sha256": "b04738d5b751565ab0d58fb50f478b9f85492b112396fb7a92efa7f66317de58",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_attack/page0.png": {
+      "sha256": "133e48bcb051bc8775dfb79c60d222c93b9a21a7729cbda0b8d703185460a21c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_attack/page0_m.png": {
+      "sha256": "94591fa9f5449ef32b3f60dbd1c283f11f0cd922aad8555c4a8aedc0fe6c1b68",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_attack/page1.png": {
+      "sha256": "409598d507b1937f24a453f6a60c242ceaffe5d2f39f5873242f6267df6f57d4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_attack/page1_m.png": {
+      "sha256": "ed474524b304dcf0465cbac3c8fc69063cf957e76e74ef977eea0d3074ac4bda",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_combat/manifest.json": {
+      "sha256": "d2c7bae848f5ffe29b06536d78d16ae9c558c07d58399a55b858d41078e3ee1b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_combat/page0.png": {
+      "sha256": "36eee248a3da3e7429c750575c56e7aec8a44eeee39feb821c19b9cf5ab2563c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_combat/page0_m.png": {
+      "sha256": "16e3a44dc5d0403a3c49fea98da1c4175d1e8b8fb6c34deb533950d85da4b4d7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_combat/page1.png": {
+      "sha256": "473012c9ce3b14b75df2f5d4740b4d5b4534ee7648f30b0b79303b04278ba256",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_combat/page1_m.png": {
+      "sha256": "6c101c6c5df56f98b50701359a1cda2df52b12915470e131ad68853b7959eddd",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_dig/manifest.json": {
+      "sha256": "61b7015a953d7698c8950f1f1b973dce63ca9df0190de94f76adf2e900f0f29e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_dig/page0.png": {
+      "sha256": "1a8c87900c9aa23f90ca789cfe9a4edd2ff21fcdd06c67674cf39bdc80c4bd6e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_dig/page0_m.png": {
+      "sha256": "f41409e548162251af20d53b5d6d809063e8afb824df2ad5154fa994ec545c4b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_ladder/manifest.json": {
+      "sha256": "710ea7ac7dc736e442db0346525b2f6f9a7ed7e51c96dff91540d3812d66a093",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_ladder/page0.png": {
+      "sha256": "3e4383c7198ed57620a73db6352a3e3ff47ec54fbc1ae2ea4e3ec89a1d0cc0a4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_ladder/page0_m.png": {
+      "sha256": "21042b510ad95a5e8d1b170d35b7c9784a668efa400d54329f4c0af62a4dca94",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_rest/manifest.json": {
+      "sha256": "7d47107c5393ff29ec8c33421547a1100868e1c0f6f4e3b9a862c2138e8c9c20",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_rest/page0.png": {
+      "sha256": "2837d8260f199e32c2cd3b0c1568d0ae681f85f6ee41991de41d557d41a26e25",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_rest/page0_m.png": {
+      "sha256": "b7eed355266be8e03214fdc711c0d8c35a54f3f447726e4ba19dddb647744aec",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_run/manifest.json": {
+      "sha256": "90f4a3958aa3a144a1e65ae58b13753218c6a5daffd401013c093e1fc5eaacd8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_run/page0.png": {
+      "sha256": "816241cc8d2401418dd97b48883859d9d983262877a16eae58b7200a889ec4aa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_black/body_pikeman_run/page0_m.png": {
+      "sha256": "28710f6a96f8590821ff00aa2adb83250256172a8b3f964469a26df20b2ad359",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman/manifest.json": {
+      "sha256": "2f7e1446316038cea1251600340c48d7845733b36f3b688f32c7e2829fa68752",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman/page0.png": {
+      "sha256": "d05b67431de945386d06e37cafb6d4d78b949fe57be0cfde8e656d6b2d1607ae",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman/page0_m.png": {
+      "sha256": "e8869a53c89c74ddeb2caab283862c05e678e175f2efb1842521ef3b5f19d0e0",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/manifest.json": {
+      "sha256": "be87abefa1d6e7a8c2ccb691ecdf4a369965389c15ac62dec0fb057d4094c416",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/page0.png": {
+      "sha256": "b421e65bdf800b34806499b2f834f6bafba54fd6c0c854bb78f57c8ec1950d4b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/page0_m.png": {
+      "sha256": "549620a391f4667641fe57ce508a674d3fa0373e730f5372edf2cae83d2ad54f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_attack/manifest.json": {
+      "sha256": "c5bee1415a00cfa15b1638d4c4a45172c88e0421f6db8df42d484082708baf96",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_attack/page0.png": {
+      "sha256": "c5c35ec923b2e493bcd76d6a5cabaa3cb691327ea24d1df16002285a0376a4a7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_attack/page0_m.png": {
+      "sha256": "a1c87f4de31a48754bcdf9a8960ca60b41c80525a480336c53e495f7dcb98317",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_attack/page1.png": {
+      "sha256": "a15992723c136fa220d2ddb4a99103caa4a24c8a67ecbe560108d606a74a38e1",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_attack/page1_m.png": {
+      "sha256": "c4d021304689532dc41aff96b8cdb46e5928d2b4002aac6a6225906f3f477749",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_combat/manifest.json": {
+      "sha256": "820c53d48deecca9fb2ffbbfbe5cb679d4491e79af3d4d4c97e65cdf3c31e61b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_combat/page0.png": {
+      "sha256": "a05625dc6f1f60a56bca82f96c7103d9478b1d74c053f2521aacfcde8fd6af77",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_combat/page0_m.png": {
+      "sha256": "cdac524e1868e92b890b16bfa5b79c663c4a91502eecdf217cd6390d6f4e3eef",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_combat/page1.png": {
+      "sha256": "2c7204cbecf89c9b48138eba3608b9afd8874dbd87026ff0a8c5ef62c83907cd",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_combat/page1_m.png": {
+      "sha256": "4644624efe25294e440c47db4b697ea4d1ce5973dcbe46bd2d573c1ac5d833fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_dig/manifest.json": {
+      "sha256": "803fbfe6a6709c2c27161d9f5b02667c003ccb6616af2a294bf45076804fb207",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_dig/page0.png": {
+      "sha256": "7e06e6e460337a42c0d532dd66b521327e26d6963ba987f0e54b007e65ce724c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_dig/page0_m.png": {
+      "sha256": "c70fa812dcd41e7421be67ed4c8a5617c3ea26c886dda7cb996658f6369006e9",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_ladder/manifest.json": {
+      "sha256": "a25081bea1e9f62ffeee99bf1d613cabc12f1772987b4795c42848d7813a68ba",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_ladder/page0.png": {
+      "sha256": "a934f2d39e67afa8bf93ee4e0db4183cdeefe2d3173fb34658185473de62f2ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_ladder/page0_m.png": {
+      "sha256": "79198af682dadd97060a83548fe0da255e06e00b4553b3a56cb2167d04924c52",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_rest/manifest.json": {
+      "sha256": "7d639db5b7a21c931ba03142922e2de57fe3a7b1b7c970df9f26842beb69eaa9",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_rest/page0.png": {
+      "sha256": "1a1c642c57e7e63e961301c1b505dc5a1286427c1b8e98018f857fed4aa2a266",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_rest/page0_m.png": {
+      "sha256": "4a5b8fc73f3ea39cf95e6e45e2e6b921b19b53748d6fce4a4fd4561fc5e8116d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_run/manifest.json": {
+      "sha256": "9ef1de3e253a561a31e8db227f17d3c58cce087a7f1d1241d61ec3c71b2a6581",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_run/page0.png": {
+      "sha256": "9e39da05696370cfdb2fa5495858886cff0c2e4e828547067168b261951d524c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_run/page0_m.png": {
+      "sha256": "0cf9c698080c728b55d1109a82efbde21859886f45849022e6e89a7979c9bdb8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman/manifest.json": {
+      "sha256": "f4afae56fe0063bdbd1135f36887b0bca94f0d2d28c25de20cdf0cbfb502e0d2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman/page0.png": {
+      "sha256": "2f0d74d3739ebd30ebf415596a153d11281b702fe5165c59af33b45f40371745",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman/page0_m.png": {
+      "sha256": "b8b0f273eb48c5b675e80bed801c63171740c689f79334933cd2a89ab385e059",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_alert/manifest.json": {
+      "sha256": "28318a2cbc2c3dd220a53191d07d936dd4186692e6f8f2607779bc4e76d45648",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_alert/page0.png": {
+      "sha256": "1fa4a308dead8cbc37c3400a0d6850a109ff314ab8a9b12984143d2eed8d3692",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_alert/page0_m.png": {
+      "sha256": "39e8516603b40756565b66d4b87d785692d51da96490c806b5b096f73fa9a1c2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_attack/manifest.json": {
+      "sha256": "8f25a6f193e8f6d2ee0886167a89af958d3bf36b5c7ec3a08ca0572ad92df799",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_attack/page0.png": {
+      "sha256": "8636c67ce3693cd347ef283bfd3f1aa432d0a62a29e1bb782a3651e7775079ae",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_attack/page0_m.png": {
+      "sha256": "0bb1fd13e84332537ebca09a0df8694117be97374191974e9521d790b0ef7a27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_attack/page1.png": {
+      "sha256": "d59316ae48f473e71cdeec9f132dfa33c18d160e535b1069ad01f1d38a3b054f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_attack/page1_m.png": {
+      "sha256": "f61f397d07894ceef7a6b0c707e1daa92dc1854a4bf6ade0533b1879160cfaad",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_combat/manifest.json": {
+      "sha256": "4a05250eb974eb099f8f1da31e65f5a0bb39a3df41cadf2c94a9c36078a39f0b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_combat/page0.png": {
+      "sha256": "8138bc86d66be2003c0eb9b447308fe7d1c34474fccb752fc329a5eb4fb0b1c4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_combat/page0_m.png": {
+      "sha256": "3ad28c2c01b52fae047caf6e654a97930b58fcfe412799a1ab748e810bd670f4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_combat/page1.png": {
+      "sha256": "9ff983520689168b177fb130f66ed50400d0a8e34ab829908a3d28095b791efb",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_combat/page1_m.png": {
+      "sha256": "59f2d8aa8e411a3cc10199406545f8758b667685b312af8372ae62831db66c8c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_dig/manifest.json": {
+      "sha256": "f55d6a6460343821421c709ca647f742bab694a473ce8191a36e4d2f4a2cb88f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_dig/page0.png": {
+      "sha256": "fc3d8b725aa2db894a7244527d2698d52e607fe35a09eb5f77b0fd4939a4fe62",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_dig/page0_m.png": {
+      "sha256": "2732e9f0cbb13c8deb15b8cd10e16be23c220bad572980f82aa9669b589f38c5",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_ladder/manifest.json": {
+      "sha256": "aed09e524c324c8dbbcc60a4ab6914bd08f9846a323704eb7522556d87f680cc",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_ladder/page0.png": {
+      "sha256": "9e3744b88ec628321791f7ef8d76fe9c7b562e17f7abb5997997409e76666572",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_ladder/page0_m.png": {
+      "sha256": "3e87437f8cca48c699a8c9cb1be19df9e97b98dea3cedeba5b796d8ed10b97ad",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_rest/manifest.json": {
+      "sha256": "c51933a5fe4f3aae8a03e13faf7741daaa47c446bcb366694fcc504e59bda75b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_rest/page0.png": {
+      "sha256": "f00f470dab90b98fee3ba244adb61bd799c79fe5cf5710a42fde90812bb61ca8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_rest/page0_m.png": {
+      "sha256": "ed548e05e384e2a67e4c12706a451bb392d56e09ccc2605f3a6f51dbceb73a40",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_run/manifest.json": {
+      "sha256": "5ac624d28f2c039302e5adcb255befd3a8d75010ea5b2ddda943362e5266a8c8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_run/page0.png": {
+      "sha256": "27917c27026dc8f1b6898503cefe1eb4debe658c3b73d0a1c0d5a5969acd6c83",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_black/body_pikeman_run/page0_m.png": {
+      "sha256": "0f92008b44106c890cd65762f6dd398386fef1ebf53bf19c08a3857bfdfe0991",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman/manifest.json": {
+      "sha256": "350750ef8a25cdf8b9d154ec8ccd37932ce3844bc37220b0748a56c9304b51b1",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman/page0.png": {
+      "sha256": "7c03323d0285a8018a0f9fa8174e34c6c68fd524880a5b48fdd9e2a1a83bcbd0",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman/page0_m.png": {
+      "sha256": "3b798bf2b6c7f35b1a76fdb5a380159e6c12e5d39e09c90cac4f3caf643ffdd7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_alert/manifest.json": {
+      "sha256": "01d8be0abfaa9ce22a901aa896f8073c8ad31bb0948a550befc074ef2b1d0afd",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_alert/page0.png": {
+      "sha256": "bac211c5ec4465e2a8e10e6c99278372847c45e500547b84cc69a4a34f9baecd",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_alert/page0_m.png": {
+      "sha256": "ae7a277ef2e2230748d08069bdf2de0a98a01bee74ec9fb5c24e2333b8fe298d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_attack/manifest.json": {
+      "sha256": "9b587576af9d653aac18f88e57af673c08475ca42fa94ed5eeb7231c51220531",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_attack/page0.png": {
+      "sha256": "b582657295b785bd57723fad422930d876519bef959b257c1df2d0262e40494f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_attack/page0_m.png": {
+      "sha256": "26fe1038378ebd02ebaf50e85338b4855303d65d9bb3a1506202517d14cfb29b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_attack/page1.png": {
+      "sha256": "442f9890a438cf6e6300e225cff47c5a4fb8989100c6928e59cd02f37809265e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_attack/page1_m.png": {
+      "sha256": "7d3e84b5a6ec39a1e34d6b1632d631013717be91c15a6cbe79a4412ac2d46a12",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_combat/manifest.json": {
+      "sha256": "6bfcdecf077a0261689a5db9a84bbea759c7c73fa5a29c23d0bdd71fbe4aecb3",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_combat/page0.png": {
+      "sha256": "05c88dc2b95f810c28d2ed3d44fb3ccee50cbfd4d48e72d096356d3599938481",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_combat/page0_m.png": {
+      "sha256": "2ebc5118e5984d246c71fc70b67bc7991dab6c25c428c78b078035fcde1133f5",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_combat/page1.png": {
+      "sha256": "dc6a59789c2e5d81af2682a1137ae6127a4d4aa0840d69e270f474cf71bb52ed",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_combat/page1_m.png": {
+      "sha256": "4533d5a9f2bb2aad1bd78e1d2a5090b6e25b72a048ac069ab981e3426656213d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_dig/manifest.json": {
+      "sha256": "2b9f51568333f60fc6f300dce2afb08f99ba0dba82f352d3a52e91527f6191f3",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_dig/page0.png": {
+      "sha256": "ec876125a7209363473b03812e620c2ea806616365bed768fff8318596f86179",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_dig/page0_m.png": {
+      "sha256": "6534f41782e7ab788d23a8a063765f87c3dc147c9b91514af044410058a891c0",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_ladder/manifest.json": {
+      "sha256": "4b3ff42943f011a4d4321592c8503402bb78c1a993a0f536c05c5107cc073f9e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_ladder/page0.png": {
+      "sha256": "f1c7d8b4db00fa151f4d2cb10a02708ad713f255986c6c32bc66a5034a79ba10",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_ladder/page0_m.png": {
+      "sha256": "23dde95e5c0af1910ae0f51860bc3bc9aecb80a5065e17c34523c670fe505360",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_rest/manifest.json": {
+      "sha256": "6ea237be2c6b17207d9e58e4124cc8d4dc5063ae5a8bce7421959488a78faf82",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_rest/page0.png": {
+      "sha256": "d4ec562bf79840aa7c0a38ee60e73d99a41d2706e463a5de7b0948da7f0bc297",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_rest/page0_m.png": {
+      "sha256": "e3934996de96aeb53dd3aee6ef08bde7ab4b591a4ab573edba8af14e6900ed62",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_run/manifest.json": {
+      "sha256": "71a0f990bc0521ebf16b76a097ebd55534d92d19d5055ce6bfc680502b55aa50",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_run/page0.png": {
+      "sha256": "c1f52b52872010f0466a8daf22220b7526cc06fc4eceaa0a68f250d8e587b793",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_run/page0_m.png": {
+      "sha256": "0a66ec8da0c56284bd2444bc80d826be9b4f0320886956193eec6a6f47986035",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman/manifest.json": {
+      "sha256": "81c3a8a455cabb4da915d004df21f36b204787d460fd7ce519f77f48ff39f5ed",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman/page0.png": {
+      "sha256": "96a1e4159231c0faa724dd86d878f581e7548ba6013789046f87ceae6023c105",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman/page0_m.png": {
+      "sha256": "2ce5620ad1ec16c64662f6ab28d76c30f8d7fec321a3cefa13e14133e5881e26",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_alert/manifest.json": {
+      "sha256": "9fc74f8edb36bc7ca56cc195f47148f411285c80b84960ede31d29c078ba6b2b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_alert/page0.png": {
+      "sha256": "5645eee88619c704ae648f46c24f5c83353068600d3102edde46254afc29f6d6",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_alert/page0_m.png": {
+      "sha256": "08a70ac1522b568781ef855dc9e834facac2b0b64aaa95fe1be72dadfcf84bd7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_attack/manifest.json": {
+      "sha256": "1c955dd505d10b3ef12b768f942bac78823ab6b9ef59cd0b31f168ab3eec49a6",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_attack/page0.png": {
+      "sha256": "7d9b1007bb3a0f22a1883bb32f970d9574248911ceca05156f8746c158dace73",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_attack/page0_m.png": {
+      "sha256": "4b228e2275c2986d244c645679368a7760d5db8d9e526ed5f5aafcae0fbd6797",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_attack/page1.png": {
+      "sha256": "53b403a12aa8beebfa730689c92d7d76b1a4a93a799b42e5f52b9bdb8ef0ca97",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_attack/page1_m.png": {
+      "sha256": "8567b127677f1f655d632460dcc15daafb7cd827e751ddf1393b9822dac2e47a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_combat/manifest.json": {
+      "sha256": "0cf93c4e3bdea6a7f929a2c9059fb1dc740d3350c22607403ced405c40ea9389",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_combat/page0.png": {
+      "sha256": "3e4efe3b2c3f8ec3cced73cd4a9c3bc0b69572e0983243fc1964c40f6b16f481",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_combat/page0_m.png": {
+      "sha256": "0949aef755bd0285b6741e0036be4f249eae7b0ede852dd172c75c4765c81d9c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_combat/page1.png": {
+      "sha256": "2498f1d0e1b19f08d7c9af2ec222ec7c2ef1367c0ff4f67670b926c862c98d62",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_combat/page1_m.png": {
+      "sha256": "3148feca86e4baa250e7356c43060b0b3601c58cf10d8d35eb0fbed09d90b4ac",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_dig/manifest.json": {
+      "sha256": "b875e0c54ef889faa97de86e88ae1f579cfb057427de2f23b69c7be88556876f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_dig/page0.png": {
+      "sha256": "36dd53d7c472c8077a672573dfa7bfc5e35d67319e07c5bdf804b0ad91e8c800",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_dig/page0_m.png": {
+      "sha256": "050482c9aa18819d4882a1e4ced1eb1c7653f4599d4325027ea4228b057b9a71",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_ladder/manifest.json": {
+      "sha256": "e284e60b8bf52f28e4272a868ca26d3eb21a848f66240b229c34c1e32b3e75fc",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_ladder/page0.png": {
+      "sha256": "dbd69f78a0be36e57c291cd76c527282026ca3c3baf09486fa9c10cf8a7e4e1f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_ladder/page0_m.png": {
+      "sha256": "cd8a727a8460535ac2ebf147445a288565982560e2321832cb58fd6435b2fd78",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_rest/manifest.json": {
+      "sha256": "6a14c57256cb185da809c5a0f79817850f1ac0921847d844d6c762d059898461",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_rest/page0.png": {
+      "sha256": "e762dd4e60bc5fdf4e3f75664a0aecfb0509785dbfb8171073cf2698eff9f415",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_rest/page0_m.png": {
+      "sha256": "79bd80043172ffa6f3a7ea5f1688d1d78c4d2e9aefaf853b1e542c087955ab82",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_run/manifest.json": {
+      "sha256": "1af19ecedb9993c77d87c8b9f2efd3d125037dfe449ea9be4b87c5ffc9ee6f61",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_run/page0.png": {
+      "sha256": "ef650856a227920ad712bd7afca6e8ace6bb97c48676f8055c436750cdb3d77b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_black/body_pikeman_run/page0_m.png": {
+      "sha256": "9e472af060c1ea7a9c59f4df198f8464c69ca28c554ce382a7df7fca16a8f90c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman/manifest.json": {
+      "sha256": "638bbf61eecde1876b8355406380a82337af105edeef318466e33e40b982a807",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman/page0.png": {
+      "sha256": "47f5dcd704aea9837f3a3edf633cadd6622a3c685f14c20735ece6b3c95f93b2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman/page0_m.png": {
+      "sha256": "4f11ace20a6435f102ff97efa0e0845087f7647c0e8c4ea7f9f8cd07fe6d8323",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/manifest.json": {
+      "sha256": "a4803e09eec8fc59c427ec6aba3bc38b8cf16c04817d7731a9444b154b9eb240",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/page0.png": {
+      "sha256": "0c62820716fc700d55bb832ca373ff067f1a231dba3958de6769d0ba18ca5dfe",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/page0_m.png": {
+      "sha256": "b108e191b2c92affb3561a63c22b605faa284b581bd404e39125b1981a4baf36",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_attack/manifest.json": {
+      "sha256": "3c06397310c5df5a8ef1f0325cef2fe7b025ece128d65aad8d9d43df14da1e63",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_attack/page0.png": {
+      "sha256": "ae2d1852495947f7a7324a63dcd5d72b1ccfe15dad8c5caaea22920bf0ad6904",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_attack/page0_m.png": {
+      "sha256": "c56563205a0bab7c5f65808d6e038123edc9db72154944398e410466b4a62be8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_attack/page1.png": {
+      "sha256": "9ec00f11104f2c4178ea98e036d9c6b9da2188ba6accf4c255a4932d90c10da2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_attack/page1_m.png": {
+      "sha256": "1eac83b8d853388fc05f7023a0b4cb64a417ddb9c01475e3c3f5b1da9bdb848b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_combat/manifest.json": {
+      "sha256": "a5242de50d60571f35e4763869f87c63deaa7fc728b670e41e59c6cbab0711ff",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_combat/page0.png": {
+      "sha256": "4895c03daedb42d074ce9374ad49de4f9c6a0072f81eb7ed4004d1033b238068",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_combat/page0_m.png": {
+      "sha256": "d39aad620c184cf112d32b3d6fef39e2cc05b20a00f36416caf20be5929c67c7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_combat/page1.png": {
+      "sha256": "b704df463f6dd9e44abfa6f40ee8e8f2f1982e04632e912357f73ac284ae7a65",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_combat/page1_m.png": {
+      "sha256": "51c19231fdb62044f3bef9b343fedde48a687760ed9ef7df9ec8bdfdda32c6ec",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_dig/manifest.json": {
+      "sha256": "48bb67750b272df0ed332b63fcb271d59e0f1509570779d79aebd0a06a4531bb",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_dig/page0.png": {
+      "sha256": "3f77650d6dd6fb38885f6766f8e13d024d6c91a6e3a4d5e18a63ac456abae69e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_dig/page0_m.png": {
+      "sha256": "4a6b0a5620a4f47ff2215c9cc9ba0a81ba8502cabb8e7a1d1095c9712faef701",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_ladder/manifest.json": {
+      "sha256": "e791cb8c4d741039fb9e4993d33abe2bb61d05f8c87d32b32a7d0c2ccbce7d45",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_ladder/page0.png": {
+      "sha256": "81bdad8c76e094e358108365f24560760e69154e2f280e953fc0b72fd4af25ca",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_ladder/page0_m.png": {
+      "sha256": "286ad804249203d9fe80a7b8999a8f2158a1c11ccf01cc755f2978dbbe70f846",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_rest/manifest.json": {
+      "sha256": "f18d9059277d37ffcd3f2ea29cb2a64a272477a25debac0b35c1ef7609a52d89",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_rest/page0.png": {
+      "sha256": "4fe4dba818b6303c0a60efc972f7fd57bc6827e1de5ab3cbd6eaca275940580e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_rest/page0_m.png": {
+      "sha256": "41c8e3bdade5772a13f0109dceaa963d2670ec7339dec7aaa83633edadffff45",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_run/manifest.json": {
+      "sha256": "71143b219415e8a86b0fe176d19e9da9f7ce13f16635ee86c2825b079c7ac162",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_run/page0.png": {
+      "sha256": "d870299c6fe8ceacf99773132411447681d16eca9e208106020b430068415100",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_run/page0_m.png": {
+      "sha256": "c1c432b749851223a59f134aca67ea75f7354700399519da9041ca0b4e70ea5b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman/manifest.json": {
+      "sha256": "f81630d4e24513821b3881b0f5f6914edf72b6b7329f85d457ddcef42f1d49b5",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman/page0.png": {
+      "sha256": "939e66c530e05c0559092ac64be9359aa66997d4bde95c2acd865a31c4b100d4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman/page0_m.png": {
+      "sha256": "5e03c78fea741b9c4575f3975381e9b472c9b16fa9d98a6b2739a24fe45c67e1",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_alert/manifest.json": {
+      "sha256": "693f8ae7c8348729d265a9afa43089ebcc872835208a0b1de4a5a168619e8fe3",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_alert/page0.png": {
+      "sha256": "3eca7d37ef2b1e80e202df3c42ab0420a2c9dadf592127a2dd924b8aca41766e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_alert/page0_m.png": {
+      "sha256": "ecc914a6a8595f53c5ddef59fba11b97ef24dfa77d3f89fdae907e5e0d1ae8e3",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_attack/manifest.json": {
+      "sha256": "50c79a8fd8305622e751421b86079195ff78ebf2dde2e1766c4103965c31fd5e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_attack/page0.png": {
+      "sha256": "b14b6239d7b985cc489c342a24777df1cb9bc6d67f501c9c0eebdda30fd67f12",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_attack/page0_m.png": {
+      "sha256": "8f622aaec69c5334f03a06c6733cc67d1face1f01d5b1ccb69084573d52bc894",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_attack/page1.png": {
+      "sha256": "7548d2b13cef679bd6ac8c9119d07076ec2cbfd46011f54563afeae82b1d2e38",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_attack/page1_m.png": {
+      "sha256": "c8535c8d313a9b32b568a2ea40ae65d585988cb8b66caa1dcb98f2177e8b1d51",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_combat/manifest.json": {
+      "sha256": "6e81f6b687ab6358990a670808454246142b07860dbfe8bea4ca075c91908922",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_combat/page0.png": {
+      "sha256": "ac1252d69b9b682975a412e45a88b1addfbdddbf950fdb3139d1970783056575",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_combat/page0_m.png": {
+      "sha256": "1376eb8dbd01e9b70f76ceaf03563239d6a053b46eab081d7163cc9b424c0e07",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_combat/page1.png": {
+      "sha256": "226d5a0e587309f6063675ae755a46dfa13b344f9e5e5eb83822a51610d91f2f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_combat/page1_m.png": {
+      "sha256": "b3ab5cf66cc62eee95cfc005d8f28d9b7f33055fc800044eb6e2fc0f984be35a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_dig/manifest.json": {
+      "sha256": "fe9ecd00a8b1614dc3b526e1727597f6c2a142542607c663f6167f899931c389",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_dig/page0.png": {
+      "sha256": "04c31e9d368e48b45e3cdb09f68567b69f6547e83bdaea97476a990d2189e657",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_dig/page0_m.png": {
+      "sha256": "c9f577580ba3de342dc6bfb8c09233830747662e7a690cf8b67a7cd16d90450b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_ladder/manifest.json": {
+      "sha256": "f9d7d5e3d8555ba8aebc6d5eff6a4322b9b774128115198691f2e8c46eabde50",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_ladder/page0.png": {
+      "sha256": "a8caf909c9b4da75ad82024fa4e0e79d4fc4befbefcad148ad36899f64c73a13",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_ladder/page0_m.png": {
+      "sha256": "9540a6ef67186b883d50e861555ecc31a27d7dcebf6dc7d67a5d8245e8f12964",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_rest/manifest.json": {
+      "sha256": "519444b44b040bf0965d2f7de7f04bce3df2a8076f9ac4b1766aa5c764fcd286",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_rest/page0.png": {
+      "sha256": "149a2cb82e04ce2ff8e717aacd0f4c5262bf7e1094e5bd0d488035303ec1f0db",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_rest/page0_m.png": {
+      "sha256": "182f1cfa0f6c89498323995310b0a1c333b89451c5e4de2723f37157f60c32af",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_run/manifest.json": {
+      "sha256": "61d349b01c329787b174de7e96f275087d009bdf7d15cf8f5ac23c61ce2d4707",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_run/page0.png": {
+      "sha256": "c26478096dcdc4804ccca770fdd877e8999cee43f586052936132e68d61f237f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_black/body_pikeman_run/page0_m.png": {
+      "sha256": "944f640895b4c0a4776673f141b607463d56ae4c53d126a2bdfa7bb01ee07e4f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman/manifest.json": {
+      "sha256": "a3826ce1005154cfc6d4f9d26b7a2553095969740af518663ae04df08fea3828",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman/page0.png": {
+      "sha256": "ccb584084da2b35dd42d68e40a656cfa8daa99f1ef7904772a0d3b59e6581e33",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman/page0_m.png": {
+      "sha256": "8fd59649780b2b60941d2979e5e5219d7a37cc8b6d4355bf0e5ef1260a7292f8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_alert/manifest.json": {
+      "sha256": "8421b7a510c12a6415b0ee923024277275c1d98faeff105c08734aa283dc5f7b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_alert/page0.png": {
+      "sha256": "ce2de365930dad21860b395566d3e53ef7fd860fcea71483f5e146dfd260a653",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_alert/page0_m.png": {
+      "sha256": "787d07d840aee1624adc78ae0cd1a0f57cc69765b1456c21b9d5966615604c8f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_attack/manifest.json": {
+      "sha256": "01b4cee1e9a6e50687ff70e9167fb3535c0682cca17e9569d171e2d377ea3cc7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_attack/page0.png": {
+      "sha256": "e3bb2402b6542a6489c86b134c19cb3ccafa8afedf5cb8045190a70053aa1cbe",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_attack/page0_m.png": {
+      "sha256": "8bf6e92dd090d2ffc2d370119a34e45b399fd7acfbc0d2e4b2162e8b79fff877",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_attack/page1.png": {
+      "sha256": "d3f2c23c6cd273172299a3d27426d364c1e4b68013fe2b7b0560a4eaf39b3392",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_attack/page1_m.png": {
+      "sha256": "e90ebd737867f0a25facda815d5d8f19d798bbdb742265cb939fe9d4d7f422a1",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_combat/manifest.json": {
+      "sha256": "c853fc4085380237b0ee710403bf85fb48967d74c54d89e4ba0f3e99dc5bbd58",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_combat/page0.png": {
+      "sha256": "21841a8432c41fd3572285f9006c9de7127ab441423d1a1c34186826c62d8565",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_combat/page0_m.png": {
+      "sha256": "be64423212f817a8ca9c970e940d290c8d68e2afb743906674d9005935bb8a9c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_combat/page1.png": {
+      "sha256": "8c38292dd70a90e32952e04b54166ae691018db1d2ff4352e50b23c0e31fb232",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_combat/page1_m.png": {
+      "sha256": "c195f5c91fbce4972d16ba5e4598c184c7e96643c8f978cc1863a7867d1bf1ef",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_dig/manifest.json": {
+      "sha256": "c73248f53787afea6da316abf5a604835813dc28c4ef6d2d1b2eb963e3faa094",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_dig/page0.png": {
+      "sha256": "fe2fb7837242eb90be1a88199d5809c25c852070d024302b0898533173d5493a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_dig/page0_m.png": {
+      "sha256": "dbb5bccb8a86ecf2305e7ab2cfd5a887f01d9d23ccb311ffea397f758c554e05",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_ladder/manifest.json": {
+      "sha256": "0d9c3adeda9c3afa61f3bc08d4b918c249289404e7edd6daf28b00fd4068f60d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_ladder/page0.png": {
+      "sha256": "15890d8ec44a901eb8b37256e294086bef5781cfc3bedf49f7f1877538f8e92e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_ladder/page0_m.png": {
+      "sha256": "b228400b796a884e233eced7878ac07003bd76e23d50000e40b10983e5c6a84a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_rest/manifest.json": {
+      "sha256": "59d2afb9b752a9405cdde5bf29dc749e80714c42116b043a6e0984462042f2de",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_rest/page0.png": {
+      "sha256": "4b0836b01f7340d19b1760473378dbc9c7de6756b2fd34b7824f31e35f3c606e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_rest/page0_m.png": {
+      "sha256": "d4e9d1134dff4bf29dec0f649f951654b5acf64fa8c942f4b3b5446bf7a94d4b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_run/manifest.json": {
+      "sha256": "9e0698191cdeb00528a217c927f6865bed9e93dd52e52c4a40a40c03762ada1d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_run/page0.png": {
+      "sha256": "36267786f79752eed3810dd0128fd9701981647ddab9d856f3d36edb75eb6a41",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/plain_clean/body_pikeman_run/page0_m.png": {
+      "sha256": "7fc882466d1024ada5a3afd5f0418a218b6a01ffba4c979aabf2d522cf54fe7e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman/manifest.json": {
+      "sha256": "71e45707369f37bdc3e96e26aa8d57ede88703652a342d249bd988aa446ca83f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman/page0.png": {
+      "sha256": "3bd68a94201bef084413ef605abed405bdcd5f20238f26afeb5f2925d5d810d0",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman/page0_m.png": {
+      "sha256": "d4f88f4dd110a4b7b961f1915bfa234de21227ed98433dff900cd985792fc55e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_alert/manifest.json": {
+      "sha256": "0495f386ed6773c4333772cefe5735a74b082513c75b5eea18fa2f1b576db748",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_alert/page0.png": {
+      "sha256": "8a596ce1dbd77e9bf08b7655e17163197378bfd40dc34fb2ec5209a89bdc5931",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_alert/page0_m.png": {
+      "sha256": "f57853cd39fb1209e7a1823c7b100400ebf17d322fbf12ab2544d103f851eb32",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_attack/manifest.json": {
+      "sha256": "87b08739f5ec1a8bcf4ee873d6ed693a603a1009026a89ed50dc5e057869adb0",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_attack/page0.png": {
+      "sha256": "c25b372cbdc8e9e0f776564703ab146425144eacae11854117a6f1e5fb3af22e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_attack/page0_m.png": {
+      "sha256": "a25132af98992719824f50fe540590264b0023f90b2ef706a55ab8a976f07dcd",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_attack/page1.png": {
+      "sha256": "39ac089b08705a6b40c78dc6ba36c952269ecd17761e50e83a2aec35af3e60c6",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_attack/page1_m.png": {
+      "sha256": "ddfe9f29030e60ee9652c265c3e3359c7268503630fe4d6d7dcddb2e2799e4e4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_combat/manifest.json": {
+      "sha256": "15f644e798144a9945ecd99558563c728908bce15e76613a24fe3f4efb53229d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_combat/page0.png": {
+      "sha256": "1b66e44b13fec4f0c3d47d1f43ad8081f7f1629f709fe4f14758d2be01f2fa76",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_combat/page0_m.png": {
+      "sha256": "0d012efc0fa1f0c03fcaa56530a45e50c4a2c43921902ea0c0878a1e0aa385f6",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_combat/page1.png": {
+      "sha256": "7feec5867035dca05576dee56bf5349487dc6728ad411505c2b3b950ad2c6d3c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_combat/page1_m.png": {
+      "sha256": "db422f4c370dabefeec9470311ba184a03b2820ad0cac13f2b907f70531d4eb5",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_dig/manifest.json": {
+      "sha256": "b429d1fd86ca14bc51bc6e94e465cf3c63266ab2bd8bab21f6730e3fcc04fde7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_dig/page0.png": {
+      "sha256": "19d64e0c21b7ae0d2bd6fb84d010c646624ac8b64a3b668bcb219b734c6f9ee0",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_dig/page0_m.png": {
+      "sha256": "351affad89e5bd04af5658cb36ea4cbff831f556ddad31945599849074b0d781",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_ladder/manifest.json": {
+      "sha256": "e90588ec64115580d19841250052bede66b9dffa873850908af3dadb3d1dc0ba",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_ladder/page0.png": {
+      "sha256": "7653d821f66c04da19e41aca7cc619dcbf276452adbda9d07ee08252394b0293",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_ladder/page0_m.png": {
+      "sha256": "99560752c0d70d9b4caf16f036dd51315f94abd6877ef710c8ec1df8223da00f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_rest/manifest.json": {
+      "sha256": "af253fb6897a53accea0ca0c02b821a3596f9d1dc2408e11a4016f9719d06049",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_rest/page0.png": {
+      "sha256": "660de90c2d41ea78d8d2779881fb984c3623319a9fc5b6253a2ea74e0683278b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_rest/page0_m.png": {
+      "sha256": "8b8a3d5de1c9114d86f62cac75872756c90cf0c6d011bafc249d36480452888d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_run/manifest.json": {
+      "sha256": "7e5e020b848dc3166988e037c61307ab546da004bcc214b6f679329cd8f93157",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_run/page0.png": {
+      "sha256": "180fb21a2d8cf3f5e21848cc0487ed12fafa2d645e92c83e03894caccead1417",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_black/body_pikeman_run/page0_m.png": {
+      "sha256": "fb10d772d7ec3b2eacc6bfd257b23d8c3131e6002d7a2fd9ad9128cb49b6e137",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman/manifest.json": {
+      "sha256": "6fdc727aa20081a61633ea5e40cff83290de0b9cfd449eba80ff9d4b2f8c83cb",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman/page0.png": {
+      "sha256": "4c9405febf299c05833cabdb547c2c8457cb7724769eb3234766fd2c947da863",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman/page0_m.png": {
+      "sha256": "9521e54ff5a63b5804235c932ffc96123346daca4d6be53852eb6b79907f31c2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/manifest.json": {
+      "sha256": "e783ce27590a567c1be6a3d0b7284a7f166bcc00e8c1ac3e0170876d8d7be63a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/page0.png": {
+      "sha256": "53c7b33099d37abd3b455728cbb1fee82f3f32312e87b1e8fbedfa5524cc7d45",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/page0_m.png": {
+      "sha256": "443f7eaf9ba5bc7ff3e0db7171749d862e98d1cb25051f075a328868112ea0fd",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_attack/manifest.json": {
+      "sha256": "b895d1f5aa71184e76107f8139da1ab3576b3ee365261dcbfaff4a1b49cc996b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_attack/page0.png": {
+      "sha256": "c848b2eb6388076e1636c4433762a1a1ed4d89a5b72cd5955d3e98292bbc89c7",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_attack/page0_m.png": {
+      "sha256": "9203753650b7b6bf68be5d0500a83de3c1dd78bb50ca17c8548d2954f2fc92ba",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_attack/page1.png": {
+      "sha256": "b3c49a56ec61b6c03c30faaa8426d03d71e521ac6c750a79d81fcc854f43d483",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_attack/page1_m.png": {
+      "sha256": "c72576946e342a3328b8acaab53cbbd618033aef17cec89f8c924951e2f01166",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_combat/manifest.json": {
+      "sha256": "75e46a11dc8e87c437707f218a270a37cd4b864294f54f68fafcf075d6c533af",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_combat/page0.png": {
+      "sha256": "5e2e8eaf8bacd2d288770e68d053db8105e5b195cb42bae09e323ce106eb4d54",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_combat/page0_m.png": {
+      "sha256": "4d3dd12e3ff55234557b5e155b6a1c66904a95d279e3a955fa0ffcbe54c71168",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_combat/page1.png": {
+      "sha256": "25b5bee1aba0da9735210aab81eef99f50f8396d20c9a020ce6d3e0656e30875",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_combat/page1_m.png": {
+      "sha256": "151ff8077974bf6485d98035c437733790621448150cc3c03fd080478bbaf0d0",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_dig/manifest.json": {
+      "sha256": "ef3b3e4d593a5cd71d9872b3ba49dd91cf19b9ae4d7d0376fbd920bcaf14dfef",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_dig/page0.png": {
+      "sha256": "a1b06c7ee182015cc335e7eb3b9b1256ce192db372407fa868aedddb3a983721",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_dig/page0_m.png": {
+      "sha256": "f9183cad0ae6f0512d54b2e6c299e74609ee64aeffd8ecaa963faa40122d05db",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_ladder/manifest.json": {
+      "sha256": "4228b32e4008be72216e1b30a5c56e0876ff29f03d89e5d48843350f0221c195",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_ladder/page0.png": {
+      "sha256": "7a0b5a53b3af02f70bf43708bc671a520a598b74141117b8e4eebbff65ad72ba",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_ladder/page0_m.png": {
+      "sha256": "409a2fa5c8eda56468224496f306b72f63e258976c3733e1431e54136d139f72",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_rest/manifest.json": {
+      "sha256": "2d8112d90cd6b2d4a13f001119cbc0dd3d28912bbdb06ac37c725de0e1bf4bf8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_rest/page0.png": {
+      "sha256": "8b2e21f0156ccbb61844f7112fc011aa764ef13f6efe5157316b4be20b48d61e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_rest/page0_m.png": {
+      "sha256": "ae99bf05d28bbf8bc1e8e765ab07534062dfe11900d8bb523509829b9220c1d4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_run/manifest.json": {
+      "sha256": "24f816c8e1a1f6c014f6423ddc1e5d11a7f3ea00d2c13b2c9fe9f3576d2a476e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_run/page0.png": {
+      "sha256": "9e053bde801773f9a9f98012471ab5a64e81b240bf3d5e52a9167b5c6d22589c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_run/page0_m.png": {
+      "sha256": "bf57cd9d280965604ed3ae98e8abb9038bf6a9dd87c5c0c5a3a98f378e508c47",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman/manifest.json": {
+      "sha256": "d47b0d157b98b163bbcc8bfe22f204bab95f61798105b589fc67dc8ae0ff700e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman/page0.png": {
+      "sha256": "b90a15441f1d58203abc1b1c677a7c79b5ec0af09bc0ca9ddb31c74e491d20e9",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman/page0_m.png": {
+      "sha256": "cb9dd5b65e8453ad5d59ec3711356c0a47d7c8d89d019d016c7da8fed810059c",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_alert/manifest.json": {
+      "sha256": "4a3445e79ee52a59c51e3e9a5743ba010b4c92b1cb1644497767bd219b75e051",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_alert/page0.png": {
+      "sha256": "dc762cb2db53b1d79f4bae9627c3249b33b17b67afbb7bc14e98171e1b013b49",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_alert/page0_m.png": {
+      "sha256": "ef2d69751bab9e0cbee1def11421169a9bb36886b021bc9dbd2b0842e046f3c1",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_attack/manifest.json": {
+      "sha256": "90284050013ed89aef551a5837a85658cf36eadb47de482283a8071fcc63bd3f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_attack/page0.png": {
+      "sha256": "a6862f3ec7ae010dd55764df9b042aceef4e09d27fb1b7b37e8433c2c8a8937e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_attack/page0_m.png": {
+      "sha256": "c81e5b38fb5847fa1d8478988e7afd77230a9d612fa04df4b9f238614307eba8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_attack/page1.png": {
+      "sha256": "dfe871a86543b4fec0c0c825f6bedf276e9c232cba53ee35d8086a877b39cabb",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_attack/page1_m.png": {
+      "sha256": "6afc8000de145bb33ba72e1f2a4183a7881a95ab5094dba00b0bff72e46ea5ce",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_combat/manifest.json": {
+      "sha256": "a8cd1946dadb71245043a925636cc2048343262b9999d12e8cf11d8821fe51f8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_combat/page0.png": {
+      "sha256": "92390168cc50e625014e2256f6ed04945e29b21d1db6465833a333255e3e0548",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_combat/page0_m.png": {
+      "sha256": "6f2fff95549fe2abe59afe1c3710e895f1eb2d5c49d0d9560f6e99d991931eca",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_combat/page1.png": {
+      "sha256": "f813bacb0573396c11d5f3cfcc9c6144456cc0efe465f66371b2f7fb802ddee1",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_combat/page1_m.png": {
+      "sha256": "369c6d5ab4488d14802fc77cf49231cb1f46a619529138731aed1155c6abce9d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_dig/manifest.json": {
+      "sha256": "12a407dddbffae9d249dafe4855dd69652ff4fe10ab34e10bd13b476f7f77cd6",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_dig/page0.png": {
+      "sha256": "a8e7dcaf5364082f1b202bbcee428c74d5c4a61d113d7ab30ef7878b8156540d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_dig/page0_m.png": {
+      "sha256": "a77c5fce539ccbff8eecb05ac21dfea61bf7d5e7c5e2dbd8e7154f2db160d261",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_ladder/manifest.json": {
+      "sha256": "967bf05c7bf28532d7ebdc2f017a6a8aa3370757abe370d9fcb2849554803e8b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_ladder/page0.png": {
+      "sha256": "003f729f9a13e872cf7540406155f749194dd57a2d488e29c766d7bacae7eb3e",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_ladder/page0_m.png": {
+      "sha256": "4594daedf9b31a7507541b59ad28665c60efc3be2125d1996e3a624f76601642",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_rest/manifest.json": {
+      "sha256": "ab09220f9e4710478dbceeff3ac9ab2f6384515b8ed800c69e3786594ca0c7d4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_rest/page0.png": {
+      "sha256": "f67be371b22be55676b8c2501870a26b010f88df542469756627de64a4506fa8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_rest/page0_m.png": {
+      "sha256": "300fbdbdeaaf4c01f68aac358941d4320f216b802ec1b2279d4e9452a31ce5a4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_run/manifest.json": {
+      "sha256": "3b1f69486baf62f0f370d2f87254d18947ff1bba68c46667eea1b58e7e1cbdee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_run/page0.png": {
+      "sha256": "1b16318b44657651d5f9ba330583245c796e716bda2c2d93a252a5c01f43790a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_run/page0_m.png": {
+      "sha256": "61ff6e08b4dff3ffcbe29a60d99fa2f746b6af2013b889c0eef72b4b8ca34efc",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/frames.tsv": {
+      "sha256": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/manifest.json": {
+      "sha256": "c34fd56f86213305f6b11c57fc93164f27b8c1c0c6930dfacd8532bff38a1d05",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/page0.png": {
+      "sha256": "717a1c5c604c29b0e05ab67f479659a079f3d4d8f996f3d9c59f3612c4edcde8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/page0_m.png": {
+      "sha256": "043e0c68705a8bb28b153e077c6d51aca9a227847dc5ad58bb4d02a7e799b309",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/frames.tsv": {
+      "sha256": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/manifest.json": {
+      "sha256": "55f3fd8acc7f26fdd04b4775d2dac91aacbdd110aba331ed88b10e51f362a787",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/page0.png": {
+      "sha256": "466301092a4ff208b00ed45cf886ccab9c6cd9a528c46a696129a0cde233b460",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/page0_m.png": {
+      "sha256": "0ed3bc6b214dc5b78fb9197a92be486ae418d61c8c38c032ffc767c303d36ac3",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_attack/frames.tsv": {
+      "sha256": "30ef44f84352166e7c64eb68788ca8881047cf83b3394fad2cb337ccc62bb115",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_attack/manifest.json": {
+      "sha256": "493fc2bbcd05d3ed7daf9c2d7f018393808cc17c44648e44a0f7e34ffdd0618a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_attack/page0.png": {
+      "sha256": "e820c4ab261e9f04d8362e3d680676dc4d92ff88b81486cfc42be011abda9b87",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_attack/page0_m.png": {
+      "sha256": "c99c8f054823e792c96fb2059e3912924f74d99d10651033cdc26521bd0ab456",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_attack/page1.png": {
+      "sha256": "8f0b7cd7ae490071f6e5f99a41d9405fc13c24c171e214ba108be9572e788dd3",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_attack/page1_m.png": {
+      "sha256": "ff50ca41d8aaf1f08b8d41fb1c29913bdf806d6d2d6ad54def22e060bb0f8710",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_combat/frames.tsv": {
+      "sha256": "9b16bd9126ebbe69f2a330eb0f8b3eecda58994f03c22788a27320a3b1393191",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_combat/manifest.json": {
+      "sha256": "768bdf3684260c88bedc7f1aeef083c9635c91a0de2705aa835fb8da596e3af9",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_combat/page0.png": {
+      "sha256": "8c7da941c00ef600334db5ca763cab1934e1cb4dfae99107d4410c0b8d53e0c4",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_combat/page0_m.png": {
+      "sha256": "6bdd88b3fb0840ae0a59fc15f0da853b295a067171706eb8db4bda3642952c7f",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_combat/page1.png": {
+      "sha256": "f364eaf0ebf6f3023f1ad160d743985e8bef7d9df3faf476b56a0f2862713377",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_combat/page1_m.png": {
+      "sha256": "5cfcc3c804071483b6bb1eccd0b54a7a636a471534f9926ad01b3d14e47892e8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_dig/frames.tsv": {
+      "sha256": "6212f40324bc5482ceb78679cb1f2554e90a6676979012675d10ed2887c9fdd2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_dig/manifest.json": {
+      "sha256": "9b840c6f3bb35c75aad3e26c50a0be9915d3c480acc925ba4c3df87d79c932af",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_dig/page0.png": {
+      "sha256": "3d8a492c8db4a5496ce624f165d7cbae646694e12c390d62d6159391d82d44d2",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_dig/page0_m.png": {
+      "sha256": "5660bd7f28bf8dc6e1a8e334cc2e5c1e0cff8bdb7a8959cd74d31c73376bf8dd",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_ladder/frames.tsv": {
+      "sha256": "02d7eb6dc7a8e3052913eee5c986b696126567abba1d8a0978c9c7859065935d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_ladder/manifest.json": {
+      "sha256": "b0f0eb2ae017342d4ff5bf84f3bc7b457ac8a89b1bdd92aaa023e138368fe796",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_ladder/page0.png": {
+      "sha256": "df9ad32d3295e5efd639a342131a07ec3c47d101344c82c30705c8198a0fa542",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_ladder/page0_m.png": {
+      "sha256": "2beff6bd43ba46c5d8d4f7bac96ee1dfa96b72601f14886e85d1e7feaf904ed5",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_rest/frames.tsv": {
+      "sha256": "ad18c088bcfbf4b0543498100b4ce510e88f9cf21a7ce2783f142ea417e47b27",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_rest/manifest.json": {
+      "sha256": "af9d7fcc7234b8b59bdb4cec01b4795b18b60e084b4e21ea89849583471e89d8",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_rest/page0.png": {
+      "sha256": "905b318ee854e3dda744bfa82e6b5ac2c222bcd548a702d42eafc88b7ab27358",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_rest/page0_m.png": {
+      "sha256": "1119e376b0ddb65adfca4e09358f5ea7b08e08cfb44ea0dc7c2ca1a703c65a1b",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_run/frames.tsv": {
+      "sha256": "8ddf874ee7004d6b796f27c4874f92c3868392766eba7d57df79ac20ea61476a",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_run/manifest.json": {
+      "sha256": "35db34a760c115d4d23435f2a02e951c15bfe3b473e5aec5da977cac1c29a3b5",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_run/page0.png": {
+      "sha256": "2289cf7f561fdd3f415bd91227e3fd9805a84ce4610ef1700ab95bfc9322878d",
+      "matches_r50": true
+    },
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_run/page0_m.png": {
+      "sha256": "03518d47459d13673f16f557c8a65c70fdf9e3421b23bca16d230f418747bebb",
+      "matches_r50": true
+    }
+  },
+  "snapshot_files": {
+    "ByzantinePreview.dll": "78cadf0ede2036075f05c6154f9caf2df56f2f670c829b241719f388cdb62107",
+    "info.json": "951f179c48919cf567bb0e209ff03163c1825464f34b3f276c028dd451cb0c66",
+    "units/Hoplite/appearances.txt": "8ec46f0de12a439aadea0225b034f1dfb8965fc534f3d4c6da0ee4bb99b4dc7b",
+    "units/Hoplite/assets.sha256": "5c35ddfbf17fc3c41d90d43b44940979c7fa7b1ef8bee9ee809733aea591bb4b",
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman/frames.tsv": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman/manifest.json": "a3826ce1005154cfc6d4f9d26b7a2553095969740af518663ae04df08fea3828",
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman/page0.png": "ccb584084da2b35dd42d68e40a656cfa8daa99f1ef7904772a0d3b59e6581e33",
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman/page0_m.png": "8fd59649780b2b60941d2979e5e5219d7a37cc8b6d4355bf0e5ef1260a7292f8",
+    "units/Hoplite/variants/flower_border_clean/body_pikeman/frames.tsv": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+    "units/Hoplite/variants/flower_border_clean/body_pikeman/manifest.json": "350750ef8a25cdf8b9d154ec8ccd37932ce3844bc37220b0748a56c9304b51b1",
+    "units/Hoplite/variants/flower_border_clean/body_pikeman/page0.png": "7c03323d0285a8018a0f9fa8174e34c6c68fd524880a5b48fdd9e2a1a83bcbd0",
+    "units/Hoplite/variants/flower_border_clean/body_pikeman/page0_m.png": "3b798bf2b6c7f35b1a76fdb5a380159e6c12e5d39e09c90cac4f3caf643ffdd7",
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman/frames.tsv": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman/manifest.json": "2f7e1446316038cea1251600340c48d7845733b36f3b688f32c7e2829fa68752",
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman/page0.png": "d05b67431de945386d06e37cafb6d4d78b949fe57be0cfde8e656d6b2d1607ae",
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman/page0_m.png": "e8869a53c89c74ddeb2caab283862c05e678e175f2efb1842521ef3b5f19d0e0",
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/frames.tsv": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/manifest.json": "c34fd56f86213305f6b11c57fc93164f27b8c1c0c6930dfacd8532bff38a1d05",
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/page0.png": "717a1c5c604c29b0e05ab67f479659a079f3d4d8f996f3d9c59f3612c4edcde8",
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman/page0_m.png": "043e0c68705a8bb28b153e077c6d51aca9a227847dc5ad58bb4d02a7e799b309",
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman/frames.tsv": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman/manifest.json": "638bbf61eecde1876b8355406380a82337af105edeef318466e33e40b982a807",
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman/page0.png": "47f5dcd704aea9837f3a3edf633cadd6622a3c685f14c20735ece6b3c95f93b2",
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman/page0_m.png": "4f11ace20a6435f102ff97efa0e0845087f7647c0e8c4ea7f9f8cd07fe6d8323",
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman/frames.tsv": "09c5764db68da7ead2c8e35f0dc5a22f40eb73d24d1e95b464de2df4829d87ee",
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman/manifest.json": "6fdc727aa20081a61633ea5e40cff83290de0b9cfd449eba80ff9d4b2f8c83cb",
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman/page0.png": "4c9405febf299c05833cabdb547c2c8457cb7724769eb3234766fd2c947da863",
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman/page0_m.png": "9521e54ff5a63b5804235c932ffc96123346daca4d6be53852eb6b79907f31c2",
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/frames.tsv": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/manifest.json": "8421b7a510c12a6415b0ee923024277275c1d98faeff105c08734aa283dc5f7b",
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/page0.png": "ce2de365930dad21860b395566d3e53ef7fd860fcea71483f5e146dfd260a653",
+    "units/Hoplite/variants/chi_rho_clean/body_pikeman_alert/page0_m.png": "787d07d840aee1624adc78ae0cd1a0f57cc69765b1456c21b9d5966615604c8f",
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_alert/frames.tsv": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_alert/manifest.json": "01d8be0abfaa9ce22a901aa896f8073c8ad31bb0948a550befc074ef2b1d0afd",
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_alert/page0.png": "bac211c5ec4465e2a8e10e6c99278372847c45e500547b84cc69a4a34f9baecd",
+    "units/Hoplite/variants/flower_border_clean/body_pikeman_alert/page0_m.png": "ae7a277ef2e2230748d08069bdf2de0a98a01bee74ec9fb5c24e2333b8fe298d",
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/frames.tsv": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/manifest.json": "be87abefa1d6e7a8c2ccb691ecdf4a369965389c15ac62dec0fb057d4094c416",
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/page0.png": "b421e65bdf800b34806499b2f834f6bafba54fd6c0c854bb78f57c8ec1950d4b",
+    "units/Hoplite/variants/crescent_star_clean/body_pikeman_alert/page0_m.png": "549620a391f4667641fe57ce508a674d3fa0373e730f5372edf2cae83d2ad54f",
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/frames.tsv": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/manifest.json": "55f3fd8acc7f26fdd04b4775d2dac91aacbdd110aba331ed88b10e51f362a787",
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/page0.png": "466301092a4ff208b00ed45cf886ccab9c6cd9a528c46a696129a0cde233b460",
+    "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_alert/page0_m.png": "0ed3bc6b214dc5b78fb9197a92be486ae418d61c8c38c032ffc767c303d36ac3",
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/frames.tsv": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/manifest.json": "a4803e09eec8fc59c427ec6aba3bc38b8cf16c04817d7731a9444b154b9eb240",
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/page0.png": "0c62820716fc700d55bb832ca373ff067f1a231dba3958de6769d0ba18ca5dfe",
+    "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_alert/page0_m.png": "b108e191b2c92affb3561a63c22b605faa284b581bd404e39125b1981a4baf36",
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/frames.tsv": "684de730c936a95e8d785b4265650c10e0ac30dc36a2134d3799e140908f97fa",
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/manifest.json": "e783ce27590a567c1be6a3d0b7284a7f166bcc00e8c1ac3e0170876d8d7be63a",
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/page0.png": "53c7b33099d37abd3b455728cbb1fee82f3f32312e87b1e8fbedfa5524cc7d45",
+    "units/Hoplite/variants/scalloped_star_clean/body_pikeman_alert/page0_m.png": "443f7eaf9ba5bc7ff3e0db7171749d862e98d1cb25051f075a328868112ea0fd"
+  },
+  "log": {
+    "before": "7913f1716520431d112957f43330e318761e7e2241733dc338195bb08eb0fd01",
+    "snapshot": "7913f1716520431d112957f43330e318761e7e2241733dc338195bb08eb0fd01",
+    "after": "7913f1716520431d112957f43330e318761e7e2241733dc338195bb08eb0fd01",
+    "session_boundary": "existing log; no game launched"
+  },
+  "r50_matches": true,
+  "source_scene_hashes": {
+    "chi_rho": {
+      "sha256": "a9154806f4707a421e4f3fe172571fc03244444973de0d6468437747625e3b35",
+      "matches_r50_input": true
+    },
+    "flower_border": {
+      "sha256": "87245ddd8ef4f8b3dfa828d10e35c987afa77fe5c14dde72722ac0b1c842ae5c",
+      "matches_r50_input": true
+    },
+    "crescent_star": {
+      "sha256": "9fc2ea1b78b05dec1bf1f0620acf3ad7ac6ff702fc83b4ae3a7be693acf60f32",
+      "matches_r50_input": true
+    },
+    "tetragrammatic_cross": {
+      "sha256": "53fff529a5a13e3ee0deb62d237a4ddf4890da9d6936ca166b04111e1590a7fa",
+      "matches_r50_input": true
+    },
+    "four_discs_cross": {
+      "sha256": "d6005d37aadae3932c611ce446a95284b114ad2f8b103817a0fbc61a45db4abb",
+      "matches_r50_input": true
+    },
+    "scalloped_star": {
+      "sha256": "f62b0c61c96a1866f73a57c14e74d61fd3b3aa9ff5aa7f0da906d4b1953daa29",
+      "matches_r50_input": true
+    }
+  },
+  "source_preview_hashes": {
+    "chi_rho": "fe903559d8d935c0cd88589c33e2a44c318e7a7293106f8bfb5161207abdcb9c",
+    "flower_border": "4893e01303948c885503fd84e34b2db8471617b52ace983b7c6373182185885a",
+    "crescent_star": "57e834a16f8aa02f9f5df56eb57749646f0041d3f267f184633515fb656dc71d",
+    "tetragrammatic_cross": "80fd98a11e9750426ef0f892734a56bf534ea90e0369d27cf99b7d6013be9016",
+    "four_discs_cross": "d00f4ebd05d21d5ec0d2faf97be667042c093d829662801170df672a035d4d47",
+    "scalloped_star": "cdedc80ad430140b4a589a174725d360a12b16f28176f74cff25d854304b2ccc"
+  },
+  "review_coverage": {
+    "installed": "six clean-beard designs, front idle slot 192 on red/blue/yellow; alert slots 0..7 on red",
+    "source": "existing red-team Cycles close-ups of all six frozen shield scenes",
+    "limits": "Not a game screenshot or live spawn-selection observation. Whole animations not reviewed in this shield-only pass."
+  },
+  "media": {
+    "installed_all_facings.png": "94cc699cd44891477b5c647899090ded3ec9e8bfe6e8ed530eba8a7ef9add364",
+    "installed_six_shields_teams.png": "74714f36e4ce59bf260079378b782487ce5f8149190372d0293065379e4f8547",
+    "source_six_shields_close.png": "e946b20224b311231dbc8218a3aae65c7b6b8135fa1df735a8ff96ee5e06ba16"
+  }
+}
