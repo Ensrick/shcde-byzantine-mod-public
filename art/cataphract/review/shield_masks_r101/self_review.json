@@ -1,0 +1,33 @@
+{
+  "status": "Self-reviewed isolated native shield-mask preparation; no author/game approval",
+  "sheets_inspected": [
+    {
+      "path": "mask_views_1.png",
+      "sha256": "7d480c4cae4ac09bb3731d98938c7dae48b09a8d3be42ee07437394b3b658492",
+      "native_views": 20
+    },
+    {
+      "path": "mask_views_2.png",
+      "sha256": "3b95b3d05d3ce02e33170578856799a94490cd6ff6a20a6d06a2365490c11a9f",
+      "native_views": 20
+    },
+    {
+      "path": "mask_views_3.png",
+      "sha256": "bdfb30cb96a961ffdbb47578b94f74111d49d7fff7178b1aa0428962516b16df",
+      "native_views": 20
+    },
+    {
+      "path": "mask_views_4.png",
+      "sha256": "3027ffbdf9c7f18c0a242877d4472c25beda89b836285f8e5214b303a2edee6e",
+      "native_views": 20
+    }
+  ],
+  "native_views_inspected": 80,
+  "observations": [
+    "White/gold artwork, steel bosses/rims and wood-derived textures remain fixed while team fields change red/blue/green.",
+    "Three teardrop transparent/keyed decals lose the background with the legacy opaque mask; four newer round motifs become team-eligible with the legacy R11-only lookup.",
+    "Corrected masks visibly retain the intended fields and exclude fixed artwork on all16styles.",
+    "Colors are deliberately saturated unlit shader probes, not proposed in-game colors or a change to approved team depth."
+  ],
+  "coverage": "Original-resolution static isolated frontal shader probes; R100 covers front/quarter/back geometry. No actor/current motion/physics edit, complete-action contact claim or sprite/game QA."
+}

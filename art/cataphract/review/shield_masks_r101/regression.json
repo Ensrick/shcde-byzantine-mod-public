@@ -1,0 +1,168 @@
+{
+  "status": "PASS isolated native 3D mask probes; legacy negative reproduced on7styles",
+  "checks": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "fixed_art_color_response_maximum_8bit": 0,
+      "fully_team_field_color_response_minimum_8bit": 88,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "fixed_art_color_response_maximum_8bit": 0,
+      "fully_team_field_color_response_minimum_8bit": 88,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "fixed_art_color_response_maximum_8bit": 0,
+      "fully_team_field_color_response_minimum_8bit": 87,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "fixed_art_color_response_maximum_8bit": 0,
+      "fully_team_field_color_response_minimum_8bit": 87,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "fixed_art_color_response_maximum_8bit": 0,
+      "fully_team_field_color_response_minimum_8bit": 87,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 5120,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": true
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "fixed_art_color_response_maximum_8bit": 0,
+      "fully_team_field_color_response_minimum_8bit": 87,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "fixed_art_color_response_maximum_8bit": 0,
+      "fully_team_field_color_response_minimum_8bit": 87,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "almond_kite/crescent_star",
+      "fixed_art_color_response_maximum_8bit": 1,
+      "fully_team_field_color_response_minimum_8bit": 87,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 4610,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": true
+    },
+    {
+      "key": "almond_kite/flower_border",
+      "fixed_art_color_response_maximum_8bit": 1,
+      "fully_team_field_color_response_minimum_8bit": 87,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 4506,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": true
+    },
+    {
+      "key": "sentinel_round/chi_rho",
+      "fixed_art_color_response_maximum_8bit": 0,
+      "fully_team_field_color_response_minimum_8bit": 255,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "fixed_art_color_response_maximum_8bit": 1,
+      "fully_team_field_color_response_minimum_8bit": 255,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "fixed_art_color_response_maximum_8bit": 1,
+      "fully_team_field_color_response_minimum_8bit": 255,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 698,
+      "legacy_guard_rejects": true
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "fixed_art_color_response_maximum_8bit": 1,
+      "fully_team_field_color_response_minimum_8bit": 255,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 1013,
+      "legacy_guard_rejects": true
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "fixed_art_color_response_maximum_8bit": 1,
+      "fully_team_field_color_response_minimum_8bit": 255,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 1691,
+      "legacy_guard_rejects": true
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "fixed_art_color_response_maximum_8bit": 1,
+      "fully_team_field_color_response_minimum_8bit": 120,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 0,
+      "legacy_guard_rejects": false
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "fixed_art_color_response_maximum_8bit": 1,
+      "fully_team_field_color_response_minimum_8bit": 255,
+      "source_alpha_exact": true,
+      "source_shaded_art_fixed_in_rgb_probes": true,
+      "legacy_team_field_pixels_missed": 0,
+      "legacy_fixed_pixels_wrongly_tinted": 324,
+      "legacy_guard_rejects": true
+    }
+  ],
+  "native_images_read_back": 80,
+  "protected_libraries_unchanged": true,
+  "scope": "One isolated front view, Raw/emissive geometry/render outputs. Fixed art change<=one8bit step; team-field change>64steps, alpha exact. Not lit all-angle/action sprites, texture/depth calibration or game QA."
+}
