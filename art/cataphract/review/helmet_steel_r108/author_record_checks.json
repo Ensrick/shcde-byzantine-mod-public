@@ -1,0 +1,18 @@
+{
+  "official_isolated_render_and_validation": [
+    "PASS: 27 parent deliverables, 178 child work items; 0/17 core parents accepted. Existing ledger bytes outside the owned section preserved.",
+    "PASS: 27 parent deliverables, 178 child work items; 0/17 core parents accepted. Existing ledger bytes outside the owned section preserved."
+  ],
+  "shared_render_scope": [
+    "U-CAT",
+    "U-CAT-03",
+    "U-CAT-05"
+  ],
+  "foreign_shared_board_divergence_preserved": true,
+  "unchanged_work_item_statuses": true,
+  "retained_preflight_failures": [
+    "_work/author_verdict/failure.txt",
+    "_work/author_verdict_v2/failure.txt"
+  ],
+  "correction": "Copy directory references as directories; append only owned evidence cells separately in HEAD, shared stage and working ledger versions."
+}
