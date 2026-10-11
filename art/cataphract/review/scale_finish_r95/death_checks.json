@@ -1,0 +1,4233 @@
+{
+  "status": "PASS sampled fidelity; contacts/guard observations separate",
+  "action": "death",
+  "scene_sha256": "d154941e913ebc64a9396b39eacd4681683f96f76a44d0d54cc95a8b74b8a0dc",
+  "integer_samples": 193,
+  "native_control_samples": 193,
+  "rest_envelope_scope": "NOT_APPLICABLE: standing rest helper uses world-Z chest crop and cannot identify a horizontal fallen chest; no containment pass claimed",
+  "contact_samples": 97,
+  "max_fidelity_error": {
+    "cape": 1.741155328804922e-07,
+    "plume": 1.7008707375865129e-07,
+    "horse": 0,
+    "weapon": 0,
+    "shield": 0,
+    "free_cape": 0
+  },
+  "native_source_flags": [],
+  "contacts": [
+    {
+      "frame": 1,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 3,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 5,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 7,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 9,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 11,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 13,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 15,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 17,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 19,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 21,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 23,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 25,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 27,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 29,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 31,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 33,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 35,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 37,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 39,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 41,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 43,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 45,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 47,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 49,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 51,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 53,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 55,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 57,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 59,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 61,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 63,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 65,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 67,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 69,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 71,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 73,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 75,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 77,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 79,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 81,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 83,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 85,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 87,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 89,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 91,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 93,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 95,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 97,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 99,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 101,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 103,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 105,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 107,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 109,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 111,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 113,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 115,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 117,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 119,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 121,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 123,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 125,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 127,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 129,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 131,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 133,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 135,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 137,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 139,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 141,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 143,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 145,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 147,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 149,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 151,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 153,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 155,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 157,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 159,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 161,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 163,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 165,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 167,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 169,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 171,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 173,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 175,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 177,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 179,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 181,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 183,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 185,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 187,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 189,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 191,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    },
+    {
+      "frame": 193,
+      "shield_contacts": {
+        "R72_10_00 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_00 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_00 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_01 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_01 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_01 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "R72_10_02 vs R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R72_10_02 vs R95_death_Cataphract_Helmet": 0,
+        "R72_10_02 vs R95_death_Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "weapon_contacts": {
+        "R95_death_Cataphract_R83_Full_Original_Torso": 0,
+        "R95_death_Cataphract_Helmet": 0,
+        "R95_death_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_weapon_contacts": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Helmet": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "original_cape_armor_contacts": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R9_Joined_Poll_Face_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      }
+    }
+  ],
+  "framing": {
+    "quarter": {
+      "target": [
+        1.5450589511317212,
+        -0.7131028237912431,
+        1.0154747262596209
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.3
+      ],
+      "ortho": 4.0012255299902755
+    },
+    "side": {
+      "target": [
+        1.8147641487157529,
+        -0.6117662667457113,
+        1.1309430473629576
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.18
+      ],
+      "ortho": 3.515221442477224
+    },
+    "opposite": {
+      "target": [
+        1.6485042756565624,
+        -1.0881330320633804,
+        0.540758051699696
+      ],
+      "direction": [
+        0.7,
+        -0.7,
+        -0.32
+      ],
+      "ortho": 3.277080660453184
+    }
+  },
+  "limits": "Native profile is source-specific. Finite surface intersections do not certify containment or continuous clearance. Complete visual review required. Original death arm/drop preserved."
+}
