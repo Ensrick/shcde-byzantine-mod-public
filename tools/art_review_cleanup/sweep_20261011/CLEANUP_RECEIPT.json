@@ -1,0 +1,34 @@
+{
+  "state": "COMPLETE_AUTHORIZED_REVIEW_MEDIA_CLEANUP",
+  "started_utc": "2026-10-11T08:15:10.564333+00:00",
+  "finished_utc": "2026-10-11T08:17:37.938877+00:00",
+  "removed_files": 25149,
+  "removed_logical_bytes": 7810310228,
+  "disk_free_before_bytes": 32527867904,
+  "disk_free_after_bytes": 40015052800,
+  "disk_free_delta_bytes": 7487184896,
+  "disk_delta_limit": "Other art chats are active; concurrent disk changes can differ from removed logical bytes.",
+  "skipped": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\dig_lever_r24\\out\\review_F\\right\\f00041.png",
+      "reason": "Source-like standalone image protected"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\dig_lever_r24\\out\\review_G\\right\\f00041.png",
+      "reason": "Source-like standalone image protected"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\dig_lever_r24\\out\\review_final\\right\\f00041.png",
+      "reason": "Source-like standalone image protected"
+    }
+  ],
+  "retained_primary_files_verified": 703,
+  "removal_manifest": "REMOVED_MEDIA.jsonl.gz",
+  "removal_manifest_sha256": "3b0221e901bda5f3f841c78f9196bbf6601e1ba6543fb907e8597e388ea8f46f",
+  "plan_sha256": "3b49ab4f1d06795ab803478e07c73057d7989bf4d83d0b6adcfdebf07c2f673d",
+  "recursive_directory_deletion": false,
+  "tracked_media_removed": false,
+  "native_scene_texture_sprite_runtime_removed": false,
+  "source_approval": "All original approval/failure/check documents and primary compact previews retained. Their old frame-cache hash records remain historical; the removal manifest explicitly records intentionally pruned paths.",
+  "future_regeneration": "Old intermediate frames need re-render/re-flatten if requested again; surviving clips/source/recipes/reports remain."
+}
