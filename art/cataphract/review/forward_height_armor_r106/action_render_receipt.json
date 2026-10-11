@@ -1,0 +1,1013 @@
+{
+  "candidate_sha256": "437131894aac1a4bbb25a04ed84622ee0664aa387ec6519ed1c1fa6e6cce4546",
+  "source_sha256": "1ea73663b1786341e82e9aeeb4ae4cd5a1e8d7f8ba7d18baac0a88f407d3f8ee",
+  "complete_action_seconds": 2.5,
+  "native_fps": 40,
+  "quarter_frames": 100,
+  "side_rear_samples": 26,
+  "cameras": {
+    "quarter": {
+      "target": [
+        -0.2777046535966976,
+        -0.7238693360418321,
+        1.206548058291298
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 2.7615013964012682
+    },
+    "side": {
+      "target": [
+        0.1498733346855558,
+        -0.6599095648185416,
+        1.1497494312166103
+      ],
+      "direction": [
+        1,
+        0,
+        -0.18
+      ],
+      "ortho": 4.546023542372739
+    },
+    "rear": {
+      "target": [
+        -0.2638849709599882,
+        -0.5019684377302656,
+        0.9765333683216246
+      ],
+      "direction": [
+        -0.7,
+        -0.7,
+        -0.32
+      ],
+      "ortho": 3.190651110710375
+    }
+  },
+  "actor_unturned": true,
+  "one_finish": true,
+  "rows": [
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p000.png",
+      "sha256": "fb6f85e50f8d35703911b9659a8dcc5f8c39d8b8d0744226d2d34634796e4744",
+      "f": 0,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p001.png",
+      "sha256": "05b3f83588a61d4134d7b19eba32559c6d45fb6efd04675a247cf66f1ed4467d",
+      "f": 1,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p002.png",
+      "sha256": "dc87b22d03ba9c9d766c71154fac11a9681fbaf73165d59fd9efd13d6dadf923",
+      "f": 2,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p003.png",
+      "sha256": "0c274cfd35a99cf10de6d7bf64df267a348c53675391752f6aef9f74a6d472ea",
+      "f": 3,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p004.png",
+      "sha256": "e8c2910d9655b208259cfc19794ba996fb61419eaeebba00feaa9c2821ba9523",
+      "f": 4,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p005.png",
+      "sha256": "27ab9ad5caad3266e64d4ec210b82c95e0ae6944bdb5af9e10ce7b7c904db7a4",
+      "f": 5,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p006.png",
+      "sha256": "7cca806e019a8d613d55db0a3c275983f59770ec022edf51908e529f10bccbea",
+      "f": 6,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p007.png",
+      "sha256": "0c8e5c42a1b028542e78a84551c36722f0641208e1c187bba89c8905b1c40843",
+      "f": 7,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p008.png",
+      "sha256": "299f4dfb52af1cfdc0efb53852da2e7482defea64e71454d1f148312de8aff42",
+      "f": 8,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p009.png",
+      "sha256": "68c89dcac2bccc86020bccdac49eb3a0d5c7dd2c558fee94616f3ef2e506d076",
+      "f": 9,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p010.png",
+      "sha256": "d48b9e08801242d6acd155ad51b37458c7fb6b00446d3ea02c323c4d07ec3e41",
+      "f": 10,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p011.png",
+      "sha256": "f40f28fe3450e5e99313cf96dd5d722beab7901c0ce6b64c9190ddcbe11a13d7",
+      "f": 11,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p012.png",
+      "sha256": "c804c3e46e46a0aae971bbd0bbe72f7a9d5d033886ac4dcfc0181379ebf13d63",
+      "f": 12,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p013.png",
+      "sha256": "ee961ca0ca50fb805b6c75e2247163db33a2cb3e1063f05e03e4f7c936b50629",
+      "f": 13,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p014.png",
+      "sha256": "064c9b6483de2cb97c3e5167d4c47f3af59c27bb9dd30aa91b7b0e6bd48e1890",
+      "f": 14,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p015.png",
+      "sha256": "b60f9d75545420df89f16f71a025d2b894879b518485b71ad75e990434889c99",
+      "f": 15,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p016.png",
+      "sha256": "44f1cdd297c2f716de8f8de4b83ba2ab8393371f018c6ee201c00fca79a3eec9",
+      "f": 16,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p017.png",
+      "sha256": "17aff4047ac3d90c7105120fe4e6e14da49ddde93babd7012a85cb2d59999172",
+      "f": 17,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p018.png",
+      "sha256": "9f15588acaf69d2e2402439c0769aaff15814b7fbffb31e1c01e7189df0f8268",
+      "f": 18,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p019.png",
+      "sha256": "7aaef9adf244cfcfe1d329c55f22997b74d988c501b6e68bedb7f35962f00b35",
+      "f": 19,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p020.png",
+      "sha256": "7fb10ea76352f75414e5c2ae6f7bb4c3b7e20af1416f7b060eb0ae5660868bda",
+      "f": 20,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p021.png",
+      "sha256": "c2ad2287bb5d8752250b44e2e81334859b98b95bd1b0d7b40bd9e38927741216",
+      "f": 21,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p022.png",
+      "sha256": "e614f5af74e4303213cb5a9c6a72671bb28590769f6596a412836c4509f90f59",
+      "f": 22,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p023.png",
+      "sha256": "678145503902fe5ed554e2bb230a3c0a714582f0121faa4b7d79c77cbdd4c66c",
+      "f": 23,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p024.png",
+      "sha256": "196afb15f2ff1f39fdaf6b876876374b58bf9a337dcf8e9734fe732f7875f927",
+      "f": 24,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p025.png",
+      "sha256": "4f3f7c44eb43943b7daf001d978c675aa7ce37c3aea5a76be022f1757a3ddf35",
+      "f": 25,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p026.png",
+      "sha256": "b640624409b5854732dfdfdd3f81416851b0252e2218a35af4f76f899a4f9ed2",
+      "f": 26,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p027.png",
+      "sha256": "40953a4ab3b7ee8c5fa8614b328adc6e61f74551a6f8a1fe730328e3f7549464",
+      "f": 27,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p028.png",
+      "sha256": "7626133dceb20573531d885abcf8782a369ed45ae19079ef5c4eb3866f4613cc",
+      "f": 28,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p029.png",
+      "sha256": "4ac39ac078d5a72ae3a4abd6b7645251559aec7c4f77c3e37e41385845279ce7",
+      "f": 29,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p030.png",
+      "sha256": "a3b3163d31ba7e3946e323841f080d1f56bb7f8bb79a55cfc6d2ed3a8b80c996",
+      "f": 30,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p031.png",
+      "sha256": "c75339f60381dd78b998c2e1f9cd82b1e810d2a4d1dbdf1e0fc8ae94639c6f39",
+      "f": 31,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p032.png",
+      "sha256": "9ef255979f8406429b5494c18251cc93d2c2a84f4ba1944aca2b82a6b501943f",
+      "f": 32,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p033.png",
+      "sha256": "427fc9bd68d17c27fbe6c42f27b5c8d40fb57204741bf71b5c225fc9bafe5511",
+      "f": 33,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p034.png",
+      "sha256": "ea135175ff49c95dbcda6c0c4777e524ef48a169aa1192ca694250512d510e94",
+      "f": 34,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p035.png",
+      "sha256": "93746dc32976feb59278dd96c595c60e0c574eca59227a9b07953e6659fc530f",
+      "f": 35,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p036.png",
+      "sha256": "47bb61937cf3a8e0608b47c39b4083b31e9d6a852ce00eee32dc7bc6085b5c8a",
+      "f": 36,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p037.png",
+      "sha256": "0b180b8439bb8bad6abf23e7607b14fe1e316792e532d59eee82ef94323ab9a3",
+      "f": 37,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p038.png",
+      "sha256": "49e36b764cc966110ff8aa37f1c8166744dac2bfbadf8e8bf925f5bb3d9a2637",
+      "f": 38,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p039.png",
+      "sha256": "68ea74a16c4c243480173f7ef98731b67680e74492e0c1144fe70bb1f08047b4",
+      "f": 39,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p040.png",
+      "sha256": "8afe2c18d3e5364735ebede769361b9aa6b88ac08d48d678fb184d16b04869fe",
+      "f": 40,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p041.png",
+      "sha256": "bce6ff168e9a38a4edf54f31c5b5a9f566d8fe694fe52e955ee8beed05b16a60",
+      "f": 41,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p042.png",
+      "sha256": "ab02f8b1e57550fc032529dda112fef5b84a060331b91f4b17c0f2d62a2cd01c",
+      "f": 42,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p043.png",
+      "sha256": "a5a7cdcb445a9741386237e7ad0f91143bbe6b0c00f584dcc3cde2bc1e44efb7",
+      "f": 43,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p044.png",
+      "sha256": "73d9c351ba18b80d2c08b172e3753a8afbbffabae967c19e30aa43c8eb74b8ba",
+      "f": 44,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p045.png",
+      "sha256": "75f2c6a1c34dcb5b72041fa802bfdcdb6f779e87944aa4333bac08d582bdaae3",
+      "f": 45,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p046.png",
+      "sha256": "20dc8900b0939ef5805f17d1c6c52877ee51362590c012c52943a673d538d538",
+      "f": 46,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p047.png",
+      "sha256": "abf285e55cf5547aef20c043d83fe2105b0de3c42d42eaa7509e54ccd8845531",
+      "f": 47,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p048.png",
+      "sha256": "9e93b9d8c334a8a7f07568cbcb8b41cb6d3a26104122268b35f8de10fc73c89b",
+      "f": 48,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p049.png",
+      "sha256": "0a70ae9a1a8b376b03a05deaa2b0606dcc4cdc283e955fa8682a885f65d437d7",
+      "f": 49,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p050.png",
+      "sha256": "79b61681ca65807bff6fc7cfb710889354dbca6c0deb5de9f311c1802d2f9eff",
+      "f": 50,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p051.png",
+      "sha256": "2aefa82ff2e7702cefbf2b333e3118d4779d7925acf20106669119250696c908",
+      "f": 51,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p052.png",
+      "sha256": "f750b20d8fff15e30553fae9458240f5e4e9a62e5c22825e290d1f7e92e2880f",
+      "f": 52,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p053.png",
+      "sha256": "71ec1abb3610c9d41afd5f5bc14f3b973d191d7652182aee1b568ee39526c67c",
+      "f": 53,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p054.png",
+      "sha256": "c7adec600775f6312ea768ed79b968dcea88f177c343e0f9067f324896b7b423",
+      "f": 54,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p055.png",
+      "sha256": "5a5c7330e74aa9fc420802a39c707ad58114dc0fb81feefdc9128ad538ad55e5",
+      "f": 55,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p056.png",
+      "sha256": "b3a4e4b22ece749d2c597d1794e2c70651d5959349f3c2414e552c5a77658217",
+      "f": 56,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p057.png",
+      "sha256": "81274d548d230cd7dfc68056994cc3222a0ea421b622a38d2f862df9c87377a6",
+      "f": 57,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p058.png",
+      "sha256": "ac4628d7745d687c217aba441e5481be52e0d7b61fc003f976078b09da3f0d6c",
+      "f": 58,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p059.png",
+      "sha256": "0c07c30f64c82eb460cbe3f3c8ee1eeb9c5a4d148d67f634a659dcd91865c7b5",
+      "f": 59,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p060.png",
+      "sha256": "26cd8c2d1f8f471f6ddfd3a17be976c7b32d55ff2f4439f559ac67f2a62e20fd",
+      "f": 60,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p061.png",
+      "sha256": "93c076d2671a93396e054c867ee9b6e8d8257c8b4db28fc2344d83e0b6f80a68",
+      "f": 61,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p062.png",
+      "sha256": "70dc141885c7c2c2cbf1ba334c8caf1dd06f79e8402fefc5a3f03045ff09a87c",
+      "f": 62,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p063.png",
+      "sha256": "69772b89e7b1cce988c2d838e33f70c5761555e29f054684108ef5a896fb2081",
+      "f": 63,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p064.png",
+      "sha256": "d07d8538705ae2c59db55b429c5943b1061aabc832102a0c380be334e0187145",
+      "f": 64,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p065.png",
+      "sha256": "3f2d599268499cb69899ed7314d0b64bf90b747c1e47664e94b875b393661ff8",
+      "f": 65,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p066.png",
+      "sha256": "91a41a9fc3a7f0eb933a24be0ac8a8af328c86d246f28df78136e038bea3ca96",
+      "f": 66,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p067.png",
+      "sha256": "ec9032e48c3df49671491c42f1da9672409f2d08965f229b91a44a2cb4bb6e99",
+      "f": 67,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p068.png",
+      "sha256": "3073b1c17d5077c5368a96502bf9df9cf6f82922bbada97267304764fb4414d4",
+      "f": 68,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p069.png",
+      "sha256": "2608d8a5b0ceb83ac4e8b555a871c8447bfa95db5126404b6d4a3493258126bb",
+      "f": 69,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p070.png",
+      "sha256": "12c3da9854cf879168b25b4440d29a3548b053494a362791fe65332e3e6d3436",
+      "f": 70,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p071.png",
+      "sha256": "5aca36647957f7a6ed110b29e6ec59066b90aa13e95ab38fc73bbfc330c63f37",
+      "f": 71,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p072.png",
+      "sha256": "574d94dd7a13ce1cc8b35239ebad10b507b17c83a5c61bf3d9a3a00f589fe529",
+      "f": 72,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p073.png",
+      "sha256": "7c18ee87cbbe244552a633e49ca569f878bf01063388eb054402777326840b4e",
+      "f": 73,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p074.png",
+      "sha256": "66deeb0fa4a2182a048d82c31bf0d7ef6783ec7dbc9dbabb50597097c665fddc",
+      "f": 74,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p075.png",
+      "sha256": "e2bd14c9913d320bf3b9adbbf5c1065767c6cb34a0cd0200b2d25919f0f5ce05",
+      "f": 75,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p076.png",
+      "sha256": "17340ec34b9d9272e956e391199003f58559b7d07c1b1a35dfad4fcaf396a9f9",
+      "f": 76,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p077.png",
+      "sha256": "68529939116ca75961f91667ebf2e01640a1200347ff743ffa5f019a2a47760c",
+      "f": 77,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p078.png",
+      "sha256": "a6cc796a9ded22b09db3f4ad81900632fd0284753f450b328e7a44071fa47bb3",
+      "f": 78,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p079.png",
+      "sha256": "fc4d79093df3d3ea102244436963ea71d907327a1bbd93cd4fcc5a5099f50a2d",
+      "f": 79,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p080.png",
+      "sha256": "9c4b187937fb751795a5f5a3010704fa8301ed189ad6dd19b559968d95573e72",
+      "f": 80,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p081.png",
+      "sha256": "3d3f42a522c686cb45f7fd1b8baaf59763c0034112609df05ee8a2023e51ebe2",
+      "f": 81,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p082.png",
+      "sha256": "e6af1382a2aa9ade1603d219e323482bd6908e881b0ad8fd3925d4a5fd33d787",
+      "f": 82,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p083.png",
+      "sha256": "ea6b013c10b1cc838063cec8e7a201084a6217fbda587a781f752ff45efd3530",
+      "f": 83,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p084.png",
+      "sha256": "fabfc67c8173c3279ee87c28bca1eb0a27a15303bb987f0ae23821af6be300de",
+      "f": 84,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p085.png",
+      "sha256": "2e071c8e9527f8fe7c4d77718eb9f0ca348448f1141b8d759d342c6c69b19f94",
+      "f": 85,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p086.png",
+      "sha256": "c4213e44656d09fe2621de918b2e47c2eb56a9d76cbc23ebd79e99afa08f4e7f",
+      "f": 86,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p087.png",
+      "sha256": "ebc2161f3247553a4ef1a3b7117ef29e2eb9bc0675fdb3531af46f4c6a4e957f",
+      "f": 87,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p088.png",
+      "sha256": "c74d17fba8823710da548e1ffbf6eedb47dcd36fbb9bfdfb4efec1daa6a8c7b4",
+      "f": 88,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p089.png",
+      "sha256": "fa0a0cbb3b623f9ac31612b59d549b1f316913e7deef0101377710d898b4b2b6",
+      "f": 89,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p090.png",
+      "sha256": "2e7c5ce259f3af9a813f97c02991485f499b0135222a9b093ffc0d7f8e08f734",
+      "f": 90,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p091.png",
+      "sha256": "680217d7b824e434af98ecd40f23f6043456aa9477e55a1e2e0b25a659211c90",
+      "f": 91,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p092.png",
+      "sha256": "509e146eef8b22d1cc734f7d1b2f72a7f4fc573f6549dba4cd55f1b3aed9787c",
+      "f": 92,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p093.png",
+      "sha256": "7ee6ff26dd5db702d8ed1ccc3b8229a97a8e834713984f4ac726857c066dc9c5",
+      "f": 93,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p094.png",
+      "sha256": "336b6a4dbf5c0cf2e7f6dad9a9961949cfda7c54217bfd064e3dfe1a134786b1",
+      "f": 94,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p095.png",
+      "sha256": "cca659c0f29068d9c6c2d8a67c830c7835c2d19d39dafeda7bdbc6543fdc3e6d",
+      "f": 95,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p096.png",
+      "sha256": "f22389737467e6ffb72eea0e417d7c57b0badbccb5e3317c817c4acfb178c8de",
+      "f": 96,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p097.png",
+      "sha256": "667bceadfc10c9677e91c90a1e5e1120664e6d994119da0fa19faf2ea240b3ed",
+      "f": 97,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p098.png",
+      "sha256": "576f6790d469743891e4561422bcfe853a2cd032c56cacdcd7f5417d0ddb9ef5",
+      "f": 98,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/quarter/p099.png",
+      "sha256": "3824e1d816867c7ba4add249c0f89eccdc296ee2cb41cf296f41ffc0edcd4834",
+      "f": 99,
+      "view": "quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p000.png",
+      "sha256": "85e942675ad534b0476463528bf79335f5df6337d81ae653588bf456cfc42774",
+      "f": 0,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p004.png",
+      "sha256": "c24d96c7aa1331958e0ea945c0761a562bf76f77ef088c3cc3431cccc278cfbc",
+      "f": 4,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p008.png",
+      "sha256": "ea4e60fe24b2aef21e75c31b576c1ca6c23289c6d05db4248a3237443c196df0",
+      "f": 8,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p012.png",
+      "sha256": "6a11a80dfc56f97a510f44e279a9f0767ad15d102f4101a03dd786ac3f799551",
+      "f": 12,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p016.png",
+      "sha256": "e5cf84ca4483d1f7ea91b6a69a86adce679b13f9b71d02b54696f99dc9c870cd",
+      "f": 16,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p020.png",
+      "sha256": "a72893ce674aaa9db4d767b9811b1d56ebd74f92ffa22184b938a58afc23b517",
+      "f": 20,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p024.png",
+      "sha256": "b93d18b6d5c563cb73d3cd163a336b8e0b8d1e0d35318d9c588f7d7eb006f3b8",
+      "f": 24,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p028.png",
+      "sha256": "a46974df87fcc329551b24e4641d51ec073422695f3fac36ebec3033dcdb464e",
+      "f": 28,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p032.png",
+      "sha256": "5304ad4eab01951f8089368dc3de91b68480b8e3ca0d8dec25f7b1f9d7adacd9",
+      "f": 32,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p036.png",
+      "sha256": "e427a6f8e229ab9d765cbf4e78b7475cbbe85630eb867098901a629fb2d3c452",
+      "f": 36,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p040.png",
+      "sha256": "ac41c323674ba8ae7dc525dc09c5a67b7251088b85aab7ec14194095d854e951",
+      "f": 40,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p044.png",
+      "sha256": "dd1068ef48d167313f93f3acac8885df3ac1e0cd77e372db30644f2fffdd85bc",
+      "f": 44,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p048.png",
+      "sha256": "938444fe8e4ef14723de11ba634b54b758033bf61323b81e34d65b578a5dc8d3",
+      "f": 48,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p052.png",
+      "sha256": "b6cb336fe8c469792f8983ba88cea87bfa543de7cb96d878e918544e6e4f5d8a",
+      "f": 52,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p056.png",
+      "sha256": "f9056f19ba7ab3e0b66a568f3888841d579e7ad1039645c407a65f927b10f273",
+      "f": 56,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p060.png",
+      "sha256": "bb6e2107b797699269e00492c66c8e03c15033190219d6ff437d113c59b0073a",
+      "f": 60,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p064.png",
+      "sha256": "f69c982238f646464d786fa519c264241c0633ab10bd4df12b40d955ce1b93a6",
+      "f": 64,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p068.png",
+      "sha256": "368eb061c1b921e2123e762285496837bd82344f91452bd7fb10a84e6d7e71d9",
+      "f": 68,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p072.png",
+      "sha256": "127c5ea50433ed4a2146309a20b216e21759c5e609199887d20d58637a606e76",
+      "f": 72,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p076.png",
+      "sha256": "70aa73db15e21ed2fa8db25888919e3bf02ca8afae23281d6dfd9a3e4e9b358d",
+      "f": 76,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p080.png",
+      "sha256": "0badf8568343ff4af2354561ced17d1148136206c6bf809cf34db05a3cb510ea",
+      "f": 80,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p084.png",
+      "sha256": "d48e1bf8fade38750fc399a68afb4cb9c52fc9de280ed9303113748c8cebbf40",
+      "f": 84,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p088.png",
+      "sha256": "9a173511eb6148c5e7bb84dff275abd09ddf5a84fd369b64264f33c86e618729",
+      "f": 88,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p092.png",
+      "sha256": "0da43c3273b360d891ce62d1385853c0708ca4148ac46cf3524986eb3958e48b",
+      "f": 92,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p096.png",
+      "sha256": "ed408adabec1bad84fa7a29bc2cfb1c60866725a11e1bf567a6a16cf3e4da770",
+      "f": 96,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/side/p100.png",
+      "sha256": "fadb626a12259d0d4b7a918466df1f6a708421edda18cf92de3f8b0867b606fe",
+      "f": 100,
+      "view": "side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p000.png",
+      "sha256": "1d1aec5a93988004757037aa4f91160342428e3da4972e52fd0d01d74a9b4cfc",
+      "f": 0,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p004.png",
+      "sha256": "33045c97758e894b5233a4db97ad8fe811626aa98c089fb871ad991a3aaba8b8",
+      "f": 4,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p008.png",
+      "sha256": "0e4cee371f5038a776fc3561420daa4ec2591970709ba07560aec234390df5fa",
+      "f": 8,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p012.png",
+      "sha256": "e8377cd6706168948aaa7c169ea073a5d84fda242d2a8621f60d6483adb5cf5c",
+      "f": 12,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p016.png",
+      "sha256": "c8adbc2c8ef07dca67f35a0e2bcb311b36b285905c452cf0f093cc466581d1e8",
+      "f": 16,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p020.png",
+      "sha256": "b7dbe0f28aad64a6d56f328348880fe49bfaf8ed8e5074bf5822738ffa9f813c",
+      "f": 20,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p024.png",
+      "sha256": "04411f9d6025fd4c1ec71e8cc42cc2644d39db961d6735f30d037d279fba85e1",
+      "f": 24,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p028.png",
+      "sha256": "b59e5d5a873a2658dd17ad0a14dd38118a7222540159aed00ab37d29344512a7",
+      "f": 28,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p032.png",
+      "sha256": "0e996d81f2a5ecb9f864b00d72c5becc93e210d3bf5430de64172705f14bf4f1",
+      "f": 32,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p036.png",
+      "sha256": "214b64ca4d24f5ff3bd26c686f9f79b257a6a9715b2a9f7b21afa2bcb630bd0a",
+      "f": 36,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p040.png",
+      "sha256": "8b9596f5a465fae94790b7c3b553b596a8125c7fabe516efa2bdcd5a48589d9f",
+      "f": 40,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p044.png",
+      "sha256": "f00ac71f0cec5ccffcf9b5f2608e1a53dc023d015783024069fcfeda092140ab",
+      "f": 44,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p048.png",
+      "sha256": "961e5ad0300442487ab2d0644ae5ecd73ce26d5bd07431330d1d56b9bd586120",
+      "f": 48,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p052.png",
+      "sha256": "db4e59e9aea3f111e38e163a956af0041d3afcac1cae30061571352b10a414d4",
+      "f": 52,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p056.png",
+      "sha256": "372d8716661f960c041e05367c245e60e59331ca135f72a3332b98b2b69ef173",
+      "f": 56,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p060.png",
+      "sha256": "55e3b38c600359bcff2259c55c2fce7ced08aa8f9b828b545905ff9676b24bdc",
+      "f": 60,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p064.png",
+      "sha256": "f20ee38f1579416eaf1ffda08cdeda2afa2d9e85b0c9756b79b8679a1cd86501",
+      "f": 64,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p068.png",
+      "sha256": "6ac9e8eecb059b64bec8dd1ca6483bcf24519d95321d49e1eebf85f5e180788d",
+      "f": 68,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p072.png",
+      "sha256": "ba4ad33f7a261c848b4ea9fc35be349bd059feacde70bbbe9f59891886cd58db",
+      "f": 72,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p076.png",
+      "sha256": "b1c632628ffc4f363aea34acf3308b105e9d66e807cd047e8c27ac32689197e5",
+      "f": 76,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p080.png",
+      "sha256": "8d6714771b118d642525c61f951d9e4bbaa52dd40fdfa84a8f71350b23033a80",
+      "f": 80,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p084.png",
+      "sha256": "ecc2b91f329eb21472677f1ec8135668f8900b0e229d1c126935ca301698ccec",
+      "f": 84,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p088.png",
+      "sha256": "32813ad9c0e0afa28773e952d3b45f4b70528e9f80c92cbae96a72e41b618239",
+      "f": 88,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p092.png",
+      "sha256": "1d66b057941e2bbc034b781467bd656ecb2898e84da79ca14c61f8692635bcf0",
+      "f": 92,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p096.png",
+      "sha256": "0d71992d8432e61eb1403da0c1692c0f99655972202122732662aae0de9ea094",
+      "f": 96,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/action/rear/p100.png",
+      "sha256": "403230ee7ab82bd6356a715097c372095e81e041f709ca0dab7bd12f69ca816f",
+      "f": 100,
+      "view": "rear"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/before_delivery.png",
+      "sha256": "6a886ff5e77b36af036a57c289905565699b42b8f38193eeb2902dc7457ee624",
+      "f": 40,
+      "view": "before_delivery"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/before_grip_quarter.png",
+      "sha256": "4795236e651277b7567fd5fe74804e9c23f5d4b675b2cfc7bdf84525424c9011",
+      "f": 40,
+      "view": "before_grip_quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/before_arm_side.png",
+      "sha256": "65590f2f0996be60510196d97361cb7056235d5f25b94771ee85f09e6267ee0a",
+      "f": 40,
+      "view": "before_arm_side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/before_arm_front.png",
+      "sha256": "9b533f8a84b3b117a266662f8d6d3ee234d7566b411c20c3bfb997d5fcf877a8",
+      "f": 40,
+      "view": "before_arm_front"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/after_delivery.png",
+      "sha256": "301fae9cc5cbcc249008a6a7f9ad521fbb36b625f959211b5ff44e66f006523f",
+      "f": 40,
+      "view": "after_delivery"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/after_grip_quarter.png",
+      "sha256": "6f20b7c2bfb2ffe808ca0bfdb094c4ae9bcd530a8a45c17f554237a3d804ef53",
+      "f": 40,
+      "view": "after_grip_quarter"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/after_arm_side.png",
+      "sha256": "9bdeee48e9ef36f29e14d1a3be0d5ef5e21de0c684264d7acda8db4344be7633",
+      "f": 40,
+      "view": "after_arm_side"
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/after_arm_front.png",
+      "sha256": "8c2efc7b50a0cd5dceb1cbeb1ef8543da3bc45085fd7cc9dfe7819a48f44bda6",
+      "f": 40,
+      "view": "after_arm_front"
+    }
+  ]
+}

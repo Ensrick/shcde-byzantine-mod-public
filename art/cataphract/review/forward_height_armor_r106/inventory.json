@@ -1,0 +1,1995 @@
+{
+  "guard_setup": {
+    "kind": "arm",
+    "side": "r",
+    "controls": {
+      "Proximal": "CAT_R1_ARM_R_Proximal",
+      "Hinge": "CAT_R1_ARM_R_Hinge",
+      "Twist": "CAT_R1_ARM_R_Twist",
+      "End": "CAT_R1_ARM_R_End",
+      "EndDriver": "CAT_R1_ARM_R_EndDriver"
+    },
+    "originals": [
+      "upperarm_r",
+      "lowerarm_r",
+      "hand_r"
+    ],
+    "limits_deg": {
+      "Proximal": [
+        [
+          -110,
+          -75,
+          -100
+        ],
+        [
+          110,
+          75,
+          100
+        ]
+      ],
+      "Hinge": [
+        [
+          -53.127532629449796,
+          0,
+          0
+        ],
+        [
+          71.8724673705502,
+          0,
+          0
+        ]
+      ],
+      "End": [
+        [
+          -25,
+          0,
+          -15
+        ],
+        [
+          25,
+          0,
+          15
+        ]
+      ],
+      "EndDriver": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Twist": [
+        [
+          0,
+          -50,
+          0
+        ],
+        [
+          0,
+          50,
+          0
+        ]
+      ]
+    },
+    "rest_flex_deg": 58.127532629449796,
+    "rest_hinge": [
+      -0.9544973373413086,
+      0.2904369831085205,
+      0.0676836147904396
+    ],
+    "skin": [
+      {
+        "mesh": "Byzantine_Padded_Sleeve_R",
+        "vertices": 128
+      },
+      {
+        "mesh": "Cataphract_Varangian_Torso_R1",
+        "vertices": 486
+      },
+      {
+        "mesh": "Male_Peasant_Arms",
+        "vertices": 474
+      },
+      {
+        "mesh": "Male_Peasant_Body",
+        "vertices": 105
+      },
+      {
+        "mesh": "Sol_Lamellar_Coat",
+        "vertices": 11
+      },
+      {
+        "mesh": "Sol_Lamellar_Plates",
+        "vertices": 4
+      }
+    ],
+    "parents": {
+      "CAT_R1_ARM_R_Proximal": "clavicle_r",
+      "CAT_R1_ARM_R_Hinge": "upperarm_r",
+      "CAT_R1_ARM_R_Twist": "lowerarm_r",
+      "CAT_R1_ARM_R_End": "CAT_R1_ARM_R_Twist",
+      "CAT_R1_ARM_R_EndDriver": "CAT_R1_ARM_R_End",
+      "upperarm_r": "CAT_R1_ARM_R_Proximal",
+      "lowerarm_r": "CAT_R1_ARM_R_Hinge",
+      "hand_r": "lowerarm_r"
+    },
+    "original_rest": {
+      "upperarm_r": [
+        [
+          -0.9846147894859314,
+          -0.1201401799917221,
+          -0.1268869936466217,
+          -0.1782909631729126
+        ],
+        [
+          0.14601273834705353,
+          -0.1667679101228714,
+          -0.9751250743865967,
+          0.0579209066927433
+        ],
+        [
+          0.09599091112613678,
+          -0.9786496758460999,
+          0.18174394965171814,
+          1.3013969659805298
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lowerarm_r": [
+        [
+          -0.9414300322532654,
+          -0.2952333688735962,
+          0.16293202340602875,
+          -0.2055528610944748
+        ],
+        [
+          0.20763403177261353,
+          -0.8882411122322083,
+          -0.40977558493614197,
+          0.020078586414456367
+        ],
+        [
+          0.2657022774219513,
+          -0.35194510221481323,
+          0.8975173234939575,
+          1.0793254375457764
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_r": [
+        [
+          -0.9661449790000916,
+          -0.16207566857337952,
+          0.20073741674423218,
+          -0.2755235433578491
+        ],
+        [
+          0.11691448837518692,
+          -0.968614935874939,
+          -0.21935436129570007,
+          -0.19043606519699097
+        ],
+        [
+          0.229989156126976,
+          -0.18845929205417633,
+          0.9547714591026306,
+          0.9959138631820679
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "action": "R93_Scale_Medium_Lance_Current_Left_Chain",
+  "visible": [
+    {
+      "name": "Byzantine_Mail_Front_Slit_Liner",
+      "materials": [
+        "mail"
+      ],
+      "visible": true,
+      "vertices": 24,
+      "modifiers": [
+        [
+          "Shared humanoid skin",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "materials": [
+        "KenchooCoat_Black"
+      ],
+      "visible": true,
+      "vertices": 7422,
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere",
+      "materials": [
+        "Material"
+      ],
+      "visible": true,
+      "vertices": 553,
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere.001",
+      "materials": [
+        "Material.001"
+      ],
+      "visible": true,
+      "vertices": 553,
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_Lance",
+      "materials": [
+        "br_wood",
+        "br_iron"
+      ],
+      "visible": true,
+      "vertices": 56,
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_Plume",
+      "materials": [
+        "Cataphract_Plume_Team"
+      ],
+      "visible": true,
+      "vertices": 52,
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_Varangian_Gloved_Hands_R2",
+      "materials": [
+        "MI_Peasant.001",
+        "MI_Regular_Male.001"
+      ],
+      "visible": true,
+      "vertices": 3315,
+      "modifiers": [
+        [
+          "Varangian_Armour_Shown_Only",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Cataphract_native_shared_rig_R2",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Front_Quarter_Armor",
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ],
+      "visible": true,
+      "vertices": 4274,
+      "modifiers": [
+        [
+          "R6_Curved_Saddle_Opening",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true,
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Original_Straps_Stirrups",
+      "materials": [
+        "br_leather",
+        "br_felt",
+        "br_iron"
+      ],
+      "visible": true,
+      "vertices": 56,
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_R6_Team_Saddle_Blanket",
+      "materials": [
+        "Cataphract_R6_Team_Blanket_Cloth"
+      ],
+      "visible": true,
+      "vertices": 1225,
+      "modifiers": [
+        [
+          "Blanket_Padded_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Saddle_Seat",
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ],
+      "visible": true,
+      "vertices": 1026,
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Pommel",
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ],
+      "visible": true,
+      "vertices": 738,
+      "modifiers": [
+        [
+          "Rounded_Leather_Edges",
+          "BEVEL",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Cantle",
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ],
+      "visible": true,
+      "vertices": 738,
+      "modifiers": [
+        [
+          "Rounded_Leather_Edges",
+          "BEVEL",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Leather_Flap_R",
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ],
+      "visible": true,
+      "vertices": 74,
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_R6_Curved_Leather_Flap_L",
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ],
+      "visible": true,
+      "vertices": 74,
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ],
+      "visible": true,
+      "vertices": 4257,
+      "modifiers": [
+        [
+          "R7_Rear_Leading_Edge_Trim",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true,
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "materials": [
+        "Cataphract_R3_Full_Neck_Scale_Hood_Steel_Lamellae"
+      ],
+      "visible": true,
+      "vertices": 1323,
+      "modifiers": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Dense_neck_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Evaluated_neck_surface_fit",
+          "SHRINKWRAP",
+          true,
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "materials": [
+        "Cataphract_R91_Matching_Scale_head"
+      ],
+      "visible": true,
+      "vertices": 4838,
+      "modifiers": [
+        [
+          "Original_Horse_Head_Weights",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Dense_skin_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Steel_shell_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Eye_Blinder_L",
+      "materials": [
+        "Cataphract_R10_Worn_Brown_Leather"
+      ],
+      "visible": true,
+      "vertices": 779,
+      "modifiers": [
+        [
+          "Rigid_Horse_Head_Binding",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Blinder_Steel_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Eye_Blinder_R",
+      "materials": [
+        "Cataphract_R10_Worn_Brown_Leather"
+      ],
+      "visible": true,
+      "vertices": 779,
+      "modifiers": [
+        [
+          "Rigid_Horse_Head_Binding",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Blinder_Steel_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Team_Leather_Bridle",
+      "materials": [
+        "Cataphract_R10_Team_Leather_Bridle"
+      ],
+      "visible": true,
+      "vertices": 5013,
+      "modifiers": [
+        [
+          "Native_Horse_Head_Binding",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Leather_Reins",
+      "materials": [
+        "Cataphract_R10_Worn_Brown_Leather"
+      ],
+      "visible": true,
+      "vertices": 564,
+      "modifiers": [
+        [
+          "Follow_Kenchoo_Body_CC0_Gaits_PROOF",
+          "SURFACE_DEFORM",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Hind_Leather_Hem",
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ],
+      "visible": true,
+      "vertices": 486,
+      "modifiers": [
+        [
+          "Follow_Cataphract_R7_Hind_Quarter_Armor",
+          "SURFACE_DEFORM",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ],
+      "visible": true,
+      "vertices": 630,
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "R13_Upper_Binding_Replaced_By_Arch",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "materials": [
+        "Cataphract_R91_Matching_Scale_body"
+      ],
+      "visible": true,
+      "vertices": 1330,
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ],
+      "visible": true,
+      "vertices": 295,
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R15_Split_Front_Leather_Hem",
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ],
+      "visible": true,
+      "vertices": 162,
+      "modifiers": [
+        [
+          "Follow_Cataphract_R15_Unthickened_Front_Driver",
+          "SURFACE_DEFORM",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R15_Open_Front_Seam_Leather",
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ],
+      "visible": true,
+      "vertices": 350,
+      "modifiers": [
+        [
+          "Follow_Cataphract_R15_Unthickened_Front_Driver",
+          "SURFACE_DEFORM",
+          true,
+          true
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "R93_Cataphract_R83_Full_Original_Torso",
+      "materials": [
+        "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+      ],
+      "visible": true,
+      "vertices": 5994,
+      "modifiers": [
+        [
+          "Original full armor fitted to native body",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "R93_Cataphract_R83_Full_Original_boots",
+      "materials": [
+        "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+      ],
+      "visible": true,
+      "vertices": 5686,
+      "modifiers": [
+        [
+          "Original fists retained; donor gloves stored intact",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Original full armor fitted to native body",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "R93_Cataphract_Native_Cloth_Cloak_R1",
+      "materials": [
+        "Cataphract_Cloak_Team.001"
+      ],
+      "visible": true,
+      "vertices": 285,
+      "modifiers": [
+        [
+          "R90 Native Static Drape No Wind No Noise",
+          "CLOTH",
+          false,
+          false
+        ],
+        [
+          "Wool_thickness_after_physics",
+          "SOLIDIFY",
+          true,
+          true
+        ],
+        [
+          "Cloak_surface_smoothing",
+          "SUBSURF",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "R93_Cataphract_Cloak_Brooch",
+      "materials": [
+        "Cataphract_Cloak_Brooch_Gold.001"
+      ],
+      "visible": true,
+      "vertices": 32,
+      "modifiers": []
+    },
+    {
+      "name": "R93_Cataphract_Helmet",
+      "materials": [
+        "Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+        "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+      ],
+      "visible": true,
+      "vertices": 2206,
+      "modifiers": []
+    },
+    {
+      "name": "R100_Shield_00_Part_0",
+      "materials": [
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Boss_R21.002",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Leather_R21.001",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Back_R21.002",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Rim_R21.002",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Pad_R21.002",
+        "R100_00_CatShield_Cataphract_Almond_Kite_Shield_Straps_R21.002"
+      ],
+      "visible": true,
+      "vertices": 6858,
+      "modifiers": []
+    },
+    {
+      "name": "R100_Shield_00_Part_1",
+      "materials": [
+        "R100_00_CatShield_Cataphract_Almond_White_Paint_R21.001"
+      ],
+      "visible": true,
+      "vertices": 1932,
+      "modifiers": []
+    }
+  ],
+  "hidden_lamellar": [
+    {
+      "name": "Cataphract_Helmet",
+      "materials": [
+        "Cataphract_Helmet_Steel_Worn_Steel_R33",
+        "Cataphract_Helmet_Scales_Worn_Steel_R33"
+      ],
+      "visible": false,
+      "vertices": 2206,
+      "modifiers": []
+    },
+    {
+      "name": "Cataphract_Varangian_Torso_R1",
+      "materials": [
+        "varangian_armour_torso_gold_trim",
+        "Varangian_Padded_Team"
+      ],
+      "visible": false,
+      "vertices": 4304,
+      "modifiers": [
+        [
+          "Cataphract_shared_skeleton",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "materials": [
+        "varangian_armour_bg"
+      ],
+      "visible": false,
+      "vertices": 5455,
+      "modifiers": [
+        [
+          "Cataphract_native_shared_rig_R2",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_Varangian_Gloved_Hands_R2",
+      "materials": [
+        "MI_Peasant.001",
+        "MI_Regular_Male.001"
+      ],
+      "visible": true,
+      "vertices": 3315,
+      "modifiers": [
+        [
+          "Varangian_Armour_Shown_Only",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Cataphract_native_shared_rig_R2",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "f": 0,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            -14.18614666553922,
+            -22.117810560922308,
+            -42.56493636029199
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            -0.9781336752343663,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            32.4297245188422,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.994491578940334,
+            0.0,
+            14.999964558919885
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.17829063534736633,
+          -0.25440728664398193,
+          1.96846342086792
+        ],
+        "lowerarm_r": [
+          -0.3387528955936432,
+          -0.17105966806411743,
+          1.831364393234253
+        ],
+        "hand_r": [
+          -0.4691093862056732,
+          -0.3076462745666504,
+          1.6881128549575806
+        ]
+      },
+      "shaft": [
+        [
+          -0.4699759781360626,
+          1.0390591621398926,
+          1.5848512649536133
+        ],
+        [
+          -0.4644790291786194,
+          -0.3358863592147827,
+          1.595781683921814
+        ],
+        [
+          -0.45678332448005676,
+          -2.260809898376465,
+          1.6110843420028687
+        ]
+      ]
+    },
+    {
+      "f": 12,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            -28.833957769910647,
+            -28.423261910212368,
+            -42.45819416394303
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            21.718524532232532,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            6.5019110685948975,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.97981691750856,
+            0.0,
+            14.999725502298935
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.1357947587966919,
+          -0.1028931587934494,
+          1.9499216079711914
+        ],
+        "lowerarm_r": [
+          -0.237656369805336,
+          0.04755917564034462,
+          1.8139833211898804
+        ],
+        "hand_r": [
+          -0.4067016541957855,
+          -0.08914262801408768,
+          1.7196121215820312
+        ]
+      },
+      "shaft": [
+        [
+          -0.44054192304611206,
+          1.2574747800827026,
+          1.6208257675170898
+        ],
+        [
+          -0.4316273033618927,
+          -0.1174626350402832,
+          1.6306138038635254
+        ],
+        [
+          -0.4191468358039856,
+          -2.042375087738037,
+          1.6443171501159668
+        ]
+      ]
+    },
+    {
+      "f": 20,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            -16.79749276354882,
+            -51.61314067080717,
+            -59.339440414641835
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            25.20175366930437,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            21.282538189584987,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.998473579226452,
+            0.0,
+            14.99981770985273
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.08624934405088425,
+          -0.03316136822104454,
+          1.9268425703048706
+        ],
+        "lowerarm_r": [
+          -0.20801004767417908,
+          0.13763481378555298,
+          1.8402749300003052
+        ],
+        "hand_r": [
+          -0.37574508786201477,
+          0.0037028102669864893,
+          1.7397924661636353
+        ]
+      },
+      "shaft": [
+        [
+          -0.39292842149734497,
+          1.3515373468399048,
+          1.6541943550109863
+        ],
+        [
+          -0.3984224796295166,
+          -0.0234450101852417,
+          1.6498329639434814
+        ],
+        [
+          -0.4061141610145569,
+          -1.9484204053878784,
+          1.6437270641326904
+        ]
+      ]
+    },
+    {
+      "f": 30,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            2.140458769363759,
+            -41.881446160237985,
+            -50.256955384682364
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            -11.308104732329069,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            50.0000002530119,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.99954591892614,
+            0.0,
+            15.000000417413029
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.1780896782875061,
+          -0.20078438520431519,
+          1.971640944480896
+        ],
+        "lowerarm_r": [
+          -0.3654322028160095,
+          -0.16878236830234528,
+          1.84766685962677
+        ],
+        "hand_r": [
+          -0.48449909687042236,
+          -0.3058774769306183,
+          1.6953599452972412
+        ]
+      },
+      "shaft": [
+        [
+          -0.47935619950294495,
+          1.0405930280685425,
+          1.5891857147216797
+        ],
+        [
+          -0.4729093611240387,
+          -0.3343161344528198,
+          1.603703498840332
+        ],
+        [
+          -0.46388375759124756,
+          -2.2591891288757324,
+          1.6240285634994507
+        ]
+      ]
+    },
+    {
+      "f": 40,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            16.14674819792315,
+            2.6090733525632794,
+            -59.044403563253965
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            -53.12753362867698,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            50.0000002530119,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.998775815097225,
+            0.0,
+            15.000000417413029
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.14222732186317444,
+          -0.4579087793827057,
+          1.945322036743164
+        ],
+        "lowerarm_r": [
+          -0.3023519814014435,
+          -0.5747610330581665,
+          1.8348838090896606
+        ],
+        "hand_r": [
+          -0.45619747042655945,
+          -0.7125284671783447,
+          1.7186027765274048
+        ]
+      },
+      "shaft": [
+        [
+          -0.47954559326171875,
+          0.633434534072876,
+          1.6085073947906494
+        ],
+        [
+          -0.4683409333229065,
+          -0.7413946390151978,
+          1.6271518468856812
+        ],
+        [
+          -0.4526543915271759,
+          -2.6661553382873535,
+          1.6532541513442993
+        ]
+      ]
+    },
+    {
+      "f": 50,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            16.70813681373213,
+            3.239754877832274,
+            -58.90167310016821
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            -53.12753362867698,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            50.0000002530119,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.999827664229407,
+            0.0,
+            15.000000417413029
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.14133653044700623,
+          -0.4593868851661682,
+          1.9438800811767578
+        ],
+        "lowerarm_r": [
+          -0.30045953392982483,
+          -0.5770288705825806,
+          1.8328335285186768
+        ],
+        "hand_r": [
+          -0.45320984721183777,
+          -0.7155860066413879,
+          1.7160460948944092
+        ]
+      },
+      "shaft": [
+        [
+          -0.47964048385620117,
+          0.6299576759338379,
+          1.6016285419464111
+        ],
+        [
+          -0.46471384167671204,
+          -0.7447686195373535,
+          1.6246130466461182
+        ],
+        [
+          -0.44381657242774963,
+          -2.6693854331970215,
+          1.6567912101745605
+        ]
+      ]
+    },
+    {
+      "f": 65,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            4.592796355948171,
+            -4.562130087235283,
+            -52.146749199714414
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            -33.08505043385366,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            50.0000002530119,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.999581777419287,
+            0.0,
+            15.000000417413029
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.16308438777923584,
+          -0.4142754375934601,
+          1.956101417541504
+        ],
+        "lowerarm_r": [
+          -0.3462074100971222,
+          -0.4623284339904785,
+          1.8310096263885498
+        ],
+        "hand_r": [
+          -0.4828372001647949,
+          -0.5993350744247437,
+          1.694146990776062
+        ]
+      },
+      "shaft": [
+        [
+          -0.4888208210468292,
+          0.7470826506614685,
+          1.5873596668243408
+        ],
+        [
+          -0.4823508858680725,
+          -0.6278267502784729,
+          1.6017783880233765
+        ],
+        [
+          -0.4732930064201355,
+          -2.5526998043060303,
+          1.6219645738601685
+        ]
+      ]
+    },
+    {
+      "f": 80,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            -9.04316875354959,
+            -28.0614872804443,
+            -46.927606994516324
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            -5.097473911078535,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            50.0000002530119,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.999969390654684,
+            0.0,
+            15.000000417413029
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.18182505667209625,
+          -0.2928520441055298,
+          1.9698344469070435
+        ],
+        "lowerarm_r": [
+          -0.3648031949996948,
+          -0.23773829638957977,
+          1.8474723100662231
+        ],
+        "hand_r": [
+          -0.4771406054496765,
+          -0.3742682635784149,
+          1.6896452903747559
+        ]
+      },
+      "shaft": [
+        [
+          -0.46532291173934937,
+          0.9724531769752502,
+          1.587254524230957
+        ],
+        [
+          -0.4615059792995453,
+          -0.4024963974952698,
+          1.598525881767273
+        ],
+        [
+          -0.45616230368614197,
+          -2.327425956726074,
+          1.614305853843689
+        ]
+      ]
+    },
+    {
+      "f": 100,
+      "controls": {
+        "Proximal": {
+          "name": "CAT_R1_ARM_R_Proximal",
+          "rotation_euler_deg": [
+            -14.18614666553922,
+            -22.117810560922308,
+            -42.56493636029199
+          ],
+          "parent": "clavicle_r"
+        },
+        "Hinge": {
+          "name": "CAT_R1_ARM_R_Hinge",
+          "rotation_euler_deg": [
+            -0.9781336752343663,
+            0.0,
+            0.0
+          ],
+          "parent": "upperarm_r"
+        },
+        "Twist": {
+          "name": "CAT_R1_ARM_R_Twist",
+          "rotation_euler_deg": [
+            0.0,
+            32.4297245188422,
+            0.0
+          ],
+          "parent": "lowerarm_r"
+        },
+        "End": {
+          "name": "CAT_R1_ARM_R_End",
+          "rotation_euler_deg": [
+            24.994491578940334,
+            0.0,
+            14.999964558919885
+          ],
+          "parent": "CAT_R1_ARM_R_Twist"
+        },
+        "EndDriver": {
+          "name": "CAT_R1_ARM_R_EndDriver",
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "parent": "CAT_R1_ARM_R_End"
+        }
+      },
+      "joints": {
+        "upperarm_r": [
+          -0.17829063534736633,
+          -0.25440728664398193,
+          1.96846342086792
+        ],
+        "lowerarm_r": [
+          -0.3387528955936432,
+          -0.17105966806411743,
+          1.831364393234253
+        ],
+        "hand_r": [
+          -0.4691093862056732,
+          -0.3076462745666504,
+          1.6881128549575806
+        ]
+      },
+      "shaft": [
+        [
+          -0.4699759781360626,
+          1.0390591621398926,
+          1.5848512649536133
+        ],
+        [
+          -0.4644790291786194,
+          -0.3358863592147827,
+          1.595781683921814
+        ],
+        [
+          -0.45678332448005676,
+          -2.260809898376465,
+          1.6110843420028687
+        ]
+      ]
+    }
+  ],
+  "helmet_materials": [
+    {
+      "object": "R93_Cataphract_Helmet",
+      "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+      "hash": "3fdd66a4b04a69b0f9ac76d182bd1a632ef5d9bd784132cb1c617e4cadc37493",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "sheffrator_helmet_basecolor_1024.001"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "sheffrator_helmet_normal_1024.001"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "image": null
+        },
+        {
+          "name": "Mix",
+          "type": "MIX",
+          "image": null
+        },
+        {
+          "name": "R33_Surface_Coordinates",
+          "type": "TEX_COORD",
+          "image": null
+        },
+        {
+          "name": "R33_Steel_Mottle",
+          "type": "TEX_NOISE",
+          "image": null
+        },
+        {
+          "name": "R33_Worn_Steel_Tone",
+          "type": "VALTORGB",
+          "image": null
+        },
+        {
+          "name": "R33_Keep_Native_Texture",
+          "type": "MIX_RGB",
+          "image": null
+        },
+        {
+          "name": "R33_Steel_Roughness",
+          "type": "MAP_RANGE",
+          "image": null
+        },
+        {
+          "name": "R33_Subtle_Surface_Wear",
+          "type": "BUMP",
+          "image": null
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "R33_Surface_Coordinates",
+          "Object",
+          "R33_Steel_Mottle",
+          "Vector"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Worn_Steel_Tone",
+          "Fac"
+        ],
+        [
+          "Mix",
+          "Result",
+          "R33_Keep_Native_Texture",
+          "Color1"
+        ],
+        [
+          "R33_Worn_Steel_Tone",
+          "Color",
+          "R33_Keep_Native_Texture",
+          "Color2"
+        ],
+        [
+          "R33_Keep_Native_Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Steel_Roughness",
+          "Value"
+        ],
+        [
+          "R33_Steel_Roughness",
+          "Result",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Subtle_Surface_Wear",
+          "Height"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "R33_Subtle_Surface_Wear",
+          "Normal"
+        ],
+        [
+          "R33_Subtle_Surface_Wear",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    {
+      "object": "R93_Cataphract_Helmet",
+      "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001",
+      "hash": "24ecf512e1cf39f87279947b67e26456f4e98f1507915df7b2ef430fc5967602",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "sheffrator_helmet_basecolor_1024.001"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "sheffrator_helmet_normal_1024.001"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "image": null
+        },
+        {
+          "name": "Mix",
+          "type": "MIX",
+          "image": null
+        },
+        {
+          "name": "R33_Surface_Coordinates",
+          "type": "TEX_COORD",
+          "image": null
+        },
+        {
+          "name": "R33_Steel_Mottle",
+          "type": "TEX_NOISE",
+          "image": null
+        },
+        {
+          "name": "R33_Worn_Steel_Tone",
+          "type": "VALTORGB",
+          "image": null
+        },
+        {
+          "name": "R33_Keep_Native_Texture",
+          "type": "MIX_RGB",
+          "image": null
+        },
+        {
+          "name": "R33_Steel_Roughness",
+          "type": "MAP_RANGE",
+          "image": null
+        },
+        {
+          "name": "R33_Subtle_Surface_Wear",
+          "type": "BUMP",
+          "image": null
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "R33_Surface_Coordinates",
+          "Object",
+          "R33_Steel_Mottle",
+          "Vector"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Worn_Steel_Tone",
+          "Fac"
+        ],
+        [
+          "Mix",
+          "Result",
+          "R33_Keep_Native_Texture",
+          "Color1"
+        ],
+        [
+          "R33_Worn_Steel_Tone",
+          "Color",
+          "R33_Keep_Native_Texture",
+          "Color2"
+        ],
+        [
+          "R33_Keep_Native_Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Steel_Roughness",
+          "Value"
+        ],
+        [
+          "R33_Steel_Roughness",
+          "Result",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "R33_Steel_Mottle",
+          "Fac",
+          "R33_Subtle_Surface_Wear",
+          "Height"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "R33_Subtle_Surface_Wear",
+          "Normal"
+        ],
+        [
+          "R33_Subtle_Surface_Wear",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    }
+  ]
+}

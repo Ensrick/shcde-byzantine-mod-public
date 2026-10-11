@@ -1,0 +1,66 @@
+{
+  "actor_unturned": true,
+  "no_scene_saved": true,
+  "rows": [
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/before_weapon_side.png",
+      "sha256": "3f33df48430f6d34c49ae1a08eeb10b26a196deb2400bec3ea1638e006218759",
+      "view": "weapon_side",
+      "label": "before",
+      "frame": 40,
+      "direction": [
+        1,
+        0,
+        -0.08
+      ],
+      "transient_hide": []
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/before_arm_cutaway.png",
+      "sha256": "7847de4a041e9bfb6ba7b5035003f1286933ae984a7db504525e60d5618adcdb",
+      "view": "arm_cutaway",
+      "label": "before",
+      "frame": 40,
+      "direction": [
+        0.65,
+        -1,
+        -0.1
+      ],
+      "transient_hide": [
+        "R93_Cataphract_Native_Cloth_Cloak_R1",
+        "R100_Shield_00_Part_0",
+        "R100_Shield_00_Part_1"
+      ]
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/after_weapon_side.png",
+      "sha256": "90f9fc0a8c426404b9c9f08f4bb8f6e94249634ef84415a7d4d8f4b53ffef276",
+      "view": "weapon_side",
+      "label": "after",
+      "frame": 40,
+      "direction": [
+        1,
+        0,
+        -0.08
+      ],
+      "transient_hide": []
+    },
+    {
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/after_arm_cutaway.png",
+      "sha256": "b8c3aa1fd1e7dcf92f6ba3831941b36c5dee083ef3ffe310f0548da9f370b379",
+      "view": "arm_cutaway",
+      "label": "after",
+      "frame": 40,
+      "direction": [
+        0.65,
+        -1,
+        -0.1
+      ],
+      "transient_hide": [
+        "R93_Cataphract_Native_Cloth_Cloak_R1",
+        "R100_Shield_00_Part_0",
+        "R100_Shield_00_Part_1"
+      ]
+    }
+  ]
+}

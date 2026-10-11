@@ -1,0 +1,23 @@
+{
+  "source_sha256": "1ea73663b1786341e82e9aeeb4ae4cd5a1e8d7f8ba7d18baac0a88f407d3f8ee",
+  "candidate_sha256": "437131894aac1a4bbb25a04ed84622ee0664aa387ec6519ed1c1fa6e6cce4546",
+  "native_phases": 201,
+  "faults": [],
+  "protected_motion_and_surfaces_exact_except_declared_right_arm_and_lance": true,
+  "unchanged_lower_body_left_bracer_max_error_m": 0.0,
+  "component_selection": {
+    "preserved_vertices": 2989,
+    "right_bracer_vertices": 719
+  },
+  "raw_meshes_uvs_weights_shaders_and_lance_mount_unchanged": true,
+  "horse_left_arm_shield_cloth_and_other_local_bases_exact": true,
+  "max_palm_socket_error_m": 1.1920928955078125e-07,
+  "peak_tip_rise_m": 0.19402074813842773,
+  "actual_weapon_body_and_shield_crossing_phases": 0,
+  "actual_forearm_chest_crossing_phases": 0,
+  "input_native_rows_sha256": {
+    "source_native_checks.json": "5c2c34553f18a9c364d8c99aff732a5fde75a1664c66c2f84f63ae1ed8732dee",
+    "candidate_native_checks.json": "3f19aaeaac1b44d24f49cac018360b091f62b4751a001a56b04c6d00c03dd78a"
+  },
+  "limits": "201 integer/half phases against actual body surfaces. Original checker included lance self-crossings and misclassified the right bracer in a boots-named mesh. Those failed flags are retained, corrected semantic selections independently tested. Original glove/haft contact is intentional and excluded explicitly. No universal clinical or continuous-time contact certificate; author visual/game acceptance separate."
+}

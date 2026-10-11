@@ -1,0 +1,936 @@
+{
+  "source": "art/cataphract/review/shield_forearm_fit_r105/_work/Cataphract_Medium_Shield_Forearm_R105D.blend",
+  "source_sha256": "1ea73663b1786341e82e9aeeb4ae4cd5a1e8d7f8ba7d18baac0a88f407d3f8ee",
+  "lamellar_slot_source_sha256": "83dd4165b902b6e4eebec4547be9f7f8d5bc6e7fdcea44749c85ac6a68727dae",
+  "helmet_same_geometry_and_materials": true,
+  "helmet_material_hashes": [
+    "3fdd66a4b04a69b0f9ac76d182bd1a632ef5d9bd784132cb1c617e4cadc37493",
+    "24ecf512e1cf39f87279947b67e26456f4e98f1507915df7b2ef430fc5967602"
+  ],
+  "cameras": {
+    "mounted": {
+      "target": [
+        -0.1,
+        -0.32,
+        1.2
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 3.65,
+      "res": [
+        900,
+        1000
+      ]
+    },
+    "front_detail": {
+      "target": [
+        0,
+        -0.32,
+        1.87
+      ],
+      "direction": [
+        0,
+        1,
+        -0.12
+      ],
+      "ortho": 1.47,
+      "res": [
+        900,
+        1000
+      ]
+    },
+    "weapon_side": {
+      "target": [
+        0,
+        -0.32,
+        1.85
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.12
+      ],
+      "ortho": 1.45,
+      "res": [
+        900,
+        1000
+      ]
+    },
+    "rear_detail": {
+      "target": [
+        0,
+        -0.32,
+        1.85
+      ],
+      "direction": [
+        0.65,
+        -1,
+        -0.14
+      ],
+      "ortho": 1.5,
+      "res": [
+        900,
+        1000
+      ]
+    }
+  },
+  "pose": 0,
+  "lighting": {
+    "preset": "hoplite-b",
+    "preset_decision": "2026-09-25, team lead: hoplite-b for all renders (body-only rim-shading estimate 135.4 deg = the native mean; native-v7 read 118.9 deg on this model)",
+    "target_m": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale_note": "Expansion rigs are in donor units (about 1 cm); positions and sizes x 0.01 m, energies x 1e-4, relative to the target (their target z = 120 for a figure about 210 units tall, ours 1.0 m for about 1.75 m).",
+    "presets": {
+      "native-v7": {
+        "source": "LIGHTING.md:79 native-v7 (ART-15 candidate): key (-330,-260,700) 4.6 MW, fill (-40,-500,260) 0.8 MW, ambient 0.22, both aimed at the target (0,0,120).",
+        "key": {
+          "offset_m": [
+            -3.3,
+            -2.6,
+            5.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 80.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.22
+        }
+      },
+      "hoplite-a": {
+        "source": "calibration candidate: native-v7 with the key further left and lower, stronger front fill and ambient",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-b": {
+        "source": "calibration candidate: as hoplite-a, flatter (less key, more front fill and ambient)",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 380.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 220.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.4
+        }
+      },
+      "hoplite-c": {
+        "source": "calibration candidate: key lower and further left than hoplite-a",
+        "key": {
+          "offset_m": [
+            -5.4,
+            -2.2,
+            3.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-d": {
+        "source": "calibration candidate: as hoplite-b, flatter still",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.5
+        }
+      },
+      "hoplite-e": {
+        "source": "calibration candidate: as hoplite-d with the key a little higher and less far left",
+        "key": {
+          "offset_m": [
+            -4.2,
+            -2.6,
+            5.0
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.55
+        }
+      },
+      "balanced-v6": {
+        "source": "WGP:99-101 balanced-v6 (the approved Ranger rig): key (-195,-280,615) 3.25 MW aimed at (0,0,120); fill (260,-80,300) 0.7 MW keeping its inherited rotation; ambient 0.18.",
+        "key": {
+          "offset_m": [
+            -1.95,
+            -2.8,
+            4.95
+          ],
+          "energy_w": 325.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            2.6,
+            -0.8,
+            1.8
+          ],
+          "energy_w": 70.0,
+          "size_m": 4.0,
+          "aim": false,
+          "rotation_euler": [
+            1.18084574,
+            0.0,
+            1.405648
+          ]
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.18
+        }
+      }
+    }
+  },
+  "actor_unturned": true,
+  "no_helmet_material_edit": true,
+  "rows": [
+    {
+      "variant": "lamellar",
+      "view": "mounted",
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/comparison/lamellar_mounted.png",
+      "sha256": "ce44cec81043f88cdcbcf7ffbce78835c318d2d61846f1706c2b860152ee1edf",
+      "frame": 0,
+      "slots": {
+        "R93_Cataphract_R83_Full_Original_Torso": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          }
+        ],
+        "R93_Cataphract_R83_Full_Original_boots": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          }
+        ],
+        "Cataphract_Varangian_Torso_R1": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_torso_gold_trim"
+          },
+          {
+            "link": "DATA",
+            "material": "Varangian_Padded_Team"
+          }
+        ],
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_bg"
+          }
+        ],
+        "Cataphract_R6_Front_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "Cataphract_R7_Hind_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_neck.001"
+          }
+        ],
+        "Cataphract_R9_Joined_Poll_Face_Armor": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_head.001"
+          }
+        ],
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "R93_Cataphract_Helmet": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          },
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "lamellar",
+      "view": "front_detail",
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/comparison/lamellar_front_detail.png",
+      "sha256": "800426ff52a34ae30a1495ad6b9e48aa955b54c6e61ff3622dde206550132755",
+      "frame": 0,
+      "slots": {
+        "R93_Cataphract_R83_Full_Original_Torso": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          }
+        ],
+        "R93_Cataphract_R83_Full_Original_boots": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          }
+        ],
+        "Cataphract_Varangian_Torso_R1": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_torso_gold_trim"
+          },
+          {
+            "link": "DATA",
+            "material": "Varangian_Padded_Team"
+          }
+        ],
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_bg"
+          }
+        ],
+        "Cataphract_R6_Front_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "Cataphract_R7_Hind_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_neck.001"
+          }
+        ],
+        "Cataphract_R9_Joined_Poll_Face_Armor": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_head.001"
+          }
+        ],
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "R93_Cataphract_Helmet": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          },
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "lamellar",
+      "view": "weapon_side",
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/comparison/lamellar_weapon_side.png",
+      "sha256": "bc7236dcfdb5a5f8f081a0656ff739826b5228f7dd9ec1e3f97cc107509acf5d",
+      "frame": 0,
+      "slots": {
+        "R93_Cataphract_R83_Full_Original_Torso": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          }
+        ],
+        "R93_Cataphract_R83_Full_Original_boots": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          }
+        ],
+        "Cataphract_Varangian_Torso_R1": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_torso_gold_trim"
+          },
+          {
+            "link": "DATA",
+            "material": "Varangian_Padded_Team"
+          }
+        ],
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_bg"
+          }
+        ],
+        "Cataphract_R6_Front_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "Cataphract_R7_Hind_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_neck.001"
+          }
+        ],
+        "Cataphract_R9_Joined_Poll_Face_Armor": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_head.001"
+          }
+        ],
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "R93_Cataphract_Helmet": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          },
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "lamellar",
+      "view": "rear_detail",
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/comparison/lamellar_rear_detail.png",
+      "sha256": "f69d1acfe819d8777bb75398dee6332206a494cc50c51cff71ed4ac584a6ebbe",
+      "frame": 0,
+      "slots": {
+        "R93_Cataphract_R83_Full_Original_Torso": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          }
+        ],
+        "R93_Cataphract_R83_Full_Original_boots": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          }
+        ],
+        "Cataphract_Varangian_Torso_R1": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_torso_gold_trim"
+          },
+          {
+            "link": "DATA",
+            "material": "Varangian_Padded_Team"
+          }
+        ],
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_bg"
+          }
+        ],
+        "Cataphract_R6_Front_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "Cataphract_R7_Hind_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_neck.001"
+          }
+        ],
+        "Cataphract_R9_Joined_Poll_Face_Armor": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_head.001"
+          }
+        ],
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+          }
+        ],
+        "R93_Cataphract_Helmet": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          },
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "scale",
+      "view": "mounted",
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/comparison/scale_mounted.png",
+      "sha256": "0793dbb2447ec5ce9307832977a5799d937b8dff28b9d0fa39ce875795f3939f",
+      "frame": 0,
+      "slots": {
+        "R93_Cataphract_R83_Full_Original_Torso": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          }
+        ],
+        "R93_Cataphract_R83_Full_Original_boots": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          }
+        ],
+        "Cataphract_Varangian_Torso_R1": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_torso_gold_trim"
+          },
+          {
+            "link": "DATA",
+            "material": "Varangian_Padded_Team"
+          }
+        ],
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_bg"
+          }
+        ],
+        "Cataphract_R6_Front_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "Cataphract_R7_Hind_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_neck"
+          }
+        ],
+        "Cataphract_R9_Joined_Poll_Face_Armor": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R91_Matching_Scale_head"
+          }
+        ],
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "R93_Cataphract_Helmet": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          },
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "scale",
+      "view": "front_detail",
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/comparison/scale_front_detail.png",
+      "sha256": "d4fbf454a2c4e9dc5ec20c8f7da2de9020f06595f530dfd7f16df7e5eedb9493",
+      "frame": 0,
+      "slots": {
+        "R93_Cataphract_R83_Full_Original_Torso": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          }
+        ],
+        "R93_Cataphract_R83_Full_Original_boots": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          }
+        ],
+        "Cataphract_Varangian_Torso_R1": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_torso_gold_trim"
+          },
+          {
+            "link": "DATA",
+            "material": "Varangian_Padded_Team"
+          }
+        ],
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_bg"
+          }
+        ],
+        "Cataphract_R6_Front_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "Cataphract_R7_Hind_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_neck"
+          }
+        ],
+        "Cataphract_R9_Joined_Poll_Face_Armor": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R91_Matching_Scale_head"
+          }
+        ],
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "R93_Cataphract_Helmet": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          },
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "scale",
+      "view": "weapon_side",
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/comparison/scale_weapon_side.png",
+      "sha256": "3bb17c487d2077a78b3d243722b45741eed9c5bc5989af8c97cada9e69e91b6d",
+      "frame": 0,
+      "slots": {
+        "R93_Cataphract_R83_Full_Original_Torso": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          }
+        ],
+        "R93_Cataphract_R83_Full_Original_boots": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          }
+        ],
+        "Cataphract_Varangian_Torso_R1": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_torso_gold_trim"
+          },
+          {
+            "link": "DATA",
+            "material": "Varangian_Padded_Team"
+          }
+        ],
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_bg"
+          }
+        ],
+        "Cataphract_R6_Front_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "Cataphract_R7_Hind_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_neck"
+          }
+        ],
+        "Cataphract_R9_Joined_Poll_Face_Armor": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R91_Matching_Scale_head"
+          }
+        ],
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "R93_Cataphract_Helmet": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          },
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "scale",
+      "view": "rear_detail",
+      "path": "art/cataphract/review/forward_height_armor_r106/_work/comparison/scale_rear_detail.png",
+      "sha256": "4f21821a953eaaba9be4cbfb0ef58ce11cd592212aaf30fa041c9f89cecf4404",
+      "frame": 0,
+      "slots": {
+        "R93_Cataphract_R83_Full_Original_Torso": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR"
+          }
+        ],
+        "R93_Cataphract_R83_Full_Original_boots": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R88_Dark_Steel_Original_boots_PBR"
+          }
+        ],
+        "Cataphract_Varangian_Torso_R1": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_torso_gold_trim"
+          },
+          {
+            "link": "DATA",
+            "material": "Varangian_Padded_Team"
+          }
+        ],
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": [
+          {
+            "link": "DATA",
+            "material": "varangian_armour_bg"
+          }
+        ],
+        "Cataphract_R6_Front_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "Cataphract_R7_Hind_Quarter_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_R91_Matching_Scale_neck"
+          }
+        ],
+        "Cataphract_R9_Joined_Poll_Face_Armor": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R91_Matching_Scale_head"
+          }
+        ],
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_R91_Matching_Scale_body"
+          }
+        ],
+        "R93_Cataphract_Helmet": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Steel_Worn_Steel_R33.001"
+          },
+          {
+            "link": "DATA",
+            "material": "Cataphract_Helmet_Scales_Worn_Steel_R33.001"
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Appearance comparison only. Original material links switched transiently to display retained armor options. No source scene saved/overwritten; no runtime/export."
+}
