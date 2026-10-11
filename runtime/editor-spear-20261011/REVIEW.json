@@ -1,0 +1,40 @@
+{
+  "schema": "byzantine_editor_icon_preview/1",
+  "state": "PROPOSED; prior2026.10.10.1 FAILED live review; not installed",
+  "capturedAt": "2026-10-11T12:24:05.071673-05:00",
+  "nativeReferenceInputs": [
+    {
+      "path": "BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/HUD_Main.xaml",
+      "sha256": "b84c40b60ac4b790f9ecb5ae712234664ddedb3c73a69988dd5a8b8187a4ab74"
+    },
+    {
+      "path": "BepInEx/plugins/000shcdese/Override/Assets/GUI/XAMLResources/BTN_RADIO_Image.xaml",
+      "sha256": "fe118b88611804da657db5c19a27b056dd0c7f1913530faf65742b5be62a559d"
+    },
+    {
+      "path": "BepInEx/plugins/000shcdese/Override/Assets/GUI/Sprites/UI-MasterAtlas.xaml",
+      "sha256": "b4092a81bdef00449f65b37d3988c432c1862f409d085ff84c039a71007cfb88"
+    },
+    {
+      "path": "Stronghold Crusader Definitive Edition_Data/globalgamemanagers.assets",
+      "sha256": "ace9a4ecfa52d2c5ed364e2a03dbca370d9e88a3a43a8b6ef82a3869adf40167"
+    }
+  ],
+  "source": "runtime/editor-spear-20261011/preview.py",
+  "sourceSHA256": "68b9488064ad1de0677d8e05950bb9bf15a7973486fe86f712e41776a3500fc4",
+  "proposedFiles": {
+    "runtime/editor-spear-20261011/proposed/tab_active.png": "2659e01cb3521943b08b8d078ac152beadb580803df53fc403278c0ef0574c52",
+    "runtime/editor-spear-20261011/proposed/tab_disabled.png": "9ce97e019f5050d8303e23b402535405a602d66f7b1b3861321f765173d71f9c",
+    "runtime/editor-spear-20261011/proposed/tab_hover.png": "7b803b02475d7ec4efc184e06380e87326c5015eb709c6aad2e113be3c6d9911",
+    "runtime/editor-spear-20261011/proposed/tab_normal.png": "13318d0dac88653f194a1b3ad01ec8347a767f7ee78a45b22106e6e24266a1e1"
+  },
+  "reviewSheets": {
+    "_work/editor-rejection-20261011/preview/menu_size_comparison.png": "88c800dcc0fc8e3df0f0adeb8a555aa40d4bbddbcfb863bfcb83aab99c92e943",
+    "_work/editor-rejection-20261011/preview/native_comparison.png": "b13c1fff1d2fc232d1b35f139883f36d0a5eba9312da6ea7fe5adffa569f5bd0"
+  },
+  "independentAudit": "_work/editor-rejection-20261011/state-audit/AUDIT.md",
+  "checks": "runtime/editor-spear-20261011/CHECKS.json",
+  "gameStartedOrControlled": false,
+  "shippingAssetsChanged": false,
+  "authorVerdict": "pending"
+}
