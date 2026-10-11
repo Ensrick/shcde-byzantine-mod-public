@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-10",
+  "author_quote": "Great, it looks good.",
+  "status": "3D-APPROVED shown scale walking/canter and gilded finish",
+  "source_commit": "620fae82259db4d77b154156c48b505fd02216c6",
+  "scenes": [
+    {
+      "gait": "walk",
+      "scene": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+      "scene_sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe"
+    },
+    {
+      "gait": "canter",
+      "scene": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Canter_R92.blend",
+      "scene_sha256": "015e66e76e22f86933b8d5df2d2a0db20cd441b766ee6a306600de60065f6330"
+    }
+  ],
+  "scope": "R92 shown steel/gilded scale walking and canter 3D-APPROVED2026-10-10; author: Great, it looks good. art/cataphract/review/scale_movement_r92/author_approval.json. Approval limited to shown mace/darkerBlack/white-floral small-round outfit combinations; other actions/loadouts, variant pool, sprites and game acceptance remain open. No install.",
+  "review_media": [
+    "art/cataphract/review/scale_movement_r92/walk_steel_gold.gif",
+    "art/cataphract/review/scale_movement_r92/canter_steel_gold.gif",
+    "art/cataphract/review/scale_movement_r92/gilded_detail.png"
+  ],
+  "limitations": "Existing canter, not newly authored gallop. Prior finite-contact limitations retained; no export/install approval inferred."
+}

@@ -170,12 +170,13 @@
   "scale_cape_author_approval": "art/cataphract/review/cape_restore_r90/author_approval.json",
   "scale_horse_armor_review": "art/cataphract/review/horse_scale_r91/README.md",
   "scale_horse_armor_receipt": "art/cataphract/review/horse_scale_r91/scene_receipt.json",
-  "scale_horse_armor_rule": "Full scale rider pairs with matching scale horse armor; lamellar rider retains original lamellar horse armor. R91 shown static appearance3D-APPROVED; R92 movement/gold proposal and runtime pool remain separate.",
+  "scale_horse_armor_rule": "Full scale rider pairs with matching scale horse armor; lamellar rider retains original lamellar horse armor. R91 shown static appearance3D-APPROVED; R92 shown movement/gold 3D-APPROVED and runtime pool remain separate.",
   "matching_horse_scale_author_approval": "art/cataphract/review/horse_scale_r91/author_approval.json",
   "scale_movement_review": "art/cataphract/review/scale_movement_r92/README.md",
-  "scale_movement_status": "R91 matching scale rider/horse static appearance 3D-APPROVED2026-10-10, author Excellent; art/cataphract/review/horse_scale_r91/author_approval.json. R92 steel/gilded scale walking and canter outfit combinations PROPOSED: art/cataphract/review/scale_movement_r92/README.md. Original horse armor dynamics and unedited horse motion retained; corrected R81 shield chain, current scale body/helmet/R90 shoulders, approved cape/plume physics caches fitted (walking R52 native Cloth/filtering;canter R54 PBD/spring-chain), metal-mask gold shaders preserve worn source PBR maps.65 reopened samples per gait verify source horse matrices/raw cape/transferred evaluated plume;512 complete decoded review frames across eight native clips plus gilded close-up self-reviewed. Native dynamic cape trials failed and are excluded. Finite contacts/inherited fractional canter issues recorded; author verdict, other actions/loadouts/triangular catalog/export/game remain open. No install.",
+  "scale_movement_status": "R92 shown steel/gilded scale walking and canter 3D-APPROVED2026-10-10; author: Great, it looks good. art/cataphract/review/scale_movement_r92/author_approval.json. Approval limited to shown mace/darkerBlack/white-floral small-round outfit combinations; other actions/loadouts, variant pool, sprites and game acceptance remain open. No install.",
   "scale_movement_receipts": [
     "art/cataphract/review/scale_movement_r92/walk_scene_receipt.json",
     "art/cataphract/review/scale_movement_r92/canter_scene_receipt.json"
-  ]
+  ],
+  "scale_movement_author_approval": "art/cataphract/review/scale_movement_r92/author_approval.json"
 }
