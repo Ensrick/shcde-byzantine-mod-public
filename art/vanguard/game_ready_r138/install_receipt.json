@@ -1,0 +1,1143 @@
+{
+  "schema": "vanguard-r138-installed/1",
+  "state": "INSTALLED / AUTHOR GAME REVIEW PENDING",
+  "installed": true,
+  "installedAt": "2026-10-10T19:57:57.276106-05:00",
+  "runtimeVersion": "0.1.66",
+  "sourceCommit": "3132995fe58c6879d65f24795ea324fa53df60c8",
+  "priorVanguardSourceCommit": "940052eb1990a065a9aaa03942d5b079395fad3e",
+  "sentinelSourceCommit": "958b21f1e8ea7f3c1312c85cd606ba5ebe8810c5",
+  "artCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+  "toolsCommit": "069a571f5469519ff6f0a4a0874719aa2ffabea9",
+  "dllSHA256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "infoSHA256": "6819449b0119521c5865a4d132fb916863acbf80152b9b95bf5f22b3033e223f",
+  "gameStarted": false,
+  "authorGameAcceptance": "pending",
+  "transactionReceiptName": "20261010-195721.json",
+  "transactionReceiptSHA256": "e8a4d0577e2e34f4ddfe6c19fec35b4866221cefc51f53de6e34a217ef9597cf",
+  "rollbackPath": "BepInEx/plugins_archive/abi-migration-20261010-195721",
+  "changedFiles": 118,
+  "otherPluginConfigFilesPreserved": 4442,
+  "nativeABI": {
+    "Targets": 26,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "nativeABIResult": "PASS: 26 assemblies link against SE 2.14.1.0; 5 warnings.",
+  "compiledScope": {
+    "preservedMethods": 825,
+    "scopedChangedMethods": [
+      "System.Void ByzantineUnits.UnitPlacement::.ctor(BepInEx.Logging.ManualLogSource)",
+      "System.Boolean ByzantineUnits.UnitPlacement::TryTagPaidReservation(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,ByzantineUnits.UnitVariant)",
+      "System.Void ByzantineUnits.UnitPlacement::Install()",
+      "System.Void ByzantineUnits.UnitPlacement::Dispose()",
+      "System.Void ByzantineUnits.UnitPlacement::<InstallHooks>b__41_0(SHCDESE.EventAPI.Units.UnitCreateEventArgs)",
+      "System.Void ByzantineUnits.UnitPlacement::<InstallHooks>b__41_1(SHCDESE.EventAPI.Units.UnitDeleteEventArgs)",
+      "System.Void ByzantineUnits.UnitsPlugin::Start(BepInEx.Logging.ManualLogSource,System.IntPtr,System.ReadOnlySpan`1<System.Byte>)",
+      "System.Boolean ByzantineUnits.UnitsPlugin/<>c::<Start>b__26_3(ByzantineUnits.VariantArt)",
+      "System.Boolean ByzantineUnits.UnitsPlugin/<>c::<Start>b__26_4(ByzantineUnits.VariantArt)",
+      "System.Boolean ByzantineUnits.UnitsPlugin/<>c::<Start>b__26_5(ByzantineUnits.VariantArt)",
+      "System.Boolean ByzantineUnits.UnitsPlugin/<>c::<Start>b__26_6(ByzantineUnits.VariantArt)",
+      "System.Boolean ByzantineUnits.UnitsPlugin/<>c::<Start>b__26_7(ByzantineUnits.VariantArt)",
+      "System.Boolean ByzantineUnits.UnitsPlugin/<>c::<Start>b__26_8(ByzantineUnits.VariantArt)",
+      "System.Boolean ByzantineUnits.UnitsPlugin/<>c::<Start>b__26_9(ByzantineUnits.VariantArt)",
+      "System.Boolean ByzantineUnits.UnitsPlugin/<>c::<Start>b__26_10(ByzantineUnits.VariantArt)",
+      "System.Void ByzantineUnits.UnitSprites::Install(BepInEx.Logging.ManualLogSource,System.Collections.Generic.IEnumerable`1<ByzantineUnits.VariantArt>,ByzantineUnits.UnitPlacement,ByzantineUnits.VariantArt[],ByzantineUnits.VariantArt[])",
+      "System.Boolean ByzantineUnits.UnitSprites::RemapChanged(ByzantineUnits.UnitSprites/Binding)",
+      "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)",
+      "System.Void ByzantineUnits.UnitSprites/<>c::<Install>b__37_2(SHCDESE.EventAPI.Units.UnitUnityVisualSpawnEventArgs)",
+      "System.Void ByzantineUnits.UnitSprites/<>c::<Install>b__37_3(SHCDESE.EventAPI.Units.UnitUnityVisualInterpolateEventArgs)",
+      "System.Void ByzantineUnits.UnitSprites/<>c::<Install>b__37_4(SHCDESE.EventAPI.Units.UnitUnityVisualRemoveEventArgs)",
+      "System.Void ByzantineUnits.UnitSprites/<>c::<Install>b__37_5(System.Int32)"
+    ],
+    "unexpectedDifferences": [],
+    "coverage": "Exact non-owned compiled method bodies/layouts and assembly references. Three owned appearance/identity-routing types reviewed separately against frozen source; no claim of live activation."
+  },
+  "installedVerificationSHA256": "1ee8da7f460832d985fca4c9742f863724a94b30c4e45aa8cb53481e3ac6e4df",
+  "nativeABISHA256": "1ff95d03a18a8a89e07554ff43486775b41aec1e3a6b78caef502edbf86f6390",
+  "officialCompleteDependencyGateSHA256": "0fc5ee86f3dcc7cfb83649e9f1d8dc1039e16b0fb347ab80214572084fabb14f",
+  "dependencyGatePassed": true,
+  "soundPreservation": {
+    "passed": true,
+    "candidateSHA256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+    "singleMethodRebaseReceiptSHA256": "7be0d24721c40b0026de515b3288483c7c17abe15e5db143ff022432c88762a4",
+    "currentForeignMethodScopeSHA256": "926a0198b4c2c33bf7cae712042da8c1e25071290e533773b4a238f3fc448965",
+    "bowState": [
+      {
+        "path": "BepInEx/config/ByzantineCombatAudio.cfg",
+        "sha256": "3a17b73b2aad0f51cc9fe4501d4019deef4a94a98849638beab18851cdca1416"
+      },
+      {
+        "path": "BepInEx/plugins/ByzantineCombatAudio/BowShots.dat",
+        "sha256": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb"
+      }
+    ],
+    "absentPacks": [
+      "ByzantineCombatAudio/ShieldHits.dat",
+      "ByzantineUnits/ArmorOrders.dat",
+      "ByzantinePreview/SpearAudio/SpearImpacts.dat"
+    ],
+    "scope": "Exact quiet candidate chain, nonowned method preservation and authorized bow-only physical files; no playback/live cadence claim."
+  },
+  "sourceVisualReview": "art/vanguard/game_ready_r138/evidence/offline_review.json",
+  "appearanceBanks": [
+    {
+      "shape": "kite",
+      "paint": "chevrons_white",
+      "manifestSHA256": "D77CF2F6359A82EC8AA63271A204B0B27DC7133716F1B0AB87B0F4A462713744",
+      "keys": 3288
+    },
+    {
+      "shape": "kite",
+      "paint": "chevrons_gold",
+      "manifestSHA256": "1F0D621C25ADF1BF787CAFC66E0D164E8121B8AA56A2CABB973C2FF977E4326A",
+      "keys": 3288
+    },
+    {
+      "shape": "kite",
+      "paint": "diagonal_white",
+      "manifestSHA256": "5C5E3FEF0BC83D04C69A4B4A2576E48ADFC7583F5CC203ED1E54A4BA5D607028",
+      "keys": 3288
+    },
+    {
+      "shape": "kite",
+      "paint": "diagonal_gold",
+      "manifestSHA256": "8E3F0DBE4C137FAA7462A6EF0C19DFFE5574CFE25EE52A557D323D4A2C50D76C",
+      "keys": 3288
+    },
+    {
+      "shape": "kite",
+      "paint": "cross_bs_gold",
+      "manifestSHA256": "E8C3B478623F5FDF5BA982FEAEFF51B035BB4F0714CB5B540138151BE6476959",
+      "keys": 3288
+    },
+    {
+      "shape": "kite",
+      "paint": "four_discs_gold",
+      "manifestSHA256": "6500B26F1C3886D7EE359C36D79EBB08E563836A3769F424234E1599C4D101A7",
+      "keys": 3288
+    },
+    {
+      "shape": "kite",
+      "paint": "crescent_star",
+      "manifestSHA256": "EDD337F839656E0C139BC1B743E4C2425BC8156B749E13B4189419A69CB60ABD",
+      "keys": 3288
+    },
+    {
+      "shape": "kite",
+      "paint": "flower_border",
+      "manifestSHA256": "4E5FB1550F01EB710B10757B911CCC9AC17763A9D54B55681C7CD3C2A68772FA",
+      "keys": 3288
+    },
+    {
+      "shape": "kite",
+      "paint": "chi_rho_gold",
+      "manifestSHA256": "450983AD2200B97849DE50196798001AF04E2D58C04DA40258C4AF3B47E789A1",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "chevrons_white",
+      "manifestSHA256": "B82F357FB193263BD4E65B9C8717C718F9C2E4558A33A1D6249F26F83758464A",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "chevrons_gold",
+      "manifestSHA256": "7904CF017003E055D16045B52C98760C6F8760F40DDA008E34E25AE3F8A5733C",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "diagonal_white",
+      "manifestSHA256": "03CC38FBBF04557CD346603011FA0D097822CEE4685EF95ABA2CA052A2722B65",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "diagonal_gold",
+      "manifestSHA256": "264D2B0EBDC0DA42D49E74F77C220A87D13109F1206A618291BA05FC2ABB7EBA",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "cross_bs_gold",
+      "manifestSHA256": "560F569C5899769F8EA98B3BB1DE82A526A4FD0BBACF8BAD8AB399A38DBD3F57",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "four_discs_gold",
+      "manifestSHA256": "9EDF53804B39380F6AA0280C2807909A92B370839C80204A0095FD26D2C6DFCB",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "crescent_star",
+      "manifestSHA256": "24803D6DB00C4855FAE02B2FF4232D442FAF4F26365813216F33276630880A8E",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "flower_border",
+      "manifestSHA256": "7A9B5BBDB8877AEE1391548A4D31E22A92F712E8E9D46DA677AC8920370BD4F2",
+      "keys": 3288
+    },
+    {
+      "shape": "triangular",
+      "paint": "chi_rho_gold",
+      "manifestSHA256": "81A86487DC2AC297B312A3D22BE1D3C11C7B6C4C58B7A6E39E680CE28DB9D2C6",
+      "keys": 3288
+    }
+  ],
+  "installedFiles": [
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/assets/menu_vanguard.png",
+      "sha256": "F1D919E6C38CB63943224AB62C8BB93F4FC10B761DCB7D4C903746505BF96C91",
+      "inputSha256": "0CF8CE4C067A5146078BEE828F9E33238B3B644DDA6B3E9A8E27E64FE0D5F58E",
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/button.png",
+      "sha256": "BCDC2B0FDD882F3D109070F6824CBEE5AC2CB0DAADAFB7EA066A8EAB4518095B",
+      "inputSha256": "4D08FA78621899B78A29D83E3FB8E90C11AF2E358DB704131DCE2D26429A5899",
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/frames.tsv",
+      "sha256": "894A357757B7973A9ED250EFCD69AC2DC6FB9228EC56EE649CA739EEF58EB006",
+      "inputSha256": "CC4BB2A1C891987D72E83098702A2273647AA07B2E60653C840112258AEAA4D9",
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/manifest.json",
+      "sha256": "22FD96EBB1E3316B77FF85E3020412E00E47FFB9E4E5940B56BC3C15F6E768BA",
+      "inputSha256": "E43689D0BA0CFD397C56BE8CDCB61A4BC56E95CFBAE095058E16C29AE05B7295",
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page4.png",
+      "sha256": "E26E442F575779C63855B9DE4C344E8267704A98605E0767D6C0CC58DF867B0B",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page4_m.png",
+      "sha256": "207EB25CD12C5F5EEF5C2034005BCF565029805AD0688A325323FF213074E36B",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page5.png",
+      "sha256": "E3C00852CA307D662E539DECDC00A24127C81CA82D0ECF8C69D11F3A6DB9BC03",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/body_skirmisher/page5_m.png",
+      "sha256": "0E24FD1C8DC87BB965EEEB396F4F57D61EB7CFF1D820EFAE9487B8F2B6692295",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/frames.tsv",
+      "sha256": "060B12A04FB6FE7EAAD698D011587916E9A3FF24207E98C01378E15109F592E8",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/manifest.json",
+      "sha256": "1F0D621C25ADF1BF787CAFC66E0D164E8121B8AA56A2CABB973C2FF977E4326A",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/page0.png",
+      "sha256": "4FAFA152BCFF610D24410C5974966210CED7BCE68B0D829BB6BD27C675AD4965",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/page0_m.png",
+      "sha256": "5D555F29625D7FDBB860068320E10C1705B3073B5215B5997915A05C60D46BEF",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/page1.png",
+      "sha256": "AECF493897CC4C8BB36E9377F17695BD7D978504A6F21B87974E8396DF616755",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_gold/body_skirmisher/page1_m.png",
+      "sha256": "876855FC961EBB8829F9350D19FAD45E839B6F24A133F57479F956C5D36563C6",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/frames.tsv",
+      "sha256": "060B12A04FB6FE7EAAD698D011587916E9A3FF24207E98C01378E15109F592E8",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/manifest.json",
+      "sha256": "D77CF2F6359A82EC8AA63271A204B0B27DC7133716F1B0AB87B0F4A462713744",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/page0.png",
+      "sha256": "E26E442F575779C63855B9DE4C344E8267704A98605E0767D6C0CC58DF867B0B",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/page0_m.png",
+      "sha256": "207EB25CD12C5F5EEF5C2034005BCF565029805AD0688A325323FF213074E36B",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/page1.png",
+      "sha256": "E3C00852CA307D662E539DECDC00A24127C81CA82D0ECF8C69D11F3A6DB9BC03",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chevrons_white/body_skirmisher/page1_m.png",
+      "sha256": "0E24FD1C8DC87BB965EEEB396F4F57D61EB7CFF1D820EFAE9487B8F2B6692295",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/frames.tsv",
+      "sha256": "0E3C232253FAEE028A4E8E8779D8CF57A7F33101C1CC8EF76E79B6906CBA01DE",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/manifest.json",
+      "sha256": "450983AD2200B97849DE50196798001AF04E2D58C04DA40258C4AF3B47E789A1",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/page0.png",
+      "sha256": "062DAB67BA289F412B6089C8237CF010B5080712BAFAC079761DDDD8512D93E8",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/page0_m.png",
+      "sha256": "B9B8F3963BE9EFEC1C1DDFD10D6C90A1105351A8A44AC8B61B67FB1C89AA5C58",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/page1.png",
+      "sha256": "85AA26E496A48D4AED742AECEC52CAA214BA0EB357A1E3071C49C047E6248184",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/chi_rho_gold/body_skirmisher/page1_m.png",
+      "sha256": "F06181ECB3365392FB6232BAE7C39A473129F829D6CAF4D1DA1C925D1023DB26",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/frames.tsv",
+      "sha256": "0E3C232253FAEE028A4E8E8779D8CF57A7F33101C1CC8EF76E79B6906CBA01DE",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/manifest.json",
+      "sha256": "EDD337F839656E0C139BC1B743E4C2425BC8156B749E13B4189419A69CB60ABD",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/page0.png",
+      "sha256": "39C12CF8783522D532C90CAAF627B496E74828DCEA0F495909F4E6B60AA5D1C7",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/page0_m.png",
+      "sha256": "1E1337243BC57764E36BDBD34F3649B7D02DC0E546690E3FCB223671181C29DE",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/page1.png",
+      "sha256": "3DD31E87940FD243548F38F9CA900A7B4A1515A899F690420ADF07FE61990342",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/crescent_star/body_skirmisher/page1_m.png",
+      "sha256": "A7640661F342D3A453B67F294FAEAFB8D506D62709D4A6C346F456DFE6B11068",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/frames.tsv",
+      "sha256": "0E3C232253FAEE028A4E8E8779D8CF57A7F33101C1CC8EF76E79B6906CBA01DE",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/manifest.json",
+      "sha256": "E8C3B478623F5FDF5BA982FEAEFF51B035BB4F0714CB5B540138151BE6476959",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/page0.png",
+      "sha256": "CC4F8CC89E9E929441B4D5DE13A5FF8B7C9AAFF420E9E84E4695D06BE98E2801",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/page0_m.png",
+      "sha256": "19DEE8376EBA248F0B3AFAD86A57CDD5D8F9BE494928B971DF2FD2F5971EABFE",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/page1.png",
+      "sha256": "EC41FD21B7E50DA658D632B0B4A5565960D80955BE2B62467DBA9787AC5FF27D",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/cross_bs_gold/body_skirmisher/page1_m.png",
+      "sha256": "86C1134085347BB98EBA1BA871C9C589EEE1562842ACB796F79FD15854EE1215",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/frames.tsv",
+      "sha256": "060B12A04FB6FE7EAAD698D011587916E9A3FF24207E98C01378E15109F592E8",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/manifest.json",
+      "sha256": "8E3F0DBE4C137FAA7462A6EF0C19DFFE5574CFE25EE52A557D323D4A2C50D76C",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/page0.png",
+      "sha256": "B02926F2279F330B6E58667BE2CF36F46716BA7635C0761DA758CC2F27D86CD5",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/page0_m.png",
+      "sha256": "CD7BC4281A6E195694ADF40953DAB4F4BF770F6152B115ED16A50C5AC5C1ABA1",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/page1.png",
+      "sha256": "DB834B6F56C7FCD8A10F975F6465E772EDE1DAE95E0D417634061E4787A3FFD4",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_gold/body_skirmisher/page1_m.png",
+      "sha256": "EA844F73108C91911715562B7A17B8C0407A9035E881BB2224F33D093D00BAE6",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/frames.tsv",
+      "sha256": "060B12A04FB6FE7EAAD698D011587916E9A3FF24207E98C01378E15109F592E8",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/manifest.json",
+      "sha256": "5C5E3FEF0BC83D04C69A4B4A2576E48ADFC7583F5CC203ED1E54A4BA5D607028",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/page0.png",
+      "sha256": "7DB0A5C1070421DD4F69FF6093745AD6C805CC8F72E54ABBF20C21F3E714B08D",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/page0_m.png",
+      "sha256": "959DDAF2F3FDC729F693AD3D315B92F03F1F0984F400DFF5D35BFD1D7DBE6AA9",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/page1.png",
+      "sha256": "77E099A6B74DA21B30E469A53C6550F2EBB38C21C3B3357453D3A2A1ED8256BB",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/diagonal_white/body_skirmisher/page1_m.png",
+      "sha256": "EA844F73108C91911715562B7A17B8C0407A9035E881BB2224F33D093D00BAE6",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/frames.tsv",
+      "sha256": "0E3C232253FAEE028A4E8E8779D8CF57A7F33101C1CC8EF76E79B6906CBA01DE",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/manifest.json",
+      "sha256": "4E5FB1550F01EB710B10757B911CCC9AC17763A9D54B55681C7CD3C2A68772FA",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/page0.png",
+      "sha256": "65CD284E60A033ADE5B92734160AE3C0BD42EB1E7A7860D782312F1423F7AC06",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/page0_m.png",
+      "sha256": "397D0EAB0B5B2E0E256DA3556CA0EFD0C32374CDFA89E2A4B7F4E91E38DC3D00",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/page1.png",
+      "sha256": "FBECE059BEEAE28DD7EE6E94B2261DE3E0C3E318B6533C8A715D039484D9D386",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/flower_border/body_skirmisher/page1_m.png",
+      "sha256": "59302E33012CEDC64A019AFB64262FE609A3E3A37D3DFAD4F22CC161642132E8",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/frames.tsv",
+      "sha256": "0E3C232253FAEE028A4E8E8779D8CF57A7F33101C1CC8EF76E79B6906CBA01DE",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/manifest.json",
+      "sha256": "6500B26F1C3886D7EE359C36D79EBB08E563836A3769F424234E1599C4D101A7",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/page0.png",
+      "sha256": "5D7145A0E597B8D0F3C8C353A6427806DFE99897971DDD8440224D7E638D1E5D",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/page0_m.png",
+      "sha256": "E614819DCCEF9001D050BBAE6EDFF195FEA72C5CB966D92B69FCD118445823F3",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/page1.png",
+      "sha256": "C5BFDC0C03EC871E8A0A6BD315A75D9DF5EEE917AA915AD2AEDE8F70A8506638",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/four_discs_gold/body_skirmisher/page1_m.png",
+      "sha256": "DBFD0D51500CE1FD848EB0C126C6ECAECD93F53BB2FF53D63D996EB54FB39549",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/frames.tsv",
+      "sha256": "F00E02AB494CA3196485DB0337FC071EAC3819706B32311ED0567296DC7592E3",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/manifest.json",
+      "sha256": "7904CF017003E055D16045B52C98760C6F8760F40DDA008E34E25AE3F8A5733C",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/page0.png",
+      "sha256": "E7178786B8EE5AD62EEAEA20503458D9886FDA27CB56C4A68355B828AF4F56F2",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/page0_m.png",
+      "sha256": "100890DA4336B881D4A3A398ACA5FD6DC8D33B024B38F48928C0BC89FD8376EB",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/page1.png",
+      "sha256": "E83634490F413584C0E83B8479401AB50EF4898D5C07B3ABDA1789F7FF92E7AB",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_gold/body_skirmisher/page1_m.png",
+      "sha256": "6F38319DD12388B77D23A6406D84031091D6A7C533D13974EF081C8C40DD2F2C",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/frames.tsv",
+      "sha256": "F00E02AB494CA3196485DB0337FC071EAC3819706B32311ED0567296DC7592E3",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/manifest.json",
+      "sha256": "B82F357FB193263BD4E65B9C8717C718F9C2E4558A33A1D6249F26F83758464A",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/page0.png",
+      "sha256": "7EA9CBB363AA534C8F4EDFC81289B19D50C2FD8CFA466A1FE14D35C3747E3FD8",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/page0_m.png",
+      "sha256": "100890DA4336B881D4A3A398ACA5FD6DC8D33B024B38F48928C0BC89FD8376EB",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/page1.png",
+      "sha256": "2CD875FD80F7218E47DC36C75C98FE5AA0966C1E4F935E9E10F6805FD2E0E4A1",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chevrons_white/body_skirmisher/page1_m.png",
+      "sha256": "6F38319DD12388B77D23A6406D84031091D6A7C533D13974EF081C8C40DD2F2C",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/frames.tsv",
+      "sha256": "A286F5588A1F972D30E6BDFD51DA3FFE3F3D1D0C2CAE61E6CED084B04F015D4A",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/manifest.json",
+      "sha256": "81A86487DC2AC297B312A3D22BE1D3C11C7B6C4C58B7A6E39E680CE28DB9D2C6",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/page0.png",
+      "sha256": "1650039E29AA2A2E9DB9FE0EC3970A181FF4C34EA948E13FC9B1FEBE31582DBE",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/page0_m.png",
+      "sha256": "35DBE06C0E485D2C3F9D7E76F7171D9D068F89C5F2288737CF09FDFFEFAEC288",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/page1.png",
+      "sha256": "A7306FA1FFCFC64E6238F7FABCDBB2E683154C424240249CF2544E13A5E8FC0B",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/chi_rho_gold/body_skirmisher/page1_m.png",
+      "sha256": "A62B6871761042522A0528E836EC508C33D7D566611FDA325D11EED02C49A80F",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/frames.tsv",
+      "sha256": "C8E4587F44527F91DF208AEF9385ECFD9E8E24BE178775D6C61941C565943C51",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/manifest.json",
+      "sha256": "24803D6DB00C4855FAE02B2FF4232D442FAF4F26365813216F33276630880A8E",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/page0.png",
+      "sha256": "8BB8913976D67170C3D3056A6A7403B96C4AAB75D76232DF22BD3A6335575D29",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/page0_m.png",
+      "sha256": "292CF8BE616260535453E3E39881089238DE4525BC0DE8CD716C0866784E0BEF",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/page1.png",
+      "sha256": "C5A361BA5B7E10B4725734EA30D2ECFD5E912B6E36B8B70C49ECFA7E117124A5",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/crescent_star/body_skirmisher/page1_m.png",
+      "sha256": "8C50E4E60248522ADEF8EC3BFCF824C71FD3D21EAC147CF5BA4E2839B4C94D85",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/frames.tsv",
+      "sha256": "1E33424F577EA3D0EA6D20C285284CD927C5A9BFA994CAA154BD7C32F06BAB2B",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/manifest.json",
+      "sha256": "560F569C5899769F8EA98B3BB1DE82A526A4FD0BBACF8BAD8AB399A38DBD3F57",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/page0.png",
+      "sha256": "73927B3D715AA15F2EEDD0FB5A1BE6F7DCAAB388C1739D92FC782D733F15F12D",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/page0_m.png",
+      "sha256": "7ED147E3ED898A331E1339C19EB05982BEC68213994ADF129ECE0CDBF848FD14",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/page1.png",
+      "sha256": "6A30DF9E8C26880E638C495DE94B8197A5049C48107E556B981CF347D384B154",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/cross_bs_gold/body_skirmisher/page1_m.png",
+      "sha256": "3114C04F2734B65A1504D86D6A64FB6597F44B302DD6B6B215CFEEB4BB94A281",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/frames.tsv",
+      "sha256": "EBB1E595B3B751DA2F41B08E46E5DA4BD3D5165716F74EEF8DFD98424582E315",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/manifest.json",
+      "sha256": "264D2B0EBDC0DA42D49E74F77C220A87D13109F1206A618291BA05FC2ABB7EBA",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page0.png",
+      "sha256": "54383F9D0A713B4747F2FB3EBD3718F501E7F114B0812386437B99C574989C7A",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page0_m.png",
+      "sha256": "3193017822761040D128A38A6C5FF7C3D1EE33F1797E61A6B0D4C610176CB465",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page1.png",
+      "sha256": "E3FAE253F8347A66193DBCA66FE6032819CD53D361C2B4AAD34A96BBD15279F2",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_gold/body_skirmisher/page1_m.png",
+      "sha256": "C3C4DD3F168B8BE092822BCCB919ED46EFD3B084540A2DB618D98D3E45BCAC65",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/frames.tsv",
+      "sha256": "EBB1E595B3B751DA2F41B08E46E5DA4BD3D5165716F74EEF8DFD98424582E315",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/manifest.json",
+      "sha256": "03CC38FBBF04557CD346603011FA0D097822CEE4685EF95ABA2CA052A2722B65",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/page0.png",
+      "sha256": "C8CEFEF9305BA76B6AD9800F5151BE73C58A40B09E5876CED57FDF82E4C85171",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/page0_m.png",
+      "sha256": "3193017822761040D128A38A6C5FF7C3D1EE33F1797E61A6B0D4C610176CB465",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/page1.png",
+      "sha256": "300CAF0195DB5B4ECA1387B5C6BF77BA2CCB19BCAFF8AF74FFFFA6430E72E51E",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/diagonal_white/body_skirmisher/page1_m.png",
+      "sha256": "C3C4DD3F168B8BE092822BCCB919ED46EFD3B084540A2DB618D98D3E45BCAC65",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/frames.tsv",
+      "sha256": "C8E4587F44527F91DF208AEF9385ECFD9E8E24BE178775D6C61941C565943C51",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/manifest.json",
+      "sha256": "7A9B5BBDB8877AEE1391548A4D31E22A92F712E8E9D46DA677AC8920370BD4F2",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/page0.png",
+      "sha256": "1F0E875FDC3E119CD1EEFB089C3015B63290AC75F06E2435BDBE5429FB19FAF4",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/page0_m.png",
+      "sha256": "DFE429260224F349332EF54C4715CA8ADD3BAE81BA9B5F7252994E4F418597D9",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/page1.png",
+      "sha256": "89DA928DEBC6571DC8D6A56574DA21B76B4DAB5945C3E2829D4D340F5F635E4C",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/flower_border/body_skirmisher/page1_m.png",
+      "sha256": "1F2E4AB6AFF08F471AE37DEAF4B316BFDAD69389B4B7D14ABC9278896D7A83D8",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/frames.tsv",
+      "sha256": "1E33424F577EA3D0EA6D20C285284CD927C5A9BFA994CAA154BD7C32F06BAB2B",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/manifest.json",
+      "sha256": "9EDF53804B39380F6AA0280C2807909A92B370839C80204A0095FD26D2C6DFCB",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/page0.png",
+      "sha256": "3CCEC92EFB663A44205D8B9694C6B3C23D18E918B71EB79FBCECC17BD94FB225",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/page0_m.png",
+      "sha256": "60446E68F463F07A76EFDC6AD6ABF1B8B579F11D7809B209D7AA75C06C7302FF",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/page1.png",
+      "sha256": "3242897F9B2A2DDFFD713A4DF9BCCF7F79083ABEEDEB066ECA3228486DB952FD",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Vanguard/shields/triangular/four_discs_gold/body_skirmisher/page1_m.png",
+      "sha256": "A4378E48330E159496F2381A001D9F34000CEEB1EBF14E8B7E41535ECEEC6E3C",
+      "inputSha256": null,
+      "sourceCommit": "13782498c6160e80c4e8af5a1be0113ec92946be",
+      "version": "0.1.66",
+      "abicheck": null
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll",
+      "sha256": "EB57A0A55FD6CA439E6D5DA5D1B00A1ED98FAC2D1422FF390F6A1F35C90F223C",
+      "inputSha256": "5D23026E091A14BD752E1D127843EAC49FADB4245A24DDF4FC67C2AF657D0473",
+      "sourceCommit": "3132995fe58c6879d65f24795ea324fa53df60c8",
+      "version": "0.1.66",
+      "abicheck": "PASS: 1 assemblies link against SE 2.14.1.0; 0 warnings."
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/info.json",
+      "sha256": "6819449B0119521C5865A4D132FB916863ACBF80152B9B95BF5F22B3033E223F",
+      "inputSha256": "0EEB086EADC5EA0DEE981939339567DB9DC748C3C80E42A07ED00BFFC6627264",
+      "sourceCommit": "3132995fe58c6879d65f24795ea324fa53df60c8",
+      "version": "0.1.66",
+      "abicheck": null
+    }
+  ],
+  "priorFailedAttempt": "art/vanguard/game_ready_r138/evidence/install_conflict_r1.json",
+  "legacyScope": "Earlier climbing, javelin-throw and death appearance banks retained. No preview ground disk in digging. Source approval/offline self-review do not establish author in-game acceptance. Triangle team paint is visibly brighter than original kite paint; author QA remains required.",
+  "reviewChecklist": "art/vanguard/game_ready_r138/QA.md"
+}

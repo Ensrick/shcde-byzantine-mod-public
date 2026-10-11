@@ -1,21 +1,20 @@
 # Vanguard R138 game checks
 
-**Candidate Units0.1.66; not installed until a current installation receipt is
-linked here.**
+**Installed Units0.1.66 on2026-10-10 at19:57 America/Chicago. Ready for author
+in-game review; acceptance pending.** See [installation receipt](install_receipt.json).
 
-All234 render banks, eighteen identical-coverage atlas banks and final sprite
-self-review completed2026-10-10. See `evidence/offline_review.json`. The prepared
-118-file bundle is awaiting a retry after the other chat's `cdt-pools`
-iteration2b headless test (started19:39:29). Attempt1 detected a conflicting unlocked CDT deploy
-and rolled back all118 targets to their exact prior hashes/absence; whole
-native ABI passed afterwards. See `evidence/install_conflict_r1.json`.
-Retry2 dry-run hit a literal render-plan filename false-positive; corrected and
-regression-checked in `evidence/installer_process_guard_review.json`. Retry3
-correctly refused before writes because the foreign iteration2b game is running.
-The author explicitly chose to wait for the test to finish. The author launches and tests the game. Offline checks and source
-approval are separate from acceptance of the installed result.
+All234 frozen render banks and18 two-shape/nine-paint overlays completed and
+were self-reviewed. Guarded118-file installation preserved4442 other plugin/config
+files; installed byte/key/page readback and whole26-assembly native ABI passed
+with0broken plugins/0errors/5existing warnings. Exact Sentinel R80 selector,
+authorized bow/hurt state, dialogue and other withdrawn sounds remain preserved.
+Prior failed attempt and corrected process-guard evidence remain in `evidence/`.
+No game was launched by this chat.
 
-After installation:
+Compare team tint between shapes: triangular paint was visibly brighter than
+original kite paint in the final sheet; that material distinction awaits your review.
+
+In-game review:
 
 1. Place/recruit several Vanguards. Check both shield shapes and the painted
    patterns. Check gold-only Chi-Rho, restored flower/moon outlines, correctly

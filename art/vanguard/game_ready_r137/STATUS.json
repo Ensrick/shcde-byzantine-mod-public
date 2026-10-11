@@ -1,6 +1,6 @@
 {
   "schema": "vanguard-r137-current/1",
-  "state": "RENDERED / SELF-REVIEWED / INSTALL RETRY WAITING FOR CDT TEST",
+  "state": "INSTALLED / AUTHOR GAME REVIEW PENDING",
   "authorApproval": "art/vanguard/dig_shared_r136/AUTHOR_APPROVAL_2026-10-10.json",
   "finishedR135Banks": 108,
   "expectedR135Banks": 108,
@@ -15,10 +15,10 @@
   "availableResources": {
     "meaning": "Author closed SHCDE; no desktop/game/foreign process mutation. Actual bounded child receipts retained."
   },
-  "triangularState": "Shown static white-chevron fit approved; complete-action paint bank/native export remains open.",
+  "triangularState": "18 banks installed:2 shield shapes and9 paints; source/static fit approvals preserved, final all-action/facing sheet self-review complete, author in-game acceptance pending.",
   "gameWrites": true,
   "authorGameAcceptance": "pending",
-  "runtimeBuildSource": "940052eb19",
+  "runtimeBuildSource": "3132995fe58c6879d65f24795ea324fa53df60c8",
   "runtimeCandidateSHA256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
   "compiledPreservation": {
     "unchangedMethods": 825,
@@ -26,25 +26,27 @@
     "unexpectedDifferences": 0
   },
   "candidateABI": {
-    "assemblies": 1,
-    "errors": 0,
-    "existingWarnings": 2
+    "Targets": 26,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
   },
   "wholeBindingABI": {
-    "assemblies": 26,
-    "errors": 0,
-    "existingWarnings": 5
+    "Targets": 26,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
   },
   "nativeFacingPreflight": "Actual corrected receiving-source RED/GREEN120 complete poses PASS; actions unchanged.",
   "serializedDigQueue": "R138 bounded controller: at most2 own Blender children,8GiB initial/10GiB retry cap and3GiB remaining commit watchdog. CPU finishers overlap rendering. No automatic install.",
-  "promotionReady": false,
+  "promotionReady": true,
   "digQueuePID": null,
   "nativeTriangleLibraryInspection": "Actual projected front geometry inspected:180 team faces/137 boundary edges/76-point exterior. Alpha-preserving red review inspected for7 paintings. Isolated gear only; not actor fit or in-game acceptance.",
-  "nativeTriangleLibraries": "All9 native triangular paints27 isolated views checked and inspected. Actual uniformly mounted first alert-javelin actor pose8facings finishes with model masks/shadows and0edge clipping. Full13-action9-paint exports remain pending.",
-  "currentLiveDLLSHA256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
-  "currentLiveVersion": "0.1.60.3",
+  "nativeTriangleLibraries": "All9 triangular paint libraries and117 full actor/action banks rendered; actual18 production-reader overlays have3288 identical native keys each. Installed byte/key/page readback passes. No whole-unit acceptance.",
+  "currentLiveDLLSHA256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "currentLiveVersion": "0.1.66",
   "runtimeCandidateCurrent": true,
-  "runtimeRebase": "Offline exact Sentinel R80 ArtSlot carryover PASS.888 other prior candidate methods/layouts preserved; live825 foreign methods preserved/22 scoped changes. Five corruption refusals and production Sentinel sequence/pipeline/melee checks pass. Candidate whole26-assembly native ABI0errors/5existingwarnings. Not installed; full graphics/promotion checks remain open.",
+  "runtimeRebase": "Exact Sentinel R80 selector retained;825 nonowned compiled methods unchanged,22 scoped Vanguard methods changed. Whole26-assembly native ABI passes with0broken/0errors/5existingwarnings. Actual118 installed targets verified; author live acceptance pending.",
   "runtimeRebaseSource": "3132995fe58c6879d65f24795ea324fa53df60c8",
   "sceneLoadExperiment": "Full passing-cut128 pairs: masks/alpha/geometry/metadata exact;3RGB channels differ1/255 under explicit8-channel/max1 bound. Peak5.28GiB. Unchanged original cheer224pairs completes5.60GiB. Measured successor uses only these2 sources; original20GiB controller unchanged.",
   "finishedDigBanks": 9,
@@ -56,9 +58,10 @@
   "exportComplete": true,
   "packageComplete": true,
   "visualSelfReview": true,
-  "installationPending": "cdt-pools iteration2 ended19:33:27; retry2 dry-run exposed literal here-string process-guard false-positive, corrected in069a571f54 with12 production-query/9 transaction cases. Retry3 correctly refused before writes: foreign iteration2b started19:39:29, gamePID30232. Author says wait; same118-file bundle retained.",
+  "installationPending": null,
   "offlineReview": "art/vanguard/game_ready_r138/evidence/offline_review.json",
-  "installed": false,
+  "installed": true,
   "installConflict": "art/vanguard/game_ready_r138/evidence/install_conflict_r1.json",
-  "installerGuardReview": "art/vanguard/game_ready_r138/evidence/installer_process_guard_review.json"
+  "installerGuardReview": "art/vanguard/game_ready_r138/evidence/installer_process_guard_review.json",
+  "installReceipt": "art/vanguard/game_ready_r138/install_receipt.json"
 }
