@@ -1,0 +1,42 @@
+{
+  "source": "art/cataphract/review/helmet_steel_r107/_work/Cataphract_Helmet_Steel_R107.blend",
+  "source_sha256": "915db77b314135bbc21ea8dc4639d526ad4a01259e3ec03cd26894a778ec17f3",
+  "scene": "art/cataphract/review/helmet_steel_r108/_work/Cataphract_Helmet_Steel_R108B.blend",
+  "scene_sha256": "803c869d3669823a7e3e0c5900c3cc1195af0cff3c574eb4ab476d403ba2a6ab",
+  "helmet_object": "R93_Cataphract_Helmet",
+  "materials": [
+    {
+      "slot": 0,
+      "original": "R107_Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+      "candidate": "R108_R107_Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+      "faces": 1614,
+      "gamma": 0.8500000238418579,
+      "original_shader_hash": "e120cd149de74665a98f1634302e91f46af06a464cfe07a70ba4e8bc6d93b083",
+      "candidate_shader_hash": "0c02f1df58692f2fc45c84624a1a7b356cec196e9d7e911b0141376a09739349",
+      "preserved_graph_signature": "6790c8cf60ad0f6630148b9afad3aaecf597ab401405d4a404df69499972453a"
+    },
+    {
+      "slot": 1,
+      "original": "R107_Cataphract_Helmet_Scales_Worn_Steel_R33.001",
+      "candidate": "R108_R107_Cataphract_Helmet_Scales_Worn_Steel_R33.001",
+      "faces": 378,
+      "gamma": 0.8500000238418579,
+      "original_shader_hash": "12a1fe0151f2b36961021d3993d066fe9380ae5741eaf58ba27c3f4c72d29004",
+      "candidate_shader_hash": "c86163617c6310e53ed5e255323549cb2caa0f0d4cfda54200daa7be1bf3346e",
+      "preserved_graph_signature": "74f1d4f8b83b02d6c5ca84676d78ec9bc17e67be7cf8866138571b148ba4881e"
+    }
+  ],
+  "albedo_gamma": 0.85,
+  "native_reopened": true,
+  "preserved": {
+    "mesh_uv_weights_shapes": 100,
+    "original_materials": 107,
+    "original_images": 83,
+    "all_actions": 20,
+    "all_object_and_attachment_states": true,
+    "rigs": 2,
+    "sampled_motion_phases": 11
+  },
+  "scope": "Only two private helmet OBJECT slots and one gamma node per clone on final Base Color; original ramp, all textures/wear, metallic/roughness and all model/motion/other materials retained. Two original private shader graphs retained as unused fake-user references to survive native saving.",
+  "status": "PROPOSED; author review pending; no export/install"
+}

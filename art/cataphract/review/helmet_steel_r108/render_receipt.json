@@ -1,0 +1,443 @@
+{
+  "source_sha256": "915db77b314135bbc21ea8dc4639d526ad4a01259e3ec03cd26894a778ec17f3",
+  "candidate_sha256": "803c869d3669823a7e3e0c5900c3cc1195af0cff3c574eb4ab476d403ba2a6ab",
+  "cameras": {
+    "mounted": {
+      "target": [
+        -0.1,
+        -0.32,
+        1.2
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 3.65,
+      "res": [
+        900,
+        1000
+      ]
+    },
+    "front_detail": {
+      "target": [
+        0,
+        -0.32,
+        1.87
+      ],
+      "direction": [
+        0,
+        1,
+        -0.12
+      ],
+      "ortho": 1.47,
+      "res": [
+        900,
+        1000
+      ]
+    },
+    "weapon_side": {
+      "target": [
+        0,
+        -0.32,
+        1.85
+      ],
+      "direction": [
+        -1,
+        0,
+        -0.12
+      ],
+      "ortho": 1.45,
+      "res": [
+        900,
+        1000
+      ]
+    },
+    "rear_detail": {
+      "target": [
+        0,
+        -0.32,
+        1.85
+      ],
+      "direction": [
+        0.65,
+        -1,
+        -0.14
+      ],
+      "ortho": 1.5,
+      "res": [
+        900,
+        1000
+      ]
+    },
+    "game_density": {
+      "target": [
+        0,
+        0,
+        1.15
+      ],
+      "direction": [
+        0,
+        1,
+        -0.5773502691896257
+      ],
+      "ortho": 4.462262506536518,
+      "res": [
+        256,
+        256
+      ]
+    }
+  },
+  "lighting": {
+    "preset": "hoplite-b",
+    "preset_decision": "2026-09-25, team lead: hoplite-b for all renders (body-only rim-shading estimate 135.4 deg = the native mean; native-v7 read 118.9 deg on this model)",
+    "target_m": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale_note": "Expansion rigs are in donor units (about 1 cm); positions and sizes x 0.01 m, energies x 1e-4, relative to the target (their target z = 120 for a figure about 210 units tall, ours 1.0 m for about 1.75 m).",
+    "presets": {
+      "native-v7": {
+        "source": "LIGHTING.md:79 native-v7 (ART-15 candidate): key (-330,-260,700) 4.6 MW, fill (-40,-500,260) 0.8 MW, ambient 0.22, both aimed at the target (0,0,120).",
+        "key": {
+          "offset_m": [
+            -3.3,
+            -2.6,
+            5.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 80.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.22
+        }
+      },
+      "hoplite-a": {
+        "source": "calibration candidate: native-v7 with the key further left and lower, stronger front fill and ambient",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-b": {
+        "source": "calibration candidate: as hoplite-a, flatter (less key, more front fill and ambient)",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 380.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 220.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.4
+        }
+      },
+      "hoplite-c": {
+        "source": "calibration candidate: key lower and further left than hoplite-a",
+        "key": {
+          "offset_m": [
+            -5.4,
+            -2.2,
+            3.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-d": {
+        "source": "calibration candidate: as hoplite-b, flatter still",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.5
+        }
+      },
+      "hoplite-e": {
+        "source": "calibration candidate: as hoplite-d with the key a little higher and less far left",
+        "key": {
+          "offset_m": [
+            -4.2,
+            -2.6,
+            5.0
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.55
+        }
+      },
+      "balanced-v6": {
+        "source": "WGP:99-101 balanced-v6 (the approved Ranger rig): key (-195,-280,615) 3.25 MW aimed at (0,0,120); fill (260,-80,300) 0.7 MW keeping its inherited rotation; ambient 0.18.",
+        "key": {
+          "offset_m": [
+            -1.95,
+            -2.8,
+            4.95
+          ],
+          "energy_w": 325.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            2.6,
+            -0.8,
+            1.8
+          ],
+          "energy_w": 70.0,
+          "size_m": 4.0,
+          "aim": false,
+          "rotation_euler": [
+            1.18084574,
+            0.0,
+            1.405648
+          ]
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.18
+        }
+      }
+    }
+  },
+  "pose": 0,
+  "actor_unturned": true,
+  "native_render_rows": [
+    {
+      "stage": "before",
+      "variant": "lamellar",
+      "view": "front_detail",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/before_lamellar_front_detail.png",
+      "sha256": "c93d2a43c4ee715b8761dcafb0dd079b6ac966bd58f367a141111e24b5e0ec27"
+    },
+    {
+      "stage": "before",
+      "variant": "lamellar",
+      "view": "game_density",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/before_lamellar_game_density.png",
+      "sha256": "7e52764b1eed7013ff6b5c969743a0130c8ecb9eb44367579dc229d8c2ba2bc6"
+    },
+    {
+      "stage": "before",
+      "variant": "scale",
+      "view": "front_detail",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/before_scale_front_detail.png",
+      "sha256": "6d715b6d52f385639d2f6d29f7840c231fcaeba5e53652a4743525500ad02fe7"
+    },
+    {
+      "stage": "before",
+      "variant": "scale",
+      "view": "game_density",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/before_scale_game_density.png",
+      "sha256": "69b48635e7e4800d764edf97d244b8218cfa51213657e3a022cedf08e5e0c37c"
+    },
+    {
+      "stage": "after",
+      "variant": "lamellar",
+      "view": "mounted",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_lamellar_mounted.png",
+      "sha256": "32298c89b5b172044f0ca3efb65fe004c4e2cd066cd2f061c09c4b2aa1fc0f44"
+    },
+    {
+      "stage": "after",
+      "variant": "lamellar",
+      "view": "front_detail",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_lamellar_front_detail.png",
+      "sha256": "1916840297d37ba8b29d80ac0f1ad88c4eb1706587655c081b5e561021474d4b"
+    },
+    {
+      "stage": "after",
+      "variant": "lamellar",
+      "view": "weapon_side",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_lamellar_weapon_side.png",
+      "sha256": "62901a7494856e684ee73f1c11a456b01475f11c4dad22c2e138ff49ffdfa212"
+    },
+    {
+      "stage": "after",
+      "variant": "lamellar",
+      "view": "rear_detail",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_lamellar_rear_detail.png",
+      "sha256": "1fbe8ed4780a97690c8b03661bbe13cca22f27002a7126b60574474caf04d61b"
+    },
+    {
+      "stage": "after",
+      "variant": "lamellar",
+      "view": "game_density",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_lamellar_game_density.png",
+      "sha256": "322cca6936fa0f5847afdc4b50b4d71c62debe851ca92713141e92757e9dd608"
+    },
+    {
+      "stage": "after",
+      "variant": "scale",
+      "view": "mounted",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_scale_mounted.png",
+      "sha256": "7396cb75bda315b32b946848a258ba7bc5b0c897ccfb19459cf0dcbb597a3428"
+    },
+    {
+      "stage": "after",
+      "variant": "scale",
+      "view": "front_detail",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_scale_front_detail.png",
+      "sha256": "b12b8cc3fb1fc6b0ecc5e1162d631696e62bee482a4ce29acdf4305a6efc37b2"
+    },
+    {
+      "stage": "after",
+      "variant": "scale",
+      "view": "weapon_side",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_scale_weapon_side.png",
+      "sha256": "662e31a67dac049c8c5b3131f91147d050c2d3deb45f12668bedddcb45c1d425"
+    },
+    {
+      "stage": "after",
+      "variant": "scale",
+      "view": "rear_detail",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_scale_rear_detail.png",
+      "sha256": "3f34b1b27e14954bd8a8a545def0f4c5e85efa8e4f7fdd664a2a8d2a9e466dff"
+    },
+    {
+      "stage": "after",
+      "variant": "scale",
+      "view": "game_density",
+      "frame": 0,
+      "path": "art/cataphract/review/helmet_steel_r108/_work/renders/after_scale_game_density.png",
+      "sha256": "cc1a371a31e5c16ba0cb87b6b18dcc77caff91a29de7c76b6c619d3f45f19874"
+    }
+  ],
+  "no_scene_saved_by_render": true,
+  "scope": "Same actual native scene/frame/cameras/light before and after; same brighter helmet on both original armor options. Native-size proof is a diagnostic still, not exported game art."
+}
