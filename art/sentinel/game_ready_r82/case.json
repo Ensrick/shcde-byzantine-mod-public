@@ -1,0 +1,15 @@
+{
+  "schema": "sentinel_r82_case/1",
+  "source": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+  },
+  "approval": "art/sentinel/review/dig_belt_axe_r81/approval.json",
+  "replacement_frames": 3584,
+  "preserve_frames": 62832,
+  "patterns": 7,
+  "facings": 8,
+  "poses": 64,
+  "runtime": "Existing compiled R80 dense-dig selector is preserved byte-for-byte; no runtime rebuild.",
+  "scope": "Replace existing slots and texture pages, native fill reverse, plugin art-package metadata version increment; author in-game acceptance pending."
+}
