@@ -15,8 +15,9 @@ string setterType = provider switch { "Preview" => "ByzantinePreview.SpriteSwap"
 var helperType = Types(helper).Single(t => t.FullName == "ByzantineTeamHeraldry.SpriteArtwork");
 var capture = candidate.ImportReference(helperType.Methods.Single(m => m.Name == captureName));
 var resolve = candidate.ImportReference(helperType.Methods.Single(m => m.Name == "Resolve"));
+var normalize = candidate.ImportReference(helperType.Methods.Single(m => m.Name == "Normal"));
 var allowed = new HashSet<string>();
-int captured = 0, assignments = 0;
+int captured = 0, assignments = 0, scaleInputs = 0;
 var tex = Types(candidate).Single(t => t.FullName == loader).Methods.Single(m => m.Name == textureMethod);
 if (tex.Parameters[0].ParameterType.FullName != (provider == "Preview" ? "System.String" : "System.Byte[]")) throw new Exception("Atlas loader input changed");
 foreach (var ret in tex.Body.Instructions.Where(i => i.OpCode.Code == Code.Ret).ToArray())
@@ -27,6 +28,12 @@ foreach (var ret in tex.Body.Instructions.Where(i => i.OpCode.Code == Code.Ret).
 allowed.Add(tex.FullName);
 foreach (var m in Types(candidate).Single(t => t.FullName == setterType).Methods.Where(m => m.HasBody))
 {
+    if (provider == "Icon")
+        foreach (var scale in m.Body.Instructions.Where(i => i.Operand is MethodReference r && r.FullName == "UnityEngine.Sprite ByzantineIconBearer.SpriteScale::Frame(UnityEngine.Sprite)").ToArray())
+        {
+            Insert(m, scale, [Instruction.Create(OpCodes.Call, normalize)]);
+            scaleInputs++; allowed.Add(m.FullName);
+        }
     foreach (var set in m.Body.Instructions.Where(i => i.Operand is MethodReference r && r.FullName == "System.Void UnityEngine.SpriteRenderer::set_sprite(UnityEngine.Sprite)").ToArray())
     {
         var setter = (MethodReference)set.Operand;
@@ -38,6 +45,7 @@ foreach (var m in Types(candidate).Single(t => t.FullName == setterType).Methods
     }
 }
 if (captured != 1 || assignments != (provider == "Preview" ? 4 : 3)) throw new Exception($"Production route coverage changed: {captured} loader returns/{assignments} body assignments");
+Check(scaleInputs == (provider == "Icon" ? 3 : 0), "Icon size-adapter coverage changed");
 var version = Version.Parse(args[3]); candidate.Assembly.Name.Version = version;
 foreach (var a in Types(candidate).SelectMany(t => t.CustomAttributes).Where(a => a.AttributeType.FullName == "BepInEx.BepInPlugin"))
     a.ConstructorArguments[2] = new CustomAttributeArgument(candidate.TypeSystem.String, args[3]);
@@ -75,7 +83,7 @@ foreach (var r in baseline.Resources.OfType<EmbeddedResource>()) Check(r.GetReso
 foreach (var m in Types(read).SelectMany(t => t.Methods).Where(m => m.HasBody && allowed.Contains(m.FullName)))
     foreach (var i in m.Body.Instructions.Where(i => i.Operand is Instruction))
         Check(m.Body.Instructions.Contains((Instruction)i.Operand), "Invalid branch target");
-File.WriteAllText(args[4], JsonSerializer.Serialize(new { passed = true, provider, version = args[3], capturedLoaderReturns = captured, resolvedBodyAssignments = assignments, preservedMethods = preserved, changed, baselineSHA256 = Hash(args[0]), candidateSHA256 = Hash(args[2]), helperSHA256 = Hash(args[1]), nativeHooksAdded = false, nativeWritesAdded = false }, new JsonSerializerOptions { WriteIndented = true }));
+File.WriteAllText(args[4], JsonSerializer.Serialize(new { passed = true, provider, version = args[3], capturedLoaderReturns = captured, resolvedBodyAssignments = assignments, normalizedScaleInputs = scaleInputs, preservedMethods = preserved, changed, baselineSHA256 = Hash(args[0]), candidateSHA256 = Hash(args[2]), helperSHA256 = Hash(args[1]), nativeHooksAdded = false, nativeWritesAdded = false }, new JsonSerializerOptions { WriteIndented = true }));
 Console.WriteLine($"SCOPE PASS {provider}: {preserved} methods preserved, {captured} atlas loader, {assignments} sprite assignments");
 
 static string Hash(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))).ToLowerInvariant();

@@ -15,6 +15,7 @@ namespace ByzantineTeamHeraldry
         {
             internal string Path, Hash;
             internal int Width, Height;
+            internal Exception Failure;
         }
         private sealed class Frame
         {
@@ -57,6 +58,7 @@ namespace ByzantineTeamHeraldry
             }
             if (found.Count == 0) throw new InvalidDataException("Empty heraldry registry");
             pairs = found;
+            Console.WriteLine("TeamHeraldry registry: " + found.Count + " declared paired pages; displayed-yellow selector; live verdict pending");
         }
         public static Texture2D CaptureFile(Texture2D texture, string path)
         {
@@ -77,6 +79,7 @@ namespace ByzantineTeamHeraldry
         }
         private static Texture2D White(Texture2D normal, Pair p)
         {
+            if (p.Failure != null) throw p.Failure;
             Texture2D texture;
             if (whites.TryGetValue(normal, out texture) && texture != null) return texture;
             byte[] png = File.ReadAllBytes(p.Path);
@@ -94,7 +97,15 @@ namespace ByzantineTeamHeraldry
                 whites[normal] = texture;
                 return texture;
             }
-            catch { UnityEngine.Object.Destroy(texture); throw; }
+            catch (Exception error) { UnityEngine.Object.Destroy(texture); p.Failure = error; throw; }
+        }
+        // Icon Bearer's existing size adapter must receive its own original
+        // scaled sprite on later refreshes, so white clones cannot shrink again.
+        public static Sprite Normal(Sprite original)
+        {
+            if (original == null) return original;
+            Frame f;
+            return frames.TryGetValue(original, out f) ? f.Normal : original;
         }
         public static Sprite Resolve(Color displayed, Sprite original)
         {
