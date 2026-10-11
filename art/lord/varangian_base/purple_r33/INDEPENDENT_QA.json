@@ -1,0 +1,34 @@
+{
+  "status": "PASS independent saved shader implementation and three-still visual review",
+  "candidate_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "source_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "saved_shader_receipt": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\material_audit\\SAVED_SHADER_REVIEW.json",
+  "saved_shader_receipt_sha256": "62de23e2ce6f6fe878f9f67519041ce09ba44179dbb079a70a8e8aefa40afbfb",
+  "source_texture_buffer_receipt": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\material_audit\\COLOR_BUFFER_CALIBRATION.json",
+  "source_texture_buffer_receipt_sha256": "1e5822b038c45581a8415f740091d1f6826964fc4c93a40db6de6a91f61ac95a",
+  "visual_stills": {
+    "quarter": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\review__quarter\\quarter.png",
+      "sha256": "fed49048d7c1b94b759f75624592677431410b99898a81b2867018ae98bcaaff"
+    },
+    "right_quarter": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\review__right_quarter\\right_quarter.png",
+      "sha256": "fb49157d6027ce3499626fc3f3b6b35635bf6653c6dc0b90517587ab6d3f0fd5"
+    },
+    "left_side": {
+      "path": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\review__left_side\\left_side.png",
+      "sha256": "c7c69091f884e7bea6c76b332c02a86777611d527763f3d7cda46a2c4db7518d"
+    }
+  },
+  "visual_findings": [
+    "All three full-figure stills show purple trouser cloth with retained folds and shading, and purple shoulder/elbow cloth at the intended small exposed under-arm regions.",
+    "Gold armor, shoulder scales, mace, brass bracers, glove/closed-hand appearance, belt, boots, steel greaves and red armor trim remain visually consistent with the source design.",
+    "No static cloth disappearance, alpha hole, incorrect wholesale armor tint or obvious new shading corruption was observed in these three frames."
+  ],
+  "limits": [
+    "Still images only; no temporal flicker assertion from these three views. Parent reviews the complete rendered and decoded video frames separately.",
+    "Original source state/motion equivalence is checked by the parent native audit; this receipt independently checks the saved private shader implementation and actual still appearance.",
+    "No whole Lord acceptance, other-action material guarantee, sprite export, game installation or author approval inferred."
+  ],
+  "native_saves": 0
+}

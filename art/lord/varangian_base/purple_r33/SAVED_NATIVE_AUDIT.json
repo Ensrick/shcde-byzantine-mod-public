@@ -1,0 +1,259 @@
+{
+  "status": "PASS",
+  "native_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "source_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "baseline_receipt_sha256": "bc5c52fd8d0ef0ff6c3043082ab2d1f965aea41fb9e032e0b79fe35675109b16",
+  "static": {
+    "all_existing_native_fields": "EXACT within exact declared material-slot exception",
+    "new_materials": [
+      "Lord_R33_Purple_Trousers",
+      "Lord_R33_Purple_Arm_Cloth"
+    ]
+  },
+  "motion": {
+    "phases": 241,
+    "all_visible_surfaces": 41,
+    "all_rigs": 4,
+    "world_positions_normals_topology_pose_weapon": "BIT EXACT against approved source at all241 phases",
+    "evaluated_counts": {
+      "CC0_Eyebrows": [
+        646,
+        984,
+        2952
+      ],
+      "CC0_Eyes": [
+        556,
+        768,
+        2304
+      ],
+      "CC0_Head_Only": [
+        1520,
+        2654,
+        7962
+      ],
+      "Chest clasp boss": [
+        114,
+        128,
+        480
+      ],
+      "Chest clasp disk": [
+        114,
+        128,
+        480
+      ],
+      "Chest clasp inset": [
+        114,
+        128,
+        480
+      ],
+      "Ground": [
+        4,
+        1,
+        4
+      ],
+      "Lord_Helmet_Circle": [
+        1348,
+        2688,
+        8064
+      ],
+      "Lord_Helmet_Cylinder": [
+        525,
+        593,
+        1779
+      ],
+      "Lord_Helmet_Cylinder.001": [
+        990,
+        1616,
+        4848
+      ],
+      "Lord_Helmet_Lips_Jan_27": [
+        20000,
+        39996,
+        119988
+      ],
+      "Lord_Helmet_Plane": [
+        1503,
+        2687,
+        8061
+      ],
+      "Lord_Helmet_Sphere": [
+        1614,
+        2177,
+        6531
+      ],
+      "Lord_Helmet_Sphere.001": [
+        548,
+        768,
+        2304
+      ],
+      "Lord_Helmet_Sphere.002": [
+        263,
+        416,
+        1248
+      ],
+      "Lord_Mace": [
+        7766,
+        14948,
+        45424
+      ],
+      "Lord_R12_Articulated_Lamellar_Skirt": [
+        2182,
+        2648,
+        7944
+      ],
+      "Lord_R14_Belt": [
+        428,
+        628,
+        1884
+      ],
+      "Lord_R14_Buckle": [
+        242,
+        320,
+        960
+      ],
+      "Lord_R14_Lamellar_Torso": [
+        1474,
+        2788,
+        8364
+      ],
+      "Lord_R14_Waist_Cushion": [
+        463,
+        804,
+        2412
+      ],
+      "Lord_R17_Neck_and_Upper_Chest_Guard": [
+        2496,
+        2496,
+        9984
+      ],
+      "Lord_R26_Rigid_Bracer_l": [
+        1288,
+        1202,
+        3606
+      ],
+      "Lord_R26_Rigid_Bracer_r": [
+        1291,
+        1201,
+        3603
+      ],
+      "Lord_R30_Original_Closed_Hands": [
+        2272,
+        3510,
+        10530
+      ],
+      "Lord_R30_Proximal_Shoulder_Underlay_l": [
+        140,
+        194,
+        582
+      ],
+      "Lord_R30_Proximal_Shoulder_Underlay_r": [
+        140,
+        194,
+        582
+      ],
+      "Lord_R30_Scale_lower_l": [
+        177,
+        279,
+        837
+      ],
+      "Lord_R30_Scale_lower_r": [
+        177,
+        279,
+        837
+      ],
+      "Lord_R30_Scale_shoulder_l": [
+        280,
+        428,
+        1284
+      ],
+      "Lord_R30_Scale_shoulder_r": [
+        280,
+        428,
+        1284
+      ],
+      "Lord_R30_Scale_upper_l": [
+        127,
+        203,
+        609
+      ],
+      "Lord_R30_Scale_upper_r": [
+        129,
+        205,
+        615
+      ],
+      "Lord_R32_Elbow_Underlay_l": [
+        297,
+        483,
+        1449
+      ],
+      "Lord_R32_Elbow_Underlay_r": [
+        320,
+        525,
+        1575
+      ],
+      "Male_Peasant_Body": [
+        184,
+        240,
+        720
+      ],
+      "Male_Peasant_Feet": [
+        0,
+        0,
+        0
+      ],
+      "Male_Peasant_Legs": [
+        656,
+        1112,
+        3336
+      ],
+      "Varangian_Armour_BG": [
+        2876,
+        3832,
+        11496
+      ],
+      "Varangian_Armour_Throat": [
+        66,
+        50,
+        200
+      ],
+      "Varangian_Armour_Torso": [
+        0,
+        0,
+        0
+      ]
+    },
+    "constant_assignments": true
+  },
+  "negative_probes": [
+    {
+      "field": "meshes",
+      "object": "Male_Peasant_Legs",
+      "part": "co",
+      "result": "REJECTED"
+    },
+    {
+      "field": "meshes",
+      "object": "Lord_R32_Elbow_Underlay_l",
+      "part": "weights",
+      "result": "REJECTED"
+    },
+    {
+      "field": "materials",
+      "object": "MI_Peasant",
+      "part": null,
+      "result": "REJECTED"
+    },
+    {
+      "field": "bindings",
+      "object": "Lord_Mace",
+      "part": "parent_bone",
+      "result": "REJECTED"
+    },
+    {
+      "native_probe": "pants vertex moved 10mm",
+      "result": "REJECTED"
+    }
+  ],
+  "native_saves": 0,
+  "limits": "Current full carry walk only; no microscopic collision certification, other-action/material export or game acceptance. Existing source geometry/surface contacts unchanged."
+}

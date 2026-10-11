@@ -1,0 +1,23 @@
+{
+  "status": "PASS independent saved native shader/slot review",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\candidate\\Lord_R33_Purple_Cloth.blend",
+  "candidate_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "source_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "slot_scope": [
+    "Male_Peasant_Legs",
+    "Lord_R30_Proximal_Shoulder_Underlay_l",
+    "Lord_R30_Proximal_Shoulder_Underlay_r",
+    "Lord_R32_Elbow_Underlay_l",
+    "Lord_R32_Elbow_Underlay_r"
+  ],
+  "original_private_copy_nodes": "EXACT except declared Arm_Cloth Base Color and both diffuse-color previews",
+  "image_datablocks": "ORIGINAL pointers retained for every original image node",
+  "pants_remap": "EXACT declared six-node bounded luminance remap, correct denominator order, original ORM/normal graph preserved",
+  "pants_shared_data": "UNCHANGED shared MI_Peasant with hidden collision copy",
+  "original_hands": "UNCHANGED glove assignment",
+  "alpha": "ONE unlinked on both new private materials",
+  "team_flags": "ABSENT on both private copies",
+  "drivers": "ABSENT on both private material/node trees",
+  "native_saves": 0,
+  "limits": "This independent review checks saved shader graph/slot implementation. Parent source-first state and complete-motion check protects original asset. Visual and author review remain separate."
+}

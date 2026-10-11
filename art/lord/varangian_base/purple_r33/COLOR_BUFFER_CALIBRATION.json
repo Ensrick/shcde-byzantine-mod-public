@@ -1,0 +1,92 @@
+{
+  "status": "PASS raw sRGB pixel-buffer assumption",
+  "samples": [
+    {
+      "png_coordinate": [
+        500,
+        100
+      ],
+      "buffer_rgb": [
+        0.20784315466880798,
+        0.13333334028720856,
+        0.06666667014360428
+      ],
+      "png_srgb_rgb": [
+        53,
+        34,
+        17
+      ],
+      "max_abs_error": 1.741390601162074e-08
+    },
+    {
+      "png_coordinate": [
+        550,
+        200
+      ],
+      "buffer_rgb": [
+        0.3333333432674408,
+        0.2666666805744171,
+        0.12941177189350128
+      ],
+      "png_srgb_rgb": [
+        85,
+        68,
+        33
+      ],
+      "max_abs_error": 1.390775045129189e-08
+    },
+    {
+      "png_coordinate": [
+        600,
+        300
+      ],
+      "buffer_rgb": [
+        0.21568629145622253,
+        0.125490203499794,
+        0.062745101749897
+      ],
+      "png_srgb_rgb": [
+        55,
+        32,
+        16
+      ],
+      "max_abs_error": 1.694641860172652e-08
+    },
+    {
+      "png_coordinate": [
+        600,
+        500
+      ],
+      "buffer_rgb": [
+        0.1098039299249649,
+        0.05882353335618973,
+        0.027450982481241226
+      ],
+      "png_srgb_rgb": [
+        28,
+        15,
+        7
+      ],
+      "max_abs_error": 8.3563374553286e-09
+    },
+    {
+      "png_coordinate": [
+        500,
+        600
+      ],
+      "buffer_rgb": [
+        0.3529411852359772,
+        0.23137256503105164,
+        0.09019608050584793
+      ],
+      "png_srgb_rgb": [
+        90,
+        59,
+        23
+      ],
+      "max_abs_error": 1.6011443781938084e-08
+    }
+  ],
+  "source_sha256": "404460677f67b0d1056f02f0d5e30111f54d431825f7ea007c9c61aa8782ea7b",
+  "interpretation": "Blender image.pixels matches raw PNG sRGB bytes, so explicit sRGB-to-linear conversion used for earlier texture luminance statistics is appropriate. This is source texel evidence, not rendered shader color proof."
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-11",
+  "stage": "isolated commit preflight",
+  "failure": "rowcommit refuses absent HEAD shared-row blob art/AI_MODELING_WORKFLOW.md; file exists untracked on disk",
+  "before_mutation": true,
+  "native_and_media_unchanged": true,
+  "failed_spec_sha256": "d3e29b7fdda771fd554c7f64023e8c40d02d05a002cf6a306764f77c366dbc37",
+  "frozen_prepare_recipe_unchanged": true,
+  "correction": "Skip this untracked shared workflow row; never capture another session's whole document. Preserve full reusable method in owned README. Validate remaining shared paths exist in HEAD and index before retry.",
+  "untracked_shared_workflow_untouched": true,
+  "skipped_row": {
+    "path": "art/AI_MODELING_WORKFLOW.md",
+    "after": null,
+    "text": "### Lord R33 material isolation and video transport\n\nResolve actual visible cloth and mesh users before color changes. A visible pants mesh can share DATA with a hidden collider; use a private OBJECT-linked material slot to keep source DATA intact. Preserve original image/UV/vertex color/Normal/ORM branches, and bound albedo luminance when recoloring dark textures. Check complete saved native geometry/material stability independently from lossy preview transport. MP4 avoids per-frame GIF palettes and can be much smaller; verify every decoded frame and timing, retain manifests/review sheets, then prune only owned generated intermediates. Actual bounded case and recipe: [Lord R33](lord/varangian_base/purple_r33/README.md)."
+  }
+}

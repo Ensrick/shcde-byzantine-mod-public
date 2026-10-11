@@ -1,0 +1,70 @@
+{
+  "status": "PROPOSED FOR AUTHOR 3D REVIEW",
+  "date": "2026-10-11",
+  "R32_elbow_fit": "AUTHOR ACCEPTED; source receipt R32_APPROVAL.json",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_v3\\Lord_R32_Exact_Source_Elbow_Patches.blend",
+  "source_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\candidate\\Lord_R33_Purple_Cloth.blend",
+  "candidate_sha256": "2602e2088f25c5c585d3ddd71059f4e7004cc5d5b757a3c8af5076e3ddbe1d5f",
+  "change": "Purple pants and actual four arm cloth underlays; exactly five private OBJECT-linked material slots and two new shader copies, all original DATA/shaders/geometry/deformation retained",
+  "plan_sha256": "4c16ad438008948df02ef0be0c803086e0ae51783c4848f477b3c5b5b3df0b16",
+  "saved_native_audit": "PASS",
+  "independent_shader_audit": "PASS",
+  "visual_review": "SELF-REVIEW COMPLETE; AUTHOR PENDING",
+  "review_folder": "C:\\Users\\danjo\\Downloads\\Lord_Purple_R33",
+  "native_motion_coverage": {
+    "surfaces": 41,
+    "rigs": 4,
+    "half_phases": 241,
+    "result": "Exact world positions/normals/topology/rig matrices/mace against approved source"
+  },
+  "media": {
+    "views": 3,
+    "frames_each": 60,
+    "fps": 30,
+    "seconds_each": 2,
+    "mp4_bytes": 629897
+  },
+  "storage": {
+    "date": "2026-10-11",
+    "native_candidates_created": 1,
+    "candidate_path": "C:\\CodexArtBackups\\lord-varangian\\purple_r33\\candidate\\Lord_R33_Purple_Cloth.blend",
+    "candidate_bytes": 171906308,
+    "new_native_zip_copies": 0,
+    "existing_approved_backup": "C:\\Users\\danjo\\Downloads\\Lord_Elbow_R32_Native.zip",
+    "approved_backup_sha256_verified": "43d49583d4eb1627f6712f73ee2735bc57ce40743bd64b97e474bd679b2c1031",
+    "generated_png_bytes_reclaimed": 36268161,
+    "mp4_bytes": 629897,
+    "review_media_folder_bytes": 5984452,
+    "preserved": "Approved native/checkpoint ZIPs, old failed scenes and all other owners files; only own verified R33 PNG intermediates removed"
+  },
+  "frozen_recipe_sha256": {
+    "audit_saved.py": "f0dc8f96617701c2059f0579cd3e011586a46a607668fa0c0914033a6607678f",
+    "build.py": "86b8f7f1bd3243e07c6fee87dda453917b5ed7f8dedabe99e20b698c463ebd97",
+    "capture_source.py": "008fe79056f09372d0effc00aec4dd44256c1b70de99beb1dcba4db8d1885167",
+    "finalize_review.py": "4407270c8b9818ac8e922bcb99936206eb1dfd3fb024be29a02b7da41effb5b0",
+    "independent_shader_check.py": "a61a505d431a6cd9f099899dcc73661ac218c64097b843ca04b5814ef363aba5",
+    "native_check.py": "1ad3c1debc7dbeee562bd4364ab548f2625c8995ae332ca71ae5d3d914b17612",
+    "package_video.py": "0e751db41b1b7403a4302108224957dfdeb8b85caf7db2408e775f43d297db35",
+    "prepare_commit.py": "b67af9e0d78346673fd28ceebf4601e65b875a57ed1a1288f66460d1bba10954",
+    "prune_intermediates.py": "2e5f66acee1d4028d988653f0ad57c1fac11afed7311aa9096ea78219e7c468c",
+    "render.py": "a65caeaf5c703d547d7efa7029a8d36df411a5d37dcfe70e99de29ad91e05dcc"
+  },
+  "source_helper_sha256": {
+    "art/lord/varangian_base/donor_arms_r30/stable_signature.py": "8547ad77ed868f2bbaee1b03b79f14b5cfbdd67d2b564e8a224d216c0416ad5a",
+    "art/lord/varangian_base/skirt_restore_r29/model_signature.py": "2bc2c1859be57ac2649e277c1a26326b2c787cd1ff3aff19f1fa57d281903e47",
+    "art/lord/varangian_base/elbow_fit_r32/audit_preservation/modifier_metadata_v3.py": "bcaef93ecf760710a5c06e374ca129e5241fa07c2535b4cdac40a54501ff8e83",
+    "art/lord/varangian_base/elbow_fit_r32/audit_preservation/elbow_guard.py": "e54b2d091d863209fcc3bbcb8ce678ed63cf7c907c1881245ab5f460762d90fd",
+    "art/lord/varangian_base/waist_connection_r31/audit_preservation/scoped_guard.py": "09fbabd368a5528f932d5766d84396b774bf851355f562173b431a9c7c7b190b"
+  },
+  "saved_audit_sha256": "b883dd0dd137ac9091d6ef58a0ca47c3ddd407c317de801c5462f516d7ae86c0",
+  "independent_qa_sha256": "541767f9ece4d7ba0462ed892841edaa1b11463bf29a5eb53c572679722a0e68",
+  "author_palette_verdict": "PENDING",
+  "sprites_exported": false,
+  "installed": false,
+  "limits": [
+    "Video is lossy at360x432 and stills640x720; not microscopic collision certification.",
+    "Source rear shoulder/trim limits remain; cape hidden exactly as approved fitting source.",
+    "Other actions, sprites, installation and author palette acceptance are not claimed."
+  ]
+}

@@ -58,3 +58,15 @@ Authority: [R31 proposal](waist_connection_r31/PROPOSED_REVIEW.json), [visual re
 - [ ] Fresh equipped cape bake and other action reviews before sprite export/install.
 
 Authority: [R32 proposal](elbow_fit_r32/PROPOSED_REVIEW.json), [visual review](elbow_fit_r32/VISUAL_REVIEW.json), [method and failed-trial prevention](elbow_fit_r32/README.md).
+## R32 accepted fitting / R33 purple cloth (2026-10-11)
+
+- [x] Author accepts R32 fitted elbow connection; previous pending R32 row is superseded only for this fit.
+- [x] R33 five cloth material slots only; shared pants mesh DATA and all original materials preserved.
+- [x] Reopened native all241-phase surface/normals/rig/grip match; negative damage probes reject changes.
+- [x] Independent exact cloned shader/PBR/alpha/team/slot audit.
+- [x] Three complete60-frame MP4 views, all180 decoded frames inspected, high-resolution stills.
+- [x] One compressed candidate; existing approved ZIP reused; verified own frame intermediates reclaimed.
+- [ ] Author R33 purple palette approval; no game/export acceptance inferred.
+- [ ] Equipped cape and other action checks before export/install.
+
+Evidence: [R33 source/material/motion/video review](purple_r33/PROPOSED_REVIEW.json), [reproducible procedure](purple_r33/README.md).

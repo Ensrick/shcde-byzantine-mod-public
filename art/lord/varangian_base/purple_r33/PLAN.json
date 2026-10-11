@@ -1,0 +1,78 @@
+{
+  "source": "C:\\CodexArtBackups\\lord-varangian\\elbow_fit_r32\\donor_fit\\patch_v3\\Lord_R32_Exact_Source_Elbow_Patches.blend",
+  "source_sha256": "f68c4539d51339a7e89ae5d329e9bcd19549f6c6a40c0ce7c51cafedbe063ce6",
+  "objects": {
+    "Male_Peasant_Legs": {
+      "source_slots": [
+        {
+          "link": "DATA",
+          "material": "MI_Peasant"
+        }
+      ],
+      "purple_material": "Lord_R33_Purple_Trousers",
+      "faces": 1112,
+      "vertices": 656
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_l": {
+      "source_slots": [
+        {
+          "link": "DATA",
+          "material": "Lord_R30_Proximal_Shoulder_Leather"
+        }
+      ],
+      "purple_material": "Lord_R33_Purple_Arm_Cloth",
+      "faces": 194,
+      "vertices": 140
+    },
+    "Lord_R30_Proximal_Shoulder_Underlay_r": {
+      "source_slots": [
+        {
+          "link": "DATA",
+          "material": "Lord_R30_Proximal_Shoulder_Leather"
+        }
+      ],
+      "purple_material": "Lord_R33_Purple_Arm_Cloth",
+      "faces": 194,
+      "vertices": 140
+    },
+    "Lord_R32_Elbow_Underlay_l": {
+      "source_slots": [
+        {
+          "link": "DATA",
+          "material": "Lord_R30_Proximal_Shoulder_Leather"
+        }
+      ],
+      "purple_material": "Lord_R33_Purple_Arm_Cloth",
+      "faces": 483,
+      "vertices": 297
+    },
+    "Lord_R32_Elbow_Underlay_r": {
+      "source_slots": [
+        {
+          "link": "DATA",
+          "material": "Lord_R30_Proximal_Shoulder_Leather"
+        }
+      ],
+      "purple_material": "Lord_R33_Purple_Arm_Cloth",
+      "faces": 525,
+      "vertices": 320
+    }
+  },
+  "new_materials": [
+    "Lord_R33_Purple_Trousers",
+    "Lord_R33_Purple_Arm_Cloth"
+  ],
+  "linear_purple": [
+    0.09,
+    0.021,
+    0.14,
+    1.0
+  ],
+  "pants_luminance_reference": 0.00810992455,
+  "pants_luminance_remap": {
+    "floor": 0.55,
+    "amplitude": 0.9,
+    "formula": "floor + amplitude * L / (L + reference)"
+  },
+  "allowed_change": "Five OBJECT material slots and two NEW private material copies; all mesh DATA/source shaders preserved"
+}

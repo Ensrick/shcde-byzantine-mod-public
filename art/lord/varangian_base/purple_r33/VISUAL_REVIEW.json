@@ -1,0 +1,43 @@
+{
+  "status": "SELF-REVIEW COMPLETE; AUTHOR PENDING",
+  "date": "2026-10-11",
+  "reviewer": "Root agent, manual inspection of every decoded native-size contact-sheet frame and all three64-sample stills",
+  "decoded_frames_inspected": 180,
+  "native_carry_frames": [
+    240,
+    358
+  ],
+  "views": [
+    "quarter",
+    "right_quarter",
+    "left_side"
+  ],
+  "sheets": 9,
+  "observations": [
+    "Purple cloth remains present with consistent hue through the entire walk in all three views; no abrupt white/brown substitutions, disappearing pants or opacity holes observed.",
+    "Trouser fold/normal shading remains readable; light/shadow changes follow the preserved motion.",
+    "Purple visible arm cloth stays confined to four underlayers; gloves, gold scale/metal, waist, boots, greaves and red trim retain source appearance.",
+    "Arm/waist/grip silhouettes match the approved fitting; quantitative model/motion preservation is checked separately."
+  ],
+  "inspected_file_sha256": {
+    "quarter.png": "fed49048d7c1b94b759f75624592677431410b99898a81b2867018ae98bcaaff",
+    "quarter_frames_1.jpg": "5386759483f1c299aafadb046a30a7e07ea735b0f8aa528d01678fb1ba5a73fc",
+    "quarter_frames_2.jpg": "e9ed8c093970b7eca876a4efe3d5cc776cf032817fd9ac327882f246eb77279c",
+    "quarter_frames_3.jpg": "eaba543f0ac6548e3b2946c5d7d6e798c42888648d9a2586c15cf48024a7e863",
+    "right_quarter.png": "fb49157d6027ce3499626fc3f3b6b35635bf6653c6dc0b90517587ab6d3f0fd5",
+    "right_quarter_frames_1.jpg": "6853f3ce62b747da3c744bd9bc3667ae29412b31c371bd9b18e85538560ac250",
+    "right_quarter_frames_2.jpg": "1c6b1060295b05b23bd4b8b350db805a61f7657216996fa1dd94016fa4a2f417",
+    "right_quarter_frames_3.jpg": "81dbcfb040bb4ab71f0c7453a59901636bfdf303a2a1f7492451ea9c088895bf",
+    "left_side.png": "c7c69091f884e7bea6c76b332c02a86777611d527763f3d7cda46a2c4db7518d",
+    "left_side_frames_1.jpg": "e9858dc852ffcbc59dbade0a206f2f90a3920e804d26beaf00058590cc483533",
+    "left_side_frames_2.jpg": "f18f09c0f5af8a88aed123fe3dd7dd30736173a6c141cbbdace6ebe0b98f64cf",
+    "left_side_frames_3.jpg": "67a8fdc514fb29477e23c8a82aa1598819df972ab5f8645803bbc3daba520df8",
+    "comparison.jpg": "1ae0c38e48bdf91b27426ef05af47a5860d8894fe2c74b6736dcecc7950cca6d"
+  },
+  "independent_scope": "Separate agent verified exact saved shader graph/slots and all three stills; full temporal review is root self-review.",
+  "limitations": [
+    "Video is lossy at360x432 and stills640x720; not microscopic collision certification.",
+    "Source rear shoulder/trim limits remain; cape hidden exactly as approved fitting source.",
+    "Other actions, sprites, installation and author palette acceptance are not claimed."
+  ]
+}
