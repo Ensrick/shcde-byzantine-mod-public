@@ -1,0 +1,24 @@
+{
+  "recipes": {
+    "finish.py": "e8ff2dfa374605b15e1e71b9d3f71cb14e883e8256977b1dc44ef57d3d0c698b",
+    "prepare.py": "0c9adf0fca36179fa46989177d091c65f9b583503b86901f158e688fb5702630",
+    "render.py": "62f0d0a3155ceb7d0750193ba390bf5915fa77187d17e719853bb55403a0c7bd",
+    "run.ps1": "b71209a2e3c4f45402c61b275f1eeaa197337fc96974a245a02e311af60c9984",
+    "seal.py": "b0bf890497636d988e41fe1f658b472afda3563d84234d66d6cf14f141dede7a",
+    "seam.py": "64c7364c851b7ff6037931d7c290ac0f7ac1a6a00dbb1248eb4e1b5c3848e2ac",
+    "seam_views.py": "5198b699d39405413b92c970dc2f2579e07a8eec9cb1cd9cf13a8f465229a1a3"
+  },
+  "source": {
+    "action": "walk",
+    "scene": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+    "sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+    "receipt": "art/cataphract/review/scale_movement_r92/walk_scene_receipt.json",
+    "author_approval": "art/cataphract/review/scale_movement_r92/author_approval.json",
+    "receipt_sha256": "ff41d1b0c74a8da9de593dfa84d981c0226b5f8dd639a50950e2073b63dd42ed",
+    "approval_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56"
+  },
+  "gif_frames": 32,
+  "gif_total_ms": 800,
+  "complete_walk_facings": 8,
+  "production_promotion": false
+}

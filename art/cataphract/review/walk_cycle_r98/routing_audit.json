@@ -1,0 +1,13 @@
+{
+  "raw_face_major_mismatches": 0,
+  "corrected_formula": "(phase // 2) * 8 + facing",
+  "source_hashes": {
+    "art/hoplite/CARRIER_KNIGHT.md": "1cb01a7e1e3a6724f719c56620338ce43f8d888679e1f42c3d033770211574ee",
+    "runtime/units/src/UnitCatalog.cs": "bd9297e03efbf392ea004166f9c4aa4ccf54fac84f0c34225929970d8db9db17",
+    "runtime/units/src/UnitSprites.cs": "e66fef685f1808e514211cc65d0bcc16256837019dcce335205bc9a0ba7d9cfe",
+    "runtime/shared/HorseCoatState.cs": "71e0f4573c8b2a31246015f3af1a9a05aaaf06e8be3a18e638c32b61c04ea852",
+    "runtime/shared/CataphractVariantState.cs": "d69434d68cc65fde69bebd4844bc574793e4185f6b33c20cb3ddd6c9f7d32661"
+  },
+  "current_runtime_axes": "Four coats, steel/gold, mace/lance; current code has no scale or shield axis. Read-only audit only.",
+  "scope": "Offline mace walk candidate labels only; no native bank assigned or installed."
+}

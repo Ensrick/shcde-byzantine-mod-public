@@ -1,0 +1,2714 @@
+{
+  "source": {
+    "action": "walk",
+    "scene": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+    "sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+    "receipt": "art/cataphract/review/scale_movement_r92/walk_scene_receipt.json",
+    "author_approval": "art/cataphract/review/scale_movement_r92/author_approval.json",
+    "receipt_sha256": "ff41d1b0c74a8da9de593dfa84d981c0226b5f8dd639a50950e2073b63dd42ed",
+    "approval_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56"
+  },
+  "native_phases": 129,
+  "visible_surfaces": 37,
+  "windows": [
+    {
+      "start": 0,
+      "end": 32,
+      "native_seconds": 0.8,
+      "rig_basis_endpoint_max_error": 0.0,
+      "objects": [
+        {
+          "object": "CC0_Eyebrows",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025089732752673267,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "CC0_Eyes",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02508971844378364,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Byzantine_Mail_Front_Slit_Liner",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02629143475330853,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.14566303110568413,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Sphere",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.018363881501403934,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Sphere.001",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.018564467941784638,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_Mace",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.03558007262746809,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_Varangian_Gloved_Hands_R2",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.028080516097284507,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Original_Straps_Stirrups",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026406359679815763,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Team_Saddle_Blanket",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.027185200298660585,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Saddle_Seat",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02633031469209504,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Pommel",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026559859955880512,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Cantle",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.022543618150477448,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Leather_Flap_R",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026380862698468385,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Leather_Flap_L",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026304587143461688,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.04003804666161151,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02593921680217245,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Eye_Blinder_L",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.01867632798773053,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Eye_Blinder_R",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.019125236141692575,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Team_Leather_Bridle",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02595389287492501,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Leather_Reins",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.0414926528309818,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.10018974356216429,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02643624923986783,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025911573092237385,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+          "endpoint_distance_m": 3.725290298461914e-09,
+          "endpoint_rms_m": 7.206898882882449e-11,
+          "ordinary_step_max_m": 0.039402915189099906,
+          "facing_projected_endpoint_px": [
+            1.6896045146028884e-07,
+            1.0685994311643299e-07,
+            1.689603879074145e-07,
+            2.137199146545754e-07,
+            1.6896040061798745e-07,
+            1.0685997153814242e-07,
+            1.6896040061798745e-07,
+            2.1371991465459242e-07
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+          "endpoint_distance_m": 1.1921133589629646e-07,
+          "endpoint_rms_m": 5.268977155827821e-09,
+          "ordinary_step_max_m": 0.039946974592846095,
+          "facing_projected_endpoint_px": [
+            5.92277962141452e-06,
+            5.92277962141452e-06,
+            5.92277962141452e-06,
+            5.922915181512375e-06,
+            5.937014922307271e-06,
+            5.942815874959706e-06,
+            5.937015007571428e-06,
+            5.922915181512375e-06
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.09792528009197209,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.06677771551237854,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_Plume",
+          "endpoint_distance_m": 0.03626301323270404,
+          "endpoint_rms_m": 0.016208738238817532,
+          "ordinary_step_max_m": 0.020923084422888517,
+          "facing_projected_endpoint_px": [
+            1.694445574392903,
+            2.0320566332355314,
+            2.070880164615256,
+            2.0651787741545635,
+            2.0557355419400043,
+            1.7784431330298809,
+            1.381043501833634,
+            1.1109184406831776
+          ],
+          "secondary": true
+        },
+        {
+          "object": "R77_10_00",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02891212379274672,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R77_10_01",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02902875880110239,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R77_10_02",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.027732675348063097,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_R83_Full_Original_Torso",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02738682146004842,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_R83_Full_Original_boots",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02756236728139124,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_Native_Cloth_Cloak_R1",
+          "endpoint_distance_m": 0.029037885094254406,
+          "endpoint_rms_m": 0.008849301366701225,
+          "ordinary_step_max_m": 0.025668355419520814,
+          "facing_projected_endpoint_px": [
+            1.2233703524732709,
+            1.321734767813075,
+            1.3912459743559955,
+            1.6623802634966198,
+            1.532499398441465,
+            1.4688464786577757,
+            1.6523343184565507,
+            1.5261616285192463
+          ],
+          "secondary": true
+        },
+        {
+          "object": "R92_Cataphract_Cloak_Brooch",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025130140749077375,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_Helmet",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02508897985247663,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        }
+      ]
+    },
+    {
+      "start": 32,
+      "end": 64,
+      "native_seconds": 0.8,
+      "rig_basis_endpoint_max_error": 0.0,
+      "objects": [
+        {
+          "object": "CC0_Eyebrows",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025089732752673267,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "CC0_Eyes",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02508971844378364,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Byzantine_Mail_Front_Slit_Liner",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02629143475330853,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.14566303110568413,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Sphere",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.018363881501403934,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Sphere.001",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.018564467941784638,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_Mace",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.03558007262746809,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_Varangian_Gloved_Hands_R2",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.028080516097284507,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Original_Straps_Stirrups",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026406359679815763,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Team_Saddle_Blanket",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.027185200298660585,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Saddle_Seat",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02633031469209504,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Pommel",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026559859955880512,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Cantle",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.022543618150477448,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Leather_Flap_R",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026380862698468385,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Leather_Flap_L",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026304587143461688,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.04003804666161151,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02593921680217245,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Eye_Blinder_L",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.01867632798773053,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Eye_Blinder_R",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.019125236141692575,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Team_Leather_Bridle",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02595389287492501,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Leather_Reins",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.0414926528309818,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.10018974356216429,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02643624923986783,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025911573092237385,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.039402915189099906,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.039946974592846095,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.09792528009197209,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.06677771551237854,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_Plume",
+          "endpoint_distance_m": 0.16739818506763185,
+          "endpoint_rms_m": 0.09148775285007384,
+          "ordinary_step_max_m": 0.021219047293019586,
+          "facing_projected_endpoint_px": [
+            8.141811216169831,
+            4.888498956032596,
+            6.947642663341881,
+            9.538321967841727,
+            8.180605885971138,
+            5.210161146079224,
+            7.1648161509029284,
+            9.545446649353629
+          ],
+          "secondary": true
+        },
+        {
+          "object": "R77_10_00",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02891212379274672,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R77_10_01",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02902875880110239,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R77_10_02",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.027732675348063097,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_R83_Full_Original_Torso",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02738682146004842,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_R83_Full_Original_boots",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02756236728139124,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_Native_Cloth_Cloak_R1",
+          "endpoint_distance_m": 0.040712262142737606,
+          "endpoint_rms_m": 0.010448732064533008,
+          "ordinary_step_max_m": 0.026375421304432493,
+          "facing_projected_endpoint_px": [
+            2.051585966950611,
+            2.172031696699904,
+            2.0727360894153235,
+            2.224240438449442,
+            2.3046541246896886,
+            2.2924947279306824,
+            2.179779538669455,
+            1.8715310820891706
+          ],
+          "secondary": true
+        },
+        {
+          "object": "R92_Cataphract_Cloak_Brooch",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025130140749077375,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_Helmet",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02508897985247663,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        }
+      ]
+    },
+    {
+      "start": 64,
+      "end": 96,
+      "native_seconds": 0.8,
+      "rig_basis_endpoint_max_error": 0.0,
+      "objects": [
+        {
+          "object": "CC0_Eyebrows",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025089732752673267,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "CC0_Eyes",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02508971844378364,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Byzantine_Mail_Front_Slit_Liner",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02629143475330853,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.14566303110568413,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Sphere",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.018363881501403934,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Sphere.001",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.018564467941784638,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_Mace",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.03558007262746809,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_Varangian_Gloved_Hands_R2",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.028080516097284507,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Original_Straps_Stirrups",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026406359679815763,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Team_Saddle_Blanket",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.027185200298660585,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Saddle_Seat",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02633031469209504,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Pommel",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026559859955880512,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Cantle",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.022543618150477448,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Leather_Flap_R",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026380862698468385,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Leather_Flap_L",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026304587143461688,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.04003804666161151,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02593921680217245,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Eye_Blinder_L",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.01867632798773053,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Eye_Blinder_R",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.019125236141692575,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Team_Leather_Bridle",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02595389287492501,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Leather_Reins",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.0414926528309818,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.10018974356216429,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02643624923986783,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025911573092237385,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.039402915189099906,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.039946974592846095,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.09792528009197209,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.06677771551237854,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_Plume",
+          "endpoint_distance_m": 0.05084521977463335,
+          "endpoint_rms_m": 0.022499081341326062,
+          "ordinary_step_max_m": 0.022847538348451987,
+          "facing_projected_endpoint_px": [
+            2.705839486819475,
+            2.520726421655832,
+            2.8605589586726543,
+            2.7197581239547732,
+            1.7547402422526126,
+            0.9523713028694029,
+            2.327463609065864,
+            2.896837330946476
+          ],
+          "secondary": true
+        },
+        {
+          "object": "R77_10_00",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02891212379274672,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R77_10_01",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02902875880110239,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R77_10_02",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.027732675348063097,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_R83_Full_Original_Torso",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02738682146004842,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_R83_Full_Original_boots",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02756236728139124,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_Native_Cloth_Cloak_R1",
+          "endpoint_distance_m": 0.04450288191584318,
+          "endpoint_rms_m": 0.01817099380156506,
+          "ordinary_step_max_m": 0.02655140595383599,
+          "facing_projected_endpoint_px": [
+            2.0000514438370804,
+            1.962690357221531,
+            2.1062047183501833,
+            2.2127198944467112,
+            2.541812483094223,
+            2.528859356722667,
+            2.548604520709577,
+            2.4571629550034246
+          ],
+          "secondary": true
+        },
+        {
+          "object": "R92_Cataphract_Cloak_Brooch",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025130140749077375,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_Helmet",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02508897985247663,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        }
+      ]
+    },
+    {
+      "start": 96,
+      "end": 128,
+      "native_seconds": 0.8,
+      "rig_basis_endpoint_max_error": 0.0,
+      "objects": [
+        {
+          "object": "CC0_Eyebrows",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025089732752673267,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "CC0_Eyes",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02508971844378364,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Byzantine_Mail_Front_Slit_Liner",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02629143475330853,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Body_CC0_Gaits_PROOF",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.14566303110568413,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Sphere",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.018363881501403934,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Kenchoo_Sphere.001",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.018564467941784638,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_Mace",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.03558007262746809,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_Varangian_Gloved_Hands_R2",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.028080516097284507,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Original_Straps_Stirrups",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026406359679815763,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Team_Saddle_Blanket",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.027185200298660585,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Saddle_Seat",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02633031469209504,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Pommel",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026559859955880512,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Cantle",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.022543618150477448,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Leather_Flap_R",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026380862698468385,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Curved_Leather_Flap_L",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.026304587143461688,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.04003804666161151,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02593921680217245,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Eye_Blinder_L",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.01867632798773053,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Eye_Blinder_R",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.019125236141692575,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Team_Leather_Bridle",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02595389287492501,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R10_Leather_Reins",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.0414926528309818,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.10018974356216429,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02643624923986783,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025911573092237385,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.039402915189099906,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.039946974592846095,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.09792528009197209,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.06677771551237854,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R50_Physics_Cataphract_Plume",
+          "endpoint_distance_m": 0.14306401851985232,
+          "endpoint_rms_m": 0.07530745360520824,
+          "ordinary_step_max_m": 0.024514544653584037,
+          "facing_projected_endpoint_px": [
+            7.262371196894495,
+            4.182317818636538,
+            5.007218256226295,
+            7.898410895418447,
+            7.579008074043603,
+            5.071441040173609,
+            5.977331958006156,
+            8.073605342300267
+          ],
+          "secondary": true
+        },
+        {
+          "object": "R77_10_00",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02891212379274672,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R77_10_01",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02902875880110239,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R77_10_02",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.027732675348063097,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_R83_Full_Original_Torso",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02738682146004842,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_R83_Full_Original_boots",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02756236728139124,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_Native_Cloth_Cloak_R1",
+          "endpoint_distance_m": 0.03992521219098384,
+          "endpoint_rms_m": 0.01816919170234808,
+          "ordinary_step_max_m": 0.026998417963338323,
+          "facing_projected_endpoint_px": [
+            1.8367885102388475,
+            1.8348440914721345,
+            1.8656196173822137,
+            2.2518223687815566,
+            2.2704686754820953,
+            2.256473266736849,
+            2.2769108369187223,
+            1.9634701262703282
+          ],
+          "secondary": true
+        },
+        {
+          "object": "R92_Cataphract_Cloak_Brooch",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.025130140749077375,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        },
+        {
+          "object": "R92_Cataphract_Helmet",
+          "endpoint_distance_m": 0.0,
+          "endpoint_rms_m": 0.0,
+          "ordinary_step_max_m": 0.02508897985247663,
+          "facing_projected_endpoint_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "secondary": false
+        }
+      ]
+    }
+  ],
+  "full128_endpoint": [
+    {
+      "object": "CC0_Eyebrows",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "CC0_Eyes",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Byzantine_Mail_Front_Slit_Liner",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Kenchoo_Sphere",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Kenchoo_Sphere.001",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_Mace",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_Varangian_Gloved_Hands_R2",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Original_Straps_Stirrups",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Team_Saddle_Blanket",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Saddle_Seat",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Pommel",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Cantle",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Leather_Flap_R",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Leather_Flap_L",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R10_Eye_Blinder_L",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R10_Eye_Blinder_R",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R10_Team_Leather_Bridle",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R10_Leather_Reins",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+      "endpoint_distance_m": 3.725290298461914e-09
+    },
+    {
+      "object": "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+      "endpoint_distance_m": 1.1921133589629646e-07
+    },
+    {
+      "object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R50_Physics_Cataphract_Plume",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R77_10_00",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R77_10_01",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R77_10_02",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R92_Cataphract_R83_Full_Original_Torso",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R92_Cataphract_R83_Full_Original_boots",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R92_Cataphract_Native_Cloth_Cloak_R1",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R92_Cataphract_Cloak_Brooch",
+      "endpoint_distance_m": 0.0
+    },
+    {
+      "object": "R92_Cataphract_Helmet",
+      "endpoint_distance_m": 0.0
+    }
+  ],
+  "scope": "Read-only actual source surfaces and native bones. Does not alter/re-time physics, certify contact/anatomy, or assign game cadence. One-gait truncation cannot be promoted while secondary endpoints differ."
+}

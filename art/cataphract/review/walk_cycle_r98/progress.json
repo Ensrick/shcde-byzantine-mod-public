@@ -1,0 +1,15 @@
+{
+  "stage": "single_gait_self_reviewed_seam_blocked",
+  "job": null,
+  "completed": [
+    "129 native phases/all37 visible surfaces and bones audited",
+    "256 source-frozen one-gait sprites/masks/shadows checked and visually inspected",
+    "32 actual native seam views inspected;800ms review timing verified"
+  ],
+  "pending": [
+    "Preserve full3.2second native secondary-motion cycle through an explicitly reviewed production route, or obtain approval for a new one-gait secondary solve",
+    "R97 rest fitting author verdict/physics/contact gaps",
+    "Complete source/loadout/atlas and author game QA"
+  ],
+  "limits": "Read-only original source diagnostic; no new approved motion or runtime/deployment. Source physics unchanged."
+}

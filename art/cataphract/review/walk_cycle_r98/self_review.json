@@ -1,0 +1,32 @@
+{
+  "status": "DIAGNOSTIC self-reviewed; production seam BLOCKED",
+  "reviewer": "Sol, same-agent visual self-review; no independent or author verdict",
+  "walk_sprite_poses_inspected": 256,
+  "seam_native_views_inspected": 32,
+  "opened_pages": [
+    "_work/audit/walk_00.jpg",
+    "_work/audit/walk_08.jpg",
+    "_work/audit/walk_16.jpg",
+    "_work/audit/walk_24.jpg",
+    "seam_source_vs_reset.png",
+    "team_mask_check.png"
+  ],
+  "observations": "All32 gait phases across8 native facings inspected at original image resolution, including complete support/leg reversal and return. Horse/rider/armor, cape, plume, held mace and floral round shield remain coherently attached in these views. Shadow remains underneath each facing. No horse arrow or death-only equipment appeared. Fixed white shield flower survives diagnostic red/blue/green tinting; shadow-only pixels are untinted. Actual native30/31/32 continuation versus reset0 inspected across all8 facings: the long cape/plume cycle differs at the reset, so the one-gait actor is not promoted as a seamless loop. No assertion of interactive GIF playback.",
+  "measurement_evidence": [
+    "seam_receipt.json",
+    "render_receipt.json",
+    "finish_receipt.json",
+    "routing_audit.json",
+    "seam_media_receipt.json"
+  ],
+  "limits": [
+    "Original approved source geometry, original fist poses and physics preserved; no attachment or cloth correction was attempted.",
+    "The snapshot rigid-facing and canvas checks do not establish anatomical validity, positive hand grip or continuous collision clearance. Source contact limitations remain inherited; no fresh contact solver/gate was run.",
+    "Only steel/full-scale/mace/darkerBlack/white-flower small-round assembly is sampled. Other appearances/loadouts and complete bank coverage remain open.",
+    "Source single-gait duration800ms is not actual native game movement cadence or acceptance. Cape/plume preserve3200ms source loop; production bank/clock routing needs a separate reviewed implementation.",
+    "GIF time resolution uses alternating20/30ms; it is not an exact uniform40fps playback clock.",
+    "Team tint/neutral brightness/shadow choices remain uncalibrated in-game export settings; no author verdict or install."
+  ],
+  "installed": false,
+  "author_status": "PENDING; no new author approval inferred"
+}

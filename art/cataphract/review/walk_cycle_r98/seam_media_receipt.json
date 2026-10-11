@@ -1,0 +1,64 @@
+{
+  "sheet": "seam_source_vs_reset.png",
+  "sha256": "1479c5470bb186ce96daa352bf7413f5d5008318acbac27ebe51c9b36d8524c3",
+  "native_views": 32,
+  "prior_r96_frame32_inputs": [
+    {
+      "source_native_frame": 32,
+      "facing": 0,
+      "image": "art/cataphract/review/sprite_pilot_r96/_work/frames/walk/walk_f0_p08.png",
+      "sha256": "5fdcd311b43eaa9d9439d673ec41b9a3420799bf093d4861ad601d4d0da3cfa4",
+      "mask_sha256": "899c1b0a017044dcdd4ca5cd542a9ded15891f662d365b2ebcd7182fdae31d97"
+    },
+    {
+      "source_native_frame": 32,
+      "facing": 1,
+      "image": "art/cataphract/review/sprite_pilot_r96/_work/frames/walk/walk_f1_p08.png",
+      "sha256": "d6c19ee0a3fcd75f66dc8f06ae101592f08dd0ee4cf5f91d4a2931123183127e",
+      "mask_sha256": "08ac483779936e9e8d10912fd2fc930877be8e6e748899828b1a21b9c9b29060"
+    },
+    {
+      "source_native_frame": 32,
+      "facing": 2,
+      "image": "art/cataphract/review/sprite_pilot_r96/_work/frames/walk/walk_f2_p08.png",
+      "sha256": "740b5e337fc4bb7d56588de0f1f85f1326f5de3f9ba34941eae4de12e78bb14d",
+      "mask_sha256": "9b3cd9309322584b4e032aa8087099c91b54f9a58a4e21b110db147397b9c71f"
+    },
+    {
+      "source_native_frame": 32,
+      "facing": 3,
+      "image": "art/cataphract/review/sprite_pilot_r96/_work/frames/walk/walk_f3_p08.png",
+      "sha256": "cea9f636a6b69e7fb6bcfa85a636bede1a4ca60bb6a0d915dc15342e6160a64d",
+      "mask_sha256": "2af04ef42f14ae113f473bf6c3175a2a3523a341ae99dae04b73b3c0a0fe9662"
+    },
+    {
+      "source_native_frame": 32,
+      "facing": 4,
+      "image": "art/cataphract/review/sprite_pilot_r96/_work/frames/walk/walk_f4_p08.png",
+      "sha256": "533662826f6ab0ac4884e24eef9da38c9f9b02d6bea8b9fde61f9cc1587ea031",
+      "mask_sha256": "e3f1cf31c6f110c65eb84b19c4e0607a9d98bf0fa51f4605d2d37c97aa435377"
+    },
+    {
+      "source_native_frame": 32,
+      "facing": 5,
+      "image": "art/cataphract/review/sprite_pilot_r96/_work/frames/walk/walk_f5_p08.png",
+      "sha256": "8dbf357461b84e67bcf4b6908225f8882108052bf7631740e9c48abe300b4ea7",
+      "mask_sha256": "a9763aa8bcf33ece73aae470855747a0bfbeec06b50fde42338434c61c9b5ab3"
+    },
+    {
+      "source_native_frame": 32,
+      "facing": 6,
+      "image": "art/cataphract/review/sprite_pilot_r96/_work/frames/walk/walk_f6_p08.png",
+      "sha256": "1344c283889a84ec2f97a36f2f984c35dd063c792421bf2ee41e2da9312a97ed",
+      "mask_sha256": "a7ec3d330f68f57b1c48337b3f117fcf3cb074880406f41262a5617f020b6d08"
+    },
+    {
+      "source_native_frame": 32,
+      "facing": 7,
+      "image": "art/cataphract/review/sprite_pilot_r96/_work/frames/walk/walk_f7_p08.png",
+      "sha256": "ac443bff8957ae5a3b5c3ca1095c074599a2245669cc95ba68a7387d137a5802",
+      "mask_sha256": "0fb66cec181fafa28dd3601e982755f4f5b28168ef88fa4eb8a86ee66bcad560"
+    }
+  ],
+  "scope": "Exact prior native-frame32 images from same approved source/config compared with new native30/31 and reset0. Recolor/alpha composition/captions only; no model/image retouch or fresh physics."
+}

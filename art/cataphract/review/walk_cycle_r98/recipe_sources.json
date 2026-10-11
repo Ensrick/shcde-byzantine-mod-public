@@ -1,0 +1,19 @@
+{
+  "parent_recipe_folder": "art/cataphract/review/sprite_pilot_r96",
+  "parent_hashes": {
+    "render.py": "f25384a324fddaadb5838fcb1c8c744dd5a94748d984f309cdf4d3adbc4ad355",
+    "finish.py": "85e58b776326615bffb0eb440bc4705be4741ab23ad79ed8286f5e8723c7a150",
+    "sprite_config.json": "c726f58e9b9b6bcf46d1f49c0981c62a43bfdba9ddc5200a31f21d1963141b34",
+    "approved_sources.json": "b47d62899284072da2282c9c31cb85be8f9ee7bbe4c2c7aee7a963f3f0a99392"
+  },
+  "changes": "Native sample frames0..31 instead of0,4..124; correct phase-major labels directly; review timing800ms instead of3200ms. No 3D/source/physics changes.",
+  "source": {
+    "action": "walk",
+    "scene": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+    "sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+    "receipt": "art/cataphract/review/scale_movement_r92/walk_scene_receipt.json",
+    "author_approval": "art/cataphract/review/scale_movement_r92/author_approval.json",
+    "receipt_sha256": "ff41d1b0c74a8da9de593dfa84d981c0226b5f8dd639a50950e2073b63dd42ed",
+    "approval_sha256": "c33123b4ec7df3e21da9f34b09342a41ad91e06f69940d87f0992e026fae7b56"
+  }
+}
