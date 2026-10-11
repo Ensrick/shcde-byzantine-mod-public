@@ -1,0 +1,108 @@
+{
+  "routes": [
+    {
+      "id": "varangian_danish_horizontal",
+      "unit": "varangian",
+      "loadout": "Danish two-handed axe, back shield",
+      "scope": "Horizontal full-body strike fitting",
+      "authorities": [
+        "art/varangian/review/REVIEW_GATE.md",
+        "art/varangian/review/danish_horizontal_full_body_r14/README.md"
+      ],
+      "scene": null,
+      "actions": [],
+      "status": "Active fitting; manifest absent at inspection; not complete",
+      "warnings": [
+        "R13 rejected; do not promote it by its numeric passes",
+        "Preserve separate R9 overhead",
+        "Static cloak still provisional"
+      ],
+      "authority_checks": [
+        {
+          "path": "art/varangian/review/REVIEW_GATE.md",
+          "exists": true,
+          "snapshot_unchanged": false
+        },
+        {
+          "path": "art/varangian/review/danish_horizontal_full_body_r14/README.md",
+          "exists": true,
+          "snapshot_unchanged": false
+        }
+      ],
+      "must_refresh": true
+    },
+    {
+      "id": "varangian_danish_overhead",
+      "unit": "varangian",
+      "loadout": "Danish two-handed axe, back shield",
+      "scope": "Overhead chop",
+      "authorities": [
+        "art/varangian/review/REVIEW_GATE.md",
+        "art/varangian/review/danish_overhead_extension_r9/README.md",
+        "art/varangian/review/danish_overhead_extension_r9/manifest.json"
+      ],
+      "scene": "art/varangian/review/danish_overhead_extension_r9/Varangian_Overhead_R9.blend",
+      "actions": [
+        "Varangian_R9_Danish_Overhead_Step_Chop",
+        "Varangian_R9_Coordinated_Cutting_Plane"
+      ],
+      "status": "Shown motion accepted in principle; equipment and cloth fitting pending",
+      "warnings": [
+        "Not a complete collision-free action",
+        "Separate body and weapon tracks must remain synchronized"
+      ],
+      "scene_exists_at_snapshot": true,
+      "authority_checks": [
+        {
+          "path": "art/varangian/review/REVIEW_GATE.md",
+          "exists": true,
+          "snapshot_unchanged": false
+        },
+        {
+          "path": "art/varangian/review/danish_overhead_extension_r9/README.md",
+          "exists": true,
+          "snapshot_unchanged": true
+        },
+        {
+          "path": "art/varangian/review/danish_overhead_extension_r9/manifest.json",
+          "exists": true,
+          "snapshot_unchanged": true
+        }
+      ],
+      "must_refresh": true
+    },
+    {
+      "id": "varangian_one_handed",
+      "unit": "varangian",
+      "loadout": "Sword or one-handed axe and shield",
+      "scope": "Rest, inspection and alert source selection",
+      "authorities": [
+        "art/varangian/review/REVIEW_GATE.md",
+        "art/varangian/collaboration/START_HERE.md"
+      ],
+      "scene": null,
+      "actions": [],
+      "status": "Resolve specific loadout/action and scoped verdict",
+      "warnings": [
+        "Do not substitute newer Danish scenes for one-handed actions",
+        "Collaborator table is historical for later Danish revisions",
+        "Approval of axe inspection does not automatically approve sword clearance"
+      ],
+      "authority_checks": [
+        {
+          "path": "art/varangian/review/REVIEW_GATE.md",
+          "exists": true,
+          "snapshot_unchanged": false
+        },
+        {
+          "path": "art/varangian/collaboration/START_HERE.md",
+          "exists": true,
+          "snapshot_unchanged": false
+        }
+      ],
+      "must_refresh": true
+    }
+  ],
+  "refresh_rule": "Read current user direction and each authority file before choosing a source. Compare current file stat and SHA-256 with snapshot evidence; a changed, missing or unrecorded entry requires reinspection. Resolve by unit, loadout and action. Hash the selected actual scene and all adapter dependencies into the correction case. Never choose by highest revision filename or modification time alone.",
+  "conflict_rule": "Compare the chosen action-specific record with current unit notes and explicit author verdict. Historical CURRENT files can cover only geometry or a material. If pointers differ, report their scope and dates, resolve from newer explicit action evidence, and record source_reason. If still ambiguous, prepare read-only inspection; do not overwrite a scene or silently replace an accepted action."
+}
