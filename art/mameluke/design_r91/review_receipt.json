@@ -1,0 +1,38 @@
+{
+  "scene_sha256": "5e59004ffd916bf8bd56e2b67a6f61a2ac5f981c6e8599f27ccbdc13e3cdf708",
+  "source_sha256": "db00b5206c026c356da24b050025923e6ebdc6cf8e3eba491af0b5bdade679fc",
+  "reviewer": "Sol single-agent self-review, not independent",
+  "date": "2026-10-10",
+  "all_original_anatomy_and_five_trial_views_opened": true,
+  "source_selection_proof_opened": true,
+  "all_final_frames_and_compositions_opened": true,
+  "observations": [
+    "Both saved native true sides show caps seated higher against the unchanged neck/head; upper coat follows rather than isolated collar raising.",
+    "Matched original/pre-fit/fitted quarter comparison keeps the same head/pose; no new shoulder-scale distortion apparent in shown static views.",
+    "Original worn scale textures and finishing retained, lower outfit/horse unchanged.",
+    "Inherited dark underarm/rear sleeve interfaces remain visible; these and elevated shoulder clearance still require complete-action review."
+  ],
+  "checks": {
+    "other_meshes_exact": 124,
+    "rigs_exact": 2,
+    "actions_exact": 24,
+    "materials_exact": 269,
+    "packed_images_exact": 97,
+    "object_states_exact": 145,
+    "changed_torso_vertices": 1941,
+    "unchanged_torso_vertices": 4053,
+    "topology_uv_weights_exact": true
+  },
+  "coverage": "Static representative ruddy/gold equipped pose, original-vs-scale actual anatomy, five native in-memory views, four fresh saved native views and four compositions. 61 active-idle integer-phase finite/topology checks only; no all-action contact certificate.",
+  "dependency_sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r91\\fit.py": "23f244608af864340b1bd060239fc5000a5d2e6f4e2a087e28f2f6fffa9537ad",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r91\\build.py": "06b15d756ab67c7c2fd07d6b82a78dc768a94955eeae0ebbae7bdea59c5cedae",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r91\\render.py": "91f51e761785e45ce0ed3b293b3ec3c9e84681e12564eb174f6ec8bd2d4cc4f2",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r88\\guard.py": "2d65bba42ba12ead8a6d6d37642d6773ecb8e99b7e594da4c6cc312a0c80b56b",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r89\\palettes.py": "52d4cd254c9efcedcb8e1673dcdb726b2f821db8ed034c160e1085cc4e088a4d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r74\\idle.py": "e5762563394862577f2ed0dd1d8ab3ce223df1d3e025e8328df5f227905a9185",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e"
+  },
+  "author_review": "pending",
+  "installed": false
+}
