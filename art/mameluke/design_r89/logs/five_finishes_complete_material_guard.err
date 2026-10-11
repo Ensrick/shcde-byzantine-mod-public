@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r89\build.py", line 101, in <module>
+    p.apply(registry,p.DEFAULT);checks=verify(p.DEFAULT)
+                                       ^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r89\build.py", line 96, in verify
+    if z['object']==n:expected['materials'][z['slot']]=['OBJECT',z['material']]
+                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+IndexError: list assignment index out of range
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r89\build.py', exiting.

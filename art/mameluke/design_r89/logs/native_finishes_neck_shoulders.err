@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r89\render.py", line 19, in <module>
+    rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];anchor=rig.matrix_world@rig.pose.bones['head'].head
+                                                                            ~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'bpy_prop_collection[key]: key "head" not found'
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r89\render.py', exiting.

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r89\build.py", line 11, in <module>
+    actions=g.actions();original_materials={m.name:g.material(m) for m in bpy.data.materials}
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r89\build.py", line 11, in <dictcomp>
+    actions=g.actions();original_materials={m.name:g.material(m) for m in bpy.data.materials}
+                                                   ^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r88\guard.py", line 39, in material
+    for n in m.node_tree.nodes:
+             ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'nodes'
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r89\build.py', exiting.
