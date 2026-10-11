@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\trial.py", line 6, in <module>
+    out=assembly.apply();print('## R92 complete source assembly',json.dumps({k:v for k,v in out.items() if k not in ['lower_neck_changed','lower_neck_original','reparented_objects','retargeted_skin_objects']}),flush=True)
+        ^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\assembly.py", line 44, in apply
+    assert all(n in nr.data.bones and np.max(np.abs(np.array(r.data.bones[n].matrix_local)-np.array(nr.data.bones[n].matrix_local)))<2e-6 for n in names)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\trial.py', exiting.

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\trial.py", line 6, in <module>
+    out=assembly.apply();print('## R92 complete source assembly',json.dumps({k:v for k,v in out.items() if k not in ['lower_neck_changed','lower_neck_original','reparented_objects','retargeted_skin_objects']}),flush=True)
+        ^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\assembly.py", line 45, in apply
+    assert not incompatible,('Actual weighted bind incompatibility',o.name,incompatible)
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('Actual weighted bind incompatibility', 'Male_Peasant_Arms', {'MAM_R19_ARM_L_Twist': None})
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\trial.py', exiting.

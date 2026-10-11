@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\build.py", line 48, in <module>
+    checks=verify();O=Path('C:/Users/danjo/AppData/Local/CodexArt/shcde-mameluke-design/design_r92');dest=O/'Mameluke_R92_Original_Cataphract_Assembly_Neck_Fit.blend';assert not dest.exists()
+           ^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\build.py", line 38, in verify
+    assert json.loads(json.dumps({n:c.state(bpy.data.objects[n]) for n in states}))==expected,'Unscoped attachment/state change'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unscoped attachment/state change
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r92\build.py', exiting.
