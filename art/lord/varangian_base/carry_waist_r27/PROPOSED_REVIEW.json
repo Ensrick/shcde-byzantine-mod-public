@@ -1,0 +1,219 @@
+{
+  "status": "PROPOSED STATIC CARRY AND WAIST; AUTHOR REVIEW PENDING",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_waist_r27\\candidate_v7\\Lord_R27_Carry_Waist.blend",
+  "candidate_sha256": "953f1d25c9faa6f2d8ac28a27b715d6ecf61f523de43147990416539aff729ee",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\Lord_R26_Original_Arms_Bound.blend",
+  "source_sha256": "9bd055efbb5cd8a95fe2385a18448a763bb57b1cf90ea504046f8a0050fcb3c6",
+  "authority": "art/lord/varangian_base/arm_reset_r26/PROPOSED_REVIEW.json",
+  "changes": [
+    "Coupled lower two-hand carry; bent elbows down/out, near-body rigid mace.",
+    "Original waist-pad/belt lumbar binding, single-user data protects old collider clones."
+  ],
+  "checks": {
+    "candidate": "C:\\CodexArtBackups\\lord-varangian\\carry_waist_r27\\candidate_v7\\Lord_R27_Carry_Waist.blend",
+    "candidate_sha256": "953f1d25c9faa6f2d8ac28a27b715d6ecf61f523de43147990416539aff729ee",
+    "source_guard": {
+      "status": "PASS R26 source arm/rig/fist guard",
+      "wrist_delta_from_original_bind_deg": {
+        "r": 0.0,
+        "l": 0.0
+      },
+      "coverage": "Original mesh/UV/weights, bind matrices, fingers, native hierarchy/constraints/raw bounds/no stretching, neutral wrist. Equipment/contact/complete action/cloth still require separate checks."
+    },
+    "contacts": {
+      "l/forearm": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "l/bracer": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "r/forearm": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "r/bracer": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      }
+    },
+    "waist": {
+      "Lord_R14_Waist_Cushion": {
+        "raw_mesh_and_uv_unchanged": true,
+        "weights": "spine_01=1, no thigh/arm influence",
+        "vertices": 463
+      },
+      "Lord_R14_Belt": {
+        "raw_mesh_and_uv_unchanged": true,
+        "weights": "spine_01=1, no thigh/arm influence",
+        "vertices": 428
+      }
+    },
+    "elbows": {
+      "l": {
+        "upperarm": [
+          0.19857551157474518,
+          0.13164867460727692,
+          1.2640811204910278
+        ],
+        "lowerarm": [
+          0.18199661374092102,
+          -0.027527444064617157,
+          1.0940004587173462
+        ],
+        "hand": [
+          0.13260117173194885,
+          -0.23878832161426544,
+          1.0399463176727295
+        ]
+      },
+      "r": {
+        "upperarm": [
+          -0.158358633518219,
+          0.13164864480495453,
+          1.2640811204910278
+        ],
+        "lowerarm": [
+          -0.18563103675842285,
+          -0.07326579838991165,
+          1.1554263830184937
+        ],
+        "hand": [
+          -0.22655341029167175,
+          -0.2913567125797272,
+          1.127955436706543
+        ]
+      }
+    },
+    "samples": [
+      {
+        "frame": 240,
+        "pair_error": 0.0,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 2.384185791015625e-07,
+          "Lord_R14_Belt": 1.7881393432617188e-07
+        }
+      },
+      {
+        "frame": 241,
+        "pair_error": 1.6242265701293945e-06,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 3.5762786865234375e-07,
+          "Lord_R14_Belt": 2.980232238769531e-07
+        }
+      },
+      {
+        "frame": 260,
+        "pair_error": 6.407499313354492e-07,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 1.1920928955078125e-07,
+          "Lord_R14_Belt": 2.384185791015625e-07
+        }
+      },
+      {
+        "frame": 280,
+        "pair_error": 2.294778823852539e-06,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 2.384185791015625e-07,
+          "Lord_R14_Belt": 2.384185791015625e-07
+        }
+      },
+      {
+        "frame": 300,
+        "pair_error": 1.817941665649414e-06,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 2.384185791015625e-07,
+          "Lord_R14_Belt": 2.384185791015625e-07
+        }
+      },
+      {
+        "frame": 320,
+        "pair_error": 8.344650268554688e-07,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 2.384185791015625e-07,
+          "Lord_R14_Belt": 2.384185791015625e-07
+        }
+      },
+      {
+        "frame": 340,
+        "pair_error": 8.344650268554688e-07,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 2.384185791015625e-07,
+          "Lord_R14_Belt": 2.384185791015625e-07
+        }
+      },
+      {
+        "frame": 360,
+        "pair_error": 0.0,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 2.384185791015625e-07,
+          "Lord_R14_Belt": 1.7881393432617188e-07
+        }
+      },
+      {
+        "frame": 240,
+        "pair_error": 0.0,
+        "waist_rigid_error_m": {
+          "Lord_R14_Waist_Cushion": 2.384185791015625e-07,
+          "Lord_R14_Belt": 1.7881393432617188e-07
+        }
+      }
+    ],
+    "static_contact_pass": true,
+    "rejection_tests": [
+      {
+        "case": "reintroduced thigh weight",
+        "rejected": true,
+        "reason": "Waist must not inherit limb weights"
+      },
+      {
+        "case": "hand_l unsafe rotation",
+        "rejected": true,
+        "reason": "Raw pose outside bound hand_l"
+      },
+      {
+        "case": "Lord_R26_L_Elbow unsafe rotation",
+        "rejected": true,
+        "reason": "Raw pose outside bound Lord_R26_L_Elbow"
+      }
+    ],
+    "preserved": {
+      "body_pose": true,
+      "all_actions": true,
+      "all_raw_meshes_uv_material_assignments": true,
+      "other_skin_weights": true
+    },
+    "rejected_baseline_waist_nonrigid_displacement_mm": {
+      "Lord_R14_Waist_Cushion": 123.4360933303833,
+      "Lord_R14_Belt": 40.88020324707031
+    },
+    "scope": "Static carry review. Contact means surface crossing only, not containment or complete animation. Binding sampled on retained old body walk. Cape hidden; new arm motion and cloth not approved."
+  },
+  "media": {
+    "source": "C:\\CodexArtBackups\\lord-varangian\\carry_waist_r27\\candidate_v7\\Lord_R27_Carry_Waist.blend",
+    "source_sha256": "953f1d25c9faa6f2d8ac28a27b715d6ecf61f523de43147990416539aff729ee",
+    "frame": 240,
+    "views": {
+      "front": "2ac935de51c7e003ab6cfb417b2b2f1613df4d53c6776bb2c9b3c3b21d5f137d",
+      "quarter": "1ea9fdcd0c1007e45b407e0a20786acd2ac85edbb7387948b42f1ee9537f4f54",
+      "left_side": "14002c3aeb33a6ea291b604c82b014bb21633044606c83a2d005f9031e7580aa",
+      "waist": "0778d1b45af474f7e447d65f8c9fe0fcd2d0405b4d4a00e2da46b78841edcd3b"
+    },
+    "renderer": "Cycles,8 samples,denoised,800x800, fixed orthographic cameras",
+    "scope": "Actual model, cape hidden for arm/waist review. Static pose only."
+  },
+  "recipes": {
+    "audit.py": "4d91c3a8da58d4f30bfe49147662f520d2e072c3d13c648699cdcfb844e60a0b",
+    "build.py": "5e66c763f52d346d02e5c63536465e886c2d087f30a93464100908ab9e0a5113",
+    "compare_mount.py": "17232386ebc6e322de0ff04cdec2ac7c8d4b9deacaadf03e78187b921cf2c9e1",
+    "freeze.py": "2938edfa7f28debb30c80072f0e2a088d0c9d1118931677c9df05eb96fcf844f",
+    "inspect.py": "9d4f9e151c9a51b407e28204c0ed7fac123e9dab3946c7f7c2f9f9104f764535",
+    "render.py": "656d31221b2ba56960ee042d232284dacb5d350245dbca8ff50be2fb98df774b"
+  },
+  "limits": "Static review only. Surface crossing checks are not containment/all armor checks. Old body action retained as binding probe; new arm animation and equipped cape solve remain open. Cape hidden for review. No sprites, export, installation, game launch or desktop input."
+}
