@@ -1,6 +1,6 @@
 # Rawhide native-good candidate
 
-Status: **PROPOSED**, pending installation and the author's in-game QA. This is an isolated first slice of `S-LIVESTOCK`; it does not enable pigs, sheep, Butchers or Hunter rawhide. Do not represent a successful compile as a working game feature.
+Status: **INSTALLED** from code commit `49f2309e2f` as version 0.1.0; the author's in-game QA is pending. Install receipt: `runtime/abi/receipts/20261011-181839.json`. This is an isolated first slice of `S-LIVESTOCK`; it does not enable pigs, sheep, Butchers or Hunter rawhide. Do not represent a successful compile or ABI check as working game behavior.
 
 The installed game and Script Extender both define cowhides as native good 5 (`eGoods.STORED_COW_HIDES`). The native 25-entry goods category table maps that good to category 10, the same Stockpile category as wood, stone and iron. The native Tanner adds three good-5 units to its workshop after a cow; one is consumed by each vanilla leather cycle. We reuse this identity rather than borrowing another good or adding an unsafe 26th native array entry. `audit_native.py` generates `native_audit.json` from the installed native DLL; its SHA-256 and code-site RVAs are pinned. The plugin checks the named structure layout, enum ID, category entry and two Script Extender callback sites before it subscribes.
 
