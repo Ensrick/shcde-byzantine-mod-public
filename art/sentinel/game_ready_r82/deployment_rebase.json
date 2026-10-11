@@ -1,0 +1,31 @@
+{
+  "state": "RENDERED, INSTALL_PENDING",
+  "captured_at": "2026-10-10T20:20:11.367089-05:00",
+  "reason": "Shared Vanguard installation advanced the runtime and package while Sentinel export waited for CDT. Preserve the new runtime; only rebase metadata and exact predecessor guards.",
+  "previous_package_version": "0.1.66",
+  "art_package_version": "0.1.66.1",
+  "runtime_dll_sha256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "export_source_commit": "efa6e02361baf1976ad9c9d1766bf63b5b2df380",
+  "deployment_source_commit": "9e20520264a7682a84cd65ac5201e996fd3c6852",
+  "reviewed_atlas_unchanged": true,
+  "sentinel_predecessors_unchanged": true,
+  "sequence": {
+    "calls": 209664,
+    "failures": 0,
+    "passed": true,
+    "scope": "Actual compiled selector; no Unity/native hooks"
+  },
+  "pipeline": {
+    "passed": true,
+    "calls": 1032192,
+    "scope": "Actual compiled SentinelSlots -> Melee -> Ranged composition, as preserved production callers; Unity/native hook invocation not executed"
+  },
+  "whole_abi": {
+    "Targets": 28,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 6
+  },
+  "game_acceptance": "pending author",
+  "reviewer": "Sol (ChatGPT Codex), primary-agent self-audit"
+}

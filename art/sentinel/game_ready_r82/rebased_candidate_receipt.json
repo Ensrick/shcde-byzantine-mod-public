@@ -1,0 +1,73 @@
+{
+  "schema": "sentinel_r82_candidate_delivery/1",
+  "source_commit": "9e20520264a7682a84cd65ac5201e996fd3c6852",
+  "version": "0.1.66.1",
+  "runtime_dll_sha256": "eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c",
+  "runtime_dll_unchanged": true,
+  "native_sha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "atlas_sha256": "439c59926a614dd4311a5f89d81d21f63c0748313f43a6dfd3b0a8bb371e71a4",
+  "approved_scene": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+  },
+  "files": [
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/info.json",
+      "before": "6819449b0119521c5865a4d132fb916863acbf80152b9b95bf5f22b3033e223f",
+      "sha256": "415fff1eda51dd8891892b57e7807844a847aa5217cf9f97244d1175883fdd40"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/frames.tsv",
+      "before": "793d06aa9a2ffe4bda234ecf786903bd5d2f9f455182ddfdeddae9b7b46c37da",
+      "sha256": "baf914e6fa5f0bff54f62980e5836d6472fa01cf109e00e2153651c181a0b51c"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/manifest.json",
+      "before": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14",
+      "sha256": "439c59926a614dd4311a5f89d81d21f63c0748313f43a6dfd3b0a8bb371e71a4"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/coverage.json",
+      "before": "a606898f558aa4c6f4caf0fc2279290a3508cf1e5b1bd42d1be51d462612271d",
+      "sha256": "5dc3a952e7ec05003bd0418a910eb18d39e5686e82c7346e4673ef3c2317defa"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/sentinel_r82.json",
+      "before": null,
+      "sha256": "cbd77a0a29fff4534f9558f4035d3e373288b2a64228bbd0d4898b7ec9a3b6a4"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page25.png",
+      "before": "95fd681cfb7494ac4532ae4a48299e1c0d2ddbce029eada4c051d3434225f76c",
+      "sha256": "f6d7358a8a5dd61be364d62d45ef64b4dd55ec24cc0ffc437502d26d52c2aa0a"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page25_m.png",
+      "before": "ee3eb766e20146447d48adac1a8bbbda27cc33024ee1a484c33226628363337c",
+      "sha256": "6db6bcd3208a863f0e5a386b99d1c7e3d1e54a9b714e8fa48c1ba29995f773a4"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page26.png",
+      "before": "227cf0f5ada91977de0381161f2c48458091a7d3d91a2e6b678d835a02d06f3f",
+      "sha256": "ab43c4f95e34b8a63f2b34b05587d9fed162e20cbfecf3b6c1f2b5d89157d788"
+    },
+    {
+      "target": "BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/page26_m.png",
+      "before": "cd7e9485a7bc84347a584471ea23abe354f8c07f144f0f7d895d575e97c32a8c",
+      "sha256": "1248b9678e732023b809c827bb7ef1bd2c18a4dd9b88375a1b35b3400918ae51"
+    }
+  ],
+  "evidence": {
+    "export_provenance.json": "5535587f8c71d0e90b287e9ca4891c34889a860965e7825abf05f78d2cf03b2b",
+    "pack_audit.json": "b9f5d1b9f0d98153238fd28c8fcf1e7a4ce5a2a8bba087b77bf62b7a31e71050",
+    "visual_review.json": "fe1a144b2cb8c85e26db457d47b85f9325ffc9cdd53122115e905c66276d734d",
+    "engineering_review.json": "431248c2b7412a40b6a0d5710b1963607ce36e7638c6edbe1b360ee5adfbff36",
+    "sequence_baseline.json": "2a845915c07101e61a1fbc5c573209ddfdb638ad01dc2638947cded686dd699e",
+    "pipeline_baseline.json": "5d46b367780655dc322d4a3c4bb2965ebd7b8104bf9b5470118ba29a41ff1607",
+    "bounded_render_comparison.json": "dfebdcf59153ffcf84f3b1d4d0b9ea312778998a4e6b53dc9c2b12c00d1278e7",
+    "baseline_receipt.json": "29675e6658555ca6e2bbde75df20a73a78cfc3388c21a48ef49bc0eabed24e6e",
+    "deployment_rebase.json": "9dd83d05fb831a983da7785ffbc355c2e6b510bca946d833b025de3b9626cbc2"
+  },
+  "game_acceptance": "pending author",
+  "export_source_commit": "efa6e02361baf1976ad9c9d1766bf63b5b2df380"
+}
