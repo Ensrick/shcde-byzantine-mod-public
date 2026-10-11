@@ -1,0 +1,26 @@
+{
+  "failed_scene_sha256": "4d13ee0993e4495a30eaaef60b7a005c8f7c0a63c890843fc95e2b51a8f4386b",
+  "current_scene_sha256": "4268dea1ae7af1d8dc3e4aae2b8836100ee0da7b71962364e6888f8f037d9a93",
+  "fitted_source_sha256": "d471a063f66e3bc8c7ba5f8ff01db0bf049b658db9c9fdfc9874e50ed276c291",
+  "rejected_RED": true,
+  "candidate_GREEN": true,
+  "rows": [
+    {
+      "source_object": "Cataphract_R83_Full_Original_Torso",
+      "rejected_geometry": "20e6ce69383131eb18726eab3db6889031c43255d6410f823cd2c6e43d969558",
+      "expected_fitted_geometry": "9886847056323ada2c2ad848d7ee72f79527738bb7406df1972e5e7d03e1daaf",
+      "candidate_geometry": "9886847056323ada2c2ad848d7ee72f79527738bb7406df1972e5e7d03e1daaf",
+      "rejected_vertices": 5994,
+      "candidate_vertices": 5994
+    },
+    {
+      "source_object": "Cataphract_R83_Full_Original_boots",
+      "rejected_geometry": "0e60e5b730891fa0a7cee0631071ee65c112cfbb7d7f5ace33410ae94972d252",
+      "expected_fitted_geometry": "c7c6ec690cf40fcdd621602a222edcc1473fe9ad3f6f6d28361c476a91183ec2",
+      "candidate_geometry": "c7c6ec690cf40fcdd621602a222edcc1473fe9ad3f6f6d28361c476a91183ec2",
+      "rejected_vertices": 5686,
+      "candidate_vertices": 5686
+    }
+  ],
+  "coverage": "Actual rejected native measured here; Cataphract source independently measured in probe.py; current native verified after save/reopen in build.py and again before render. Exact fitted mesh/UV/weights identity, not human anatomy or all-action acceptance."
+}

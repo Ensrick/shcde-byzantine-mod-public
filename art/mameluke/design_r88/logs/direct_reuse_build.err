@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r88\build.py", line 21, in <module>
+    assert o and g.geo(o)==D['body'][source_name]['geometry']
+                           ~~~~~~~~~^^^^^^^^^^^^^
+KeyError: bpy.data.objects['Cataphract_R83_Full_Original_Torso']
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r88\build.py', exiting.
