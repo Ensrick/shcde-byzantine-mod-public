@@ -1,0 +1,34 @@
+{
+  "candidate_sha256": "338c09b79a5854f8eae43adab93f735384ee614c7873808178f37e1129fcc4bd",
+  "state": "PHASE_SELF_REVIEW_COMPLETE",
+  "opened": {
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_front_000.png": "544120a2ee989e9d30f37c94851f9f678a1b816d9f942138160d87049f89bf52",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_quarter_000.png": "023bb52a228bf9e70b21b51aaf68d2ec12de6efc5c3a918715c19c1ec64e6114",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_quarter_022.png": "2afa2021d13f7229923f5e7ac1e9ab78c81c6e059d58d0d7e1712201e56f122b",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_quarter_045.png": "8674cec351ec9b90d50910283cd1c7628aa4d4d9ee154ac21131e525635966bc",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_quarter_068.png": "c2b417e9f5793aaf2a76afe4a8abd1f4d3e35dfb5b40b2eb85ec02ab8b5197fe",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_rear_000.png": "50acb2ea8ac664bb77961ef426a5eea7a62795e213e9c0ad5a1716a9dcf82ca0",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_rear_022.png": "9b409e4c7793de4e198e64d96766790e692270f7ab78194a809f020f1c0ea877",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_rear_045.png": "780467ae86551bdd81f50cce46c7a5e1c4a657015804f20cb8a0c9d832f235be",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_rear_068.png": "7a68eeae89f38acdbd0bf3537ca75fca72aeb477b3c93564e9cfaa0abfc8aa09",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/alert_side_000.png": "a07dfe05ab837010b06e35bb73a475926c0e837fd7f1d4efe5f1b7d64ea3f46f",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/baseline_front_000.png": "eb4393b8dcf891dbbeabda785b16a31d75c47cec59aac2b543674c10f270a944",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/baseline_quarter_000.png": "866e5fc12f07177c091b0d712825b4286173220b3b91c5aa15b6d62fd63f6cd5",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/baseline_side_000.png": "d514663efe5f60f458be0a0db7934c853d53d98046a7fe75c00a573192d5abbd",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/diagnostic_arms_true_side.png": "c620c3c95d24643c46702ca4f6dffa8bbf0135cde3ecb823201110a7fb3a43ad",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/diagnostic_arms_unobstructed.png": "421cde50309f7533763620a2bbe86e0d70527337f33468aaf4c63d8f89dfaff4",
+    "art/varangian/review/sword_alert_idle_r1/proof_g/diagnostic_inner_shield_arm.png": "7745653b5bb38e005da248dbebebde89efe900be6f1fd37f39207bb1b55d3402"
+  },
+  "observations": [
+    "All sixteen saved G proof images were opened in this authoring turn, including original baseline, equipped front/side/quarter/rear, render-only arm diagnostics and quarter/rear frames22,45,68.",
+    "Original mitten fists and hand grip remain intact, left bracket and strap support the forearm.",
+    "Upright stance, flat planted boots, readied sword forward and slightly up, shield higher than the source relaxed pose, low elbows.",
+    "Back panel stays attached; curved shoulder-wrap join and inherited folds remain visible.",
+    "No apparent prop separation or unusual limb bend in the inspected phases."
+  ],
+  "limits": [
+    "Phase review only; complete90-frame-per-view native loop review still pending.",
+    "Inherited fitted cloak follows the chest kinematically; no fresh cloth simulation.",
+    "Self-review only; no independent review or author approval."
+  ]
+}

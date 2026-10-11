@@ -3,7 +3,7 @@ import bpy,json,math,hashlib,importlib.util
 from pathlib import Path
 from mathutils import Vector
 R=Path(__file__).resolve().parents[4];H=Path(__file__).resolve().parent;O=R/'art/varangian/review/sword_alert_idle_r1'
-sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest();r=json.loads((O/'manifest_f.json').read_text());assert not r['failures'];C=O/r['candidate'];assert sha(C)==r['candidate_sha256'];g=json.loads((H/'PHASE_VISUAL_F.json').read_text());assert g['candidate_sha256']==sha(C) and g['state']=='PHASE_SELF_REVIEW_COMPLETE'
+sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest();r=json.loads((O/'manifest_f2.json').read_text());assert not r['failures'];C=O/r['candidate'];assert sha(C)==r['candidate_sha256'];g=json.loads((H/'PHASE_VISUAL_F2.json').read_text());assert g['candidate_sha256']==sha(C) and g['state']=='PHASE_SELF_REVIEW_COMPLETE'
 bpy.ops.wm.open_mainfile(filepath=str(C),load_ui=False);spec=importlib.util.spec_from_file_location('production',R/'art/varangian/composite_review/render.py');comp=importlib.util.module_from_spec(spec);spec.loader.exec_module(comp);comp.setup_camera(420,4)
 sc=bpy.context.scene;sc.cycles.device='CPU';sc.render.use_motion_blur=False;turn=bpy.data.objects['Shared_Humanoid_Height'];cam=sc.camera;sc.render.resolution_x=420;sc.render.resolution_y=480;records={};visibility={o.name:o.hide_render for o in bpy.data.objects if o.type=='MESH'}
 for name,facing,elev,ortho in [('game',2,30,2.8),('quarter',2,12,2.5),('side',1,10,2.5)]:

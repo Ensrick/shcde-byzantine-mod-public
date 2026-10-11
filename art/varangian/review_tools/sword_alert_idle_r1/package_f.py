@@ -2,7 +2,7 @@
 import json,hashlib
 from pathlib import Path
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[4];O=R/'art/varangian/review/sword_alert_idle_r1';sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest();r=json.loads((O/'manifest_f.json').read_text());render=json.loads((O/'render_receipt_f.json').read_text());records={}
+R=Path(__file__).resolve().parents[4];O=R/'art/varangian/review/sword_alert_idle_r1';sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest();r=json.loads((O/'manifest_f2.json').read_text());render=json.loads((O/'render_receipt_f.json').read_text());records={}
 assert sha(O/r['candidate'])==r['candidate_sha256'] and not r['failures']
 for view in ['game','quarter','side']:
  paths=sorted((O/'frames_f'/view).glob('*.png'));assert len(paths)==90;dest=O/'video_inputs_f'/view;dest.mkdir(parents=True,exist_ok=False);banks=[]

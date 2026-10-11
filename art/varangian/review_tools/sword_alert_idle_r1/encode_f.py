@@ -1,7 +1,7 @@
 """Native VSE H264 exact30fps, two complete3-second cycles."""
 import bpy,json,hashlib
 from pathlib import Path
-R=Path(__file__).resolve().parents[4];O=R/'art/varangian/review/sword_alert_idle_r1';sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest();r=json.loads((O/'manifest_f.json').read_text());media=json.loads((O/'media_receipt_f.json').read_text());records={};assert sha(O/r['candidate'])==r['candidate_sha256']
+R=Path(__file__).resolve().parents[4];O=R/'art/varangian/review/sword_alert_idle_r1';sha=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest();r=json.loads((O/'manifest_f2.json').read_text());media=json.loads((O/'media_receipt_f.json').read_text());records={};assert sha(O/r['candidate'])==r['candidate_sha256']
 for view in ['game','quarter','side']:
  files=sorted((O/'video_inputs_f'/view).glob('*.png'));assert len(files)==90
  for p in files:assert sha(p)==media[view]['video_input_hashes'][p.name]

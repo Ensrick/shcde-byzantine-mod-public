@@ -1,0 +1,24 @@
+{
+  "state": "MISSING_SOURCE_METADATA_AFTER7_PROOF_IMAGES",
+  "candidate_sha256": "08d49327682d5ab6218f2272dedef9d941c0f76f24cca24d5be4aec8965effb5",
+  "error": "Global suffix change e to f in scoped generator also renamed the approved fitting source manifest_e reference. Actual source E path must remain unchanged. Native model source/guard are correct, all181 pre-key shoulder tests zero; no file/scene/source deleted or changed.",
+  "correction": "Fix only exact source S.parent manifest path and full approved source hardware metadata path. New proof_f2/check_f2 logs/receipts; complete rerender, same immutable candidate.",
+  "evidence": {
+    "art/varangian/review/sword_alert_idle_r1/candidate_f.blend": "08d49327682d5ab6218f2272dedef9d941c0f76f24cca24d5be4aec8965effb5",
+    "art/varangian/review/sword_alert_idle_r1/build_receipt_f.json": "01076b94a34b962d41cbce243d818197633f450fc45f832ada7a01df5f1794b8",
+    "art/varangian/review/sword_alert_idle_r1/prekey_shoulder_f.json": "cef3a1ae90fd737dc2425bcf893ef80b6dbe04588b130c1dc2b8bb09859ffd61",
+    "art/varangian/review/sword_alert_idle_r1/proof_f.log": "cd3226ab6337cf3ff67fb00e77b243cb5c33d8eff51a6d18813ea0c079cc4381",
+    "art/varangian/review/sword_alert_idle_r1/proof_f.err": "89a5e02292546840d0c19481ee5a6ec75cfd2d7d384d83f26665e9cd47e73f4e",
+    "art/varangian/review/sword_alert_idle_r1/proof_f_worker.json": "c1aaecdaec43017fb00207d373bfef6ab47574e472ffefc528d788c429ab5cab",
+    "art/varangian/review/sword_alert_idle_r1/progress_f.json": "4b013001e84dd96d222ddf653e438432a7f3e1827e4057ff248b34b68f48363e",
+    "art/varangian/review/sword_alert_idle_r1/proof_f/alert_front_000.png": "3985c1583d1ec61d1cf5bf6fce937d794792e344771d1d1711a84002a926be7f",
+    "art/varangian/review/sword_alert_idle_r1/proof_f/alert_quarter_000.png": "9f637348b462c7534efb2fd3bfa004cf255603a44811efadee60028eec447b20",
+    "art/varangian/review/sword_alert_idle_r1/proof_f/alert_rear_000.png": "8d649cacd92ff86e10aa00fce87ca675c567ad9ef4a0186436a8619b65838e1b",
+    "art/varangian/review/sword_alert_idle_r1/proof_f/alert_side_000.png": "bf304e1aa9dc881d21b2a7766915a5b5a6eb7b24483248963b9fa474ae680940",
+    "art/varangian/review/sword_alert_idle_r1/proof_f/baseline_front_000.png": "33f2cd63a577cc8becaeef169ea675d95f68200bb4910fcc5344930cb9880a1b",
+    "art/varangian/review/sword_alert_idle_r1/proof_f/baseline_quarter_000.png": "873eb7edd41e1762883958064e4761ed27460304af0136361e41af07af8cbcb8",
+    "art/varangian/review/sword_alert_idle_r1/proof_f/baseline_side_000.png": "f48e7dedfc222ca4d9827eacecfba5318f911a6467cfb3535617e74f9bd15ade",
+    "art/varangian/review_tools/sword_alert_idle_r1/failed_f_helpers/check_f.py": "8ed0ff78643251eb33a51cd2c7de8d05118cc2e262e684ac95bd59fdab0e7d19",
+    "art/varangian/review_tools/sword_alert_idle_r1/failed_f_helpers/proof_f.py": "a56a296ccac732193bd4229e642d48e92550493f9a4d4a4c02951a363acff31e"
+  }
+}
