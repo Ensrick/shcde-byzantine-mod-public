@@ -1,0 +1,76 @@
+{
+  "schema": "independent_static_trial_visual_review_v1",
+  "reviewer": "Independent visual acceptance audit subagent",
+  "date": "2026-10-11",
+  "source_scene_sha256": "a056282e50be3ad9a3615f9910bc72efe950c84ee612de72bab2d6728b99f3a0",
+  "trial": "trial_neck_v2 in-memory source recovery,15/20mm seat",
+  "native_scene_saved": false,
+  "evidence": [
+    {
+      "key": "authored_neck_seat_15mm_right",
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\trial_neck_v2\\authored_neck_seat_15mm_right.png",
+      "sha256": "ae3316915a49dd6242d023187b9db64c4b2a131e04d1bfb2b78634b85e957c18",
+      "opened_with_view_image": true
+    },
+    {
+      "key": "authored_neck_seat_15mm_back",
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\trial_neck_v2\\authored_neck_seat_15mm_back.png",
+      "sha256": "068f5e5b87393f7cff9afacee0ac0009fefb039985726b3be9eff0cd0d857580",
+      "opened_with_view_image": true
+    },
+    {
+      "key": "authored_neck_seat_15mm_posterior_quarter",
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\trial_neck_v2\\authored_neck_seat_15mm_posterior_quarter.png",
+      "sha256": "952d785d8dd0b1252ddcd35f10ad2fcf044c1ac2574677bbbc13aee8f843a960",
+      "opened_with_view_image": true
+    },
+    {
+      "key": "authored_neck_seat_15mm_front",
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\trial_neck_v2\\authored_neck_seat_15mm_front.png",
+      "sha256": "92f5dd4ee81511ef4ab534793736e8f4a4afe52c76712adf8632c75e92a2f6c8",
+      "opened_with_view_image": true
+    },
+    {
+      "key": "authored_neck_seat_20mm_right",
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\trial_neck_v2\\authored_neck_seat_20mm_right.png",
+      "sha256": "ac821bf21af5abee2f512928969a4a6f149d7c73076a19277fab8aa38ea8b932",
+      "opened_with_view_image": true
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "Rear skull continuity in naked back/posterior quarter",
+      "verdict": "PASS_VISUAL",
+      "finding": "Complete rounded original skull is visible, without R92 rear cap opening."
+    },
+    {
+      "condition": "Reduce forward-jutting stretched neck appearance",
+      "verdict": "IMPROVED_VISUAL",
+      "finding": "More upright head/neck and natural-looking rear skull transition; this does not certify anatomical dimensions."
+    },
+    {
+      "condition": "Natural skin-to-collar transition around complete circumference",
+      "verdict": "FAIL_VISUAL",
+      "finding": "Front shows broad flat cut skin lip like a bib over neckline. True side shows projecting skin tongue and dark separation at collar.20mm trial retains the same defect."
+    },
+    {
+      "condition": "Helmet shell/skull contact and eye/nasal clearance",
+      "verdict": "NOT_CHECKED",
+      "finding": "Helmet intentionally hidden in these diagnostic views."
+    },
+    {
+      "condition": "Candidate preservation/numeric gates",
+      "verdict": "NOT_EXECUTED_BY_REVIEWER",
+      "finding": "This auditor verifies image hashes and looks at actual frames; native construction guards are owned by root."
+    },
+    {
+      "condition": "Full unit motion/material/team/loadout/game validity",
+      "verdict": "NOT_CHECKED",
+      "finding": "Static naked skin/armor audition only; no action/game coverage."
+    }
+  ],
+  "eligible_for_fixed_announcement": false,
+  "author_verdict": "pending",
+  "installed": false,
+  "required_next": "Preserve restored skull/upright correction; diagnose actual original skin-base versus collar front/depth fit. Review matching naked and dressed front/side/rear after fixing, without concealing lip/gap with hair/mail."
+}

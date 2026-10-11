@@ -1,0 +1,59 @@
+{
+  "source_sha256": "a056282e50be3ad9a3615f9910bc72efe950c84ee612de72bab2d6728b99f3a0",
+  "method": "Head-local frame verified by actual asymmetric face/nose and rear skull views. Original rear Mask disabled in memory, source head mesh copied only for temporary diagnostic face coloring; no native save.",
+  "colors": {
+    "unselected": [
+      0.35,
+      0.35,
+      0.35,
+      1
+    ],
+    "rear": [
+      0.8,
+      0.025,
+      0.015,
+      1
+    ],
+    "left": [
+      0.025,
+      0.65,
+      0.04,
+      1
+    ],
+    "right": [
+      0.025,
+      0.2,
+      0.8,
+      1
+    ],
+    "forehead": [
+      0.85,
+      0.6,
+      0.025,
+      1
+    ]
+  },
+  "region_counts": {
+    "rear": 98,
+    "left": 80,
+    "right": 81,
+    "forehead": 133
+  },
+  "renders": [
+    {
+      "name": "regions_back",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\head_audit\\regions_back.png",
+      "sha256": "1babf6e4efc80489e6c76eed66bc6878f51856101a99c6ee785f0fe42e946188"
+    },
+    {
+      "name": "regions_front",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\head_audit\\regions_front.png",
+      "sha256": "31b66943f4dde0b4b7393754037f56745ef5366f2ec5817a2536a0777f9f0470"
+    },
+    {
+      "name": "regions_side",
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\head_audit\\regions_side.png",
+      "sha256": "48638a28bba339dda2573dab74e5a942a7fb7594f3ba192415dd0a840603d2a7"
+    }
+  ]
+}

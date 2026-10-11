@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\recovery_payload.py", line 23, in <module>
+    weight_err=max(abs(old_groups[j].get(n,0)-{src.vertex_groups[q.group].name:q.weight for q in me.vertices[i].groups}.get(n,0)) for j,i in enumerate(retained) for n in set(old_groups[j])|{src.vertex_groups[q.group].name for q in me.vertices[i].groups});assert weight_err<1e-7,weight_err
+                                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^
+AssertionError: 1.0
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r93/pose_audit/recovery_payload.py', exiting.

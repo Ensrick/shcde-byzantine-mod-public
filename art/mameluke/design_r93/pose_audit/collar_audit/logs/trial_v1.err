@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\collar_audit\trial.py", line 8, in <module>
+    body_before=neck_collar_fit.world_vertices(tor);receipt=neck_collar_fit.apply(head,tor,frame);assert np.array_equal(body_before,neck_collar_fit.world_vertices(tor));receipt['armor_evaluated_coords_exact_after_local_neck_fit']=True;receipt['native_pose']=pose;receipt['recovered_source']=added
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\collar_audit\neck_collar_fit.py", line 112, in apply
+    me.update();bpy.context.view_layer.update();after=world_vertices(head);after_raw=np.array([v.co[:] for v in me.vertices]);residual=float(np.max(np.abs(after[ids]-desired[ids])));assert residual<3e-6,('Native target residual',residual)
+                                                                                                                                                                                             ^^^^^^^^^^^^^
+AssertionError: ('Native target residual', 3.202250049327837e-05)
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r93/pose_audit/collar_audit/trial.py', exiting.

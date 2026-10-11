@@ -1,0 +1,77 @@
+{
+  "schema": "r93_visual_acceptance_baseline_v1",
+  "reviewer": "Independent review subagent,2026-10-11",
+  "rejected_native_scene_sha256": "a056282e50be3ad9a3615f9910bc72efe950c84ee612de72bab2d6728b99f3a0",
+  "inputs": [
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r93\\head_audit\\audit_receipt.json",
+      "sha256": "c7fc6a1289f6d19c6006046e024b931179479ce2292078bddcd6a558aeaf1375"
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r93\\pose_audit\\original_neck_payload.json",
+      "sha256": "a963f49c64d75a38005790345b2b93876b5984bbd2b3b01d8d15d930e1816eee"
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r92\\scene_receipt.json",
+      "sha256": "dc7b8ebdd25ae5a70deb8c86f622d18a1996eadcbccf61e812a6ec90e54b99dc"
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r92\\anatomy.json",
+      "sha256": "fc29e332083ccf99d163e75504884074b948a92a22536eca68dc1ea8ab0638b0"
+    }
+  ],
+  "baseline_red": {
+    "scalp": {
+      "required_original_ids": 158,
+      "face_bearing_present_masked": 0,
+      "face_bearing_present_mask_off": 158,
+      "status": "FAIL",
+      "actual_native_source": "head_audit Mask-only native experiment"
+    },
+    "authored_skin_restoration": {
+      "original_native_head_vertices": 1603,
+      "existing_source_face_bearing_vertices": 1582,
+      "changed_existing_neck_vertices": 170,
+      "max_bind_vertex_offset_m": 0.06586097451021074,
+      "max_bind_axis_offset_m": 0.06000000000000005,
+      "source_payload_vs_recorded_prior_neck_max_error_m": 0.0,
+      "status": "FAIL",
+      "scope": "R92 frozen recipe reconstructed in float64 from original saved-source points; not a fresh candidate native evaluation"
+    },
+    "lower_cut_bind_edges": {
+      "count": 38,
+      "minimum_length_ratio": 0.8815232441109914,
+      "maximum_length_ratio": 2.443166309127162,
+      "median_length_ratio": 0.9306506042109235,
+      "status": "FAIL",
+      "scope": "Mapped source boundary edges only; R92 recipe reconstruction; not a universal anatomy/skin stretch threshold"
+    },
+    "native_axes": {
+      "neck_01": {
+        "native_world_longitudinal_axis": [
+          -0.0002043861653030922,
+          -0.29838598449207754,
+          0.9544452642687212
+        ],
+        "signed_sagittal_forward_inclination_deg": 17.360687750291376
+      },
+      "Head": {
+        "native_world_longitudinal_axis": [
+          -0.007177271359034506,
+          -0.1048305334140537,
+          0.9944642004818292
+        ],
+        "signed_sagittal_forward_inclination_deg": 6.017558522560496
+      }
+    }
+  },
+  "candidate_predicates": {
+    "scalp": "All 158 listed hidden_original_ids must appear among actual evaluated polygon-referenced original IDs, and complete original 1582 source face-bearing points must remain present. Counts alone do not establish correspondence.",
+    "face_geometry": "First 1603 existing native head coordinates must equal original_neck_payload.existing_coords after undoing rejected R92 neck edit; original faces/UVs/skinweights preserved. New lower-neck faces must come from the authored source payload, with verified existing/source index mapping.",
+    "bind_edge_stretch": "Mapped original lower-cut edges equal authored source lengths after source restoration (ratio1 within recorded native float tolerance). Evaluate motion separately; bind equality is not all-action clearance.",
+    "native_pose": "Record actual signed forward/up native neck/head longitudinal axes from pose matrix column1, no bone scale or added local vertex deformation. Near-zero sagittal axes are the explicit trial posture target, not a universal human limit. Unchecked candidate must remain NOT CHECKED.",
+    "view_gate": "Independently inspect actual naked true side, rear, posterior quarter, then dressed versions: continuous original scalp, no penetrating helmet rim, unelongated neck/head silhouette and collar coverage. Any uncertainty stays OPEN."
+  },
+  "candidate_result": "NOT CHECKED: root candidate not yet received",
+  "installed": false
+}

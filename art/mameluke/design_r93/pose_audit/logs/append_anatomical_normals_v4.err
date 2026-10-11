@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\check_append.py", line 9, in <module>
+    h.data.update();bpy.context.view_layer.update();row=a.apply(h,floor);rows.append(row);print('## append exercise',json.dumps(row),flush=True)
+                                                        ^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\append_authored_neck.py", line 82, in apply
+    assert old_normal_error is None or old_normal_error<2e-5,('Existing custom corner normals drift',old_normal_error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Existing custom corner normals drift', 0.00045165419578552246)
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r93/pose_audit/check_append.py', exiting.

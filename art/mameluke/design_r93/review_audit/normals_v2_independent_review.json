@@ -1,0 +1,31 @@
+{
+  "schema": "r93_independent_normal_v2_review",
+  "receipt_sha256": "c72ec9bd4f6359706fa4d9d4734fdf3de8012fbc3c1d2e8fd03aeddbdbf97802",
+  "images": [
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\pose_audit\\collar_audit\\normals_v2\\right.png",
+      "expected_sha256": "c56ebcdf1bc35fb551b7a035474386fa98b147059754f1142b2f6e666f60db37",
+      "actual_sha256": "c56ebcdf1bc35fb551b7a035474386fa98b147059754f1142b2f6e666f60db37",
+      "hash_matches": true,
+      "independently_opened": true
+    },
+    {
+      "path": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\pose_audit\\collar_audit\\normals_v2\\back.png",
+      "expected_sha256": "87680df1fe576de21db5fa24c41a5403fa4ca0ccc8b8b7e3ac205eca53413710",
+      "actual_sha256": "87680df1fe576de21db5fa24c41a5403fa4ca0ccc8b8b7e3ac205eca53413710",
+      "hash_matches": true,
+      "independently_opened": true
+    }
+  ],
+  "observed_nape_band": "Previously observed hard horizontal band absent in both actual PNGs",
+  "rear_skull": "Complete rounded source surface, no old mask hole",
+  "neck_collar": "Seated into actual collar in these static views; no previous bib or side tongue",
+  "claimed_protected_corners": 6392,
+  "claimed_changed_neck_corners": 2716,
+  "reported_protected_bind_native_error_zero": true,
+  "numeric_normal_checks": "Read emitted root receipt; not independently recomputed here",
+  "final_saved_native_review": "PENDING",
+  "motion_review": "PENDING",
+  "overall_author_approval": false,
+  "installed": false
+}

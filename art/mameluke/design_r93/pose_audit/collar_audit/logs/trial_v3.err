@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\collar_audit\trial.py", line 8, in <module>
+    body_before=neck_collar_fit.world_vertices(tor);receipt=neck_collar_fit.apply(head,tor,frame);assert np.array_equal(body_before,neck_collar_fit.world_vertices(tor));receipt['armor_evaluated_coords_exact_after_local_neck_fit']=True;receipt['native_pose']=pose;receipt['recovered_source']=added
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\collar_audit\neck_collar_fit.py", line 128, in apply
+    assert row['actual_radial_inset_m']>=inset_m-3e-6 and row['actual_depth_under_lip_m']>=depth_m-3e-6,('Actual source base target',row,'frame axis norms',np.linalg.norm(frame[:3,:3],axis=0).tolist())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Actual source base target', {'id': 14, 'source_id': 1810, 'opening_edge': 13, 'opening_edge_t': 0.011591163726100518, 'source_world': [-0.10708996653556824, -0.24959631264209747, 2.051499366760254], 'lip_local': [-0.051225110237767595, 0.06032010918864287, -0.08090255942168639], 'target_local': [-0.02004082255418783, 0.04481997774529415, -0.0879025594216864], 'radial_inset_m': 0.004, 'depth_under_lip_m': 0.007, 'actual_local': [-0.020040820496050438, 0.044819990969524603, -0.08790253477763788], 'actual_radial_inset_m': -0.9398315139097353, 'actual_depth_under_lip_m': 0.006999989825924216, 'target_residual_m': 2.463970538713056e-08}, 'frame axis norms', [0.9999999689045233, 0.9999993980554286, 0.9999994713662819])
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r93/pose_audit/collar_audit/trial.py', exiting.

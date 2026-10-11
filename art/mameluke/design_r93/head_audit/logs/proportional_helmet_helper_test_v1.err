@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\head_audit\fit_apply_test.py", line 10, in <module>
+    applied=hf.apply_proportional_fit(rig,helmet,wrap,1.075,.009);audit=hf.shell_head_audit(rig,helmet,head,bpy.data.objects['CC0_Eyes']);assert audit['full_head_shell_triangle_pairs']==0 and audit['eyes_shell_triangle_pairs']==0
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\head_audit\helmet_fit.py", line 56, in apply_proportional_fit
+    assert not misses,('Refuse partial wrap reseat',len(misses),misses[:20])
+           ^^^^^^^^^^
+AssertionError: ('Refuse partial wrap reseat', 102, [46, 568, 915, 2160, 2528, 2529, 3550, 3846, 4073, 4279, 5712, 6070, 6130, 7539, 7540, 7541, 7542, 8620, 8621, 9404])
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\head_audit\fit_apply_test.py', exiting.

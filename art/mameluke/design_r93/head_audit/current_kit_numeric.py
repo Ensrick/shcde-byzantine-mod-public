@@ -1,0 +1,6 @@
+"""Verify final helper's full evaluated-geometry audit on root current fit."""
+from pathlib import Path
+import bpy,json,sys
+H=Path(__file__).resolve().parent;P=H.parents[1];sys.path[:0]=[str(H),str(H.parent),str(H.parent/'pose_audit')]
+import fit,append_authored_neck,helmet_fit as hf
+fit.open_source();fit.restore_original_neck_and_skull();neck=append_authored_neck.apply(bpy.data.objects[fit.HEAD],1.49);pose=fit.upright_native_neck(.015);s=bpy.context.scene;r=bpy.data.objects[s['Mameluke_R92_actor_rig']];h=bpy.data.objects[fit.HELMET];w=bpy.data.objects[fit.WRAP];q=hf.pure_uniform_kit(r,h,w,1.075,.009);nasal=json.loads((P/'design_r13/probe.json').read_text())['selected_vertices'];full=hf.kit_clearance_audit(r,h,w,bpy.data.objects[fit.HEAD],bpy.data.objects['CC0_Eyes'],nasal);shell=hf.shell_head_audit(r,h,bpy.data.objects[fit.HEAD],bpy.data.objects['CC0_Eyes']);result=dict(source_sha256=fit.SOURCE['scene_sha256'],neck_append=neck,pose=pose,fit=q,complete_kit=full,shell=shell);assert not(H/'current_kit_numeric.json').exists();(H/'current_kit_numeric.json').write_text(json.dumps(result,indent=2));print('## Current root kit evaluated numeric',json.dumps({k:v for k,v in full.items() if not k.endswith('ids')}),flush=True)

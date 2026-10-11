@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\render_full_helmet.py", line 31, in <module>
+    assert np.min(projected[:,:2])>.07999 and np.max(projected[:,:2])<.92001 and np.min(projected[:,2])>0,('Clipped head kit',name,bounds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Clipped head kit', 'front', [[0.32039836049079895, 0.3547096848487854], [0.6796016693115234, 1.12510347366333]])
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\render_full_helmet.py', exiting.

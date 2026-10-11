@@ -1,0 +1,41 @@
+{
+  "schema": "r93_read_only_triangle_quality_audit_v1",
+  "source_scene_sha256": "a056282e50be3ad9a3615f9910bc72efe950c84ee612de72bab2d6728b99f3a0",
+  "recipe_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r93\\fit.py": "688e331b41a8033c21afc718f16bf81c8a52494ac19f6f75a8f2abda6cd7882e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r93\\pose_audit\\append_authored_neck.py": "987e272e5679ea1a0fcf7521e80b4fef78124e0737ef3c0a6bdcfb6025f6666e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r93\\pose_audit\\collar_audit\\trial_v1_receipt.json": "3d16f73cf9ed231672f65ec3d8b30c18e4b8930b81ec7cf789b38611625185ca"
+  },
+  "source_reconstructed_max_world_error_m": 0.0,
+  "triangle_count": 3036,
+  "selected_vertex_count": 376,
+  "affected_triangle_count": 666,
+  "new_numerical_degenerate_triangles": [],
+  "area_collapse_triangles": [],
+  "normal_dot_negative_triangles": [],
+  "area_ratio_range": [
+    0.03295741391014325,
+    1.6199260723125815
+  ],
+  "minimum_shape_quality_source": 0.29362139157672573,
+  "minimum_shape_quality_after": 0.0957288885608066,
+  "source_intersections": {
+    "broad_phase_pairs": 176,
+    "unique_nonself_pairs": 90,
+    "shared_source_weld_vertex_pairs_excluded": 90,
+    "coplanar_numerical_candidates": 0,
+    "intersections": []
+  },
+  "candidate_intersections": {
+    "broad_phase_pairs": 289,
+    "unique_nonself_pairs": 147,
+    "shared_source_weld_vertex_pairs_excluded": 147,
+    "coplanar_numerical_candidates": 0,
+    "intersections": []
+  },
+  "new_nonadjacent_intersections": [],
+  "all_geometry_sources_unchanged": true,
+  "scope": "Actual native before-fit source mesh and unchanged topology evaluated read-only. After-world positions reconstructed from hash-pinned emitted fitting receipt, not a new fitting solve. Adjacent/shared source-weld vertex pairs excluded; strict interior segment intersections and positive-area coplanar overlaps tested. Negative old/new normal dot records rotation, not automatically inversion. Above-lip means potentially exposed, not renderer visibility. No native source, geometry, normals, game or saved model modified.",
+  "review": "pending actual findings interpretation; no overall unit or motion approval",
+  "installed": false
+}

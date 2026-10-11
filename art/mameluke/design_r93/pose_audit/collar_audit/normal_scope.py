@@ -1,0 +1,14 @@
+"""Actual decoded-normal differences from the reviewed geometry fit only."""
+from pathlib import Path
+import bpy,sys,json,numpy as np
+H=Path(__file__).resolve().parent;sys.path[:0]=[str(H),str(H.parent),str(H.parents[1])]
+import fit,append_authored_neck,neck_collar_fit
+P=json.loads((H.parent/'original_neck_payload.json').read_text())
+fit.open_source();fit.restore_original_neck_and_skull();add=append_authored_neck.apply(bpy.data.objects[fit.HEAD],1.49);fit.upright_native_neck(.015);head=bpy.data.objects[fit.HEAD];me=head.data
+before=np.array([n.vector[:] for n in me.corner_normals]);before_encoded=np.array([n.value[:] for n in me.attributes['custom_normal'].data]);world=neck_collar_fit.world_vertices(head);frame=np.array(fit.head_frame());inv=np.linalg.inv(frame);local=(inv[:3,:3]@world.T).T+inv[:3,3]
+source=Path(P['source_asset']);gl=json.loads(source.read_text());access=gl['accessors'][gl['meshes'][2]['primitives'][0]['attributes']['POSITION']];view=gl['bufferViews'][access['bufferView']];raw=(source.parent/gl['buffers'][view['buffer']]['uri']).read_bytes();original=np.frombuffer(raw,dtype='<f4',count=access['count']*3,offset=view.get('byteOffset',0)+access.get('byteOffset',0)).reshape(-1,3);original=original[:,[0,2,1]]*np.array([1,-1,1]);sid=P['existing_to_source']+add['source_original_vertex_ids']
+receipt=neck_collar_fit.apply(head,bpy.data.objects[fit.TORSO],fit.head_frame());after=np.array([n.vector[:] for n in me.corner_normals]);error=np.max(np.abs(after-before),axis=1);hg=head.vertex_groups['Head'].index;strong={v.index for v in me.vertices if any(q.group==hg and q.weight>.8 for q in v.groups)};changed=sorted({me.loops[i].vertex_index for i in np.flatnonzero(error>1e-6) if me.loops[i].vertex_index in strong});rows=[]
+for i in changed:
+ corners=[l.index for l in me.loops if l.vertex_index==i]
+ rows.append(dict(vertex=i,source_id=sid[i],source_original=original[sid[i]].tolist(),world=world[i].tolist(),head_local=local[i].tolist(),coordinate_unchanged=i not in receipt['actually_changed_vertex_ids'],corner_max_error=float(error[corners].max()),corners=[c for c in corners if error[c]>1e-6]))
+assert np.array_equal(before_encoded,np.array([n.value[:] for n in me.attributes['custom_normal'].data]));out=dict(actual_fit_receipt='trial_v1_receipt.json',changed_strong_head_vertices=len(changed),changed_strong_head_rows=rows,all_original_encoded_values_exact=True,local_bounds=np.array([local[i] for i in changed]).min(0).tolist()+np.array([local[i] for i in changed]).max(0).tolist() if changed else[],max_decoded_difference=float(error.max()),strongest_head_max_difference=receipt['protected_strong_head_decoded_normal_max_error']);(H/'normal_scope_receipt.json').write_text(json.dumps(out,separators=(',',':')));print('## actualnormal_scope',len(changed),out['local_bounds'],flush=True)

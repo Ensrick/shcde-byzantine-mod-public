@@ -1,0 +1,65 @@
+"""Append actual CC0 lower-neck faces without changing surviving head anatomy.
+
+Owner applies this helper only after restoring R92's170 stretched vertices and
+auditing/removing the stale scalp visibility mask. This helper changes no rig,
+object transform, material, existing face/coordinate/UV/skin value or mask.
+"""
+from pathlib import Path
+import json,math,bpy,numpy as np
+H=Path(__file__).resolve().parent
+def apply(head,source_floor=1.49,payload_path=None):
+ P=json.loads(Path(payload_path or H/'original_neck_payload.json').read_text());me=head.data
+ assert head.type=='MESH' and me.shape_keys is None
+ assert len(me.vertices)==P['validation']['vertex_count'] and len(me.polygons)==P['validation']['face_count']
+ assert P['source_floor_available']<=source_floor<1.535
+ before=np.array([v.co[:] for v in me.vertices],np.float64);assert np.max(np.abs(before-np.array(P['existing_coords'])))<1e-7,'Restore original R92 lower-neck coordinates first'
+ oldcounts=(len(me.vertices),len(me.edges),len(me.loops),len(me.polygons));oldfaces=[tuple(p.vertices) for p in me.polygons];oldstarts=[p.loop_start for p in me.polygons];oldtotals=[p.loop_total for p in me.polygons];oldloops=[(l.vertex_index,l.edge_index) for l in me.loops];old_uvs={uv.name:np.array([x.uv[:] for x in uv.data]) for uv in me.uv_layers}
+ oldweights=[{q.group:q.weight for q in v.groups} for v in me.vertices];old_normals=[list(n.vector) for n in me.corner_normals] if me.has_custom_normals else None
+ oldattrs={a.name:dict(domain=a.domain,data_type=a.data_type,values=np.array([x.color[:] for x in a.data])) for a in me.color_attributes}
+ assert set(P['uv_layers'])<=set(old_uvs),'Native source UV layers missing'
+ selected=[(i,f) for i,f in enumerate(P['faces']) if f['min_source_z']>=source_floor];assert selected
+ mapping={int(sid):i for i,sid in enumerate(P['existing_to_source'])};needed=sorted({int(sid) for _,f in selected for sid in f['vertices']} -set(mapping));assert needed
+ vertices={int(v['id']):v for v in P['vertices']};newfaces=[]
+ for sid in needed:mapping[sid]=oldcounts[0]+len(newfaces);newfaces.append(vertices[sid])
+ me.vertices.add(len(newfaces))
+ for j,v in enumerate(newfaces):me.vertices[oldcounts[0]+j].co=v['baked']
+ edges={tuple(sorted(e.vertices)):e.index for e in me.edges};newedges=[]
+ for _,f in selected:
+  vv=[mapping[int(s)] for s in f['vertices']]
+  for a,b in zip(vv,vv[1:]+vv[:1]):
+   key=tuple(sorted((a,b)))
+   if key not in edges:edges[key]=oldcounts[1]+len(newedges);newedges.append(key)
+ me.edges.add(len(newedges))
+ for j,e in enumerate(newedges):me.edges[oldcounts[1]+j].vertices=e
+ me.loops.add(sum(len(f['vertices']) for _,f in selected));me.polygons.add(len(selected));at=oldcounts[2]
+ totals=[len(f['vertices']) for _,f in selected];starts=np.cumsum([oldcounts[2]]+totals[:-1]).tolist();me.polygons.foreach_set('loop_start',oldstarts+starts);me.polygons.foreach_set('loop_total',oldtotals+totals)
+ face_dest=[]
+ for j,(srcidx,f) in enumerate(selected):
+  vv=[mapping[int(s)] for s in f['vertices']];p=me.polygons[oldcounts[3]+j];p.material_index=0;p.use_smooth=f['smooth'];face_dest.append((srcidx,f,list(range(at,at+len(vv)))))
+  for l,a,b in zip(range(at,at+len(vv)),vv,vv[1:]+vv[:1]):me.loops[l].vertex_index=a;me.loops[l].edge_index=edges[tuple(sorted((a,b)))]
+  for uvname,uvs in f['uv'].items():
+   for l,uv in zip(range(at,at+len(vv)),uvs):me.uv_layers[uvname].data[l].uv=uv
+  at+=len(vv)
+ for j,v in enumerate(newfaces):
+  for name,w in v['weights'].items():
+   g=head.vertex_groups.get(name);assert g is not None,('Missing actual source bone group',name);g.add([oldcounts[0]+j],float(w),'REPLACE')
+ for name,a in P['color_attributes'].items():
+  dest=me.color_attributes.get(name)
+  if dest is None:continue # Do not introduce a new layer over the protected face.
+  assert (dest.domain,dest.data_type)==(a['domain'],a['data_type'])
+  for srcidx,f,loops in face_dest:
+   targets=loops if a['domain']=='CORNER' else [mapping[int(s)] for s in f['vertices']]
+   for target,value in zip(targets,a['faces'][srcidx]):
+    # Already-existing shared vertices keep their actual original layer values.
+    if a['domain']=='POINT' and target<oldcounts[0]:continue
+    dest.data[target].color=value
+ me.update(calc_edges=False,calc_edges_loose=False)
+ if old_normals is not None:
+  additions=[list(me.corner_normals[l].vector) for _,f,loops in face_dest for l in loops];me.normals_split_custom_set(old_normals+additions)
+ assert np.array_equal(before,np.array([v.co[:] for v in me.vertices[:oldcounts[0]]])),'Existing anatomy moved'
+ assert oldfaces==[tuple(p.vertices) for p in me.polygons[:oldcounts[3]]]
+ assert oldloops==[(l.vertex_index,l.edge_index) for l in me.loops[:oldcounts[2]]]
+ assert oldweights==[{q.group:q.weight for q in v.groups} for v in me.vertices[:oldcounts[0]]]
+ for name,uv in old_uvs.items():assert np.array_equal(uv,np.array([d.uv[:] for d in me.uv_layers[name].data[:oldcounts[2]]]))
+ for name,a in oldattrs.items():assert np.array_equal(a['values'],np.array([x.color[:] for x in me.color_attributes[name].data[:len(a['values'])]]))
+ return dict(source_asset_sha256=P['source_sha256'],source_binary_sha256=P['source_bin_sha256'],historical_bake_scene_sha256=P['legacy_sha256'],source_floor=source_floor,original_counts=oldcounts,new_vertices=len(needed),new_faces=len(selected),new_edges=len(newedges),source_original_vertex_ids=needed,source_original_face_ids=[f['id'] for _,f in selected],existing_face_coordinates_uv_skin_colors_exact=True,original_custom_normals_retained=old_normals is not None,new_normals='Native smooth normals after authored face append; custom original corners retained if present.',rig_or_props_changed=False,review='pending')

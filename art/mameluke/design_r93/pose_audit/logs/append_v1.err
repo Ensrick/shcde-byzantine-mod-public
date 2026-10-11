@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\check_append.py", line 9, in <module>
+    h.data.update();bpy.context.view_layer.update();row=a.apply(h,floor);rows.append(row);print('## append exercise',json.dumps(row),flush=True)
+                                                        ^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\append_authored_neck.py", line 37, in apply
+    vv=[mapping[int(s)] for s in f['vertices']];p=me.polygons[oldcounts[3]+j];p.loop_start=at;p.loop_total=len(vv);p.material_index=0;p.use_smooth=f['smooth'];face_dest.append((srcidx,f,list(range(at,at+len(vv)))))
+                                                                                              ^^^^^^^^^^^^
+AttributeError: bpy_struct: attribute "loop_total" from "MeshPolygon" is read-only
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r93/pose_audit/check_append.py', exiting.

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\head_audit\fit_probe.py", line 36, in <module>
+    assert all(len(q)>10 for q in regions.values()),{n:len(q) for n,q in regions.items()}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'rear': 537, 'left': 1, 'right': 0, 'forehead': 0}
+
+Error: script failed, file: 'C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\head_audit\fit_probe.py', exiting.

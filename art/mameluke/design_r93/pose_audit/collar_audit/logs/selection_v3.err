@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\collar_audit\selection.py", line 38, in <module>
+    base=Q['head_boundaries'][0];baseids=sorted(set(base['raw_ids']));print('## excluded_actual_base',[(i,sid[i],original[sid[i]].tolist(),weights[i]) for i in set(baseids)-set(selected)],flush=True);assert set(baseids)<=set(selected)
+                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r93/pose_audit/collar_audit/selection.py', exiting.

@@ -1,0 +1,13 @@
+02:39:06 | INFO: Data are loaded, start creating Blender stuff
+02:39:06 | INFO: Blender create Mesh node Face
+02:39:06 | INFO: Blender create Mesh node Face.001
+02:39:06 | INFO: Blender create Mesh node Sphere.005_Retopology.004
+02:39:06 | INFO: glTF import finished in 0.08s
+## source recovery {"source_asset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\Superhero_Male_FullBody.gltf", "source_sha256": "ab01480e2b027dd615f5e52ecaa5e95b8d840ac99f986a232f201e22818db2f0", "source_bin_sha256": "459003f9745853ae562a85506a2b94dd56515c1f37728f9fa3d2ce1a3e4cd92f", "legacy_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\shared_spearman\\shared_spearman.blend", "legacy_sha256": "8b19bf3c76c0bf21e31fbb7dd58b1498893e9d84041a85c0d04193b058f58fdc", "uniform_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend", "uniform_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54", "uniform_existing_head_max_coordinate_error": 0.0, "source_map": "Actual source fullbody skinned by original unbaked shared_spearman standing rig, then legacy rig world linear scale baked exactly as uniform_scale builder.", "recovery_correspondence": {"count": 1582, "min": 0.000341052160365507, "median": 0.0024448620388284326, "max": 0.012667397037148476, "within_2um": 0, "within_10um": 0}, "scope": "Read-only recovery diagnostic; no native save or face mutation. Verify correspondence fully before integration."}
+## source neck selection counts 386 820 553
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "C:\Users\danjo\AppData\Local\CodexArt\shcde-mameluke-design\design_r92\Mameluke_R92_Original_Cataphract_Assembly_Neck_Fit.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\shared_humanoid\candidates\uniform_scale\Byzantine_Spearman_UniformScale_CANDIDATE.blend"
+Read blend: "C:\Users\danjo\source\repos\shcde-byzantine-mod\art\hoplite\shared_spearman\shared_spearman.blend"
+
+Blender quit

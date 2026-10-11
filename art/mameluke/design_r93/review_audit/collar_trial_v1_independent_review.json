@@ -1,0 +1,51 @@
+{
+  "schema": "independent_neck_collar_static_trial_review_v1",
+  "date": "2026-10-11",
+  "reviewer": "Independent visual acceptance audit subagent",
+  "trial": "pose_audit/collar_audit/trial_v1",
+  "evidence": [
+    {
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\pose_audit\\collar_audit\\trial_v1\\front.png",
+      "sha256": "c07d5d9a8b55c7796c90002cf7a1fd4fc39840656dc11f212b69fe2dce2c8c78",
+      "opened_with_view_image": true
+    },
+    {
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\pose_audit\\collar_audit\\trial_v1\\right.png",
+      "sha256": "56dc8bfacfded2339572be88f7dcad1919c8166b4d895adc2c20ac4b3a1db903",
+      "opened_with_view_image": true
+    },
+    {
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\pose_audit\\collar_audit\\trial_v1\\back.png",
+      "sha256": "498f70a55e5b9b0b811f52fe3fc08f45d30dc0b63db7dfb882c2d335c41ec87f",
+      "opened_with_view_image": true
+    },
+    {
+      "file": "C:\\Users\\danjo\\AppData\\Local\\CodexArt\\shcde-mameluke-design\\design_r93\\pose_audit\\collar_audit\\trial_v1\\posterior_quarter.png",
+      "sha256": "e7265747cc3cd28a30eb2e73bfdc4a1741bcdc11aed83f4f23cfae7814dff121",
+      "opened_with_view_image": true
+    }
+  ],
+  "checks": {
+    "visible_rear_skull": "PASS_VISUAL complete rounded scalp in naked back/quarter",
+    "visible_front_skin_bib": "PASS_VISUAL previous bib gone",
+    "visible_right_side_tongue_gap": "PASS_VISUAL no obvious previous gap in inspected naked side",
+    "nape_transition": "REVIEW_REQUIRED sharp horizontal band seen below ear in right/back/quarter",
+    "protected_selected_id_overlap": 0,
+    "raw_cut_samples": 38,
+    "welded_collar_lip_nodes": 14,
+    "all_cut_samples_inside_convex_XY_opening": true,
+    "min_edge_cross_m2": 4.55322120519584e-05,
+    "min_radial_inset_m": 0.00399998319389569,
+    "min_depth_under_lip_m": 0.0069998320048821755,
+    "max_boundary_target_residual_m": 1.6971508887131392e-07,
+    "max_world_fit_displacement_m": 0.12320718687680411,
+    "reported_protected_coordinates_exact": true,
+    "reported_encoded_normals_exact": true,
+    "actual_reported_protected_strong_head_decoded_normal_max_error": 0.1777578666806221,
+    "reported_face_UV_skin_weights_unchanged": true
+  },
+  "coverage": "Independent image/hash review and re-evaluation of emitted geometric correspondence numbers. Did not rerun Blender skin solving. Actual collar cut samples measured; not complete surface collision/motion coverage.",
+  "overall": "IMPROVED_STATIC_NECK_FIT; not complete approval. Address/explain nape seam and decoded normals, review saved dressed candidate with helmet.",
+  "author_review": "pending",
+  "installed": false
+}

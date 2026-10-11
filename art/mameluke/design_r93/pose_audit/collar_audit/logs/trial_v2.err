@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\collar_audit\trial.py", line 8, in <module>
+    body_before=neck_collar_fit.world_vertices(tor);receipt=neck_collar_fit.apply(head,tor,frame);assert np.array_equal(body_before,neck_collar_fit.world_vertices(tor));receipt['armor_evaluated_coords_exact_after_local_neck_fit']=True;receipt['native_pose']=pose;receipt['recovered_source']=added
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r93\pose_audit\collar_audit\neck_collar_fit.py", line 128, in apply
+    assert row['actual_radial_inset_m']>=inset_m-3e-6 and row['actual_depth_under_lip_m']>=depth_m-3e-6
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r93/pose_audit/collar_audit/trial.py', exiting.
