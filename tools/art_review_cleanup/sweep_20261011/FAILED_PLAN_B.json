@@ -1,0 +1,18 @@
+{
+  "state": "FAILED_READ_ONLY_PLAN_NO_DELETIONS",
+  "exception": "TypeError: '<' not supported between instances of 're.Match' and 're.Match'",
+  "stage": "Exact-duplicate retention ranking before plan write or deletion",
+  "frozen_source": "plan_b.py",
+  "frozen_source_sha256": "c4e07e70f416c3054b66fb496d31df0035905a5d94c3f9692adf31923eccb225",
+  "stdout_log": "C:\\Users\\danjo\\AppData\\Local\\Temp\\byzantine-review-cleanup-plan-b-20261011.log",
+  "stdout_log_sha256": "357412c22596b4f3d70191c48e12ff7ac6bca949659e19e455b415dbebc11eaa",
+  "baseline_red_reproduced": "'<' not supported between instances of 're.Match' and 're.Match'",
+  "correction": "Booleanize eligibility predicate for deterministic ranking; actual native link count/hash/age/root/tracked deletion gates unchanged.",
+  "positive_probe": [
+    true,
+    true
+  ],
+  "corrected_recipe": "plan_c.py",
+  "selected_old_frames_before_exit": 25103,
+  "selected_old_frame_bytes_before_exit_approx_gib": 7.203
+}

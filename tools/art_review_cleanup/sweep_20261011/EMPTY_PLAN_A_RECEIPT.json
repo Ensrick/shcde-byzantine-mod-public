@@ -1,0 +1,14 @@
+{
+  "state": "FIRST_PLAN_OVERCONSERVATIVE_ZERO_DELETIONS",
+  "candidate_files": 0,
+  "source_sha256": "a0ff4ba952924279ddce2611c7f36216bd8389fe09baf49efbad0599514b9178",
+  "preserved_files": {
+    "DELETE_PLAN.json_A_EMPTY.gz": "382c0969abee727414907feba2ef5d8b30fb195691be16e0c65c042289fc4078",
+    "RETAINED_WITNESSES.json_A_EMPTY.gz": "b9d81a3793b83f7df240189c07fcb9538888672e8f845f1138a8bd222223ad86",
+    "PLAN_SUMMARY_A_EMPTY.json": "f86e56b1610c6eebb648037609e93179a7e6b6522416649dabf4f1196e1b8b5a"
+  },
+  "diagnostic": "NLINK_DIAGNOSTIC.json",
+  "cause": "Windows DirEntry.stat reports nlink0 for all582155 rows; actual Path.stat representative files nlink1. Count0 is unknown, not a hard link. Candidate final Path.stat still requires actual nlink1 before hashing; apply gate will recheck.",
+  "bounded_scope_change": "Numbered trailing frame names inside explicitly named frame cache folders also include tree fall_a135_00.png.",
+  "corrected_recipe": "plan_b.py"
+}

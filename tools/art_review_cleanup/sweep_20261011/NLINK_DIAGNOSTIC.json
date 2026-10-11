@@ -1,0 +1,24 @@
+{
+  "observed": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01\\_frames\\fall_a135_00.png",
+      "inventory_nlink": 0,
+      "actual_nlink": 1,
+      "inventory_mtime": "2026-10-04T02:00:12+00:00",
+      "actual_mtime": "2026-10-04T02:00:12+00:00",
+      "bytes": 853439
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\all_sides_r48\\bow_moving_all_sides.gif",
+      "inventory_nlink": 0,
+      "actual_nlink": 1,
+      "inventory_mtime": "2026-10-03T00:23:07.098666+00:00",
+      "actual_mtime": "2026-10-03T00:23:07.098666+00:00",
+      "bytes": 4806329
+    }
+  ],
+  "inventory_link_counts": {
+    "0": 582155
+  },
+  "finding": "Windows DirEntry.stat link count must not be interpreted as actual hard-link count. Zero-candidate plan made no deletion."
+}

@@ -1,0 +1,1406 @@
+{
+  "state": "PLAN_READY_NOTHING_DELETED",
+  "authorized_by": "Author2026-10-11: clear anything we do not need from old project animation/model review GIFs/images/videos.",
+  "cutoff_utc": "2026-10-08T00:00:00Z",
+  "protected_active_units": [
+    "Lord",
+    "Hospitaller",
+    "Mameluke"
+  ],
+  "preserved": "All tracked/dirty media, all recent media, native models/textures/source clips/sprites/atlases, all unique final clips/review sheets/stills and original failure/check logs/receipts.",
+  "frame_groups": 436,
+  "frame_files": 25103,
+  "frame_bytes": 7733625690,
+  "exact_duplicate_files": 64,
+  "exact_duplicate_bytes": 100555427,
+  "candidate_files": 25167,
+  "candidate_bytes": 7834181117,
+  "excluded_groups": {
+    "no_retained_complete_clip_and_source_or_receipt": 17,
+    "recent_active_tracked_or_linked_frame_group": 678
+  },
+  "plan_sha256": "dacb965426ddac9020dd6f88cbee65f0d3a6fd22ea7b8ce78b810e57ee86f653",
+  "retained_witness_sha256": "cb9795394ff62931b7592c8e24b97c11f42662691a202e5cfa6229d93b661ae8",
+  "top_groups": [
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine03\\_frames",
+      "files": 172,
+      "bytes": 155053713,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine03",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine03\\fall.gif",
+            "bytes": 971151,
+            "sha256": "b8b90fff7616dd6ec8d00e31764cc9016e238f4927458f04323f28e42f5142e0",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1591
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine03\\harvest.gif",
+            "bytes": 463361,
+            "sha256": "4657c29c41fd9badd045b20f86ae764b5c16079e6a4b98903adbf4cd76c1809c",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1051
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine03\\wind_gust.gif",
+            "bytes": 3085407,
+            "sha256": "cbeb8daa333ac32a65cccde85a97c1f962161d25f29f4838a8ba5d2fa66545e9",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1194
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine03\\wind_normal.gif",
+            "bytes": 5911755,
+            "sha256": "3b7f27065bf9b2c5395c8bd95c4baa7459a1d8863a80d486362d82c0fcafbaf9",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1194
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine03\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine03\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine03\\_frames",
+      "files": 172,
+      "bytes": 154057015,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine03",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine03\\fall.gif",
+            "bytes": 987921,
+            "sha256": "0f6cb1aad328ea80265403d90e1aeb8983ba3e2a4df0e4b62deb52685c2d8999",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1591
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine03\\harvest.gif",
+            "bytes": 469274,
+            "sha256": "0fdc3a93434fa2255df9aea9c3753ab7bb48646d09257b902ad250a6c8d191b1",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1051
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine03\\wind_gust.gif",
+            "bytes": 3140864,
+            "sha256": "d473b50b5768602f8b03b2fde1a7a224138a10fb78881e99a3a09e177f9bbd63",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1194
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine03\\wind_normal.gif",
+            "bytes": 6016079,
+            "sha256": "5930c1111e88d046c1f01b035025860e5804df439ac1e39518447b405bac5ccb",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1194
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine03\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine03\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine02\\_frames",
+      "files": 172,
+      "bytes": 152811123,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine02",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine02\\fall.gif",
+            "bytes": 910965,
+            "sha256": "476fd00a955879ca52ad6e7d611f06aa462e1b1ffc97de33c14fa1ccd4af5ebe",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1589
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine02\\harvest.gif",
+            "bytes": 440023,
+            "sha256": "198ecfd03fcee2f62bf47d81f8466216aa0d1040719971e40c0648dc5058c86d",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                999
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine02\\wind_gust.gif",
+            "bytes": 2855537,
+            "sha256": "40f017c78c29fd0d786075c584ac2e77b117d4851d9e977b732ec9448280bafa",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1179
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine02\\wind_normal.gif",
+            "bytes": 5468120,
+            "sha256": "ff36ff5ec0dc5fcf837687bc09b5cdb4e6159c205e64e814ef70e89d3785b388",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1179
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine02\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine02\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine01\\_frames",
+      "files": 172,
+      "bytes": 152518338,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine01",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine01\\fall.gif",
+            "bytes": 899077,
+            "sha256": "698fd3870240c00ed42c1201360c9dadb5c70622478336e5f0c66661f3d40fdb",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1594
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine01\\harvest.gif",
+            "bytes": 437681,
+            "sha256": "18f38417c911766b86390bf482f96c1e7b518536fba6c94e5e3465cbd3888d73",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1024
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine01\\wind_gust.gif",
+            "bytes": 2859798,
+            "sha256": "1cb3f48b30a647077b05d719578a308702e4c3a34336096faf44fd70d7a533bd",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1206
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine01\\wind_normal.gif",
+            "bytes": 5476634,
+            "sha256": "996eeb7348a44e85b05dfcd168e3fbdda26450fb9e2dce387deb6a3b470be635",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1206
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine01\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\pine01\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine02\\_frames",
+      "files": 172,
+      "bytes": 151828096,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine02",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine02\\fall.gif",
+            "bytes": 924466,
+            "sha256": "6ef3549bffea55819db2b74e1ee32d750cd1908877c9a8f6a1fb658bf75ca1d1",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1589
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine02\\harvest.gif",
+            "bytes": 448488,
+            "sha256": "a45e5bb1f4ce4b6926b93958ee45622c1ca4faead9ed7de5db0d44b7bb5d2980",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                999
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine02\\wind_gust.gif",
+            "bytes": 2928461,
+            "sha256": "5e3e52fdc32f296a28cc4d91a6480dc64cfa568c156631cb97b3c6713793a477",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1179
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine02\\wind_normal.gif",
+            "bytes": 5610283,
+            "sha256": "1e38e3cf5ec53272eb82193deb94e8405178b92537ddbfe5709475a832a55f78",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1179
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine02\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine02\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine01\\_frames",
+      "files": 172,
+      "bytes": 151496371,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine01",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine01\\fall.gif",
+            "bytes": 911367,
+            "sha256": "ad96f131947e394c843c4cf2389bf6d37b329b5072b4320d79571e444e522c06",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1594
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine01\\harvest.gif",
+            "bytes": 441807,
+            "sha256": "71164cc6d97061a3d46463b6b71adec43802950de2fca5e9cb9b7dc1ae2dfb52",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1024
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine01\\wind_gust.gif",
+            "bytes": 2872443,
+            "sha256": "0396bd160b9ecc9ee36e6c001a8dee196a7d78dbed52d48f7abb2d2a77ccd19d",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1206
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine01\\wind_normal.gif",
+            "bytes": 5502160,
+            "sha256": "3672c7cc34afc24656c08b380a5c45307a317b2e9a3ac6e712decc2360e3e4e3",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1206
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine01\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\pine01\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress03\\_frames",
+      "files": 172,
+      "bytes": 148467172,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress03",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress03\\fall.gif",
+            "bytes": 799964,
+            "sha256": "53381abd7f2042899f6b234082b0fe01c05c02d9697275ad1f16ddf714ec47d7",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1651
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress03\\harvest.gif",
+            "bytes": 358543,
+            "sha256": "ba119b0240a8c6f9c777e7d9a2f06b31dd894bed2ecdcc770b1eabf8bbc9ba3c",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                951
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress03\\wind_gust.gif",
+            "bytes": 2668499,
+            "sha256": "11148a1c9e8a04044200793d4d809ea88783882f7e5abb086dbbb9149bbaf1c1",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1219
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress03\\wind_normal.gif",
+            "bytes": 5110957,
+            "sha256": "3ace99f834ea5e0765d7355d84ea9c8f4115b0a85f76e8980c7b90a13bed9c1d",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1219
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress03\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress03\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress03\\_frames",
+      "files": 172,
+      "bytes": 145321615,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress03",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress03\\fall.gif",
+            "bytes": 765822,
+            "sha256": "40296bc7cba72970be88d6cfe663fe3b064a943d94c7735ecf3857e70fc3495b",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1651
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress03\\harvest.gif",
+            "bytes": 347312,
+            "sha256": "fa53d0eca6a27f1ac3c01395483de92571de43c9e8f92f31322468197a0c765f",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                951
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress03\\wind_gust.gif",
+            "bytes": 2572581,
+            "sha256": "ea6355adedafdf395c2d02b42b5d867c1f6a34f5d5f1304ac2f02845620b112e",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1219
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress03\\wind_normal.gif",
+            "bytes": 4924913,
+            "sha256": "d4a246457d34c5c0c772597b56640fde7860e02949a60942a795bac91200146d",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1219
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress03\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress03\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\_frames",
+      "files": 172,
+      "bytes": 142937762,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\fall.gif",
+            "bytes": 729729,
+            "sha256": "9895c92e6bd6c9e6701fcdbba5fc2d7dbfea65e3cd9f2ee25534ec004acffcc6",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1651
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\harvest.gif",
+            "bytes": 343794,
+            "sha256": "b75a80d194c5bc2d13d36e6109402f8c586a3e1b1c26fbfcb42a0b9a6a6249f8",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                951
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\wind_gust.gif",
+            "bytes": 2399844,
+            "sha256": "5d26d00dbe5cb34473a2cb434151fa81d790d22bea1b40d37e12584909527678",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1219
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\wind_normal.gif",
+            "bytes": 4593086,
+            "sha256": "aef5586000442a98febc3c99799e9a2f42e915af6b56fe5e78d5c1f5c5405011",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1219
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress03\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress03\\_frames",
+      "files": 172,
+      "bytes": 142931056,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress03",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress03\\fall.gif",
+            "bytes": 729729,
+            "sha256": "9895c92e6bd6c9e6701fcdbba5fc2d7dbfea65e3cd9f2ee25534ec004acffcc6",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1651
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress03\\harvest.gif",
+            "bytes": 343794,
+            "sha256": "b75a80d194c5bc2d13d36e6109402f8c586a3e1b1c26fbfcb42a0b9a6a6249f8",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                951
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress03\\wind_gust.gif",
+            "bytes": 2423796,
+            "sha256": "58bb8895dd830dbb2533eef34692aa03bd30efdefe6c26041f6a173b02bab140",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1199
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress03\\wind_normal.gif",
+            "bytes": 4638383,
+            "sha256": "98096106be6e81ca46557356becc27ef68868b227513f8e4dd7f48c24713f917",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1199
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress03\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress03\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01\\_frames",
+      "files": 172,
+      "bytes": 142647824,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01\\fall.gif",
+            "bytes": 743258,
+            "sha256": "ca8a209ea362412abd28854fb28b34ea5c003f3aed86478d54108cd644589019",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1321
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01\\harvest.gif",
+            "bytes": 330892,
+            "sha256": "b509a960a5cc57322bcb36c48ed0c8e5667d2add9d46f389da6d5f7294bd098f",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                831
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01\\wind_gust.gif",
+            "bytes": 2451783,
+            "sha256": "65b8162f8e319b602c93c5125e25030d43c34419d7afe91e0a22ad319adc502c",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1011
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01\\wind_normal.gif",
+            "bytes": 4695325,
+            "sha256": "a7d02701e5ae1ac810b6c3ee5416942447522b4d88c08057ea2275e0972a8907",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1011
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r7\\cypress01\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress01\\_frames",
+      "files": 172,
+      "bytes": 140355697,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress01",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress01\\fall.gif",
+            "bytes": 722967,
+            "sha256": "4790b5bda391e168b7c8d22b83ea34f5e4f22b58a398790f12f78afbb633b595",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1321
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress01\\harvest.gif",
+            "bytes": 327696,
+            "sha256": "a7ef4533cdeaf006c2f35a6cd98342293bff5686ebf5b72cb90e5be0636d6a78",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                831
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress01\\wind_gust.gif",
+            "bytes": 2391891,
+            "sha256": "bd32e6228f5adb179d03d4e6eb5c33518ddf8da810f0ceccb698009570c25b0b",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1011
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress01\\wind_normal.gif",
+            "bytes": 4579885,
+            "sha256": "c39a3bd7ef63ce94c6f385a1b33ec55ad6176a33d6e1a244dcb6046209db7620",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1011
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress01\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r3\\cypress01\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\_frames",
+      "files": 172,
+      "bytes": 139184434,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\fall.gif",
+            "bytes": 618431,
+            "sha256": "2613ee760929630f50b4eb674b139543eb9efc2d0facd9d0e8865979ae9d174b",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1269
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\harvest.gif",
+            "bytes": 303201,
+            "sha256": "ce328ed7aebe059cad9a51891b2a9bd7fde61648feb32b91a918a4194e23ddb8",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                866
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\wind_gust.gif",
+            "bytes": 1985143,
+            "sha256": "aed6591bedb4df631270d933aced136fafff431d775774c16f9678c55722e6a9",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                989
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\wind_normal.gif",
+            "bytes": 3798394,
+            "sha256": "e78d264e329d529daff6c2bd7617143383646697d368c850a48e8b048b048ec7",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                989
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine03\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine03\\_frames",
+      "files": 172,
+      "bytes": 139161264,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine03",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine03\\fall.gif",
+            "bytes": 618431,
+            "sha256": "2613ee760929630f50b4eb674b139543eb9efc2d0facd9d0e8865979ae9d174b",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1269
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine03\\harvest.gif",
+            "bytes": 303201,
+            "sha256": "ce328ed7aebe059cad9a51891b2a9bd7fde61648feb32b91a918a4194e23ddb8",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                866
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine03\\wind_gust.gif",
+            "bytes": 1988633,
+            "sha256": "2367ea4b5cdb1485734c7df5326e661b896249cf8e2088281ee733e44369bf66",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                974
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine03\\wind_normal.gif",
+            "bytes": 3803590,
+            "sha256": "a21e630b9d06f23ee40c1c8a0d4c0bcec4f9d59743b5f07809e2ecdaca75e945",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                974
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine03\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine03\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress01\\_frames",
+      "files": 172,
+      "bytes": 138188755,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress01",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress01\\fall.gif",
+            "bytes": 668308,
+            "sha256": "ba48bee66fee71cb67468b3fb24a0d863680414082b86575173f440d0723056a",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1321
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress01\\harvest.gif",
+            "bytes": 314907,
+            "sha256": "b28d73b425109e08736bae44ae4b349b6a45f29ef9daaba3ee13f1e487f2cd0f",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                831
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress01\\wind_gust.gif",
+            "bytes": 2182678,
+            "sha256": "ab97409f79fc5d70a9d26deda22fde4a24e1aabab46ce23ada94e1d546928eb0",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1004
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress01\\wind_normal.gif",
+            "bytes": 4176898,
+            "sha256": "bd425b6944ff41e57b1724530fcae90c282e747c524d4d397a52ef4d48883cba",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1004
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress01\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\cypress01\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\_frames",
+      "files": 172,
+      "bytes": 138173513,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\fall.gif",
+            "bytes": 668308,
+            "sha256": "ba48bee66fee71cb67468b3fb24a0d863680414082b86575173f440d0723056a",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1321
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\harvest.gif",
+            "bytes": 314907,
+            "sha256": "b28d73b425109e08736bae44ae4b349b6a45f29ef9daaba3ee13f1e487f2cd0f",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                831
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\wind_gust.gif",
+            "bytes": 2193780,
+            "sha256": "6891cc1ee28d0e8e3adeb1f1f8cb226a1797fdcd7b0a78f526761dc6e4f09c77",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1011
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\wind_normal.gif",
+            "bytes": 4197572,
+            "sha256": "5118ad17c2c9c11f9209e56507540436edb3209110c0d598df2cc4d3ad82d450",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1011
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\cypress01\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\_frames",
+      "files": 172,
+      "bytes": 137822422,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\fall.gif",
+            "bytes": 582438,
+            "sha256": "bac094e98e35df6cfb7a811150173c1ae34249b726e72374a2be9654a353f9b9",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1266
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\harvest.gif",
+            "bytes": 289872,
+            "sha256": "4707d340d6ccad9ec23875a0f5bc09830cf468499bcf41cc51a59aee4efde82f",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                826
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\wind_gust.gif",
+            "bytes": 1863517,
+            "sha256": "731f262231a874d24f9f1005250988a35f52a0bfe54e1bcabe2d3919039dbf49",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                974
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\wind_normal.gif",
+            "bytes": 3563228,
+            "sha256": "a6a0c7f922fe3aeef3febd3f4e6828d1cb9f19963d4552d0e6aafa50e8ff38c4",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                974
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine02\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine02\\_frames",
+      "files": 172,
+      "bytes": 137816839,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine02",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine02\\fall.gif",
+            "bytes": 582438,
+            "sha256": "bac094e98e35df6cfb7a811150173c1ae34249b726e72374a2be9654a353f9b9",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1266
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine02\\harvest.gif",
+            "bytes": 289872,
+            "sha256": "4707d340d6ccad9ec23875a0f5bc09830cf468499bcf41cc51a59aee4efde82f",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                826
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine02\\wind_gust.gif",
+            "bytes": 1856919,
+            "sha256": "db69ce351c847542153d8d7ff018b4de6fb1d9d68a1151289fc951a52e0c1c4e",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                966
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine02\\wind_normal.gif",
+            "bytes": 3551789,
+            "sha256": "7378442f192a6f75bb0f610cba1c4c6c6c445bd1b38c3113a8ea47ea679fb1df",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                966
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine02\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine02\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\_frames",
+      "files": 172,
+      "bytes": 137638543,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\fall.gif",
+            "bytes": 582242,
+            "sha256": "aaef9d106c49dfc7a5c61d4e912b04169a98abfaf2d828deeba3f12dad9b4799",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1271
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\harvest.gif",
+            "bytes": 284526,
+            "sha256": "389c8e930d527ab8ebab75320e1e88f6fbee181fc833e45da1af5aaff269eef7",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                846
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\wind_gust.gif",
+            "bytes": 1858764,
+            "sha256": "df60e4093847ade201f08d21aa4e7260304157ca89fc9e0ca8e0bdfe4670de22",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                994
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\wind_normal.gif",
+            "bytes": 3555076,
+            "sha256": "cc8b3be685467869c4e67f296a4d86112c4b868277e12cb7e81acf212e32bd00",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                994
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r2\\pine01\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    },
+    {
+      "folder": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine01\\_frames",
+      "files": 172,
+      "bytes": 137633245,
+      "witness": {
+        "case": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine01",
+        "retained_clips": [
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine01\\fall.gif",
+            "bytes": 582242,
+            "sha256": "aaef9d106c49dfc7a5c61d4e912b04169a98abfaf2d828deeba3f12dad9b4799",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                1271
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine01\\harvest.gif",
+            "bytes": 284526,
+            "sha256": "389c8e930d527ab8ebab75320e1e88f6fbee181fc833e45da1af5aaff269eef7",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                846
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine01\\wind_gust.gif",
+            "bytes": 1837340,
+            "sha256": "ea63a888f385deb28421971dbbde255b24d376121e1778cc192d0a94f3d3b944",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                989
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          },
+          {
+            "path": "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine01\\wind_normal.gif",
+            "bytes": 3514201,
+            "sha256": "1ad5fcdc96bde62d3913859a09a3e374db0ccf06d4e00e59a02cdecf31dcefcf",
+            "probe": {
+              "animated_minimum_frames": 2,
+              "dimensions": [
+                1280,
+                989
+              ],
+              "limit": "Minimum animation-header probe only; whole original file hash retained, original review reports preserved."
+            }
+          }
+        ],
+        "native_sources_kept": [],
+        "receipts_kept": [
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine01\\render_metadata.json",
+          "C:\\Users\\danjo\\source\\repos\\shcde-landscape-themes\\art\\trees\\review\\forest_r1\\pine01\\review_checks.json"
+        ],
+        "local_recipes_kept": [],
+        "coverage": "Completed compact clips and original review reports retained; removing intermediate PNGs does not claim exact future rerender hash."
+      }
+    }
+  ]
+}
