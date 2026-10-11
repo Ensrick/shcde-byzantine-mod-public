@@ -1,0 +1,30 @@
+{
+  "reviewer": "Sol, authoring agent self-review",
+  "author_verdict": "not received; B replaced before final presentation",
+  "observation": "Native close views show folded thin slivers around the shoulder from independently projected ribbon corners. Original actor remains preserved. B is not the current proposal.",
+  "sources": [
+    {
+      "path": "art/border_rider/review/body_sling_r152/_work/Border_Rider_standing_aim_0_Body_Sling_R152B.blend",
+      "sha256": "fefc4ac88fdd0556083c300490031bec0dd2468b3aa82816d5551e68c2b16469"
+    },
+    {
+      "path": "art/border_rider/review/body_sling_r152/_work/Border_Rider_standing_aim_4_Body_Sling_R152B.blend",
+      "sha256": "64143c0d35a9265290d5ac049c261512ea59e2c406ba1ae372d62d2f996bb2a5"
+    }
+  ],
+  "media": [
+    {
+      "file": "standing_aim_0_sling_close.jpg",
+      "sha256": "df34cc26591c2e168b8e897a620b619fe22eb061e7bfad3eed67c82755c9ba69"
+    },
+    {
+      "file": "standing_aim_4_sling_close.jpg",
+      "sha256": "8c02736e42aa42b58506934a0e538d69f38f86ce4459fab91df0ff8fd43aa5cb"
+    }
+  ],
+  "strict_audits": [
+    "saved_audit_standing_aim_0_final.json",
+    "saved_audit_standing_aim_4_final.json"
+  ],
+  "replacement": "C builds a coherent band from the fitted centerline; contacts still require cleanup"
+}

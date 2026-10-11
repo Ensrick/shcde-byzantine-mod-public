@@ -1,0 +1,1785 @@
+{
+  "schema": "r152-native-quarter-audit/2",
+  "records": [
+    {
+      "id": "standing_aim_4",
+      "candidate_sha256": "64143c0d35a9265290d5ac049c261512ea59e2c406ba1ae372d62d2f996bb2a5",
+      "samples": 481,
+      "lower_anchor": [
+        -0.325,
+        0.36,
+        1.2
+      ],
+      "max_horse_frame_lower_error_m": 8.82790108095887e-08,
+      "lower_x_range_m": [
+        -0.3249999887778108,
+        -0.32499998646331674
+      ],
+      "lower_z_range_m": [
+        1.199999960360125,
+        1.2000000867589835
+      ],
+      "tilt_from_vertical_deg": [
+        16.983970624371857,
+        20.00000255760336
+      ],
+      "rest_tilt_deg": 18.000001266787837,
+      "max_butt_to_horse_surface_m": 0.08162830770015717,
+      "max_wrap_surface_gap_m": 0.10537036508321762,
+      "max_latch_radial_error_m": 4.2435746370438066e-05,
+      "max_height_m": 3.8407785892486572,
+      "min_height_m": 1.1953182220458984,
+      "max_rigidity_error_m": 6.27944417574966e-07,
+      "loop_gap_m": 0.0,
+      "strap_loop_gap_m": 0.0,
+      "original_meshes": 208,
+      "original_materials": 78,
+      "original_actions": 34,
+      "original_evaluated_body_poses": 9,
+      "failures": [],
+      "strap_intersections": [
+        {
+          "frame": 708.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ]
+          ]
+        },
+        {
+          "frame": 709.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              38
+            ]
+          ]
+        },
+        {
+          "frame": 709.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              44
+            ]
+          ]
+        },
+        {
+          "frame": 709.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              46
+            ]
+          ]
+        },
+        {
+          "frame": 709.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 710.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              46
+            ]
+          ]
+        },
+        {
+          "frame": 710.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 710.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              61
+            ]
+          ]
+        },
+        {
+          "frame": 710.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              84
+            ]
+          ]
+        },
+        {
+          "frame": 711.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              100
+            ]
+          ]
+        },
+        {
+          "frame": 711.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              75
+            ]
+          ]
+        },
+        {
+          "frame": 711.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              61
+            ]
+          ]
+        },
+        {
+          "frame": 711.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        },
+        {
+          "frame": 712.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 712.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              46
+            ]
+          ]
+        },
+        {
+          "frame": 712.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              36
+            ]
+          ]
+        },
+        {
+          "frame": 712.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              24
+            ]
+          ]
+        },
+        {
+          "frame": 713.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              32
+            ]
+          ]
+        },
+        {
+          "frame": 713.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 713.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              62
+            ]
+          ]
+        },
+        {
+          "frame": 713.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              34
+            ]
+          ]
+        },
+        {
+          "frame": 714.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              20
+            ]
+          ]
+        },
+        {
+          "frame": 714.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              18
+            ]
+          ]
+        },
+        {
+          "frame": 714.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              12
+            ]
+          ]
+        },
+        {
+          "frame": 729.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              4
+            ]
+          ]
+        },
+        {
+          "frame": 729.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              16
+            ]
+          ]
+        },
+        {
+          "frame": 729.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ]
+          ]
+        },
+        {
+          "frame": 730.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              30
+            ]
+          ]
+        },
+        {
+          "frame": 730.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 730.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        },
+        {
+          "frame": 730.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        },
+        {
+          "frame": 731.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        },
+        {
+          "frame": 731.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              55
+            ]
+          ]
+        },
+        {
+          "frame": 731.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              57
+            ]
+          ]
+        },
+        {
+          "frame": 731.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              55
+            ]
+          ]
+        },
+        {
+          "frame": 732.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              54
+            ]
+          ]
+        },
+        {
+          "frame": 732.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              54
+            ]
+          ]
+        },
+        {
+          "frame": 732.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 732.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              77
+            ]
+          ]
+        },
+        {
+          "frame": 733.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              85
+            ]
+          ]
+        },
+        {
+          "frame": 733.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              90
+            ]
+          ]
+        },
+        {
+          "frame": 733.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ]
+          ]
+        },
+        {
+          "frame": 733.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              97
+            ]
+          ]
+        },
+        {
+          "frame": 734.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              101
+            ]
+          ]
+        },
+        {
+          "frame": 734.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              111
+            ]
+          ]
+        },
+        {
+          "frame": 734.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              118
+            ]
+          ]
+        },
+        {
+          "frame": 734.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              96
+            ]
+          ]
+        },
+        {
+          "frame": 735.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              69
+            ]
+          ]
+        },
+        {
+          "frame": 735.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              61
+            ]
+          ]
+        },
+        {
+          "frame": 735.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        },
+        {
+          "frame": 735.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 736.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              62
+            ]
+          ]
+        },
+        {
+          "frame": 736.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              63
+            ]
+          ]
+        },
+        {
+          "frame": 736.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              66
+            ]
+          ]
+        },
+        {
+          "frame": 736.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ]
+          ]
+        },
+        {
+          "frame": 737.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              64
+            ]
+          ]
+        },
+        {
+          "frame": 737.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              58
+            ]
+          ]
+        },
+        {
+          "frame": 737.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              54
+            ]
+          ]
+        },
+        {
+          "frame": 737.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 738.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        },
+        {
+          "frame": 738.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 738.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 738.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 739.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              44
+            ]
+          ]
+        },
+        {
+          "frame": 739.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 739.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        },
+        {
+          "frame": 739.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 740.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              64
+            ]
+          ]
+        },
+        {
+          "frame": 740.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              66
+            ]
+          ]
+        },
+        {
+          "frame": 740.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              65
+            ]
+          ]
+        },
+        {
+          "frame": 740.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              65
+            ]
+          ]
+        },
+        {
+          "frame": 741.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              67
+            ]
+          ]
+        },
+        {
+          "frame": 741.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              65
+            ]
+          ]
+        },
+        {
+          "frame": 741.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              63
+            ]
+          ]
+        },
+        {
+          "frame": 741.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              63
+            ]
+          ]
+        },
+        {
+          "frame": 742.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              62
+            ]
+          ]
+        },
+        {
+          "frame": 742.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              57
+            ]
+          ]
+        },
+        {
+          "frame": 742.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              58
+            ]
+          ]
+        },
+        {
+          "frame": 742.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              57
+            ]
+          ]
+        },
+        {
+          "frame": 743.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              57
+            ]
+          ]
+        },
+        {
+          "frame": 743.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              53
+            ]
+          ]
+        },
+        {
+          "frame": 743.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 743.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              55
+            ]
+          ]
+        },
+        {
+          "frame": 744.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              54
+            ]
+          ]
+        },
+        {
+          "frame": 744.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 744.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              53
+            ]
+          ]
+        },
+        {
+          "frame": 744.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 745.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              54
+            ]
+          ]
+        },
+        {
+          "frame": 745.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 745.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 745.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 746.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 746.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 746.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 746.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 747.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 747.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 747.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              68
+            ]
+          ]
+        },
+        {
+          "frame": 747.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              72
+            ]
+          ]
+        },
+        {
+          "frame": 748.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              79
+            ]
+          ]
+        },
+        {
+          "frame": 748.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              80
+            ]
+          ]
+        },
+        {
+          "frame": 748.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              74
+            ]
+          ]
+        },
+        {
+          "frame": 748.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              84
+            ]
+          ]
+        },
+        {
+          "frame": 749.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              84
+            ]
+          ]
+        },
+        {
+          "frame": 749.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              78
+            ]
+          ]
+        },
+        {
+          "frame": 749.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              78
+            ]
+          ]
+        },
+        {
+          "frame": 749.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              77
+            ]
+          ]
+        },
+        {
+          "frame": 750.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              72
+            ]
+          ]
+        },
+        {
+          "frame": 750.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 750.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        },
+        {
+          "frame": 750.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 751.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 751.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 751.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ]
+          ]
+        },
+        {
+          "frame": 751.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              46
+            ]
+          ]
+        },
+        {
+          "frame": 752.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              46
+            ]
+          ]
+        },
+        {
+          "frame": 752.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              44
+            ]
+          ]
+        },
+        {
+          "frame": 752.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              44
+            ]
+          ]
+        },
+        {
+          "frame": 752.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 753.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 753.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              44
+            ]
+          ]
+        },
+        {
+          "frame": 753.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 753.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              49
+            ]
+          ]
+        },
+        {
+          "frame": 754.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              49
+            ]
+          ]
+        },
+        {
+          "frame": 754.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              61
+            ]
+          ]
+        },
+        {
+          "frame": 754.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              65
+            ]
+          ]
+        },
+        {
+          "frame": 754.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              63
+            ]
+          ]
+        },
+        {
+          "frame": 755.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              74
+            ]
+          ]
+        },
+        {
+          "frame": 755.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              77
+            ]
+          ]
+        },
+        {
+          "frame": 755.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              92
+            ]
+          ]
+        },
+        {
+          "frame": 755.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              102
+            ]
+          ]
+        },
+        {
+          "frame": 756.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              101
+            ]
+          ]
+        },
+        {
+          "frame": 756.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              105
+            ]
+          ]
+        },
+        {
+          "frame": 756.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              106
+            ]
+          ]
+        },
+        {
+          "frame": 756.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              107
+            ]
+          ]
+        },
+        {
+          "frame": 757.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              113
+            ]
+          ]
+        },
+        {
+          "frame": 757.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              148
+            ]
+          ]
+        },
+        {
+          "frame": 757.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              164
+            ]
+          ]
+        },
+        {
+          "frame": 757.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              198
+            ]
+          ]
+        },
+        {
+          "frame": 758.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              201
+            ]
+          ]
+        },
+        {
+          "frame": 758.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              224
+            ]
+          ]
+        },
+        {
+          "frame": 758.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              221
+            ]
+          ]
+        },
+        {
+          "frame": 758.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              153
+            ]
+          ]
+        },
+        {
+          "frame": 759.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              116
+            ]
+          ]
+        },
+        {
+          "frame": 759.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              112
+            ]
+          ]
+        },
+        {
+          "frame": 759.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              109
+            ]
+          ]
+        },
+        {
+          "frame": 759.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              122
+            ]
+          ]
+        },
+        {
+          "frame": 760.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              129
+            ]
+          ]
+        },
+        {
+          "frame": 760.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              92
+            ]
+          ]
+        },
+        {
+          "frame": 760.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              53
+            ]
+          ]
+        },
+        {
+          "frame": 760.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              59
+            ]
+          ]
+        },
+        {
+          "frame": 761.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              68
+            ]
+          ]
+        },
+        {
+          "frame": 761.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              63
+            ]
+          ]
+        },
+        {
+          "frame": 761.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              51
+            ]
+          ]
+        },
+        {
+          "frame": 761.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              45
+            ]
+          ]
+        },
+        {
+          "frame": 762.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              51
+            ]
+          ]
+        },
+        {
+          "frame": 762.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 762.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ]
+          ]
+        },
+        {
+          "frame": 762.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              57
+            ]
+          ]
+        },
+        {
+          "frame": 763.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              53
+            ]
+          ]
+        },
+        {
+          "frame": 763.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              38
+            ]
+          ]
+        },
+        {
+          "frame": 763.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              38
+            ]
+          ]
+        },
+        {
+          "frame": 763.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              46
+            ]
+          ]
+        },
+        {
+          "frame": 764.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              45
+            ]
+          ]
+        },
+        {
+          "frame": 764.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              46
+            ]
+          ]
+        },
+        {
+          "frame": 764.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              41
+            ]
+          ]
+        },
+        {
+          "frame": 764.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              38
+            ]
+          ]
+        },
+        {
+          "frame": 765.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 765.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              45
+            ]
+          ]
+        },
+        {
+          "frame": 765.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 765.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              40
+            ]
+          ]
+        },
+        {
+          "frame": 766.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              44
+            ]
+          ]
+        },
+        {
+          "frame": 766.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 766.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              47
+            ]
+          ]
+        },
+        {
+          "frame": 766.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              49
+            ]
+          ]
+        },
+        {
+          "frame": 767.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              54
+            ]
+          ]
+        },
+        {
+          "frame": 767.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              54
+            ]
+          ]
+        },
+        {
+          "frame": 767.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ]
+          ]
+        },
+        {
+          "frame": 767.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              44
+            ]
+          ]
+        },
+        {
+          "frame": 768.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              39
+            ]
+          ]
+        },
+        {
+          "frame": 768.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 768.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 768.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ]
+          ]
+        },
+        {
+          "frame": 769.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              41
+            ]
+          ]
+        },
+        {
+          "frame": 769.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              31
+            ]
+          ]
+        },
+        {
+          "frame": 769.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              31
+            ]
+          ]
+        },
+        {
+          "frame": 769.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              32
+            ]
+          ]
+        },
+        {
+          "frame": 770.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              26
+            ]
+          ]
+        },
+        {
+          "frame": 770.25,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              26
+            ]
+          ]
+        },
+        {
+          "frame": 770.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              20
+            ]
+          ]
+        },
+        {
+          "frame": 770.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              16
+            ]
+          ]
+        },
+        {
+          "frame": 771.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              4
+            ]
+          ]
+        },
+        {
+          "frame": 810.5,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ]
+          ]
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "horse_clock_coverage": "Matched stationary sources only, not independent riding/upper clocks",
+  "author_review": "pending",
+  "installed": false
+}

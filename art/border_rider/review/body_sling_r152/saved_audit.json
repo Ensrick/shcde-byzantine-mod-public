@@ -1,0 +1,8221 @@
+{
+  "schema": "r152-native-quarter-audit/1",
+  "records": [
+    {
+      "id": "standing_aim_0",
+      "candidate_sha256": "89110b6531e45cbab4ccea2e29765e69e75d557628f34c36992f48c5a4bedf50",
+      "samples": 481,
+      "lower_anchor": [
+        -0.325,
+        0.36,
+        1.2
+      ],
+      "max_horse_frame_lower_error_m": 8.82790108095887e-08,
+      "lower_x_range_m": [
+        -0.3249999887778108,
+        -0.32499998646331674
+      ],
+      "lower_z_range_m": [
+        1.199999960360125,
+        1.2000000867589835
+      ],
+      "tilt_from_vertical_deg": [
+        17.935903184645603,
+        24.00000173426907
+      ],
+      "rest_tilt_deg": 18.000001266787837,
+      "max_butt_to_horse_surface_m": 0.08162830770015717,
+      "max_wrap_surface_gap_m": 0.010037582367658615,
+      "max_latch_radial_error_m": 1.637045832846712e-06,
+      "max_height_m": 3.827068328857422,
+      "min_height_m": 1.1949673891067505,
+      "max_rigidity_error_m": 6.381698453572504e-07,
+      "loop_gap_m": 0.0,
+      "strap_loop_gap_m": 0.0,
+      "original_meshes": 209,
+      "original_materials": 80,
+      "original_actions": 35,
+      "original_evaluated_body_poses": 9,
+      "failures": [],
+      "strap_intersections": [
+        {
+          "frame": 691.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              212
+            ]
+          ]
+        },
+        {
+          "frame": 691.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              74
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 691.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              74
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              244
+            ]
+          ]
+        },
+        {
+          "frame": 691.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              74
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              262
+            ]
+          ]
+        },
+        {
+          "frame": 692.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              72
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              296
+            ]
+          ]
+        },
+        {
+          "frame": 692.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              268
+            ]
+          ]
+        },
+        {
+          "frame": 692.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              70
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              216
+            ]
+          ]
+        },
+        {
+          "frame": 692.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              70
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              202
+            ]
+          ]
+        },
+        {
+          "frame": 693.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              70
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              188
+            ]
+          ]
+        },
+        {
+          "frame": 693.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              61
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              76
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              184
+            ]
+          ]
+        },
+        {
+          "frame": 693.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              61
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              76
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              198
+            ]
+          ]
+        },
+        {
+          "frame": 693.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              61
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              78
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              220
+            ]
+          ]
+        },
+        {
+          "frame": 694.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              78
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              254
+            ]
+          ]
+        },
+        {
+          "frame": 694.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              80
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              244
+            ]
+          ]
+        },
+        {
+          "frame": 694.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              82
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              246
+            ]
+          ]
+        },
+        {
+          "frame": 694.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              78
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              258
+            ]
+          ]
+        },
+        {
+          "frame": 695.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              82
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              288
+            ]
+          ]
+        },
+        {
+          "frame": 695.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              80
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              278
+            ]
+          ]
+        },
+        {
+          "frame": 695.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              88
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              298
+            ]
+          ]
+        },
+        {
+          "frame": 695.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              90
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              322
+            ]
+          ]
+        },
+        {
+          "frame": 696.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              326
+            ]
+          ]
+        },
+        {
+          "frame": 696.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              331
+            ]
+          ]
+        },
+        {
+          "frame": 696.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              399
+            ]
+          ]
+        },
+        {
+          "frame": 696.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              82
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              344
+            ]
+          ]
+        },
+        {
+          "frame": 697.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              335
+            ]
+          ]
+        },
+        {
+          "frame": 697.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              336
+            ]
+          ]
+        },
+        {
+          "frame": 697.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              100
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              345
+            ]
+          ]
+        },
+        {
+          "frame": 697.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              98
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              348
+            ]
+          ]
+        },
+        {
+          "frame": 698.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              68
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              96
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              348
+            ]
+          ]
+        },
+        {
+          "frame": 698.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              68
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              96
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              334
+            ]
+          ]
+        },
+        {
+          "frame": 698.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              68
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              334
+            ]
+          ]
+        },
+        {
+          "frame": 698.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              68
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              297
+            ]
+          ]
+        },
+        {
+          "frame": 699.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              265
+            ]
+          ]
+        },
+        {
+          "frame": 699.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              97
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              245
+            ]
+          ]
+        },
+        {
+          "frame": 699.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              95
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              259
+            ]
+          ]
+        },
+        {
+          "frame": 699.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              100
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              238
+            ]
+          ]
+        },
+        {
+          "frame": 700.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              100
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              224
+            ]
+          ]
+        },
+        {
+          "frame": 700.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              97
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              212
+            ]
+          ]
+        },
+        {
+          "frame": 700.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              94
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              228
+            ]
+          ]
+        },
+        {
+          "frame": 700.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              93
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 701.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              93
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              244
+            ]
+          ]
+        },
+        {
+          "frame": 701.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              95
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 701.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              97
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              246
+            ]
+          ]
+        },
+        {
+          "frame": 701.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              97
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 702.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              97
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              278
+            ]
+          ]
+        },
+        {
+          "frame": 702.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              99
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 702.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              146
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 702.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              142
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              244
+            ]
+          ]
+        },
+        {
+          "frame": 703.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              138
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              270
+            ]
+          ]
+        },
+        {
+          "frame": 703.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              141
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              266
+            ]
+          ]
+        },
+        {
+          "frame": 703.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              142
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              252
+            ]
+          ]
+        },
+        {
+          "frame": 703.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              136
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              238
+            ]
+          ]
+        },
+        {
+          "frame": 704.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              134
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              228
+            ]
+          ]
+        },
+        {
+          "frame": 704.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              114
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              258
+            ]
+          ]
+        },
+        {
+          "frame": 704.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              123
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 704.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              119
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              258
+            ]
+          ]
+        },
+        {
+          "frame": 705.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              115
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              254
+            ]
+          ]
+        },
+        {
+          "frame": 705.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              112
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 705.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              108
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              283
+            ]
+          ]
+        },
+        {
+          "frame": 705.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              57
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              221
+            ]
+          ]
+        },
+        {
+          "frame": 706.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              59
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              206
+            ]
+          ]
+        },
+        {
+          "frame": 706.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              57
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              195
+            ]
+          ]
+        },
+        {
+          "frame": 706.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              66
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              195
+            ]
+          ]
+        },
+        {
+          "frame": 706.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              38
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              231
+            ]
+          ]
+        },
+        {
+          "frame": 707.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              45
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              273
+            ]
+          ]
+        },
+        {
+          "frame": 707.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              40
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              40
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              264
+            ]
+          ]
+        },
+        {
+          "frame": 707.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              56
+            ],
+            [
+              "BR_R89_Display_Male_Peasant_Arms",
+              13
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              112
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              289
+            ]
+          ]
+        },
+        {
+          "frame": 707.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              14
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              108
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              280
+            ]
+          ]
+        },
+        {
+          "frame": 708.0,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              125
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              262
+            ]
+          ]
+        },
+        {
+          "frame": 708.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              23
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              166
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              254
+            ]
+          ]
+        },
+        {
+          "frame": 708.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              37
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              139
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 708.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              37
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              133
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              288
+            ]
+          ]
+        },
+        {
+          "frame": 709.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              37
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              125
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              350
+            ]
+          ]
+        },
+        {
+          "frame": 709.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              32
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              333
+            ]
+          ]
+        },
+        {
+          "frame": 709.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              32
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              337
+            ]
+          ]
+        },
+        {
+          "frame": 709.75,
+          "collisions": [
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              72
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              313
+            ]
+          ]
+        },
+        {
+          "frame": 710.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              121
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              304
+            ]
+          ]
+        },
+        {
+          "frame": 710.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              121
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              328
+            ]
+          ]
+        },
+        {
+          "frame": 710.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              91
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              352
+            ]
+          ]
+        },
+        {
+          "frame": 710.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              97
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              354
+            ]
+          ]
+        },
+        {
+          "frame": 711.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              103
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              360
+            ]
+          ]
+        },
+        {
+          "frame": 711.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              68
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              348
+            ]
+          ]
+        },
+        {
+          "frame": 711.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              42
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              318
+            ]
+          ]
+        },
+        {
+          "frame": 711.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              34
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              276
+            ]
+          ]
+        },
+        {
+          "frame": 712.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              34
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              294
+            ]
+          ]
+        },
+        {
+          "frame": 712.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              36
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              266
+            ]
+          ]
+        },
+        {
+          "frame": 712.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              68
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              30
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              240
+            ]
+          ]
+        },
+        {
+          "frame": 712.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              20
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              289
+            ]
+          ]
+        },
+        {
+          "frame": 713.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              40
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              318
+            ]
+          ]
+        },
+        {
+          "frame": 713.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              70
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              286
+            ]
+          ]
+        },
+        {
+          "frame": 713.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              111
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              78
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              287
+            ]
+          ]
+        },
+        {
+          "frame": 713.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              111
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              77
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              292
+            ]
+          ]
+        },
+        {
+          "frame": 714.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              111
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              74
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              280
+            ]
+          ]
+        },
+        {
+          "frame": 714.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              111
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              74
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              254
+            ]
+          ]
+        },
+        {
+          "frame": 714.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              111
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              24
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              252
+            ]
+          ]
+        },
+        {
+          "frame": 714.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              90
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              50
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              246
+            ]
+          ]
+        },
+        {
+          "frame": 715.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 715.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 715.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              274
+            ]
+          ]
+        },
+        {
+          "frame": 715.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              294
+            ]
+          ]
+        },
+        {
+          "frame": 716.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              318
+            ]
+          ]
+        },
+        {
+          "frame": 716.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              64
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              294
+            ]
+          ]
+        },
+        {
+          "frame": 716.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              72
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              242
+            ]
+          ]
+        },
+        {
+          "frame": 716.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              63
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              66
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 717.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              63
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              231
+            ]
+          ]
+        },
+        {
+          "frame": 717.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              82
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              223
+            ]
+          ]
+        },
+        {
+          "frame": 717.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              62
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              237
+            ]
+          ]
+        },
+        {
+          "frame": 717.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              58
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              229
+            ]
+          ]
+        },
+        {
+          "frame": 718.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              64
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              231
+            ]
+          ]
+        },
+        {
+          "frame": 718.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              87
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              213
+            ]
+          ]
+        },
+        {
+          "frame": 718.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              111
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 718.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              121
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              240
+            ]
+          ]
+        },
+        {
+          "frame": 719.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              128
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              266
+            ]
+          ]
+        },
+        {
+          "frame": 719.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              126
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              264
+            ]
+          ]
+        },
+        {
+          "frame": 719.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              137
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              260
+            ]
+          ]
+        },
+        {
+          "frame": 719.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              187
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              242
+            ]
+          ]
+        },
+        {
+          "frame": 720.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              171
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              224
+            ]
+          ]
+        },
+        {
+          "frame": 720.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              142
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              220
+            ]
+          ]
+        },
+        {
+          "frame": 720.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              159
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              230
+            ]
+          ]
+        },
+        {
+          "frame": 720.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              133
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              257
+            ]
+          ]
+        },
+        {
+          "frame": 721.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              108
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              287
+            ]
+          ]
+        },
+        {
+          "frame": 721.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              106
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              290
+            ]
+          ]
+        },
+        {
+          "frame": 721.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              109
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              336
+            ]
+          ]
+        },
+        {
+          "frame": 721.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              111
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              292
+            ]
+          ]
+        },
+        {
+          "frame": 722.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              95
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              280
+            ]
+          ]
+        },
+        {
+          "frame": 722.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              108
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              307
+            ]
+          ]
+        },
+        {
+          "frame": 722.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              126
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              331
+            ]
+          ]
+        },
+        {
+          "frame": 722.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              154
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              370
+            ]
+          ]
+        },
+        {
+          "frame": 723.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              143
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              387
+            ]
+          ]
+        },
+        {
+          "frame": 723.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              135
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              404
+            ]
+          ]
+        },
+        {
+          "frame": 723.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              146
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              437
+            ]
+          ]
+        },
+        {
+          "frame": 723.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              139
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              355
+            ]
+          ]
+        },
+        {
+          "frame": 724.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              66
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              373
+            ]
+          ]
+        },
+        {
+          "frame": 724.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              89
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              403
+            ]
+          ]
+        },
+        {
+          "frame": 724.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              111
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              441
+            ]
+          ]
+        },
+        {
+          "frame": 724.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              107
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              410
+            ]
+          ]
+        },
+        {
+          "frame": 725.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              120
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              402
+            ]
+          ]
+        },
+        {
+          "frame": 725.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              124
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              387
+            ]
+          ]
+        },
+        {
+          "frame": 725.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              132
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              409
+            ]
+          ]
+        },
+        {
+          "frame": 725.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              149
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              415
+            ]
+          ]
+        },
+        {
+          "frame": 726.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              161
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              409
+            ]
+          ]
+        },
+        {
+          "frame": 726.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              175
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              432
+            ]
+          ]
+        },
+        {
+          "frame": 726.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              178
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              469
+            ]
+          ]
+        },
+        {
+          "frame": 726.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              165
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              415
+            ]
+          ]
+        },
+        {
+          "frame": 727.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              101
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              515
+            ]
+          ]
+        },
+        {
+          "frame": 727.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              81
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              447
+            ]
+          ]
+        },
+        {
+          "frame": 727.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              85
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              445
+            ]
+          ]
+        },
+        {
+          "frame": 727.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              108
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              400
+            ]
+          ]
+        },
+        {
+          "frame": 728.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              98
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              406
+            ]
+          ]
+        },
+        {
+          "frame": 728.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              107
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              386
+            ]
+          ]
+        },
+        {
+          "frame": 728.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              108
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              402
+            ]
+          ]
+        },
+        {
+          "frame": 728.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              130
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              398
+            ]
+          ]
+        },
+        {
+          "frame": 729.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              152
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              420
+            ]
+          ]
+        },
+        {
+          "frame": 729.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              154
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              428
+            ]
+          ]
+        },
+        {
+          "frame": 729.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              131
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              438
+            ]
+          ]
+        },
+        {
+          "frame": 729.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              131
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              444
+            ]
+          ]
+        },
+        {
+          "frame": 730.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              127
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              566
+            ]
+          ]
+        },
+        {
+          "frame": 730.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              103
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              322
+            ]
+          ]
+        },
+        {
+          "frame": 730.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              75
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              306
+            ]
+          ]
+        },
+        {
+          "frame": 730.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              59
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              304
+            ]
+          ]
+        },
+        {
+          "frame": 731.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              89
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              310
+            ]
+          ]
+        },
+        {
+          "frame": 731.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              124
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              322
+            ]
+          ]
+        },
+        {
+          "frame": 731.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              126
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              368
+            ]
+          ]
+        },
+        {
+          "frame": 731.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              120
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              370
+            ]
+          ]
+        },
+        {
+          "frame": 732.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              136
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              362
+            ]
+          ]
+        },
+        {
+          "frame": 732.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              130
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              372
+            ]
+          ]
+        },
+        {
+          "frame": 732.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              156
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              438
+            ]
+          ]
+        },
+        {
+          "frame": 732.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              153
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              302
+            ]
+          ]
+        },
+        {
+          "frame": 733.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              102
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              326
+            ]
+          ]
+        },
+        {
+          "frame": 733.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              95
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              330
+            ]
+          ]
+        },
+        {
+          "frame": 733.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              95
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              333
+            ]
+          ]
+        },
+        {
+          "frame": 733.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              93
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              342
+            ]
+          ]
+        },
+        {
+          "frame": 734.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              83
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              354
+            ]
+          ]
+        },
+        {
+          "frame": 734.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              111
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              372
+            ]
+          ]
+        },
+        {
+          "frame": 734.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              126
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              396
+            ]
+          ]
+        },
+        {
+          "frame": 734.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              130
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              384
+            ]
+          ]
+        },
+        {
+          "frame": 735.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              136
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              364
+            ]
+          ]
+        },
+        {
+          "frame": 735.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              155
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              368
+            ]
+          ]
+        },
+        {
+          "frame": 735.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              161
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              368
+            ]
+          ]
+        },
+        {
+          "frame": 735.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              116
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              352
+            ]
+          ]
+        },
+        {
+          "frame": 736.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              117
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              382
+            ]
+          ]
+        },
+        {
+          "frame": 736.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              116
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              380
+            ]
+          ]
+        },
+        {
+          "frame": 736.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              162
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              382
+            ]
+          ]
+        },
+        {
+          "frame": 736.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              142
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              372
+            ]
+          ]
+        },
+        {
+          "frame": 737.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              165
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              390
+            ]
+          ]
+        },
+        {
+          "frame": 737.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              181
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              392
+            ]
+          ]
+        },
+        {
+          "frame": 737.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              188
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              407
+            ]
+          ]
+        },
+        {
+          "frame": 737.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              176
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              435
+            ]
+          ]
+        },
+        {
+          "frame": 738.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              196
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              460
+            ]
+          ]
+        },
+        {
+          "frame": 738.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              193
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              422
+            ]
+          ]
+        },
+        {
+          "frame": 738.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              201
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              336
+            ]
+          ]
+        },
+        {
+          "frame": 738.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              216
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              304
+            ]
+          ]
+        },
+        {
+          "frame": 739.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              241
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              304
+            ]
+          ]
+        },
+        {
+          "frame": 739.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              193
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              272
+            ]
+          ]
+        },
+        {
+          "frame": 739.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              175
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              274
+            ]
+          ]
+        },
+        {
+          "frame": 739.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              150
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              272
+            ]
+          ]
+        },
+        {
+          "frame": 740.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              145
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              280
+            ]
+          ]
+        },
+        {
+          "frame": 740.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              106
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              310
+            ]
+          ]
+        },
+        {
+          "frame": 740.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              132
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              366
+            ]
+          ]
+        },
+        {
+          "frame": 740.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              139
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              388
+            ]
+          ]
+        },
+        {
+          "frame": 741.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              157
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              434
+            ]
+          ]
+        },
+        {
+          "frame": 741.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              165
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              326
+            ]
+          ]
+        },
+        {
+          "frame": 741.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              129
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              326
+            ]
+          ]
+        },
+        {
+          "frame": 741.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              121
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              324
+            ]
+          ]
+        },
+        {
+          "frame": 742.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              132
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              332
+            ]
+          ]
+        },
+        {
+          "frame": 742.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              133
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              330
+            ]
+          ]
+        },
+        {
+          "frame": 742.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              125
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              327
+            ]
+          ]
+        },
+        {
+          "frame": 742.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              136
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              352
+            ]
+          ]
+        },
+        {
+          "frame": 743.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              129
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              351
+            ]
+          ]
+        },
+        {
+          "frame": 743.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              143
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              344
+            ]
+          ]
+        },
+        {
+          "frame": 743.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              142
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              284
+            ]
+          ]
+        },
+        {
+          "frame": 743.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              139
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              284
+            ]
+          ]
+        },
+        {
+          "frame": 744.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              135
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              288
+            ]
+          ]
+        },
+        {
+          "frame": 744.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              143
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              282
+            ]
+          ]
+        },
+        {
+          "frame": 744.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              149
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              278
+            ]
+          ]
+        },
+        {
+          "frame": 744.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              155
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              286
+            ]
+          ]
+        },
+        {
+          "frame": 745.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              172
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              296
+            ]
+          ]
+        },
+        {
+          "frame": 745.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              181
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              302
+            ]
+          ]
+        },
+        {
+          "frame": 745.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              169
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              294
+            ]
+          ]
+        },
+        {
+          "frame": 745.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              163
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              304
+            ]
+          ]
+        },
+        {
+          "frame": 746.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              166
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              316
+            ]
+          ]
+        },
+        {
+          "frame": 746.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              167
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              304
+            ]
+          ]
+        },
+        {
+          "frame": 746.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              163
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              312
+            ]
+          ]
+        },
+        {
+          "frame": 746.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              132
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              312
+            ]
+          ]
+        },
+        {
+          "frame": 747.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              133
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              298
+            ]
+          ]
+        },
+        {
+          "frame": 747.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              89
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              290
+            ]
+          ]
+        },
+        {
+          "frame": 747.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              98
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              284
+            ]
+          ]
+        },
+        {
+          "frame": 747.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              103
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              280
+            ]
+          ]
+        },
+        {
+          "frame": 748.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              107
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              276
+            ]
+          ]
+        },
+        {
+          "frame": 748.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              96
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              300
+            ]
+          ]
+        },
+        {
+          "frame": 748.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              132
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              340
+            ]
+          ]
+        },
+        {
+          "frame": 748.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              130
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              348
+            ]
+          ]
+        },
+        {
+          "frame": 749.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              114
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              364
+            ]
+          ]
+        },
+        {
+          "frame": 749.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              126
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              395
+            ]
+          ]
+        },
+        {
+          "frame": 749.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              134
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              454
+            ]
+          ]
+        },
+        {
+          "frame": 749.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              108
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              334
+            ]
+          ]
+        },
+        {
+          "frame": 750.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              170
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              186
+            ]
+          ]
+        },
+        {
+          "frame": 750.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              147
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              178
+            ]
+          ]
+        },
+        {
+          "frame": 750.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              151
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              174
+            ]
+          ]
+        },
+        {
+          "frame": 750.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              167
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 751.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              205
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              282
+            ]
+          ]
+        },
+        {
+          "frame": 751.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              175
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              198
+            ]
+          ]
+        },
+        {
+          "frame": 751.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              144
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              206
+            ]
+          ]
+        },
+        {
+          "frame": 751.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              131
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              196
+            ]
+          ]
+        },
+        {
+          "frame": 752.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              123
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              202
+            ]
+          ]
+        },
+        {
+          "frame": 752.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              98
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              200
+            ]
+          ]
+        },
+        {
+          "frame": 752.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              125
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              224
+            ]
+          ]
+        },
+        {
+          "frame": 752.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              112
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              218
+            ]
+          ]
+        },
+        {
+          "frame": 753.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              101
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              220
+            ]
+          ]
+        },
+        {
+          "frame": 753.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              119
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              222
+            ]
+          ]
+        },
+        {
+          "frame": 753.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              131
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              252
+            ]
+          ]
+        },
+        {
+          "frame": 753.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              123
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              228
+            ]
+          ]
+        },
+        {
+          "frame": 754.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              163
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              414
+            ]
+          ]
+        },
+        {
+          "frame": 754.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              151
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              423
+            ]
+          ]
+        },
+        {
+          "frame": 754.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              179
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              437
+            ]
+          ]
+        },
+        {
+          "frame": 754.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              166
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              443
+            ]
+          ]
+        },
+        {
+          "frame": 755.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              182
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              455
+            ]
+          ]
+        },
+        {
+          "frame": 755.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              175
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              449
+            ]
+          ]
+        },
+        {
+          "frame": 755.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              165
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              432
+            ]
+          ]
+        },
+        {
+          "frame": 755.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              151
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              344
+            ]
+          ]
+        },
+        {
+          "frame": 756.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              117
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              340
+            ]
+          ]
+        },
+        {
+          "frame": 756.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              103
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              218
+            ]
+          ]
+        },
+        {
+          "frame": 756.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              112
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              250
+            ]
+          ]
+        },
+        {
+          "frame": 756.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              114
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              252
+            ]
+          ]
+        },
+        {
+          "frame": 757.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              122
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              260
+            ]
+          ]
+        },
+        {
+          "frame": 757.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              137
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              258
+            ]
+          ]
+        },
+        {
+          "frame": 757.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              145
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              262
+            ]
+          ]
+        },
+        {
+          "frame": 757.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              137
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 758.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              133
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              230
+            ]
+          ]
+        },
+        {
+          "frame": 758.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              114
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              242
+            ]
+          ]
+        },
+        {
+          "frame": 758.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              117
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 758.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              104
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 759.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              53
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              117
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              262
+            ]
+          ]
+        },
+        {
+          "frame": 759.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              116
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 759.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              124
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              218
+            ]
+          ]
+        },
+        {
+          "frame": 759.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              105
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              204
+            ]
+          ]
+        },
+        {
+          "frame": 760.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              105
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              219
+            ]
+          ]
+        },
+        {
+          "frame": 760.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              106
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              215
+            ]
+          ]
+        },
+        {
+          "frame": 760.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              108
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              217
+            ]
+          ]
+        },
+        {
+          "frame": 760.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              106
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              216
+            ]
+          ]
+        },
+        {
+          "frame": 761.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              110
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 761.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              76
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              243
+            ]
+          ]
+        },
+        {
+          "frame": 761.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              100
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 761.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              88
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              254
+            ]
+          ]
+        },
+        {
+          "frame": 762.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              100
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              233
+            ]
+          ]
+        },
+        {
+          "frame": 762.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              91
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              227
+            ]
+          ]
+        },
+        {
+          "frame": 762.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              102
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              192
+            ]
+          ]
+        },
+        {
+          "frame": 762.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              113
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              194
+            ]
+          ]
+        },
+        {
+          "frame": 763.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              112
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              208
+            ]
+          ]
+        },
+        {
+          "frame": 763.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              117
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              210
+            ]
+          ]
+        },
+        {
+          "frame": 763.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              121
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              214
+            ]
+          ]
+        },
+        {
+          "frame": 763.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              122
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              222
+            ]
+          ]
+        },
+        {
+          "frame": 764.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              122
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              224
+            ]
+          ]
+        },
+        {
+          "frame": 764.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              117
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              226
+            ]
+          ]
+        },
+        {
+          "frame": 764.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              124
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              228
+            ]
+          ]
+        },
+        {
+          "frame": 764.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              107
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              210
+            ]
+          ]
+        },
+        {
+          "frame": 765.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              119
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              202
+            ]
+          ]
+        },
+        {
+          "frame": 765.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              129
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 765.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              135
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              466
+            ]
+          ]
+        },
+        {
+          "frame": 765.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              104
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              438
+            ]
+          ]
+        },
+        {
+          "frame": 766.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              162
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              450
+            ]
+          ]
+        },
+        {
+          "frame": 766.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              140
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              420
+            ]
+          ]
+        },
+        {
+          "frame": 766.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              148
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              402
+            ]
+          ]
+        },
+        {
+          "frame": 766.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              122
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              452
+            ]
+          ]
+        },
+        {
+          "frame": 767.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              152
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              483
+            ]
+          ]
+        },
+        {
+          "frame": 767.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              147
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              480
+            ]
+          ]
+        },
+        {
+          "frame": 767.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              146
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              426
+            ]
+          ]
+        },
+        {
+          "frame": 767.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              136
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              406
+            ]
+          ]
+        },
+        {
+          "frame": 768.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              141
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              404
+            ]
+          ]
+        },
+        {
+          "frame": 768.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              137
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              404
+            ]
+          ]
+        },
+        {
+          "frame": 768.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              151
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              426
+            ]
+          ]
+        },
+        {
+          "frame": 768.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              160
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              404
+            ]
+          ]
+        },
+        {
+          "frame": 769.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              166
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              400
+            ]
+          ]
+        },
+        {
+          "frame": 769.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              160
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              410
+            ]
+          ]
+        },
+        {
+          "frame": 769.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              150
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              414
+            ]
+          ]
+        },
+        {
+          "frame": 769.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              180
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              406
+            ]
+          ]
+        },
+        {
+          "frame": 770.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              178
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              404
+            ]
+          ]
+        },
+        {
+          "frame": 770.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              173
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              412
+            ]
+          ]
+        },
+        {
+          "frame": 770.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              169
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              434
+            ]
+          ]
+        },
+        {
+          "frame": 770.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              130
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              438
+            ]
+          ]
+        },
+        {
+          "frame": 771.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              58
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              140
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              514
+            ]
+          ]
+        },
+        {
+          "frame": 771.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              141
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              462
+            ]
+          ]
+        },
+        {
+          "frame": 771.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              138
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              448
+            ]
+          ]
+        },
+        {
+          "frame": 771.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              121
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              393
+            ]
+          ]
+        },
+        {
+          "frame": 772.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              144
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              378
+            ]
+          ]
+        },
+        {
+          "frame": 772.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              142
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              350
+            ]
+          ]
+        },
+        {
+          "frame": 772.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              158
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              330
+            ]
+          ]
+        },
+        {
+          "frame": 772.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              140
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              304
+            ]
+          ]
+        },
+        {
+          "frame": 773.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              166
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              360
+            ]
+          ]
+        },
+        {
+          "frame": 773.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              162
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              372
+            ]
+          ]
+        },
+        {
+          "frame": 773.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              164
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              372
+            ]
+          ]
+        },
+        {
+          "frame": 773.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              149
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              362
+            ]
+          ]
+        },
+        {
+          "frame": 774.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              140
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              344
+            ]
+          ]
+        },
+        {
+          "frame": 774.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              138
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              366
+            ]
+          ]
+        },
+        {
+          "frame": 774.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              134
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              380
+            ]
+          ]
+        },
+        {
+          "frame": 774.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              130
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              388
+            ]
+          ]
+        },
+        {
+          "frame": 775.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              131
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              394
+            ]
+          ]
+        },
+        {
+          "frame": 775.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              151
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              374
+            ]
+          ]
+        },
+        {
+          "frame": 775.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              144
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              384
+            ]
+          ]
+        },
+        {
+          "frame": 775.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              125
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              390
+            ]
+          ]
+        },
+        {
+          "frame": 776.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              123
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              406
+            ]
+          ]
+        },
+        {
+          "frame": 776.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              97
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              394
+            ]
+          ]
+        },
+        {
+          "frame": 776.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              101
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              396
+            ]
+          ]
+        },
+        {
+          "frame": 776.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              87
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              396
+            ]
+          ]
+        },
+        {
+          "frame": 777.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              72
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              408
+            ]
+          ]
+        },
+        {
+          "frame": 777.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              410
+            ]
+          ]
+        },
+        {
+          "frame": 777.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              70
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              408
+            ]
+          ]
+        },
+        {
+          "frame": 777.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              70
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              428
+            ]
+          ]
+        },
+        {
+          "frame": 778.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              66
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              440
+            ]
+          ]
+        },
+        {
+          "frame": 778.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              64
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              440
+            ]
+          ]
+        },
+        {
+          "frame": 778.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              68
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              436
+            ]
+          ]
+        },
+        {
+          "frame": 778.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              68
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              438
+            ]
+          ]
+        },
+        {
+          "frame": 779.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              68
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              446
+            ]
+          ]
+        },
+        {
+          "frame": 779.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              62
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              420
+            ]
+          ]
+        },
+        {
+          "frame": 779.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              67
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              66
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              379
+            ]
+          ]
+        },
+        {
+          "frame": 779.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              67
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              62
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              334
+            ]
+          ]
+        },
+        {
+          "frame": 780.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              67
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              62
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              318
+            ]
+          ]
+        },
+        {
+          "frame": 780.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              328
+            ]
+          ]
+        },
+        {
+          "frame": 780.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              326
+            ]
+          ]
+        },
+        {
+          "frame": 780.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              316
+            ]
+          ]
+        },
+        {
+          "frame": 781.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              58
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              316
+            ]
+          ]
+        },
+        {
+          "frame": 781.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              326
+            ]
+          ]
+        },
+        {
+          "frame": 781.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              340
+            ]
+          ]
+        },
+        {
+          "frame": 781.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              58
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              348
+            ]
+          ]
+        },
+        {
+          "frame": 782.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              332
+            ]
+          ]
+        },
+        {
+          "frame": 782.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              48
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              321
+            ]
+          ]
+        },
+        {
+          "frame": 782.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              46
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              284
+            ]
+          ]
+        },
+        {
+          "frame": 782.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 783.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 783.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 783.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              26
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              250
+            ]
+          ]
+        },
+        {
+          "frame": 783.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              14
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              276
+            ]
+          ]
+        },
+        {
+          "frame": 784.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              24
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              324
+            ]
+          ]
+        },
+        {
+          "frame": 784.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              348
+            ]
+          ]
+        },
+        {
+          "frame": 784.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              344
+            ]
+          ]
+        },
+        {
+          "frame": 784.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              16
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 785.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              16
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              240
+            ]
+          ]
+        },
+        {
+          "frame": 785.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              18
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              255
+            ]
+          ]
+        },
+        {
+          "frame": 785.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              18
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              314
+            ]
+          ]
+        },
+        {
+          "frame": 785.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              18
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              331
+            ]
+          ]
+        },
+        {
+          "frame": 786.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              26
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              340
+            ]
+          ]
+        },
+        {
+          "frame": 786.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              18
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              294
+            ]
+          ]
+        },
+        {
+          "frame": 786.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              12
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              206
+            ]
+          ]
+        },
+        {
+          "frame": 786.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              12
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              204
+            ]
+          ]
+        },
+        {
+          "frame": 787.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              14
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              190
+            ]
+          ]
+        },
+        {
+          "frame": 787.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              14
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              188
+            ]
+          ]
+        },
+        {
+          "frame": 787.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              14
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              208
+            ]
+          ]
+        },
+        {
+          "frame": 787.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              14
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              208
+            ]
+          ]
+        },
+        {
+          "frame": 788.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              14
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              226
+            ]
+          ]
+        },
+        {
+          "frame": 788.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              14
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              208
+            ]
+          ]
+        },
+        {
+          "frame": 788.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              14
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              200
+            ]
+          ]
+        },
+        {
+          "frame": 788.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              16
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              210
+            ]
+          ]
+        },
+        {
+          "frame": 789.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 789.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              190
+            ]
+          ]
+        },
+        {
+          "frame": 789.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              178
+            ]
+          ]
+        },
+        {
+          "frame": 789.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              22
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              190
+            ]
+          ]
+        },
+        {
+          "frame": 790.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              26
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              192
+            ]
+          ]
+        },
+        {
+          "frame": 790.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              26
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              196
+            ]
+          ]
+        },
+        {
+          "frame": 790.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              26
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              184
+            ]
+          ]
+        },
+        {
+          "frame": 790.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              26
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              188
+            ]
+          ]
+        },
+        {
+          "frame": 791.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              66
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 791.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 791.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              64
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              230
+            ]
+          ]
+        },
+        {
+          "frame": 791.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              52
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              250
+            ]
+          ]
+        },
+        {
+          "frame": 792.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              57
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              56
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              246
+            ]
+          ]
+        },
+        {
+          "frame": 792.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              58
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              198
+            ]
+          ]
+        },
+        {
+          "frame": 792.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              103
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              220
+            ]
+          ]
+        },
+        {
+          "frame": 792.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              202
+            ]
+          ]
+        },
+        {
+          "frame": 793.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              81
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              218
+            ]
+          ]
+        },
+        {
+          "frame": 793.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              59
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              83
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              156
+            ]
+          ]
+        },
+        {
+          "frame": 793.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              61
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              88
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              170
+            ]
+          ]
+        },
+        {
+          "frame": 793.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              61
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              85
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              184
+            ]
+          ]
+        },
+        {
+          "frame": 794.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              61
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              69
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              246
+            ]
+          ]
+        },
+        {
+          "frame": 794.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              61
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              67
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              264
+            ]
+          ]
+        },
+        {
+          "frame": 794.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              70
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              272
+            ]
+          ]
+        },
+        {
+          "frame": 794.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              66
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              272
+            ]
+          ]
+        },
+        {
+          "frame": 795.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              68
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              288
+            ]
+          ]
+        },
+        {
+          "frame": 795.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              77
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              234
+            ]
+          ]
+        },
+        {
+          "frame": 795.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              75
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              192
+            ]
+          ]
+        },
+        {
+          "frame": 795.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              208
+            ]
+          ]
+        },
+        {
+          "frame": 796.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              69
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              188
+            ]
+          ]
+        },
+        {
+          "frame": 796.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              69
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              202
+            ]
+          ]
+        },
+        {
+          "frame": 796.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              68
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 796.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              70
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              252
+            ]
+          ]
+        },
+        {
+          "frame": 797.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              314
+            ]
+          ]
+        },
+        {
+          "frame": 797.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              75
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              286
+            ]
+          ]
+        },
+        {
+          "frame": 797.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              282
+            ]
+          ]
+        },
+        {
+          "frame": 797.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              61
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 798.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              210
+            ]
+          ]
+        },
+        {
+          "frame": 798.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              198
+            ]
+          ]
+        },
+        {
+          "frame": 798.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              196
+            ]
+          ]
+        },
+        {
+          "frame": 798.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              192
+            ]
+          ]
+        },
+        {
+          "frame": 799.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              186
+            ]
+          ]
+        },
+        {
+          "frame": 799.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              172
+            ]
+          ]
+        },
+        {
+          "frame": 799.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              166
+            ]
+          ]
+        },
+        {
+          "frame": 799.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              172
+            ]
+          ]
+        },
+        {
+          "frame": 800.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              174
+            ]
+          ]
+        },
+        {
+          "frame": 800.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              190
+            ]
+          ]
+        },
+        {
+          "frame": 800.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              198
+            ]
+          ]
+        },
+        {
+          "frame": 800.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              202
+            ]
+          ]
+        },
+        {
+          "frame": 801.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              209
+            ]
+          ]
+        },
+        {
+          "frame": 801.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              208
+            ]
+          ]
+        },
+        {
+          "frame": 801.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              216
+            ]
+          ]
+        },
+        {
+          "frame": 801.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              222
+            ]
+          ]
+        },
+        {
+          "frame": 802.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 802.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              230
+            ]
+          ]
+        },
+        {
+          "frame": 802.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 802.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              230
+            ]
+          ]
+        },
+        {
+          "frame": 803.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 803.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 803.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              242
+            ]
+          ]
+        },
+        {
+          "frame": 803.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              258
+            ]
+          ]
+        },
+        {
+          "frame": 804.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              276
+            ]
+          ]
+        },
+        {
+          "frame": 804.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              266
+            ]
+          ]
+        },
+        {
+          "frame": 804.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              238
+            ]
+          ]
+        },
+        {
+          "frame": 804.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              256
+            ]
+          ]
+        },
+        {
+          "frame": 805.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              264
+            ]
+          ]
+        },
+        {
+          "frame": 805.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              260
+            ]
+          ]
+        },
+        {
+          "frame": 805.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              250
+            ]
+          ]
+        },
+        {
+          "frame": 805.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              242
+            ]
+          ]
+        },
+        {
+          "frame": 806.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              232
+            ]
+          ]
+        },
+        {
+          "frame": 806.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              244
+            ]
+          ]
+        },
+        {
+          "frame": 806.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              268
+            ]
+          ]
+        },
+        {
+          "frame": 806.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              240
+            ]
+          ]
+        },
+        {
+          "frame": 807.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              216
+            ]
+          ]
+        },
+        {
+          "frame": 807.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              224
+            ]
+          ]
+        },
+        {
+          "frame": 807.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              246
+            ]
+          ]
+        },
+        {
+          "frame": 807.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              278
+            ]
+          ]
+        },
+        {
+          "frame": 808.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              300
+            ]
+          ]
+        },
+        {
+          "frame": 808.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              290
+            ]
+          ]
+        },
+        {
+          "frame": 808.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              288
+            ]
+          ]
+        },
+        {
+          "frame": 808.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              310
+            ]
+          ]
+        },
+        {
+          "frame": 809.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              320
+            ]
+          ]
+        },
+        {
+          "frame": 809.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              320
+            ]
+          ]
+        },
+        {
+          "frame": 809.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              300
+            ]
+          ]
+        },
+        {
+          "frame": 809.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              286
+            ]
+          ]
+        },
+        {
+          "frame": 810.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              254
+            ]
+          ]
+        },
+        {
+          "frame": 810.25,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              65
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              60
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              328
+            ]
+          ]
+        },
+        {
+          "frame": 810.5,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              55
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              151
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              174
+            ]
+          ]
+        },
+        {
+          "frame": 810.75,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              60
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              133
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              257
+            ]
+          ]
+        },
+        {
+          "frame": 811.0,
+          "collisions": [
+            [
+              "BR_R89_Chest_Clasp",
+              62
+            ],
+            [
+              "BR_R89_Display_Warrior_Part_Upper",
+              73
+            ],
+            [
+              "BR_R89_Loop_Fitted_Cloth",
+              212
+            ]
+          ]
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "horse_clock_coverage": "Matched stationary sources only, not independent riding/upper clocks",
+  "author_review": "pending",
+  "installed": false
+}

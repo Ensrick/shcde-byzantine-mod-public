@@ -1,0 +1,95 @@
+{
+  "schema": "r152-body-sling-source-review/2",
+  "state": "PROPOSED preview only; garment clearance and author source review OPEN",
+  "actions": [
+    "standing_aim_0",
+    "standing_aim_4"
+  ],
+  "sources": [
+    {
+      "id": "standing_aim_0",
+      "path": "art/border_rider/review/body_sling_r152/_work/Border_Rider_standing_aim_0_Body_Sling_R152C.blend",
+      "sha256": "1926ec3168bc1d91afbffab826481fc7f422b4fd2356ebd82794b858493ee842"
+    },
+    {
+      "id": "standing_aim_4",
+      "path": "art/border_rider/review/body_sling_r152/_work/Border_Rider_standing_aim_4_Body_Sling_R152C.blend",
+      "sha256": "f94f707e2dd26b800501fc90b649a55ea7fe263b5f649cad12d0475f972c5556"
+    }
+  ],
+  "audit": {
+    "file": "saved_audit_clean.json",
+    "sha256": "a678e3afaa2cc442843f09c9c519b1c880905db410273d7583ad2f2e4f010bdb",
+    "samples": 962,
+    "strict_clearance_pass": false,
+    "coverage": "Two stationary sources only; original actor/texture/action preservation and 481 native quarter-frame equipment checks each. Garment contacts remain explicitly reported; not riding or independent clocks."
+  },
+  "self_review": {
+    "file": "SELF_REVIEW.json",
+    "sha256": "c277f52fe5debe4f03d6f7052d2f35b84ab88e17bb3ed5b2e7ed85d690a533c0"
+  },
+  "prior_approval": {
+    "file": "R151_LIMITED_APPROVAL.json",
+    "sha256": "833d97130fc12fee2a5326083f406a88e1d4549ad080423c4a26bf29a2a01014"
+  },
+  "media": [
+    {
+      "file": "standing_aim_0_body_sling_clean.gif",
+      "sha256": "e042ffd1b8ded6c49b6767703f34cccf875af47812dfe629e21f94baa377e5a8"
+    },
+    {
+      "file": "standing_aim_0_right_all_frames_clean.jpg",
+      "sha256": "f58934a8ed762243c6e2b14f0e9f098574a1a15ca9813915c63110bff83b102f"
+    },
+    {
+      "file": "standing_aim_0_rear_all_frames_clean.jpg",
+      "sha256": "34cbec76bbb534115a955055277d4a8583bd7225160cefbaaf7781a1b3c6a82b"
+    },
+    {
+      "file": "standing_aim_0_front_quarter_all_frames_clean.jpg",
+      "sha256": "5ccc7a1ac18915c98902a29f1f835e7b16916e224a36977751765765ea0ddbde"
+    },
+    {
+      "file": "standing_aim_0_rest_turn_clean.jpg",
+      "sha256": "1872f265579d448c70da296feb48cdabfef3946c803b38872a92ff284d438062"
+    },
+    {
+      "file": "standing_aim_4_body_sling_clean.gif",
+      "sha256": "749a343eb58a3cb17630259b8cb6564dc72d8be3a7ee296222625268ce13607d"
+    },
+    {
+      "file": "standing_aim_4_right_all_frames_clean.jpg",
+      "sha256": "d55eecf0415cccf2999d0f7764660ef43d0a710f277a05e0a77fa5af66fca1bd"
+    },
+    {
+      "file": "standing_aim_4_rear_all_frames_clean.jpg",
+      "sha256": "dc99f624079d126c482cebae0683c5e0aee02c5abe744a8f9c8a8dc97c13960f"
+    },
+    {
+      "file": "standing_aim_4_front_quarter_all_frames_clean.jpg",
+      "sha256": "528840896923ce0fe14cc9cb1cdca21ea43594d6a6c54578eb2597bfdb0e8f8f"
+    },
+    {
+      "file": "standing_aim_4_rest_turn_clean.jpg",
+      "sha256": "29baa40887456e520d0983a5d76469a19a61e2bce4c9e98bb1fa0c872b194f29"
+    },
+    {
+      "file": "standing_aim_0_sling_close_clean.jpg",
+      "sha256": "3ffa111d56fb6cdcc67b5f99e4d185492363b181630af598a6eca3b365966a0f"
+    },
+    {
+      "file": "standing_aim_4_sling_close_clean.jpg",
+      "sha256": "95a375c00fb96fd5f92602ea02b47d2dfaf8e12d656544184b0842a756ec83ac"
+    }
+  ],
+  "physics_simulation": false,
+  "installed": false,
+  "sprites_exported": false,
+  "remaining": [
+    "Clean up remaining garment contacts before promoting this fitting",
+    "Author source review of new upright carry and sling",
+    "Six other standing directions and all riding shots",
+    "Independent horse/upper clocks, variants/facings and layer composition",
+    "Final exports/assignment/install and author live QA"
+  ]
+}

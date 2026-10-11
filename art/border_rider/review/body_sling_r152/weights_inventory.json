@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Warrior_Part_Upper",
+    "vertices": 6885,
+    "faces": 6286,
+    "groups": [],
+    "modifiers": []
+  },
+  {
+    "name": "BR_R89_Display_Warrior_Part_Upper",
+    "vertices": 6885,
+    "faces": 6286,
+    "groups": [],
+    "modifiers": []
+  },
+  {
+    "name": "BR_R89_Loop_Fitted_Cloth",
+    "vertices": 735,
+    "faces": 672,
+    "groups": [
+      {
+        "name": "Sewn neckline and chest clasp ONLY",
+        "index": 0,
+        "members": 49
+      }
+    ],
+    "modifiers": [
+      "SUBSURF",
+      "SOLIDIFY"
+    ]
+  }
+]

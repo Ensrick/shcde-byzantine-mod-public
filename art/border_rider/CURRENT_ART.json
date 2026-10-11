@@ -1283,9 +1283,32 @@
   "installed": false,
   "remaining": "Author verdict; cape/gait arbitrary-phase joins; shared native routing clock and interruption coverage; all facings/coats/shields export and live acceptance; separate shooting duplication/back-spear issues."
 },
+  "body_sling_r152": {
+    "date": "2026-10-11",
+    "state": "PROPOSED preview only; garment clearance and author source review OPEN",
+    "active": false,
+    "review": "art/border_rider/review/body_sling_r152/README.md",
+    "manifest": "art/border_rider/review/body_sling_r152/review_manifest.json",
+    "source_bank": "art/border_rider/review/body_sling_r152/fitting_manifest_clean.json",
+    "source_actions": [
+      "standing_aim_0",
+      "standing_aim_4"
+    ],
+    "author_review": "pending",
+    "installed": false,
+    "sprites_exported": false,
+    "physics_simulation": false,
+    "remaining": [
+      "Clean up remaining garment contacts before promoting this fitting",
+      "Author source review of new upright carry and sling",
+      "Six other standing directions and all riding shots",
+      "Independent horse/upper clocks, variants/facings and layer composition",
+      "Final exports/assignment/install and author live QA"
+    ]
+  },
   "flank_anchor_r151": {
     "date": "2026-10-10",
-    "state": "PROPOSED raised horse-right-flank source carry; author review and complete bank OPEN",
+    "state": "3D-APPROVED shown forward/rear R151 carry only; R152 sling/upright refinement proposed, clearance OPEN",
     "active": false,
     "review": "art/border_rider/review/flank_anchor_r151/README.md",
     "manifest": "art/border_rider/review/flank_anchor_r151/review_manifest.json",
@@ -1296,7 +1319,7 @@
     ],
     "lower_anchor": "Horse anatomical RIGHT hind flank; fixed relative to measured saddle frame in tested standing shots",
     "upper_contact": "Sliding back/shoulder support; shifts chiefly on rightward body turn",
-    "author_review": "pending",
+    "author_review": "Author says Good and requests rifle-style two-point body sling plus more upright shaft; limited scope in body_sling_r152/R151_LIMITED_APPROVAL.json",
     "installed": false,
     "sprites_exported": false,
     "rigid_body_simulation": false,

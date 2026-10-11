@@ -1,0 +1,170 @@
+[
+  {
+    "source": "Warrior_Outfit",
+    "vertices": 8424,
+    "groups": {
+      "Head": 2326,
+      "lowerarm_l": 184,
+      "lowerarm_r": 185,
+      "clavicle_r": 577,
+      "upperarm_r": 798,
+      "clavicle_l": 590,
+      "upperarm_l": 793,
+      "spine_01": 658,
+      "thigh_l": 177,
+      "thigh_r": 178,
+      "pelvis": 302,
+      "calf_l": 155,
+      "calf_r": 155,
+      "neck_01": 244,
+      "foot_l": 101,
+      "ball_l": 21,
+      "spine_02": 118,
+      "spine_03": 307,
+      "Warrior_Skirt": 433,
+      "foot_r": 101,
+      "ball_r": 21
+    },
+    "attributes": [
+      [
+        "source",
+        "POINT",
+        "INT"
+      ],
+      [
+        "display_index",
+        "POINT",
+        "INT"
+      ],
+      [
+        "position",
+        "POINT",
+        "FLOAT_VECTOR"
+      ],
+      [
+        ".edge_verts",
+        "EDGE",
+        "INT32_2D"
+      ],
+      [
+        "sharp_edge",
+        "EDGE",
+        "BOOLEAN"
+      ],
+      [
+        "role",
+        "FACE",
+        "INT"
+      ],
+      [
+        "material_index",
+        "FACE",
+        "INT"
+      ],
+      [
+        ".corner_vert",
+        "CORNER",
+        "INT"
+      ],
+      [
+        ".corner_edge",
+        "CORNER",
+        "INT"
+      ],
+      [
+        "custom_normal",
+        "CORNER",
+        "INT16_2D"
+      ],
+      [
+        "UVMap",
+        "CORNER",
+        "FLOAT2"
+      ]
+    ]
+  },
+  {
+    "source": "Warrior_Outfit_Draped",
+    "vertices": 8424,
+    "groups": {
+      "Head": 2326,
+      "lowerarm_l": 184,
+      "lowerarm_r": 185,
+      "clavicle_r": 577,
+      "upperarm_r": 798,
+      "clavicle_l": 590,
+      "upperarm_l": 793,
+      "spine_01": 658,
+      "thigh_l": 177,
+      "thigh_r": 178,
+      "pelvis": 302,
+      "calf_l": 155,
+      "calf_r": 155,
+      "neck_01": 244,
+      "foot_l": 101,
+      "ball_l": 21,
+      "spine_02": 118,
+      "spine_03": 307,
+      "Warrior_Skirt": 433,
+      "foot_r": 101,
+      "ball_r": 21
+    },
+    "attributes": [
+      [
+        "source",
+        "POINT",
+        "INT"
+      ],
+      [
+        "display_index",
+        "POINT",
+        "INT"
+      ],
+      [
+        "position",
+        "POINT",
+        "FLOAT_VECTOR"
+      ],
+      [
+        ".edge_verts",
+        "EDGE",
+        "INT32_2D"
+      ],
+      [
+        "sharp_edge",
+        "EDGE",
+        "BOOLEAN"
+      ],
+      [
+        "role",
+        "FACE",
+        "INT"
+      ],
+      [
+        "material_index",
+        "FACE",
+        "INT"
+      ],
+      [
+        ".corner_vert",
+        "CORNER",
+        "INT"
+      ],
+      [
+        ".corner_edge",
+        "CORNER",
+        "INT"
+      ],
+      [
+        "custom_normal",
+        "CORNER",
+        "INT16_2D"
+      ],
+      [
+        "UVMap",
+        "CORNER",
+        "FLOAT2"
+      ]
+    ]
+  }
+]

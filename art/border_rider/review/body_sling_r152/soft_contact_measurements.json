@@ -1,0 +1,124 @@
+{
+  "method": "Nearest original garment-face normal on crossing-triangle vertices, edge middles and centroid; not clinical tissue penetration or closed-solid containment",
+  "records": [
+    {
+      "id": "standing_aim_0",
+      "source_sha256": "89110b6531e45cbab4ccea2e29765e69e75d557628f34c36992f48c5a4bedf50",
+      "poses": [
+        {
+          "frame": 691,
+          "contacts": [
+            {
+              "part": "BR_R89_Display_Warrior_Part_Upper",
+              "triangle_pairs": 70,
+              "sampled_inward_depth_m": 0.00033330453527052466,
+              "surface_samples": 434
+            }
+          ]
+        },
+        {
+          "frame": 706,
+          "contacts": []
+        },
+        {
+          "frame": 721,
+          "contacts": []
+        },
+        {
+          "frame": 736,
+          "contacts": []
+        },
+        {
+          "frame": 751,
+          "contacts": []
+        },
+        {
+          "frame": 766,
+          "contacts": []
+        },
+        {
+          "frame": 781,
+          "contacts": []
+        },
+        {
+          "frame": 796,
+          "contacts": []
+        },
+        {
+          "frame": 811,
+          "contacts": [
+            {
+              "part": "BR_R89_Display_Warrior_Part_Upper",
+              "triangle_pairs": 70,
+              "sampled_inward_depth_m": 0.00033330453527052466,
+              "surface_samples": 434
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing_aim_4",
+      "source_sha256": "597d4b14c28dc63b49dd36e920e431b5f39687ab6d31c9577f4403b6741bc90f",
+      "poses": [
+        {
+          "frame": 691,
+          "contacts": []
+        },
+        {
+          "frame": 706,
+          "contacts": []
+        },
+        {
+          "frame": 721,
+          "contacts": []
+        },
+        {
+          "frame": 736,
+          "contacts": [
+            {
+              "part": "BR_R89_Display_Warrior_Part_Upper",
+              "triangle_pairs": 62,
+              "sampled_inward_depth_m": 0.011744595988913321,
+              "surface_samples": 322
+            }
+          ]
+        },
+        {
+          "frame": 751,
+          "contacts": [
+            {
+              "part": "BR_R89_Display_Warrior_Part_Upper",
+              "triangle_pairs": 48,
+              "sampled_inward_depth_m": 0.014360353943116492,
+              "surface_samples": 245
+            }
+          ]
+        },
+        {
+          "frame": 766,
+          "contacts": [
+            {
+              "part": "BR_R89_Display_Warrior_Part_Upper",
+              "triangle_pairs": 46,
+              "sampled_inward_depth_m": 0.008165339072894854,
+              "surface_samples": 238
+            }
+          ]
+        },
+        {
+          "frame": 781,
+          "contacts": []
+        },
+        {
+          "frame": 796,
+          "contacts": []
+        },
+        {
+          "frame": 811,
+          "contacts": []
+        }
+      ]
+    }
+  ]
+}
