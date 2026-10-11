@@ -1,0 +1,5 @@
+# Owned serial runner correction
+
+The initial native commands omitted `--python-exit-code 1`. Blender's default Python exception reporting does not guarantee a nonzero process exit. Candidate A's explicit failed manifest exposed the need to gate native worker completion independently of a successful executable exit.
+
+Preserved `launch_b_original.py` and the current build-stage progress snapshot. Verified PID61196's exact owned runner command, stopped that parent alone, and left its verified owned Blender builder PID16208 to finish. No other session/child was stopped. Resumption waits for that exact builder to exit and verifies its new saved receipt/candidate hash; it does not rerun the build or overwrite any logs. Remaining stages use `--python-exit-code 1`, stop on nonzero status, and require their expected receipt; saved checking also requires zero reported failures. Full render waits for the complete phase self-inspection record with the matching candidate hash. This is a scoped helper correction; it does not certify model/motion quality.

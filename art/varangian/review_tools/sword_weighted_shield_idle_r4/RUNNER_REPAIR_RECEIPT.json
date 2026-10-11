@@ -1,0 +1,11 @@
+{
+  "old_runner_pid": 61196,
+  "builder_left_running_pid": 16208,
+  "old_progress_snapshot_sha256": "cd043a93c54bf0a122af2b3cab2a1916fe9aea9035ad1b37777bf443cc2886cb",
+  "old_runner_recipe_sha256": "7d43e7185e66b198fffc4190977b828ef2ddfa23b674ec1e06a12737631abeda",
+  "completed_builder_receipt_sha256": "6cc374624bdd6bf2b18dfd9971a49bc3e3d005774f0bcefdb153a350cf5d2379",
+  "candidate_b_sha256": "898ee5e0cb012e09a4390edf2e43084e814a7ee7ef760e6eb5b80c7713fa36e4",
+  "resumed_runner_pid": 38764,
+  "repair": "Native remaining workers explicitly exit1 on Python exception and require stage-specific successful receipts; complete render gated by matching native equipped phase self-inspection. Original builder left to complete; no duplicate/rebuild/other session/process mutation.",
+  "gpu_probe": "Read-only native Cycles query found RTX3080Ti OPTIX and CUDA. Only process-local preferences select native OPTIX for phase/full rendering; no saved host preferences or approved scene rewrite."
+}
