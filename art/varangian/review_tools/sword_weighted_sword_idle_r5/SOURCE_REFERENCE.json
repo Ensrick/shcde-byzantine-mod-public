@@ -1,0 +1,104 @@
+{
+  "human": "Quaternius, CC0 original UAL1 Idle_Loop body foundation and UAL2 Idle_Shield_Loop coordination",
+  "role": "Human authored quiet body/head foundation from UAL1 and re-inspected coordination context UAL2; separate sword lift authored around fixed fitting. No equipped sword reseating donor in library.",
+  "reinspection": "Original four UAL2 banks reopened in this case; UAL1 original native joint samples reused for quiet body foundation. Complete source context, original files unchanged.",
+  "previous_receipt": {
+    "reference_role": "Quiet source motion supplies coordination context; added equipped glances/arm resettles are authored, not a direct donor transfer. UAL1 foundation provenance stays in relaxed idle R1 receipt.",
+    "sources": [
+      {
+        "case": "art\\reference_workflow\\cases\\varangian_fidget_idle_r1_source",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "creator": "Quaternius",
+        "license": "CC0-1.0, art/shared_humanoid/assets/LICENSE_AnimationLibrary2.txt",
+        "action": "Idle_Shield_Loop",
+        "sample_count": 16,
+        "views": [
+          "front",
+          "right",
+          "rear",
+          "left",
+          "quarter"
+        ],
+        "receipt_sha256": "4f57b91c59447f6992fc4be08a0efea644d5130421b845b0188853b3c90efa0a",
+        "camera_bank_sha256": "20b85dd2507af917c730f96e990b5d8440394082c817898e408c1d22d32f02d0",
+        "original_joint_observations_sha256": "36cbc0c81b4201891b451a4257797b9f6a46f1b7ae767f39da2f3e6c642591cc",
+        "opened_banks": {
+          "varangian_fidget_idle_r1_source_bank_01.jpg": "13f8d9945125afde8a9e92eab37af7ea7e4ab061ebbf134dece5e3827b44d7d5",
+          "varangian_fidget_idle_r1_source_bank_02.jpg": "91ac04af8f2d9e42c1686562b20a19a114c243ca9f5519884996ea10181c5740",
+          "varangian_fidget_idle_r1_source_bank_03.jpg": "796bc950353f6c383383f6ab4222d678f7ba1e8dcf7dbd95c3ba3bc73b501272",
+          "varangian_fidget_idle_r1_source_bank_04.jpg": "007bdb16ac0c577ca3ec8c6827bf44607b7545c8ffbec275529546f0dc6434b9"
+        },
+        "visual_scope": "Inspected quiet coordination reference; missing equipped contact proof",
+        "author_approval": "NOT IMPLIED"
+      },
+      {
+        "case": "art\\reference_workflow\\cases\\varangian_fidget_break_r1_source",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "creator": "Quaternius",
+        "license": "CC0-1.0, art/shared_humanoid/assets/LICENSE_AnimationLibrary2.txt",
+        "action": "Idle_Shield_Break",
+        "sample_count": 14,
+        "views": [
+          "front",
+          "right",
+          "rear",
+          "left",
+          "quarter"
+        ],
+        "receipt_sha256": "80ff8b1cdd6fb111b9c6f4371508fb75bd135b0545bc2b6823ac3710646431df",
+        "camera_bank_sha256": "bbc908e1ccf053b05567ffcd08ab791be855fcb46f0277adc8f728d2d5f451ae",
+        "original_joint_observations_sha256": "585be4a6c94055cb91b433b4ab66f5e768a2aacd154a04c4749758821956ae56",
+        "opened_banks": {
+          "varangian_fidget_break_r1_source_bank_01.jpg": "192cbbc8fee806b2a85b862a2794bdc866fd18a45e82e17b4b435cf7d600cf15",
+          "varangian_fidget_break_r1_source_bank_02.jpg": "8a8272f9f83982f8e1d9f9fc8dfdf39ba06a3d14cee200e5f52a48ac9a868e4d",
+          "varangian_fidget_break_r1_source_bank_03.jpg": "958a39874458c351429664e8cb7a2ef95ca084a930d0f220614d5a098efd8bd8",
+          "varangian_fidget_break_r1_source_bank_04.jpg": "c9678bb9a3257b454494db402fd97da5904005bcbe304b2b4ff296e6784ceb58"
+        },
+        "visual_scope": "Inspected but rejected for idle: recoil-like body motion",
+        "author_approval": "NOT IMPLIED"
+      }
+    ]
+  },
+  "source_and_inspected_evidence": {
+    "art/varangian/review/danish_relaxed_idle_r1/donor_samples.json": "4263a714a07a12ed9974830c7dea8c04aa45b6271ea3f0883fc6593d2e4dab54",
+    "art/shared_humanoid/assets/UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "art/shared_humanoid/assets/UAL2_Standard.glb": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "art/varangian/review/sword_fidget_idle_r1/varangian_fidget_idle_r1_source_bank_01.jpg": "13f8d9945125afde8a9e92eab37af7ea7e4ab061ebbf134dece5e3827b44d7d5",
+    "art/varangian/review/sword_fidget_idle_r1/varangian_fidget_idle_r1_source_bank_02.jpg": "91ac04af8f2d9e42c1686562b20a19a114c243ca9f5519884996ea10181c5740",
+    "art/varangian/review/sword_fidget_idle_r1/varangian_fidget_idle_r1_source_bank_03.jpg": "796bc950353f6c383383f6ab4222d678f7ba1e8dcf7dbd95c3ba3bc73b501272",
+    "art/varangian/review/sword_fidget_idle_r1/varangian_fidget_idle_r1_source_bank_04.jpg": "007bdb16ac0c577ca3ec8c6827bf44607b7545c8ffbec275529546f0dc6434b9"
+  },
+  "donor_action": "Idle_Loop",
+  "donor_frames": [
+    0,
+    75
+  ],
+  "new_sword_idle_audition": {
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb",
+    "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "action": "Sword_Idle",
+    "sampled_timepoints": 11,
+    "sample_fps": 6,
+    "views": [
+      "front",
+      "right",
+      "rear",
+      "left",
+      "quarter"
+    ],
+    "native_diagnostic_images": 55,
+    "observed": "Crouched combat guard with a mild forward torso inclination, quiet shoulder/body coordination and near-stationary hands. No dedicated sword lift/reseating action. Original mannequin has no equipped sword or shield. Open right-hand pose and combat crouch are not transferred to accepted fitting.",
+    "opened_banks": {
+      "art/varangian/review/sword_weighted_sword_idle_r5/human_sword_idle/complete_bank_01.jpg": "37bc83f9310f84ecaf75f5677b1648e286045fd52b0e62c1965f96a8a25583a6",
+      "art/varangian/review/sword_weighted_sword_idle_r5/human_sword_idle/complete_bank_02.jpg": "30bacecfc6c23ed8c7a1dd8653b1c5f3b5a6a83e303a4617567dcc9acb745331",
+      "art/varangian/review/sword_weighted_sword_idle_r5/human_sword_idle/complete_bank_03.jpg": "171770c7d6a5ceaea08e77c2805237f9740f440446e208c280e58afb5f5813f5"
+    },
+    "receipt": "art/varangian/review/sword_weighted_sword_idle_r5/human_sword_idle/receipt.json",
+    "receipt_sha256": "9800508836a5b04ea75a95f9ce75b1965a88c24cda9b0a68058379a447c6e0a8",
+    "joints_sha256": "6330f9032e8760a7f2a6e43a5f266941a85cca41cce9485bf3a12fdf938bed7c",
+    "cameras_sha256": "78195122bfe1841e40250b714e6dbd3574a7984386c7e7d5730883b4d45f1e1a",
+    "limits": "Reference sampling context, not equipped contact proof, direct retarget, published human biomechanics or clinical guard."
+  }
+}

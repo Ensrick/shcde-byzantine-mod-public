@@ -1,0 +1,12 @@
+{
+  "state": "SEMANTIC_CHECK_CORRECTION_MODEL_UNCHANGED",
+  "candidate_sha256": "cae204f5a054849e3a41199abc44ff76da3459f52079ab39ea03311af89adf9f",
+  "diagnostic": "Original signed rotation_difference angle reproduced on saved native matrices. Quaternion abs dot gives shortest rotation arc; independently compared to principal matrix trace angle. A quaternion and its negation represent the identical orientation.",
+  "regression": "Signed angle red357..359degrees reproduced on original native pose rows19,19.5,48,49. All169 actual poses pass principal angle<=2.609deg; principal matrix trace agrees within0.2deg. No constraints/thresholds/model or motion changes.",
+  "scope": "Corrected continuity metric only; prior actual complete contact/preservation proof reused against identical hash, not rerun or broadened.",
+  "evidence": {
+    "art/varangian/review/sword_weighted_sword_idle_r5/continuity_b.json": "a3433502d872a9938c8bb363b5924294bf681d3f8790c33f3076cd4cc8e7e5e5",
+    "art/varangian/review/sword_weighted_sword_idle_r5/continuity_b.log": "d3b9f3ff2b4884351886decbf8795e77095c45b00932978af26c6c8faa63f239",
+    "art/varangian/review/sword_weighted_sword_idle_r5/manifest_b.json": "7f9018600ce2861fc6cb5a0e75d51b2ebd08a8445bb176c5c9b0c9b7bda8716d"
+  }
+}

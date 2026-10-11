@@ -1,0 +1,48 @@
+{
+  "state": "LOCAL_CONTINUITY_CHECK_FAILED_PRESERVED_BEFORE_REPAIR",
+  "candidate_sha256": "cae204f5a054849e3a41199abc44ff76da3459f52079ab39ea03311af89adf9f",
+  "failures": [
+    "Half-frame discontinuity above6deg"
+  ],
+  "failed_pose_rows": [
+    [
+      19.0,
+      357.3916700569115
+    ],
+    [
+      19.5,
+      357.40642326551875
+    ],
+    [
+      48.0,
+      359.23180498158297
+    ],
+    [
+      49.0,
+      359.2556013606513
+    ]
+  ],
+  "contact_increase_rows": 0,
+  "preserved_artifacts": {
+    "art/varangian/review_tools/sword_weighted_sword_idle_r5/build_a.py": "d49cb880643b369da7526c51f2f28d73a1c069649bff7be3ed6c00ccd0f0d8da",
+    "art/varangian/review_tools/sword_weighted_sword_idle_r5/check_a.py": "92f0012c5edddb6b90b95e8c36dde8a22cad1f8feb2f0ad89df8da8eeeecb289",
+    "art/varangian/review_tools/sword_weighted_sword_idle_r5/encode_a.py": "9ec894367cb9e9cae1e0a7f0b6b9eb96cd330d17176de46dc0b2b2ef66ada14e",
+    "art/varangian/review_tools/sword_weighted_sword_idle_r5/launch.py": "3849b21e17a42d64423c40f7294551748b414de30a34fd3cb62aac276a3bb3d1",
+    "art/varangian/review_tools/sword_weighted_sword_idle_r5/package_a.py": "90f9b8e194ad152d518fc7097bd48d808377825df1f652092609fbb8b999df3d",
+    "art/varangian/review_tools/sword_weighted_sword_idle_r5/proof_a.py": "81b646b796235d14f448409cb478cab73d9b08affe954e66908eb40f3a7e7180",
+    "art/varangian/review_tools/sword_weighted_sword_idle_r5/render_a.py": "cf25746d735875c9e4b4e39f7e0948412551db86a628dde4a2012b95c5eb88c5",
+    "art/varangian/review/sword_weighted_sword_idle_r5/candidate_a.blend": "cae204f5a054849e3a41199abc44ff76da3459f52079ab39ea03311af89adf9f",
+    "art/varangian/review/sword_weighted_sword_idle_r5/build_receipt_a.json": "57304aa3e8277047c63995bc209be4114c606224a8e5307d86441812dc0979f7",
+    "art/varangian/review/sword_weighted_sword_idle_r5/manifest_a.json": "df726cf373dc05fbdb462d17db0248853b39c2101f32221d03726ee0b0cdefc3",
+    "art/varangian/review/sword_weighted_sword_idle_r5/source_preservation_a.json": "fc9680cf0ef1db60e93292de2fb4201d6a61d0287f5f45102017d1665c3deb89",
+    "art/varangian/review/sword_weighted_sword_idle_r5/build_a.log": "41bc39468ea2dcf6ee1e3b027d46cbebcef67407adc4eb6521c0b2b2cd61b9de",
+    "art/varangian/review/sword_weighted_sword_idle_r5/build_a.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/sword_weighted_sword_idle_r5/check_a.log": "6a8ac5ab8fb9a06620f6099152be585fd448ed6106fa326ce421f7f7d5ee8fc2",
+    "art/varangian/review/sword_weighted_sword_idle_r5/check_a.err": "02f5c533b65d5f49603467d1514c88176fe87cd2688013742919c1daf1d8817a",
+    "art/varangian/review/sword_weighted_sword_idle_r5/launch.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/sword_weighted_sword_idle_r5/launch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "art/varangian/review/sword_weighted_sword_idle_r5/progress_a.json": "771dfbddd84f64a8681d7c5d0e5bb2689cb831ae7a9fad95a2b116327c47a8b0"
+  },
+  "requirements": "Actual continuous poses; original hands/wrists, native feet, fitting and source unchanged. Numeric semantic error may be corrected only after actual saved-pose witness.",
+  "author_state": "Sword idle pending; previous shield motion approved, no game install involved."
+}
