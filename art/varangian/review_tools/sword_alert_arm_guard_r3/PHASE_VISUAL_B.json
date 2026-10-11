@@ -1,0 +1,34 @@
+{
+  "state": "PHASE_SELF_REVIEW_COMPLETE",
+  "candidate_sha256": "8d0af31304bdd0d68c775850f3af412bfcfbab1e6a59274a505933ea891965bc",
+  "opened": {
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_front_000.png": "53ccf7f4c1e0b34ba98296d05efbe2be5e267d63e2b34eeb2ee5db225bddf2b5",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_quarter_000.png": "c8326daf1e533e115472a333590a73716c307bbb49b09ba8025b57cb944e119b",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/baseline_side_000.png": "62b084e038f4658339214a197d000a17c515d6688403c1aa9e5d205b8a3fea4a",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_front_000.png": "f4e6f470e219bf012bde1a8fe0310d0ae69b3633341f90234d03832f36e0acf1",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_000.png": "8a4a3faba1578f639f17c1cb3e4c41671b640e4c55bc7ff8fdc33fb847eacc4a",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_side_000.png": "2d2fb3b59048bd3a653421a0f6655e92e13ab3126820726754ae88ada474a17f",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_000.png": "4e84a8523f3e9ea872cded1db0f5127d72a97b3246228c577c0a690c83e465fe",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_inner_shield_arm.png": "e87a65f573d6ef6c90c36561253f5f45ea2938eca226fe03fa8fc3a9ea419a64",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_arms_unobstructed.png": "b4ed0ed108565b5ecee47465356b2c46e8dea1639334a6d42eeab029b492d593",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/diagnostic_arms_true_side.png": "50bd7d5449c4e7bb23e2b441436ea24b872d0c9c6c88eb99b166254331f34366",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_022.png": "37d75560da502f2cfccb36521f90f300d4f14090a75474b9e37eb2fe6eb62b9d",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_022.png": "70ba9cb73bbf643dc5fd30c2d5bf22c266ab5e5c95148cdca3e91176535a48ed",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_045.png": "e4700706d626e13de71fef7b19c98b8f1fd206bf2ad246cd11b0db6fdaaa7698",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_045.png": "1f86da954b8f7275d51e9c6af0e15dd6bbba3ffc89c7d707cc0788995043a6c5",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_quarter_068.png": "03e4cdc76b8acc592f4d9becc93f0fb64e1a4af694643d1d4908498d7f96808d",
+    "art/varangian/review/sword_alert_arm_guard_r3/proof_b/alert_rear_068.png": "b91b73ab91c1e47a613c3eba57d0c98c0fbe78c9d6fb01a1cd6fe73b31ad6883"
+  },
+  "observations": [
+    "All16 actual images opened:13 B equipped/unobstructed phases and3 matched failed-R2 baseline views.",
+    "Right elbow stays outside chest with an open bend and coherent red sleeve. Original fist/wrist and weapon grip retain shape.",
+    "Equipped side shows raised diagonal sword and clear elbow; quarter view has blade/head silhouette overlap but named actual head contact checks are zero.",
+    "Rear neck/back mantle remains continuous; bounded right shoulder-wrap fitting key has no newly observed separation in opened0/22/45/68 phases.",
+    "Left arm is frozen to source; inner-arm diagnostic has limited hardware visibility and is not a fresh complete left-rig review."
+  ],
+  "limits": [
+    "Phase-image self-review only; complete native loops still pending.",
+    "No realtime or independent reviewer quality certification; corrected stance author review pending.",
+    "Kinematic inherited cloak with static local clearance key; no new cloth physics."
+  ]
+}

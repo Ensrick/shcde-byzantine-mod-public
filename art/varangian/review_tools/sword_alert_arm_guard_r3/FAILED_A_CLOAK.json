@@ -1,0 +1,20 @@
+{
+  "state": "GUARD_PASS_CLOAK_CONTACT_FAILED",
+  "failures": [
+    "Contact increase /cloak/Walk R2 cloak | Shoulder wrap/Varangian_Armour_Torso"
+  ],
+  "evidence": {
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/build_a.py": "e5d85437ef02bd6e9737f964f56c43f42a713b9fc973b48ef38705a1a5884485",
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/arm_controls.py": "4cdf052c936db5fbf35cb7cd91765dc79ddc7201b5aad4bf5d6127046f64e46c",
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/check_a.py": "66ce62c4b5a430b9ab58b565bb16c0b0684b8cb1fbe156814025f11ccfdf9348",
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_a_cloak/geometry.py": "9a5b46673007c3136bc55f42187faff5f66e10227d01252df1ac9c9f5b7336c7",
+    "art/varangian/review/sword_alert_arm_guard_r3/candidate_a.blend": "40bea06e965a9a57fc8f17a4df70cee87521ff4be6ac45e9ffdb305276199c27",
+    "art/varangian/review/sword_alert_arm_guard_r3/build_receipt_a.json": "9184c173adc469a02f3b06c3e71afd960b2c6c097a73ebf8c161c1c8547de088",
+    "art/varangian/review/sword_alert_arm_guard_r3/prekey_a.json": "a52f8b4aa49dd2784a187de3cea6b67c04e25d5e961ca4eb021cd40b04c5f852",
+    "art/varangian/review/sword_alert_arm_guard_r3/manifest_a.json": "8ee67dd9d2d744a6885b5948e8eaa64de49a41bf27d0650f9b161278aa6187b5",
+    "art/varangian/review/sword_alert_arm_guard_r3/check_a.log": "eb8566cbe9e53672c45ef0dd401872c83ae8427f73acf5ba0d69b4cf15e62d41",
+    "art/varangian/review/sword_alert_arm_guard_r3/check_a.err": "d582cc2be219a826155ee57467f38fbbb9137bdac7d6c435f54a83043d9eaff0",
+    "art/varangian/review/sword_alert_arm_guard_r3/check_a_worker.json": "5fcb77ab982d5057668a5c35ad2805fa2f8100c3951f4fcfbde1a210e7ddafda"
+  },
+  "next": "Coupled control target must also preserve fitted shoulder-wrap clearance; no bound widening or source geometry rewrite."
+}

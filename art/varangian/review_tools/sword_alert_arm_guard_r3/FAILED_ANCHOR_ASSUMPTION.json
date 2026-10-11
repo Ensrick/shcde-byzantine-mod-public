@@ -1,0 +1,11 @@
+{
+  "state": "REFUSED_NO_NATIVE_CANDIDATE",
+  "cause": "Install assumed a zero source shoulder position offset; native source calibration has a fixed inherited offset. Freeze the calibrated source offset rather than permit motion or reset the joint.",
+  "evidence": {
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/arm_controls.py": "4b35f853f72d1749fda78fa3f569bbb9bec6a1231e8d1291f69db41f188a682a",
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/probe5.py": "75e88674f693ac31e0f4bced38e332e55abddc054e3605380e939f2cfc75c196",
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/probe5.log": "2b7ec52e2141638ed17d6dade1b904e768c5fa674e259e0f6d4855180a39be13",
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/probe5.err": "6cb11e0a46d2013f864f034ff3f18614068df1188f69d1de76bc69a4afe55c53",
+    "art/varangian/review_tools/sword_alert_arm_guard_r3/failed_anchor_assumption/probe5_worker.json": "8fdf5c701efe30ce4c216e230dc13e6721ce55166f78941b6d2cad64424b2113"
+  }
+}

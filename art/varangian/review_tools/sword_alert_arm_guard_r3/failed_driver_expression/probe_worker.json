@@ -1,0 +1,20 @@
+{
+  "stage": "probe",
+  "runner_pid": 59224,
+  "command": [
+    "C:/Program Files/Blender Foundation/Blender 4.4/blender.exe",
+    "--background",
+    "--factory-startup",
+    "--threads",
+    "4",
+    "--python-exit-code",
+    "1",
+    "--python",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\review_tools\\sword_alert_arm_guard_r3\\probe.py"
+  ],
+  "state": "COMPLETE",
+  "start_utc": "2026-10-11T21:14:56.805758+00:00",
+  "child_pid": 42136,
+  "exit_code": 0,
+  "end_utc": "2026-10-11T21:15:25.012657+00:00"
+}

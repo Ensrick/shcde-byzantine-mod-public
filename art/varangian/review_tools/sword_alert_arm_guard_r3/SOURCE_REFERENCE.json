@@ -1,0 +1,27 @@
+{
+  "creator": "Quaternius",
+  "license": "CC0-1.0; original local license preserved",
+  "original_asset_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "selected_body_reference_action": "Idle_Loop",
+  "protected_native_source": "art/varangian/review/sword_alert_idle_r1/candidate_g.blend",
+  "protected_native_source_sha256": "338c09b79a5854f8eae43adab93f735384ee614c7873808178f37e1129fcc4bd",
+  "prior_source_record": "art/varangian/review_tools/sword_alert_point_up_r2/SOURCE_REFERENCE.json",
+  "prior_source_record_sha256": "b81dd1262f486c4d93b4b3da087a1afd5f4716ab115950000b55b1525f4b4c19",
+  "prior_coverage": "Original Sword_Idle:55 sampled original view images inspected. Crouched/open-hand and equipped adaptation not appropriate for this upright guard; body-only adaptation crossed cloak at late phases, preserved in FAILED_C. Original Idle_Loop:31 sampled multiview timepoints spanning the complete donor clip and six-phase overview reopened from retained original source GIF banks. Quiet body/neck foundation selected for D and retained for G. No donor leg/crouch/open hands transferred. This is sampled reference coverage, not all original native donor frames.",
+  "actually_opened_this_R3_round": [
+    "Original Idle_Loop overview: six phases with five fixed angles, complete donor timing sampled at endpoints and phases.",
+    "Original Sword_Idle overview: six phases with five fixed angles. Human-authored body reference only; no equipped sword/shield or normal grasp to copy."
+  ],
+  "opened_hashes": {
+    "art/shared_humanoid/assets/UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "art/shared_humanoid/assets/LICENSE_AnimationLibrary.txt": "7d2e0a7e8df9e277c194e7ef1891c44ddc6c5075f5171479d612c24b3605ad31",
+    "art/reference_workflow/cases/varangian-alert-idle-original-r1/Idle_Loop_overview.jpg": "a18cdb17bb9fbed6e3bf15f1c7abc05e933cd79b2233c095234e4c1de8026e69",
+    "art/varangian/review/sword_weighted_sword_idle_r5/human_sword_idle/Sword_Idle_overview.jpg": "1906dd8982bf420a9134baa1384c9cc4bc152f8634ecd685f6f2836d2ab8447b"
+  },
+  "limits": [
+    "Original overview is sampled body-reference coverage, not full native donor frame inspection this round.",
+    "Original quiet G body motion is retained as protected checkpoint, not evidence that its locally fitted arms are natural.",
+    "R3 right arm/control fitting is local author-requested correction; not a new original equipped motion retarget or clinical anatomy reference.",
+    "Approved original E hands/shield appearance remain fitting authorities only."
+  ]
+}
