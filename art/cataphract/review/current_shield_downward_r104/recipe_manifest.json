@@ -1,0 +1,43 @@
+{
+  "inputs": {
+    "art/cataphract/review/current_shield_downward_r104/check.py": "7cfbf138ccee14a464a92d872235c3734a791d8c8a2c6c5eea486ebd350514a6",
+    "art/cataphract/review/current_shield_downward_r104/render.py": "9ad5ac15c5ca4778470c3454f08df5865d42433643fa6e029d3b4ea38e1f171a",
+    "art/cataphract/review/current_shield_downward_r104/inventory.py": "f26ae57a0cf41d007ab73f5de32f9c24deeb191352dfb32551f029a7af57780e",
+    "art/cataphract/review/shield_packages_r100/load.py": "7a4063ad1f441d747372437c79fc6b588210364ed46c7a25e86d44286c0a9801",
+    "art/cataphract/review/shield_packages_r100/catalog.json": "7084074a013971c2377934dbc5c31adec6a040cb4e53d32b2d532483d5aef64c",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art/cataphract/candidates/rear_trim_r7/common.py": "0e9e74a9d9c88f528b5cfa66e87d9833d853faac79312dd0e2bb9b784b022ae1",
+    "art/cataphract/review/shield_collision_r71/contact_geometry.py": "8d7d91deda5fbea0691e514cf239fc788b52704794ca7338edcd98d68c1b3d47",
+    "art/cataphract/review/sprite_pilot_r96/approved_sources.json": "b47d62899284072da2282c9c31cb85be8f9ee7bbe4c2c7aee7a963f3f0a99392",
+    "art/cataphract/review/scale_actions_r94/author_approval.json": "f868708d263d094ae28af9219a0948b719a1d015b76b9f9871ba22b588eb2cd6",
+    "art/cataphract/review/scale_movement_r92/shield_mount_reference.json": "14fa1dce070c75db0c473c25fc43eb8d0f83edf8da10e9310f7dddea6ed49143",
+    "art/cataphract/review/shield_elbow_r81/baseline_and_reference.json": "3ce9d92af46a05210421b77d25929cce04f8f91b277e880c0fea293fc88fd347",
+    "art/cataphract/review/current_shield_downward_r104/setup.py": "ed0d46a1b403e650d586aa90bb649ee2d410c42c61a566c3c9bb31468011a137",
+    "art/cataphract/review/current_shield_downward_r104/verify_saved.py": "04fe2d2280b619d3f49ea58027d92fbaf8ced647635ac2cc8f7c0e9d445ca755",
+    "art/cataphract/review/scale_actions_r94/downward_scene_receipt.json": "fbab181fae0d51f1a149ef8f39a1b367b9b6092352f3eaa335474413f50eb09a",
+    "art/cataphract/candidates/right_arm_guard_r1/controls.py": "71b6a505d685777c09663d352be7ea033575d8481d5d8d358f30f8448405e82f",
+    "art/cataphract/candidates/right_arm_guard_r1/guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba",
+    "art/cataphract/review/current_shield_downward_r104/_work/original_evaluated_signatures.json": "2a4c0fd5eea257a713b89efe3bfde8a91509034516b756a0c98e706f7f3f2114",
+    "art/cataphract/review/current_shield_downward_r104/_work/package_carrier_local_geometry.json": "4722419ed7736ab4d31de88371b484a8ed4e91d16dc9a672d730fd2e363b7a90",
+    "art/cataphract/review/current_shield_downward_r104/authority.py": "6cce7d92260441e831e6e4883c2e894e5dbbcee195b657d79fb944a54d792a2d",
+    "art/cataphract/review/current_shield_downward_r104/authority.json": "e0633914c7c244ee4bb9b63af95f71bdf5cb93bbdffeeab34b47fa53b25fc28e",
+    "art/cataphract/review/downward_lance_r67/README.md": "b9a211e2d9ae3ef34f2a81865440fcae85e74261c6b68fa51160013e6c7af66d"
+  },
+  "scope": "Frozen review recipes/dependencies at native-render dispatch; exact native source and libraries separately pinned in checks/catalog. No game/dependency changes.",
+  "post_render_tools": {
+    "art/cataphract/review/current_shield_downward_r104/run.ps1": "f4028e948396210f8a900a43b4f2514c1aca8d56b56c65804b532500efc2a816",
+    "art/cataphract/review/current_shield_downward_r104/finish.py": "231251b22724fcb1887b2895a88c911dbc973f06eb1d72a165764ec66f215e59",
+    "art/cataphract/review/current_shield_downward_r104/media.py": "31b4fb3d22f19c0ca02ddfb34d31fb2aff3b1d08cb61f06ff4d69c2045384216",
+    "art/cataphract/review/current_shield_downward_r104/summarize_contacts.py": "ef49c04bdde2ab3280da97a1f5ebbbd75d4e7183ac6959880bad55ce728db4cc",
+    "art/cataphract/review/current_shield_downward_r104/compare_actions.py": "e9b20951a5c3ad6ebf6bb1cfc692e55f7665279f5333c788b2e81b6db392ddcb",
+    "art/cataphract/review/current_shield_downward_r104/finalize.py": "34a3ddd036938b8ae244a98e4fa9aeb82b0a4ba679b7cb1a2cbb82256b198fed",
+    "art/cataphract/review/current_shield_downward_r104/backup.py": "1ba650e26396aa6a937e166eff1f5e51682490ccc709ea2ddd1e04c739fe7b90",
+    "art/cataphract/review/current_shield_downward_r104/prepare_record.py": "a1f1c97003fd98657f9a072811aa78b6e5d0fb90a8dbf7befdb1afd971d95908"
+  },
+  "comparison_inputs": {
+    "art/cataphract/review/current_shield_lance_r103/_work/original_evaluated_signatures.json": "4e487f757db80a03c96615769a1df361c6fd1c7697357598b68f6e62b99ef9af",
+    "art/cataphract/review/current_shield_downward_r104/_work/original_evaluated_signatures.json": "2a4c0fd5eea257a713b89efe3bfde8a91509034516b756a0c98e706f7f3f2114"
+  }
+}

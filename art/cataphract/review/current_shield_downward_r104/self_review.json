@@ -1,0 +1,117 @@
+{
+  "reviewer": "Sol / ChatGPT Codex, single-agent self-review, not independent review",
+  "status": "DIAGNOSTIC_FAILURE_SELF_REVIEWED_NO_PROMOTION",
+  "contact_gate": "FAILED_NINE_TEARDROP_STYLES",
+  "author_review": "PENDING",
+  "native_views_inspected": 197,
+  "actual_sheets_inspected": [
+    {
+      "path": "almond_kite_quarter_phases.png",
+      "sha256": "4a69c8403f09a0623ad25bb3a7ff1fdc1e05ab3d5499a869e033f1c2c34bebf4",
+      "native_views": 25
+    },
+    {
+      "path": "almond_kite_side_phases.png",
+      "sha256": "24aa6293ea9912231b1db3bc072f07ff8b1ce2321b746fcf5da9986fd0182ac9",
+      "native_views": 25
+    },
+    {
+      "path": "almond_kite_rear_phases.png",
+      "sha256": "72d4e73c21fb0e2c969eaa0bece65f484815fd64526bf99dd8f29db82659f922",
+      "native_views": 25
+    },
+    {
+      "path": "sentinel_round_quarter_phases.png",
+      "sha256": "c38cc0f76d809fa87140efc8648de05f5af163934af2dc338b97e17dc9c00fd3",
+      "native_views": 25
+    },
+    {
+      "path": "sentinel_round_side_phases.png",
+      "sha256": "275200b27b4636a9870c92e6ea9e52372e7d9b40d401f907ec0e60dd953d000b",
+      "native_views": 25
+    },
+    {
+      "path": "sentinel_round_rear_phases.png",
+      "sha256": "c91f274cfb940a887e69a3ba7b5435154ce20c0b5f8b89f0579608e32a80221d",
+      "native_views": 25
+    },
+    {
+      "path": "current_actor_shields_1.png",
+      "sha256": "0f32eab574c90a4be42cc6d2c515c22a79a5051a2f9c6a345769b396efe74e6b",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_2.png",
+      "sha256": "8d100fe644dc080424c799032999536da5957a4e965a3fc4159cedb0dcf1218f",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_3.png",
+      "sha256": "0a101cbcef26451222a71152f87185bf5c939364ccc8b5abf2c49972cca21f86",
+      "native_views": 8
+    },
+    {
+      "path": "current_actor_shields_4.png",
+      "sha256": "981a759d82fb53ebd6800a2fcfaba5112b6ad8367c2cb74b350be668a63fd760",
+      "native_views": 8
+    },
+    {
+      "path": "almond_kite_arm_details.png",
+      "sha256": "6ace65b4c4665d9d48cb3f3f5a4991594232c3b54d3548b015c5d59f8e39a044",
+      "native_views": 6
+    },
+    {
+      "path": "sentinel_round_arm_details.png",
+      "sha256": "7017b11e10f43c33b8ab1050ee21fdafb0ac46a77fe9d44720374ac57ec26992",
+      "native_views": 6
+    },
+    {
+      "path": "shield_horse_region.png",
+      "sha256": "dbb2775e60c86bc3735503c8523e71f09d4aea9d6fb25364e8d969bea5bcbc7e",
+      "native_views": 3
+    }
+  ],
+  "complete_motion_views": 6,
+  "native_phase_coverage": "25 phases per motion view,0..96 steps4;201 integer/half checks0..100 including endpoint recovery",
+  "observations": [
+    "All six native complete downward-action phase sheets inspected, including preparation, downward drive and recovery; actor, horse, armor, lance and native cape/plume movement preserved.",
+    "All16 styles inspected on the actual current native actor, quarter/rear32 views; no old donor actor or shader replacement.",
+    "Both shield families inspected close at phases0/16 from front/left/rear. Original closed fists remain intact; preserved source/package handle offsets do not establish positive palm/strap contact.",
+    "Three targeted native phase13 views inspect the worst measured crossing interval. Observations of the actual rendered failure are recorded separately in visual_observations.json before sealing.",
+    "Nine teardrop styles have22 sampled crossing phases spanning7..19 against native horse head/body, face/poll/throat armor, bridle and reins. Not every half phase inside that envelope crosses; exact samples remain in checks.json. Painted patterns share the shape and cannot repair its path.",
+    "All seven small round styles and the original source round have zero measured narrow-phase crossings over201 phases; source-calibrated left-elbow hinge and original arm controls retained.",
+    "Original R93/R94 horse skeleton and head/tack evaluated surfaces match at201 phases, but shield carrier matrices match at only22. Whole-action equipment checks remain action-specific.",
+    "Source secondary motion, original materials/UVs and round rear motif retained. No new cloth, pose or strap repair."
+  ],
+  "protected_source": {
+    "path": "art/cataphract/review/scale_actions_r94/_work/Cataphract_Scale_downward_R94.blend",
+    "sha256": "7883fd8eefdea361d7e43f05efbfa8109f8c734fa0af7c26e79ad2c655b1de36"
+  },
+  "candidate": {
+    "path": "art/cataphract/review/current_shield_downward_r104/_work/Cataphract_Current_Shield_Downward_R104_DIAGNOSTIC.blend",
+    "sha256": "f13fc165c27bd079b4dffb2126b63d44919010369a727937f6cbfb22624492cd"
+  },
+  "limits": [
+    "Finite surface crossings, no continuous/contained contact or universal anatomy certification.",
+    "All33 protected evaluated actor surfaces, both rigs and carrier/weapon matrices preserved at201 phases before/after append and fresh reopen.",
+    "No original hidden full catalog in R94 downward; frozen carrier-local geometry plus exact R100 raw/library signatures checked. Maximum world-coordinate-component error0.277679243micrometres; mount matrix difference mixes rotation/translation units.",
+    "Original R94 shown small-round approval intact; teardrop downward combination BLOCKED, R103 failure untouched.",
+    "No new gear author approval, sprite bank, routing, install/game acceptance or R97/R98 decision."
+  ],
+  "visual_observations": {
+    "reviewer": "Sol / ChatGPT Codex, single-agent image inspection",
+    "native_views_inspected": 197,
+    "actual_sheets_inspected": 13,
+    "contact_failure_visually_confirmed": true,
+    "observations": [
+      "Six complete-action phase sheets show the downward-lance preparation, drive and recovery from quarter, side and rear cameras with the teardrop and small-round shapes. Native horse, rider, armor, lance and secondary motion remain visible through the action.",
+      "Four quarter/rear galleries show all sixteen shield styles on the current scale-armored actor. Painted texture, steel armor and dark red cape are retained; rear shield motifs and preserved handle offsets are visible.",
+      "Two arm-detail sheets show front, left and rear views at phases 0 and 16. The original closed fist shape is retained. These images do not certify palm/strap contact or justify changing the original grip.",
+      "The three targeted phase-13 views use the gold Chi Rho teardrop, not the white-chevron motion-preview style. The quarter view visibly shows the horse bridle/head region crossing the lower shield board; side and rear views locate the shield beside the horse head and reins. This visually supports the measured failure rather than a clearance claim.",
+      "Seven round-shield styles have no measured crossings at the 201 checked phases. The rendered round-shield phase and arm views show no comparable added horse-head intersection. Finite sampling and selected views do not establish continuous clearance.",
+      "No playback is claimed from these inspections: the actual native phase sheets were viewed; the complete GIF/MP4 files were encoded and decoded for duration/frame verification separately."
+    ],
+    "author_review": "PENDING",
+    "installed": false
+  }
+}

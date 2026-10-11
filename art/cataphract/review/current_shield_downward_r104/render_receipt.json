@@ -1,0 +1,1626 @@
+{
+  "candidate_sha256": "f13fc165c27bd079b4dffb2126b63d44919010369a727937f6cbfb22624492cd",
+  "source_sha256": "7883fd8eefdea361d7e43f05efbfa8109f8c734fa0af7c26e79ad2c655b1de36",
+  "cameras": {
+    "quarter": {
+      "target": [
+        -0.2951070486552782,
+        -0.6201057534995493,
+        1.2815892816260404
+      ],
+      "direction": [
+        -0.65,
+        1,
+        -0.35
+      ],
+      "ortho": 2.985632286739206
+    },
+    "side": {
+      "target": [
+        0.0956740239844114,
+        -0.6528092737747627,
+        1.158945507802724
+      ],
+      "direction": [
+        1,
+        0,
+        -0.18
+      ],
+      "ortho": 4.057039341501642
+    },
+    "rear": {
+      "target": [
+        -0.32594108601686284,
+        -0.5199670543082633,
+        0.9595500183963723
+      ],
+      "direction": [
+        -0.7,
+        -0.7,
+        -0.32
+      ],
+      "ortho": 2.876556460932575
+    }
+  },
+  "samples": 16,
+  "motion_sampling": "native0,4,...96 at10fps; complete100frame/40fps source action2.5sec",
+  "files": [
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p000.png",
+      "sha256": "1e10c7cd7e7508c27ef18bd67896e1f21d0e784eda9ee1f75e80d798091c19d5"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 4,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p004.png",
+      "sha256": "922ca1534c2f76488dbf8184edc327acfb7207d8eac3c342fa6f8bffbe1f1656"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 8,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p008.png",
+      "sha256": "a1e417f432a2058cd2571b1221966cd2f73dbeebed60d6c1753d833e19145893"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 12,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p012.png",
+      "sha256": "e4529023b276c417e8dd976e314fd5aa773f90b48b0208556ff200470823dacd"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p016.png",
+      "sha256": "898e1574db0c6c09df7d64ed94e06b2d78dd2c5714d56693ce0fcf1eda74bc91"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 20,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p020.png",
+      "sha256": "748dc64bc1723d737fed2ccdcd996be6e3d1570ca9d6a300a6972159b517f8b8"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 24,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p024.png",
+      "sha256": "75f6551a50e23fb84e3326cb88cd2c8e1651432b86e58f55330b7d8d1fd5fa55"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 28,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p028.png",
+      "sha256": "26beaa2751d7a3213416f77b46dce1eac4de7a54b37c130fde82da4ffa834d9f"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 32,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p032.png",
+      "sha256": "0d944bcd586ec3c245bc83e2cbab3e61bf7711862c39c6ee1dadd2e22bb0551b"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 36,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p036.png",
+      "sha256": "8e8b05dbbb8f0bab171b5884139da5e9d156110eaab8e6c2afaded3503b9bd44"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 40,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p040.png",
+      "sha256": "f1c0a19d406a559862fca1c929890df6f6eced011afd33a84ae43ff35ad1f133"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 44,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p044.png",
+      "sha256": "46033d481df438e55ea06f5e13367f7bf5c935e8997bed24abca9d4322fd103e"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 48,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p048.png",
+      "sha256": "d6471b5e969b2072e542b13c26d07e51a17c60693134c191ad911e19a958d368"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 52,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p052.png",
+      "sha256": "090b1e3b1682f6fc849ec1aa97e7d32ca094e89f6f7eb3bb284298f8b56fa839"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 56,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p056.png",
+      "sha256": "d00afd5cd28371893086a7a4b6c3bc4faaba4d05f3335ae3822b3f59d1a15d01"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 60,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p060.png",
+      "sha256": "c29c84ebfb0785f2fb2615a9e69bbb2e4f8719065a087be5a031a25c85517bb3"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 64,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p064.png",
+      "sha256": "494bc49215a20ab9e51ac57fe667de57ca81cd8e59027932a7927867715b7dd9"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 68,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p068.png",
+      "sha256": "5734d951bf71a0fcbb8f8b6572b8ab1b5ce5b16942fc1692e4528a630af60dce"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 72,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p072.png",
+      "sha256": "852659bfb29d586e31114f26beb43d68b1378e7096159eceb0d3a7f940631be3"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 76,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p076.png",
+      "sha256": "56ccacb36e190a02da68087e460612679b9031585dc7b0808e187e58b2bf04f3"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 80,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p080.png",
+      "sha256": "f99b8cb8ce7d01226864b4c10bfbcb6b6a4828131b4216ef16e6a5f7222bf978"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 84,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p084.png",
+      "sha256": "224eae73ebcfda32403090d3e112bd9ad2bd7438c4ce6f30f9db0ccef1b6f74b"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 88,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p088.png",
+      "sha256": "61670fc818ee4d06d4a7f8e963d902f8d221f6035e1f7e439563226c22f0f8a8"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 92,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p092.png",
+      "sha256": "f212af3558e9c32be8c7b7677487aad958df3f42eb644db6ee1b908d33aa1bac"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 96,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/quarter/p096.png",
+      "sha256": "d3413d4fffe39bbb1007ba66618eed871c0b717acd6caaa62025abd2f545f15c"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p000.png",
+      "sha256": "299f3d7cae55d3dd2f3252c45b864d7ae4663357ea57e88a992af5f30650e80a"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 4,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p004.png",
+      "sha256": "dbbc7e3b6cbacbca1002932aec11efc1136907bb0db2f4950210a61fb662dc52"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 8,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p008.png",
+      "sha256": "613de501b43b7d20d4ceea6af21f2cd1b293e0c65a30b6bf0b6f0347c3df6021"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 12,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p012.png",
+      "sha256": "67c049cc6413cf4f5297b14c9ec375472b75ddbb3078bc8ce761149461464175"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p016.png",
+      "sha256": "d2deb618163abf49bde37ba27e0f1374e1a9e76cd7a2208c0ed26f482b36a5c4"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 20,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p020.png",
+      "sha256": "2197e4d67b23888e8b5da6d3b32335cd12acac599abe8964c1e289ad55c29d51"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 24,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p024.png",
+      "sha256": "dcdd5ad6480fb54d1229c68548aa7775e70435e51fc1d63f9a5f78bee3d77ba0"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 28,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p028.png",
+      "sha256": "aa76c24e81da90089a598299a1c836af12c8fa461130f263964bfabde3e1e47e"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 32,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p032.png",
+      "sha256": "c982036e5b8d6ef2263c6cb837a7501e358051ea64bde7b2f2c82dd9650f3d1b"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 36,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p036.png",
+      "sha256": "a06659c5a79009d2ab22dd8621be3cae0e432ca5cfd8ba0fcf90fb1f376ff4a0"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 40,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p040.png",
+      "sha256": "4c36dd12bcedb028162983ad6f27c55dd742f5e897cceeae303310618e3cf582"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 44,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p044.png",
+      "sha256": "3694b8dcb6bd358dd1c0c9e1e17113aa9a81561bd4cb908d464b4a8b3df12312"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 48,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p048.png",
+      "sha256": "fa44ac9820b939e58bc5c4a31d087231eac28957fdfadaaa7571ddb9c7534f75"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 52,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p052.png",
+      "sha256": "5beffdbadb25e5f2d97e609e842cecd9e8c9d4a0d31d125cb0768086e969dcc7"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 56,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p056.png",
+      "sha256": "3bc2660d04a5231d743f0b4a389689b7529e5a75d207e427e1df523a677bbdf2"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 60,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p060.png",
+      "sha256": "6ba754de6dbda78642026aa630acf18bf5da8286f82c4e528b4b7ee4379936da"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 64,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p064.png",
+      "sha256": "8f5160ee899ac7e5c5906083c7b4ab601d615481ecaf78faad13bc92e4489c54"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 68,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p068.png",
+      "sha256": "623c4856c531c596975b890ecaa14532f78d02f2e11f4fc7a50bb7816ca304ef"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 72,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p072.png",
+      "sha256": "401bc7b58c7397cd5641f40e49a6799c24859e12ada33406bf8d1c5fcf37362d"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 76,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p076.png",
+      "sha256": "176f8d01c7afacb8b6275b1db748b8bd197c7f53b1403c8282ed7ad915294d0a"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 80,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p080.png",
+      "sha256": "c6ad695046226969ff26546f0c2e4f01ef2e384e959cdbaa34ad97375e1f5686"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 84,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p084.png",
+      "sha256": "6e4e9d314a872e828b789421239ef8000aa0e3f677a5ee4b12008d15c829b1b5"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 88,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p088.png",
+      "sha256": "e24f3cdde5e39c72a07889d94dde8f44a8a7ef0f6f09eb690e63d2e3b8ea0e6d"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 92,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p092.png",
+      "sha256": "5c841e6d44b735f3aaac6c1b8ca504ce3e13af8f97d0f3bb495680f18e929d9b"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "side",
+      "frame": 96,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/side/p096.png",
+      "sha256": "96e5f040718efbc5dc6dcbee3c3db4cf81e100cc8fd823d5de4cfd497077fc66"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p000.png",
+      "sha256": "99b97f006a4d6cebdae999280555aa73a3a3f08b74a128bc516608511f9f51c7"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 4,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p004.png",
+      "sha256": "2375715bb0307b7920421c3086c5659764cafde73e84c5084d60fbcc3b77b6a8"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 8,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p008.png",
+      "sha256": "b728f262f7b632547c3af01903399ddc793a830a93ea38e5b40888506ba53da1"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 12,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p012.png",
+      "sha256": "e2fd6d955ec9a452c07de37367ad48421baff7e35b65e5abbd52e8da50685edb"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p016.png",
+      "sha256": "1c0fc8c3dd303b55c4c6db6baf8bb338417b3e0d8a347f1fcb34195b287c47fd"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 20,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p020.png",
+      "sha256": "4f09b02b8ab7aa0c4f7a8904de5ab12fb48cba33a307a9db073a1325356ac235"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 24,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p024.png",
+      "sha256": "119f504341f934435fac9830360f4e7dd36ed3fc61b892e1ec3e8e9f6c4e7e28"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 28,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p028.png",
+      "sha256": "46a03cedffe879eb23bae1caa999b3258578e59e7bf2ef73304fb0cf3b41e8d8"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 32,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p032.png",
+      "sha256": "a013240f74e2edc4234afcfba2ba431e90954a31a0dd97f091813af9f84a753e"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 36,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p036.png",
+      "sha256": "17535bf1830a1f9091d45bbc333e95926fcac186d7cd565658326a9fde811770"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 40,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p040.png",
+      "sha256": "02da1590e322dcf24925f50e23ea30e5b67e97535c4f6a8ccf5ec38cc3417b20"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 44,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p044.png",
+      "sha256": "a70823a9da2377d16ade0e3dbec0770c4f64f5faae5bb1ccb5a8e9b2b217d5cf"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 48,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p048.png",
+      "sha256": "f44998c876778ccb2f18ec98447fa6fa91b5576e791654d9bef7f4c1e87c068c"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 52,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p052.png",
+      "sha256": "b17b58e811434d1352a46f21017b2771789efacbe38c673b981940d8834979cf"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 56,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p056.png",
+      "sha256": "a66b985d7bd9d5d23ee068c618e28eb84ef20c52b9cc7b419e3d6bce864a3726"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 60,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p060.png",
+      "sha256": "8c2443cf6f74f7543b7c2d0ad29d3fc30d83fcfd4db10bafa2db5312767ae33b"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 64,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p064.png",
+      "sha256": "09b138da93ef7018aec664ccde3aeff0f6e4cb45da09ca8c7dcdf88c2fc581de"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 68,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p068.png",
+      "sha256": "3bb8f5bc9b0425e19c2db33eeb7780c88c775fe031f6c8a9f3d294b9383b0615"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 72,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p072.png",
+      "sha256": "9ddd6e9e565d6f3894796e79d33229bccfaacc7f6fb758495f042a286f1e2659"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 76,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p076.png",
+      "sha256": "d527e3e9d1fbf8b8f6f79de5be94a6f31d2c96f54e1e7d80a01e6f19c744d04e"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 80,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p080.png",
+      "sha256": "679dafad330dc4c0402ef02f50c7f9f084d9adecb2853ee065b21033675f2248"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 84,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p084.png",
+      "sha256": "7a8577bf83afacdfd3f7cd678b26381b386b10025abf1bbfa7b5256d68175e39"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 88,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p088.png",
+      "sha256": "0b80c013c31c8f3dd6b2895364d2049ac38719eec042223af1a9108881b01f86"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 92,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p092.png",
+      "sha256": "9e55da673714b5b5bee610b7836cbce9d333775cb8437a8d77c06ba51e265a1e"
+    },
+    {
+      "kind": "motion",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 96,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/almond_kite/chevrons_white/rear/p096.png",
+      "sha256": "d42487190b21f21973aa500e13b2a8b5f36bf89c96f3cc43527fb6e2b22e0e45"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p000.png",
+      "sha256": "9a60171890ac4cb69ef93b95b98030fb305ee4bb9c3ebb9d0a4a8141a3b123ca"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 4,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p004.png",
+      "sha256": "a574b2112351fd6524acfde25b73dc93d87fb022503d96db768e59424bf3bc37"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 8,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p008.png",
+      "sha256": "88e471576b6454154eb3f1f8a294f16e3a3b83bc1e34e267a8dbe89aa82a7592"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 12,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p012.png",
+      "sha256": "40da6ded29fc30c1bb4c4cfdf9aa0be57f5983066bfb8cd281f4d7c0956d9467"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p016.png",
+      "sha256": "31e015b9e4a9f5818dfe3ff6455ba776c6c41f9d784229540c8b1fa84e172255"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 20,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p020.png",
+      "sha256": "6a8e971ee7d4de6c1c5482c0bdd48f299bc362081a5a820705078af0c560b0bf"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 24,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p024.png",
+      "sha256": "67ef6a6142cfedc175e656d42d849df220162ce75f51129ab5cdfabe6a2b1469"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 28,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p028.png",
+      "sha256": "fe44854d56ef695b43967a12d7811360973efbfe015799f97d41d8774c61e7e9"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 32,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p032.png",
+      "sha256": "cf49e1aa0cf5ee6bb670f95335c880aa125a4e3a48a36eaeb9eb7c1e9b6e326e"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 36,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p036.png",
+      "sha256": "9bb04f22549df5aeb2bb607c0ef454dd91723287b892e125e8848fe50cc63ed2"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 40,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p040.png",
+      "sha256": "b5a9d5a84e50d04ad8f8edf4b0f85c28f3f2e9052e136485b6bb62aa06c3e7e6"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 44,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p044.png",
+      "sha256": "1af0bac4cb3e5a46d1971f7c13f66e4fb3e174bfa630d5c5d25d5fbff07ee562"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 48,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p048.png",
+      "sha256": "b45cb083dfbf288d4619bab386174ed00502710c068b5aa0cddba9b66e51d516"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 52,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p052.png",
+      "sha256": "6938eac962d6d58a45ae68309786cfe52d21cebd3005540b2d85a4e1c9134fae"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 56,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p056.png",
+      "sha256": "41f2766a01c7d7ef0437e8f8803f7c8144284fac4c9693f8c58e8382c61a6f57"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 60,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p060.png",
+      "sha256": "fe4028986862f1b54439ff5b7ddde0c76823154fa0f50a33ae91fd78e92dfe37"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 64,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p064.png",
+      "sha256": "aa6e6675fd883c81d9a4c05730e7843533c4155759665df620c00aac809f0f3a"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 68,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p068.png",
+      "sha256": "bff2f12e2df6b5b98282a24d5cf905407dc7df266bbb5d78244ff86426050aaa"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 72,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p072.png",
+      "sha256": "e15405d6cc5221ea53c5155f000b8704f8c7dde483e1cbf4a9d18be59cefe11e"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 76,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p076.png",
+      "sha256": "9f229f5f51d6eda5e32742e1e3f180366566e3dc72de9ab07dfa9bb15d193f29"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 80,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p080.png",
+      "sha256": "89638156237f40cd0fea65cfc4b6a55813a05a6813fabb00ee32100afdb890ce"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 84,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p084.png",
+      "sha256": "767a10619ff3941e73485b012fd9322d1c986bb7788263a95fd04cf9687a5eca"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 88,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p088.png",
+      "sha256": "75a55d5f1b818ddb6c6de1367e141e9ad6100a2bcf667c3c6fcf03f1c987edfb"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 92,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p092.png",
+      "sha256": "d9a499c4b8a67f360673735055de18eb350fb078cd3e23d73f1bd10857aafff5"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 96,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/quarter/p096.png",
+      "sha256": "d51898a9341b1be5e8e80246732492a34e5c80c13711080ebe72ea5bd0c8e3cb"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p000.png",
+      "sha256": "0039cc67c04760ea641b0d1ee4dd07254d5f1a3029c1cd9c58cb78e527314adc"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 4,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p004.png",
+      "sha256": "cf0fd5446625ef90e837cad3ebac3442dee4ce6182025d914e2fb5cd1c038a5d"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 8,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p008.png",
+      "sha256": "96d3f22f1cb4e0c3c5e5b1886181e76e248c9293b3227abbe2e979d2170fe1fd"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 12,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p012.png",
+      "sha256": "2939068c87e16bcb1749130be52c6da42c49f7416ad91a42f7d00910479f1683"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p016.png",
+      "sha256": "61d814890af5348d7b477bda1a29f9764c76eee779825fd167b417a1af08b38f"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 20,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p020.png",
+      "sha256": "1cd74668cced7145cefe93d11c951ed9f04c2070c07922df1ab6836a40033b10"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 24,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p024.png",
+      "sha256": "32eafc2da071e40b309487588bf5a8b2577c68ab0ab250c730803c1aa9280a93"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 28,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p028.png",
+      "sha256": "962d35f2f45693b8bcefbd8ae6a56fa60c151f2997e6558f478c2f2401fe104e"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 32,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p032.png",
+      "sha256": "220c7042348cb308293850aa6597c3bcc64929270d5535abc37d5c1e7b8b2876"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 36,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p036.png",
+      "sha256": "63321fe37558ad2efa3c81a4d487373e557dd41a0be3f62f4fffac701fcca7f8"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 40,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p040.png",
+      "sha256": "43acb39a47a22f1a537e535f6c2bed1725614669546a2be76d3f147543e290ff"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 44,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p044.png",
+      "sha256": "bfc9fa7adad62dbe99087ec29b1db2b4b9102a09a1bc93f3a9b2dfdc3d19c77a"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 48,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p048.png",
+      "sha256": "0b345b8104108033920d65db89510ad6510bd4d7b8ca1038e98f67de565fcb3a"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 52,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p052.png",
+      "sha256": "d3dd78f393a55caed4baad1c620f146b02a03c525f5113fc5b0e438240f27718"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 56,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p056.png",
+      "sha256": "ac1d34a7da972d6e601dabb0db5aeb840978c8379881d916a949215e34a71c87"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 60,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p060.png",
+      "sha256": "e58167adf35c7eeb39ad459d674a6301a22e5da3e813c0eabe1632c82e3d7323"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 64,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p064.png",
+      "sha256": "1757b6a24c0cff4a5797a381fbdb0560c8a33bf380fce73725cf3b5bef202cd5"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 68,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p068.png",
+      "sha256": "d0112e9375a32a2739538b072661d07963572b7aa9fbec7a37f8bc198be41b22"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 72,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p072.png",
+      "sha256": "cb8a7053f98cd08f075ec7936c3b07e823a30c336dca679f329b8b41e0c951ad"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 76,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p076.png",
+      "sha256": "637b9e91edf71d208bc9aeb7b1df57a66fded9331d3e314d9e052a8e6b192df4"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 80,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p080.png",
+      "sha256": "eecd9f474b07928a89efd5a522863f4de59b0671f4aa3168064dbca89d7c17b8"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 84,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p084.png",
+      "sha256": "d298529836d70d30e1e56114f05b1c76a168e6771b333cc514c568ddb982c05b"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 88,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p088.png",
+      "sha256": "7b7a7da007a4700d7cd42773ec2f79cbde6aa689daf001d3f7feec28bc19e411"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 92,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p092.png",
+      "sha256": "9e8fc1b44628c891d430cf356fa143715c7618f21648121c38d2fb09131e30d7"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "side",
+      "frame": 96,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/side/p096.png",
+      "sha256": "f008124b594f8214af110f29b277857a028de7ef9e684cfca928dbdf24d27ba6"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p000.png",
+      "sha256": "e85f558ac747ffdc8c2cb78bb47f239267909cd252e97e4a3ca65b4b725bb260"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 4,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p004.png",
+      "sha256": "278df7a4d499f09f5106a3c64c35171e5d8866b28f003faf71d6a915ecc41205"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 8,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p008.png",
+      "sha256": "5701a1482b6a96440a2d52e3f0001a9ff337821ecafe34d46503c6a6179a95f2"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 12,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p012.png",
+      "sha256": "3227a8d79774c69226e18ad5bc3f1e94152c126926d515043c62ad4fa01c7b93"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p016.png",
+      "sha256": "17f92cc402d9550c28c8dbb88d0e8cd8d43d4815deac496358abf6fdd6707729"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 20,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p020.png",
+      "sha256": "e168e5d066fb18af5ec7c894822d64c0157f0bae72ecf9e8c8fc17337d9393c8"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 24,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p024.png",
+      "sha256": "aeab4e31980b7c9dbe74f2c8190a53e68ded29cb49a3cc6e230c6a6691a60977"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 28,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p028.png",
+      "sha256": "4ae42a611b7671c10a238bb38fc0ea385e1c10f04ed68c229c2afa3226f3f1a9"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 32,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p032.png",
+      "sha256": "34d77837e5326e29f710de63d5a75eb256083d9cadf2f89bebad9925e4754c01"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 36,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p036.png",
+      "sha256": "8be42b135d77f6fca73b798d485a83f407ba67ba62ea37abbb9e0bb62f1ee02b"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 40,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p040.png",
+      "sha256": "d98c14310e63a872de342ba29af117401ed6dbe2e907789972d014875046c781"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 44,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p044.png",
+      "sha256": "bf272ff8a7e0ba254a39a40c723c83f61386420c556cbbba485867a63d47bec0"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 48,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p048.png",
+      "sha256": "7d62eeeb70a85b3b9c88cef95944808dacf0ad8d97a1de1e42bd6fb27cae33ea"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 52,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p052.png",
+      "sha256": "2e65e43374a2a5df4eefe217359f73d0671d698e20904fa2a1744ba1a491ac91"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 56,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p056.png",
+      "sha256": "1b34109e4ae6647b246730595851879ce4eb09bd5de9b0dd31d767a0019d0cef"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 60,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p060.png",
+      "sha256": "406679bca21446d2f587ebec102962e46ae79151d1deb10c45e9825498b3c261"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 64,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p064.png",
+      "sha256": "35e1b390ffbc3f4629c852736f37e0e689a892a055d5a8ba11c93afbb7445190"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 68,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p068.png",
+      "sha256": "e871abee6686e2062ca149e1483728c1461a74983640b55192002b5c2547ac28"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 72,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p072.png",
+      "sha256": "ec0cc9b8982e7708468afb5faf22399a568598f0adef2c1dea68ffdcc3ee8781"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 76,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p076.png",
+      "sha256": "b2df326cb84a78954d0b5c4b165bcbb6d1efcaf542a582e18129ff6d071806f1"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 80,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p080.png",
+      "sha256": "bc0661a6dab687bcb43eb5d42234d28fcf6fe5a5bac106530af3d2c50bd62dff"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 84,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p084.png",
+      "sha256": "239e83ae870000ce3b3a64be3f6d82520127f11ebfaeb6f5db9c30da6431f03e"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 88,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p088.png",
+      "sha256": "227926e94b16c61e4db70ca5b0b86a6375917cb8a1a6703ad8d045466da0ca6e"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 92,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p092.png",
+      "sha256": "bf1d02c21fe2736781362d24b6738fb849e3fbc1e67ccaab6823ace8d6b990cc"
+    },
+    {
+      "kind": "motion",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 96,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/renders/sentinel_round/flower_border/rear/p096.png",
+      "sha256": "d85d2c89adfa46a05eae817b96dc7ff00c167b040e033ff475b857b431186c4a"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/chevrons_white",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/chevrons_white/quarter.png",
+      "sha256": "c88a25e67efc85182c1ad738423a66bb2da8a3cf95e080e121f7ff88ac352773"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/chevrons_white/rear.png",
+      "sha256": "d6aa719e23d95c499ca5150dfcd63bae037a8021611ea1f8b716cac0a75e09b4"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/chevrons_gold",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/chevrons_gold/quarter.png",
+      "sha256": "43ce4e8f367189806931688d70689f82e26fa1c2cfc40ce4acca43674b300733"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/chevrons_gold",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/chevrons_gold/rear.png",
+      "sha256": "ad725ef78e58c556842293cc32286f527ff6644261705165912bb091a92aa502"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/diagonal_white",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/diagonal_white/quarter.png",
+      "sha256": "e6a5298236006402c15086c45abbc635b9549916be29d97bda6ce67c06599b32"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/diagonal_white",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/diagonal_white/rear.png",
+      "sha256": "ae975f2f55e2fea14496963e9261093d3a895e85137118934acb4c4035f41bcf"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/diagonal_gold",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/diagonal_gold/quarter.png",
+      "sha256": "98aaef8b4d2eb6b5cd00fe3deebd308489e2601de168aa6be720ef3663ce77c0"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/diagonal_gold",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/diagonal_gold/rear.png",
+      "sha256": "2ea81d72c29c55c3ee64ad3c76bf687d4dce4a1dfae2808afee80c054370aa9f"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/chi_rho_gold",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/chi_rho_gold/quarter.png",
+      "sha256": "843fd62391d333609cb3dfa9f6045c83e990ffc535946d9689fafc93ec11e1cf"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/chi_rho_gold",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/chi_rho_gold/rear.png",
+      "sha256": "0089bd619eddd6c4965f0f0ddf30a461b04793943a162836933ef29240704b95"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/cross_bs_gold",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/cross_bs_gold/quarter.png",
+      "sha256": "f205d284feb634fa2825ff4776bb9e5d81fdaba71fb2e135b4a7eeb52e8c9de9"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/cross_bs_gold",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/cross_bs_gold/rear.png",
+      "sha256": "1fcb9eff2035701646dd1bb504d7cdb9d5d79e5c82052ffa899eb149c94ba528"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/four_discs_gold",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/four_discs_gold/quarter.png",
+      "sha256": "f6187421df58fd53ec419ea4f6820f5b05d6749aac404b796e7027cfe41ea1fd"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/four_discs_gold",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/four_discs_gold/rear.png",
+      "sha256": "29ab54840e8176020bd2102e85410add6e4b78d66fdb40cb3f10f326bdf933a1"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/crescent_star",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/crescent_star/quarter.png",
+      "sha256": "63d6c0b410e7d19fcdcbaea9cbdf47db0f0ed8a09061526916c8959f0efdb5f8"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/crescent_star",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/crescent_star/rear.png",
+      "sha256": "455a705387b1da67516e2b07a02546e27dd7dda6faed4d082565c092e3cc72f1"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/flower_border",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/flower_border/quarter.png",
+      "sha256": "d5bb1fff6b5ca2e20f18222bfaecc30c5374858a31b75b67ae6398ff309c3454"
+    },
+    {
+      "kind": "gallery",
+      "key": "almond_kite/flower_border",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/almond_kite/flower_border/rear.png",
+      "sha256": "d85198cad9154485bf7ef91d0de1031c2d81b0e66ed12e6448bec9e4460a02f2"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/chi_rho",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/chi_rho/quarter.png",
+      "sha256": "3b1c8d0d690f16c8d3ed9074e2484e762553ef10d252836f479a83d340a80dc9"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/chi_rho",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/chi_rho/rear.png",
+      "sha256": "2bf31e0f55db33bdbfdf0c709f6b6f47cae3543c73f0d93c209f6cc952da4cf4"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/flower_border",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/flower_border/quarter.png",
+      "sha256": "e7bff5d137df097d994d1ca07cf041485ca9c7cfeb4cd550981d6fdd881bb5a4"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/flower_border/rear.png",
+      "sha256": "f79fc46382199bb2966bafd32bafb98f0d0d4e986f6b5f64256cec81e5b1ec6a"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/crescent_star",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/crescent_star/quarter.png",
+      "sha256": "ac8c1a2767116d50a75f8f4b9fd0cc9f05d1f946298ac3d69f002fef25f32e34"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/crescent_star",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/crescent_star/rear.png",
+      "sha256": "3be851fa741d5ea9020b95cb2d44b627d4659781e3b4acbf2ee373bd206d563b"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/tetragrammatic_cross",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/tetragrammatic_cross/quarter.png",
+      "sha256": "1499a5a978eb6db6d84e21f983ad33889b2bef88bf29fe5e24dc9d0dd45712dc"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/tetragrammatic_cross",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/tetragrammatic_cross/rear.png",
+      "sha256": "a768f867b7ca5c9ff3353a116857f3771a409bfd3715b63650a5339cb5cd11f9"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/four_discs_cross",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/four_discs_cross/quarter.png",
+      "sha256": "26d4107af41ddaba4fb3d5f68482d7413a3ef73ba443952eb1bc0e390d7498db"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/four_discs_cross",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/four_discs_cross/rear.png",
+      "sha256": "d72893a7168942e47920eade3b3f9b2029a99abebf757c3bef856c92fa1cbd91"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/scalloped_star",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/scalloped_star/quarter.png",
+      "sha256": "4f2be4e2b62255a066a69321aef374b49d55c5d6e259ba182263656956b41c03"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/scalloped_star",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/scalloped_star/rear.png",
+      "sha256": "b0b407989bd110a7a9487b27714158689ecb4c645a86450c81fece600a5e3ef1"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/diamond_ring",
+      "view": "quarter",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/diamond_ring/quarter.png",
+      "sha256": "fa41eff7c3ebeae77f4c52c88ed77cef70c57c8d32017f4023a62e47f6ae17dd"
+    },
+    {
+      "kind": "gallery",
+      "key": "sentinel_round/diamond_ring",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/gallery/sentinel_round/diamond_ring/rear.png",
+      "sha256": "a9bccdb2baa560a6a27942b79767966f5fe0b63b4db84373256927ce0532d049"
+    },
+    {
+      "kind": "close",
+      "key": "almond_kite/chevrons_white",
+      "view": "front",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/almond_kite/chevrons_white/front_000.png",
+      "sha256": "c738ed7aa65ac25923ad2c794e5a6798f6f381e89de5fa460c7b48e2d6224578"
+    },
+    {
+      "kind": "close",
+      "key": "almond_kite/chevrons_white",
+      "view": "left",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/almond_kite/chevrons_white/left_000.png",
+      "sha256": "d8ba1400e895024b6ca9240bfe856e6f11362f99ce3472814882ed3d1cf41504"
+    },
+    {
+      "kind": "close",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/almond_kite/chevrons_white/rear_000.png",
+      "sha256": "680f72f01824e172b76cd87d0fce7e005b2c830c823dac2851ee3efb195046c3"
+    },
+    {
+      "kind": "close",
+      "key": "almond_kite/chevrons_white",
+      "view": "front",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/almond_kite/chevrons_white/front_016.png",
+      "sha256": "91e39ed9fa21185e3a6c1fd04220febf70291b0655b4f65ed446d5906134dc4d"
+    },
+    {
+      "kind": "close",
+      "key": "almond_kite/chevrons_white",
+      "view": "left",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/almond_kite/chevrons_white/left_016.png",
+      "sha256": "d26757706f564f82cebab42526b03c388365af328589a6f044461d2ed7783b8b"
+    },
+    {
+      "kind": "close",
+      "key": "almond_kite/chevrons_white",
+      "view": "rear",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/almond_kite/chevrons_white/rear_016.png",
+      "sha256": "701b215d1eeba251ac7bea97aeaaf2548881fddc76e7f03d988573a644a6c851"
+    },
+    {
+      "kind": "close",
+      "key": "sentinel_round/flower_border",
+      "view": "front",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/sentinel_round/flower_border/front_000.png",
+      "sha256": "db1e97918e6a195e221a707ffac350d6b3d07e74af1d122d6cac947a040e9da5"
+    },
+    {
+      "kind": "close",
+      "key": "sentinel_round/flower_border",
+      "view": "left",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/sentinel_round/flower_border/left_000.png",
+      "sha256": "386fc28dc13d4a11d5bbc542ffaeaba6c81de604199b02a3a5950ff163a5e0bc"
+    },
+    {
+      "kind": "close",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/sentinel_round/flower_border/rear_000.png",
+      "sha256": "6873e8b5918fe459bf8218f08277cf58f89b12f6dc58eedfbbfe3677732a1bd3"
+    },
+    {
+      "kind": "close",
+      "key": "sentinel_round/flower_border",
+      "view": "front",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/sentinel_round/flower_border/front_016.png",
+      "sha256": "6312441c30eadfb62b67789d340bb8759c96b2af03d767986a53660f863e0108"
+    },
+    {
+      "kind": "close",
+      "key": "sentinel_round/flower_border",
+      "view": "left",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/sentinel_round/flower_border/left_016.png",
+      "sha256": "27b2b9dfa8894a3dfb7db58f10449eb2fefb7993b100908cbe3a3bd5b5a925ff"
+    },
+    {
+      "kind": "close",
+      "key": "sentinel_round/flower_border",
+      "view": "rear",
+      "frame": 16,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/close/sentinel_round/flower_border/rear_016.png",
+      "sha256": "495f6e6b2b8c96e349259415ae3815b6b9964c526db9217b6ba704956c87b4c0"
+    },
+    {
+      "kind": "contact",
+      "key": "almond_kite/chi_rho_gold",
+      "view": "quarter",
+      "frame": 13.0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/contact/quarter_region.png",
+      "sha256": "b4e8e6d83132a582baa6442ecc63a997c14843e42b3969184862ac63e473fa7e"
+    },
+    {
+      "kind": "contact",
+      "key": "almond_kite/chi_rho_gold",
+      "view": "side",
+      "frame": 13.0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/contact/side_region.png",
+      "sha256": "ba4ed6d226f092270eab2bd57f0b222dcd5f07087dfdc6960422b6c9819491c3"
+    },
+    {
+      "kind": "contact",
+      "key": "almond_kite/chi_rho_gold",
+      "view": "rear",
+      "frame": 13.0,
+      "path": "art/cataphract/review/current_shield_downward_r104/_work/contact/rear_region.png",
+      "sha256": "4e94cf04ead7bef6dba84a2845aa5db9b55c1b6bd1caee6dc70552e02e8e3fb0"
+    }
+  ],
+  "scope": "One steel finish. Diagnostic compatibility evidence, not promotion. Complete native source actor; no hierarchy rotation.150 motion frames,32 actor gallery,12 arm closeups and3 source-phase shield/horse region closeups. Source/R100 shaders retained; existing native shield color depth is not a new team-color proposal. No atlas/game install or author fit approval."
+}

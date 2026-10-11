@@ -1,0 +1,25 @@
+{
+  "ffmpeg": "C:\\Users\\danjo\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+  "ffmpeg_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+  "clips": [
+    {
+      "path": "almond_kite_lance.mp4",
+      "sha256": "5f77f6749456f4c600ffaca70aaabd2dd4078016d01d2d8686b695cd10cf4f38",
+      "size_bytes": 506856,
+      "decoded_frames": 25,
+      "duration_seconds": 2.5,
+      "last_presentation_time_seconds": 2.4,
+      "source_gif_sha256": "50fe9632a6f9cb520fb216662dbe7e91c82a3129900731917706ffee9f82d226"
+    },
+    {
+      "path": "sentinel_round_lance.mp4",
+      "sha256": "4d88a7db7350f30ade6586e2f49be32d28bde8946fd1a2e0fd65dc3a7f22effb",
+      "size_bytes": 502650,
+      "decoded_frames": 25,
+      "duration_seconds": 2.5,
+      "last_presentation_time_seconds": 2.4,
+      "source_gif_sha256": "68b6de0badf7af54e72b3cbdf89ad71499b8f0c52fe543da6ffe933090d6ed3c"
+    }
+  ],
+  "scope": "Existing FFmpeg; single encoder/decoder thread; full native review timing retained. No rendering/material/motion changes."
+}

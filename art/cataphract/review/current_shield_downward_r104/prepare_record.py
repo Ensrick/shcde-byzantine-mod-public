@@ -1,0 +1,16 @@
+"""Private-index diagnostic record, preserving all previous blocked candidates."""
+from pathlib import Path
+H=Path(__file__).resolve().parent;R=H.parents[3]
+old=(H.parent/'current_shield_lance_r103/_work/record_r103.py').read_text(encoding='utf8')
+q=old.replace('R103','R104').replace('r103','r104').replace('current_shield_lance','current_shield_downward')
+start=q.index('note=');end=q.index('\nold=',start)
+note=' R104 current-scale downward-lance shield compatibility DIAGNOSTIC, contact gate FAILED: art/cataphract/review/current_shield_downward_r104/README.md; authority.json/checks.json/contact_summary.json/source_comparison.json/saved_verification.json/self_review.json. All16 R100 libraries on exact approved R94 downward lance;201 integer/half phases,3216 variant and7839 shield-surface samples. Actor/horse/weapon/cloth evaluated signatures exact before/after append and fresh native reopen; protected source and libraries unchanged. Nine teardrop styles cross horse head/neck/bridle/reins at22 sampled phases spanning7..19; all seven small rounds and original round have zero measured crossings. Original horse skeleton/head surfaces match R103 at201 phases, but shield carrier matches at only22; neither action inherits the other contact verdict.197 actual native views/13 sheets inspected with worst-phase13 contact closeups; two complete2.5sec single-finish clips and verified source/candidate backup. No pose/physics repair. Teardrop downward-lance combination BLOCKED; original R94 approval and R103 failure unchanged. Other-action contacts, continuous clearance, positive grip, masks/atlas/routing/install and author/game remain OPEN.'
+q=q[:start]+'note='+repr(note)+q[end:]
+start=q.index('claim=');end=q.index('\nentry=',start)
+claim=next(x for x in (R/'WORK_LOG.md').read_text(encoding='utf8',errors='surrogateescape').splitlines() if x.startswith('2026-10-11 Sol CLAIM Cataphract R104:'))
+q=q[:start]+'claim='+repr(claim)+q[end:]
+q=q.replace('R104 current-scale medium-lance shield compatibility','R104 current-scale downward-lance shield compatibility')
+start=q.index('msg.write_text(');end=q.index('\n\ntree=',start)
+message='art(cataphract): audit shield contacts through downward lance\n\nR104 keeps the approved R94 downward source, grip, motion and physics\nexact through201 phases and fresh saved-scene checks. All16 shields\nmeasured: nine teardrop styles cross horse head/neck/tack at22 phases\nspanning7..19; seven small rounds have no measured crossings.\n197 actual native views self-reviewed including worst-phase13 closeups.\nComplete2.5sec single-finish clips and native source/candidate backup.\nOriginal source authority verified; medium/downward horse geometry is\nidentical but shield carriers differ at179 phases, so per-action checks\nremain required. Teardrop downward lance BLOCKED. R103 left untouched.\nNo repair, production promotion, install or invented author/game approval.\n\nAgent: Sol (ChatGPT Codex)\n'
+q=q[:start]+'msg.write_text('+repr(message)+",encoding='utf8')"+q[end:]
+p=H/'_work/record_r104.py';assert not p.exists();p.write_text(q,encoding='utf8');compile(q,str(p),'exec');print('R104 private-index row-owned diagnostic helper prepared; not executed.')
