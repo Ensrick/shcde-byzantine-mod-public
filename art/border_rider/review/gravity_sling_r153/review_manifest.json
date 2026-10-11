@@ -11,6 +11,16 @@
       "audit_sha256": "4cb3bb9e6f3fd68d9406d5643f495ea4aa86b3e555c7631a352e450e6a30e120",
       "source_backup": "C:\\CodexArtBackups\\border-rider\\gravity_sling_r153\\Border_Rider_standing_aim_0_Gravity_R153D.blend",
       "source_backup_sha256": "8baef68a0a97908bcafe4875d250c1f29d646c874f9e8dac911afb63fbee7b17",
+      "native_caches": [
+        {
+          "path": "_work/native_C_standing_aim_0.npz",
+          "sha256": "b76ec4130232513f8ebec4de3f025bd770c29823258a83d868b6d598a49e41c3"
+        },
+        {
+          "path": "_work/native_D_standing_aim_0.npz",
+          "sha256": "35d77fa300b244471b9410511818c5a3b3437193551e8a7c0a7e303972149fcd"
+        }
+      ],
       "media": [
         {
           "file": "standing_aim_0_sling_close.jpg",
@@ -52,6 +62,16 @@
       "audit_sha256": "cb80778007709775c5b682a1835516df1f2770092b695b36c264a889589e66bb",
       "source_backup": "C:\\CodexArtBackups\\border-rider\\gravity_sling_r153\\Border_Rider_standing_aim_3_Gravity_R153D.blend",
       "source_backup_sha256": "d9bd4a0be0a271326e0462af8090cdbcdce2736c639c5e43bc3e766b9bc7881d",
+      "native_caches": [
+        {
+          "path": "_work/native_C_standing_aim_3.npz",
+          "sha256": "4ccc406c9b404ab2496848811ce7137623fcfcc386ad1c191fe0b7680ad66778"
+        },
+        {
+          "path": "_work/native_D_standing_aim_3.npz",
+          "sha256": "45744a93e6fcad74f311190c62e0c8ff58f18166b44c9b2076ff2ce9bf2d5c92"
+        }
+      ],
       "media": [
         {
           "file": "standing_aim_3_sling_close.jpg",
@@ -93,6 +113,16 @@
       "audit_sha256": "a85d081c7e1fb0df6841b2c0489ce1a874b6a86a1e5729a0f00ba5f4359618c6",
       "source_backup": "C:\\CodexArtBackups\\border-rider\\gravity_sling_r153\\Border_Rider_standing_aim_4_Gravity_R153D.blend",
       "source_backup_sha256": "e1966b34c2b02d2d66ed91d325592a13f1bef912ab618aab7deadb54b410589d",
+      "native_caches": [
+        {
+          "path": "_work/native_C_standing_aim_4.npz",
+          "sha256": "4fc9ef7857bdf1e32fdf96f7c33585ca9c6044e22a65c8816317fe0219022967"
+        },
+        {
+          "path": "_work/native_D_standing_aim_4.npz",
+          "sha256": "bd15ead2656d2c7499fafeadd97290574af46ef4782eb3945014635505e2e97c"
+        }
+      ],
       "media": [
         {
           "file": "standing_aim_4_sling_close.jpg",
@@ -126,7 +156,7 @@
     }
   ],
   "physics": "Actual Blender Cloth for sling, gravity and moving collision duplicates, guided torso-bearing goals and cuff pins, no wind/noise. Spear is a rigid damped contact projection; not a freely simulated coupled Bullet/cloth assembly.",
-  "coverage": "Forward0, maximum clockwise torso-turn3 (rear-right aim), rear4. 3 cameras each, full4s loop with40 decoded frames. 751 reopened half/targeted-quarter contact samples total. Original209 meshes/hosts,80 materials/textures,35 original action records and9 evaluated actor poses per source preserved.",
+  "coverage": "Forward0, maximum clockwise torso-turn3 (rear-right aim), rear4. 3 cameras each, full4s loop with40 decoded frames. 753 reopened half/targeted-quarter contact samples total. Original209 meshes/hosts,80 materials/textures,35 original action records and9 evaluated actor poses per source preserved.",
   "author_review": "pending",
   "strict_contact_pass": false,
   "installed": false,
