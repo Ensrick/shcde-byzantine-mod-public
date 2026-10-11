@@ -75,7 +75,7 @@ def atlas_gate(atlas):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path);p.add_argument('--test',action='store_true');p.add_argument('--prepare',action='store_true');a=p.parse_args()
  if a.test:tests();return
- out=a.out.resolve();plan=read(out/'build_plan.json');game=Path(plan['game']);base=read(out/'baseline/baseline.json');atlas=out/'atlas/Sentinel/body_archer';relative='BepInEx/plugins/ByzantineUnits';manifest=atlas_gate(atlas)
+ out=a.out.resolve();plan=read(out/('build_plan.json' if a.prepare else 'install_plan.json'));game=Path(plan['game']);base=read(out/plan.get('baseline','baseline/baseline.json'));atlas=out/'atlas/Sentinel/body_archer';relative='BepInEx/plugins/ByzantineUnits';manifest=atlas_gate(atlas)
  assert sha(atlas/'manifest.json')==read(out/'pack_audit.json')['manifest_sha256']
  if a.prepare:
   info=read(out/'baseline/info.json');assert info['Version']=='0.1.60.3';info['Version']='0.1.60.4';write(out/'info.json',info)
@@ -89,14 +89,15 @@ def main():
   plan.update(rows=rows,atlas_sha256=sha(atlas/'manifest.json'));write(out/'install_plan.json',plan);print('R82 ART INSTALL PLAN',len(rows),'files');return
  plan=read(out/'install_plan.json');assert plan['installer']==str(Path(__file__).resolve()),'Execute committed exported installer'
  for file,digest in plan['tool_hashes'].items():assert sha(file)==digest,'Committed tool changed'
- repo=Path(plan['repo']);receipt_path=repo/'art/sentinel/game_ready_r82/candidate_receipt.json';committed=read(receipt_path)
- assert subprocess.check_output(['git','-C',repo,'show','HEAD:art/sentinel/game_ready_r82/candidate_receipt.json'])==receipt_path.read_bytes(),'Delivery receipt differs from commit'
+ repo=Path(plan['repo']);receipt_relative=plan.get('candidate_receipt','art/sentinel/game_ready_r82/candidate_receipt.json');receipt_path=repo/receipt_relative;committed=read(receipt_path)
+ assert subprocess.check_output(['git','-C',repo,'show','HEAD:'+receipt_relative])==receipt_path.read_bytes(),'Delivery receipt differs from commit'
  assert committed['source_commit']==plan['source_commit'] and committed['atlas_sha256']==plan['atlas_sha256']
+ assert committed['version']==plan['version'] and committed['runtime_dll_sha256']==base['dll_sha256']
  assert committed['files']==[{k:r[k] for k in ('target','before','sha256')} for r in plan['rows']]
  assert read(out/'export_provenance.json')['passed'] and read(out/'visual_review.json')['agent_pixel_inspection']=='complete'
  for source,digest in committed['evidence'].items():assert sha(out/source)==digest,'Candidate evidence changed'
  guard=load('r82_guard',plan['guard']);lock=load('r82_lock',plan['lock']);guard.game_closed();guard.no_other_installer()
- token=lock.acquire(game,'Sol Sentinel R82','Approved axe-attached dig/fill art package0.1.60.4; unchanged runtime DLL',minutes=30);assert token,'Another writer holds lock'
+ token=lock.acquire(game,'Sol Sentinel R82','Approved axe-attached dig/fill art package'+plan['version']+'; unchanged runtime DLL',minutes=30);assert token,'Another writer holds lock'
  stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup=game/'BepInEx/plugins_archive'/('sentinel-dig-r82-'+stamp);receipt=out/'install_receipt.json';before=inventory(game);owned={r['target'] for r in plan['rows']}
  try:
   guard.game_closed();run(['pwsh','-NoProfile','-File',plan['dependency_checker'],'-GamePath',game,'-OutputPath',out/'dependencies_deploy.json'],out/'dependencies_deploy.log')
@@ -119,7 +120,7 @@ def main():
   try:transaction(game,plan['rows'],backup,after)
   except BaseException:
    run(['dotnet',plan['abi'],'--game',game,'--native','--quiet','--json',out/'abi_rollback.json'],out/'abi_rollback.log');write(receipt,{'installed':False,'rolled_back':True,'backup':str(backup),'source_commit':plan['source_commit']});lock.journal(game,{'session':'Sol Sentinel R82','action':'rollback','summary':'R82 failed; exact predecessor files restored/new files archived; whole ABI pass','receipt':str(receipt)});raise
-  record={'schema':'sentinel_r82_install/1','installed':True,'at':datetime.datetime.now().astimezone().isoformat(),'version':'0.1.60.4','runtime_dll_version':'0.1.60.3 unchanged','runtime_dll_sha256':base['dll_sha256'],'source_commit':plan['source_commit'],'candidate_receipt_commit':subprocess.check_output(['git','-C',repo,'rev-parse','HEAD'],text=True).strip(),'approved_scene':base['approved_scene'],'backup':str(backup),'files':[{k:r[k] for k in ('target','before','sha256')} for r in plan['rows']],'protected_files':len(before)-len([k for k in owned if k in before]),'whole_abi':read(out/'abi_installed.json')['Summary'],'dig_frames':3584,'preserved_animation_rows':62832,'preserved_texture_pairs':25,'game_acceptance':'pending author','launched_game':False}
-  write(receipt,record);lock.journal(game,{'session':'Sol Sentinel R82','action':'change','summary':'Units art package0.1.60.4: approved rear-left belt axe on64-pose dig and reverse fill; seven shields/eight facings; runtime DLL, other art/audio/config unchanged','receipt':str(receipt),'abicheck':record['whole_abi']});print('R82 INSTALLED',json.dumps(record['whole_abi']))
+  record={'schema':'sentinel_r82_install/1','installed':True,'at':datetime.datetime.now().astimezone().isoformat(),'version':plan['version'],'runtime_dll_version':base.get('runtime_dll_version','0.1.60.3')+' unchanged','runtime_dll_sha256':base['dll_sha256'],'source_commit':plan['source_commit'],'candidate_receipt_commit':subprocess.check_output(['git','-C',repo,'rev-parse','HEAD'],text=True).strip(),'approved_scene':base['approved_scene'],'backup':str(backup),'files':[{k:r[k] for k in ('target','before','sha256')} for r in plan['rows']],'protected_files':len(before)-len([k for k in owned if k in before]),'whole_abi':read(out/'abi_installed.json')['Summary'],'dig_frames':3584,'preserved_animation_rows':62832,'preserved_texture_pairs':25,'game_acceptance':'pending author','launched_game':False}
+  write(receipt,record);lock.journal(game,{'session':'Sol Sentinel R82','action':'change','summary':'Units art package'+plan['version']+': approved rear-left belt axe on64-pose dig and reverse fill; seven shields/eight facings; runtime DLL, other art/audio/config unchanged','receipt':str(receipt),'abicheck':record['whole_abi']});print('R82 INSTALLED',json.dumps(record['whole_abi']))
  finally:lock.release(game,token)
 if __name__=='__main__':main()

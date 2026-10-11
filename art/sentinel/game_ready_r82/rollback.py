@@ -19,5 +19,5 @@ try:
  now=inventory(game);assert {k:v for k,v in before.items() if k not in owned}=={k:v for k,v in now.items() if k not in owned}
  for row in plan['rows']:assert (sha(safe(game,row['target'])) if safe(game,row['target']).exists() else None)==row['before']
  run(['dotnet',plan['abi'],'--game',game,'--native','--quiet','--json',out/'abi_manual_rollback.json'],out/'abi_manual_rollback.log')
- write(out/'rollback_receipt.json',{'rolled_back':True,'restored_version':'0.1.60.3','source_commit':plan['source_commit'],'whole_abi':read(out/'abi_manual_rollback.json')['Summary']});lock.journal(game,{'session':'Sol Sentinel R82','action':'rollback','summary':'Exact pre-R82 files restored; new pages archived; whole ABI pass','receipt':str(out/'rollback_receipt.json')});print('R82 rollback complete')
+ restored=read(backup/'BepInEx/plugins/ByzantineUnits/info.json')['Version'];write(out/'rollback_receipt.json',{'rolled_back':True,'restored_version':restored,'source_commit':plan['source_commit'],'whole_abi':read(out/'abi_manual_rollback.json')['Summary']});lock.journal(game,{'session':'Sol Sentinel R82','action':'rollback','summary':'Exact pre-R82 files restored; new pages archived; whole ABI pass','receipt':str(out/'rollback_receipt.json')});print('R82 rollback complete')
 finally:lock.release(game,token)
