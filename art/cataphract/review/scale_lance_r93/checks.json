@@ -1,0 +1,1038 @@
+{
+  "status": "PASS sampled fidelity and source guards; contact observations separate",
+  "scene_sha256": "c020c7b7c876992a68cf5cf08f3c5ed7455f636092455dd9ee2879899d3d01e6",
+  "fidelity_integer_samples": 101,
+  "contact_samples": 51,
+  "max_fidelity_error": {
+    "cape": 1.1915421493924327e-07,
+    "plume": 1.1920782938545926e-07,
+    "horse": 0,
+    "lance": 0,
+    "shield": 3.8743019104003906e-07,
+    "socket": 1.1920928955078125e-07
+  },
+  "free_cape_source_error_m": 0,
+  "contacts": [
+    {
+      "frame": 0,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 195,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000167638063,
+      "shield_flex_deg": 66.39276503464974
+    },
+    {
+      "frame": 2,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 178,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000447034836,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 4,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 152,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000414438546,
+      "shield_flex_deg": 66.39277869502807
+    },
+    {
+      "frame": 6,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 176,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000001079170033,
+      "shield_flex_deg": 66.39280601578476
+    },
+    {
+      "frame": 8,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 347,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.999999879491952,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 10,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 189,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000342261046,
+      "shield_flex_deg": 66.39275820446056
+    },
+    {
+      "frame": 12,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 91,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999785795808,
+      "shield_flex_deg": 66.39275820446056
+    },
+    {
+      "frame": 14,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 56,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000391155481,
+      "shield_flex_deg": 66.39275820446056
+    },
+    {
+      "frame": 16,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 40,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000409781933,
+      "shield_flex_deg": 66.39275820446056
+    },
+    {
+      "frame": 18,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 6,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.999999925494194,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 20,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 4,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999701976776,
+      "shield_flex_deg": 66.39279235540641
+    },
+    {
+      "frame": 22,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 4,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000819563866,
+      "shield_flex_deg": 66.39279235540641
+    },
+    {
+      "frame": 24,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 15,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000558793545,
+      "shield_flex_deg": 66.39274454408222
+    },
+    {
+      "frame": 26,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 54,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000149011612,
+      "shield_flex_deg": 66.39275820446056
+    },
+    {
+      "frame": 28,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 181,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999908613972,
+      "shield_flex_deg": 66.39277869502807
+    },
+    {
+      "frame": 30,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 2,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.000000011175871,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 32,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 21,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000707805157,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 34,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 118,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000298023224,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 36,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 347,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000298023224,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 38,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 454,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999701976776,
+      "shield_flex_deg": 66.39280601578476
+    },
+    {
+      "frame": 40,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 508,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000894069672,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 42,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 506,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999403953552,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 44,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 543,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999403953552,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 46,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 538,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999403953552,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 48,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 544,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999403953552,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 50,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 544,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999105930328,
+      "shield_flex_deg": 66.39279235540641
+    },
+    {
+      "frame": 52,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 544,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 54,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 513,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000894069672,
+      "shield_flex_deg": 66.39276503464974
+    },
+    {
+      "frame": 56,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 492,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999105930328,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 58,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 509,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000149011612,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 60,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 445,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0,
+      "shield_flex_deg": 66.39277869502807
+    },
+    {
+      "frame": 62,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 386,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999701976776,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 64,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 347,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0,
+      "shield_flex_deg": 66.39277869502807
+    },
+    {
+      "frame": 66,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 311,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999701976776,
+      "shield_flex_deg": 66.39278552521725
+    },
+    {
+      "frame": 68,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 260,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000001043081284,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 70,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 225,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0,
+      "shield_flex_deg": 66.39277869502807
+    },
+    {
+      "frame": 72,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 191,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000149011612,
+      "shield_flex_deg": 66.39277869502807
+    },
+    {
+      "frame": 74,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 203,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000298023224,
+      "shield_flex_deg": 66.39275820446056
+    },
+    {
+      "frame": 76,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 205,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999925494194,
+      "shield_flex_deg": 66.3927718648389
+    },
+    {
+      "frame": 78,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 176,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000447034836,
+      "shield_flex_deg": 66.39276503464974
+    },
+    {
+      "frame": 80,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 77,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 0.9999999403953552,
+      "shield_flex_deg": 66.39275820446056
+    },
+    {
+      "frame": 82,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 70,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000856816769,
+      "shield_flex_deg": 66.3927513742714
+    },
+    {
+      "frame": 84,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 74,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 10
+      },
+      "inherited_source_tail_contacts": 10,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000037252903,
+      "shield_flex_deg": 66.39275820446056
+    },
+    {
+      "frame": 86,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 68,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 82
+      },
+      "inherited_source_tail_contacts": 82,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000204890966,
+      "shield_flex_deg": 66.3927513742714
+    },
+    {
+      "frame": 88,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 135,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.000000037252903,
+      "shield_flex_deg": 66.3927513742714
+    },
+    {
+      "frame": 90,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 182,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000167638063,
+      "shield_flex_deg": 66.39276503464974
+    },
+    {
+      "frame": 92,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 198,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000167638063,
+      "shield_flex_deg": 66.39276503464974
+    },
+    {
+      "frame": 94,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 188,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000167638063,
+      "shield_flex_deg": 66.39276503464974
+    },
+    {
+      "frame": 96,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 188,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000167638063,
+      "shield_flex_deg": 66.39276503464974
+    },
+    {
+      "frame": 98,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 163,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000167638063,
+      "shield_flex_deg": 66.39276503464974
+    },
+    {
+      "frame": 100,
+      "cape_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 195,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0
+      },
+      "inherited_source_tail_contacts": 0,
+      "lance_contacts": {
+        "R93_Cataphract_R83_Full_Original_Torso": 0,
+        "R93_Cataphract_Helmet": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "R93_Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_Round_flower_border_board_R40": 0
+      },
+      "shield_hinge": 1.0000000167638063,
+      "shield_flex_deg": 66.39276503464974
+    }
+  ],
+  "limits": "Finite triangle intersections do not establish containment/continuous clearance/general anatomy; source guards certify native controls only. Original shield handle offset remains."
+}

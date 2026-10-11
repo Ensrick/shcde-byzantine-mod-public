@@ -1,0 +1,22 @@
+{
+  "status": "PROPOSED author review",
+  "reviewer": "Sol (ChatGPT Codex), self-review, not independent",
+  "date": "2026-10-10",
+  "scene_sha256": "c020c7b7c876992a68cf5cf08f3c5ed7455f636092455dd9ee2879899d3d01e6",
+  "decoded_frames_visually_inspected": 200,
+  "complete_sheets": [
+    "art/cataphract/review/scale_lance_r93/_work/audit/steel_quarter_all.jpg",
+    "art/cataphract/review/scale_lance_r93/_work/audit/steel_side_all.jpg",
+    "art/cataphract/review/scale_lance_r93/_work/audit/steel_rear_all.jpg",
+    "art/cataphract/review/scale_lance_r93/_work/audit/gold_quarter_all.jpg"
+  ],
+  "native_checks": {
+    "fidelity_phases": 101,
+    "lance_guard_integer_half_phases": 201,
+    "surface_report_phases": 51
+  },
+  "findings": "Complete native quarter/side/rear steel and quarter gold motion inspected through entry, thrust and recovery. Original full motion/grip/wrist/fist retained; late-imported sleeve now follows existing guarded forearm twist skin route. Source cape/tail contacts unchanged and retained, not a clearance pass.",
+  "limits": "Full scale outfit on shown medium lance only. Inherited contacts retained; finite checks/render/author review separate. No sprites/install.",
+  "additional_closeups_visually_inspected": 12,
+  "closeup_review": "grip_closeups.jpg: ready0, native fractional29.5, delivery40; front/right/quarter plus unsaved shield/cape cutaways."
+}

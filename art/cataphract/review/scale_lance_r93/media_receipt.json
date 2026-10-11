@@ -1,0 +1,46 @@
+{
+  "clips": [
+    {
+      "key": "steel_quarter",
+      "decoded_frames": 50,
+      "fps": 20.0,
+      "seconds": 2.5,
+      "sha256": {
+        "steel_quarter.mp4": "5985ddec679171b9c620852c82a0d2ed4917515ff9f43704b7fa123e7915bec3",
+        "steel_quarter.gif": "82c0e44f380e6f3f4cb890a65583c0a73eb698db37d2bc2acafad0b5f9e13e4a"
+      }
+    },
+    {
+      "key": "steel_side",
+      "decoded_frames": 50,
+      "fps": 20.0,
+      "seconds": 2.5,
+      "sha256": {
+        "steel_side.mp4": "bc098e93009f1c0121a29987d6cb91c2b984bbc3b4ce8c668e589adb22c1e355",
+        "steel_side.gif": "27e830953deb361f5831670f55ad77c3ff7230e6c98e2420ebc04a14e509aa15"
+      }
+    },
+    {
+      "key": "steel_rear",
+      "decoded_frames": 50,
+      "fps": 20.0,
+      "seconds": 2.5,
+      "sha256": {
+        "steel_rear.mp4": "01c060db7563376c6bca55030213889278a4af5dae6035a4513ec524b98fcac4",
+        "steel_rear.gif": "fa1f6f167061e19d5b7ec0ec4bb1ddb3da72cd60b2100f0cd0561a41db1a6722"
+      }
+    },
+    {
+      "key": "gold_quarter",
+      "decoded_frames": 50,
+      "fps": 20.0,
+      "seconds": 2.5,
+      "sha256": {
+        "gold_quarter.mp4": "df910bc81f8e0aba1c8bf21fcf509b421cbdd776dc442b705d4ade0564d84255",
+        "gold_quarter.gif": "5af3b805b66e9d53b83c148366e9246873a5e738f0b34be0bfbc82dbafd93a99"
+      }
+    }
+  ],
+  "comparison_sha256": "9472431666fd026ce2eb4b2790cacc7aa532b4e6d849ff588dd09b6ebf03cf35",
+  "processing": "Alpha background/caption/downsample/codec only; no generated or painted pixels; all50 native frames per clip retained."
+}
