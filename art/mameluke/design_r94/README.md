@@ -55,6 +55,12 @@ shadow or team-mask output and are not installable sprites. All final native ima
 sheets must be opened before delivery. `review/index.html` is a local gallery
 with the original PNGs and a finish/trim selector; it needs no server.
 
+After author feedback that the pale background obscured the armor, run
+`compose.py --theme dark`, followed by `finish_dark.py` using the bundled Python.
+This creates `review_dark/index.html` and all comparison sheets on neutral dark
+grey, using the exact same transparent PNGs. The native materials, lights and
+rendered pixels do not change. Old evidence and the original ZIP remain intact.
+
 The private detailed recurve bow is loaded **only while rendering**, under the
 existing R74 prepared-file hashes, then the original bow is restored and only
 datablocks introduced by that bow import are removed. Generic `gear_model` tags

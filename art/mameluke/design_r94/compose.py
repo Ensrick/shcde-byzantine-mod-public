@@ -1,9 +1,13 @@
 """Arrange original native renders for comparison; do not tint or retouch them."""
 from pathlib import Path
-import hashlib, html, json
+import argparse, hashlib, html, json
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser()
+parser.add_argument('--theme', choices=['original', 'dark'], default='original')
+args = parser.parse_args()
+dark = args.theme == 'dark'
 source = json.loads((HERE/'scene_receipt.json').read_text(encoding='utf-8'))
 render = json.loads((HERE/'render_receipt.json').read_text(encoding='utf-8'))
 
@@ -19,14 +23,16 @@ for row in rows.values():
     assert sha(row['path']) == row['sha256']
     with Image.open(row['path']) as image:
         assert image.size == (row['pixels'], row['pixels']) and image.getbbox()
-output = Path(source['scene']).parent/'review'
+output = Path(source['scene']).parent/('review_dark' if dark else 'review')
 assert not output.exists()
 output.mkdir()
 font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 23)
 small = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 18)
 finishes = ['warm', 'blue_grey', 'ruddy', 'brass', 'charcoal']
 labels = ['Warm dark metal', 'Blue-grey', 'Dark ruddy red', 'Muted brass', 'Charcoal']
-background = (235, 231, 220)
+background = (75, 78, 82) if dark else (235, 231, 220)
+foreground = (239, 240, 242) if dark else (25, 25, 25)
+secondary = (205, 208, 212) if dark else (55, 55, 55)
 outputs = []
 
 
@@ -37,7 +43,7 @@ def tile(key, view, size):
     image = image.resize((size, size), Image.Resampling.LANCZOS)
     result.paste(image, (0, 48), image)
     label = source['registry'][key]['palette']['label'] + ' / ' + source['registry'][key]['trim'] + ' trim'
-    ImageDraw.Draw(result).text((12, 11), label, font=font if size >= 700 else small, fill=(25, 25, 25))
+    ImageDraw.Draw(result).text((12, 11), label, font=font if size >= 700 else small, fill=foreground)
     return result
 
 
@@ -75,8 +81,8 @@ for number, finish in enumerate(finishes):
         enlarged = image.resize((image.width*4,image.height*4), Image.Resampling.NEAREST)
         tile_image = Image.new('RGB', (mini_width,mini_height), background)
         drawer = ImageDraw.Draw(tile_image)
-        drawer.text((12,10), source['registry'][key]['palette']['label']+' / '+trim, font=font, fill=(25,25,25))
-        drawer.text((12,42),'1x native pixel density; 4x nearest-neighbor below',font=small,fill=(55,55,55))
+        drawer.text((12,10), source['registry'][key]['palette']['label']+' / '+trim, font=font, fill=foreground)
+        drawer.text((12,42),'1x native pixel density; 4x nearest-neighbor below',font=small,fill=secondary)
         tile_image.paste(image, (12,72),image)
         assert enlarged.width <= mini_width-24 and 78+image.height+enlarged.height <= mini_height
         tile_image.paste(enlarged,(12,78+image.height),enlarged)
@@ -101,9 +107,14 @@ document = '''<!doctype html><meta charset="utf-8"><meta name="viewport" content
 <p>Ruddy outfit opposite-view checks: <a href="../native_palettes/ruddy_gold_front.png">gold front</a> · <a href="../native_palettes/ruddy_gold_side.png">gold side</a> · <a href="../native_palettes/ruddy_gold_back.png">gold back</a> · <a href="../native_palettes/ruddy_silver_front.png">silver front</a> · <a href="../native_palettes/ruddy_silver_side.png">silver side</a> · <a href="../native_palettes/ruddy_silver_back.png">silver back</a></p></main>
 <script>const variants=METADATA;const picker=document.querySelector('#appearance');function show(){const row=variants[picker.value];for(const name of ['mounted','upper']){const image=document.getElementById(name);image.src=row[name];image.alt=row.label+' — '+name;}}picker.value='ruddy_gold';picker.addEventListener('change',show);show();</script>'''
 document = document.replace('OPTIONS', options).replace('METADATA', json.dumps(metadata))
+if dark:
+    document = document.replace('#eae6dc', '#232529').replace('#24211e', '#eff0f2')
+    document = document.replace('#d8d4c8', '#4b4e52').replace('#294667', '#b6d7ff')
+    document = document.replace('</style>', 'select{background:#36393e;color:#eff0f2;border:1px solid #777c84}option{background:#36393e}</style>')
 page = output/'index.html'
 page.write_text(document, encoding='utf-8')
 outputs.append(dict(path=str(page), sha256=sha(page), kind='local native review gallery'))
-(HERE/'media_receipt.json').write_text(json.dumps(dict(scene_sha256=source['scene_sha256'], outputs=outputs,
+(HERE/('media_dark_receipt.json' if dark else 'media_receipt.json')).write_text(json.dumps(dict(scene_sha256=source['scene_sha256'], outputs=outputs,
+    theme=args.theme, background_rgb=background,
     method='Original native alpha images over neutral background; labels, arrangement and size resampling only. No image tinting or retouching.', author_review='pending'), indent=2), encoding='utf-8')
 print('Prepared', len(outputs), 'static comparison/gallery files.')
