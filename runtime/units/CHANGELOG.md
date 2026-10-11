@@ -1,5 +1,10 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.68 Fire Siphoner planner fix (2026-10-11)
+
+- F-07: the Fire Siphoner's stream combat no longer aborts at startup on the SE's own move-order hook at 196280; it requests paths through the SE's named Int64 planner wrapper. Fix from 23e72f29 (reviewed as 0.1.61, never installed), grafted into installed 0.1.67 bytes by fire-graft-0.1.68; all other units, Vanguard gait, Sentinel, audio quarantine and art unchanged.
+- 118/118 production startup scenarios pass (installed 0.1.67 fails the same gate with the in-game error); scope 872 methods preserved; incident 4542 assertions; AbiCheck PASS. Author gameplay acceptance pending.
+
 ## 0.1.59 Fire planner repair candidate (2026-10-08)
 
 - Committed and offline-tested; not installed. The named SE Int64 planner restores the startup route while retaining exclusive patch guards and callback identity/order/path rechecks. Combat, other units, art, voices, balance and withdrawn attack audio are preserved.
