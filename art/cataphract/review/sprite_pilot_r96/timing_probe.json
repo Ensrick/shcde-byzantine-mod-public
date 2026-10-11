@@ -1,0 +1,131 @@
+{
+  "source": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+  "sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+  "rig_basis_comparisons": [
+    {
+      "rig": "Shared_Humanoid_CC0_Rig",
+      "bones": 70,
+      "offset_comparisons": [
+        {
+          "offset_frames": 8,
+          "pairs": 16,
+          "max_basis_difference": 0.028579283505678177,
+          "changed_bones": [
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "Head"
+          ]
+        },
+        {
+          "offset_frames": 16,
+          "pairs": 15,
+          "max_basis_difference": 0.009467791300266981,
+          "changed_bones": [
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "Head"
+          ]
+        },
+        {
+          "offset_frames": 32,
+          "pairs": 13,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        },
+        {
+          "offset_frames": 64,
+          "pairs": 9,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        },
+        {
+          "offset_frames": 128,
+          "pairs": 1,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        }
+      ]
+    },
+    {
+      "rig": "AnimalArmature",
+      "bones": 50,
+      "offset_comparisons": [
+        {
+          "offset_frames": 8,
+          "pairs": 16,
+          "max_basis_difference": 0.9442472457885742,
+          "changed_bones": [
+            "Body",
+            "Back",
+            "Torso2",
+            "Neck1",
+            "Neck3",
+            "Head",
+            "Ear4.L",
+            "Ear4.R",
+            "FrontShoulder.L",
+            "FrontShoulder.R",
+            "Tail3",
+            "Tail4",
+            "Tail5",
+            "Tail6",
+            "Tail7",
+            "IKBackLeg.L",
+            "IKFrontLeg.L",
+            "IKBackLeg.R",
+            "IKFrontLeg.R"
+          ]
+        },
+        {
+          "offset_frames": 16,
+          "pairs": 15,
+          "max_basis_difference": 0.9442472457885742,
+          "changed_bones": [
+            "Body",
+            "Back",
+            "Torso2",
+            "Neck1",
+            "Neck3",
+            "Head",
+            "Ear4.L",
+            "Ear4.R",
+            "FrontShoulder.L",
+            "FrontShoulder.R",
+            "Tail3",
+            "Tail4",
+            "Tail5",
+            "Tail6",
+            "Tail7",
+            "IKBackLeg.L",
+            "IKFrontLeg.L",
+            "IKBackLeg.R",
+            "IKFrontLeg.R"
+          ]
+        },
+        {
+          "offset_frames": 32,
+          "pairs": 13,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        },
+        {
+          "offset_frames": 64,
+          "pairs": 9,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        },
+        {
+          "offset_frames": 128,
+          "pairs": 1,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        }
+      ]
+    }
+  ],
+  "scope": "Finite native bone-basis periodicity probe only; not cloth/armor periodicity, hoof contacts, native timing fix or game acceptance."
+}

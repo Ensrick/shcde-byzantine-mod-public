@@ -1,0 +1,1370 @@
+{
+  "source": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+  "sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+  "visible_meshes": [
+    {
+      "object": "CC0_Eyebrows",
+      "vertices": 646,
+      "polygons": 984,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        "sharp_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Color",
+        "Color.001",
+        "custom_normal",
+        "UVMap",
+        "UVMap.001",
+        "UVMap.002",
+        "UVMap.003"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_Coif",
+          "props": {},
+          "base": [
+            0.03500000014901161,
+            0.029999999329447746,
+            0.027000000700354576,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "CC0_Eyes",
+      "vertices": 556,
+      "polygons": 768,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        "sharp_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Color",
+        "Color.001",
+        "custom_normal",
+        "UVMap",
+        "UVMap.001",
+        "UVMap.002",
+        "UVMap.003"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_Coif",
+          "props": {},
+          "base": [
+            0.03500000014901161,
+            0.029999999329447746,
+            0.027000000700354576,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Byzantine_Mail_Front_Slit_Liner",
+      "vertices": 24,
+      "polygons": 14,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "UVMap"
+      ],
+      "props": {
+        "source_material": "../hoplite.blend:mail",
+        "purpose": "Chainmail glimpsed through the two-layer tunic's front slit"
+      },
+      "materials": [
+        {
+          "name": "mail",
+          "props": {},
+          "base": [
+            0.1259673833847046,
+            0.13286831974983215,
+            0.1473190039396286,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "vertices": 7422,
+      "polygons": 13443,
+      "parent": "Horse_Turntable",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        "sharp_edge",
+        "material_index",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Color",
+        "custom_normal",
+        "UVMap"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "KenchooCoat_Black",
+          "props": {},
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Kenchoo_Sphere",
+      "vertices": 553,
+      "polygons": 960,
+      "parent": "Horse_Turntable",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        "sharp_edge",
+        "material_index",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "custom_normal",
+        "UVMap"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Material",
+          "props": {},
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Kenchoo_Sphere.001",
+      "vertices": 553,
+      "polygons": 960,
+      "parent": "Horse_Turntable",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        "sharp_edge",
+        "material_index",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "custom_normal",
+        "UVMap"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Material.001",
+          "props": {},
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_Mace",
+      "vertices": 7766,
+      "polygons": 14948,
+      "parent": "Cataphract_Right_Palm_Socket_R1",
+      "attributes": [
+        "position",
+        ".edge_verts",
+        "material_index",
+        ".corner_vert",
+        ".corner_edge",
+        "custom_normal",
+        "UVMap"
+      ],
+      "props": {
+        "cataphract_steel_material": "Cataphract_Ornate_Mace_Dark_Steel_R2",
+        "cataphract_gilded_material": "cataphract_ornate_mace",
+        "R92_gilded_slots": "[\"cataphract_ornate_mace\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_Ornate_Mace_Dark_Steel_R2",
+          "props": {
+            "gear_model": "ornate_mace",
+            "cataphract_finish": "dark steel",
+            "gilded_original_material": "cataphract_ornate_mace"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_Varangian_Gloved_Hands_R2",
+      "vertices": 3315,
+      "polygons": 5338,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        "sharp_edge",
+        "material_index",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Color",
+        "Color.001",
+        "custom_normal",
+        "UVMap",
+        "UVMap.001"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Varangian_Armour_Glove",
+          "props": {
+            "gear_model": "varangian_armour"
+          },
+          "base": [
+            0.05087608844041824,
+            0.03565232828259468,
+            0.02833668701350689,
+            1.0
+          ]
+        },
+        {
+          "name": "Varangian_Armour_Glove",
+          "props": {
+            "gear_model": "varangian_armour"
+          },
+          "base": [
+            0.05087608844041824,
+            0.03565232828259468,
+            0.02833668701350689,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R6_Original_Straps_Stirrups",
+      "vertices": 56,
+      "polygons": 48,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".edge_verts",
+        "material_index",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "br_leather",
+          "props": {},
+          "base": [
+            0.23000000417232513,
+            0.12999999523162842,
+            0.07000000029802322,
+            1.0
+          ]
+        },
+        {
+          "name": "br_felt",
+          "props": {},
+          "base": [
+            0.550000011920929,
+            0.4699999988079071,
+            0.33000001311302185,
+            1.0
+          ]
+        },
+        {
+          "name": "br_iron",
+          "props": {
+            "sheen_base": "<bpy id property array [4]>"
+          },
+          "base": [
+            0.41999998688697815,
+            0.4300000071525574,
+            0.44999998807907104,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R6_Team_Saddle_Blanket",
+      "vertices": 1225,
+      "polygons": 1152,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Saddle_Physical_Meters"
+      ],
+      "props": {
+        "team_colour": 1.0,
+        "team_colour_region": "saddle_blanket_only"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R6_Team_Blanket_Cloth",
+          "props": {
+            "team_colour": true,
+            "equipment_region": "saddle_blanket_only",
+            "team_colour_tint_node": "R6_Team_Tint",
+            "team_depth_r36": 0.56
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R6_Curved_Saddle_Seat",
+      "vertices": 1026,
+      "polygons": 1088,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_R6_Saddle_Leather",
+          "props": {
+            "team_colour": false
+          },
+          "base": [
+            0.07500000298023224,
+            0.03200000151991844,
+            0.013000000268220901,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R6_Curved_Pommel",
+      "vertices": 738,
+      "polygons": 736,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_R6_Saddle_Leather",
+          "props": {
+            "team_colour": false
+          },
+          "base": [
+            0.07500000298023224,
+            0.03200000151991844,
+            0.013000000268220901,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R6_Curved_Cantle",
+      "vertices": 738,
+      "polygons": 736,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_R6_Saddle_Leather",
+          "props": {
+            "team_colour": false
+          },
+          "base": [
+            0.07500000298023224,
+            0.03200000151991844,
+            0.013000000268220901,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R6_Curved_Leather_Flap_R",
+      "vertices": 74,
+      "polygons": 39,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_R6_Saddle_Leather",
+          "props": {
+            "team_colour": false
+          },
+          "base": [
+            0.07500000298023224,
+            0.03200000151991844,
+            0.013000000268220901,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R6_Curved_Leather_Flap_L",
+      "vertices": 74,
+      "polygons": 39,
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_R6_Saddle_Leather",
+          "props": {
+            "team_colour": false
+          },
+          "base": [
+            0.07500000298023224,
+            0.03200000151991844,
+            0.013000000268220901,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "vertices": 1323,
+      "polygons": 1096,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        ".corner_vert",
+        ".corner_edge",
+        "Fitted_armor_lamellae"
+      ],
+      "props": {
+        "lamellar_pattern_r4": "Original UVs; shader-only pattern mapping",
+        "restored_throat_faces": 114,
+        "equipment_region": "horse neck and restored front throat; original backing coordinates retained",
+        "R92_gilded_slots": "[\"R92_Gilded_Cataphract_R91_Matching_Scale_neck\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R91_Matching_Scale_neck",
+          "props": {
+            "team_colour": false,
+            "horse_armor_variant": "scale-r91",
+            "texture_source": "Original Nordwar fantasy scale armor PBR crop; exact R88 metal tone graph"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "vertices": 4838,
+      "polygons": 4406,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Fitted_armor_lamellae"
+      ],
+      "props": {
+        "equipment_region": "Continuous poll and face armor with two fitted ear holes and original eye openings",
+        "joined_seam_vertices": 73,
+        "R92_gilded_slots": "[\"R92_Gilded_Cataphract_R91_Matching_Scale_head\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R91_Matching_Scale_head",
+          "props": {
+            "team_colour": false,
+            "horse_armor_variant": "scale-r91",
+            "texture_source": "Original Nordwar fantasy scale armor PBR crop; exact R88 metal tone graph"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R10_Eye_Blinder_L",
+      "vertices": 779,
+      "polygons": 720,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Fitted_armor_lamellae"
+      ],
+      "props": {
+        "equipment_region": "Lateral eye blinder with forward opening",
+        "eye_socket_head_local": "<bpy id property array [3]>"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R10_Worn_Brown_Leather",
+          "props": {
+            "gear_model": "varangian_armour",
+            "team_colour": false,
+            "source_leather_crop_top_left": "<bpy id property array [4]>",
+            "source_material": "varangian_armour_torso_gold_trim"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R10_Eye_Blinder_R",
+      "vertices": 779,
+      "polygons": 720,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Fitted_armor_lamellae"
+      ],
+      "props": {
+        "equipment_region": "Lateral eye blinder with forward opening",
+        "eye_socket_head_local": "<bpy id property array [3]>"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R10_Worn_Brown_Leather",
+          "props": {
+            "gear_model": "varangian_armour",
+            "team_colour": false,
+            "source_leather_crop_top_left": "<bpy id property array [4]>",
+            "source_material": "varangian_armour_torso_gold_trim"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R10_Team_Leather_Bridle",
+      "vertices": 5013,
+      "polygons": 4416,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Leather_Physical_UV"
+      ],
+      "props": {
+        "equipment_region": "Team leather crown, brow, nose and cheek bridle"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R10_Team_Leather_Bridle",
+          "props": {
+            "gear_model": "varangian_armour",
+            "team_colour": true,
+            "source_leather_crop_top_left": "<bpy id property array [4]>",
+            "team_colour_tint_node": "R10_Team_Tint",
+            "equipment_region": "horse_head_bridle_only",
+            "source_material": "varangian_armour_torso_gold_trim",
+            "team_depth_r36": 0.56
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R10_Leather_Reins",
+      "vertices": 564,
+      "polygons": 280,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Leather_Physical_UV"
+      ],
+      "props": {
+        "equipment_region": "Pair of slack reins from cheek/nose junctions to saddle sides; no hand grip"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R10_Worn_Brown_Leather",
+          "props": {
+            "gear_model": "varangian_armour",
+            "team_colour": false,
+            "source_leather_crop_top_left": "<bpy id property array [4]>",
+            "source_material": "varangian_armour_torso_gold_trim"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "vertices": 630,
+      "polygons": 528,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Leather_Physical_UV"
+      ],
+      "props": {
+        "binding_method": "Native linear horse skin, inverse fitted at source rest pose; gait fit untested",
+        "source_finish": "Cataphract_R10_Rider_Matching_Hem_Leather",
+        "equipment_region": "Leather bound existing tail-root-to-hem opening; local folded edges reduce clear width"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R10_Rider_Matching_Hem_Leather",
+          "props": {
+            "gear_model": "varangian_armour",
+            "team_colour": false,
+            "source_leather_crop_top_left": "<bpy id property array [4]>",
+            "source_material": "varangian_armour_torso_gold_trim"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "vertices": 1330,
+      "polygons": 1242,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Fitted_armor_lamellae"
+      ],
+      "props": {
+        "binding_method": "Native linear horse skin, inverse fitted at source rest pose; gait fit untested",
+        "equipment_region": "Matching lamellar closes the rear parting above the actual tail hair root",
+        "R92_gilded_slots": "[\"R92_Gilded_Cataphract_R91_Matching_Scale_body\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R91_Matching_Scale_body",
+          "props": {
+            "team_colour": false,
+            "horse_armor_variant": "scale-r91",
+            "texture_source": "Original Nordwar fantasy scale armor PBR crop; exact R88 metal tone graph"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "vertices": 295,
+      "polygons": 232,
+      "parent": "AnimalArmature",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Leather_Physical_UV"
+      ],
+      "props": {
+        "binding_method": "Native linear horse skin, inverse fitted at source rest pose; gait fit untested",
+        "equipment_region": "Rounded leather-bound top of the tail opening, joined to the original lower edges"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R10_Rider_Matching_Hem_Leather",
+          "props": {
+            "gear_model": "varangian_armour",
+            "team_colour": false,
+            "source_leather_crop_top_left": "<bpy id property array [4]>",
+            "source_material": "varangian_armour_torso_gold_trim"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+      "vertices": 591,
+      "polygons": 472,
+      "parent": null,
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        "material_index",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Fitted_armor_lamellae"
+      ],
+      "props": {
+        "R92_gilded_slots": "[\"R92_Gilded_Cataphract_R91_Matching_Scale_body\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R91_Matching_Scale_body",
+          "props": {
+            "team_colour": false,
+            "horse_armor_variant": "scale-r91",
+            "texture_source": "Original Nordwar fantasy scale armor PBR crop; exact R88 metal tone graph"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+      "vertices": 512,
+      "polygons": 128,
+      "parent": null,
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_R10_Rider_Matching_Hem_Leather",
+          "props": {
+            "gear_model": "varangian_armour",
+            "team_colour": false,
+            "source_leather_crop_top_left": "<bpy id property array [4]>",
+            "source_material": "varangian_armour_torso_gold_trim"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+      "vertices": 3854,
+      "polygons": 3482,
+      "parent": null,
+      "attributes": [
+        "R50_Captured_Phase_01",
+        "R50_Captured_Phase_03",
+        "R50_Captured_Phase_05",
+        "R50_Captured_Phase_07",
+        "R50_Captured_Phase_09",
+        "R50_Captured_Phase_11",
+        "R50_Captured_Phase_13",
+        "R50_Captured_Phase_15",
+        "R50_Captured_Phase_17",
+        "R50_Captured_Phase_19",
+        "R50_Captured_Phase_21",
+        "R50_Captured_Phase_23",
+        "R50_Captured_Phase_25",
+        "R50_Captured_Phase_27",
+        "R50_Captured_Phase_29",
+        "R50_Captured_Phase_31",
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        ".corner_vert",
+        ".corner_edge",
+        "Fitted_armor_lamellae"
+      ],
+      "props": {
+        "R92_gilded_slots": "[\"R92_Gilded_Cataphract_R91_Matching_Scale_body\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R91_Matching_Scale_body",
+          "props": {
+            "team_colour": false,
+            "horse_armor_variant": "scale-r91",
+            "texture_source": "Original Nordwar fantasy scale armor PBR crop; exact R88 metal tone graph"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+      "vertices": 824,
+      "polygons": 206,
+      "parent": null,
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_R10_Rider_Matching_Hem_Leather",
+          "props": {
+            "gear_model": "varangian_armour",
+            "team_colour": false,
+            "source_leather_crop_top_left": "<bpy id property array [4]>",
+            "source_material": "varangian_armour_torso_gold_trim"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R50_Physics_Cataphract_Plume",
+      "vertices": 52,
+      "polygons": 60,
+      "parent": null,
+      "attributes": [
+        "position",
+        ".edge_verts",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_Plume_Team",
+          "props": {
+            "team_colour": 1.0,
+            "team_depth_r36": 0.56
+          },
+          "base": [
+            0.13439999520778656,
+            0.0016799999866634607,
+            0.0008399999933317304,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R77_10_00",
+      "vertices": 211,
+      "polygons": 292,
+      "parent": "Cataphract_Shield",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        "sprite_team",
+        "material_index",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "UVMap",
+        "Sentinel_Round_Pattern_R11"
+      ],
+      "props": {
+        "source_object": "VikingShieldWood_Circle.000",
+        "source_scene_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+        "appearance_only": true
+      },
+      "materials": [
+        {
+          "name": "Sentinel_Alt_Round_R8_Source_Material.002",
+          "props": {},
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        },
+        {
+          "name": "Sentinel_Shield_Team_Paint_R9.002",
+          "props": {
+            "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+            "cataphract_team_depth_r40": 0.56
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        },
+        {
+          "name": "Sentinel_Shield_Pattern_R11.002",
+          "props": {
+            "team_color_region": "shield outward painted board; metallic rim/boss preserved",
+            "sentinel_pattern": "flower_border",
+            "team_mask_output": "Sprite_Team_Mask_R11: sprite_team face mask times (1-fixed-art-alpha)",
+            "cataphract_fixed_art_color": "white; original dark contour shading retained",
+            "cataphract_team_depth_r40": 0.56
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R77_10_01",
+      "vertices": 195,
+      "polygons": 390,
+      "parent": "Cataphract_Shield",
+      "attributes": [
+        "position",
+        ".edge_verts",
+        "sharp_edge",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "custom_normal",
+        "UVMap"
+      ],
+      "props": {
+        "source_object": "VikingShielRIm_Circle.009",
+        "source_scene_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+        "appearance_only": true
+      },
+      "materials": [
+        {
+          "name": "Sentinel_Alt_Round_R8_Source_Material.002",
+          "props": {},
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R77_10_02",
+      "vertices": 77,
+      "polygons": 140,
+      "parent": "Cataphract_Shield",
+      "attributes": [
+        "position",
+        ".edge_verts",
+        "sharp_edge",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "custom_normal",
+        "UVMap"
+      ],
+      "props": {
+        "source_object": "VikingShieldHandle_Circle.003",
+        "source_scene_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+        "appearance_only": true
+      },
+      "materials": [
+        {
+          "name": "Sentinel_Alt_Round_R8_Source_Material.002",
+          "props": {},
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R92_Cataphract_R83_Full_Original_Torso",
+      "vertices": 5994,
+      "polygons": 8187,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "attributes": [
+        "position",
+        ".edge_verts",
+        "sharp_edge",
+        "material_index",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "custom_normal",
+        "meshId1-tex0"
+      ],
+      "props": {
+        "R92_gilded_slots": "[\"R92_Gilded_Cataphract_R88_Dark_Steel_Original_Armor001_PBR\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R88_Dark_Steel_Original_Armor001_PBR",
+          "props": {},
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R92_Cataphract_R83_Full_Original_boots",
+      "vertices": 5686,
+      "polygons": 7520,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "attributes": [
+        "position",
+        ".edge_verts",
+        "sharp_edge",
+        "material_index",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "custom_normal",
+        "meshId0-tex0"
+      ],
+      "props": {
+        "R92_gilded_slots": "[\"R92_Gilded_Cataphract_R88_Dark_Steel_Original_boots_PBR\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_R88_Dark_Steel_Original_boots_PBR",
+          "props": {},
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R92_Cataphract_Native_Cloth_Cloak_R1",
+      "vertices": 285,
+      "polygons": 252,
+      "parent": null,
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        ".select_poly",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge",
+        "Cloak_wool"
+      ],
+      "props": {
+        "team_colour": 1
+      },
+      "materials": [
+        {
+          "name": "Cataphract_Cloak_Team.001",
+          "props": {
+            "team_colour": 1.0,
+            "team_depth_r36": 0.56
+          },
+          "base": [
+            0.4630953073501587,
+            0.05947029963135719,
+            0.0949404239654541,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R92_Cataphract_Cloak_Brooch",
+      "vertices": 32,
+      "polygons": 18,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "attributes": [
+        "position",
+        ".edge_verts",
+        "sharp_face",
+        ".corner_vert",
+        ".corner_edge"
+      ],
+      "props": {},
+      "materials": [
+        {
+          "name": "Cataphract_Cloak_Brooch_Gold.001",
+          "props": {},
+          "base": [
+            0.8299999833106995,
+            0.6000000238418579,
+            0.2199999988079071,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "object": "R92_Cataphract_Helmet",
+      "vertices": 2206,
+      "polygons": 1992,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "attributes": [
+        "position",
+        ".select_vert",
+        ".edge_verts",
+        ".select_edge",
+        "sharp_edge",
+        "piece",
+        "material_index",
+        ".select_poly",
+        ".corner_vert",
+        ".corner_edge",
+        "custom_normal",
+        "UVMap"
+      ],
+      "props": {
+        "R92_gilded_slots": "[\"R92_Gilded_Cataphract_Helmet_Steel_Worn_Steel_R33.001\", \"R92_Gilded_Cataphract_Helmet_Scales_Worn_Steel_R33.001\"]"
+      },
+      "materials": [
+        {
+          "name": "Cataphract_Helmet_Steel_Worn_Steel_R33.001",
+          "props": {
+            "gear_model": "sheffrator_helmet"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        },
+        {
+          "name": "Cataphract_Helmet_Scales_Worn_Steel_R33.001",
+          "props": {
+            "gear_model": "sheffrator_helmet"
+          },
+          "base": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

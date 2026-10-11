@@ -1,0 +1,91 @@
+{
+  "results": [
+    {
+      "version": "HEAD",
+      "baseline_refused": true,
+      "candidate_pass": true,
+      "unowned_values_and_surrounding_bytes_equal": true,
+      "input_sha256": "7cbd6a46070a228f6777571f1cf3e357bcf243ea15ea3e2fdeed570c0cfdee55"
+    },
+    {
+      "version": "index",
+      "baseline_refused": true,
+      "candidate_pass": true,
+      "unowned_values_and_surrounding_bytes_equal": true,
+      "input_sha256": "7cbd6a46070a228f6777571f1cf3e357bcf243ea15ea3e2fdeed570c0cfdee55"
+    },
+    {
+      "version": "working",
+      "baseline_refused": true,
+      "candidate_pass": true,
+      "unowned_values_and_surrounding_bytes_equal": true,
+      "input_sha256": "6674e7b5db905fd184fdc48bb19b0ae1c3ba1f31aee8dff6d16dd362d72359c8"
+    }
+  ],
+  "markdown_results": [
+    {
+      "path": "ISSUES.md",
+      "version": "HEAD",
+      "utf8_baseline_refused": false,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    },
+    {
+      "path": "ISSUES.md",
+      "version": "index",
+      "utf8_baseline_refused": false,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    },
+    {
+      "path": "ISSUES.md",
+      "version": "working",
+      "utf8_baseline_refused": false,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    },
+    {
+      "path": "WORK_LOG.md",
+      "version": "HEAD",
+      "utf8_baseline_refused": false,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    },
+    {
+      "path": "WORK_LOG.md",
+      "version": "index",
+      "utf8_baseline_refused": false,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    },
+    {
+      "path": "WORK_LOG.md",
+      "version": "working",
+      "utf8_baseline_refused": false,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    },
+    {
+      "path": "DESIGN.md",
+      "version": "HEAD",
+      "utf8_baseline_refused": false,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    },
+    {
+      "path": "DESIGN.md",
+      "version": "index",
+      "utf8_baseline_refused": false,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    },
+    {
+      "path": "DESIGN.md",
+      "version": "working",
+      "utf8_baseline_refused": true,
+      "candidate_pass": true,
+      "unowned_bytes_equal": true
+    }
+  ],
+  "scope": "Actual row editor with real HEAD/index/working JSON and Markdown inputs; no refs/index/working files written. Does not test concurrency or full commit transaction."
+}

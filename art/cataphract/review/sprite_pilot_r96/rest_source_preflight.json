@@ -1,0 +1,65 @@
+{
+  "scope": "Read-only source discovery for next full-outfit idle fitting. This does not build/approve new animation. No import of side-effecting legacy render modules.",
+  "source_cloak_cache": "art/cataphract/review/varangian_torso_r1/_work/native_cloak_idle_raw.npz",
+  "source_cloak_sha256": "4b05415bf7f7bd49e5b33b9bd1a663d0881eec9174e05a5a7818be5f1eb5320b",
+  "actions": [
+    {
+      "action_review": "separate_head_idles_r46",
+      "motion_capture": "art/cataphract/review/separate_head_idles_r46/_work/source_motion.json",
+      "motion_capture_sha256": "0295e8f30ef51938c641112deee537d0e060624971cc45b70177e10df7ac93f9",
+      "source_inputs": [
+        {
+          "role": "source_scene",
+          "path": "art\\cataphract\\review\\varangian_torso_r1\\_work\\cataphract_varangian_native_cloak.blend",
+          "expected_sha256": "83aa4bfb14c0fd0de1a18e08f5f77a7df50a43e12989d157c34892182daca1ae",
+          "actual_sha256": "83aa4bfb14c0fd0de1a18e08f5f77a7df50a43e12989d157c34892182daca1ae",
+          "hash_matches": true
+        },
+        {
+          "role": "source_poses",
+          "path": "art\\cataphract\\review\\varangian_torso_r1\\_work\\protected_poses.npz",
+          "expected_sha256": "be209d736fa2416acb1b152c50c0eeeb80861402efa6ba416474cfc361e7a487",
+          "actual_sha256": "be209d736fa2416acb1b152c50c0eeeb80861402efa6ba416474cfc361e7a487",
+          "hash_matches": true
+        },
+        {
+          "role": "source_recipe",
+          "path": "art/cataphract/b3/cat_idle.py",
+          "expected_sha256": "86bef55ee3fcf627633068d4a07077eeb2e6088d7507b2b324c2f5189a21b2c2",
+          "actual_sha256": "86bef55ee3fcf627633068d4a07077eeb2e6088d7507b2b324c2f5189a21b2c2",
+          "hash_matches": true
+        }
+      ],
+      "author_approval_exists": false
+    },
+    {
+      "action_review": "lift_lower_shake_r48",
+      "motion_capture": "art/cataphract/review/lift_lower_shake_r48/_work/source_motion.json",
+      "motion_capture_sha256": "0295e8f30ef51938c641112deee537d0e060624971cc45b70177e10df7ac93f9",
+      "source_inputs": [
+        {
+          "role": "source_scene",
+          "path": "art\\cataphract\\review\\varangian_torso_r1\\_work\\cataphract_varangian_native_cloak.blend",
+          "expected_sha256": "83aa4bfb14c0fd0de1a18e08f5f77a7df50a43e12989d157c34892182daca1ae",
+          "actual_sha256": "83aa4bfb14c0fd0de1a18e08f5f77a7df50a43e12989d157c34892182daca1ae",
+          "hash_matches": true
+        },
+        {
+          "role": "source_poses",
+          "path": "art\\cataphract\\review\\varangian_torso_r1\\_work\\protected_poses.npz",
+          "expected_sha256": "be209d736fa2416acb1b152c50c0eeeb80861402efa6ba416474cfc361e7a487",
+          "actual_sha256": "be209d736fa2416acb1b152c50c0eeeb80861402efa6ba416474cfc361e7a487",
+          "hash_matches": true
+        },
+        {
+          "role": "source_recipe",
+          "path": "art/cataphract/b3/cat_idle.py",
+          "expected_sha256": "86bef55ee3fcf627633068d4a07077eeb2e6088d7507b2b324c2f5189a21b2c2",
+          "actual_sha256": "86bef55ee3fcf627633068d4a07077eeb2e6088d7507b2b324c2f5189a21b2c2",
+          "hash_matches": true
+        }
+      ],
+      "author_approval_exists": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "reviewer": "Sol (ChatGPT Codex), single-agent self-review",
+  "date": "2026-10-11 America/Chicago",
+  "status": "PROPOSED diagnostic sprite pilot; author sprite verdict pending; native movement promotion blocked by timing coverage",
+  "decoded_sprite_poses_inspected": 256,
+  "facings": 8,
+  "complete_source_phases_per_facing": 32,
+  "images_opened_at_original_detail": [
+    "_work/audit/walk_00.jpg",
+    "_work/audit/walk_08.jpg",
+    "_work/audit/walk_16.jpg",
+    "_work/audit/walk_24.jpg",
+    "walk_all_facings.png",
+    "team_mask_check.png"
+  ],
+  "visual_observations": [
+    "All four sheets inspected: every facing and phase retains complete horse/rider/held mace/shield silhouettes within the canvas, with consistent fixed ground pivot and scale.",
+    "Front, side, rear and oblique views retain the approved scale armor, sewn cape shoulders, plume and held-weapon/shield relations at sprite size. This does not replace close anatomical/contact checks or certify other loadouts.",
+    "Team paint is a deeper red with visible cape folds; static blue/green checks preserve the fixed white shield flower and untinted metallic surfaces. Native _m red is team eligibility; green is encoded height, not a second team region.",
+    "Projected shadows are visible under the horse across all eight facings and discrete phases; visual tint is absent on shadow-only regions. Grounding and shadow acceptance in the game remain pending.",
+    "The source review contains four horse gait cycles. Sampled body/horse bases repeat every32frames; full secondary cloak/plume motion does not. Do not assign the 128-frame pilot as one native16phase movement cycle. No motion or physics was altered to hide this gap."
+  ],
+  "automatic_checks": [
+    "512 raw beauty/mask images and raw manifest verified against their renderer SHA receipts before finishing.",
+    "256 finished sprites, 0 touching canvas edges, positive projected shadow pixels in every pose, 0 team color on shadow-only pixels and raw mask/body alpha maximum difference within1.",
+    "Original face-major pilot labels reproduce252 mismatches; finished candidate labels form bijective0..127 primary/x sets using phase*8+facing. Labels do not resolve the separate cadence issue.",
+    "Complete32-frame GIF decoded successfully;100ms per frame,3.2second source review. No in-game or temporal video observation was performed.",
+    "Actual source-native snapshot facing checks cover all256 poses; maximum coordinate drift0.5701micrometres. Eleven approved native scene SHA values remain unchanged.",
+    "Read-only37-surface periodicity check:35 surfaces repeat within4micrometres at32frame offsets; plume maximum167.40mm and cloak66.51mm differences over13 sampled pairs. These are periodicity differences, not reported clipping defects."
+  ],
+  "preserved": "Approved native geometry, fists, pose/motion, cloth/plume caches, source texture bytes/UVs and file hashes. Export-only neutral shader copies and 3D face eligibility; no manual bitmap team masks or outline.",
+  "remaining": [
+    "Resolve native single-gait cadence with the approved longer cloak/plume loop; pilot cannot promote to a movement bank as-is.",
+    "Current full-outfit gentle/rare idle fitting, lance movement and complete source/loadout coverage.",
+    "Final appearance axes, complete atlases and exact native routing/save compatibility.",
+    "Author sprite/material verdict, committed installation and actual game QA."
+  ],
+  "installation": "None. No game, dependency, runtime, shared renderer settings or desktop changes."
+}

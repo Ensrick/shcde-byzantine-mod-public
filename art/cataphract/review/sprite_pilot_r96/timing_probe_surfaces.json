@@ -1,0 +1,392 @@
+{
+  "source": "art/cataphract/review/scale_movement_r92/_work/Cataphract_Scale_Walk_R92.blend",
+  "sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+  "rig_basis_comparisons": [
+    {
+      "rig": "Shared_Humanoid_CC0_Rig",
+      "bones": 70,
+      "offset_comparisons": [
+        {
+          "offset_frames": 8,
+          "pairs": 16,
+          "max_basis_difference": 0.028579283505678177,
+          "changed_bones": [
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "Head"
+          ]
+        },
+        {
+          "offset_frames": 16,
+          "pairs": 15,
+          "max_basis_difference": 0.009467791300266981,
+          "changed_bones": [
+            "spine_01",
+            "spine_02",
+            "spine_03",
+            "neck_01",
+            "Head"
+          ]
+        },
+        {
+          "offset_frames": 32,
+          "pairs": 13,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        },
+        {
+          "offset_frames": 64,
+          "pairs": 9,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        },
+        {
+          "offset_frames": 128,
+          "pairs": 1,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        }
+      ]
+    },
+    {
+      "rig": "AnimalArmature",
+      "bones": 50,
+      "offset_comparisons": [
+        {
+          "offset_frames": 8,
+          "pairs": 16,
+          "max_basis_difference": 0.9442472457885742,
+          "changed_bones": [
+            "Body",
+            "Back",
+            "Torso2",
+            "Neck1",
+            "Neck3",
+            "Head",
+            "Ear4.L",
+            "Ear4.R",
+            "FrontShoulder.L",
+            "FrontShoulder.R",
+            "Tail3",
+            "Tail4",
+            "Tail5",
+            "Tail6",
+            "Tail7",
+            "IKBackLeg.L",
+            "IKFrontLeg.L",
+            "IKBackLeg.R",
+            "IKFrontLeg.R"
+          ]
+        },
+        {
+          "offset_frames": 16,
+          "pairs": 15,
+          "max_basis_difference": 0.9442472457885742,
+          "changed_bones": [
+            "Body",
+            "Back",
+            "Torso2",
+            "Neck1",
+            "Neck3",
+            "Head",
+            "Ear4.L",
+            "Ear4.R",
+            "FrontShoulder.L",
+            "FrontShoulder.R",
+            "Tail3",
+            "Tail4",
+            "Tail5",
+            "Tail6",
+            "Tail7",
+            "IKBackLeg.L",
+            "IKFrontLeg.L",
+            "IKBackLeg.R",
+            "IKFrontLeg.R"
+          ]
+        },
+        {
+          "offset_frames": 32,
+          "pairs": 13,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        },
+        {
+          "offset_frames": 64,
+          "pairs": 9,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        },
+        {
+          "offset_frames": 128,
+          "pairs": 1,
+          "max_basis_difference": 0.0,
+          "changed_bones": []
+        }
+      ]
+    }
+  ],
+  "surface_periodicity_32": [
+    {
+      "object": "CC0_Eyebrows",
+      "vertices": 646,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "CC0_Eyes",
+      "vertices": 556,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Byzantine_Mail_Front_Slit_Liner",
+      "vertices": 24,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "vertices": 7422,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Kenchoo_Sphere",
+      "vertices": 553,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Kenchoo_Sphere.001",
+      "vertices": 553,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_Mace",
+      "vertices": 7766,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_Varangian_Gloved_Hands_R2",
+      "vertices": 2550,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Original_Straps_Stirrups",
+      "vertices": 56,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Team_Saddle_Blanket",
+      "vertices": 2450,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Saddle_Seat",
+      "vertices": 1026,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Pommel",
+      "vertices": 1346,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Cantle",
+      "vertices": 1346,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Leather_Flap_R",
+      "vertices": 74,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R6_Curved_Leather_Flap_L",
+      "vertices": 74,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "vertices": 9510,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "vertices": 36670,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R10_Eye_Blinder_L",
+      "vertices": 1558,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R10_Eye_Blinder_R",
+      "vertices": 1558,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R10_Team_Leather_Bridle",
+      "vertices": 10026,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R10_Leather_Reins",
+      "vertices": 1128,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "vertices": 1064,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "vertices": 2660,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "vertices": 590,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+      "vertices": 4154,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 3.725290298461914e-09
+    },
+    {
+      "object": "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges",
+      "vertices": 1024,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 1.1921133589629646e-07
+    },
+    {
+      "object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+      "vertices": 29116,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges",
+      "vertices": 1648,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "R50_Physics_Cataphract_Plume",
+      "vertices": 222,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.16739818506763185
+    },
+    {
+      "object": "R77_10_00",
+      "vertices": 211,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "R77_10_01",
+      "vertices": 195,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "R77_10_02",
+      "vertices": 77,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "R92_Cataphract_R83_Full_Original_Torso",
+      "vertices": 5994,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "R92_Cataphract_R83_Full_Original_boots",
+      "vertices": 3708,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "R92_Cataphract_Native_Cloth_Cloak_R1",
+      "vertices": 9090,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0665082323255947
+    },
+    {
+      "object": "R92_Cataphract_Cloak_Brooch",
+      "vertices": 32,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    },
+    {
+      "object": "R92_Cataphract_Helmet",
+      "vertices": 2206,
+      "offset_frames": 32,
+      "pairs": 13,
+      "maximum_vertex_distance_metres": 0.0
+    }
+  ],
+  "scope": "Finite native basis and evaluated-surface periodicity probe. No hoof contact, timing correction, altered sample/export or game acceptance."
+}

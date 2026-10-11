@@ -193,11 +193,16 @@
   ],
   "scale_four_actions_author_approval": "art/cataphract/review/scale_actions_r94/author_approval.json",
   "scale_finish_actions_review": "art/cataphract/review/scale_finish_r95/README.md",
-  "scale_finish_actions_status": "R94 shown four scale actions 3D-APPROVED by author; review/scale_actions_r94/author_approval.json. R95 scale cheers and mace deaths PROPOSED: art/cataphract/review/scale_finish_r95/README.md; source/scene/check/render/media receipts and self_review.json. Complete approved R73 mace cheer, R74 lance cheer and R76 ordinary/arrow mace deaths fitted to R91 full scale rider/horse with R92 gilding and preserved native motion, fists, drop and secondary-motion samples.1122 decoded frames and36 opposite phases self-reviewed; finite fidelity/control/contact observations recorded. Four native backups verified. Other loadouts/export/game and author verdict remain separate; no install.",
+  "scale_finish_actions_status": "R95 shown scale cheers and mace deaths 3D-APPROVED2026-10-11; exact author verdict in art/cataphract/review/scale_finish_r95/author_approval.json. Other loadouts/export/game remain separate.",
   "scale_finish_actions_receipts": [
     "art/cataphract/review/scale_finish_r95/mace_cheer_scene_receipt.json",
     "art/cataphract/review/scale_finish_r95/lance_cheer_scene_receipt.json",
     "art/cataphract/review/scale_finish_r95/death_scene_receipt.json",
     "art/cataphract/review/scale_finish_r95/arrow_scene_receipt.json"
-  ]
+  ],
+  "scale_finish_actions_author_approval": "art/cataphract/review/scale_finish_r95/author_approval.json",
+  "animation_preview_policy": "2026-10-11 author: use a single armor finish for motion previews; do not repeat an animation to show armor colors. Separate appearance checks still apply to materials/masks.",
+  "sprite_pilot_review": "art/cataphract/review/sprite_pilot_r96/README.md",
+  "sprite_pilot_status": "R95 shown scale cheers/mace deaths 3D-APPROVED2026-10-11; review/scale_finish_r95/author_approval.json. Single finish for motion previews. R96 approved_sources.json pins11 native scale actions; offline eight-facing walk pilot: art/cataphract/review/sprite_pilot_r96/README.md, render_receipt.json, finish_receipt.json, self_review.json.256 sprites(128primary+128x), native 3D team eligibility, exact evaluated-pose snapshots and triangle-projected shadows. Live-hierarchy drift baseline reproduced; snapshot rigid-facing checks pass. Agent visual self-review, no author/game acceptance, atlas, bank assignment or install. Current-outfit gentle/rare idle and remaining loadout coverage open. Native basis timing probe finds a32frame gait repeating four times in128frames; pilot sampling is blocked from production until one-gait sampling and cloth seam coverage are resolved.",
+  "approved_scale_action_manifest": "art/cataphract/review/sprite_pilot_r96/approved_sources.json"
 }

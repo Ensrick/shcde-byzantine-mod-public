@@ -1,0 +1,1159 @@
+[
+  {
+    "material": "Cataphract_Cloak_Team.001",
+    "nodes": [
+      {
+        "node": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Metallic": 0.0,
+          "Roughness": 0.8500000238418579,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "links": [
+          [
+            "R36_Team_Depth",
+            "Vector",
+            "Base Color"
+          ]
+        ]
+      },
+      {
+        "node": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Surface"
+          ]
+        ]
+      },
+      {
+        "node": "R36_Team_Depth",
+        "type": "VECT_MATH",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": 1.0
+        },
+        "links": []
+      }
+    ]
+  },
+  {
+    "material": "Cataphract_Plume_Team",
+    "nodes": [
+      {
+        "node": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.13439999520778656,
+            0.0016799999866634607,
+            0.0008399999933317304,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.8700000047683716,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.2199999988079071,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "links": []
+      },
+      {
+        "node": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Surface"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "material": "Cataphract_R10_Team_Leather_Bridle",
+    "nodes": [
+      {
+        "node": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Metallic": 0.0,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "links": [
+          [
+            "Mix",
+            "Result",
+            "Roughness"
+          ],
+          [
+            "Normal Map",
+            "Normal",
+            "Normal"
+          ],
+          [
+            "R36_Team_Depth",
+            "Vector",
+            "Base Color"
+          ]
+        ]
+      },
+      {
+        "node": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Surface"
+          ]
+        ]
+      },
+      {
+        "node": "Image Texture",
+        "type": "TEX_IMAGE",
+        "inputs": {},
+        "links": [
+          [
+            "Vector Math.002",
+            "Vector",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "Image Texture.001",
+        "type": "TEX_IMAGE",
+        "inputs": {},
+        "links": [
+          [
+            "Vector Math.002",
+            "Vector",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "Image Texture.002",
+        "type": "TEX_IMAGE",
+        "inputs": {},
+        "links": [
+          [
+            "Vector Math.002",
+            "Vector",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "Image Texture.003",
+        "type": "TEX_IMAGE",
+        "inputs": {},
+        "links": [
+          [
+            "Vector Math.002",
+            "Vector",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "Math",
+        "type": "MATH",
+        "inputs": {
+          "Value": 0.5
+        },
+        "links": [
+          [
+            "Image Texture.001",
+            "Color",
+            "Value"
+          ]
+        ]
+      },
+      {
+        "node": "Mix",
+        "type": "MIX",
+        "inputs": {
+          "Factor": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "B": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "A": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links": [
+          [
+            "Image Texture.001",
+            "Color",
+            "Factor"
+          ],
+          [
+            "Image Texture.002",
+            "Color",
+            "A"
+          ]
+        ]
+      },
+      {
+        "node": "Normal Map",
+        "type": "NORMAL_MAP",
+        "inputs": {
+          "Strength": 1.0
+        },
+        "links": [
+          [
+            "Image Texture.003",
+            "Color",
+            "Color"
+          ]
+        ]
+      },
+      {
+        "node": "Texture Coordinate",
+        "type": "TEX_COORD",
+        "inputs": {},
+        "links": []
+      },
+      {
+        "node": "Vector Math",
+        "type": "VECT_MATH",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": 1.0
+        },
+        "links": [
+          [
+            "Texture Coordinate",
+            "UV",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "Vector Math.001",
+        "type": "VECT_MATH",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": 1.0
+        },
+        "links": [
+          [
+            "Vector Math",
+            "Vector",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "Vector Math.002",
+        "type": "VECT_MATH",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": 1.0
+        },
+        "links": [
+          [
+            "Vector Math.001",
+            "Vector",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "RGB to BW",
+        "type": "RGBTOBW",
+        "inputs": {},
+        "links": [
+          [
+            "Image Texture",
+            "Color",
+            "Color"
+          ]
+        ]
+      },
+      {
+        "node": "Map Range",
+        "type": "MAP_RANGE",
+        "inputs": {
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links": [
+          [
+            "RGB to BW",
+            "Val",
+            "Value"
+          ]
+        ]
+      },
+      {
+        "node": "R10_Team_Tint",
+        "type": "RGB",
+        "inputs": {},
+        "links": []
+      },
+      {
+        "node": "Mix (Legacy)",
+        "type": "MIX_RGB",
+        "inputs": {
+          "Fac": 1.0
+        },
+        "links": [
+          [
+            "R10_Team_Tint",
+            "Color",
+            "Color1"
+          ],
+          [
+            "Map Range",
+            "Result",
+            "Color2"
+          ]
+        ]
+      },
+      {
+        "node": "R36_Team_Depth",
+        "type": "VECT_MATH",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": 1.0
+        },
+        "links": [
+          [
+            "Mix (Legacy)",
+            "Color",
+            "Vector"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "material": "Cataphract_R6_Team_Blanket_Cloth",
+    "nodes": [
+      {
+        "node": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Metallic": 0.0,
+          "Roughness": 0.8600000143051147,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.15000000596046448,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "links": [
+          [
+            "Bump",
+            "Normal",
+            "Normal"
+          ],
+          [
+            "R36_Team_Depth",
+            "Vector",
+            "Base Color"
+          ]
+        ]
+      },
+      {
+        "node": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Surface"
+          ]
+        ]
+      },
+      {
+        "node": "R6_Team_Tint",
+        "type": "RGB",
+        "inputs": {},
+        "links": []
+      },
+      {
+        "node": "Texture Coordinate",
+        "type": "TEX_COORD",
+        "inputs": {},
+        "links": []
+      },
+      {
+        "node": "Noise Texture",
+        "type": "TEX_NOISE",
+        "inputs": {
+          "W": 0.0,
+          "Scale": 250.0,
+          "Detail": 2.0,
+          "Roughness": 0.5,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        },
+        "links": [
+          [
+            "Texture Coordinate",
+            "UV",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "Map Range",
+        "type": "MAP_RANGE",
+        "inputs": {
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links": [
+          [
+            "Noise Texture",
+            "Fac",
+            "Value"
+          ]
+        ]
+      },
+      {
+        "node": "Mix (Legacy)",
+        "type": "MIX_RGB",
+        "inputs": {
+          "Fac": 1.0
+        },
+        "links": [
+          [
+            "R6_Team_Tint",
+            "Color",
+            "Color1"
+          ],
+          [
+            "Map Range",
+            "Result",
+            "Color2"
+          ]
+        ]
+      },
+      {
+        "node": "Bump",
+        "type": "BUMP",
+        "inputs": {
+          "Strength": 0.18000000715255737,
+          "Distance": 0.00039999998989515007,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "links": [
+          [
+            "Noise Texture",
+            "Fac",
+            "Height"
+          ]
+        ]
+      },
+      {
+        "node": "R36_Team_Depth",
+        "type": "VECT_MATH",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": 1.0
+        },
+        "links": [
+          [
+            "Mix (Legacy)",
+            "Color",
+            "Vector"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "material": "Sentinel_Shield_Pattern_R11.002",
+    "nodes": [
+      {
+        "node": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Metallic": 0.0,
+          "Roughness": 0.7200000286102295,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "links": [
+          [
+            "Fixed_pattern_over_team_field",
+            "Color",
+            "Base Color"
+          ]
+        ]
+      },
+      {
+        "node": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Surface"
+          ]
+        ]
+      },
+      {
+        "node": "SHCDE_Team_Color",
+        "type": "RGB",
+        "inputs": {},
+        "links": []
+      },
+      {
+        "node": "UV Map",
+        "type": "UVMAP",
+        "inputs": {},
+        "links": []
+      },
+      {
+        "node": "Hoplite_round_artwork",
+        "type": "TEX_IMAGE",
+        "inputs": {},
+        "links": [
+          [
+            "UV Map",
+            "UV",
+            "Vector"
+          ]
+        ]
+      },
+      {
+        "node": "Fixed_pattern_over_team_field",
+        "type": "MIX_RGB",
+        "inputs": {},
+        "links": [
+          [
+            "Hoplite_round_artwork",
+            "Alpha",
+            "Fac"
+          ],
+          [
+            "SHCDE_Team_Color",
+            "Color",
+            "Color1"
+          ],
+          [
+            "Cat_R28_White_Ink",
+            "Value",
+            "Color2"
+          ]
+        ]
+      },
+      {
+        "node": "Pattern_team_eligibility",
+        "type": "MATH",
+        "inputs": {
+          "Value": 0.5
+        },
+        "links": [
+          [
+            "Hoplite_round_artwork",
+            "Alpha",
+            "Value"
+          ]
+        ]
+      },
+      {
+        "node": "Attribute",
+        "type": "ATTRIBUTE",
+        "inputs": {},
+        "links": []
+      },
+      {
+        "node": "Sprite_Team_Mask_R11",
+        "type": "MATH",
+        "inputs": {
+          "Value": 0.5
+        },
+        "links": [
+          [
+            "Attribute",
+            "Fac",
+            "Value"
+          ],
+          [
+            "Pattern_team_eligibility",
+            "Value",
+            "Value"
+          ]
+        ]
+      },
+      {
+        "node": "Cat_R28_White_Ink_Luminance",
+        "type": "RGBTOBW",
+        "inputs": {},
+        "links": [
+          [
+            "Hoplite_round_artwork",
+            "Color",
+            "Color"
+          ]
+        ]
+      },
+      {
+        "node": "Cat_R28_White_Ink",
+        "type": "MATH",
+        "inputs": {
+          "Value": 0.5
+        },
+        "links": [
+          [
+            "Cat_R28_White_Ink_Luminance",
+            "Val",
+            "Value"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "material": "Sentinel_Shield_Team_Paint_R9.002",
+    "nodes": [
+      {
+        "node": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Metallic": 0.0,
+          "Roughness": 0.7200000286102295,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "links": [
+          [
+            "SHCDE_Team_Color",
+            "Color",
+            "Base Color"
+          ]
+        ]
+      },
+      {
+        "node": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Surface"
+          ]
+        ]
+      },
+      {
+        "node": "SHCDE_Team_Color",
+        "type": "RGB",
+        "inputs": {},
+        "links": []
+      }
+    ]
+  }
+]
