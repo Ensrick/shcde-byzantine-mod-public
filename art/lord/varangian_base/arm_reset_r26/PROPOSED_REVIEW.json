@@ -1,0 +1,136 @@
+{
+  "status": "PROPOSED original-arm MODEL RESET; AUTHOR REVIEW PENDING",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\Lord_R26_Original_Arms_Bound.blend",
+  "candidate_sha256": "9bd055efbb5cd8a95fe2385a18448a763bb57b1cf90ea504046f8a0050fcb3c6",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\shoulder_legs_r25\\native_v1\\Lord_R25_Walk_Native_Cape.blend",
+  "source_sha256": "ae491780a446ff7c42036d4e226b63dd3d2e06679306fc8a855e78d49bf49860",
+  "original_cc0_assets": {
+    "Male_Peasant.gltf": "8f5a6cf6c1cf96e0a0f8e1a861b4245d42b7f88d44e5076da3d48f3fc52f4e76",
+    "Male_Peasant.bin": "e46bde795f7b69b351d322d7a5628e07131cfb48ed0afe366293f1b3f530433c",
+    "UAL2_Standard.glb": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "LICENSE_Outfits.txt": "dfedaff6029be8abe8e86ef65a9bcec52f315e1cf96419f5d2e4acdae88df280"
+  },
+  "authority": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\reset_v5\\reset.json",
+    "sha256": "34eb1cbeb4f8ed3c8c2a00fa30820e18cb2444b4633b171e53b03989fb54efad"
+  },
+  "fit": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\fit.json",
+    "sha256": "fa676237868e863999d66ac0a757eab783e7a5c9983678db170a957f2fad2a29",
+    "actual_palm_channel_alignment": {
+      "r": {
+        "mm": 0.005879943367345389,
+        "axis_deg": 0.006230124303722502
+      },
+      "l": {
+        "mm": 0.003107819457129127,
+        "axis_deg": 0.0007327656250447558
+      }
+    }
+  },
+  "audit": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\audit_v8\\audit.json",
+    "sha256": "e80decba3b63af7a907ec0d6b787c3f66749befa32600194fb23973a32ef38be",
+    "native_failure_tests": 14,
+    "wrists": {
+      "r": 0.0,
+      "l": 0.0
+    },
+    "forearm_and_bracer_contacts": {
+      "l": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0,
+        "bracer/Lord_R14_Lamellar_Torso": 0,
+        "bracer/Lord_R14_Waist_Cushion": 0,
+        "bracer/Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      },
+      "r": {
+        "Lord_R14_Lamellar_Torso": 0,
+        "Lord_R14_Waist_Cushion": 0,
+        "Lord_R17_Neck_and_Upper_Chest_Guard": 0,
+        "bracer/Lord_R14_Lamellar_Torso": 0,
+        "bracer/Lord_R14_Waist_Cushion": 0,
+        "bracer/Lord_R17_Neck_and_Upper_Chest_Guard": 0
+      }
+    },
+    "body_head_legs_armor_preserved": true
+  },
+  "binding": {
+    "path": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\bound_v3\\binding.json",
+    "sha256": "3806edd6f768ddd6997b6be9b811eaed68a4723f49896a2b31bd11415e93a1d4",
+    "samples": 25,
+    "native_parents": {
+      "Lord_R26_Original_Quaternius_Arm_Rig": [
+        "Shared_Humanoid_CC0_Rig",
+        "spine_03"
+      ],
+      "Lord_Mace": [
+        "Lord_R26_Original_Quaternius_Arm_Rig",
+        "hand_r"
+      ]
+    },
+    "parenting_surface_error_m": {
+      "Lord_R26_Original_Quaternius_Arms": 1.2616341534884391e-05,
+      "Lord_Mace": 7.354950096957443e-07,
+      "Lord_R26_Rigid_Bracer_l": 3.872548743728374e-06,
+      "Lord_R26_Rigid_Bracer_r": 2.7852812200269372e-06
+    }
+  },
+  "coverage": {
+    "candidate_sha256": "9bd055efbb5cd8a95fe2385a18448a763bb57b1cf90ea504046f8a0050fcb3c6",
+    "restored": "Original jacket rear torso faces, source mesh/weights/materials unchanged; old sleeves and covered front hidden by static face mask",
+    "kept_faces": 435,
+    "hidden_faces": 3361,
+    "rendered_materials": [
+      "MI_Peasant",
+      "Byzantine_Brown_Padded_Linen",
+      "Varangian_Padded_Team"
+    ],
+    "author_review_pending": true
+  },
+  "media": {
+    "front": {
+      "source": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\front.png",
+      "review_copy": "C:\\Users\\danjo\\Downloads\\Lord_Original_Arms_R26\\front.png",
+      "sha256": "5e3d021b659609950970546afc3b452876d2fa8f1a272b47da06884a8f100ce4"
+    },
+    "quarter": {
+      "source": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\quarter.png",
+      "review_copy": "C:\\Users\\danjo\\Downloads\\Lord_Original_Arms_R26\\quarter.png",
+      "sha256": "0dae8d2e83133ab7b75925bcf341940ba8168e6680aa3b0c52c0750b90150722"
+    },
+    "left_side": {
+      "source": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\left_side.png",
+      "review_copy": "C:\\Users\\danjo\\Downloads\\Lord_Original_Arms_R26\\left_side.png",
+      "sha256": "2652b46dfd2fd07b98db9e6f5442f8b431d3c33a7980331e67a8234df03d07d4"
+    },
+    "wrist_l": {
+      "source": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\wrist_l.png",
+      "review_copy": "C:\\Users\\danjo\\Downloads\\Lord_Original_Arms_R26\\wrist_l.png",
+      "sha256": "9d82132e97cf2fe4a40547844bbce929ab9b93c888c82c1acd8861c607cabe81"
+    },
+    "wrist_r": {
+      "source": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\wrist_r.png",
+      "review_copy": "C:\\Users\\danjo\\Downloads\\Lord_Original_Arms_R26\\wrist_r.png",
+      "sha256": "d85b7f30c640f018d831a6a9f9a8933c3f1739d95c54c2c5b1fee29eb736c147"
+    }
+  },
+  "recipes": {
+    "art/lord/varangian_base/arm_reset_r26/audit.py": "d7e1fc6043f4057c8998ce7b97333bb52cb1dfb521d888db7c727cabb22c7725",
+    "art/lord/varangian_base/arm_reset_r26/bind.py": "ae96cb1ff19a3c0006a5c0e7e82880eda8c781739bc287896d6af04b75a74831",
+    "art/lord/varangian_base/arm_reset_r26/coverage.py": "62d051b000b6d19aaf61113e1828fd5f20ea00e743cf73186ca07b14b3bfd8cd",
+    "art/lord/varangian_base/arm_reset_r26/fit.py": "d4f29b7e8f599b21bc07060ee396ce7aa5fa0ed585314958f77e2ab578801f4c",
+    "art/lord/varangian_base/arm_reset_r26/fit_bracer.py": "7c4cdc13596af3a23af87d32779ea448f189f482fcb713715fc387170b5ae1d0",
+    "art/lord/varangian_base/arm_reset_r26/guard.py": "6b1262ed82fb7a9f1abc9bdc43942d910885e048bb1af4030798ee750f4d1924",
+    "art/lord/varangian_base/arm_reset_r26/inspect.py": "dd27c9bae9eba740ef7466ef0f6bc32abbab81410e004cc6a4e4fd3524cbbc4b",
+    "art/lord/varangian_base/arm_reset_r26/ITERATION_NOTES.md": "b9613ad545817ab71e939cd40820ff254b1a468347b4ddb423d897e3d46fa836",
+    "art/lord/varangian_base/arm_reset_r26/package.py": "f6e56863924e4c971509eec81d24e9c64e2179bf330957f7deb92fedb9962c6b",
+    "art/lord/varangian_base/arm_reset_r26/prepare_commit.py": "226c525db665c5c173e756225c7ba8c3114f7389ad2e70b3532fd0bc2b1ae3bc",
+    "art/lord/varangian_base/arm_reset_r26/README.md": "39a964bd81c37a51831887920d92afbe46b685ac82248301bc7f7542c56f6ca4",
+    "art/lord/varangian_base/arm_reset_r26/reset.py": "786b29aad9931cc18a2dbbc20058816e8af14cab92b1eb5db594b5952281f5b4"
+  },
+  "agent_visual_inspection": "Actual final front/quarter/left side and two wrist stills inspected. Source arm contours remain continuous; neutral left wrist and original equipped grip visible. Original rear torso cover restored; no old cape replay presented as new physics. This is not full-action animation playback.",
+  "remaining": "Author model review; new source-arm animation adaptation, complete-action equipped surface/anatomy review and new cape binding/cloth solve. Static triangle tests do not prove containment or all equipment clearance; native bounds are case protections, not universal human anatomy.",
+  "no_sprite_export_install_game_or_desktop": true
+}

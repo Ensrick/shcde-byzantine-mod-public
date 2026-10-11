@@ -1,0 +1,110 @@
+{
+  "status": "PROPOSED static source-arm reset, author visible wrist/arm review pending",
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\covered_v5\\Lord_R26_Original_Arms_Bound.blend",
+  "candidate_sha256": "9bd055efbb5cd8a95fe2385a18448a763bb57b1cf90ea504046f8a0050fcb3c6",
+  "reset_sha256": "64dd0ab294c3ae7fe6b896977b50181da7c44015aef6d303adf24bc092e5ac33",
+  "source_arm_guard": {
+    "status": "PASS R26 source arm/rig/fist guard",
+    "wrist_delta_from_original_bind_deg": {
+      "r": 0.0,
+      "l": 0.0
+    },
+    "coverage": "Original mesh/UV/weights, bind matrices, fingers, native hierarchy/constraints/raw bounds/no stretching, neutral wrist. Equipment/contact/complete action/cloth still require separate checks."
+  },
+  "negative_tests": [
+    {
+      "case": "left wrist five degree bend",
+      "rejected": true,
+      "reason": "Raw pose outside bound hand_l"
+    },
+    {
+      "case": "elbow sideways rotation",
+      "rejected": true,
+      "reason": "Raw pose outside bound Lord_R26_L_Elbow"
+    },
+    {
+      "case": "upper limb stretch",
+      "rejected": true,
+      "reason": "Joint translated or stretched Lord_R26_R_Shoulder"
+    },
+    {
+      "case": "joint translation",
+      "rejected": true,
+      "reason": "Joint translated or stretched Lord_R26_R_Shoulder"
+    },
+    {
+      "case": "muted shoulder bound",
+      "rejected": true,
+      "reason": "Missing/bypassed rotation guard Lord_R26_R_Shoulder"
+    },
+    {
+      "case": "widened shoulder bound",
+      "rejected": true,
+      "reason": "Changed joint bounds Lord_R26_R_Shoulder"
+    },
+    {
+      "case": "disabled wrist bound",
+      "rejected": true,
+      "reason": "Missing/bypassed rotation guard hand_l"
+    },
+    {
+      "case": "changed original finger pose",
+      "rejected": true,
+      "reason": "Protected source fist changed index_01_l"
+    },
+    {
+      "case": "manual hand or sleeve mesh warp",
+      "rejected": true,
+      "reason": "Original arm mesh changed"
+    },
+    {
+      "case": "source skin weight altered",
+      "rejected": true,
+      "reason": "Original source skin weights changed"
+    },
+    {
+      "case": "skin deformation mode changed",
+      "rejected": true,
+      "reason": "Source arm has unexpected deformation modifier"
+    },
+    {
+      "case": "arm rig detached from torso",
+      "rejected": true,
+      "reason": "Arm rig detached from approved torso"
+    },
+    {
+      "case": "mace rebound to rejected old hand",
+      "rejected": true,
+      "reason": "Mace detached from new palm rig"
+    },
+    {
+      "case": "nonuniform arm rig scaling",
+      "rejected": true,
+      "reason": "Source arm rig scaled nonuniformly or resized"
+    }
+  ],
+  "forearm_contacts": {
+    "l": {
+      "Lord_R14_Lamellar_Torso": 0,
+      "Lord_R14_Waist_Cushion": 0,
+      "Lord_R17_Neck_and_Upper_Chest_Guard": 0,
+      "bracer/Lord_R14_Lamellar_Torso": 0,
+      "bracer/Lord_R14_Waist_Cushion": 0,
+      "bracer/Lord_R17_Neck_and_Upper_Chest_Guard": 0
+    },
+    "r": {
+      "Lord_R14_Lamellar_Torso": 0,
+      "Lord_R14_Waist_Cushion": 0,
+      "Lord_R17_Neck_and_Upper_Chest_Guard": 0,
+      "bracer/Lord_R14_Lamellar_Torso": 0,
+      "bracer/Lord_R14_Waist_Cushion": 0,
+      "bracer/Lord_R17_Neck_and_Upper_Chest_Guard": 0
+    }
+  },
+  "protected_original_actor_and_surfaces_exact": true,
+  "baseline_wrist_delta_from_own_bind_deg": {
+    "l": 132.52652929597258,
+    "r": 75.12059932214547
+  },
+  "limits": "Static equipped hold only. Forearm triangle surface checks do not prove containment or all arm/armor clearance. Original arms and source finger preset are protected; full walk and new cape binding/solve remain separate work."
+}

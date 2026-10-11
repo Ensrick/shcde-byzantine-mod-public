@@ -1,0 +1,13 @@
+{
+  "status": "AUTHOR REJECTED arms/wrist; unrelated R25 bytes remain preserved",
+  "source": "C:\\CodexArtBackups\\lord-varangian\\shoulder_legs_r25\\native_v1\\Lord_R25_Walk_Native_Cape.blend",
+  "source_sha256": "ae491780a446ff7c42036d4e226b63dd3d2e06679306fc8a855e78d49bf49860",
+  "source_commit": "65102942c2",
+  "author_report": "Restore the Quarternions arms and start over, setup the model correctly so that this can't happen and so that the left wrist which I just noticed is not bent and deformed",
+  "failed_method": "R25 improved sleeve deformation while preserving inherited posed/rest-remapped wrist and altered forearm skin setup. Old-pose equality and grip distance were not proof of a natural wrist.",
+  "old_media_directory": "C:/Users/danjo/Downloads/Lord_Shoulder_And_Legs_R25",
+  "diagnosis": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\diagnosis_v1\\inventory.json",
+  "diagnosis_sha256": "689750ebc1c2ea0fea3458a3d2db5694ac72f824620ddb2f4bb6c13f63d8feb6",
+  "clarifications": "Bind-relative old frame deviations include inherited calibration, not clinical wrist flexion.3101 differing vertex-group rows include nondeform masks, not3101 proven altered skin-weight rows. Raw posed-versus-bind mesh deltas are not alone a deformation diagnosis.",
+  "correction": "Untouched original source arm mesh/UV/deform weights/source-rest bones plus bind-aware human equipped grip; new bounded controls and native neutral wrist; arm and weapon fit as a pair rather than deformed hands."
+}

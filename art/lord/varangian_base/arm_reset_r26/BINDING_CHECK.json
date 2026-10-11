@@ -1,0 +1,299 @@
+{
+  "candidate": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\bound_v3\\Lord_R26_Original_Arms_Bound.blend",
+  "candidate_sha256": "a54afea3038cbe486110b53245ddd49451ddf6c5ff4e051e08f4557e6853b261",
+  "equipped_input_audit": "C:\\CodexArtBackups\\lord-varangian\\arm_reset_r26\\audit_v4\\audit.json",
+  "native_parents": {
+    "Lord_R26_Original_Quaternius_Arm_Rig": [
+      "Shared_Humanoid_CC0_Rig",
+      "spine_03"
+    ],
+    "Lord_Mace": [
+      "Lord_R26_Original_Quaternius_Arm_Rig",
+      "hand_r"
+    ]
+  },
+  "parent_change_surface_error_m": {
+    "Lord_R26_Original_Quaternius_Arms": 1.2616341534884391e-05,
+    "Lord_Mace": 7.354950096957443e-07,
+    "Lord_R26_Rigid_Bracer_l": 3.872548743728374e-06,
+    "Lord_R26_Rigid_Bracer_r": 2.7852812200269372e-06
+  },
+  "old_walk_binding_samples": [
+    {
+      "frame": 240,
+      "relative_grip_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 245,
+      "relative_grip_matrix_error": {
+        "l": 1.0132789611816406e-06,
+        "r": 4.76837158203125e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 250,
+      "relative_grip_matrix_error": {
+        "l": 7.152557373046875e-07,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 255,
+      "relative_grip_matrix_error": {
+        "l": 9.98377799987793e-07,
+        "r": 4.76837158203125e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 260,
+      "relative_grip_matrix_error": {
+        "l": 1.1771917343139648e-06,
+        "r": 1.7136335372924805e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 265,
+      "relative_grip_matrix_error": {
+        "l": 2.3692846298217773e-06,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 270,
+      "relative_grip_matrix_error": {
+        "l": 2.1904706954956055e-06,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 275,
+      "relative_grip_matrix_error": {
+        "l": 6.556510925292969e-07,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 280,
+      "relative_grip_matrix_error": {
+        "l": 7.748603820800781e-07,
+        "r": 2.086162567138672e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 285,
+      "relative_grip_matrix_error": {
+        "l": 1.1324882507324219e-06,
+        "r": 4.76837158203125e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 290,
+      "relative_grip_matrix_error": {
+        "l": 8.344650268554688e-07,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 295,
+      "relative_grip_matrix_error": {
+        "l": 1.0728836059570312e-06,
+        "r": 4.76837158203125e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 300,
+      "relative_grip_matrix_error": {
+        "l": 1.1920928955078125e-06,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 305,
+      "relative_grip_matrix_error": {
+        "l": 8.642673492431641e-07,
+        "r": 2.086162567138672e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 310,
+      "relative_grip_matrix_error": {
+        "l": 7.152557373046875e-07,
+        "r": 4.76837158203125e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 315,
+      "relative_grip_matrix_error": {
+        "l": 1.2367963790893555e-06,
+        "r": 7.152557373046875e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 320,
+      "relative_grip_matrix_error": {
+        "l": 3.5762786865234375e-07,
+        "r": 4.76837158203125e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 325,
+      "relative_grip_matrix_error": {
+        "l": 1.0728836059570312e-06,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 330,
+      "relative_grip_matrix_error": {
+        "l": 8.940696716308594e-07,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 335,
+      "relative_grip_matrix_error": {
+        "l": 7.450580596923828e-07,
+        "r": 4.76837158203125e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 340,
+      "relative_grip_matrix_error": {
+        "l": 8.344650268554688e-07,
+        "r": 7.152557373046875e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 345,
+      "relative_grip_matrix_error": {
+        "l": 7.748603820800781e-07,
+        "r": 4.76837158203125e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 350,
+      "relative_grip_matrix_error": {
+        "l": 1.2367963790893555e-06,
+        "r": 2.086162567138672e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 355,
+      "relative_grip_matrix_error": {
+        "l": 1.1473894119262695e-06,
+        "r": 2.384185791015625e-07
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    },
+    {
+      "frame": 360,
+      "relative_grip_matrix_error": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "wrists": {
+        "r": 0.0,
+        "l": 0.0
+      }
+    }
+  ],
+  "coverage": "25 torso-follow samples preserve source neutral wrists and relative two-hand grip; not a newly authored/full-action visual acceptance or cape simulation."
+}
