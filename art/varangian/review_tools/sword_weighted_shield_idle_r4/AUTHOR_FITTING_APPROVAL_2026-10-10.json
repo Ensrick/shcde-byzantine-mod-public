@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-10",
+  "author": "That looks great! Move on to the next thing.",
+  "scope": "3D approval of shown complete-model left fist/wrist/bracer/shield grip and forearm strap candidate E; preserve exact scene/look. Not approval of rejected idles, all motion or game integration.",
+  "source": "art/varangian/review/left_arm_connection_r1/candidate_e.blend",
+  "source_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+  "shown": [
+    {
+      "view": "shield_side",
+      "file": "art/varangian/review/left_arm_connection_model_preview_r1/native_level/shield_side.png",
+      "sha256": "a8be4440a91beff0311a322b3084eeccd612e0b9b2a36890a4fa9e25803cc97b",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "All original equipped source visibility retained; only camera framing changed. Closeup crops full scene; no diagnostics or hidden torso/cloak."
+    },
+    {
+      "view": "equipped_arm",
+      "file": "art/varangian/review/left_arm_connection_model_preview_r1/native_level/equipped_arm.png",
+      "sha256": "c497abb642d07141231bd75af7b23f72c3c33d050ad8798bf7f4f8c067cf71c4",
+      "candidate_sha256": "30ffec2cd260db4ac8986076091ec69e02679c704b438168fc024446f1d1cf12",
+      "scope": "All original equipped source visibility retained; only camera framing changed. Closeup crops full scene; no diagnostics or hidden torso/cloak."
+    }
+  ]
+}
