@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -62,6 +63,11 @@ def validate(data: dict) -> list[dict]:
     for expression in ("neutral", "confident", "worried", "angry"):
         video = HERE / data["videoBase"] / f"alexios_{expression}.webm"
         assert video.is_file(), video
+    avatar = HERE / "assets/avatar_candidate.png"
+    raw = avatar.read_bytes()
+    assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">II", raw[16:24]) == (144, 144)
+    assert len(raw) < 80_000
     if ENUM.is_file():
         source = ENUM.read_text(encoding="utf-8-sig")
         mapped = {

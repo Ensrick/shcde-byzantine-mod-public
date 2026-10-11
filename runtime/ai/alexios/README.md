@@ -4,7 +4,9 @@ Status: **authored design and dialogue, not a playable custom lord**. This is
 the very-hard lord the author asked to build first. The four silent 348×348 VP8
 reaction videos already exist in `../media/alexios/`; no speech recordings,
 native `.lordjson`, native `.aivjson`, `lordmeta.json`, or installed AI controller
-are claimed by this folder.
+are claimed by this folder. [`assets/avatar_candidate.png`](assets/avatar_candidate.png)
+is a 144×144, 46,617-byte still extracted from the author's neutral video for
+the native lobby; it is a candidate, not an approved portrait.
 
 ## Character and play style
 
