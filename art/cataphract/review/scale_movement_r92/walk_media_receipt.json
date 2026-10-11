@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "key": "walk_steel_quarter",
+      "frames": 64,
+      "fps": 20.0,
+      "sha256": {
+        "walk_steel_quarter.mp4": "c75cc443cdcc9b5ef21975b98ea1e7361d899ce5975012dc78a62fac87852424",
+        "walk_steel_quarter.gif": "16a9a950cc95b67f6e82251ffffe3b215505cd41692144f0763c9d95640561f8"
+      }
+    },
+    {
+      "key": "walk_steel_side",
+      "frames": 64,
+      "fps": 20.0,
+      "sha256": {
+        "walk_steel_side.mp4": "6d5cd92432c794b509d687631f37240bc40008d28217005ff25ace7a27253eaf",
+        "walk_steel_side.gif": "94c9439415b96dbd4420ce52f2d8170055cbf4b91c7ae7c9c3cda11340955c41"
+      }
+    },
+    {
+      "key": "walk_steel_rear",
+      "frames": 64,
+      "fps": 20.0,
+      "sha256": {
+        "walk_steel_rear.mp4": "ec27ba57f77397d66cc7c24d1eed6c889926815ec5416347a2787b51b6bd3413",
+        "walk_steel_rear.gif": "30cfb173c02def08c0a6360bc7706bfb633b7fe3e3d05d30f2ef509450b5723a"
+      }
+    },
+    {
+      "key": "walk_gold_quarter",
+      "frames": 64,
+      "fps": 20.0,
+      "sha256": {
+        "walk_gold_quarter.mp4": "eb492297ea1401423999626dddf906a92f6006bfaa97c54c0b5149b23b733ab4",
+        "walk_gold_quarter.gif": "9a93d90342326d1fc7cdfc0c3ba62c22806b694b9b518094902153d5aac0d74a"
+      }
+    },
+    {
+      "key": "walk_steel_gold",
+      "frames": 64,
+      "fps": 20,
+      "sha256": {
+        "walk_steel_gold.gif": "99d969c6d745a732c1d7df43168a97978a715e1064b28211adfe8e64db7ce12a"
+      }
+    }
+  ],
+  "processing": "Plain alpha background, captions/codec and GIF scaling only; every native frame included"
+}

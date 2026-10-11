@@ -18,4 +18,4 @@ py -3 art/cataphract/review/horse_scale_r91/compose.py
 
 First verify the four cropped maps against texture_receipt.json. They can be reproduced by cropping each listed original image at crop_pixels_top_left, without resizing or retouching. Native build/receipt guard source hashes. Reopened checks compare all original geometry/UVs/shape keys/weights, material graphs, rigs and object states; only the five material slots are allowed to differ. Fixed native Cycles before/after and front/side/rear/detail images are reviewed separately from those numerical checks.
 
-PROPOSED static matching scale-barding appearance. Author verdict, full-action appearance combinations, gold/variant selection/runtime wiring, sprites/export/game remain open. No desktop/game operations.
+3D-APPROVED shown static matching scale-barding appearance,2026-10-10: author “Excellent, we'll need to preview that with walking and galloping animations, etc.” Exact source/hash and limited scope are recorded in `author_approval.json`. Full-action appearance combinations, gold/variant selection/runtime wiring, sprites/export/game remain open. No desktop/game operations.

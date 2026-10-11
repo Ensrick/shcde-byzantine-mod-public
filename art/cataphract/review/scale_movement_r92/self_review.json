@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-10",
+  "reviewer": "Sol (ChatGPT Codex), self-review; not independent review",
+  "status": "PROPOSED author review",
+  "decoded_frames_inspected": 512,
+  "complete_decoded_sheets_inspected": [
+    "_work/audit/walk_steel_quarter_all.jpg",
+    "_work/audit/walk_steel_side_all.jpg",
+    "_work/audit/walk_steel_rear_all.jpg",
+    "_work/audit/walk_gold_quarter_all.jpg",
+    "_work/audit/canter_steel_quarter_all.jpg",
+    "_work/audit/canter_steel_side_all.jpg",
+    "_work/audit/canter_steel_rear_all.jpg",
+    "_work/audit/canter_gold_quarter_all.jpg"
+  ],
+  "additional_native_views_inspected": [
+    "gilded_detail.png",
+    "_work/renders/walk_steel_side/p064.png",
+    "_work/renders/walk_steel_rear/p064.png",
+    "_work/renders/canter_steel_quarter/p000.png",
+    "_work/renders/canter_steel_side/p064.png",
+    "_work/renders/canter_steel_rear/p064.png"
+  ],
+  "rows": [
+    {
+      "gait": "walk",
+      "scene_sha256": "154b09929f7dfc724ac8083ad03e8ad60ff185a8ac02fd08c2ed38a77b3353fe",
+      "sample_fidelity": {
+        "horse": 0,
+        "cape": 5.949662962301261e-08,
+        "plume": 9.200140222986875e-07
+      },
+      "loop_endpoint_m": 0.0,
+      "cape_contacts": {
+        "R92_Cataphract_R83_Full_Original_Torso": 166,
+        "R50_Physics_Cataphract_R6_Front_Quarter_Armor": 0,
+        "R50_Physics_Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0,
+        "Cataphract_R6_Curved_Cantle": 0
+      },
+      "native_images": 257,
+      "render_method": "Native Cycles OptiX GPU,24samples (64 gilded close-up), original production shaders/hoplite lighting. No postpaint; original128frame/40fps period sampled20fps."
+    },
+    {
+      "gait": "canter",
+      "scene_sha256": "015e66e76e22f86933b8d5df2d2a0db20cd441b766ee6a306600de60065f6330",
+      "sample_fidelity": {
+        "horse": 0,
+        "cape": 1.1737726834937234e-07,
+        "plume": 1.0376411245793804e-06
+      },
+      "loop_endpoint_m": 0.0,
+      "cape_contacts": {
+        "R92_Cataphract_R83_Full_Original_Torso": 195,
+        "R50_Physics_Cataphract_R6_Front_Quarter_Armor": 0,
+        "R50_Physics_Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0,
+        "Cataphract_R6_Curved_Cantle": 0
+      },
+      "native_images": 256,
+      "render_method": "Native Cycles OptiX GPU,24samples (64 gilded close-up), original production shaders/hoplite lighting. No postpaint; original128frame/40fps period sampled20fps."
+    }
+  ],
+  "observations": [
+    "Complete action periods and recoveries inspected at fixed quarter/side/rear cameras; rider and shield remain attached.",
+    "Scale surface detail/tone persists through movement. Gold metal preserves worn detail, brown leather and original cloth colors.",
+    "Walking cape drapes behind rider and moves above rump; canter cape streams in the approved stronger headwind. Original approved dynamics fitted only at shoulders; plume follows resized helmet.",
+    "Native failed trials and whole-drape/shield transfer failures retained, excluded from shown candidate."
+  ],
+  "limits": [
+    "Finite65-sample fidelity/64-phase contacts, not continuous/containment/anatomy certification.",
+    "Torso shoulder-fold contacts remain(166 walk/195 canter); source R90 static fold had217 contacts.",
+    "Source fractional canter horse-armor contacts remain. Original carrier handle offset retained.",
+    "Shown full scale/steel and gold/mace/white floral small round/darkerBlack combinations only; other shields/lance/coats/actions not newly certified.",
+    "R91 shown static appearance accepted separately; R92 motions/gilding await author verdict.",
+    "No sprite export, runtime selector, installation or live-game acceptance."
+  ]
+}

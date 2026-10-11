@@ -1,0 +1,12 @@
+{
+  "scene_sha256": "015e66e76e22f86933b8d5df2d2a0db20cd441b766ee6a306600de60065f6330",
+  "status": "PASS raw sample fidelity only",
+  "samples": 65,
+  "maximum_errors_m_or_matrix": {
+    "horse": 0,
+    "cape": 1.1737726834937234e-07,
+    "plume": 1.0376411245793804e-06
+  },
+  "cloth_loop_endpoint_gap_m": 0.0,
+  "limits": "Exact recorded samples do not certify intermediate pose/contacts or visual loop quality. Raw cape tested with display thickness/smoothing disabled; production-material/contact review is separate."
+}

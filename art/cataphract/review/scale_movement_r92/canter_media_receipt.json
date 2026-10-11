@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "key": "canter_steel_quarter",
+      "frames": 64,
+      "fps": 20.0,
+      "sha256": {
+        "canter_steel_quarter.mp4": "553ae78e77d7ae2f0698a7f623217013c811702fae00612449d34563ddab258d",
+        "canter_steel_quarter.gif": "d1dc057ab3948c16092887b54bf226a7b83bca60f7cb81956c18dff2ccc42a97"
+      }
+    },
+    {
+      "key": "canter_steel_side",
+      "frames": 64,
+      "fps": 20.0,
+      "sha256": {
+        "canter_steel_side.mp4": "1d74b188508d24821cbd4df70367e238f998ec8f75d7693c83cc0b8c0fdc0e41",
+        "canter_steel_side.gif": "c70cfd740c7bfbe68cfe089db639d1437e8ec9d21e36a5551ee32ef2b253db82"
+      }
+    },
+    {
+      "key": "canter_steel_rear",
+      "frames": 64,
+      "fps": 20.0,
+      "sha256": {
+        "canter_steel_rear.mp4": "b2c5890de2991b7dd0a72e527b3c05e9f07b576a44527d1f80b191575a988c42",
+        "canter_steel_rear.gif": "d95d07cf6b62407ea99f23d6795ce8f176a3b2088f57b9ac21a6b50bf8b9bb24"
+      }
+    },
+    {
+      "key": "canter_gold_quarter",
+      "frames": 64,
+      "fps": 20.0,
+      "sha256": {
+        "canter_gold_quarter.mp4": "a5596255b223d38106e3b5d3ea64e294fb6dc2cd92cd13de52fdbe224bb285b9",
+        "canter_gold_quarter.gif": "e0f21b2fbdb8b3797309a9cf742d9252abe9e8348fc3847d3799c9073b0fb106"
+      }
+    },
+    {
+      "key": "canter_steel_gold",
+      "frames": 64,
+      "fps": 20,
+      "sha256": {
+        "canter_steel_gold.gif": "3a989b35bc4d26ee783c400f1115a26b7e6e5b17c578ce75f0be254aaf330a3e"
+      }
+    }
+  ],
+  "processing": "Plain alpha background, captions/codec and GIF scaling only; every native frame included"
+}
