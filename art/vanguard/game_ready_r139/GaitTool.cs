@@ -26,6 +26,10 @@ bool Changed(MethodDefinition m)=>m.DeclaringType.FullName=="ByzantineUnits.Unit
     (m.Name=="SetBodySpriteHook" || m.Name=="RemapChanged");
 const string Gait="ByzantineUnits.VanguardGait", Placement="ByzantineUnits.UnitPlacement";
 
+if(args[0]=="references"){
+    using var m=Read(args[2]);Console.WriteLine(string.Join("\n",m.AssemblyReferences.Select(r=>r.FullName)));return;
+}
+
 if(args[0]=="patch"){
     Check(Sha(args[2])=="eb57a0a55fd6ca439e6d5da5d1b00a1ed98fac2d1422ff390f6a1f35c90f223c","Unexpected failed baseline; rebase required");
     using var b=Read(args[2]);using var donor=Read(args[3]);
@@ -72,6 +76,18 @@ if(args[0]=="patch"){
     var version=Types(b).SelectMany(t=>t.CustomAttributes).Single(a=>a.AttributeType.FullName=="BepInEx.BepInPlugin");
     Check((string)version.ConstructorArguments[2].Value=="0.1.66","Wrong plugin baseline");
     version.ConstructorArguments[2]=new CustomAttributeArgument(b.TypeSystem.String,"0.1.67");
+    // ImportReference on an external generic containing our Binding can create
+    // a self assembly reference. Resolve only exact existing local types back
+    // to this module, rather than retaining a second copy of our own assembly.
+    var self=b.AssemblyReferences.Where(r=>r.Name==b.Assembly.Name.Name).ToArray();
+    foreach(var t in b.GetTypeReferences()){
+        TypeReference root=t;while(root.DeclaringType!=null)root=root.DeclaringType;
+        if(self.Any(r=>ReferenceEquals(root.Scope,r))){
+            Check(local.ContainsKey(t.FullName),"Unknown imported self type: "+t.FullName);
+            root.Scope=b;
+        }
+    }
+    foreach(var reference in self)b.AssemblyReferences.Remove(reference);
     b.Write(args[4]);Console.WriteLine("PATCHED offline "+Sha(args[4]));return;
 }
 
@@ -81,7 +97,7 @@ if(args[0]=="scope"){
     Check(after.Keys.Except(before.Keys).SequenceEqual(new[]{Gait}),"Unexpected added types");
     Check(!before.Keys.Except(after.Keys).Any(),"Type removed");
     Check(b.Assembly.Name.FullName==a.Assembly.Name.FullName,"Assembly identity changed");
-    Check(b.AssemblyReferences.Select(x=>x.FullName).SequenceEqual(a.AssemblyReferences.Select(x=>x.FullName)),"Dependency change");
+    Check(b.AssemblyReferences.Select(x=>x.FullName).SequenceEqual(a.AssemblyReferences.Select(x=>x.FullName)),"Dependency change: "+string.Join(";",a.AssemblyReferences.Select(x=>x.FullName)));
     string Resources(ModuleDefinition m)=>string.Join(";",m.Resources.Select(r=>r.Name+":"+Convert.ToHexString(((EmbeddedResource)r).GetResourceData())));
     Check(Resources(b)==Resources(a),"Resource changed");int kept=0,changed=0;
     foreach(var (name,t) in before){var next=after[name];
