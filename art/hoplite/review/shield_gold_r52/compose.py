@@ -84,11 +84,11 @@ for row,team in enumerate(TEAMS):
             label(d,(x+j*140+5,y+25),'Previous' if j==0 else 'Gold',15)
 comparison.save(OUT/'hoplite_before_after_gold.png')
 
-proof=Image.new('RGB',(2000,1040),BG);d=ImageDraw.Draw(proof)
+proof=Image.new('RGB',(2000,1200),BG);d=ImageDraw.Draw(proof)
 label(d,(12,8),'Hoplite gold candidate | native pixels 1x/4x | facings 3 and 5',23)
 for row,team in enumerate(TEAMS):
     for col,p in enumerate(CHANGED):
-        x=col*500;y=60+row*325
+        x=col*500;y=60+row*380
         label(d,(x+5,y),LABELS[PATTERNS.index(p)]+' / '+team,16)
         for j,facing in enumerate((3,5)):
             im=hop(p,team,native=True,facing=facing)
