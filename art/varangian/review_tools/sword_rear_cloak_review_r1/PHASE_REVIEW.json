@@ -1,0 +1,27 @@
+{
+  "state": "COMPLETE_REAR_PHASE_INSPECTION",
+  "candidate_sha256": "cae204f5a054849e3a41199abc44ff76da3459f52079ab39ea03311af89adf9f",
+  "actually_opened": {
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_000.png": "ba0df84520b6822a387623ca7e85d32b0498c8d941679b7ec6c2cde2d5bb2c25",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_024.png": "fb7f9c1713742441dda607215fcb0c3c145967e9e4466adeb10fd78114596214",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_056.png": "fb29833d5beb4172c591a8e78f54b968d1041681059b9bc0d19d3a45149f8f52",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_quarter_000.png": "59bfa279033e3ef6f26f06844987604e6b2cf3392b997040ede1dacb3250ca3e",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_quarter_024.png": "7a57659a849a0036ac8ee989ea7ded25ca644cc36032f1a0ad540c455fc3634d",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_quarter_056.png": "f9d953ffbc5028188cd252d86972d11e15f6a891ca63c279ed044114e51a415e"
+  },
+  "phases": [
+    0,
+    24,
+    56
+  ],
+  "views": [
+    "rear",
+    "rear_quarter"
+  ],
+  "observations": [
+    "Back panel remains behind torso at all three selected phases. Shoulder wrap covers upper-back join; a curved dark seam is visible but no exposed gap or separated floating panel in these pixels.",
+    "Cloak folds and fairly bulky/stiff silhouette are visible, inherited fitted kinematic cloak; no new dynamic Cloth solve.",
+    "Source scene/materials/visibility and motion unedited. Complete84-frame back view still pending."
+  ],
+  "author_cloak_verdict": "PENDING"
+}

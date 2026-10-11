@@ -1,0 +1,35 @@
+{
+  "state": "COMPLETE_REAR_NATIVE_VISUAL_INSPECTION",
+  "candidate_sha256": "cae204f5a054849e3a41199abc44ff76da3459f52079ab39ea03311af89adf9f",
+  "inspected_at_utc": "2026-10-11T07:36:46.414899+00:00",
+  "inspected_banks": {
+    "art/varangian/review/sword_rear_cloak_review_r1/rear_bank_01.jpg": "7295a9a0162d034186b46d95631cb3c5e8e45a4d475552c41c847625cea677c5",
+    "art/varangian/review/sword_rear_cloak_review_r1/rear_bank_02.jpg": "acad30c052bc140077db33d2aea034a1ee80ec5c5bfb283e708ae1f8dc25661a",
+    "art/varangian/review/sword_rear_cloak_review_r1/rear_bank_03.jpg": "a5eb7893dc4703afc42bbedea491f8e9fc7873985e49508141e4757ae3864e84",
+    "art/varangian/review/sword_rear_cloak_review_r1/rear_bank_04.jpg": "d412f4b804b6d29a36dfe4354bd66a9e9266ab1c5413bab65502007789f0d283",
+    "art/varangian/review/sword_rear_cloak_review_r1/rear_bank_05.jpg": "d72b562a67a40866aa119634cba3337c27f72d0288e431ba32386e9d22e23bd8",
+    "art/varangian/review/sword_rear_cloak_review_r1/rear_bank_06.jpg": "c21007d7ef8c984b0a7426cdb4b044703174c3a9562d7a06d7f3f45a46398928",
+    "art/varangian/review/sword_rear_cloak_review_r1/rear_bank_07.jpg": "e8df9f10b3277b4a8d1bddf42114a7a1fbf4af24ef1668ff32037780a17f88c8"
+  },
+  "unique_native_frames": 84,
+  "actually_opened_proof_stills": {
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_000.png": "ba0df84520b6822a387623ca7e85d32b0498c8d941679b7ec6c2cde2d5bb2c25",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_024.png": "fb7f9c1713742441dda607215fcb0c3c145967e9e4466adeb10fd78114596214",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_056.png": "fb29833d5beb4172c591a8e78f54b968d1041681059b9bc0d19d3a45149f8f52",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_quarter_000.png": "59bfa279033e3ef6f26f06844987604e6b2cf3392b997040ede1dacb3250ca3e",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_quarter_024.png": "7a57659a849a0036ac8ee989ea7ded25ca644cc36032f1a0ad540c455fc3634d",
+    "art/varangian/review/sword_rear_cloak_review_r1/proof/rear_quarter_056.png": "f9d953ffbc5028188cd252d86972d11e15f6a891ca63c279ed044114e51a415e"
+  },
+  "observations": [
+    "All84 actual rear images opened in seven chronological banks; complete lift14..24, hold24..36, lowering36..68 and quiet return68..83 compared, loop83->0 visually continuous.",
+    "Back panel remains attached behind torso throughout; curved shoulder-wrap/back-panel join visible, no apparent exposed upper-back gap, detached floating panel or sudden displacement.",
+    "Fairly stiff, bulky folds and limited cloth movement visible. These are inherited fitted kinematic meshes; no fresh Cloth physics solve.",
+    "Six high-resolution equipped rear/rear-quarter rest/lift/recovery stills also opened; grip/forearm-supported shield and right sword carry remain intact."
+  ],
+  "review_method": "Single-agent native static frame-bank temporal self-review, not real-time video playback or independent review.",
+  "limits": [
+    "Original scene unedited; no geometry/motion/material modifications or new sewing/cloth/contact certificate.",
+    "Previous original169-pose check limits retained, not rerun for camera-only inspection.",
+    "Cloak appearance remains pending author verdict; separate sword gesture approved."
+  ]
+}

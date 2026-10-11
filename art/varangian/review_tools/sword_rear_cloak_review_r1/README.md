@@ -1,0 +1,11 @@
+# Sword R5 rear cloak inspection
+
+Camera-only complete native rear review of unchanged sword R5 candidate `cae204f5a054849e3a41199abc44ff76da3459f52079ab39ea03311af89adf9f`. Author2026-10-11 approves the sword gesture: "That's good." New cloak question and rear view request are inspected separately; cloak author verdict pending. Alert idle remains next; complete idle suite and unit/game acceptance remain open,8/9 action approvals retained.
+
+[Rear video](../../review/sword_rear_cloak_review_r1/sword_rear.mp4),84 unique native frames30fps,2.8s cycle repeated twice. [Back at rest](../../review/sword_rear_cloak_review_r1/proof/rear_000.png), [rear-quarter at lift](../../review/sword_rear_cloak_review_r1/proof/rear_quarter_024.png). Complete all84 back frames/7 original chronological banks and6 selected rear/rear-quarter stills actually opened. Full production Cycles appearance with original equipped visibility;4 samples,420x480 video and600x700 proof images. No real-time playback or independent reviewer claim.
+
+Observed: back panel stays behind torso throughout; curved upper-back join with shoulder wrap remains visible but no apparent opening, detached panel, sudden displacement or loop snap. Fairly bulky/stiff folds are visible. This is the inherited fitted chest-following kinematic cloak, not a fresh cloth-physics solve. Named inventory identifies two visible cloak meshes and two hidden historical cloth/bake objects. No claim that a visible seam is sewn topology or that visual review certifies collision/containment. Original169-pose contact/preservation limits remain unchanged in R5; no new contact run in this camera-only batch.
+
+All76 prior R5 receipt files/source/native previews verified unchanged; no scene saved, asset/motion/fist/grip edits, sprites/export/install/runtime/game/desktop. APPROVAL and REVIEW_RECEIPT pin exact sources/evidence and separate gesture approval from pending cloak verdict.
+
+Actual existing game preview: MP4257612bytes versus GIF2285176bytes (8.87times smaller despite two video cycles vs one GIF). Previous252-frame native three-view render484.29s; entire three-video encoding stage7.34s. This rear84-frame render147.70s and video encoder1.16s. Stage measurements, not pure codec benchmarks or guarantees for other scenes. No duplicate rear GIF generated.
