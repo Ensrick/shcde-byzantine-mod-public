@@ -1,0 +1,88 @@
+{
+  "manifest_sha256": "439c59926a614dd4311a5f89d81d21f63c0748313f43a6dfd3b0a8bb371e71a4",
+  "frames": 66416,
+  "replacement_dense_frames": 3584,
+  "unique_new_pixel_frames": 3578,
+  "identical_pixel_aliases": 6,
+  "replacement_texture_pair_GiB": 0.188,
+  "total_texture_pair_GiB": 2.876,
+  "installed_rows_unchanged": 62832,
+  "old_pages_unchanged": 25,
+  "old_owned_team_pixels_removed": 2327792,
+  "old_owned_team_pixels_per_slot_removed": 2327792,
+  "all_new_crops_masks_roundtrip": true,
+  "ppu": 75.2941176,
+  "max_slot": 99327,
+  "sources": [
+    {
+      "pattern": 1,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d",
+      "manifest_sha256": "662fdc323f725bda83bc87d237a8ca6eb9f52ec37031d4d3169bd5db9745704e"
+    },
+    {
+      "pattern": 2,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d",
+      "manifest_sha256": "fdb396ac0d80e46c8d8d5f27e3b274383b7c36bdbadfd462642f390a173d1305"
+    },
+    {
+      "pattern": 3,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d",
+      "manifest_sha256": "ccd44fb6355508255ac7d7cd7e4768caac61b4261f7c43993c8a5903f00b9044"
+    },
+    {
+      "pattern": 4,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d",
+      "manifest_sha256": "e107da6a519c6715675aef61dfdec350602b312031b99c6b8cb7a2f29157dc98"
+    },
+    {
+      "pattern": 5,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d",
+      "manifest_sha256": "3301d19b6b51c420b9dcb58099ecebd5cfdbb5ca2cc723ca3b31f501631894af"
+    },
+    {
+      "pattern": 6,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d",
+      "manifest_sha256": "6567b177ba2cbd241d38341894c888329965d91f77552a93179b4e159ffe67ae"
+    },
+    {
+      "pattern": 7,
+      "block": "dig",
+      "frames": 512,
+      "source_sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d",
+      "manifest_sha256": "48627efaf41b1261ee3d67a509416117b8593ef407df9261a8f4d05e7410ef03"
+    }
+  ],
+  "contract": {
+    "dig_first": 29952,
+    "pattern_stride": 2048,
+    "phases": 64,
+    "cycle_updates": 64,
+    "cycle_seconds": 1.6,
+    "updates_per_second": 40,
+    "fill": "same bank in reverse",
+    "max_slot": 99327,
+    "patterns": 7,
+    "facings": 8,
+    "size_factor": 0.85,
+    "source_approval": "art/sentinel/review/dig_belt_axe_r81/approval.json",
+    "source": {
+      "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+      "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+    },
+    "runtime": "unchanged installed compiled dense-dig selector",
+    "live_acceptance": "pending author"
+  },
+  "author_game_acceptance": "pending"
+}

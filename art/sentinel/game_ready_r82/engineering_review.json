@@ -1,0 +1,23 @@
+{
+  "reviewer": "Sol (ChatGPT Codex), primary-agent self-audit; not an independent review",
+  "state": "RENDERED, INSTALL_PENDING",
+  "scope": "Approved R81 v3 complete equipped dig; axe attachment correction only. Native filling reverses same corrected bank. No body, model, runtime, stat, audio or dependency changes. Art-package metadata version0.1.60.4; runtime DLL0.1.60.3 byte-identical.",
+  "failed_boundary": "R79/R80 exported static-turntable belt axe; preserved historical receipt and current baseline logs/config fingerprints. R81 independent pivot baseline RED; corrected native fractional source times and rotated export pivots GREEN.",
+  "source_commit": "efa6e02361baf1976ad9c9d1766bf63b5b2df380",
+  "source": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+  },
+  "approval": "art/sentinel/review/dig_belt_axe_r81/approval.json",
+  "guards": [
+    "Complete3584 frame export source/paint/time/mask/clipping provenance",
+    "Actual evaluated axe-to-belt pivot after every64 source times/eight facing assignments/beauty and mask passes, all seven paints",
+    "All3584 finished colour+mask crops roundtrip from final atlas; all62832 other rows and25 texture pairs exact",
+    "Complete final-atlas dig/reverse-fill review and team palette; original motions/pivots/85percent scale retained",
+    "Eight synthetic production file-transaction success and rollback fixtures; process/ABI boundaries named",
+    "Actual unchanged compiled209664 sequence and1032192 selector-composition checks; no Unity/native invocation claim",
+    "Fresh official dependency/full bundle verification; whole-install ABI baseline PASS",
+    "Committed installer/hash plan, exact predecessor guards, closed-game/shared lock, automatic rollback, protected-file inventory, post-install whole ABI mandatory"
+  ],
+  "live_acceptance": "Pending author on exact installed package, not established by offline checks. Dig/fill, stow position and action transitions to be reviewed in game. No new stow transition authored; other actions retain existing right-side belt mount."
+}

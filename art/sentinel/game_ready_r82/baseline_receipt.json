@@ -1,0 +1,35 @@
+{
+  "schema": "sentinel_r82_baseline_capture/1",
+  "state": "captured before export/installation",
+  "source_commit": "5ec2e922d0fafd3c43cd068f89bfd2dc1fc88b21",
+  "installed_art_package_version": "0.1.60.3",
+  "installed_dll_sha256": "5d23026e091a14bd752e1d127843eac49fadb4245a24ddf4fc67c2af657d0473",
+  "installed_atlas_sha256": "1035d9567a9fbcbb73f12f7f8a1b6f41d3dae7270e0ed5d4a84072a6941a2e14",
+  "installed_frames_sha256": "793d06aa9a2ffe4bda234ecf786903bd5d2f9f455182ddfdeddae9b7b46c37da",
+  "owned_page_hashes": {
+    "page25.png": "95fd681cfb7494ac4532ae4a48299e1c0d2ddbce029eada4c051d3434225f76c",
+    "page25_m.png": "ee3eb766e20146447d48adac1a8bbbda27cc33024ee1a484c33226628363337c",
+    "page26.png": "227cf0f5ada91977de0381161f2c48458091a7d3d91a2e6b678d835a02d06f3f",
+    "page26_m.png": "cd7e9485a7bc84347a584471ea23abe354f8c07f144f0f7d895d575e97c32a8c"
+  },
+  "inventory_files": 4453,
+  "inventory_sha256": "93ae002b8dae419f1078ec3cbbb316a3613913c47664e1338cedbfb38e1a5f7f",
+  "captured_logs": {
+    "byzantine-install-journal.jsonl": "f14efa01ab97bcb5062151c29ffd5f90aeca5e7fd0c26fb10bd601ca6780af45",
+    "LogOutput.log": "b93fd2202272765c661541f347eb3b0012802897c760eab1318e7fc9485947ec"
+  },
+  "approved_corrected_scene": {
+    "path": "art/sentinel/review/dig_belt_axe_r81/out/Sentinel_Dig_Belt_Axe_R81_v3.blend",
+    "sha256": "984816371e610d0038e47449ddda69b75cd77cb3b68455a7826ddc78cbff471d"
+  },
+  "approval": "art/sentinel/review/dig_belt_axe_r81/approval.json",
+  "full_stack_receipt_sha256": "06ec1ebe289eed3ab16397cc139d4f68b8683918d014303e48a430f4df5e61d3",
+  "full_stack_pass": true,
+  "whole_abi": {
+    "Targets": 28,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 6
+  },
+  "baseline_failure": "Installed R80 bank includes unbound static-turntable axe; R81 independent source attachment regression is RED. Previous installed receipt remains immutable."
+}

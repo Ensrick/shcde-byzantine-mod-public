@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "file": "pattern_1_dig_fill.gif",
+      "sha256": "da8eff1b5cf0ad29503e49c483fabbc4fab8690c7af62485a11e890a93c16189",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_1_spots.jpg",
+      "sha256": "6e03d4ff846da257ae10d4de15ec3b2829d8d743765a898f7b29c483e91a9c14",
+      "cells": 64
+    },
+    {
+      "file": "pattern_2_dig_fill.gif",
+      "sha256": "31a6dd84911a3dc7c80fad0b7ed267588867c0965c9318a75b8fc752fdb69f77",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_2_spots.jpg",
+      "sha256": "abf784ac874f4770730338aef905d2a2b2cf36b85536528279afd71143d501e3",
+      "cells": 64
+    },
+    {
+      "file": "pattern_3_dig_fill.gif",
+      "sha256": "99d23ef208e8d6b8c5286974ed11bb0b2d5ac1194ec52e06f4b42b803e4809ae",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_3_spots.jpg",
+      "sha256": "c1753cbaa2a17ae4dbb5f0f49314dd7b6879e1eb0153848dcd5d0e7651390663",
+      "cells": 64
+    },
+    {
+      "file": "pattern_4_dig_fill.gif",
+      "sha256": "affe48cabf1c3f657e42de4f8cc56f04bd21905c3d10018da1efd038d5212731",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_4_spots.jpg",
+      "sha256": "1221edc12fbdbb58c63097c750ef7c9945e430d0d1cccec123053bcb3474b496",
+      "cells": 64
+    },
+    {
+      "file": "pattern_5_dig_fill.gif",
+      "sha256": "eceb63c63a8116a983d513611408df0f6d41411d562cee79d3ddadcfc5f16df9",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_5_spots.jpg",
+      "sha256": "40261ad5e7aeec858beb17610117621bec9afcddf38b41aebede555efbea514c",
+      "cells": 64
+    },
+    {
+      "file": "pattern_6_dig_fill.gif",
+      "sha256": "78470b3d718c04b473e2cea00c576cd44aa40a454d771aa688abea0475c14525",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_6_spots.jpg",
+      "sha256": "6382d01313c95bafc40c37bd74a4754f8953897cdef16adc2c3854c29c07feda",
+      "cells": 64
+    },
+    {
+      "file": "pattern_7_dig_fill.gif",
+      "sha256": "7e2e2c98f33e324dc55042bc41d587bbdcdb566673450830a16534214074060c",
+      "duration_ms": 3200,
+      "native_poses": 128,
+      "facings": 8
+    },
+    {
+      "file": "pattern_7_spots.jpg",
+      "sha256": "76f16d7bb7319ff4c02406fa4788af65e9499ab63eb7dd2577e6f6b618b41026",
+      "cells": 64
+    },
+    {
+      "file": "complete_00_15.jpg",
+      "sha256": "dfbbbd9cddbce70394e93fa306fcbedd79b942fe0b0cee516b000784cccee056",
+      "cells": 128
+    },
+    {
+      "file": "complete_16_31.jpg",
+      "sha256": "6c54b279eb2e01ec82abc6b3a3e506a426f6744ef889351b2246333f67a7ffbb",
+      "cells": 128
+    },
+    {
+      "file": "complete_32_47.jpg",
+      "sha256": "abf7b2a315e9c6130e7f744fbaf53c7c24c37add5efb54a874731bd8acb1d8ae",
+      "cells": 128
+    },
+    {
+      "file": "complete_48_63.jpg",
+      "sha256": "a8594ed2249e272b8a646e222a99a6fcb0723184462f3090648c89b29c0c7bdb",
+      "cells": 128
+    },
+    {
+      "file": "teams.jpg",
+      "sha256": "fbfec338284b124a59fe9f9efc7488b25e6277127c73e6ef332cecb5bee44075",
+      "cells": 56
+    }
+  ],
+  "atlas_sha256": "439c59926a614dd4311a5f89d81d21f63c0748313f43a6dfd3b0a8bb371e71a4",
+  "decoded_frames": 3584,
+  "all_masks_have_team_pixels": true,
+  "alpha_matches": true,
+  "pixels": "Final atlas, exact native tint and packed pivots; preview ground canvas only",
+  "full_cycle_dig_fill_ms": 3200,
+  "author_game_acceptance": "pending",
+  "agent_pixel_inspection": "complete",
+  "reviewer": "Sol (ChatGPT Codex), primary-agent self-review",
+  "inspection": {
+    "complete_body_loop": "Viewed all four complete16-phase/eight-facing final-atlas sheets, covering512 source poses/directions. Reverse fill reads exactly these poses backwards.",
+    "paint_and_team_checks": "Viewed six additional pattern spot sheets, eight phases/eight facings each, plus all seven paints/eight native team colours. Pattern1 is covered in full phase sheets.",
+    "observed": "Axe follows the rear-left belt in the complete action; seated shield, no bow, retained shovel/dirt and ground pivots; no clipped unit silhouette, unexpected gear jump or wrong paint/team tint observed.",
+    "scope_limit": "Offline final atlas review; author in-game acceptance pending. Stow transitions between dig and other actions are not newly authored."
+  }
+}
